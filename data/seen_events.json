@@ -56325,6 +56325,248 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-01T02:41:06.897857+00:00"
       }
+    },
+    {
+      "id": "GOLD-20261201-02",
+      "asset": "Gold",
+      "factor": "G1",
+      "factor_name": "US dollar",
+      "title": "Gold Slips on Stronger Dollar, Hawkish Fed Expectations",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Wall Street Journal",
+      "first_seen": "2026-12-01T03:31:07.297879+00:00",
+      "earliest_report": "2026-12-01T01:34:00+00:00",
+      "last_updated": "2026-12-01T03:31:07.297879+00:00",
+      "words": [
+        "dollar",
+        "expectation",
+        "fall",
+        "fed",
+        "gold",
+        "hawkish",
+        "stronger"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Wall Street Journal",
+          "kind": "news",
+          "site": "wsj.com",
+          "title": "Gold Slips on Stronger Dollar, Hawkish Fed Expectations",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPbF9YR1U5WkQ5Nml2czE5Yml6bzJZbGpiTThQVTBJSWE4cDlRLXJVSGlxVGt1RlBIVDNUTHRfNC0tcS1RWkEwLWxSV3p2YjAzWE5EQUNObG9pbW5sU3l2STNOdXotRy0wV202T2ExNl93SFpyY0lnUDI4ZmNnWEpqQ2x6NDloUmZwemNxOEFXM05rWFJPdGtVNWdKcDJUSWJCRjdDckZza2F2YkUtMnljRQ?oc=5",
+          "published": "2026-12-01T01:34:00+00:00",
+          "found_at": "2026-12-01T03:31:07.297879+00:00",
+          "summary": "",
+          "factor": "G1"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01T03:31:07.297879+00:00",
+          "note": "new event, first report by Wall Street Journal"
+        },
+        {
+          "time": "2026-12-01T03:31:07.297879+00:00",
+          "note": "new -> confirmed: reliable source: Wall Street Journal - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-01T03:31:07.297879+00:00",
+          "note": "confirmed -> alerted: New report of a stronger dollar, a known negative factor for gold, warrants an alert even though price has risen slightly."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-01",
+        "date_evidence": "First report published 2026-12-01 01:34 UTC",
+        "send_alert": true,
+        "impact": "high",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Stronger dollar usually pushes gold lower",
+        "alert_title": "Stronger Dollar May Pressure Gold",
+        "alert_message": "A stronger US dollar and hawkish Fed expectations were reported, which usually push gold lower. Watch for possible downside despite recent 0.6% rise.",
+        "why_it_matters": [
+          "Dollar strength inversely affects gold",
+          "Fed hawkish stance can lower gold demand"
+        ],
+        "reason": "New report of a stronger dollar, a known negative factor for gold, warrants an alert even though price has risen slightly.",
+        "time": "2026-12-01T03:31:07.297879+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nStronger Dollar May Pressure Gold\n\nA stronger US dollar and hawkish Fed expectations were reported, which usually push gold lower. Watch for possible downside despite recent 0.6% rise.\n\nMINT's prediction: Gold DOWN - In similar cases, gold dropped about 1\u20112% the next day, and once even fell nearly 5% when the dollar was strong and Fed bets were tight.\n\nGold had already moved +0.6% since the first report.\nSources: Wall Street Journal\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 01 Dec 03:31 UTC",
+        "telegram_sent_at": "2026-12-01T03:31:07.297879+00:00"
+      },
+      "outcome": {
+        "start_price": 3583.65,
+        "start_time": "2026-12-01T02:00:00+00:00",
+        "moved_before_mint": 0.61,
+        "delay_hours": 2.0,
+        "h1": {
+          "price": 3606.47,
+          "move": 0.64,
+          "time": "2026-12-01T02:34:00+00:00",
+          "verdict": "wrong"
+        },
+        "now": {
+          "move": 0.61,
+          "time": "2026-12-01T03:24:50+00:00",
+          "hours": 1.8,
+          "verdict": "wrong"
+        },
+        "checks": {
+          "done": 1,
+          "right": 0,
+          "wrong": 1,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 5 days window (biggest move so far -0.0%)",
+        "impact": {
+          "peak": 0.0,
+          "peak_hours": 0.4,
+          "faded_hours": 1.4,
+          "against": 0.64,
+          "against_hours": 1.4,
+          "until_hours": 1.8,
+          "text": "Never moved the predicted way. It rose up to 0.6% (after 1 h)."
+        },
+        "result": {
+          "start_price": 3605.34,
+          "start_time": "2026-12-01T03:31:07.297879+00:00",
+          "threshold": 0.71,
+          "window_hours": 119.5,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 5 days window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "In similar cases, gold dropped about 1\u20112% the next day, and once even fell nearly 5% when the dollar was strong and Fed bets were tight.",
+        "similar": [
+          {
+            "id": "GOLD-20261116-01",
+            "date": "2026-11-16",
+            "title": "Gold hits over one-year low on resilient dollar as hawkish Fed bets build",
+            "d1": -1.12,
+            "d7": -8.02,
+            "peak_hours": 124.6,
+            "source": "MINT",
+            "score": 0.71
+          },
+          {
+            "id": "GOLD-20261110-04",
+            "date": "2026-11-10",
+            "title": "Gold falls nearly 3% as CPI tops forecasts, lifting dollar and yields",
+            "d1": -1.43,
+            "d7": -5.76,
+            "peak_hours": 114.5,
+            "source": "MINT",
+            "score": 0.66
+          },
+          {
+            "id": "GOLD-20261111-04",
+            "date": "2026-11-11",
+            "title": "Gold falls as hot inflation figures, higher dollar weigh",
+            "d1": -1.56,
+            "d7": -6.23,
+            "peak_hours": 90.3,
+            "source": "MINT",
+            "score": 0.66
+          },
+          {
+            "id": "START-20250403-G",
+            "date": "2025-04-03",
+            "title": "Dollar slides after sweeping US tariff announcement",
+            "d1": -1.41,
+            "d7": 0.36,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.55
+          },
+          {
+            "id": "GOLD-20261119-05",
+            "date": "2026-11-19",
+            "title": "Strong dollar, tighter Fed policy bets leave gold to languish at 14-month low",
+            "d1": -4.87,
+            "d7": -4.09,
+            "peak_hours": 156.5,
+            "source": "MINT",
+            "score": 0.54
+          }
+        ],
+        "votes": {
+          "up": 0,
+          "down": 3.66
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-01T03:31:22.896724+00:00",
+          "low": -1.14,
+          "mid": -1.43,
+          "high": -2.92,
+          "window_hours": 119.5,
+          "probability": 0.7,
+          "agree": 5,
+          "similar": 5,
+          "basis": "5 of 5 similar past events moved this way (typical move 1.4%)",
+          "window_basis": "similar past moves peaked after about 5 days",
+          "sigma": 1.46,
+          "threshold": 0.71,
+          "floor": 0.6,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "volume": "quiet: 0.6x a normal day (moves are less reliable)",
+            "buy_sell": "32% of futures volume in rising hours (24 h); big speculators cut 8,783 contracts of bets on a rise (week to 2026-11-24)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.86,
+            "volume": 0.5,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 0,
+            "down": 3.66
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold fell as the US dollar rose and investors expected the Fed to stay hawkish, which can hurt gold demand.",
+        "what_past_events_show": "In similar cases, gold dropped about 1\u20112% the next day, and once even fell nearly 5% when the dollar was strong and Fed bets were tight.",
+        "direction": "down",
+        "why": [
+          "A stronger dollar makes gold pricier for non\u2011dollar buyers, reducing demand.",
+          "Hawkish Fed expectations push yields higher, making gold less attractive."
+        ],
+        "watch_next": "If the Fed eases its tone or the dollar weakens, the downward pressure on gold could ease.",
+        "confidence": "high",
+        "confidence_reason": "5 of 5 similar past events moved this way",
+        "time": "2026-12-01T03:31:07.297879+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-01T03:31:26.674930+00:00"
+      }
     }
   ],
   "counter": {
@@ -56378,26 +56620,26 @@
     "GOLD-20261129": 1,
     "GOLD-20261130": 8,
     "BTC-20261130": 1,
-    "GOLD-20261201": 1
+    "GOLD-20261201": 2
   },
   "last_run": {
-    "run_time": "2026-12-01T03:25:49.286625+00:00",
+    "run_time": "2026-12-01T03:31:07.297879+00:00",
     "test_mode": false,
-    "stories": 140,
-    "off_topic": 72,
-    "repeats": 68,
-    "new_events": 0,
+    "stories": 134,
+    "off_topic": 66,
+    "repeats": 67,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Calm",
@@ -56414,7 +56656,8 @@
           "Alert: Gold slips below $3,650, silver weakens as Fed tightening expectations persist - Kitco AM Report",
           "Alert: Gold faces further downside as the Fed makes a major policy mistake \u2013 Jay Hatfield",
           "Alert: Gold Holds Drop as Rate-Hike Bets Offset Equity-Driven Recovery",
-          "Alert: He believes in gold, sold it anyway, and now holds only dollars: Chris Vermeulen on why he's waiting"
+          "Alert: He believes in gold, sold it anyway, and now holds only dollars: Chris Vermeulen on why he's waiting",
+          "Being checked: Gold Slips on Stronger Dollar, Hawkish Fed Expectations (reliable source: Wall Street Journal)"
         ]
       }
     }
@@ -56435,7 +56678,8 @@
         "Alert: Gold slips below $3,650, silver weakens as Fed tightening expectations persist - Kitco AM Report",
         "Alert: Gold faces further downside as the Fed makes a major policy mistake \u2013 Jay Hatfield",
         "Alert: Gold Holds Drop as Rate-Hike Bets Offset Equity-Driven Recovery",
-        "Alert: He believes in gold, sold it anyway, and now holds only dollars: Chris Vermeulen on why he's waiting"
+        "Alert: He believes in gold, sold it anyway, and now holds only dollars: Chris Vermeulen on why he's waiting",
+        "Alert: Gold Slips on Stronger Dollar, Hawkish Fed Expectations"
       ]
     }
   },
