@@ -67985,6 +67985,248 @@
         "first_sent_at": "2026-12-04T04:21:11.066028+00:00",
         "sent_state": "rejected"
       }
+    },
+    {
+      "id": "GOLD-20261204-03",
+      "asset": "Gold",
+      "factor": "G1",
+      "factor_name": "US dollar",
+      "title": "Gold eases as dollar firms ahead of US payrolls data",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Reuters",
+      "first_seen": "2026-12-04T06:15:52.617365+00:00",
+      "earliest_report": "2026-12-04T03:56:05+00:00",
+      "last_updated": "2026-12-04T06:15:52.617365+00:00",
+      "words": [
+        "ahead",
+        "data",
+        "dollar",
+        "eases",
+        "firms",
+        "gold",
+        "payroll"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Reuters",
+          "kind": "news",
+          "site": "reuters.com",
+          "title": "Gold eases as dollar firms ahead of US payrolls data",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZk9fOU9MUW5IZkt5OFhKb01WTkZ0M192aXFUOEc5aWZSQkNpNG9DTm5ENjFOTWhkWEpVeVd0UTBmT0p0a1NfQlVDTE1Wa0p3Mm1qYkxtLXBRTkJ0VnZxQnlULUVZMmxOY3JNUUpyLTBTWWxwaTlIdi1ObGNEbmxZZW0zN2VjY2xKaWhjU3hYWkRidlRRMm95cVpn?oc=5",
+          "published": "2026-12-04T03:56:05+00:00",
+          "found_at": "2026-12-04T06:15:52.617365+00:00",
+          "summary": "",
+          "factor": "G1"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-04T06:15:52.617365+00:00",
+          "note": "new event, first report by Reuters"
+        },
+        {
+          "time": "2026-12-04T06:15:52.617365+00:00",
+          "note": "new -> confirmed: reliable source: Reuters - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-04T06:15:52.617365+00:00",
+          "note": "confirmed -> alerted: This is a fresh event where a rising dollar is already pulling gold lower, warranting an alert."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-04",
+        "date_evidence": "Article published 2026-12-04 03:56 mentions dollar firming and gold easing",
+        "send_alert": true,
+        "impact": "high",
+        "possible_effect": "risk of further drop",
+        "expected_direction": "down",
+        "direction_reason": "stronger dollar usually pushes gold lower",
+        "alert_title": "Dollar Strength Hits Gold Prices",
+        "alert_message": "The US dollar rose ahead of payroll data, causing gold to ease 1% in minutes. A stronger dollar typically pressures gold, so further declines are possible.",
+        "why_it_matters": [
+          "Dollar strength reduces gold appeal",
+          "Gold already fell 1% quickly"
+        ],
+        "reason": "This is a fresh event where a rising dollar is already pulling gold lower, warranting an alert.",
+        "time": "2026-12-04T06:15:52.617365+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nDollar Strength Hits Gold Prices\n\nThe US dollar rose ahead of payroll data, causing gold to ease 1% in minutes. A stronger dollar typically pressures gold, so further declines are possible.\n\nMINT's prediction: Gold DOWN - When a firmer dollar hit gold, the metal tended to drop the next day (e.g., -2.7% and -0.9%); when the dollar rally stalled, gold rose modestly.\n\nGold had already moved -1.0% since the first report.\nSources: Reuters\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 04 Dec 06:15 UTC",
+        "telegram_sent_at": "2026-12-04T06:15:52.617365+00:00"
+      },
+      "outcome": {
+        "start_price": 3672.01,
+        "start_time": "2026-12-04T04:00:00+00:00",
+        "moved_before_mint": -1.01,
+        "delay_hours": 2.3,
+        "h1": {
+          "price": 3656.82,
+          "move": -0.41,
+          "time": "2026-12-04T04:56:05+00:00",
+          "verdict": "right"
+        },
+        "now": {
+          "move": -1.01,
+          "time": "2026-12-04T05:44:50+00:00",
+          "hours": 1.8,
+          "verdict": "right"
+        },
+        "checks": {
+          "done": 1,
+          "right": 1,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 34 hours window (biggest move so far -0.0%)",
+        "impact": {
+          "peak": -1.01,
+          "peak_hours": 1.8,
+          "faded_hours": null,
+          "against": 0.0,
+          "against_hours": 0.1,
+          "until_hours": 1.8,
+          "text": "Clear impact: Gold fell up to 1.0% (after 2 h). Still in the predicted direction after 2 h (-1.0%)."
+        },
+        "result": {
+          "start_price": 3635.1,
+          "start_time": "2026-12-04T06:15:52.617365+00:00",
+          "threshold": 0.91,
+          "window_hours": 34.0,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 34 hours window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "When a firmer dollar hit gold, the metal tended to drop the next day (e.g., -2.7% and -0.9%); when the dollar rally stalled, gold rose modestly.",
+        "similar": [
+          {
+            "id": "GOLD-20261123-03",
+            "date": "2026-11-23",
+            "title": "Gold climbs more than 2% as dollar rally pauses",
+            "d1": 0.45,
+            "d7": 1.29,
+            "peak_hours": 162.2,
+            "source": "MINT",
+            "score": 0.75
+          },
+          {
+            "id": "START-20241106-G",
+            "date": "2024-11-06",
+            "title": "Dollar jumps after US election result",
+            "d1": -2.67,
+            "d7": -5.94,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.7
+          },
+          {
+            "id": "GOLD-20261127-01",
+            "date": "2026-11-27",
+            "title": "Gold gains nearly 3% as dollar rally stalls, equities stabilise",
+            "d1": 1.05,
+            "d7": 1.89,
+            "peak_hours": 155.5,
+            "source": "MINT",
+            "score": 0.66
+          },
+          {
+            "id": "GOLD-20261202-05",
+            "date": "2026-12-02",
+            "title": "Gold gains as soft jobs data eases higher-for-longer rates outlook",
+            "d1": 2.78,
+            "d7": null,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.57
+          },
+          {
+            "id": "GOLD-20261118-01",
+            "date": "2026-11-18",
+            "title": "Gold Down 2.5% on Firmer Dollar, Rate-Hike Bets",
+            "d1": -0.95,
+            "d7": -6.22,
+            "peak_hours": 68.8,
+            "source": "MINT",
+            "score": 0.5
+          }
+        ],
+        "votes": {
+          "up": 1.98,
+          "down": 3.18
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-04T06:16:04.459717+00:00",
+          "low": -1.09,
+          "mid": -1.81,
+          "high": -2.53,
+          "window_hours": 34.0,
+          "probability": 0.56,
+          "agree": 2,
+          "similar": 5,
+          "basis": "2 of 5 similar past events moved this way (typical move 1.8%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.52,
+          "threshold": 0.91,
+          "floor": 0.62,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "volume": "normal: 1.1x a normal day, price -1.0%",
+            "buy_sell": "51% of futures volume in rising hours (24 h); big speculators cut 8,783 contracts of bets on a rise (week to 2026-11-24)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.43,
+            "volume": 0.5,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 1.98,
+            "down": 3.18
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold fell because the US dollar got stronger ahead of the payroll report, making gold more expensive for buyers using other currencies.",
+        "what_past_events_show": "When a firmer dollar hit gold, the metal tended to drop the next day (e.g., -2.7% and -0.9%); when the dollar rally stalled, gold rose modestly.",
+        "direction": "down",
+        "why": [
+          "A stronger dollar reduces demand for gold priced in dollars.",
+          "Past events with a firmer dollar saw gold fall the following day."
+        ],
+        "watch_next": "If the payroll data surprise weakens the dollar, the decline could be smaller; a stronger\u2011than\u2011expected payroll could keep the dollar up and push gold lower.",
+        "confidence": "low",
+        "confidence_reason": "only 2 of 5 similar past events moved this way",
+        "time": "2026-12-04T06:15:52.617365+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-04T06:16:09.096717+00:00"
+      }
     }
   ],
   "counter": {
@@ -68045,26 +68287,26 @@
     "GOLD-20261203": 7,
     "BTC-20261203": 5,
     "BTC-20261204": 2,
-    "GOLD-20261204": 2
+    "GOLD-20261204": 3
   },
   "last_run": {
-    "run_time": "2026-12-04T06:10:51.119460+00:00",
+    "run_time": "2026-12-04T06:15:52.617365+00:00",
     "test_mode": false,
-    "stories": 163,
-    "off_topic": 93,
-    "repeats": 70,
-    "new_events": 0,
+    "stories": 160,
+    "off_topic": 87,
+    "repeats": 72,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -68080,7 +68322,8 @@
           "Alert: Because of Tariffs, more money is flowing into the U.S.A. than at any time in history. Factories , Industrial Plants, and Businesses are opening up at record nu",
           "Alert: Gold gains as soft jobs data eases higher-for-longer rates outlook",
           "Alert: China is spending over 4 Trillion Dollars, including Subsidies, on their Military \u2014 A record amount! It is imperative that the U.S. House and Senate approve the",
-          "Alert: Gold Drops Amid Interest-Rate Headwinds"
+          "Alert: Gold Drops Amid Interest-Rate Headwinds",
+          "Being checked: Gold eases as dollar firms ahead of US payrolls data (reliable source: Reuters)"
         ]
       }
     }
@@ -68100,7 +68343,8 @@
         "Alert: Because of Tariffs, more money is flowing into the U.S.A. than at any time in history. Factories , Industrial Plants, and Businesses are opening up at record nu",
         "Alert: Gold gains as soft jobs data eases higher-for-longer rates outlook",
         "Alert: China is spending over 4 Trillion Dollars, including Subsidies, on their Military \u2014 A record amount! It is imperative that the U.S. House and Senate approve the",
-        "Alert: Gold Drops Amid Interest-Rate Headwinds"
+        "Alert: Gold Drops Amid Interest-Rate Headwinds",
+        "Alert: Gold eases as dollar firms ahead of US payrolls data"
       ]
     }
   },
