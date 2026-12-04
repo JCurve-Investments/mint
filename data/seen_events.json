@@ -70659,6 +70659,240 @@
         "first_sent_at": "2026-12-04T20:16:07.656658+00:00",
         "sent_state": "context"
       }
+    },
+    {
+      "id": "BTC-20261204-06",
+      "asset": "Bitcoin",
+      "factor": "B2",
+      "factor_name": "Exchange collapses and hacks",
+      "title": "Bitcoin exchange inflows hit highest daily level since FTX collapse as BTC falls below $50,000",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "social",
+      "proof_reason": "approved social media account: Whale Alert (Telegram) (from social media)",
+      "first_seen": "2026-12-04T20:31:10.063296+00:00",
+      "earliest_report": "2026-12-04T20:26:17+00:00",
+      "last_updated": "2026-12-04T20:31:10.063296+00:00",
+      "words": [
+        "below",
+        "bitcoin",
+        "btc",
+        "collapse",
+        "daily",
+        "exchange",
+        "fall",
+        "ftx",
+        "highest",
+        "hit",
+        "inflows",
+        "level",
+        "since"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Whale Alert (Telegram)",
+          "kind": "social",
+          "site": "whale_alert_io",
+          "title": "Bitcoin exchange inflows hit highest daily level since FTX collapse as BTC falls below $50,000",
+          "link": "https://t.me/whale_alert_io/105718",
+          "published": "2026-12-04T20:26:17+00:00",
+          "found_at": "2026-12-04T20:31:10.063296+00:00",
+          "summary": "Bitcoin exchange inflows hit highest daily level since FTX collapse as BTC falls below $50,000",
+          "factor": "B2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-04T20:31:10.063296+00:00",
+          "note": "new event, first report by Whale Alert (Telegram)"
+        },
+        {
+          "time": "2026-12-04T20:31:10.063296+00:00",
+          "note": "new -> confirmed: approved social media account: Whale Alert (Telegram) (from social media) - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-04T20:31:10.063296+00:00",
+          "note": "confirmed -> alerted: The report shows a new record inflow event, which historically signals price drops, so an alert is warranted."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-04",
+        "date_evidence": "Report published 2026-12-04 20:26 says inflows hit highest daily level",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "high inflows have historically preceded price falls",
+        "alert_title": "Record exchange inflows raise risk",
+        "alert_message": "Bitcoin exchange inflows hit the highest daily level since the FTX collapse, while price slipped below $50,000, suggesting possible selling pressure.",
+        "why_it_matters": [
+          "Large inflows can lead to more selling",
+          "History shows price drops after exchange issues"
+        ],
+        "reason": "The report shows a new record inflow event, which historically signals price drops, so an alert is warranted.",
+        "time": "2026-12-04T20:31:10.063296+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Bitcoin\nRecord exchange inflows raise risk\n\nBitcoin exchange inflows hit the highest daily level since the FTX collapse, while price slipped below $50,000, suggesting possible selling pressure.\n\nMINT's prediction: Bitcoin DOWN - In similar situations\u2014FTX\u2019s bankruptcy (-3.1%), a Bybit hack (-2.2%), FTX halting withdrawals (-10.0%) and the Terra collapse (-11.1%)\u2014Bitcoin fell the next day.\n\nBitcoin had already moved +0.0% since the first report.\nSources: Whale Alert (Telegram)\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 04 Dec 20:31 UTC",
+        "telegram_sent_at": "2026-12-04T20:31:10.063296+00:00"
+      },
+      "outcome": {
+        "start_price": 49097.66,
+        "start_time": "2026-12-04T19:44:20+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.1,
+        "now": {
+          "move": 0.0,
+          "time": "2026-12-04T19:44:20+00:00",
+          "hours": -0.7,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 2.2 days window (biggest move so far -0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 49097.66,
+          "start_time": "2026-12-04T20:31:10.063296+00:00",
+          "threshold": 2.65,
+          "window_hours": 54.0,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 2.2 days window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "In similar situations\u2014FTX\u2019s bankruptcy (-3.1%), a Bybit hack (-2.2%), FTX halting withdrawals (-10.0%) and the Terra collapse (-11.1%)\u2014Bitcoin fell the next day.",
+        "similar": [
+          {
+            "id": "START-20221111-B",
+            "date": "2022-11-11",
+            "title": "FTX files for bankruptcy",
+            "d1": -3.14,
+            "d7": -5.05,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.78
+          },
+          {
+            "id": "START-20250221-B",
+            "date": "2025-02-21",
+            "title": "Crypto exchange Bybit hacked for $1.5bn",
+            "d1": -2.25,
+            "d7": -14.2,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.68
+          },
+          {
+            "id": "START-20221108-B",
+            "date": "2022-11-08",
+            "title": "FTX halts customer withdrawals as crisis deepens",
+            "d1": -10.01,
+            "d7": -18.05,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.62
+          },
+          {
+            "id": "BTC-20261112-01",
+            "date": "2026-11-12",
+            "title": "BTC news: Canaan may sell bitcoin to buy back its own stock after mining-rig sales collapsed 96%",
+            "d1": -6.65,
+            "d7": -13.52,
+            "peak_hours": 159.3,
+            "source": "MINT",
+            "score": 0.61
+          },
+          {
+            "id": "START-20220509-B",
+            "date": "2022-05-09",
+            "title": "TerraUSD stablecoin loses its dollar peg as Terra collapses",
+            "d1": -11.05,
+            "d7": -12.32,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.59
+          }
+        ],
+        "votes": {
+          "up": 0.58,
+          "down": 4.78
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-04T20:31:24.565852+00:00",
+          "low": -2.7,
+          "mid": -5.29,
+          "high": -7.06,
+          "window_hours": 54.0,
+          "probability": 0.62,
+          "agree": 5,
+          "similar": 5,
+          "basis": "5 of 5 similar past events moved this way (typical move 6.7%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 3.53,
+          "threshold": 2.65,
+          "floor": 1.44,
+          "lenses": {
+            "volume": -1,
+            "buy_sell": 1
+          },
+          "lens_text": {
+            "volume": "busy: 2.6x a normal day, price -6.4% - real selling",
+            "buy_sell": "buyers started 49% of trades (24 h); 65% of waiting orders near the price are buy orders"
+          },
+          "lens_notes": [
+            "agrees: volume",
+            "disagrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.86,
+            "volume": 0.75,
+            "buy_sell": 0.25
+          },
+          "rule_votes": {
+            "up": 0.58,
+            "down": 4.78
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Bitcoin is seeing the biggest daily inflow to an exchange since the FTX collapse, while its price slipped below $50,000, indicating many users may be moving coins to sell.",
+        "what_past_events_show": "In similar situations\u2014FTX\u2019s bankruptcy (-3.1%), a Bybit hack (-2.2%), FTX halting withdrawals (-10.0%) and the Terra collapse (-11.1%)\u2014Bitcoin fell the next day.",
+        "direction": "down",
+        "why": [
+          "Large inflows usually mean people are preparing to sell, adding downward pressure.",
+          "Past exchange\u2011related crises all led to price drops within 24 hours."
+        ],
+        "watch_next": "If the exchange announces that user funds are safe or inflows quickly subside, the negative impact could be lessened.",
+        "confidence": "high",
+        "confidence_reason": "5 of 5 similar past events moved this way",
+        "time": "2026-12-04T20:31:10.063296+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-04T20:31:28.499802+00:00"
+      }
     }
   ],
   "counter": {
@@ -70718,34 +70952,35 @@
     "BTC-20261202": 8,
     "GOLD-20261203": 7,
     "BTC-20261203": 5,
-    "BTC-20261204": 5,
+    "BTC-20261204": 6,
     "GOLD-20261204": 9
   },
   "last_run": {
-    "run_time": "2026-12-04T20:25:43.023573+00:00",
+    "run_time": "2026-12-04T20:31:10.063296+00:00",
     "test_mode": false,
-    "stories": 150,
+    "stories": 154,
     "off_topic": 82,
-    "repeats": 68,
-    "new_events": 0,
+    "repeats": 71,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
         "reasons": [
           "Alert: 11,997 $ETH (19,232,770 USD) of stolen funds transferred from Binance Hack 2026 to Binance Hack 2026 Details",
           "Alert: U.S. charges 21-year-old in alleged $6 million Coinbase customer crypto scam",
-          "US stock market (Nasdaq) fell -2.77% on its last day"
+          "Being checked: Bitcoin exchange inflows hit highest daily level since FTX collapse as BTC falls below $50,000 (approved social media account: Whale Alert (Telegram) (from social media))",
+          "US stock market (Nasdaq) fell -2.68% on its last day"
         ]
       },
       "Gold": {
@@ -70768,7 +71003,8 @@
       "state": "Alert",
       "reasons": [
         "Alert: 11,997 $ETH (19,232,770 USD) of stolen funds transferred from Binance Hack 2026 to Binance Hack 2026 Details",
-        "Alert: U.S. charges 21-year-old in alleged $6 million Coinbase customer crypto scam"
+        "Alert: U.S. charges 21-year-old in alleged $6 million Coinbase customer crypto scam",
+        "Alert: Bitcoin exchange inflows hit highest daily level since FTX collapse as BTC falls below $50,000"
       ]
     },
     "Gold": {
