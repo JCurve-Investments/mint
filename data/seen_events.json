@@ -71598,6 +71598,195 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-05T00:01:58.006061+00:00"
       }
+    },
+    {
+      "id": "GOLD-20261204-11",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Wall Street abandons bearish bias after gold flirts with $3,800, Main Street reclaims bullish belief ahead of the Fed",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Kitco News",
+      "first_seen": "2026-12-05T03:05:47.123303+00:00",
+      "earliest_report": "2026-12-04T22:51:53+00:00",
+      "last_updated": "2026-12-05T03:05:47.123303+00:00",
+      "words": [
+        "abandon",
+        "ahead",
+        "bearish",
+        "belief",
+        "bias",
+        "bullish",
+        "fed",
+        "flirt",
+        "gold",
+        "main",
+        "reclaim",
+        "street",
+        "wall"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Kitco News",
+          "kind": "news",
+          "site": "kitco.com",
+          "title": "Wall Street abandons bearish bias after gold flirts with $3,800, Main Street reclaims bullish belief ahead of the Fed",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdmdqeFBnakEzbHhFLVdodjhMdWlvbVl2OUJOQmQxYUt6NzFDa3dSOGF5OTU2TklkWThyYWE5SVg1cmQ5MkN6TVh5NjVOR0lJVlQ0WFVoYmlBaGFfd2o5b3R2aU5abzhVSlliRzlOMEpkT3I2ZVFDZlNSeVJzdk5kSjMxYmM5MVlPakxyRzV3MWlDRzdldnVCcE4tWXlFZW5oVVhmSXRORUE0b3lHVTFLaGN3MHo?oc=5",
+          "published": "2026-12-04T22:51:53+00:00",
+          "found_at": "2026-12-05T03:05:47.123303+00:00",
+          "summary": "",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-05T03:05:47.123303+00:00",
+          "note": "new event, first report by Kitco News"
+        },
+        {
+          "time": "2026-12-05T03:05:47.123303+00:00",
+          "note": "new -> confirmed: reliable source: Kitco News - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-05T03:05:47.123303+00:00",
+          "note": "confirmed -> alerted: New sentiment shift before the Fed meeting, price already up, warrants an alert"
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-04",
+        "date_evidence": "Article published 2026-12-04 22:51 UTC",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of a rise",
+        "expected_direction": "up",
+        "direction_reason": "Gold price already rose 0.4% as sentiment turned bullish before the Fed meeting",
+        "alert_title": "Gold bullish ahead of Fed",
+        "alert_message": "Wall Street turned bullish as gold neared $3,800 before the Fed meeting, pushing price up 0.4%. This shift may affect future moves.",
+        "why_it_matters": [
+          "Fed decisions often move gold",
+          "Market sentiment changed to bullish"
+        ],
+        "reason": "New sentiment shift before the Fed meeting, price already up, warrants an alert",
+        "time": "2026-12-05T03:05:47.123303+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nGold bullish ahead of Fed\n\nWall Street turned bullish as gold neared $3,800 before the Fed meeting, pushing price up 0.4%. This shift may affect future moves.\n\nMINT's prediction: Gold UP - There are no comparable past events in the database to reference.\n\nGold had already moved +0.4% since the first report.\nSources: Kitco News\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 05 Dec 03:05 UTC",
+        "telegram_sent_at": "2026-12-05T03:05:47.123303+00:00"
+      },
+      "outcome": {
+        "start_price": 3740.71,
+        "start_time": "2026-12-04T23:00:00+00:00",
+        "moved_before_mint": 0.4,
+        "delay_hours": 4.2,
+        "h1": {
+          "price": 3750.88,
+          "move": 0.27,
+          "time": "2026-12-04T23:51:53+00:00",
+          "verdict": "right"
+        },
+        "now": {
+          "move": 0.4,
+          "time": "2026-12-05T02:44:50+00:00",
+          "hours": 3.9,
+          "verdict": "right"
+        },
+        "effect": "tracking",
+        "effect_reason": "still inside the 12 hours window (biggest move so far +0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 3755.69,
+          "start_time": "2026-12-05T03:05:47.123303+00:00",
+          "threshold": 0.64,
+          "window_hours": 11.9,
+          "peak": 0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 12 hours window (biggest move so far +0.0%)",
+          "size": null
+        },
+        "checks": {
+          "done": 1,
+          "right": 1,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false
+      },
+      "prediction": {
+        "direction": "up",
+        "by": "AI + past events",
+        "reason": "There are no comparable past events in the database to reference.",
+        "similar": [],
+        "votes": {
+          "up": 0,
+          "down": 0
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-05T03:06:01.927690+00:00",
+          "low": 0.5,
+          "mid": 1.1,
+          "high": 2.29,
+          "window_hours": 11.9,
+          "probability": 0.58,
+          "agree": 0,
+          "similar": 0,
+          "basis": "no similar past event moved this way; size from 55 past G2 events",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.56,
+          "threshold": 0.64,
+          "floor": 0.64,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 1
+          },
+          "lens_text": {
+            "volume": "normal: 1.0x a normal day, price +2.9%",
+            "buy_sell": "78% of futures volume in rising hours (24 h); big speculators cut 6,111 contracts of bets on a rise (week to 2026-12-01)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.5,
+            "volume": 0.5,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 0,
+            "down": 0
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold is hovering near $3,800 and traders on Wall Street are shifting from a bearish to a bullish outlook ahead of the Fed meeting.",
+        "what_past_events_show": "There are no comparable past events in the database to reference.",
+        "direction": "up",
+        "why": [
+          "Market sentiment has turned bullish, which often precedes a price rise.",
+          "Traders may be expecting a dovish Fed signal or a rate cut, which would support gold."
+        ],
+        "watch_next": "If the Fed surprises with higher rates or a hawkish tone, the move could reverse; a dovish statement or cut would reinforce the upside.",
+        "confidence": "low",
+        "confidence_reason": "no similar past events yet - based on the factor pattern only",
+        "time": "2026-12-05T03:05:47.123303+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-05T03:06:02.451791+00:00"
+      }
     }
   ],
   "counter": {
@@ -71658,26 +71847,26 @@
     "GOLD-20261203": 7,
     "BTC-20261203": 5,
     "BTC-20261204": 7,
-    "GOLD-20261204": 10
+    "GOLD-20261204": 11
   },
   "last_run": {
-    "run_time": "2026-12-05T03:01:20.505112+00:00",
+    "run_time": "2026-12-05T03:05:47.123303+00:00",
     "test_mode": false,
-    "stories": 3,
-    "off_topic": 0,
-    "repeats": 3,
-    "new_events": 0,
+    "stories": 160,
+    "off_topic": 79,
+    "repeats": 80,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -71685,8 +71874,7 @@
           "Alert: U.S. charges 21-year-old in alleged $6 million Coinbase customer crypto scam",
           "Alert: Bitcoin exchange inflows hit highest daily level since FTX collapse as BTC falls below $50,000",
           "Alert: Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels",
-          "US stock market (Nasdaq) fell -2.37% on its last day",
-          "3 check(s) failed in the last run (internet problem?) - see Agents"
+          "US stock market (Nasdaq) fell -2.37% on its last day"
         ]
       },
       "Gold": {
@@ -71701,7 +71889,7 @@
           "Alert: Will soon be landing in Arizona where I will be attending the T.S.M.C. Groundbreaking. This is a Historic Event. The Company is the largest maker of Chips in th",
           "Alert: Gold Settles Lower As Yields, U.S. Dollar Rise",
           "Alert: Gold\u2019s recovery faces a critical test as the Fed and inflation take center stage",
-          "4 check(s) failed in the last run (internet problem?) - see Agents"
+          "Being checked: Wall Street abandons bearish bias after gold flirts with $3,800, Main Street reclaims bullish belief ahead of the Fed (reliable source: Kitco News)"
         ]
       }
     }
@@ -71726,7 +71914,8 @@
         "Alert: Gold pares losses sharply after weak US jobs data eases higher-rate worries",
         "Alert: Will soon be landing in Arizona where I will be attending the T.S.M.C. Groundbreaking. This is a Historic Event. The Company is the largest maker of Chips in th",
         "Alert: Gold Settles Lower As Yields, U.S. Dollar Rise",
-        "Alert: Gold\u2019s recovery faces a critical test as the Fed and inflation take center stage"
+        "Alert: Gold\u2019s recovery faces a critical test as the Fed and inflation take center stage",
+        "Alert: Wall Street abandons bearish bias after gold flirts with $3,800, Main Street reclaims bullish belief ahead of the Fed"
       ]
     }
   },
