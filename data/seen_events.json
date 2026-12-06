@@ -70802,8 +70802,8 @@
           "verdict": "right"
         },
         "checks": {
-          "done": 5,
-          "right": 2,
+          "done": 6,
+          "right": 3,
           "wrong": 1,
           "total": 9
         },
@@ -70864,6 +70864,12 @@
           "move": 0.39,
           "time": "2026-12-06T06:41:19+00:00",
           "verdict": "flat"
+        },
+        "d2": {
+          "price": 3772.48,
+          "move": 0.9,
+          "time": "2026-12-06T18:41:19+00:00",
+          "verdict": "right"
         }
       },
       "prediction": {
@@ -74493,6 +74499,109 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-06T18:16:09.455166+00:00"
       }
+    },
+    {
+      "id": "BTC-20261206-02",
+      "asset": "Bitcoin",
+      "factor": "market",
+      "factor_name": "Market move (volume + buyers vs sellers)",
+      "market_triggered": true,
+      "title": "Bitcoin market move: busy trading (1.7x a normal day) with buyers in control",
+      "state": "context",
+      "state_reason": "started by the market lenses, no news report",
+      "proof": "market",
+      "proof_reason": "volume and buy/sell data, not a news report",
+      "first_seen": "2026-12-06T18:55:39.745681+00:00",
+      "earliest_report": "2026-12-06T18:55:39.745681+00:00",
+      "last_updated": "2026-12-06T18:55:39.745681+00:00",
+      "words": [],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [],
+      "decision": null,
+      "outcome": {
+        "result": {
+          "start_price": 46385.2,
+          "start_time": "2026-12-06T18:55:39.745681+00:00",
+          "threshold": 1.63,
+          "window_hours": 8.6,
+          "peak": 0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 9 hours window (biggest move so far +0.0%)",
+          "size": null
+        },
+        "effect": "tracking",
+        "effect_reason": "still inside the 9 hours window (biggest move so far +0.0%)"
+      },
+      "history": [
+        {
+          "time": "2026-12-06T18:55:39.745681+00:00",
+          "note": "new market-triggered event (up): busy: 1.7x a normal day, price +6.4% - real buying; 54% of waiting orders near the price are buy orders; 66% of volume in rising hours"
+        }
+      ],
+      "prediction": {
+        "direction": "up",
+        "by": "AI + past events",
+        "similar": [],
+        "votes": {},
+        "reason": "There are no recorded past events of this exact type to compare with.",
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-06T18:55:52.773500+00:00",
+          "low": 1.44,
+          "mid": 2.4,
+          "high": 3.6,
+          "window_hours": 8.6,
+          "probability": 0.75,
+          "agree": 0,
+          "similar": 0,
+          "basis": "market-triggered: busy trading with the same side in control; size = 0.6 of a normal day's move",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 4.0,
+          "threshold": 1.63,
+          "floor": 1.63,
+          "lenses": {
+            "volume": 1,
+            "buy_sell": 1
+          },
+          "lens_text": {
+            "volume": "busy: 1.7x a normal day, price +6.4% - real buying",
+            "buy_sell": "54% of waiting orders near the price are buy orders; 66% of volume in rising hours"
+          },
+          "lens_notes": [
+            "agrees: volume",
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "volume": 0.75,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {},
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Bitcoin saw a very busy trading day\u2014about 1.7 times the usual volume\u2014and buyers were in control of the market.",
+        "what_past_events_show": "There are no recorded past events of this exact type to compare with.",
+        "direction": "up",
+        "why": [
+          "High trading volume usually means strong interest and can push price higher",
+          "Buyers being in control suggests demand is outpacing supply"
+        ],
+        "watch_next": "If the high volume and buyer dominance continue, the move could get bigger; a shift to sellers would likely limit it.",
+        "confidence": "low",
+        "confidence_reason": "no similar past events yet - based on the factor pattern only",
+        "time": "2026-12-06T18:55:39.745681+00:00"
+      },
+      "telegram": {
+        "first_sent_at": "2026-12-06T18:55:54.463797+00:00",
+        "sent_state": "context"
+      }
     }
   ],
   "counter": {
@@ -74557,13 +74666,13 @@
     "GOLD-20261205": 2,
     "BTC-20261205": 5,
     "GOLD-20261206": 1,
-    "BTC-20261206": 1
+    "BTC-20261206": 2
   },
   "last_run": {
-    "run_time": "2026-12-06T18:50:52.271525+00:00",
+    "run_time": "2026-12-06T18:55:39.745681+00:00",
     "test_mode": false,
-    "stories": 127,
-    "off_topic": 58,
+    "stories": 125,
+    "off_topic": 56,
     "repeats": 69,
     "new_events": 0,
     "joined": 0,
