@@ -68737,8 +68737,8 @@
           "verdict": "right"
         },
         "checks": {
-          "done": 6,
-          "right": 5,
+          "done": 7,
+          "right": 6,
           "wrong": 0,
           "total": 9
         },
@@ -68804,6 +68804,12 @@
           "price": 44227.64,
           "move": -14.93,
           "time": "2026-12-06T04:19:23+00:00",
+          "verdict": "right"
+        },
+        "h84": {
+          "price": 47576.66,
+          "move": -8.49,
+          "time": "2026-12-07T16:19:23+00:00",
           "verdict": "right"
         }
       },
@@ -78066,6 +78072,234 @@
         "first_sent_at": "2026-12-07T16:26:14.149710+00:00",
         "sent_state": "rejected"
       }
+    },
+    {
+      "id": "BTC-20261207-06",
+      "asset": "Bitcoin",
+      "factor": "B2",
+      "factor_name": "Exchange collapses and hacks",
+      "title": "MSTFinance exploit drains PancakeSwap MST/USDT pool, leaving only 4,176 stablecoins",
+      "state": "rejected",
+      "state_reason": "Decision agent: The exploit is a new event but has low relevance to Bitcoin and no price impact, so no alert is needed.",
+      "proof": "social",
+      "proof_reason": "approved social media account: Whale Alert (Telegram) (from social media)",
+      "first_seen": "2026-12-07T16:31:11.527357+00:00",
+      "earliest_report": "2026-12-07T16:29:55+00:00",
+      "last_updated": "2026-12-07T16:31:11.527357+00:00",
+      "words": [
+        "drain",
+        "hack",
+        "leav",
+        "mst",
+        "mstfinance",
+        "only",
+        "pancakeswap",
+        "pool",
+        "stablecoin",
+        "usdt"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Whale Alert (Telegram)",
+          "kind": "social",
+          "site": "whale_alert_io",
+          "title": "MSTFinance exploit drains PancakeSwap MST/USDT pool, leaving only 4,176 stablecoins",
+          "link": "https://t.me/whale_alert_io/106082",
+          "published": "2026-12-07T16:29:55+00:00",
+          "found_at": "2026-12-07T16:31:11.527357+00:00",
+          "summary": "MSTFinance exploit drains PancakeSwap MST/USDT pool, leaving only 4,176 stablecoins",
+          "factor": "B2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-07T16:31:11.527357+00:00",
+          "note": "new event, first report by Whale Alert (Telegram)"
+        },
+        {
+          "time": "2026-12-07T16:31:11.527357+00:00",
+          "note": "new -> confirmed: approved social media account: Whale Alert (Telegram) (from social media) - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-07T16:31:11.527357+00:00",
+          "note": "confirmed -> rejected: The exploit is a new event but has low relevance to Bitcoin and no price impact, so no alert is needed."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-07",
+        "date_evidence": "Report published 2026-12-07 16:29 UTC",
+        "send_alert": false,
+        "impact": "low",
+        "possible_effect": "risk of market anxiety",
+        "expected_direction": "down",
+        "direction_reason": "hacks usually push prices lower",
+        "alert_title": "DeFi exploit reported",
+        "alert_message": "A MSTFinance exploit drained a PancakeSwap pool, leaving few stablecoins. The hack is unrelated to Bitcoin but could cause slight market unease.",
+        "why_it_matters": [
+          "Bitcoin price unchanged so far",
+          "Event affects a token pool, not a Bitcoin exchange"
+        ],
+        "reason": "The exploit is a new event but has low relevance to Bitcoin and no price impact, so no alert is needed.",
+        "time": "2026-12-07T16:31:11.527357+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b"
+      },
+      "outcome": {
+        "start_price": 47576.66,
+        "start_time": "2026-12-07T16:00:10+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.0,
+        "now": {
+          "move": 0.0,
+          "time": "2026-12-07T16:00:10+00:00",
+          "hours": -0.5,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 4 hours window (biggest move so far +0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 47576.66,
+          "start_time": "2026-12-07T16:31:11.527357+00:00",
+          "threshold": 1.67,
+          "window_hours": 4,
+          "peak": 0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 4 hours window (biggest move so far +0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "up",
+        "by": "AI + past events",
+        "reason": "Similar small\u2011scale exploits (e.g., the ACryptoS hack) only moved Bitcoin up about 0.1% in one day, while larger exchange hacks caused drops of 2\u20113%.",
+        "similar": [
+          {
+            "id": "START-20190507-B",
+            "date": "2019-05-07",
+            "title": "Binance hacked, 7,000 bitcoin stolen",
+            "d1": 1.44,
+            "d7": 39.11,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.88
+          },
+          {
+            "id": "START-20250221-B",
+            "date": "2025-02-21",
+            "title": "Crypto exchange Bybit hacked for $1.5bn",
+            "d1": -2.25,
+            "d7": -14.2,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.68
+          },
+          {
+            "id": "BTC-20261109-02",
+            "date": "2026-11-09",
+            "title": "\ud83d\udcc9 \ud83d\udcc9 \ud83d\udcc9 ACryptoS exploit drains about $665,429 from 77 vaults across five chains, deposits halted but withdrawals remain open Read Analysis",
+            "d1": 0.13,
+            "d7": -13.34,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.65
+          },
+          {
+            "id": "BTC-20261119-04",
+            "date": "2026-11-19",
+            "title": "North Korean hackers used Sky's stablecoin system, putting billions at freeze risk",
+            "d1": -2.58,
+            "d7": -4.82,
+            "peak_hours": 42.5,
+            "source": "MINT",
+            "score": 0.65
+          },
+          {
+            "id": "BTC-20261124-03",
+            "date": "2026-11-24",
+            "title": "Behind Binance Hack, a Reckoning Over Who Controls Crypto",
+            "d1": -2.97,
+            "d7": 1.23,
+            "peak_hours": 25.0,
+            "source": "MINT",
+            "score": 0.63
+          }
+        ],
+        "votes": {
+          "up": 1.53,
+          "down": 4.07
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-07T16:31:29.606340+00:00",
+          "low": 0.47,
+          "mid": 0.78,
+          "high": 1.1,
+          "window_hours": 4,
+          "probability": 0.48,
+          "agree": 2,
+          "similar": 5,
+          "basis": "2 of 5 similar past events moved this way (typical move 0.8%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 4.09,
+          "threshold": 1.67,
+          "floor": 1.67,
+          "lenses": {
+            "volume": 1,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "volume": "busy: 1.3x a normal day, price +2.3% - real buying",
+            "buy_sell": "48% of waiting orders near the price are buy orders; 42% of volume in rising hours"
+          },
+          "lens_notes": [
+            "agrees: volume",
+            "disagrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.43,
+            "volume": 0.75,
+            "buy_sell": 0.25
+          },
+          "rule_votes": {
+            "up": 1.53,
+            "down": 4.07
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "A hack on MSTFinance drained most of the PancakeSwap MST/USDT pool, leaving only a few thousand stablecoins, which could spook some investors.",
+        "what_past_events_show": "Similar small\u2011scale exploits (e.g., the ACryptoS hack) only moved Bitcoin up about 0.1% in one day, while larger exchange hacks caused drops of 2\u20113%.",
+        "direction": "up",
+        "why": [
+          "The hack affected a relatively small DeFi pool, not a major exchange.",
+          "Past tiny exploits have produced little or slightly positive moves."
+        ],
+        "watch_next": "If MSTFinance or PancakeSwap say users will be fully reimbursed, the impact could shrink further; a broader fallout or loss of confidence would make it bigger.",
+        "confidence": "low",
+        "confidence_reason": "only 2 of 5 similar past events moved this way",
+        "time": "2026-12-07T16:31:11.527357+00:00"
+      },
+      "telegram": {
+        "first_sent_at": "2026-12-07T16:31:30.349451+00:00",
+        "sent_state": "rejected"
+      }
     }
   ],
   "counter": {
@@ -78131,15 +78365,15 @@
     "BTC-20261205": 5,
     "GOLD-20261206": 1,
     "BTC-20261206": 2,
-    "BTC-20261207": 5,
+    "BTC-20261207": 6,
     "GOLD-20261207": 8
   },
   "last_run": {
-    "run_time": "2026-12-07T16:25:55.961888+00:00",
+    "run_time": "2026-12-07T16:31:11.527357+00:00",
     "test_mode": false,
-    "stories": 128,
-    "off_topic": 60,
-    "repeats": 67,
+    "stories": 123,
+    "off_topic": 57,
+    "repeats": 65,
     "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
@@ -78161,7 +78395,8 @@
           "Alert: Bitcoin jumps 2% after steepest weekly slide since Three Arrows' collapse",
           "Alert: Binance's chief regulator says it is reviewing exchange's governance and outsourcing after hack",
           "Alert: Abu Dhabi regulator scrutinizes Binance governance and wallet controls after $6.34B crypto theft",
-          "Interest in Bitcoin jumped (1.86x last week's Wikipedia views)"
+          "Being checked: MSTFinance exploit drains PancakeSwap MST/USDT pool, leaving only 4,176 stablecoins (approved social media account: Whale Alert (Telegram) (from social media))",
+          "Interest in Bitcoin jumped (1.75x last week's Wikipedia views)"
         ]
       },
       "Gold": {
@@ -78176,8 +78411,7 @@
           "Alert: Gold Falls as Investors Assess Outlook for U.S. Monetary Policy",
           "Alert: Gold falls as firm dollar shifts focus to Fed meeting",
           "Alert: Gold Above $3,800 an Ounce Ahead of Fed Meeting",
-          "Alert: Gold steadies after touching two-week high, Fed meeting in spotlight",
-          "Being checked: Be suspicious of unexpected emails claiming to be from the Federal Reserve. Scammers send fake fraud alerts and use scare tactics to steal your financial inform (approved social media account: Federal Reserve (Bluesky) (from social media))"
+          "Alert: Gold steadies after touching two-week high, Fed meeting in spotlight"
         ]
       }
     }
