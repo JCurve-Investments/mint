@@ -69054,9 +69054,9 @@
           "verdict": "wrong"
         },
         "checks": {
-          "done": 6,
+          "done": 7,
           "right": 2,
-          "wrong": 4,
+          "wrong": 5,
           "total": 9
         },
         "final": false,
@@ -69115,6 +69115,12 @@
           "price": 3752.68,
           "move": 2.2,
           "time": "2026-12-06T03:56:05+00:00",
+          "verdict": "wrong"
+        },
+        "h84": {
+          "price": 3733.19,
+          "move": 1.67,
+          "time": "2026-12-07T15:56:05+00:00",
           "verdict": "wrong"
         }
       },
@@ -77390,6 +77396,250 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-07T11:46:10.680855+00:00"
       }
+    },
+    {
+      "id": "BTC-20261207-04",
+      "asset": "Bitcoin",
+      "factor": "B2",
+      "factor_name": "Exchange collapses and hacks",
+      "title": "Binance's chief regulator says it is reviewing exchange's governance and outsourcing after hack",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Reuters",
+      "first_seen": "2026-12-07T16:10:49.826072+00:00",
+      "earliest_report": "2026-12-07T14:56:53+00:00",
+      "last_updated": "2026-12-07T16:10:49.826072+00:00",
+      "words": [
+        "binance",
+        "chief",
+        "exchange",
+        "governance",
+        "hack",
+        "outsourc",
+        "regulator",
+        "review",
+        "says"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Reuters",
+          "kind": "news",
+          "site": "reuters.com",
+          "title": "Binance's chief regulator says it is reviewing exchange's governance and outsourcing after hack",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeEhrNEw2M1FIa0RVNzV6dkRMT2pOa0Z5Um9FOE16V3VmeE1NUUFybzFmTjdvdG1QZUdHeWtYcDZ5Ym1PNFFTbFJuUk9RUEZKa2tpQWNEWjBtNlNIRlZFa2tRQnhYOUtEbW5TYXFmbzhvQXpqZjlORC1XRnVVT0NkQTNZUXZmZ1pxVmRpLU1ucUY5R1h2NjYwQk93YWFUMjVvMzI3SExLMHotQVBWcjFGRUhGNkY3MHhZVWMtTEk1OEVtT1hKZlg1U3R5QQ?oc=5",
+          "published": "2026-12-07T14:56:53+00:00",
+          "found_at": "2026-12-07T16:10:49.826072+00:00",
+          "summary": "",
+          "factor": "B2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-07T16:10:49.826072+00:00",
+          "note": "new event, first report by Reuters"
+        },
+        {
+          "time": "2026-12-07T16:10:49.826072+00:00",
+          "note": "new -> confirmed: reliable source: Reuters - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-07T16:10:49.826072+00:00",
+          "note": "confirmed -> alerted: The hack is a new event and historically leads to price drops, so we alert despite the recent price rise."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-07",
+        "date_evidence": "The Reuters article published on 2026-12-07 reports the hack.",
+        "send_alert": true,
+        "impact": "high",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Exchange hacks have historically pushed Bitcoin lower.",
+        "alert_title": "Binance hack triggers regulator review",
+        "alert_message": "A hack at Binance led its regulator to review the exchange\u2019s governance and outsourcing. Such events have historically pressured Bitcoin\u2019s price, even though it rose 2.3% before we noticed.",
+        "why_it_matters": [
+          "Security concerns may hurt confidence",
+          "Regulatory scrutiny could affect market stability"
+        ],
+        "reason": "The hack is a new event and historically leads to price drops, so we alert despite the recent price rise.",
+        "time": "2026-12-07T16:10:49.826072+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Bitcoin\nBinance hack triggers regulator review\n\nA hack at Binance led its regulator to review the exchange\u2019s governance and outsourcing. Such events have historically pressured Bitcoin\u2019s price, even though it rose 2.3% before we noticed.\n\nMINT's prediction: Bitcoin DOWN - Recent hacks, especially at Binance, have pushed Bitcoin down one day, with drops ranging from about -0.8% to -16.8%.\n\nBitcoin had already moved +2.3% since the first report.\nSources: Reuters\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 07 Dec 16:10 UTC",
+        "telegram_sent_at": "2026-12-07T16:10:49.826072+00:00"
+      },
+      "outcome": {
+        "start_price": 46508.65,
+        "start_time": "2026-12-07T15:00:00+00:00",
+        "moved_before_mint": 2.3,
+        "delay_hours": 1.2,
+        "h1": {
+          "price": 47576.66,
+          "move": 2.3,
+          "time": "2026-12-07T15:56:53+00:00",
+          "verdict": "wrong"
+        },
+        "now": {
+          "move": 2.3,
+          "time": "2026-12-07T16:00:10+00:00",
+          "hours": 1.1,
+          "verdict": "wrong"
+        },
+        "checks": {
+          "done": 1,
+          "right": 0,
+          "wrong": 1,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 30 hours window (biggest move so far -0.0%)",
+        "impact": {
+          "peak": 0.0,
+          "peak_hours": 0.1,
+          "faded_hours": 1.1,
+          "against": 2.3,
+          "against_hours": 1.1,
+          "until_hours": 1.1,
+          "text": "Never moved the predicted way. It rose up to 2.3% (after 1 h)."
+        },
+        "result": {
+          "start_price": 47576.66,
+          "start_time": "2026-12-07T16:10:49.826072+00:00",
+          "threshold": 1.67,
+          "window_hours": 30.1,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 30 hours window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "Recent hacks, especially at Binance, have pushed Bitcoin down one day, with drops ranging from about -0.8% to -16.8%.",
+        "similar": [
+          {
+            "id": "START-20250221-B",
+            "date": "2025-02-21",
+            "title": "Crypto exchange Bybit hacked for $1.5bn",
+            "d1": -2.25,
+            "d7": -14.2,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.92
+          },
+          {
+            "id": "BTC-20261124-03",
+            "date": "2026-11-24",
+            "title": "Behind Binance Hack, a Reckoning Over Who Controls Crypto",
+            "d1": -2.97,
+            "d7": 1.23,
+            "peak_hours": 25.0,
+            "source": "MINT",
+            "score": 0.81
+          },
+          {
+            "id": "BTC-20261120-02",
+            "date": "2026-11-20",
+            "title": "DOJ Says It Helped Freeze Nearly Half of More Than $6 Billion Stolen in North Korea\u2019s Binance Hack",
+            "d1": -9.77,
+            "d7": -0.13,
+            "peak_hours": 23.7,
+            "source": "MINT",
+            "score": 0.78
+          },
+          {
+            "id": "BTC-20261111-02",
+            "date": "2026-11-11",
+            "title": "Binance hack reveals crypto's uphill battle against hackers",
+            "d1": -0.76,
+            "d7": -13.12,
+            "peak_hours": 86.6,
+            "source": "MINT",
+            "score": 0.77
+          },
+          {
+            "id": "BTC-20261204-01",
+            "date": "2026-12-04",
+            "title": "11,997 $ETH (19,232,770 USD) of stolen funds transferred from Binance Hack 2026 to Binance Hack 2026 Details",
+            "d1": -16.79,
+            "d7": null,
+            "peak_hours": 35.3,
+            "source": "MINT",
+            "score": 0.74
+          }
+        ],
+        "votes": {
+          "up": 0,
+          "down": 6.23
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-07T16:11:04.144503+00:00",
+          "low": -1.5,
+          "mid": -2.97,
+          "high": -8.18,
+          "window_hours": 30.1,
+          "probability": 0.62,
+          "agree": 5,
+          "similar": 5,
+          "basis": "5 of 5 similar past events moved this way (typical move 3.0%)",
+          "window_basis": "similar past moves peaked after about 30 hours",
+          "sigma": 4.09,
+          "threshold": 1.67,
+          "floor": 1.67,
+          "lenses": {
+            "volume": 1,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "volume": "busy: 1.3x a normal day, price +2.3% - real buying",
+            "buy_sell": "52% of waiting orders near the price are buy orders; 42% of volume in rising hours"
+          },
+          "lens_notes": [
+            "disagrees: volume",
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.86,
+            "volume": 0.25,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 0,
+            "down": 6.23
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Binance\u2019s chief regulator said the exchange is reviewing its governance and outsourcing after a hack, raising concerns about security and trust.",
+        "what_past_events_show": "Recent hacks, especially at Binance, have pushed Bitcoin down one day, with drops ranging from about -0.8% to -16.8%.",
+        "direction": "down",
+        "why": [
+          "A hack at a major exchange scares investors and can trigger selling.",
+          "Uncertainty about governance and fund safety can spread fear to other platforms."
+        ],
+        "watch_next": "If Binance quickly confirms that user funds are safe or recovers the stolen assets, the impact could be less severe.",
+        "confidence": "high",
+        "confidence_reason": "5 of 5 similar past events moved this way",
+        "time": "2026-12-07T16:10:49.826072+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-07T16:11:07.805480+00:00"
+      }
     }
   ],
   "counter": {
@@ -77455,27 +77705,27 @@
     "BTC-20261205": 5,
     "GOLD-20261206": 1,
     "BTC-20261206": 2,
-    "BTC-20261207": 3,
+    "BTC-20261207": 4,
     "GOLD-20261207": 7
   },
   "last_run": {
-    "run_time": "2026-12-07T16:05:40.261818+00:00",
+    "run_time": "2026-12-07T16:10:49.826072+00:00",
     "test_mode": false,
-    "stories": 123,
-    "off_topic": 56,
-    "repeats": 67,
-    "new_events": 0,
+    "stories": 126,
+    "off_topic": 59,
+    "repeats": 66,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -77483,6 +77733,7 @@
           "Alert: Peak fear: Bitcoin VIX surged way past its peak during the FTX collapse this week",
           "Alert: JUST IN: \ud83c\uddfa\ud83c\uddf8 Rep. Thomas Massie says the NSA is trying to restrict AI cryptography research due to government backdoors in encryption and operating systems. @Wat",
           "Alert: Bitcoin jumps 2% after steepest weekly slide since Three Arrows' collapse",
+          "Being checked: Binance's chief regulator says it is reviewing exchange's governance and outsourcing after hack (reliable source: Reuters)",
           "Interest in Bitcoin jumped (1.86x last week's Wikipedia views)"
         ]
       },
@@ -77509,7 +77760,8 @@
       "reasons": [
         "Alert: Peak fear: Bitcoin VIX surged way past its peak during the FTX collapse this week",
         "Alert: JUST IN: \ud83c\uddfa\ud83c\uddf8 Rep. Thomas Massie says the NSA is trying to restrict AI cryptography research due to government backdoors in encryption and operating systems. @Wat",
-        "Alert: Bitcoin jumps 2% after steepest weekly slide since Three Arrows' collapse"
+        "Alert: Bitcoin jumps 2% after steepest weekly slide since Three Arrows' collapse",
+        "Alert: Binance's chief regulator says it is reviewing exchange's governance and outsourcing after hack"
       ]
     },
     "Gold": {
