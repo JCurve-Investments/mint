@@ -80409,6 +80409,204 @@
         "first_sent_at": "2026-12-08T02:05:57.962345+00:00",
         "sent_state": "context"
       }
+    },
+    {
+      "id": "GOLD-20261208-01",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Gold holds steady as markets await Fed decision",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Reuters",
+      "first_seen": "2026-12-08T03:20:48.775318+00:00",
+      "earliest_report": "2026-12-08T02:12:46+00:00",
+      "last_updated": "2026-12-08T03:20:48.775318+00:00",
+      "words": [
+        "await",
+        "decision",
+        "fed",
+        "gold",
+        "holds",
+        "market",
+        "steady"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Reuters",
+          "kind": "news",
+          "site": "reuters.com",
+          "title": "Gold holds steady as markets await Fed decision",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXoyVDMweDgyOVNVUzNvV3dlVDRFMFBIb2w1ZEZveWw3eTdidzBrSWJubHBtQWNZZVRaOFdhTEZ6M2k0al9DZWxQUkpRd09VMF9RZWZuVDk1M004Z3QyZnlaX1lhZ1ZMMk1DMGpMOFRmRXljLXNUTWx6WlpjcVQ5RjRzbjk3U0tFbHdvX0tnbWlmMW1DRGVJ?oc=5",
+          "published": "2026-12-08T02:12:46+00:00",
+          "found_at": "2026-12-08T03:20:48.775318+00:00",
+          "summary": "",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-08T03:20:48.775318+00:00",
+          "note": "new event, first report by Reuters"
+        },
+        {
+          "time": "2026-12-08T03:20:48.775318+00:00",
+          "note": "new -> confirmed: reliable source: Reuters - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-08T03:20:48.775318+00:00",
+          "note": "confirmed -> alerted: The upcoming Fed decision is a new event that can affect gold, so we alert."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-08",
+        "date_evidence": "Article published 2026-12-08 02:12 says markets await Fed decision",
+        "send_alert": true,
+        "impact": "high",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Higher rates usually push gold lower",
+        "alert_title": "Fed decision could hit gold",
+        "alert_message": "Markets await the Fed's rate decision; if rates rise, gold may fall.",
+        "why_it_matters": [
+          "Fed moves rates",
+          "Rates affect gold price"
+        ],
+        "reason": "The upcoming Fed decision is a new event that can affect gold, so we alert.",
+        "time": "2026-12-08T03:20:48.775318+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nFed decision could hit gold\n\nMarkets await the Fed's rate decision; if rates rise, gold may fall.\n\nMINT's prediction: Gold DOWN - In similar moments, one day later gold fell about 2.4% after a Fed\u2011related comment, while another time it rose only 0.2%, showing mixed reactions.\n\nGold had already moved -0.0% since the first report.\nSources: Reuters\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 08 Dec 03:20 UTC",
+        "telegram_sent_at": "2026-12-08T03:20:48.775318+00:00"
+      },
+      "outcome": {
+        "start_price": 3760.97,
+        "start_time": "2026-12-08T02:00:00+00:00",
+        "moved_before_mint": -0.03,
+        "delay_hours": 1.1,
+        "now": {
+          "move": -0.03,
+          "time": "2026-12-08T02:30:10+00:00",
+          "hours": 0.3,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 2.2 days window (biggest move so far -0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 3760.02,
+          "start_time": "2026-12-08T03:20:48.775318+00:00",
+          "threshold": 1.16,
+          "window_hours": 54.0,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 2.2 days window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "In similar moments, one day later gold fell about 2.4% after a Fed\u2011related comment, while another time it rose only 0.2%, showing mixed reactions.",
+        "similar": [
+          {
+            "id": "GOLD-20261111-02",
+            "date": "2026-11-11",
+            "title": "Gold Holds Loss Near $4,000 on Hot US Inflation, Fed Remarks",
+            "d1": -2.37,
+            "d7": -6.99,
+            "peak_hours": 167.7,
+            "source": "MINT",
+            "score": 0.58
+          },
+          {
+            "id": "GOLD-20261106-07",
+            "date": "2026-11-06",
+            "title": "Democrats' midterm sweep gives gold a boost, but the Federal Reserve still holds the cards",
+            "d1": 0.17,
+            "d7": -4.44,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.52
+          }
+        ],
+        "votes": {
+          "up": 0.52,
+          "down": 0.58
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-08T03:21:05.045976+00:00",
+          "low": -1.42,
+          "mid": -2.33,
+          "high": -3.1,
+          "window_hours": 54.0,
+          "probability": 0.58,
+          "agree": 1,
+          "similar": 2,
+          "basis": "1 of 2 similar past events moved this way (typical move 2.4%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.55,
+          "threshold": 1.16,
+          "floor": 0.63,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "volume": "quiet: 0.6x a normal day (moves are less reliable)",
+            "buy_sell": "40% of futures volume in rising hours (24 h); big speculators cut 6,111 contracts of bets on a rise (week to 2026-12-01)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.5,
+            "volume": 0.5,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 0.52,
+            "down": 0.58
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold is staying flat while investors wait for the Fed's next decision, and the outcome could shift its price.",
+        "what_past_events_show": "In similar moments, one day later gold fell about 2.4% after a Fed\u2011related comment, while another time it rose only 0.2%, showing mixed reactions.",
+        "direction": "down",
+        "why": [
+          "No surprise yet, so markets likely keep expectations of high rates, which hurts gold.",
+          "Historically, anticipation of a hawkish stance pushes gold lower."
+        ],
+        "watch_next": "A surprise rate cut or dovish guidance from the Fed would make gold rise, while a hawkish surprise would push it further down.",
+        "confidence": "low",
+        "confidence_reason": "only 1 of 2 similar past events moved this way",
+        "time": "2026-12-08T03:20:48.775318+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-08T03:21:09.012096+00:00"
+      }
     }
   ],
   "counter": {
@@ -80476,26 +80674,27 @@
     "BTC-20261206": 2,
     "BTC-20261207": 9,
     "GOLD-20261207": 49,
-    "BTC-20261208": 1
+    "BTC-20261208": 1,
+    "GOLD-20261208": 1
   },
   "last_run": {
-    "run_time": "2026-12-08T03:15:47.546996+00:00",
+    "run_time": "2026-12-08T03:20:48.775318+00:00",
     "test_mode": false,
-    "stories": 133,
-    "off_topic": 58,
+    "stories": 132,
+    "off_topic": 56,
     "repeats": 75,
-    "new_events": 0,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -80506,7 +80705,7 @@
           "Alert: Nestl\u00e9 Probes Breach as Hackers Demand $80 Million in Bitcoin or Monero",
           "Alert: Bitcoin volatility surpasses FTX collapse turmoil",
           "Alert: Bitcoin OG Who Called Craig Wright a Fraud Moves $714 Million as Dormant BTC Awakens",
-          "Interest in Bitcoin jumped (2.17x last week's Wikipedia views)"
+          "Interest in Bitcoin jumped (1.89x last week's Wikipedia views)"
         ]
       },
       "Gold": {
@@ -80520,6 +80719,7 @@
           "Alert: Gold steadies after touching two-week high, Fed meeting in spotlight",
           "Alert: Gold and silver prices could rally despite a Fed hike if markets see the end in sight \u2013 Heraeus",
           "Alert: Gold Steadies as Focus Turns to Federal Reserve\u2019s Rate-Hike Path",
+          "Being checked: Gold holds steady as markets await Fed decision (reliable source: Reuters)",
           "Tomorrow: Fed interest-rate decision. Gold may move."
         ]
       }
@@ -80547,7 +80747,8 @@
         "Alert: Gold Above $3,800 an Ounce Ahead of Fed Meeting",
         "Alert: Gold steadies after touching two-week high, Fed meeting in spotlight",
         "Alert: Gold and silver prices could rally despite a Fed hike if markets see the end in sight \u2013 Heraeus",
-        "Alert: Gold Steadies as Focus Turns to Federal Reserve\u2019s Rate-Hike Path"
+        "Alert: Gold Steadies as Focus Turns to Federal Reserve\u2019s Rate-Hike Path",
+        "Alert: Gold holds steady as markets await Fed decision"
       ]
     }
   },
