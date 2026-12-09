@@ -1,0 +1,2117 @@
+{
+ "assumptions": [
+  "Decisions use the book at decision time; fills use a NEW book fetched after the simulated execution delay.",
+  "Market orders only; filled by walking that execution-time order book.",
+  "An extra slippage allowance is added to every fill (queue position, hidden liquidity, own impact).",
+  "Orders larger than the visible book depth are rejected (no partial fills).",
+  "Stops and targets rest on the exchange and are checked on 1-minute trade candles after the entry candle.",
+  "If one candle hits both stop and target, the stop is assumed to fill first.",
+  "Gaps through a stop fill at the candle open (worse than the stop).",
+  "Time exits are executed at the first run after the window ends (decision, delay, then the live book).",
+  "Funding accrues continuously, pro rata for partial periods, settles each period end or on close, and stops at the exit time.",
+  "Funding rates are Kraken's real historical rates; the current period uses the live ticker rate.",
+  "Fees: a published Kraken Futures fee tier (config), because Kraken's fee-schedule API is deprecated.",
+  "No leverage: open positions can never exceed the portfolio's equity.",
+  "Historical order books are not available, so stop/target fills use candle prices plus the slippage allowance."
+ ],
+ "config": {
+  "controls": {
+   "random_entry_runs": 25,
+   "random_selector_runs": 25,
+   "seed": 20261209
+  },
+  "eligibility": {
+   "max_signal_age_minutes": 30,
+   "min_probability": 0.55,
+   "states": [
+    "alerted"
+   ]
+  },
+  "execution": {
+   "delay_seconds": 2.0,
+   "extra_slippage_bps": 3.0,
+   "max_book_levels": 200
+  },
+  "exits": {
+   "min_stop_to_target": 1.0,
+   "stop_vol_multiple": 1.0
+  },
+  "instruments": {
+   "Bitcoin": "PF_XBTUSD",
+   "Gold": "PF_PAXGUSD"
+  },
+  "risk": {
+   "cost_hurdle_multiple": 3.0,
+   "daily_loss_stop": 0.03,
+   "max_gross_exposure": 1.0,
+   "max_open_positions": 2,
+   "max_position_fraction": 0.5,
+   "risk_per_trade": 0.01
+  },
+  "selector": {
+   "against_reaction_ratio": -0.5,
+   "fade_reaction_ratio": 1.5,
+   "ride_min_probability": 0.65,
+   "ride_min_probability_single_source": 0.7,
+   "ride_min_trend_score": -0.5,
+   "strong_trend_against": -1.0
+  },
+  "start_capital": 10000,
+  "strategies": {
+   "confirm": {
+    "confirm_fraction": 0.25,
+    "max_wait_fraction": 0.34
+   },
+   "fade": {
+    "max_wait_fraction": 0.34,
+    "overreaction_multiple": 1.5,
+    "target_fraction": 0.5
+   }
+  }
+ },
+ "control_bands": {
+  "E": [
+   [
+    "2026-12-09",
+    10000.0,
+    10000.0,
+    10000.0
+   ]
+  ],
+  "F": [
+   [
+    "2026-12-09",
+    10000.0,
+    10000.0,
+    10000.0
+   ]
+  ]
+ },
+ "data_source": {
+  "fees": "published Kraken Futures fee tier from config (the API fee-schedule endpoints are deprecated)",
+  "funding": "accrued continuously from real funding rates, settled at each period end or on close; interval measured from the rate timestamps",
+  "venue": "Kraken Futures public API (futures.kraken.com)",
+  "why": "reachable from MINT's US-based GitHub servers; Binance futures data is blocked there (HTTP 451)"
+ },
+ "decisions": [
+  {
+   "action": "open",
+   "asset": "Bitcoin",
+   "chosen": null,
+   "event_id": null,
+   "portfolio": "G",
+   "probability": null,
+   "reason": "buy and hold benchmark",
+   "selector_reason": null,
+   "stage": "benchmark",
+   "strategy": "buy_hold",
+   "time": "2026-12-09T10:36:41.209857+00:00"
+  },
+  {
+   "action": "open",
+   "asset": "Gold",
+   "chosen": null,
+   "event_id": null,
+   "portfolio": "G",
+   "probability": null,
+   "reason": "buy and hold benchmark",
+   "selector_reason": null,
+   "stage": "benchmark",
+   "strategy": "buy_hold",
+   "time": "2026-12-09T10:36:41.209857+00:00"
+  }
+ ],
+ "equity_curves": {
+  "A": [
+   [
+    "2026-12-09",
+    10000.0
+   ]
+  ],
+  "B": [
+   [
+    "2026-12-09",
+    10000.0
+   ]
+  ],
+  "C": [
+   [
+    "2026-12-09",
+    10000.0
+   ]
+  ],
+  "D": [
+   [
+    "2026-12-09",
+    10000.0
+   ]
+  ],
+  "G": [
+   [
+    "2026-12-09",
+    9990.1521
+   ]
+  ]
+ },
+ "evaluation": {
+  "checkpoint": {
+   "closed_trades": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0
+   },
+   "independent_episodes": 0,
+   "note": "An initial checkpoint, not proof of an edge. A result only counts if its 95% range excludes zero AND it holds in more than one market regime.",
+   "reached": false,
+   "target_trades": 100,
+   "target_weeks": 8,
+   "weeks_elapsed": 0.0
+  },
+  "controls": {
+   "random_entry": {
+    "median": 10000.0,
+    "p5": 10000.0,
+    "p95": 10000.0,
+    "runs": 25
+   },
+   "random_selector": {
+    "median": 10000.0,
+    "p5": 10000.0,
+    "p95": 10000.0,
+    "runs": 25
+   }
+  },
+  "cost_sensitivity": {
+   "A": [
+    {
+     "net_pnl": 0.0,
+     "scenario": "as simulated"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "fees x1.5"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "fees x2"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "+5 bps slippage per side"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "+10 bps slippage per side"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "funding x2"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "all worse (fees x2, +10 bps, funding x2)"
+    }
+   ],
+   "B": [
+    {
+     "net_pnl": 0.0,
+     "scenario": "as simulated"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "fees x1.5"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "fees x2"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "+5 bps slippage per side"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "+10 bps slippage per side"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "funding x2"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "all worse (fees x2, +10 bps, funding x2)"
+    }
+   ],
+   "C": [
+    {
+     "net_pnl": 0.0,
+     "scenario": "as simulated"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "fees x1.5"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "fees x2"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "+5 bps slippage per side"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "+10 bps slippage per side"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "funding x2"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "all worse (fees x2, +10 bps, funding x2)"
+    }
+   ],
+   "D": [
+    {
+     "net_pnl": 0.0,
+     "scenario": "as simulated"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "fees x1.5"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "fees x2"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "+5 bps slippage per side"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "+10 bps slippage per side"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "funding x2"
+    },
+    {
+     "net_pnl": 0.0,
+     "scenario": "all worse (fees x2, +10 bps, funding x2)"
+    }
+   ]
+  },
+  "metrics": {
+   "A": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "A",
+    "kind": "strategy",
+    "max_drawdown_pct": 0.0,
+    "name": "Ride the news",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "B": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "B",
+    "kind": "strategy",
+    "max_drawdown_pct": 0.0,
+    "name": "Wait for confirmation",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "C": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "C",
+    "kind": "strategy",
+    "max_drawdown_pct": 0.0,
+    "name": "Fade the overreaction",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "D": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "D",
+    "kind": "adaptive",
+    "max_drawdown_pct": 0.0,
+    "name": "Adaptive (MINT selects)",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E01": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E01",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #1",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E02": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E02",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #2",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E03": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E03",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #3",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E04": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E04",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #4",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E05": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E05",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #5",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E06": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E06",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #6",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E07": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E07",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #7",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E08": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E08",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #8",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E09": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E09",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #9",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E10": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E10",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #10",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E11": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E11",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #11",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E12": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E12",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #12",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E13": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E13",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #13",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E14": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E14",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #14",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E15": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E15",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #15",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E16": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E16",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #16",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E17": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E17",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #17",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E18": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E18",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #18",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E19": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E19",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #19",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E20": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E20",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #20",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E21": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E21",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #21",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E22": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E22",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #22",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E23": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E23",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #23",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E24": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E24",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #24",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "E25": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "E25",
+    "kind": "random_selector",
+    "max_drawdown_pct": 0.0,
+    "name": "Random selector #25",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F01": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F01",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #1",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F02": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F02",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #2",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F03": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F03",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #3",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F04": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F04",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #4",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F05": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F05",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #5",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F06": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F06",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #6",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F07": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F07",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #7",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F08": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F08",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #8",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F09": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F09",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #9",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F10": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F10",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #10",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F11": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F11",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #11",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F12": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F12",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #12",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F13": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F13",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #13",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F14": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F14",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #14",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F15": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F15",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #15",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F16": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F16",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #16",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F17": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F17",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #17",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F18": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F18",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #18",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F19": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F19",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #19",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F20": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F20",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #20",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F21": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F21",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #21",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F22": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F22",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #22",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F23": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F23",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #23",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F24": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F24",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #24",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "F25": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 10000.0,
+    "fees": 0,
+    "funding": 0,
+    "gross_pnl": 0,
+    "id": "F25",
+    "kind": "random_entry",
+    "max_drawdown_pct": 0.0,
+    "name": "Random entry #25",
+    "net_pnl_closed": 0,
+    "open_positions": 0,
+    "profit_factor": null,
+    "return_pct": 0.0,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 0,
+    "win_rate": null
+   },
+   "G": {
+    "avg_loss": null,
+    "avg_win": null,
+    "closed_trades": 0,
+    "costs_share_of_gross": null,
+    "equity": 9990.15,
+    "fees": 4.98,
+    "funding": 0.0,
+    "gross_pnl": 0,
+    "id": "G",
+    "kind": "buy_hold",
+    "max_drawdown_pct": 0.098,
+    "name": "Buy and hold (50/50)",
+    "net_pnl_closed": 0,
+    "open_positions": 2,
+    "profit_factor": null,
+    "return_pct": -0.098,
+    "sharpe_daily_annualised": null,
+    "slippage_cost": 4.87,
+    "win_rate": null
+   }
+  },
+  "q1_signal_value": {
+   "A": {
+    "closed_trades": 0,
+    "equity": 10000.0,
+    "rank_vs_random_entry_pct": 50.0,
+    "vs_random_entry": {
+     "ci95": null,
+     "clusters": 0,
+     "diff_total": 0
+    }
+   },
+   "B": {
+    "closed_trades": 0,
+    "equity": 10000.0,
+    "rank_vs_random_entry_pct": 50.0,
+    "vs_random_entry": {
+     "ci95": null,
+     "clusters": 0,
+     "diff_total": 0
+    }
+   },
+   "C": {
+    "closed_trades": 0,
+    "equity": 10000.0,
+    "rank_vs_random_entry_pct": 50.0,
+    "vs_random_entry": {
+     "ci95": null,
+     "clusters": 0,
+     "diff_total": 0
+    }
+   },
+   "D": {
+    "closed_trades": 0,
+    "equity": 10000.0,
+    "rank_vs_random_entry_pct": 50.0,
+    "vs_random_entry": {
+     "ci95": null,
+     "clusters": 0,
+     "diff_total": 0
+    }
+   }
+  },
+  "q2_selection_value": {
+   "adaptive_equity": 10000.0,
+   "rank_vs_random_selectors_pct": 50.0,
+   "vs_equal_mix_ABC": {
+    "ci95": null,
+    "clusters": 0,
+    "diff_total": 0
+   },
+   "vs_random_selectors": {
+    "ci95": null,
+    "clusters": 0,
+    "diff_total": 0
+   }
+  },
+  "q3_confidence": {
+   "calibration_all_eligible_forecasts": {
+    "bands": [],
+    "brier_hit_vs_miss": null,
+    "decided": 0
+   },
+   "trades_by_probability": []
+  },
+  "q4_conditions_exploratory": [],
+  "threshold_rejections": []
+ },
+ "fees": {
+  "as_of": "2026-07-09",
+  "maker": 0.0002,
+  "note": "Kraken Futures fee-schedule API endpoints were deprecated on 2026-06-22; the published tier is used instead.",
+  "source": "https://support.kraken.com/gb/articles/cross-platform-fee-tier-changes",
+  "taker": 0.0005,
+  "tier": "Tier 1 (30-day futures volume under $5M)"
+ },
+ "generated": "2026-12-09T10:36:46.606362+00:00",
+ "health": {
+  "assets": {
+   "Bitcoin": "ok",
+   "Gold": "ok"
+  },
+  "errors": [],
+  "freshness": {
+   "Bitcoin": {
+    "hourly_candles": 191,
+    "last_closed_candle_lag_min": 0.69,
+    "minute_candles": 360
+   },
+   "Gold": {
+    "hourly_candles": 191,
+    "last_closed_candle_lag_min": 0.69,
+    "minute_candles": 360
+   }
+  },
+  "run_id": "11e9fc9a6a",
+  "time": "2026-12-09T10:36:41.209857+00:00",
+  "warnings": []
+ },
+ "last_run": "2026-12-09T10:36:41.209857+00:00",
+ "mode": "validation",
+ "open_positions": [
+  {
+   "asset": "Bitcoin",
+   "entry_fee": 2.491,
+   "entry_price": 48796.1173,
+   "entry_time": "2026-12-09T10:36:46.379723+00:00",
+   "event_id": null,
+   "expiry": "2036-12-06T10:36:41.209857+00:00",
+   "funding": 0.0,
+   "portfolio": "G",
+   "qty": 0.1021,
+   "reason": "buy and hold benchmark",
+   "side": 1,
+   "stop": 0.0,
+   "strategy": "buy_hold",
+   "target": 1e+18
+  },
+  {
+   "asset": "Gold",
+   "entry_fee": 2.4901,
+   "entry_price": 3755.7907,
+   "entry_time": "2026-12-09T10:36:46.574738+00:00",
+   "event_id": null,
+   "expiry": "2036-12-06T10:36:41.209857+00:00",
+   "funding": 0.0,
+   "portfolio": "G",
+   "qty": 1.326,
+   "reason": "buy and hold benchmark",
+   "side": 1,
+   "stop": 0.0,
+   "strategy": "buy_hold",
+   "target": 1e+18
+  }
+ ],
+ "paper_only": true,
+ "portfolios": [
+  {
+   "id": "A",
+   "kind": "strategy",
+   "name": "Ride the news"
+  },
+  {
+   "id": "B",
+   "kind": "strategy",
+   "name": "Wait for confirmation"
+  },
+  {
+   "id": "C",
+   "kind": "strategy",
+   "name": "Fade the overreaction"
+  },
+  {
+   "id": "D",
+   "kind": "adaptive",
+   "name": "Adaptive (MINT selects)"
+  },
+  {
+   "id": "G",
+   "kind": "buy_hold",
+   "name": "Buy and hold (50/50)"
+  }
+ ],
+ "reference": {
+  "assets": {
+   "Bitcoin": {
+    "fee_name": "Tier 1 (30-day futures volume under $5M)",
+    "fee_source": "published tier, https://support.kraken.com/gb/articles/cross-platform-fee-tier-changes (as of 2026-07-09)",
+    "maker": 0.0002,
+    "qty_step": 0.0001,
+    "symbol": "PF_XBTUSD",
+    "taker": 0.0005,
+    "tick": 1.0
+   },
+   "Gold": {
+    "fee_name": "Tier 1 (30-day futures volume under $5M)",
+    "fee_source": "published tier, https://support.kraken.com/gb/articles/cross-platform-fee-tier-changes (as of 2026-07-09)",
+    "maker": 0.0002,
+    "qty_step": 0.001,
+    "symbol": "PF_PAXGUSD",
+    "taker": 0.0005,
+    "tick": 0.1
+   }
+  },
+  "time": "2026-12-09T10:36:41.209857+00:00"
+ },
+ "reliability": {
+  "checks": [
+   {
+    "check": "State file valid (checksum, schema)",
+    "evidence": "seq 1, last run 2026-12-09T10:36:41.209857+00:00",
+    "result": "PASS"
+   },
+   {
+    "check": "Ledger: no duplicate ids, no corrupt lines",
+    "evidence": "22 records, 0 duplicate ids, 0 unreadable lines",
+    "result": "PASS"
+   },
+   {
+    "check": "Workflow: runs every ~5 min, few gaps",
+    "evidence": "1 runs over 0.0 h; gaps >10 min: 0 (max 0.0 min); median gap 0.0 min",
+    "result": "PASS"
+   },
+   {
+    "check": "Workflow: runs without data errors",
+    "evidence": "0 of 1 runs had errors",
+    "result": "PASS"
+   },
+   {
+    "check": "Workflow: run duration well inside the 2-minute step limit",
+    "evidence": "median 5.4 s, max 5.4 s",
+    "result": "PASS"
+   },
+   {
+    "check": "Data freshness: 1-minute candles current at decision time",
+    "evidence": "2 checks; max lag 0.69 min; 0 over the limit",
+    "result": "PASS"
+   },
+   {
+    "check": "Execution uses a book fetched after the simulated delay",
+    "evidence": "2 execution books; 0 fetched earlier than the 2 s delay; delays 5.2\u20135.4 s",
+    "result": "PASS"
+   },
+   {
+    "check": "Every fill is timestamped after decision + delay",
+    "evidence": "2 fills, 0 too early",
+    "result": "PASS"
+   },
+   {
+    "check": "No decision left unresolved (pending)",
+    "evidence": "0 pending decisions",
+    "result": "PASS"
+   },
+   {
+    "check": "Accounting: cash = start + closed net P&L - open fees + settled funding (every portfolio)",
+    "evidence": "55 portfolios; largest difference $0.00000000; violations []",
+    "result": "PASS"
+   },
+   {
+    "check": "Funding: ledger settlements match positions and trades",
+    "evidence": "ledger $0.000000 vs positions/trades $0.000000; 0 settlements",
+    "result": "PASS"
+   },
+   {
+    "check": "Funding: pro-rata fractions valid, none after exit, correct direction",
+    "evidence": "0 bad fractions, 0 after exit, 0 wrong direction",
+    "result": "PASS"
+   },
+   {
+    "check": "Every eligible signal has one decision per trading portfolio",
+    "evidence": "0 eligible signals x 54 portfolios; 0 incomplete",
+    "result": "PASS"
+   },
+   {
+    "check": "Every decision (including no-trade) has a recorded reason",
+    "evidence": "2 decisions, 0 without a reason",
+    "result": "PASS"
+   },
+   {
+    "check": "Risk limits: position size, open positions, time exits on schedule, stop/target sides",
+    "evidence": "0 over-size fills; max open positions 2; 0 overdue time exits; 0 stop/target on the wrong side",
+    "result": "PASS"
+   },
+   {
+    "check": "Dashboard matches state and ledger",
+    "evidence": "no dashboard data file",
+    "result": "FAIL"
+   },
+   {
+    "check": "Long and short trades: P&L arithmetic (gross = side x price move x qty; net = gross - fees + funding)",
+    "evidence": "0 long and 0 short closed trades; 0 arithmetic errors",
+    "result": "PASS"
+   },
+   {
+    "check": "Market data accuracy: Kraken vs MINT's independent price source (within 1.5%)",
+    "evidence": "Bitcoin: 1 comparisons, median +1.293%, max |1.293|%; Gold: 1 comparisons, median -0.145%, max |0.145|% (gold perp tracks PAX Gold; small basis expected)",
+    "result": "PASS"
+   },
+   {
+    "check": "MINT unaffected: run frequency, success rate and duration vs the window before paper trading",
+    "evidence": "UNVERIFIED: MINT's run log not available or the run is shorter than 1 hour",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Long position opened and closed",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Short position opened and closed",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Exit by stop-loss",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Exit by take-profit target",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Exit by time (forecast window ended)",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Stop filled through a price gap",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Funding settled on a long",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Funding settled on a short",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Partial funding period settled on close",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Confirm strategy entered after a watch",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Fade strategy entered",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Adaptive portfolio chose 'ride'",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Adaptive portfolio chose 'confirm'",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Adaptive portfolio chose 'fade'",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Adaptive portfolio chose 'no trade'",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Order rejected by a risk limit",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Daily loss stop triggered",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Signal rejected below the probability floor",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: API failure handled (run with a data error)",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Missed GitHub run (gap over 10 minutes)",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: State restored from backup",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Portfolio A made at least one decision",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Portfolio B made at least one decision",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Portfolio C made at least one decision",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Portfolio D made at least one decision",
+    "evidence": "did not occur during this run; not tested live",
+    "result": "UNVERIFIED"
+   },
+   {
+    "check": "Scenario: Portfolio G made at least one decision",
+    "evidence": "occurred 3 time(s)",
+    "result": "VERIFIED"
+   }
+  ],
+  "time": "2026-12-09T10:36:46.585027+00:00"
+ },
+ "signals": [
+  {
+   "asset": "Bitcoin",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "BTC-20261208-02",
+   "mid_pct": -0.62,
+   "probability": 0.52,
+   "reason": "MINT state is 'context', not an alert",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "Bitcoin holds steady as ETF inflows return and options show lingering fear",
+   "window_hours": 96.4
+  },
+  {
+   "asset": "Bitcoin",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "BTC-20261208-03",
+   "mid_pct": -2.97,
+   "probability": 0.52,
+   "reason": "forecast is 1331 min old (limit 30)",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "Jack Dorsey-Backed Bitcoin Wallet Bitkey Hit by Shipping Partner Data Breach",
+   "window_hours": 12.5
+  },
+  {
+   "asset": "Bitcoin",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "BTC-20261208-04",
+   "mid_pct": -2.87,
+   "probability": 0.52,
+   "reason": "forecast is 1295 min old (limit 30)",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "EU eyes ban on crypto exchange KuCoin in Russia sanctions package, document shows",
+   "window_hours": 11.7
+  },
+  {
+   "asset": "Bitcoin",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "BTC-20261208-05",
+   "mid_pct": -2.97,
+   "probability": 0.62,
+   "reason": "forecast is 1276 min old (limit 30)",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "3,940 $ETH (5,700,672 USD) of stolen funds transferred from Binance Hack 2026 to Binance Hack 2026 Details",
+   "window_hours": 70.3
+  },
+  {
+   "asset": "Gold",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "GOLD-20261208-02",
+   "mid_pct": -1.18,
+   "probability": 0.44,
+   "reason": "MINT state is 'context', not an alert",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "November outflows end buying streak",
+   "window_hours": 13.7
+  },
+  {
+   "asset": "Gold",
+   "direction": "up",
+   "eligible": false,
+   "event_id": "GOLD-20261208-03",
+   "mid_pct": 0.47,
+   "probability": 0.57,
+   "reason": "forecast is 1181 min old (limit 30)",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "Gold edges up as traders brace for Fed's final rate decision of the year",
+   "window_hours": 4.0
+  },
+  {
+   "asset": "Gold",
+   "direction": "up",
+   "eligible": false,
+   "event_id": "GOLD-20261208-04",
+   "mid_pct": 0.33,
+   "probability": 0.61,
+   "reason": "forecast is 1111 min old (limit 30)",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "JUST IN: \ud83c\uddfa\ud83c\uddf8 97% chance the Fed hikes interest rates by 25 basis points at tomorrow's FOMC meeting. @WatcherGuru",
+   "window_hours": 4.0
+  },
+  {
+   "asset": "Gold",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "GOLD-20261208-05",
+   "mid_pct": -1.6,
+   "probability": 0.61,
+   "reason": "MINT state is 'context', not an alert",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "TAG: Lunar New Year gold demand",
+   "window_hours": 25.2
+  },
+  {
+   "asset": "Gold",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "GOLD-20261208-06",
+   "mid_pct": -1.11,
+   "probability": 0.61,
+   "reason": "forecast is 811 min old (limit 30)",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "Gold, silver slip ahead of Fed as productivity gains ease labor-cost pressures - Kitco AM Report",
+   "window_hours": 12.2
+  },
+  {
+   "asset": "Bitcoin",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "BTC-20261208-07",
+   "mid_pct": -1.62,
+   "probability": 0.62,
+   "reason": "MINT state is 'context', not an alert",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "BlackRock\u2019s Bitcoin and Ethereum ETF holdings fall $11.69 billion in early December amid market selloff",
+   "window_hours": 85.7
+  },
+  {
+   "asset": "Bitcoin",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "BTC-20261208-08",
+   "mid_pct": -2.5,
+   "probability": 0.52,
+   "reason": "forecast is 796 min old (limit 30)",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "Architect of $62 Million Fake Crypto and Binary Options Investment Scheme Pleads Guilty to Wire Fraud Conspiracy",
+   "window_hours": 8.8
+  },
+  {
+   "asset": "Gold",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "GOLD-20261208-07",
+   "mid_pct": -1.98,
+   "probability": 0.56,
+   "reason": "forecast is 746 min old (limit 30)",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "Gold price could struggle for another 3-6 months as Fed tightening weighs on demand \u2013 Metals Focus",
+   "window_hours": 38.9
+  },
+  {
+   "asset": "Bitcoin",
+   "direction": "up",
+   "eligible": false,
+   "event_id": "BTC-20261208-09",
+   "mid_pct": 1.02,
+   "probability": 0.56,
+   "reason": "MINT state is 'context', not an alert",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "Bitcoin ETFs Log $214 Million in Net Inflows",
+   "window_hours": 4.0
+  },
+  {
+   "asset": "Gold",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "GOLD-20261209-01",
+   "mid_pct": -1.06,
+   "probability": 0.58,
+   "reason": "MINT state is 'rejected', not an alert",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "To Members of the Federal Reserve Board:These Numbers are not sustainable for the United States of America. We are the Country that grants and permits Success t",
+   "window_hours": 11.4
+  },
+  {
+   "asset": "Gold",
+   "direction": "up",
+   "eligible": false,
+   "event_id": "GOLD-20261208-08",
+   "mid_pct": 0.46,
+   "probability": 0.52,
+   "reason": "MINT state is 'context', not an alert",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "Swisscanto (CH) Gold ETF EA EUR, 0VQH:LSE:EUR assets and holdings",
+   "window_hours": 4.0
+  },
+  {
+   "asset": "Gold",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "GOLD-20261209-02",
+   "mid_pct": -0.98,
+   "probability": 0.61,
+   "reason": "forecast is 136 min old (limit 30)",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "Gold Trades Cautiously Ahead of Fed",
+   "window_hours": 120.0
+  },
+  {
+   "asset": "Gold",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "GOLD-20261203-08",
+   "mid_pct": -1.98,
+   "probability": 0.58,
+   "reason": "MINT state is 'summary', not an alert",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "SBIGOLD Quote - SBI Gold ETF Fund",
+   "window_hours": 39.2
+  },
+  {
+   "asset": "Gold",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "GOLD-20261209-03",
+   "mid_pct": -2.29,
+   "probability": 0.56,
+   "reason": "forecast is 46 min old (limit 30)",
+   "sources": 1,
+   "time": "2026-12-09T10:36:41.209857+00:00",
+   "title": "Gold Little Changed, With All Eyes on Fed Guidance",
+   "window_hours": 52.4
+  }
+ ],
+ "start": "2026-12-09T10:36:41.209857+00:00",
+ "trades": []
+}
