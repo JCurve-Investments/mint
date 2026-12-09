@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MINT · Paper Trading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--card:#FFFFFF;--ink:#17191C;--muted:#6B7079;--line:#E7E2D8;--gold:#B08A1E;--up:#13795B;--down:#C2410C;--soft:#F1EEE7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+header{padding:28px 32px 8px;max-width:1280px;margin:0 auto}
+h1{font:600 30px/1.2 Newsreader,Georgia,serif;margin:0}
+h2{font:600 20px/1.3 Newsreader,Georgia,serif;margin:0 0 4px}
+.sub{color:var(--muted);margin:6px 0 0}
+.banner{margin-top:14px;padding:10px 14px;border:1px solid var(--gold);background:#FBF6E6;border-radius:8px;font-weight:500}
+main{max-width:1280px;margin:0 auto;padding:8px 32px 48px;display:grid;gap:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.note{color:var(--muted);font-size:12.5px;margin:2px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;white-space:nowrap;cursor:pointer}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--up)}.neg{color:var(--down)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;background:var(--soft);white-space:nowrap}
+.pill.ok{background:#E3F2EC;color:var(--up)}.pill.bad{background:#FBE9E1;color:var(--down)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}header,main{padding-left:14px;padding-right:14px}}
+.scroll{max-height:460px;overflow:auto}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.kpi{background:var(--soft);border-radius:10px;padding:10px 14px;min-width:150px}
+.kpi b{display:block;font-size:18px}
+.kpi span{color:var(--muted);font-size:12px}
+svg text{font-family:Inter,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle}
+input[type=search],select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.toolbar{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+code{background:var(--soft);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>MINT · Paper Trading</h1>
+  <p class="sub" id="meta">Loading…</p>
+  <div class="banner">Paper trading only. Every trade on this page is simulated on live Kraken Futures market data. No real money, no exchange account, no order is ever sent.</div>
+</header>
+<main>
+  <section>
+    <h2>Checkpoint</h2>
+    <p class="note" id="cp-note"></p>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section>
+    <h2>Portfolios</h2>
+    <p class="note">Each portfolio starts with the same capital and risk limits. The random controls are many seeded runs; the row shows their median (5th–95th percentile in brackets).</p>
+    <div class="scroll"><table id="pf"></table></div>
+  </section>
+
+  <section>
+    <h2>Equity over time</h2>
+    <p class="note">Shaded bands: the 5th–95th percentile of the random-selector (gold) and random-entry (grey) runs.</p>
+    <div id="chart"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2>Q1 · Does MINT's signal add value?</h2>
+      <p class="note">Each strategy vs the random-entry runs (same timing and exits, random direction). Difference = total P&amp;L minus the controls' average, with a 95% range from a bootstrap over independent market episodes.</p>
+      <table id="q1"></table>
+    </section>
+    <section>
+      <h2>Q2 · Does strategy selection add value?</h2>
+      <p class="note">Adaptive (D) vs random strategy choice, and vs an equal mix of A, B and C.</p>
+      <table id="q2"></table>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section>
+      <h2>Q3 · Does confidence mean anything?</h2>
+      <p class="note">Calibration over <b>all</b> eligible MINT forecasts since the start, traded or not (PARTIAL shown separately; no-clear-move excluded).</p>
+      <table id="cal"></table>
+      <p class="note" id="brier"></p>
+      <table id="q3t"></table>
+    </section>
+    <section>
+      <h2>Q4 · Selector choices (exploratory)</h2>
+      <p class="note">What the adaptive portfolio chose and how those trades did. Exploratory only: a pattern here must be confirmed on new data before it changes any rule.</p>
+      <table id="q4"></table>
+    </section>
+  </div>
+
+  <section>
+    <h2>Cost sensitivity</h2>
+    <p class="note">Net P&amp;L of closed trades re-priced under worse costs (approximate: exits are not re-simulated).</p>
+    <div class="scroll"><table id="costs"></table></div>
+  </section>
+
+  <section>
+    <h2>Open positions</h2>
+    <div class="scroll"><table id="open"></table></div>
+  </section>
+
+  <section>
+    <h2>Completed trades</h2>
+    <div class="toolbar"><select id="tf"></select><input type="search" id="tq" placeholder="Filter…"></div>
+    <div class="scroll"><table id="trades"></table></div>
+  </section>
+
+  <section>
+    <h2>Decisions, including no-trade decisions</h2>
+    <div class="toolbar"><select id="df"></select><input type="search" id="dq" placeholder="Filter…"></div>
+    <div class="scroll"><table id="decisions"></table></div>
+  </section>
+
+  <section>
+    <h2>Signals received from MINT</h2>
+    <div class="scroll"><table id="signals"></table></div>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2>Simulation assumptions</h2>
+      <ul id="assume"></ul>
+    </section>
+    <section>
+      <h2>Data and health</h2>
+      <div id="health"></div>
+    </section>
+  </div>
+</main>
+<script>
+const COLORS={A:"#13795B",B:"#2563EB",C:"#9333EA",D:"#B08A1E",G:"#6B7079"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=v=>v==null?"–":(v<0?"−$":"$")+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=(v,d=2)=>v==null?"–":(v>0?"+":"")+v.toFixed(d)+"%";
+const cls=v=>v==null?"":(v>0?"pos":v<0?"neg":"");
+const px=v=>v==null?"–":Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const t=s=>s?new Date(s).toISOString().replace("T"," ").slice(0,16)+" UTC":"–";
+function table(el,cols,rows){
+  el.innerHTML="<thead><tr>"+cols.map(c=>`<th class="${c.num?"num":""}">${c.h}</th>`).join("")+"</tr></thead><tbody>"+
+  (rows.length?rows.map(r=>"<tr>"+cols.map(c=>{const v=c.f(r);return `<td class="${c.num?"num":""} ${c.c?c.c(r):""}">${v}</td>`}).join("")+"</tr>").join(""):
+  `<tr><td colspan="${cols.length}" style="color:var(--muted)">Nothing yet.</td></tr>`)+"</tbody>";
+}
+function chart(data){
+  const W=1180,H=300,P={l:64,r:14,t:10,b:28};
+  const series=data.equity_curves, bands=data.control_bands;
+  const days=[...new Set([].concat(...Object.values(series).map(s=>s.map(x=>x[0])),...Object.values(bands).map(b=>b.map(x=>x[0]))))].sort();
+  if(days.length<2){$("chart").innerHTML='<p class="note">The chart appears after the second day.</p>';return;}
+  let vals=[];Object.values(series).forEach(s=>s.forEach(x=>vals.push(x[1])));Object.values(bands).forEach(b=>b.forEach(x=>vals.push(x[1],x[3])));
+  const lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*0.08||50;
+  const X=d=>P.l+(W-P.l-P.r)*days.indexOf(d)/(days.length-1),Y=v=>P.t+(H-P.t-P.b)*(1-(v-(lo-pad))/((hi+pad)-(lo-pad)));
+  let g="";
+  for(let i=0;i<=4;i++){const v=lo-pad+(hi-lo+2*pad)*i/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E7E2D8"/><text x="${P.l-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#6B7079">$${Math.round(v).toLocaleString()}</text>`}
+  [["E","#C9A227"],["F","#9CA3AF"]].forEach(([k,c])=>{const b=bands[k]||[];if(b.length>1){g+=`<path d="M${b.map(x=>X(x[0])+","+Y(x[3])).join("L")}L${b.slice().reverse().map(x=>X(x[0])+","+Y(x[1])).join("L")}Z" fill="${c}" opacity=".18"/>`}});
+  for(const [id,s] of Object.entries(series)){if(s.length>1)g+=`<path d="M${s.map(x=>X(x[0])+","+Y(x[1])).join("L")}" fill="none" stroke="${COLORS[id]||"#333"}" stroke-width="2"/>`}
+  const step=Math.max(1,Math.ceil(days.length/8));days.forEach((d,i)=>{if(i%step==0)g+=`<text x="${X(d)}" y="${H-8}" font-size="11" text-anchor="middle" fill="#6B7079">${d.slice(5)}</text>`});
+  $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Equity curves">${g}</svg>`;
+  $("legend").innerHTML=data.portfolios.map(p=>`<span><i style="background:${COLORS[p.id]}"></i>${p.id} · ${esc(p.name)}</span>`).join("")+
+    '<span><i style="background:#C9A227;opacity:.5"></i>Random selector band</span><span><i style="background:#9CA3AF"></i>Random entry band</span>';
+}
+function diffCell(d){if(!d)return"–";const ci=d.ci95?` <span class="note">[${money(d.ci95[0])} … ${money(d.ci95[1])}]</span>`:' <span class="note">(too few episodes)</span>';return `<span class="${cls(d.diff_total)}">${money(d.diff_total)}</span>${ci}`}
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(D=>{
+  const E=D.evaluation, M=E.metrics, cp=E.checkpoint;
+  $("meta").textContent=`Started ${t(D.start)} · last updated ${t(D.last_run)} · instruments ${Object.entries(D.config.instruments).map(([a,s])=>a+" "+s).join(", ")}`;
+  $("cp-note").textContent=cp.note;
+  $("kpis").innerHTML=[["Weeks elapsed",`${cp.weeks_elapsed} of ${cp.target_weeks}`],
+    ["Closed trades (A/B/C/D)",Object.values(cp.closed_trades).join(" / ")+` · target ${cp.target_trades} each`],
+    ["Independent market episodes",cp.independent_episodes],["Initial checkpoint",cp.reached?"reached":"not yet"]]
+    .map(([a,b])=>`<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join("");
+  const rows=D.portfolios.map(p=>M[p.id]);
+  const ctl=(k,name)=>{const c=E.controls[k];if(!c)return null;return {id:k=="random_selector"?"E":"F",name:`${name} (${c.runs} runs)`,equity:c.median,band:`${money(c.p5)} – ${money(c.p95)}`,ctl:true}};
+  [ctl("random_selector","Random selector"),ctl("random_entry","Random entry")].forEach(x=>x&&rows.push(x));
+  table($("pf"),[{h:"",f:r=>`<b style="color:${COLORS[r.id]||"#6B7079"}">${r.id}</b>`},{h:"Portfolio",f:r=>esc(r.name)},
+    {h:"Equity",num:1,f:r=>money(r.equity)+(r.band?`<div class="note">[${r.band}]</div>`:"")},
+    {h:"Return",num:1,f:r=>r.ctl?"":pct(r.return_pct),c:r=>cls(r.return_pct)},{h:"Max DD",num:1,f:r=>r.ctl?"":pct(-r.max_drawdown_pct)},
+    {h:"Trades",num:1,f:r=>r.ctl?"":r.closed_trades+(r.open_positions?` (+${r.open_positions} open)`:"")},
+    {h:"Win rate",num:1,f:r=>r.win_rate==null?"–":(r.win_rate*100).toFixed(0)+"%"},{h:"Profit factor",num:1,f:r=>r.profit_factor??"–"},
+    {h:"Fees",num:1,f:r=>r.ctl?"":money(-r.fees)},{h:"Funding",num:1,f:r=>r.ctl?"":money(r.funding),c:r=>cls(r.funding)},
+    {h:"Slippage",num:1,f:r=>r.ctl?"":money(-r.slippage_cost)},{h:"Sharpe",num:1,f:r=>r.sharpe_daily_annualised??"–"}],rows);
+  chart(D);
+  table($("q1"),[{h:"",f:r=>`<b>${r[0]}</b>`},{h:"Trades",num:1,f:r=>r[1].closed_trades},
+    {h:"Rank vs random entry",num:1,f:r=>!r[1].closed_trades?"–":(r[1].rank_vs_random_entry_pct==null?"–":r[1].rank_vs_random_entry_pct+"th pct")},
+    {h:"Difference",f:r=>!r[1].closed_trades?'<span class="note">no trades yet</span>':diffCell(r[1].vs_random_entry)}],Object.entries(E.q1_signal_value));
+  const q2=E.q2_selection_value;
+  table($("q2"),[{h:"Comparison",f:r=>r[0]},{h:"Result",f:r=>r[1]}],[
+    ["Rank vs random selectors",q2.rank_vs_random_selectors_pct==null?"–":q2.rank_vs_random_selectors_pct+"th percentile"],
+    ["D − random selectors (avg)",diffCell(q2.vs_random_selectors)],["D − equal mix of A, B, C",diffCell(q2.vs_equal_mix_ABC)]]);
+  const cal=E.q3_confidence.calibration_all_eligible_forecasts;
+  table($("cal"),[{h:"Probability band",f:r=>r.band},{h:"Forecasts",num:1,f:r=>r.forecasts},{h:"Avg said",num:1,f:r=>(r.avg_probability*100).toFixed(0)+"%"},
+    {h:"HIT",num:1,f:r=>r.hit},{h:"PARTIAL",num:1,f:r=>r.partial},{h:"MISS",num:1,f:r=>r.miss},
+    {h:"HIT rate (HIT+MISS)",num:1,f:r=>r.hit_rate_of_decided==null?"–":(r.hit_rate_of_decided*100).toFixed(0)+"%"}],cal.bands);
+  $("brier").textContent=cal.brier_hit_vs_miss==null?"":`Brier score (HIT vs MISS, lower is better; 0.25 = coin flip): ${cal.brier_hit_vs_miss} over ${cal.decided} forecasts.`;
+  table($("q3t"),[{h:"Trades by probability",f:r=>r.band},{h:"Trades",num:1,f:r=>r.trades},{h:"Avg net P&L",num:1,f:r=>money(r.avg_net_pnl),c:r=>cls(r.avg_net_pnl)},{h:"Win rate",num:1,f:r=>(r.win_rate*100).toFixed(0)+"%"}],E.q3_confidence.trades_by_probability);
+  table($("q4"),[{h:"Selector chose",f:r=>r.choice},{h:"Decisions",num:1,f:r=>r.decisions},{h:"Closed trades",num:1,f:r=>r.closed_trades},{h:"Net P&L",num:1,f:r=>money(r.net_pnl),c:r=>cls(r.net_pnl)}],E.q4_conditions_exploratory);
+  const scen=(E.cost_sensitivity.A||[]).map(s=>s.scenario);
+  table($("costs"),[{h:"Scenario",f:r=>r},...["A","B","C","D"].map(p=>({h:p,num:1,f:r=>{const x=(E.cost_sensitivity[p]||[]).find(s=>s.scenario==r);return x?`<span class="${cls(x.net_pnl)}">${money(x.net_pnl)}</span>`:"–"}}))],scen);
+  table($("open"),[{h:"Portfolio",f:r=>r.portfolio},{h:"Asset",f:r=>r.asset},{h:"Side",f:r=>r.side>0?"long":"short"},{h:"Strategy",f:r=>r.strategy},
+    {h:"Entry",num:1,f:r=>px(r.entry_price)},{h:"Stop",num:1,f:r=>r.stop>0&&r.stop<1e17?px(r.stop):"–"},{h:"Target",num:1,f:r=>r.target>0&&r.target<1e17?px(r.target):"–"},
+    {h:"Expires",f:r=>r.strategy=="buy_hold"?"–":t(r.expiry)},{h:"Fee paid",num:1,f:r=>money(-r.entry_fee)},{h:"Funding",num:1,f:r=>money(r.funding),c:r=>cls(r.funding)},{h:"Why",f:r=>esc(r.reason)}],D.open_positions);
+  const pfsel=["all",...D.portfolios.map(p=>p.id)];
+  ["tf","df"].forEach(id=>$(id).innerHTML=pfsel.map(p=>`<option>${p}</option>`).join(""));
+  const drawT=()=>{const f=$("tf").value,q=$("tq").value.toLowerCase();
+    table($("trades"),[{h:"Closed",f:r=>t(r.exit_time)},{h:"Pf",f:r=>r.portfolio},{h:"Asset",f:r=>r.asset},{h:"Side",f:r=>r.side>0?"long":"short"},{h:"Strategy",f:r=>r.strategy},
+      {h:"Entry → exit",num:1,f:r=>`${px(r.entry_price)} → ${px(r.exit_price)}`},{h:"Exit",f:r=>esc(r.exit_reason)},
+      {h:"Gross",num:1,f:r=>money(r.gross_pnl),c:r=>cls(r.gross_pnl)},{h:"Fees",num:1,f:r=>money(-r.fees)},{h:"Funding",num:1,f:r=>money(r.funding)},
+      {h:"Slippage",num:1,f:r=>money(-((r.entry_slip_cost||0)+(r.exit_slip_cost||0)))},{h:"Net",num:1,f:r=>`<b>${money(r.net_pnl)}</b>`,c:r=>cls(r.net_pnl)},
+      {h:"Prob",num:1,f:r=>r.probability==null?"–":(r.probability*100).toFixed(0)+"%"},{h:"Why entered",f:r=>esc(r.reason)}],
+      D.trades.filter(r=>(f=="all"||r.portfolio==f)&&JSON.stringify(r).toLowerCase().includes(q)))};
+  const drawD=()=>{const f=$("df").value,q=$("dq").value.toLowerCase();
+    table($("decisions"),[{h:"Time",f:r=>t(r.time)},{h:"Pf",f:r=>r.portfolio},{h:"Event",f:r=>esc(r.event_id)},{h:"Asset",f:r=>r.asset||""},{h:"Stage",f:r=>r.stage},
+      {h:"Action",f:r=>`<span class="pill ${r.action=="open"?"ok":r.action=="rejected"?"bad":""}">${r.action}</span>`},{h:"Strategy",f:r=>r.strategy||r.chosen||"–"},
+      {h:"Selector",f:r=>esc(r.selector_reason)},{h:"Reason",f:r=>esc(r.reason)}],
+      D.decisions.filter(r=>(f=="all"||r.portfolio==f)&&JSON.stringify(r).toLowerCase().includes(q)))};
+  ["tf","tq"].forEach(i=>$(i).oninput=drawT);["df","dq"].forEach(i=>$(i).oninput=drawD);drawT();drawD();
+  table($("signals"),[{h:"Received",f:r=>t(r.time)},{h:"Event",f:r=>esc(r.event_id)},{h:"Asset",f:r=>r.asset},{h:"Forecast",f:r=>`${r.direction} ${pct(r.mid_pct)} in ${r.window_hours} h`},
+    {h:"Prob",num:1,f:r=>(r.probability*100).toFixed(0)+"%"},{h:"Sources",num:1,f:r=>r.sources},{h:"Eligible",f:r=>r.eligible?'<span class="pill ok">yes</span>':`<span class="pill">no</span> ${esc(r.reason)}`},{h:"Headline",f:r=>esc(r.title)}],D.signals);
+  $("assume").innerHTML=D.assumptions.map(a=>`<li>${esc(a)}</li>`).join("");
+  const h=D.health||{},ref=(D.reference||{}).assets||{};
+  $("health").innerHTML=`<p>Source: ${esc(D.data_source.venue)} — ${esc(D.data_source.why)}.</p>`+
+    `<table><tr><th>Asset</th><th>Status</th><th class="num">Taker fee</th><th>Fee source</th></tr>`+
+    Object.entries(h.assets||{}).map(([a,s])=>`<tr><td>${a}</td><td><span class="pill ${s=="ok"?"ok":"bad"}">${esc(s)}</span></td><td class="num">${ref[a]?(ref[a].taker*100).toFixed(3)+"%":"–"}</td><td>${ref[a]?esc(ref[a].fee_name+" · "+ref[a].fee_source):"–"}</td></tr>`).join("")+`</table>`+
+    `<p class="note">Fees re-read ${t((D.reference||{}).time)}. Errors: ${(h.errors||[]).length}, warnings: ${(h.warnings||[]).length}.</p>`+
+    [...(h.errors||[]),...(h.warnings||[])].map(e=>`<div class="note">• ${esc(e)}</div>`).join("");
+}).catch(e=>{$("meta").textContent="Paper trading data is not available yet ("+e+").";});
+</script>
+</body>
+</html>

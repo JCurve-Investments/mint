@@ -38,11 +38,18 @@ jobs:
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: python cloud_run.py
 
+      # Paper trading: a separate, simulation-only extension. It only reads MINT's events and writes to paper/ and
+      # docs/paper/. continue-on-error + its own timeout mean a problem here can never stop MINT's save step.
+      - name: Paper trading (simulation only)
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python -m paper.run
+
       - name: Save MINT's memory back into the repository
         run: |
           git config user.name "mint-bot"
           git config user.email "mint-bot@users.noreply.github.com"
-          git add data docs results
+          git add data docs results paper
           if git diff --cached --quiet; then
             echo "Nothing changed."
           else
