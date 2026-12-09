@@ -1,0 +1,25 @@
+# Checks, from GitHub's own servers, that every public market-data endpoint paper trading needs is reachable and
+# returns what the code expects. Runs only on pushes to the paper-trading branch; trades nothing, commits nothing.
+name: Paper trading data probe
+
+on:
+  push:
+    branches: [paper-trading]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Probe public market data
+        run: python -m paper.run --probe
+      - name: Run paper trading tests
+        run: pip install pytest && python -m pytest paper/tests -q
