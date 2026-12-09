@@ -82202,8 +82202,8 @@
           "total": 9
         },
         "final": false,
-        "effect": "tracking",
-        "effect_reason": "still inside the 12 hours window (biggest move so far -0.5%)",
+        "effect": "no_clear_move",
+        "effect_reason": "no clear move either way within 12 hours (biggest -0.5%)",
         "impact": {
           "peak": -0.65,
           "peak_hours": 11.9,
@@ -82222,10 +82222,11 @@
           "peak_hours": 4.9,
           "held_hours": 0.0,
           "checked_until": 12.1,
-          "verdict": "tracking",
-          "final": false,
-          "text": "still inside the 12 hours window (biggest move so far -0.5%)",
-          "size": null
+          "verdict": "no_clear_move",
+          "final": true,
+          "text": "no clear move either way within 12 hours (biggest -0.5%)",
+          "size": null,
+          "opposite": "no_clear_move"
         },
         "h10": {
           "price": 3733.11,
@@ -82349,7 +82350,8 @@
       },
       "telegram": {
         "sent_state": "alerted",
-        "first_sent_at": "2026-12-08T21:05:58.588215+00:00"
+        "first_sent_at": "2026-12-08T21:05:58.588215+00:00",
+        "verdict_sent": "2026-12-09T09:50:49.013745+00:00"
       }
     },
     {
@@ -84256,6 +84258,194 @@
         "first_sent_at": "2026-12-09T09:35:53.256300+00:00",
         "sent_state": "summary"
       }
+    },
+    {
+      "id": "GOLD-20261209-03",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Gold Little Changed, With All Eyes on Fed Guidance",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Wall Street Journal",
+      "first_seen": "2026-12-09T09:50:49.013745+00:00",
+      "earliest_report": "2026-12-09T09:27:00+00:00",
+      "last_updated": "2026-12-09T09:50:49.013745+00:00",
+      "words": [
+        "all",
+        "chang",
+        "eyes",
+        "fed",
+        "gold",
+        "guidance",
+        "little"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Wall Street Journal",
+          "kind": "news",
+          "site": "wsj.com",
+          "title": "Gold Little Changed, With All Eyes on Fed Guidance",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOc1VLQ1k2bHo1bU53ck4xU0tLYmZqMFpiNlRQM1BGMWVjcjlyNG1Tcm02cVhJRHNHYTlrUjV4Z2tDMTZCc1lQTFZJckg4SWhULWNfM3Fqc0trMjNaX2dDQzFzYWI1bWJUTVZEeWIyWlNtTU9JUlhYc3g5R0R4anNrNmMxOE1qN1FsQTlxemp3?oc=5",
+          "published": "2026-12-09T09:27:00+00:00",
+          "found_at": "2026-12-09T09:50:49.013745+00:00",
+          "summary": "",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-09T09:50:49.013745+00:00",
+          "note": "new event, first report by Wall Street Journal"
+        },
+        {
+          "time": "2026-12-09T09:50:49.013745+00:00",
+          "note": "new -> confirmed: reliable source: Wall Street Journal - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-09T09:50:49.013745+00:00",
+          "note": "confirmed -> alerted: New Fed guidance news can affect gold, so an alert is warranted."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-09",
+        "date_evidence": "Article published 2026-12-09 09:27 UTC",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Fed guidance may hint at higher rates, which historically push gold lower",
+        "alert_title": "Fed Guidance Could Hit Gold",
+        "alert_message": "Gold stayed flat but markets await Fed guidance; higher rates could push gold lower.",
+        "why_it_matters": [
+          "Fed policy influences gold prices",
+          "Higher rates usually depress gold"
+        ],
+        "reason": "New Fed guidance news can affect gold, so an alert is warranted.",
+        "time": "2026-12-09T09:50:49.013745+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nFed Guidance Could Hit Gold\n\nGold stayed flat but markets await Fed guidance; higher rates could push gold lower.\n\nMINT's prediction: Gold DOWN - The only similar case showed gold falling about 2.3% the next day after a Fed\u2011related forecast change.\n\nGold had already moved +0.0% since the first report.\nSources: Wall Street Journal\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 09 Dec 09:50 UTC",
+        "telegram_sent_at": "2026-12-09T09:50:49.013745+00:00"
+      },
+      "outcome": {
+        "start_price": 3753.94,
+        "start_time": "2026-12-09T09:09:30+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.4,
+        "now": {
+          "move": 0.0,
+          "time": "2026-12-09T09:09:30+00:00",
+          "hours": -0.3,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 2.2 days window (biggest move so far -0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 3753.94,
+          "start_time": "2026-12-09T09:50:49.013745+00:00",
+          "threshold": 1.15,
+          "window_hours": 52.4,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 2.2 days window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "The only similar case showed gold falling about 2.3% the next day after a Fed\u2011related forecast change.",
+        "similar": [
+          {
+            "id": "GOLD-20261111-07",
+            "date": "2026-11-11",
+            "title": "Why Goldman Sachs is changing its Fed interest-rate forecast",
+            "d1": -2.29,
+            "d7": -6.81,
+            "peak_hours": 166.4,
+            "source": "MINT",
+            "score": 0.5
+          }
+        ],
+        "votes": {
+          "up": 0,
+          "down": 0.5
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-09T09:51:03.618515+00:00",
+          "low": -1.37,
+          "mid": -2.29,
+          "high": -3.1,
+          "window_hours": 52.4,
+          "probability": 0.56,
+          "agree": 1,
+          "similar": 1,
+          "basis": "1 of 1 similar past events moved this way (typical move 2.3%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.55,
+          "threshold": 1.15,
+          "floor": 0.63,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 0
+          },
+          "lens_text": {
+            "volume": "quiet: 0.5x a normal day (moves are less reliable)",
+            "buy_sell": "45% of futures volume in rising hours (24 h); big speculators cut 6,111 contracts of bets on a rise (week to 2026-12-01)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "no signal: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.67,
+            "volume": 0.5,
+            "buy_sell": 0.5
+          },
+          "rule_votes": {
+            "up": 0,
+            "down": 0.5
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold stayed flat as traders wait for the Fed\u2019s guidance, and interest\u2011rate expectations are key for gold\u2019s appeal.",
+        "what_past_events_show": "The only similar case showed gold falling about 2.3% the next day after a Fed\u2011related forecast change.",
+        "direction": "down",
+        "why": [
+          "The Fed guidance is expected, so there is no surprise to lift gold.",
+          "A higher\u2011rate outlook keeps investors preferring interest\u2011bearing assets over gold."
+        ],
+        "watch_next": "A surprise dovish Fed statement or rate cut would make gold rise, while a hawkish comment would push it lower.",
+        "confidence": "low",
+        "confidence_reason": "only 1 of 1 similar past events moved this way",
+        "time": "2026-12-09T09:50:49.013745+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-09T09:51:08.519814+00:00"
+      }
     }
   ],
   "counter": {
@@ -84325,26 +84515,26 @@
     "GOLD-20261207": 49,
     "BTC-20261208": 9,
     "GOLD-20261208": 8,
-    "GOLD-20261209": 2
+    "GOLD-20261209": 3
   },
   "last_run": {
-    "run_time": "2026-12-09T09:45:49.369104+00:00",
+    "run_time": "2026-12-09T09:50:49.013745+00:00",
     "test_mode": false,
-    "stories": 170,
-    "off_topic": 73,
-    "repeats": 97,
-    "new_events": 0,
+    "stories": 169,
+    "off_topic": 72,
+    "repeats": 96,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -84368,6 +84558,7 @@
           "Alert: Gold, silver slip ahead of Fed as productivity gains ease labor-cost pressures - Kitco AM Report",
           "Alert: Gold price could struggle for another 3-6 months as Fed tightening weighs on demand \u2013 Metals Focus",
           "Alert: Gold Trades Cautiously Ahead of Fed",
+          "Being checked: Gold Little Changed, With All Eyes on Fed Guidance (reliable source: Wall Street Journal)",
           "Tomorrow: US inflation report (CPI). Gold may move."
         ]
       }
@@ -84394,7 +84585,8 @@
         "Alert: JUST IN: \ud83c\uddfa\ud83c\uddf8 97% chance the Fed hikes interest rates by 25 basis points at tomorrow's FOMC meeting. @WatcherGuru",
         "Alert: Gold, silver slip ahead of Fed as productivity gains ease labor-cost pressures - Kitco AM Report",
         "Alert: Gold price could struggle for another 3-6 months as Fed tightening weighs on demand \u2013 Metals Focus",
-        "Alert: Gold Trades Cautiously Ahead of Fed"
+        "Alert: Gold Trades Cautiously Ahead of Fed",
+        "Alert: Gold Little Changed, With All Eyes on Fed Guidance"
       ]
     }
   },
