@@ -145,6 +145,38 @@ def calibration(events, start, cfg, signals_mod):
     return {"bands": table, "brier_hit_vs_miss": round(brier / nb, 4) if nb else None, "decided": nb}
 
 
+# ---------------------------------------------------------------------------------------------------- thresholds
+def threshold_rejections(ledger_records, events, signals_mod):
+    """What happened (MINT's own HIT / PARTIAL / MISS verdict) to forecasts that a threshold kept out:
+    below the probability floor, selector "no trade", and "not strong enough to ride" (sent to confirm).
+    Lets us judge the thresholds themselves, since MINT's probabilities are not calibrated yet."""
+    verdict = {}
+    for ev in events:
+        s = signals_mod.to_signal(ev, parse_time("2100-01-01"))
+        if s:
+            verdict[s["event_id"]] = s["outcome"] or "unknown"
+    groups = defaultdict(lambda: defaultdict(int))
+    for r in ledger_records:
+        if r.get("type") == "signal" and r.get("eligible") is False and "probability" in (r.get("reason") or ""):
+            groups["below probability floor"][verdict.get(r["event_id"], "unknown")] += 1
+        elif r.get("type") == "signal" and r.get("eligible"):
+            groups["eligible (for comparison)"][verdict.get(r["event_id"], "unknown")] += 1
+        elif r.get("type") == "decision" and r.get("portfolio") == "D" and r.get("stage") == "signal":
+            if r.get("action") == "none" and (r.get("reason") or "").startswith("selector:"):
+                key = "selector: " + (r.get("selector_reason") or "").split(" (")[0].split(" only")[0][:40]
+                groups[key][verdict.get(r["event_id"], "unknown")] += 1
+            elif r.get("chosen") == "confirm" and (r.get("selector_reason") or "").startswith("not strong enough"):
+                groups["ride threshold not met (sent to confirm)"][verdict.get(r["event_id"], "unknown")] += 1
+    out = []
+    for k, c in groups.items():
+        decided = c.get("hit", 0) + c.get("miss", 0)
+        out.append({"group": k, "forecasts": sum(c.values()), "hit": c.get("hit", 0), "partial": c.get("partial", 0),
+                    "miss": c.get("miss", 0), "no_clear_move": c.get("no_clear_move", 0),
+                    "still_open": sum(v for kk, v in c.items() if kk not in ("hit", "partial", "miss", "no_clear_move")),
+                    "hit_rate_of_decided": round(c.get("hit", 0) / decided, 3) if decided else None})
+    return sorted(out, key=lambda x: x["group"])
+
+
 # ---------------------------------------------------------------------------------------------------- costs
 def cost_sensitivity(trades, scenarios):
     out = []
@@ -222,6 +254,7 @@ def evaluate(state, ledger_records, events, cfg, signals_mod):
         "q3_confidence": {"calibration_all_eligible_forecasts": calibration(events, start, cfg, signals_mod),
                           "trades_by_probability": q3_trades},
         "q4_conditions_exploratory": q4,
+        "threshold_rejections": threshold_rejections(ledger_records, events, signals_mod),
         "cost_sensitivity": {pid: cost_sensitivity(by_pf[pid], cfg["evaluation"]["cost_scenarios"])
                              for pid in ("A", "B", "C", "D")},
         "checkpoint": {"weeks_elapsed": round(weeks, 2), "closed_trades": main_closed,

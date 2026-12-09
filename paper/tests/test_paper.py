@@ -33,7 +33,8 @@ def make_engine(tmp_path, market, events, c=None):
     c = c or cfg()
     return Engine(c, KrakenFutures(get=market.get), events_loader=lambda: events,
                   state_path=tmp_path / "state.json", prev_path=tmp_path / "prev.json",
-                  lock_path=tmp_path / "lock.json", ledger=store.Ledger(tmp_path / "ledger"))
+                  lock_path=tmp_path / "lock.json", ledger=store.Ledger(tmp_path / "ledger"),
+                  runlog_path=tmp_path / "runs.jsonl", sleep=market.advance, clock=lambda: market.now)
 
 
 def run_at(eng, market, t):
@@ -42,13 +43,17 @@ def run_at(eng, market, t):
 
 
 # ------------------------------------------------------------------------------------------------- venue
-def test_fees_are_read_as_percent_and_sanity_checked():
+def test_fees_come_from_the_published_tier_not_the_deprecated_api(tmp_path):
     m = FakeMarket()
-    fees = KrakenFutures(get=m.get).fee_schedules()
-    assert fees["fs-1"]["taker"] == pytest.approx(0.0005)        # 0.05% -> 0.0005
-    m.fee_pct = 5.0                                              # 5% would be absurd
-    with pytest.raises(DataError):
-        KrakenFutures(get=m.get).fee_schedules()
+    t = T0 + timedelta(hours=1)
+    e = make_engine(tmp_path, m, [make_event("FEE1", "Bitcoin", "up", t - timedelta(minutes=1), mid=1.5)])
+    r = run_at(e, m, t)
+    assert not any("feeschedules" in u for u in m.calls)       # deprecated endpoint never called
+    pos = r["state"]["portfolios"]["A"]["positions"]["Bitcoin"]
+    assert pos["taker_fee"] == e.cfg["fees"]["taker"] == 0.0005
+    assert pos["entry_fee"] == pytest.approx(pos["qty"] * pos["entry_price"] * 0.0005)
+    src = (PAPER / "venue.py").read_text() + (PAPER / "engine.py").read_text()
+    assert "feeScheduleUid" not in src.replace("feeScheduleUid field", "")
 
 
 def test_funding_interval_is_measured_not_assumed():
@@ -75,16 +80,16 @@ def test_fill_includes_slippage_allowance():
     c = cfg()
     book = {"asks": [(100.0, 10)], "bids": [(99.0, 10)]}
     px, _ = broker.market_fill(1, 1, book, c)
-    bps = c["execution"]["latency_slippage_bps"] + c["execution"]["extra_slippage_bps"]
+    bps = c["execution"]["extra_slippage_bps"]
     assert px == pytest.approx(100 * (1 + bps / 1e4))
     px, _ = broker.market_fill(-1, 1, book, c)
     assert px == pytest.approx(99 * (1 - bps / 1e4))
 
 
-def _pos(side=1, entry=100.0, stop=98.0, target=103.0):
+def _pos(side=1, entry=100.0, stop=98.0, target=103.0, opened=T0):
     return {"side": side, "stop": stop, "target": target, "last_candle": (T0 - timedelta(minutes=1)).isoformat(),
-            "entry_time": T0.isoformat(), "qty": 1, "funding": 0.0, "funding_events": 0,
-            "last_funding": T0.isoformat(), "entry_price": entry}
+            "entry_time": opened.isoformat(), "qty": 1, "funding": 0.0, "funding_open": 0.0, "funding_periods": 0,
+            "funding_settled_to": opened.isoformat(), "entry_price": entry}
 
 
 def test_stop_is_assumed_first_when_one_candle_hits_both():
@@ -108,15 +113,59 @@ def test_entry_candle_is_never_used_for_exits():
     assert broker.check_resting_exits(pos, [(T0, 100, 104, 97, 101)], T0 + timedelta(minutes=5), c) is None
 
 
-def test_funding_sign_long_pays_short_receives():
-    rates = [(T0 + timedelta(hours=1), 0.0001)]
-    minute = [(T0 + timedelta(hours=1), 100, 100, 100, 100)]
+FLAT = [(T0 + timedelta(minutes=i), 100, 100, 100, 100) for i in range(0, 600)]
+RATES = [(T0 + timedelta(hours=h), 0.0001) for h in range(0, 10)]          # 0.01% per hour
+
+
+def test_funding_direction_long_pays_short_receives():
     long_, short = _pos(1), _pos(-1)
-    broker.apply_funding(long_, rates, minute, T0 + timedelta(hours=2), 100)
-    broker.apply_funding(short, rates, minute, T0 + timedelta(hours=2), 100)
-    assert long_["funding"] == pytest.approx(-0.01) and short["funding"] == pytest.approx(0.01)
-    broker.apply_funding(long_, rates, minute, T0 + timedelta(hours=3), 100)   # never charged twice
-    assert long_["funding_events"] == 1
+    broker.accrue_funding(long_, RATES, 1.0, T0 + timedelta(hours=2), FLAT, 100, None)
+    broker.accrue_funding(short, RATES, 1.0, T0 + timedelta(hours=2), FLAT, 100, None)
+    assert long_["funding"] == pytest.approx(-0.02) and short["funding"] == pytest.approx(0.02)
+
+
+def test_funding_partial_periods_are_pro_rata():
+    # opened 12:20 (T0+20m); still open at T0+1h30m: 40 min of hour 0 settled, 30 min of hour 1 accrued, unsettled
+    p = _pos(1, opened=T0 + timedelta(minutes=20))
+    pays, _ = broker.accrue_funding(p, RATES, 1.0, T0 + timedelta(minutes=90), FLAT, 100, None)
+    assert len(pays) == 1 and pays[0]["fraction"] == pytest.approx(40 / 60)
+    assert p["funding"] == pytest.approx(-0.01 * 40 / 60)
+    assert p["funding_open"] == pytest.approx(-0.01 * 30 / 60)
+    # next run: the open part is recomputed, never double counted
+    pays, _ = broker.accrue_funding(p, RATES, 1.0, T0 + timedelta(minutes=110), FLAT, 100, None)
+    assert pays == [] and p["funding_open"] == pytest.approx(-0.01 * 50 / 60)
+
+
+def test_funding_stops_at_closure_and_settles_the_partial_period():
+    p = _pos(-1, opened=T0 + timedelta(minutes=10))
+    broker.accrue_funding(p, RATES, 1.0, T0 + timedelta(minutes=70), FLAT, 100, None)
+    pays, _ = broker.accrue_funding(p, RATES, 1.0, T0 + timedelta(minutes=95), FLAT, 100, None, settle_all=True)
+    assert pays[-1]["fraction"] == pytest.approx(35 / 60)
+    assert p["funding"] == pytest.approx(0.01 * (50 + 35) / 60) and p["funding_open"] == 0
+    total_before = p["funding"]
+    broker.accrue_funding(p, RATES, 1.0, T0 + timedelta(minutes=95), FLAT, 100, None, settle_all=True)
+    assert p["funding"] == total_before                       # nothing accrues past the exit time
+
+
+def test_current_period_uses_live_rate_when_history_has_not_caught_up():
+    p = _pos(1, opened=T0 + timedelta(hours=9, minutes=30))
+    rates = RATES[:10]                                         # last known period starts at T0+9h
+    broker.accrue_funding(p, rates, 1.0, T0 + timedelta(hours=10, minutes=30), FLAT, 100, 0.0005)
+    assert p["funding"] == pytest.approx(-0.01 * 0.5)          # 30 min of hour 9 at 0.01%
+    assert p["funding_open"] == pytest.approx(-0.05 * 0.5)     # 30 min of hour 10 at the live 0.05%
+
+
+def test_execution_uses_the_post_delay_book_not_decision_prices(tmp_path):
+    t = T0 + timedelta(hours=1)
+    jump = t + timedelta(seconds=1)                            # price moves 1% during the 2 s delay
+    m = FakeMarket(custom_path={"PF_XBTUSD": lambda x: 90000.0 * (1.01 if x >= jump else 1.0)})
+    e = make_engine(tmp_path, m, [make_event("DLY", "Bitcoin", "up", t - timedelta(minutes=1), mid=2.0, prob=0.7)])
+    r = run_at(e, m, t)
+    pos = r["state"]["portfolios"]["A"]["positions"]["Bitcoin"]
+    assert pos["decision_mid"] == pytest.approx(90000.0, rel=1e-4)
+    assert pos["entry_mid"] == pytest.approx(90900.0, rel=1e-4)   # filled against the execution-time book
+    assert pos["entry_price"] > 90900.0
+    assert parse_time(pos["entry_time"]) == t + timedelta(seconds=2)
 
 
 # ------------------------------------------------------------------------------------------------- selector
@@ -261,6 +310,10 @@ def test_corrupt_state_is_restored_from_backup_never_reset(tmp_path):
     (tmp_path / "state.json").write_text("{ broken")
     st, incident = store.load_state(tmp_path / "state.json", tmp_path / "prev.json")
     assert st and "restored" in incident
+    r = run_at(e, m, t + timedelta(minutes=10))                  # the next run recovers and saves cleanly
+    assert any("restored" in w for w in r["health"]["warnings"])
+    assert store.load_state(tmp_path / "state.json", tmp_path / "prev.json")[1] is None
+    (tmp_path / "state.json").write_text("{ broken")
     (tmp_path / "prev.json").write_text("also broken")
     with pytest.raises(store.StateCorrupt):
         store.load_state(tmp_path / "state.json", tmp_path / "prev.json")
@@ -395,9 +448,8 @@ def test_daily_loss_stop_blocks_new_trades(tmp_path):
     st, _ = store.load_state(tmp_path / "state.json", tmp_path / "prev.json")
     pf = st["portfolios"]["A"]
     pf["halted_day"] = t.strftime("%Y-%m-%d")
-    snap = {"asset": "Bitcoin", "ask": 100.0, "bid": 99.9, "taker_fee": 0.0005, "qty_step": 0.0001, "mid": 99.95}
-    e.snaps = {"Bitcoin": snap}
-    qty, why = e._risk_size(pf, {"side": 1, "stop_pct": 1.0}, snap, t)
+    qty, why = e._risk_size(pf, {"side": 1, "stop_pct": 1.0, "strategy": "ride"}, "Bitcoin", 99.9, 100.0,
+                            {"Bitcoin": 99.95}, t)
     assert qty == 0 and "daily loss stop" in why
 
 
@@ -408,11 +460,12 @@ def test_position_size_respects_risk_and_caps(tmp_path):
     run_at(e, m, t)
     st, _ = store.load_state(tmp_path / "state.json", tmp_path / "prev.json")
     pf = st["portfolios"]["A"]
-    snap = {"asset": "Bitcoin", "ask": 100.0, "bid": 99.9, "taker_fee": 0.0005, "qty_step": 0.0001, "mid": 99.95}
-    e.snaps = {"Bitcoin": snap}
-    qty, _ = e._risk_size(pf, {"side": 1, "stop_pct": 2.0}, snap, t)       # 1% risk / 2% stop = 50% of equity
-    assert qty * 100 <= 10000 * 0.5 + 1e-6
-    qty, _ = e._risk_size(pf, {"side": 1, "stop_pct": 0.1}, snap, t)       # tiny stop: capped at 50% of equity
-    assert qty * 100 <= 5000 + 1e-6
-    qty, _ = e._risk_size(pf, {"side": 1, "stop_pct": 10.0}, snap, t)      # wide stop: risk-limited
+    rs = lambda stop: e._risk_size(pf, {"side": 1, "stop_pct": stop, "strategy": "ride"}, "Bitcoin", 99.9, 100.0,
+                                   {"Bitcoin": 99.95}, t)
+    eq = equity_of(pf, {"Bitcoin": 99.95, "Gold": m.price("PF_PAXGUSD", t)})
+    qty, _ = rs(2.0)                                                        # 1% risk / 2% stop = 50% of equity
+    assert qty * 100 <= eq * 0.5 + 1e-6
+    qty, _ = rs(0.1)                                                        # tiny stop: capped at 50% of equity
+    assert qty * 100 <= eq * 0.5 + 1e-6
+    qty, _ = rs(10.0)                                                       # wide stop: risk-limited
     assert qty * 100 * 0.10 <= 100 + 1e-6

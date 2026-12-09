@@ -27,12 +27,13 @@ It is a measuring instrument, not a money-maker. It holds no credentials and can
 - **Why not Binance:** MINT runs on GitHub's US servers, and Binance answers US addresses with HTTP 451 for futures data.
 - **Gold proxy:** PAX Gold is the same token MINT already uses as its gold price. Its order book is thin, so realistic slippage matters there.
 
-**Read dynamically, never hard-coded:**
+**Fees:** Kraken deprecated its Futures fee-schedule endpoints (and the instruments' `feeScheduleUid` field) on 2026-06-22. Their values no longer match the fees charged, and the real per-account rate needs an API key. V1 therefore uses a **documented published tier** from `config.json`: Tier 1 (30-day futures volume under $5M), maker 0.02% and taker 0.05%, from Kraken's published fee table (as of 2026-07-09). The source and date are shown on the dashboard. No fee endpoint is called and there are no keys.
+
+**Read from the API:**
 
 | Item | Source | Refresh |
 |---|---|---|
-| Taker fee | The instrument's own fee schedule, lowest-volume tier. Kraken publishes it in percent; the code converts it to a fraction. | Daily, cached; a failed refresh falls back to the cached value |
-| Funding rate and interval | Real historical rates. The interval is measured from the timestamps. | Every run |
+| Funding rate and interval | Real historical rates; the interval is measured from the timestamps. The current period uses the live ticker rate (absolute rate ÷ mark price). | Every run |
 | Quantity step and tick | Instruments list | Daily |
 | Order book, bid/ask | Live, at decision time | Every run |
 | Candles | 1-minute candles (exits, reaction) and 1-hour candles (volatility, trend), closed candles only | Every run |
@@ -109,13 +110,17 @@ Every portfolio starts with **$10,000**, has the same risk limits and sees the s
 
 ## 8. Simulation rules (the paper broker)
 
-1. **Entries and time exits:** market orders filled by walking the **live order book fetched at the decision moment**. A latency allowance (2 bps) and an extra slippage allowance (3 bps) are added. An order bigger than the visible depth is rejected; there are no partial fills.
+1. **Entries and time exits:** decisions use the book fetched at decision time. The engine then **waits the configured execution delay (2 s), fetches a NEW order book, and fills every queued order against that execution-time book** (exits first, then entries). Decision-time prices are never used as fill prices. Sizing and limits are checked against the real fill estimate. An extra slippage allowance (3 bps) covers what a public book cannot show. An order bigger than the visible depth is rejected; there are no partial fills.
 2. **Stops and targets:** assumed to rest on the exchange and checked against real 1-minute candles that closed after the entry candle.
    - If one candle hits both, the **stop is assumed to fill first**.
    - A gap through the stop fills at the candle **open**.
    - Both pay the taker fee and the slippage allowances.
 3. **Time exits:** run at the first engine run after the window ends, at the live book. This matches how the system would actually behave.
-4. **Funding:** charged or paid at every real funding timestamp while a position is open, using the real rate and the 1-minute price at that time. Longs pay positive rates.
+4. **Funding (Kraken perpetuals):** accrues **continuously** while a position is open and settles at the end of each funding period or when the position closes.
+   - Partial periods are charged pro rata; a position opened at 12:20 pays 40/60 of that hour's rate.
+   - Funding stops at the exit time, which for a stop or target is the candle in which it filled.
+   - The unsettled part of the current period counts in equity and is recomputed each run, so it is never double counted.
+   - Longs pay positive rates; shorts receive them.
 5. **Fees:** taker fee on both sides, using the value read from the exchange.
 6. **Known limitations:** historical order books are not available, so stop and target fills use candle prices plus the allowance. Market impact and queue position are not modelled. Results are a best case and should be read that way.
 
@@ -128,6 +133,24 @@ Every portfolio starts with **$10,000**, has the same risk limits and sees the s
 | Corrupted state | Atomic writes (temporary file, fsync, rename). A checksum on the state. The previous good copy is kept and restored automatically, with the incident logged. If both copies are bad, the run **refuses to run**; it never silently resets. |
 | Data outage | No new trades on the affected asset. Exits are re-checked from candles at the next good run. Errors are shown on the dashboard. |
 | Workflow impact | `continue-on-error`, a 4-minute step timeout, no secrets, writes only to its own folders. |
+
+## 9a. Validation mode and the official start
+
+`config.json` → `mode`:
+
+- **`validation`**: a separate state, ledger and run log in `paper/validation/`. The dashboard data goes to `docs/paper/validation/data.json` and the page is `/paper/?run=validation`, with a "validation run" banner.
+- **`official`**: `paper/state/` and `paper/ledger/`, starting from fresh $10,000 balances.
+
+Switching the mode is the reset: the official experiment starts clean and every validation record is kept. A state file from the other mode is refused.
+
+`python -m paper.validate` checks the following and writes `validation_report.md`:
+
+- state integrity, ledger duplicates, run gaps and errors;
+- candle freshness and the timing of every fill after the delay;
+- portfolio accounting for every portfolio;
+- funding consistency, fractions and direction;
+- decision completeness and limits;
+- that the dashboard matches the state.
 
 ## 10. Records
 

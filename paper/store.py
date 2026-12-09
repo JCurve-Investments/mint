@@ -77,7 +77,10 @@ def load_state(path=STATE, prev=PREV):
 
 def save_state(state, loaded_seq, path=STATE, prev=PREV):
     """Atomic save. Refuses if someone else saved since we loaded (sequence number moved)."""
-    cur = read_json(path) if path.exists() else None
+    try:
+        cur = read_json(path) if path.exists() else None
+    except (json.JSONDecodeError, OSError):
+        cur = None                                   # a corrupt current file is replaced; the good prev copy is kept
     if cur and _valid(cur) and cur.get("seq") != loaded_seq:
         raise LockBusy(f"state changed during this run (seq {loaded_seq} -> {cur.get('seq')}); not overwriting")
     if cur and _valid(cur):

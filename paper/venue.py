@@ -1,12 +1,16 @@
 """
 Market data from Kraken Futures' PUBLIC API (no account, no keys).
 
+Fees are NOT read from the API: Kraken deprecated the Futures fee-schedule endpoints (and the instruments'
+feeScheduleUid field) on 2026-06-22; their values no longer match the fees charged, and the real per-account rate
+is only available to signed-in (keyed) accounts. Paper trading therefore uses a documented, published fee tier from
+config.json ("fees"), with its source and date shown on the dashboard.
+
 Why Kraken Futures: MINT runs on GitHub's US servers, and Binance blocks US addresses (HTTP 451) for its futures
 data. Kraken Futures lists perpetual contracts for both MINT assets (PF_XBTUSD for Bitcoin, PF_PAXGUSD for gold
-via the PAX Gold token), publishes its fee schedules, funding history, order books and 1-minute candles publicly.
+via the PAX Gold token), publishes funding history, order books and 1-minute candles publicly.
 
-Nothing is hard-coded: fees, funding rates, the funding interval, tick and quantity steps are all read from the
-API. Every value is sanity-checked; anything odd raises DataError and the engine will not open trades on it.
+Funding rates, the funding interval, tick and quantity steps are read from the API (fees: see above). Every value is sanity-checked; anything odd raises DataError and the engine will not open trades on it.
 """
 
 import statistics
@@ -36,28 +40,10 @@ class KrakenFutures:
             out[sym] = {"symbol": sym, "tradeable": bool(i.get("tradeable", True)),
                         "tick": fnum(i.get("tickSize")), "qty_step": step,
                         "contract_size": fnum(i.get("contractSize")) or 1.0,
-                        "fee_schedule": i.get("feeScheduleUid"), "type": i.get("type"),
+                        "type": i.get("type"),
                         "max_position": fnum(i.get("maxPositionSize"))}
         if not out:
             raise DataError("instruments: empty response")
-        return out
-
-    def fee_schedules(self):
-        """uid -> {"name", "taker", "maker"} as FRACTIONS (Kraken publishes percent), lowest-volume tier
-        (what a new account pays)."""
-        d = self.get(f"{BASE}/derivatives/api/v3/feeschedules")
-        out = {}
-        for s in d.get("feeSchedules") or []:
-            tiers = [t for t in (s.get("tiers") or []) if fnum(t.get("takerFee")) is not None]
-            if not tiers:
-                continue
-            base = min(tiers, key=lambda t: fnum(t.get("usdVolume")) or 0.0)
-            taker, maker = fnum(base.get("takerFee")) / 100, (fnum(base.get("makerFee")) or 0.0) / 100
-            if not (0 <= taker <= 0.002):            # 0%..0.2%: anything else means the format changed
-                raise DataError(f"fee schedule {s.get('name')}: taker fee {taker:.5f} out of range")
-            out[s.get("uid")] = {"name": s.get("name"), "taker": taker, "maker": maker}
-        if not out:
-            raise DataError("fee schedules: none found")
         return out
 
     def funding_history(self, symbol):
@@ -90,7 +76,13 @@ class KrakenFutures:
                     raise DataError(f"ticker {symbol}: bad bid/ask {bid}/{ask}")
                 if t.get("suspended"):
                     raise DataError(f"ticker {symbol}: market suspended")
-                return {"bid": bid, "ask": ask, "mark": fnum(t.get("markPrice")), "last": fnum(t.get("last")),
+                mark = fnum(t.get("markPrice"))
+                fr = fnum(t.get("fundingRate"))            # absolute: USD per contract per hour
+                rel = (fr / mark) if (fr is not None and mark) else None
+                if rel is not None and abs(rel) > 0.01:
+                    rel = None                              # implausible: ignore rather than trust
+                return {"bid": bid, "ask": ask, "mark": mark, "last": fnum(t.get("last")),
+                        "funding_rel_current": rel,
                         "index": fnum(t.get("indexPrice")), "vol24h": fnum(t.get("vol24h")),
                         "volume_quote": fnum(t.get("volumeQuote")), "open_interest": fnum(t.get("openInterest"))}
         raise DataError(f"ticker {symbol}: not listed")
@@ -137,8 +129,9 @@ def describe_assumptions():
     return {
         "venue": "Kraken Futures public API (futures.kraken.com)",
         "why": "reachable from MINT's US-based GitHub servers; Binance futures data is blocked there (HTTP 451)",
-        "fees": "taker fee of the instrument's own fee schedule, lowest-volume tier, re-read daily",
-        "funding": "real historical funding rates; interval measured from the rate timestamps",
+        "fees": "published Kraken Futures fee tier from config (the API fee-schedule endpoints are deprecated)",
+        "funding": "accrued continuously from real funding rates, settled at each period end or on close; "
+                   "interval measured from the rate timestamps",
     }
 
 

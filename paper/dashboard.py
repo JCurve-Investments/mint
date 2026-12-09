@@ -41,7 +41,8 @@ def build(state, ledger_records, events, cfg):
                 rows.append([day, vals[int(0.05 * (len(vals) - 1))], vals[len(vals) // 2], vals[int(0.95 * (len(vals) - 1))]])
         band[prefix] = rows
     return {
-        "generated": iso(utcnow()), "paper_only": True, "start": state["start"], "last_run": state["last_run"],
+        "generated": iso(utcnow()), "paper_only": True, "mode": state.get("mode", "official"),
+        "fees": cfg.get("fees"), "start": state["start"], "last_run": state["last_run"],
         "health": state.get("health"), "reference": state.get("reference"),
         "portfolios": [{"id": pid, "name": pf.get("name"), "kind": pf["kind"]} for pid, pf in pfs.items()
                        if not pf.get("control")],

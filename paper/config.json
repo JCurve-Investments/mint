@@ -3,9 +3,14 @@
   "paper_only": true,
   "start_capital": 10000,
   "venue": "kraken_futures",
-  "instruments": {"Bitcoin": "PF_XBTUSD", "Gold": "PF_PAXGUSD"},
+  "instruments": {
+    "Bitcoin": "PF_XBTUSD",
+    "Gold": "PF_PAXGUSD"
+  },
   "eligibility": {
-    "states": ["alerted"],
+    "states": [
+      "alerted"
+    ],
     "min_probability": 0.55,
     "max_signal_age_minutes": 30
   },
@@ -18,7 +23,7 @@
     "cost_hurdle_multiple": 3.0
   },
   "execution": {
-    "latency_slippage_bps": 2.0,
+    "delay_seconds": 2.0,
     "extra_slippage_bps": 3.0,
     "max_book_levels": 200
   },
@@ -27,8 +32,15 @@
     "min_stop_to_target": 1.0
   },
   "strategies": {
-    "confirm": {"confirm_fraction": 0.25, "max_wait_fraction": 0.34},
-    "fade": {"overreaction_multiple": 1.5, "target_fraction": 0.5, "max_wait_fraction": 0.34}
+    "confirm": {
+      "confirm_fraction": 0.25,
+      "max_wait_fraction": 0.34
+    },
+    "fade": {
+      "overreaction_multiple": 1.5,
+      "target_fraction": 0.5,
+      "max_wait_fraction": 0.34
+    }
   },
   "selector": {
     "fade_reaction_ratio": 1.5,
@@ -39,11 +51,34 @@
     "ride_min_trend_score": -0.5
   },
   "portfolios": [
-    {"id": "A", "name": "Ride the news", "kind": "strategy", "strategy": "ride"},
-    {"id": "B", "name": "Wait for confirmation", "kind": "strategy", "strategy": "confirm"},
-    {"id": "C", "name": "Fade the overreaction", "kind": "strategy", "strategy": "fade"},
-    {"id": "D", "name": "Adaptive (MINT selects)", "kind": "adaptive"},
-    {"id": "G", "name": "Buy and hold (50/50)", "kind": "buy_hold"}
+    {
+      "id": "A",
+      "name": "Ride the news",
+      "kind": "strategy",
+      "strategy": "ride"
+    },
+    {
+      "id": "B",
+      "name": "Wait for confirmation",
+      "kind": "strategy",
+      "strategy": "confirm"
+    },
+    {
+      "id": "C",
+      "name": "Fade the overreaction",
+      "kind": "strategy",
+      "strategy": "fade"
+    },
+    {
+      "id": "D",
+      "name": "Adaptive (MINT selects)",
+      "kind": "adaptive"
+    },
+    {
+      "id": "G",
+      "name": "Buy and hold (50/50)",
+      "kind": "buy_hold"
+    }
   ],
   "controls": {
     "seed": 20261209,
@@ -55,20 +90,72 @@
     "checkpoint_closed_trades": 100,
     "bootstrap_samples": 2000,
     "cluster_hours": 12,
-    "probability_bins": [0.0, 0.55, 0.65, 0.75, 1.01],
+    "probability_bins": [
+      0.0,
+      0.55,
+      0.65,
+      0.75,
+      1.01
+    ],
     "cost_scenarios": [
-      {"name": "as simulated", "fee_x": 1.0, "slip_bps": 0, "funding_x": 1.0},
-      {"name": "fees x1.5", "fee_x": 1.5, "slip_bps": 0, "funding_x": 1.0},
-      {"name": "fees x2", "fee_x": 2.0, "slip_bps": 0, "funding_x": 1.0},
-      {"name": "+5 bps slippage per side", "fee_x": 1.0, "slip_bps": 5, "funding_x": 1.0},
-      {"name": "+10 bps slippage per side", "fee_x": 1.0, "slip_bps": 10, "funding_x": 1.0},
-      {"name": "funding x2", "fee_x": 1.0, "slip_bps": 0, "funding_x": 2.0},
-      {"name": "all worse (fees x2, +10 bps, funding x2)", "fee_x": 2.0, "slip_bps": 10, "funding_x": 2.0}
+      {
+        "name": "as simulated",
+        "fee_x": 1.0,
+        "slip_bps": 0,
+        "funding_x": 1.0
+      },
+      {
+        "name": "fees x1.5",
+        "fee_x": 1.5,
+        "slip_bps": 0,
+        "funding_x": 1.0
+      },
+      {
+        "name": "fees x2",
+        "fee_x": 2.0,
+        "slip_bps": 0,
+        "funding_x": 1.0
+      },
+      {
+        "name": "+5 bps slippage per side",
+        "fee_x": 1.0,
+        "slip_bps": 5,
+        "funding_x": 1.0
+      },
+      {
+        "name": "+10 bps slippage per side",
+        "fee_x": 1.0,
+        "slip_bps": 10,
+        "funding_x": 1.0
+      },
+      {
+        "name": "funding x2",
+        "fee_x": 1.0,
+        "slip_bps": 0,
+        "funding_x": 2.0
+      },
+      {
+        "name": "all worse (fees x2, +10 bps, funding x2)",
+        "fee_x": 2.0,
+        "slip_bps": 10,
+        "funding_x": 2.0
+      }
     ]
   },
   "limits": {
     "lock_stale_minutes": 15,
     "max_ledger_decisions_per_run": 2000,
-    "reference_data_max_age_hours": 24
+    "reference_data_max_age_hours": 24,
+    "max_book_age_seconds": 20,
+    "max_candle_lag_minutes": 5
+  },
+  "mode": "validation",
+  "fees": {
+    "tier": "Tier 1 (30-day futures volume under $5M)",
+    "maker": 0.0002,
+    "taker": 0.0005,
+    "source": "https://support.kraken.com/gb/articles/cross-platform-fee-tier-changes",
+    "as_of": "2026-07-09",
+    "note": "Kraken Futures fee-schedule API endpoints were deprecated on 2026-06-22; the published tier is used instead."
   }
 }

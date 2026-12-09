@@ -95,6 +95,12 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px}
   </div>
 
   <section>
+    <h2>Forecasts kept out by thresholds</h2>
+    <p class="note">MINT's own verdict on forecasts that a threshold rejected, next to the eligible ones. Because MINT's probabilities are not calibrated yet, this checks whether the thresholds themselves help.</p>
+    <table id="thr"></table>
+  </section>
+
+  <section>
     <h2>Cost sensitivity</h2>
     <p class="note">Net P&amp;L of closed trades re-priced under worse costs (approximate: exits are not re-simulated).</p>
     <div class="scroll"><table id="costs"></table></div>
@@ -165,8 +171,10 @@ function chart(data){
     '<span><i style="background:#C9A227;opacity:.5"></i>Random selector band</span><span><i style="background:#9CA3AF"></i>Random entry band</span>';
 }
 function diffCell(d){if(!d)return"–";const ci=d.ci95?` <span class="note">[${money(d.ci95[0])} … ${money(d.ci95[1])}]</span>`:' <span class="note">(too few episodes)</span>';return `<span class="${cls(d.diff_total)}">${money(d.diff_total)}</span>${ci}`}
-fetch("data.json?"+Date.now()).then(r=>r.json()).then(D=>{
+const RUN=new URLSearchParams(location.search).get("run")=="validation"?"validation":"official";
+fetch((RUN=="validation"?"validation/data.json":"data.json")+"?"+Date.now()).then(r=>r.json()).then(D=>{
   const E=D.evaluation, M=E.metrics, cp=E.checkpoint;
+  if(D.mode=="validation"){document.querySelector(".banner").insertAdjacentHTML("afterend",'<div class="banner" style="border-color:#C2410C;background:#FBE9E1">VALIDATION RUN: a reliability test, not the official experiment. Its results are kept separately and do not count.</div>')}
   $("meta").textContent=`Started ${t(D.start)} · last updated ${t(D.last_run)} · instruments ${Object.entries(D.config.instruments).map(([a,s])=>a+" "+s).join(", ")}`;
   $("cp-note").textContent=cp.note;
   $("kpis").innerHTML=[["Weeks elapsed",`${cp.weeks_elapsed} of ${cp.target_weeks}`],
@@ -198,6 +206,9 @@ fetch("data.json?"+Date.now()).then(r=>r.json()).then(D=>{
   $("brier").textContent=cal.brier_hit_vs_miss==null?"":`Brier score (HIT vs MISS, lower is better; 0.25 = coin flip): ${cal.brier_hit_vs_miss} over ${cal.decided} forecasts.`;
   table($("q3t"),[{h:"Trades by probability",f:r=>r.band},{h:"Trades",num:1,f:r=>r.trades},{h:"Avg net P&L",num:1,f:r=>money(r.avg_net_pnl),c:r=>cls(r.avg_net_pnl)},{h:"Win rate",num:1,f:r=>(r.win_rate*100).toFixed(0)+"%"}],E.q3_confidence.trades_by_probability);
   table($("q4"),[{h:"Selector chose",f:r=>r.choice},{h:"Decisions",num:1,f:r=>r.decisions},{h:"Closed trades",num:1,f:r=>r.closed_trades},{h:"Net P&L",num:1,f:r=>money(r.net_pnl),c:r=>cls(r.net_pnl)}],E.q4_conditions_exploratory);
+  table($("thr"),[{h:"Group",f:r=>esc(r.group)},{h:"Forecasts",num:1,f:r=>r.forecasts},{h:"HIT",num:1,f:r=>r.hit},{h:"PARTIAL",num:1,f:r=>r.partial},
+    {h:"MISS",num:1,f:r=>r.miss},{h:"No clear move",num:1,f:r=>r.no_clear_move},{h:"Still open",num:1,f:r=>r.still_open},
+    {h:"HIT rate (HIT+MISS)",num:1,f:r=>r.hit_rate_of_decided==null?"–":(r.hit_rate_of_decided*100).toFixed(0)+"%"}],E.threshold_rejections||[]);
   const scen=(E.cost_sensitivity.A||[]).map(s=>s.scenario);
   table($("costs"),[{h:"Scenario",f:r=>r},...["A","B","C","D"].map(p=>({h:p,num:1,f:r=>{const x=(E.cost_sensitivity[p]||[]).find(s=>s.scenario==r);return x?`<span class="${cls(x.net_pnl)}">${money(x.net_pnl)}</span>`:"–"}}))],scen);
   table($("open"),[{h:"Portfolio",f:r=>r.portfolio},{h:"Asset",f:r=>r.asset},{h:"Side",f:r=>r.side>0?"long":"short"},{h:"Strategy",f:r=>r.strategy},
@@ -223,11 +234,12 @@ fetch("data.json?"+Date.now()).then(r=>r.json()).then(D=>{
   $("assume").innerHTML=D.assumptions.map(a=>`<li>${esc(a)}</li>`).join("");
   const h=D.health||{},ref=(D.reference||{}).assets||{};
   $("health").innerHTML=`<p>Source: ${esc(D.data_source.venue)} — ${esc(D.data_source.why)}.</p>`+
+    (D.fees?`<p class="note">Fees: ${esc(D.fees.tier)}, maker ${(D.fees.maker*100).toFixed(3)}%, taker ${(D.fees.taker*100).toFixed(3)}% — <a href="${esc(D.fees.source)}">published schedule</a> as of ${esc(D.fees.as_of)}. ${esc(D.fees.note||"")}</p>`:"")+
     `<table><tr><th>Asset</th><th>Status</th><th class="num">Taker fee</th><th>Fee source</th></tr>`+
     Object.entries(h.assets||{}).map(([a,s])=>`<tr><td>${a}</td><td><span class="pill ${s=="ok"?"ok":"bad"}">${esc(s)}</span></td><td class="num">${ref[a]?(ref[a].taker*100).toFixed(3)+"%":"–"}</td><td>${ref[a]?esc(ref[a].fee_name+" · "+ref[a].fee_source):"–"}</td></tr>`).join("")+`</table>`+
     `<p class="note">Fees re-read ${t((D.reference||{}).time)}. Errors: ${(h.errors||[]).length}, warnings: ${(h.warnings||[]).length}.</p>`+
     [...(h.errors||[]),...(h.warnings||[])].map(e=>`<div class="note">• ${esc(e)}</div>`).join("");
-}).catch(e=>{$("meta").textContent="Paper trading data is not available yet ("+e+").";});
+}).catch(e=>{$("meta").innerHTML=(RUN=="official"?'The official experiment has not started yet. <a href="?run=validation">See the validation run</a>.':"Validation data is not available yet.")+``;});
 </script>
 </body>
 </html>

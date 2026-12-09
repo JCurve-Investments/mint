@@ -79,10 +79,11 @@ def build_snapshot(venue, asset, symbol, now, meta, since):
         "taker_fee": meta["taker"], "fee_schedule": meta.get("fee_name"),
         "funding_interval_h": meta["funding_interval_h"],
         "funding_last_rate": meta["funding"][-1][1] if meta.get("funding") else None,
+        "funding_rel_current": tick.get("funding_rel_current"),
         "qty_step": meta.get("qty_step"), "tick": meta.get("tick"),
     }
     # full book and candles are kept in memory for fills and exit checks, not stored in the ledger
-    return snap, {"book": book, "hourly": hourly, "minute": minute}
+    return snap, {"book": book, "hourly": hourly, "minute": minute, "fetched_at": now}
 
 
 def round_trip_cost_pct(snap, notional, live, cfg):
@@ -93,7 +94,7 @@ def round_trip_cost_pct(snap, notional, live, cfg):
     buy = walk_book(live["book"]["asks"], qty) if live else None
     impact_bps = ((buy / snap["ask"] - 1) * 1e4) if buy else 25.0
     one_way_bps = (snap["taker_fee"] * 1e4 + snap["spread_bps"] / 2 + impact_bps
-                   + cfg["execution"]["latency_slippage_bps"] + cfg["execution"]["extra_slippage_bps"])
+                   + cfg["execution"]["extra_slippage_bps"])
     return round(2 * one_way_bps / 100, 4)
 
 

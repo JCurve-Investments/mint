@@ -71,6 +71,7 @@ class FakeMarket:
             for sym in self.base:
                 bid, ask = self._touch(sym)
                 out.append({"symbol": sym, "bid": bid, "ask": ask, "markPrice": (bid + ask) / 2, "last": bid,
+                            "fundingRate": self.funding * (bid + ask) / 2,
                             "vol24h": 100, "volumeQuote": 1e7, "openInterest": 1e6, "suspended": False})
             return {"result": "success", "tickers": out}
         if p.endswith("/orderbook"):
@@ -97,6 +98,9 @@ class FakeMarket:
                 t += step
             return {"candles": out, "more_candles": False}
         raise AssertionError(f"unexpected url {url}")
+
+    def advance(self, seconds):
+        self.now = self.now + timedelta(seconds=seconds)
 
     def _touch(self, sym):
         mid = self.price(sym, self.now)
