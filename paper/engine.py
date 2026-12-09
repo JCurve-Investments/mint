@@ -22,7 +22,7 @@ from datetime import timedelta
 from . import broker, selector, signals as sigmod, store
 from .marketdata import build_snapshot, features
 from .strategies import REGISTRY
-from .util import DataError, iso, parse_time, sid, utcnow
+from .util import DataError, iso, require_mode, parse_time, sid, utcnow
 
 
 def new_portfolio(spec, cfg):
@@ -47,7 +47,7 @@ def new_state(cfg, now):
         pfs[pid] = new_portfolio({"id": pid, "name": f"Random entry #{i}", "kind": "random_entry",
                                   "run": i, "control": True}, cfg)
     return {"schema": store.SCHEMA, "seq": 0, "created": iso(now), "start": iso(now), "last_run": None,
-            "mode": cfg.get("mode", "official"), "config_version": cfg["version"], "portfolios": pfs,
+            "mode": require_mode(cfg), "config_version": cfg["version"], "portfolios": pfs,
             "signals": {}, "reference": {}, "health": {}}
 
 
@@ -84,13 +84,14 @@ class Engine:
 
     def _run(self, now, run_id):
         cfg = self.cfg
+        mode = require_mode(cfg)                      # no default: a missing or invalid mode stops the run
         t_start = time.monotonic()
         state, incident = store.load_state(self.state_path, self.prev_path)
         first = state is None
         if first:
             state = new_state(cfg, now)
-        if state.get("mode", "official") != cfg.get("mode", "official"):
-            raise store.StateCorrupt(f"state belongs to mode '{state.get('mode')}', config says '{cfg.get('mode')}'")
+        if state.get("mode") != mode:
+            raise store.StateCorrupt(f"state belongs to mode '{state.get('mode')}', config says '{mode}'")
         loaded_seq = state.get("seq", 0)
         if state.get("last_run") and parse_time(state["last_run"]) >= now:
             return {"skipped": "a run at or after this time was already processed"}

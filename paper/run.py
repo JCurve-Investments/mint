@@ -11,7 +11,7 @@ import traceback
 
 from . import dashboard, signals as sigmod, store
 from .engine import Engine
-from .util import DOCS_DIR, ROOT, STATE_DIR, iso, parse_time, read_json, utcnow, write_json_atomic
+from .util import DOCS_DIR, ROOT, STATE_DIR, ConfigError, iso, require_mode, parse_time, read_json, utcnow, write_json_atomic
 
 DASHBOARD_EVERY_MIN = 30
 from .venue import KrakenFutures
@@ -22,6 +22,7 @@ def load_config():
         cfg = json.load(f)
     if cfg.get("paper_only") is not True:
         raise SystemExit("config.json must say paper_only: true")
+    require_mode(cfg)                                  # raises ConfigError: no default mode, ever
     return cfg
 
 
@@ -85,7 +86,19 @@ def probe(cfg):
 
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
-    cfg = load_config()
+    try:
+        cfg = load_config()
+    except ConfigError as e:                           # stop paper trading, leave a visible record, touch nothing else
+        msg = str(e)
+        print("PAPER TRADING CONFIGURATION ERROR:", msg, file=sys.stderr)
+        try:
+            write_json_atomic(ROOT / "config_error.json", {"time": iso(utcnow()), "error": msg})
+        except Exception:
+            pass
+        return 1
+    stale = ROOT / "config_error.json"
+    if stale.exists():
+        stale.unlink()                                 # config is valid again: clear the old error record
     if cfg.get("enabled") is False and "--probe" not in argv:
         print("paper trading is disabled in paper/config.json (enabled: false)")
         return 0
@@ -111,7 +124,8 @@ def main(argv=None):
                             reliability=rel)
             write_json_atomic(meta, {"written": iso(utcnow())})
         h = res["health"]
-        print(f"paper trading [{cfg['mode']}] run {h['run_id']}: assets {h['assets']}; ledger +{res['ledger_records']}; "
+        clock = state["start"] if state.get("started_ok") else "NOT YET (waiting for good data on both assets)"
+        print(f"paper trading [{cfg['mode']}] clock started {clock}; run {h['run_id']}: assets {h['assets']}; ledger +{res['ledger_records']}; "
               f"errors {len(h['errors'])}, warnings {len(h['warnings'])}")
         for e in h["errors"] + h["warnings"]:
             print("  -", e)

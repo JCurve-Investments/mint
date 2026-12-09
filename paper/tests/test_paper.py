@@ -502,3 +502,74 @@ def test_unhappened_scenarios_are_unverified_not_passed():
     out = validate._scenarios({"trade": [], "decision": [], "funding": [], "signal": [], "run": []},
                               {"A": {"kind": "strategy", "positions": {}}}, [])
     assert out and all(r["result"] == "UNVERIFIED" for r in out)
+
+
+# ------------------------------------------------------------------------------------------ mode is never guessed
+@pytest.mark.parametrize("bad", [None, "", "Official", "prod", "live", 1, ["official"]])
+def test_missing_or_invalid_mode_stops_the_engine_and_writes_nothing(tmp_path, bad):
+    from paper.util import ConfigError
+    c = cfg()
+    if bad is None:
+        del c["mode"]
+    else:
+        c["mode"] = bad
+    m = FakeMarket()
+    e = make_engine(tmp_path, m, [], c=c)
+    m.now = T0 + timedelta(hours=1)
+    with pytest.raises(ConfigError):
+        e.run(now=m.now)
+    assert not (tmp_path / "state.json").exists() and not (tmp_path / "ledger").exists()
+
+
+def test_run_main_logs_a_configuration_error_and_never_falls_back_to_official(tmp_path, monkeypatch, capsys):
+    import paper.run as R
+    real = R.load_config()
+    bad = {k: v for k, v in real.items() if k != "mode"}
+    monkeypatch.setattr(R, "ROOT", tmp_path)
+    monkeypatch.setattr(R, "load_config", lambda: R.require_mode(bad) and bad)
+    monkeypatch.setattr(R, "make_engine", lambda *a, **k: (_ for _ in ()).throw(AssertionError("must not run")))
+    assert R.main([]) == 1
+    assert "CONFIGURATION ERROR" in capsys.readouterr().err
+    rec = json.loads((tmp_path / "config_error.json").read_text())
+    assert "mode" in rec["error"] and rec["time"]
+    assert not R.paths("official")["state"].exists()                # the official state was not created
+
+
+def test_valid_config_clears_an_old_configuration_error(tmp_path, monkeypatch):
+    import paper.run as R
+    ok = {**load_config(), "enabled": False}
+    (tmp_path / "config_error.json").write_text("{}")
+    monkeypatch.setattr(R, "ROOT", tmp_path)
+    monkeypatch.setattr(R, "load_config", lambda: ok)
+    assert R.main([]) == 0 and not (tmp_path / "config_error.json").exists()
+
+
+def test_the_repository_config_is_explicitly_validation_and_no_code_defaults_to_official():
+    assert json.loads((PAPER / "config.json").read_text())["mode"] == "validation"
+    for f in PAPER.glob("*.py"):
+        src = f.read_text()
+        assert 'get("mode", ' not in src, f"{f.name} defaults the mode"
+
+
+# --------------------------------------------------------------------------------- the clock starts with good data
+def test_validation_clock_starts_at_the_first_cycle_with_good_data_on_both_assets(tmp_path):
+    m = FakeMarket()
+    t1, t2 = T0 + timedelta(hours=1), T0 + timedelta(hours=1, minutes=5)
+    down = {"on": True}
+
+    def flaky(url, **k):
+        if down["on"] and "orderbook" in url:
+            raise DataError("simulated outage")
+        return m.get(url)
+    e = make_engine(tmp_path, m, [])
+    e.venue = KrakenFutures(get=flaky)
+    m.now = t1
+    r1 = e.run(now=t1)
+    assert r1["health"]["errors"] and not r1["state"].get("started_ok")   # a failed first cycle does not start it
+    down["on"] = False
+    m.now = t2
+    r2 = e.run(now=t2)
+    assert r2["state"]["started_ok"] and parse_time(r2["state"]["start"]) == t2
+    m.now = t2 + timedelta(minutes=5)
+    r3 = e.run(now=m.now)
+    assert parse_time(r3["state"]["start"]) == t2                         # and it never moves again

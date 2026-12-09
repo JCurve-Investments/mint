@@ -19,6 +19,23 @@ MINT_EVENTS = REPO / "data" / "seen_events.json"
 USER_AGENT = "MINT-paper-trading/1 (public market data only)"
 
 
+VALID_MODES = ("validation", "official")
+
+
+class ConfigError(Exception):
+    """paper/config.json is unusable. Paper trading must stop; it never guesses a mode."""
+
+
+def require_mode(cfg):
+    """The mode must be written in config.json and be exactly 'validation' or 'official'. There is no default,
+    so a deleted or misspelt line can never silently start the official experiment."""
+    mode = cfg.get("mode") if isinstance(cfg, dict) else None
+    if mode not in VALID_MODES:
+        raise ConfigError(f"config.json 'mode' is {'missing' if mode is None else repr(mode)}; "
+                          f"it must be exactly one of {list(VALID_MODES)}. Paper trading stopped.")
+    return mode
+
+
 class DataError(Exception):
     """Market data missing, malformed or failing a sanity check. The engine never trades on such data."""
 
