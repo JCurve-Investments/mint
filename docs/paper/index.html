@@ -231,8 +231,8 @@ fetch((RUN=="validation"?"validation/data.json":"data.json")+"?"+Date.now()).the
   table($("thr"),[{h:"Group",f:r=>esc(r.group)},{h:"Forecasts",num:1,f:r=>r.forecasts},{h:"HIT",num:1,f:r=>r.hit},{h:"PARTIAL",num:1,f:r=>r.partial},
     {h:"MISS",num:1,f:r=>r.miss},{h:"No clear move",num:1,f:r=>r.no_clear_move},{h:"Still open",num:1,f:r=>r.still_open},
     {h:"HIT rate (HIT+MISS)",num:1,f:r=>r.hit_rate_of_decided==null?"–":(r.hit_rate_of_decided*100).toFixed(0)+"%"}],E.threshold_rejections||[]);
-  const scen=(E.cost_sensitivity.A||[]).map(s=>s.scenario);
-  table($("costs"),[{h:"Scenario",f:r=>r},...["A","B","C","D"].map(p=>({h:p,num:1,f:r=>{const x=(E.cost_sensitivity[p]||[]).find(s=>s.scenario==r);return x?`<span class="${cls(x.net_pnl)}">${money(x.net_pnl)}</span>`:"–"}}))],scen);
+  const scenNames=(E.cost_sensitivity.A||[]).map(s=>s.scenario);
+  table($("costs"),[{h:"Scenario",f:r=>r},...["A","B","C","D"].map(p=>({h:p,num:1,f:r=>{const x=(E.cost_sensitivity[p]||[]).find(s=>s.scenario==r);return x?`<span class="${cls(x.net_pnl)}">${money(x.net_pnl)}</span>`:"–"}}))],scenNames);
   table($("open"),[{h:"Portfolio",f:r=>r.portfolio},{h:"Asset",f:r=>r.asset},{h:"Side",f:r=>r.side>0?"long":"short"},{h:"Strategy",f:r=>r.strategy},
     {h:"Entry",num:1,f:r=>px(r.entry_price)},{h:"Stop",num:1,f:r=>r.stop>0&&r.stop<1e17?px(r.stop):"–"},{h:"Target",num:1,f:r=>r.target>0&&r.target<1e17?px(r.target):"–"},
     {h:"Expires",f:r=>r.strategy=="buy_hold"?"–":t(r.expiry)},{h:"Fee paid",num:1,f:r=>money(-r.entry_fee)},{h:"Funding",num:1,f:r=>money(r.funding),c:r=>cls(r.funding)},{h:"Why",f:r=>esc(r.reason)}],D.open_positions);
