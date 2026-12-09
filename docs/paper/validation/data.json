@@ -149,7 +149,7 @@
   "G": [
    [
     "2026-12-09",
-    10179.3697
+    10219.7856
    ]
   ]
  },
@@ -1444,7 +1444,7 @@
     "avg_win": null,
     "closed_trades": 0,
     "costs_share_of_gross": null,
-    "equity": 10179.37,
+    "equity": 10219.79,
     "fees": 4.98,
     "funding": -0.55,
     "gross_pnl": 0,
@@ -1455,7 +1455,7 @@
     "net_pnl_closed": 0,
     "open_positions": 2,
     "profit_factor": null,
-    "return_pct": 1.794,
+    "return_pct": 2.198,
     "sharpe_daily_annualised": null,
     "slippage_cost": 4.87,
     "win_rate": null
@@ -1536,7 +1536,7 @@
   "taker": 0.0005,
   "tier": "Tier 1 (30-day futures volume under $5M)"
  },
- "generated": "2026-12-09T15:02:50.006925+00:00",
+ "generated": "2026-12-09T15:37:00.036791+00:00",
  "health": {
   "assets": {
    "Bitcoin": "ok",
@@ -1546,20 +1546,20 @@
   "freshness": {
    "Bitcoin": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.79,
+    "last_closed_candle_lag_min": 0.95,
     "minute_candles": 360
    },
    "Gold": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.79,
+    "last_closed_candle_lag_min": 0.95,
     "minute_candles": 360
    }
   },
-  "run_id": "963988a004",
-  "time": "2026-12-09T15:02:47.523116+00:00",
+  "run_id": "7f98a1321a",
+  "time": "2026-12-09T15:36:57.164398+00:00",
   "warnings": []
  },
- "last_run": "2026-12-09T15:02:47.523116+00:00",
+ "last_run": "2026-12-09T15:36:57.164398+00:00",
  "mode": "validation",
  "open_positions": [
   {
@@ -1650,7 +1650,7 @@
   "checks": [
    {
     "check": "State file valid (checksum, schema)",
-    "evidence": "seq 54, last run 2026-12-09T15:02:47.523116+00:00",
+    "evidence": "seq 60, last run 2026-12-09T15:36:57.164398+00:00",
     "result": "PASS"
    },
    {
@@ -1660,22 +1660,22 @@
    },
    {
     "check": "Workflow: runs every ~5 min, few gaps",
-    "evidence": "54 runs over 4.4 h; gaps >10 min: 0 (max 6.2 min); median gap 5.0 min",
+    "evidence": "60 runs over 5.0 h; gaps >10 min: 1 (max 10.5 min); median gap 5.0 min",
     "result": "PASS"
    },
    {
     "check": "Workflow: runs without data errors",
-    "evidence": "0 of 54 runs had errors",
+    "evidence": "0 of 60 runs had errors",
     "result": "PASS"
    },
    {
     "check": "Workflow: run duration well inside the 2-minute step limit",
-    "evidence": "median 2.1 s, max 15.9 s",
+    "evidence": "median 2.2 s, max 15.9 s",
     "result": "PASS"
    },
    {
     "check": "Data freshness: 1-minute candles current at decision time",
-    "evidence": "108 checks; max lag 0.99 min; 0 over the limit",
+    "evidence": "120 checks; max lag 0.99 min; 0 over the limit",
     "result": "PASS"
    },
    {
@@ -1725,7 +1725,7 @@
    },
    {
     "check": "Dashboard matches state and ledger",
-    "evidence": "equity mismatches ['G']; trade-count mismatches []; dashboard 26 min behind state",
+    "evidence": "equity mismatches ['G']; trade-count mismatches []; dashboard 34 min behind state",
     "result": "FAIL"
    },
    {
@@ -1735,12 +1735,12 @@
    },
    {
     "check": "Market data accuracy: Kraken vs MINT's independent price source (within 1.5%)",
-    "evidence": "Bitcoin: 54 comparisons, median +0.102%, max |2.331|%; Gold: 54 comparisons, median -0.038%, max |0.260|% (gold perp tracks PAX Gold; small basis expected)",
+    "evidence": "Bitcoin: 60 comparisons, median +0.064%, max |1.851|%; Gold: 60 comparisons, median -0.046%, max |0.638|% (gold perp tracks PAX Gold; small basis expected)",
     "result": "FAIL"
    },
    {
     "check": "MINT unaffected: run frequency, success rate and duration vs the window before paper trading",
-    "evidence": "before: 54 runs, 100.0% ok, median 14 s; during: 53 runs, 100.0% ok, median 15 s (paper trading runs after MINT's save step)",
+    "evidence": "before: 60 runs, 100.0% ok, median 15 s; during: 59 runs, 100.0% ok, median 15 s (paper trading runs after MINT's save step)",
     "result": "PASS"
    },
    {
@@ -1840,8 +1840,8 @@
    },
    {
     "check": "Scenario: Missed GitHub run (gap over 10 minutes)",
-    "evidence": "did not occur during this run; not tested live",
-    "result": "UNVERIFIED"
+    "evidence": "occurred 1 time(s)",
+    "result": "VERIFIED"
    },
    {
     "check": "Scenario: State restored from backup",
@@ -1874,7 +1874,7 @@
     "result": "VERIFIED"
    }
   ],
-  "time": "2026-12-09T15:02:49.968662+00:00"
+  "time": "2026-12-09T15:36:59.994361+00:00"
  },
  "signals": [
   {
