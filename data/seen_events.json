@@ -86058,6 +86058,231 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-09T20:26:06.136607+00:00"
       }
+    },
+    {
+      "id": "GOLD-20261209-09",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Gold Dipped After Fed Decision",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Wall Street Journal",
+      "first_seen": "2026-12-09T21:05:39.193037+00:00",
+      "earliest_report": "2026-12-09T20:53:51+00:00",
+      "last_updated": "2026-12-09T21:05:39.193037+00:00",
+      "words": [
+        "decision",
+        "dipp",
+        "fed",
+        "gold"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Wall Street Journal",
+          "kind": "news",
+          "site": "wsj.com",
+          "title": "Gold Dipped After Fed Decision",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOc1VLQ1k2bHo1bU53ck4xU0tLYmZqMFpiNlRQM1BGMWVjcjlyNG1Tcm02cVhJRHNHYTlrUjV4Z2tDMTZCc1lQTFZJckg4SWhULWNfM3Fqc0trMjNaX2dDQzFzYWI1bWJUTVZEeWIyWlNtTU9JUlhYc3g5R0R4anNrNmMxOE1qN1FsQTlxemp3?oc=5",
+          "published": "2026-12-09T20:53:51+00:00",
+          "found_at": "2026-12-09T21:05:39.193037+00:00",
+          "summary": "",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-09T21:05:39.193037+00:00",
+          "note": "new event, first report by Wall Street Journal"
+        },
+        {
+          "time": "2026-12-09T21:05:39.193037+00:00",
+          "note": "new -> confirmed: reliable source: Wall Street Journal - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-09T21:05:39.193037+00:00",
+          "note": "confirmed -> alerted: The Fed\u2019s new rate decision is a fresh event that historically depresses gold, so we alert."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-09",
+        "date_evidence": "Article published 2026-12-09 reports gold dipped after Fed decision",
+        "send_alert": true,
+        "impact": "high",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Fed rate hikes historically push gold lower",
+        "alert_title": "Fed decision may push gold lower",
+        "alert_message": "The Fed announced its latest interest\u2011rate decision, and gold fell right after. Historically, higher rates hurt gold, so the price could keep dropping.",
+        "why_it_matters": [
+          "Fed rate changes affect gold demand",
+          "Higher rates make gold less attractive"
+        ],
+        "reason": "The Fed\u2019s new rate decision is a fresh event that historically depresses gold, so we alert.",
+        "time": "2026-12-09T21:05:39.193037+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nFed decision may push gold lower\n\nThe Fed announced its latest interest\u2011rate decision, and gold fell right after. Historically, higher rates hurt gold, so the price could keep dropping.\n\nMINT's prediction: Gold DOWN - In four of the five similar past cases gold dropped between 0.5% and 2.4% the next day, while only one case saw a tiny 0.1% rise.\n\nGold had already moved +0.0% since the first report.\nSources: Wall Street Journal\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 09 Dec 21:05 UTC",
+        "telegram_sent_at": "2026-12-09T21:05:39.193037+00:00"
+      },
+      "outcome": {
+        "start_price": 3759.75,
+        "start_time": "2026-12-09T20:39:20+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.2,
+        "now": {
+          "move": 0.0,
+          "time": "2026-12-09T20:39:20+00:00",
+          "hours": -0.2,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 5 days window (biggest move so far -0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 3759.75,
+          "start_time": "2026-12-09T21:05:39.193037+00:00",
+          "threshold": 0.63,
+          "window_hours": 120,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 5 days window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "In four of the five similar past cases gold dropped between 0.5% and 2.4% the next day, while only one case saw a tiny 0.1% rise.",
+        "similar": [
+          {
+            "id": "GOLD-20261208-03",
+            "date": "2026-12-08",
+            "title": "Gold edges up as traders brace for Fed's final rate decision of the year",
+            "d1": 0.05,
+            "d7": null,
+            "peak_hours": 25.3,
+            "source": "MINT",
+            "score": 0.87
+          },
+          {
+            "id": "GOLD-20261110-05",
+            "date": "2026-11-10",
+            "title": "Gold reserve repatriations don\u2019t mean central banks are de-dollarizing \u2013 Fed\u2019s Weiss",
+            "d1": -0.82,
+            "d7": -4.36,
+            "peak_hours": 101.9,
+            "source": "MINT",
+            "score": 0.48
+          },
+          {
+            "id": "GOLD-20261111-02",
+            "date": "2026-11-11",
+            "title": "Gold Holds Loss Near $4,000 on Hot US Inflation, Fed Remarks",
+            "d1": -2.37,
+            "d7": -6.99,
+            "peak_hours": 167.7,
+            "source": "MINT",
+            "score": 0.48
+          },
+          {
+            "id": "GOLD-20261113-04",
+            "date": "2026-11-13",
+            "title": "Gold's $4,000 support breaks as Fed fears grow; analysts eye $3,800",
+            "d1": -0.98,
+            "d7": -9.33,
+            "peak_hours": 167.6,
+            "source": "MINT",
+            "score": 0.48
+          },
+          {
+            "id": "GOLD-20261116-04",
+            "date": "2026-11-16",
+            "title": "Gold price struggles even as New York Fed's Empire State survey weakens",
+            "d1": -0.5,
+            "d7": -6.27,
+            "peak_hours": 112.5,
+            "source": "MINT",
+            "score": 0.48
+          }
+        ],
+        "votes": {
+          "up": 0,
+          "down": 2.4
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-09T21:05:53.641384+00:00",
+          "low": -0.58,
+          "mid": -0.9,
+          "high": -2.02,
+          "window_hours": 120,
+          "probability": 0.49,
+          "agree": 4,
+          "similar": 5,
+          "basis": "4 of 5 similar past events moved this way (typical move 0.9%)",
+          "window_basis": "similar past moves peaked after about 5.8 days",
+          "sigma": 1.55,
+          "threshold": 0.63,
+          "floor": 0.63,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 1
+          },
+          "lens_text": {
+            "volume": "normal: 1.0x a normal day, price +2.2%",
+            "buy_sell": "80% of futures volume in rising hours (24 h); big speculators cut 6,111 contracts of bets on a rise (week to 2026-12-01)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "disagrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.71,
+            "volume": 0.5,
+            "buy_sell": 0.25
+          },
+          "rule_votes": {
+            "up": 0,
+            "down": 2.4
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold fell after the Fed\u2019s latest decision, reflecting concerns that interest rates will stay high, which makes gold less attractive.",
+        "what_past_events_show": "In four of the five similar past cases gold dropped between 0.5% and 2.4% the next day, while only one case saw a tiny 0.1% rise.",
+        "direction": "down",
+        "why": [
+          "Higher or steady rates reduce gold\u2019s appeal because it pays no interest",
+          "The Fed decision likely signaled no imminent cuts, reinforcing the downside"
+        ],
+        "watch_next": "A surprise rate cut or a dovish shift in Fed guidance would likely limit the dip, while continued hawkish comments could push gold lower.",
+        "confidence": "high",
+        "confidence_reason": "4 of 5 similar past events moved this way",
+        "time": "2026-12-09T21:05:39.193037+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-09T21:05:57.692988+00:00"
+      }
     }
   ],
   "counter": {
@@ -86127,34 +86352,34 @@
     "GOLD-20261207": 49,
     "BTC-20261208": 9,
     "GOLD-20261208": 8,
-    "GOLD-20261209": 8,
+    "GOLD-20261209": 9,
     "BTC-20261209": 2
   },
   "last_run": {
-    "run_time": "2026-12-09T21:01:22.838602+00:00",
+    "run_time": "2026-12-09T21:05:39.193037+00:00",
     "test_mode": false,
-    "stories": 150,
-    "off_topic": 67,
-    "repeats": 83,
-    "new_events": 0,
+    "stories": 166,
+    "off_topic": 77,
+    "repeats": 88,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
         "reasons": [
           "Alert: Architect of $62 Million Fake Crypto and Binary Options Investment Scheme Pleads Guilty to Wire Fraud Conspiracy",
           "Alert: Binance Hack Pushed Crypto 'Up the Agenda,' Says Global Watchdog FATF",
-          "Interest in Bitcoin jumped (2.2x last week's Wikipedia views)"
+          "Interest in Bitcoin jumped (1.96x last week's Wikipedia views)"
         ]
       },
       "Gold": {
@@ -86173,6 +86398,7 @@
           "Alert: Economic Projections of Federal Reserve Board Members and Federal Reserve Bank Presidents: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261",
           "Alert: Gold rebounds toward $3,800, silver jumps over 1% before Fed rate announcement - Kitco AM Report",
           "Alert: Gold turns negative as Fed hikes rates, signals more increases in 2027",
+          "Being checked: Gold Dipped After Fed Decision (reliable source: Wall Street Journal)",
           "Tomorrow: US inflation report (CPI). Gold may move."
         ]
       }
@@ -86201,7 +86427,8 @@
         "Alert: Gold gains as dollar takes a breather, investors await Fed verdict",
         "Alert: Economic Projections of Federal Reserve Board Members and Federal Reserve Bank Presidents: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261",
         "Alert: Gold rebounds toward $3,800, silver jumps over 1% before Fed rate announcement - Kitco AM Report",
-        "Alert: Gold turns negative as Fed hikes rates, signals more increases in 2027"
+        "Alert: Gold turns negative as Fed hikes rates, signals more increases in 2027",
+        "Alert: Gold Dipped After Fed Decision"
       ]
     }
   },
