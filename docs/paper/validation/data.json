@@ -201,7 +201,7 @@
   "G": [
    [
     "2026-12-09",
-    10058.0026
+    10138.4097
    ]
   ]
  },
@@ -1496,9 +1496,9 @@
     "avg_win": null,
     "closed_trades": 0,
     "costs_share_of_gross": null,
-    "equity": 10058.0,
+    "equity": 10138.41,
     "fees": 4.98,
-    "funding": -0.66,
+    "funding": -0.7,
     "gross_pnl": 0,
     "id": "G",
     "kind": "buy_hold",
@@ -1507,7 +1507,7 @@
     "net_pnl_closed": 0,
     "open_positions": 2,
     "profit_factor": null,
-    "return_pct": 0.58,
+    "return_pct": 1.384,
     "sharpe_daily_annualised": null,
     "slippage_cost": 4.87,
     "win_rate": null
@@ -1626,7 +1626,7 @@
   "taker": 0.0005,
   "tier": "Tier 1 (30-day futures volume under $5M)"
  },
- "generated": "2026-12-09T19:42:25.823104+00:00",
+ "generated": "2026-12-09T20:03:06.610591+00:00",
  "health": {
   "assets": {
    "Bitcoin": "ok",
@@ -1636,20 +1636,20 @@
   "freshness": {
    "Bitcoin": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.39,
+    "last_closed_candle_lag_min": 0.07,
     "minute_candles": 360
    },
    "Gold": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.39,
+    "last_closed_candle_lag_min": 0.07,
     "minute_candles": 360
    }
   },
-  "run_id": "417f76c65f",
-  "time": "2026-12-09T19:42:23.158759+00:00",
+  "run_id": "d0b3637eba",
+  "time": "2026-12-09T20:03:04.174328+00:00",
   "warnings": []
  },
- "last_run": "2026-12-09T19:42:23.158759+00:00",
+ "last_run": "2026-12-09T20:03:04.174328+00:00",
  "mode": "validation",
  "open_positions": [
   {
@@ -1659,7 +1659,7 @@
    "entry_time": "2026-12-09T10:36:46.379723+00:00",
    "event_id": null,
    "expiry": "2036-12-06T10:36:41.209857+00:00",
-   "funding": 0.2981,
+   "funding": 0.3722,
    "portfolio": "G",
    "qty": 0.1021,
    "reason": "buy and hold benchmark",
@@ -1675,7 +1675,7 @@
    "entry_time": "2026-12-09T10:36:46.574738+00:00",
    "event_id": null,
    "expiry": "2036-12-06T10:36:41.209857+00:00",
-   "funding": -0.9566,
+   "funding": -1.0743,
    "portfolio": "G",
    "qty": 1.326,
    "reason": "buy and hold benchmark",
@@ -1740,22 +1740,22 @@
   "checks": [
    {
     "check": "State file valid (checksum, schema)",
-    "evidence": "seq 109, last run 2026-12-09T19:42:23.158759+00:00",
+    "evidence": "seq 113, last run 2026-12-09T20:03:04.174328+00:00",
     "result": "PASS"
    },
    {
     "check": "Ledger: no duplicate ids, no corrupt lines",
-    "evidence": "101 records, 0 duplicate ids, 0 unreadable lines",
+    "evidence": "103 records, 0 duplicate ids, 0 unreadable lines",
     "result": "PASS"
    },
    {
     "check": "Workflow: runs every ~5 min, few gaps",
-    "evidence": "109 runs over 9.1 h; gaps >10 min: 1 (max 10.5 min); median gap 5.0 min",
+    "evidence": "113 runs over 9.4 h; gaps >10 min: 1 (max 10.5 min); median gap 5.0 min",
     "result": "PASS"
    },
    {
     "check": "Workflow: runs without data errors",
-    "evidence": "0 of 109 runs had errors",
+    "evidence": "0 of 113 runs had errors",
     "result": "PASS"
    },
    {
@@ -1765,7 +1765,7 @@
    },
    {
     "check": "Data freshness: 1-minute candles current at decision time",
-    "evidence": "218 checks; max lag 1.00 min; 0 over the limit",
+    "evidence": "226 checks; max lag 1.00 min; 0 over the limit",
     "result": "PASS"
    },
    {
@@ -1790,7 +1790,7 @@
    },
    {
     "check": "Funding: ledger settlements match positions and trades",
-    "evidence": "ledger $-0.658439 vs positions/trades $-0.658439; 18 settlements",
+    "evidence": "ledger $-0.702103 vs positions/trades $-0.702103; 20 settlements",
     "result": "PASS"
    },
    {
@@ -1815,7 +1815,7 @@
    },
    {
     "check": "Dashboard matches state and ledger",
-    "evidence": "equity mismatches ['G']; trade-count mismatches []; dashboard 16 min behind state",
+    "evidence": "equity mismatches ['G']; trade-count mismatches []; dashboard 21 min behind state",
     "result": "FAIL"
    },
    {
@@ -1825,12 +1825,12 @@
    },
    {
     "check": "Market data accuracy: Kraken vs MINT's independent price source (within 1.5%)",
-    "evidence": "Bitcoin: 108 comparisons, median +0.013%, max |3.021|%; Gold: 108 comparisons, median -0.050%, max |1.513|% (gold perp tracks PAX Gold; small basis expected)",
+    "evidence": "Bitcoin: 113 comparisons, median +0.008%, max |2.465|%; Gold: 113 comparisons, median -0.058%, max |1.573|% (gold perp tracks PAX Gold; small basis expected)",
     "result": "FAIL"
    },
    {
     "check": "MINT unaffected: run frequency, success rate and duration vs the window before paper trading",
-    "evidence": "before: 111 runs, 100.0% ok, median 15 s; during: 108 runs, 100.0% ok, median 16 s (paper trading runs after MINT's save step)",
+    "evidence": "before: 115 runs, 100.0% ok, median 15 s; during: 112 runs, 100.0% ok, median 16 s (paper trading runs after MINT's save step)",
     "result": "PASS"
    },
    {
@@ -1865,7 +1865,7 @@
    },
    {
     "check": "Scenario: Funding settled on a long",
-    "evidence": "occurred 18 time(s)",
+    "evidence": "occurred 20 time(s)",
     "result": "VERIFIED"
    },
    {
@@ -1964,7 +1964,7 @@
     "result": "VERIFIED"
    }
   ],
-  "time": "2026-12-09T19:42:25.774278+00:00"
+  "time": "2026-12-09T20:03:06.543004+00:00"
  },
  "signals": [
   {
