@@ -95,6 +95,58 @@
  },
  "decisions": [
   {
+   "action": "none",
+   "asset": "Gold",
+   "chosen": "ride",
+   "event_id": "GOLD-20261209-07",
+   "portfolio": "A",
+   "probability": 0.61,
+   "reason": "predicted move 0.65% is under 0.79% (cost hurdle)",
+   "selector_reason": "fixed strategy",
+   "stage": "signal",
+   "strategy": null,
+   "time": "2026-12-09T19:26:47.961242+00:00"
+  },
+  {
+   "action": "none",
+   "asset": "Gold",
+   "chosen": "confirm",
+   "event_id": "GOLD-20261209-07",
+   "portfolio": "B",
+   "probability": 0.61,
+   "reason": "predicted move 0.65% is under 0.79% (cost hurdle)",
+   "selector_reason": "fixed strategy",
+   "stage": "signal",
+   "strategy": null,
+   "time": "2026-12-09T19:26:47.961242+00:00"
+  },
+  {
+   "action": "watch",
+   "asset": "Gold",
+   "chosen": "fade",
+   "event_id": "GOLD-20261209-07",
+   "portfolio": "C",
+   "probability": 0.61,
+   "reason": "no overreaction yet; watching until 20:51 UTC",
+   "selector_reason": "fixed strategy",
+   "stage": "signal",
+   "strategy": "fade",
+   "time": "2026-12-09T19:26:47.961242+00:00"
+  },
+  {
+   "action": "none",
+   "asset": "Gold",
+   "chosen": null,
+   "event_id": "GOLD-20261209-07",
+   "portfolio": "D",
+   "probability": 0.61,
+   "reason": "selector: predicted move is only 2.5x the round-trip cost",
+   "selector_reason": "predicted move is only 2.5x the round-trip cost",
+   "stage": "signal",
+   "strategy": null,
+   "time": "2026-12-09T19:26:47.961242+00:00"
+  },
+  {
    "action": "open",
    "asset": "Bitcoin",
    "chosen": null,
@@ -149,7 +201,7 @@
   "G": [
    [
     "2026-12-09",
-    10017.9714
+    10012.2997
    ]
   ]
  },
@@ -161,7 +213,7 @@
     "C": 0,
     "D": 0
    },
-   "independent_episodes": 0,
+   "independent_episodes": 1,
    "note": "An initial checkpoint, not proof of an edge. A result only counts if its 95% range excludes zero AND it holds in more than one market regime.",
    "reached": false,
    "target_trades": 100,
@@ -1444,18 +1496,18 @@
     "avg_win": null,
     "closed_trades": 0,
     "costs_share_of_gross": null,
-    "equity": 10017.97,
+    "equity": 10012.3,
     "fees": 4.98,
     "funding": -0.66,
     "gross_pnl": 0,
     "id": "G",
     "kind": "buy_hold",
-    "max_drawdown_pct": 2.03,
+    "max_drawdown_pct": 2.085,
     "name": "Buy and hold (50/50)",
     "net_pnl_closed": 0,
     "open_positions": 2,
     "profit_factor": null,
-    "return_pct": 0.18,
+    "return_pct": 0.123,
     "sharpe_daily_annualised": null,
     "slippage_cost": 4.87,
     "win_rate": null
@@ -1525,7 +1577,14 @@
    },
    "trades_by_probability": []
   },
-  "q4_conditions_exploratory": [],
+  "q4_conditions_exploratory": [
+   {
+    "choice": "none",
+    "closed_trades": 0,
+    "decisions": 1,
+    "net_pnl": 0
+   }
+  ],
   "threshold_rejections": [
    {
     "forecasts": 2,
@@ -1536,6 +1595,26 @@
     "no_clear_move": 0,
     "partial": 0,
     "still_open": 2
+   },
+   {
+    "forecasts": 1,
+    "group": "eligible (for comparison)",
+    "hit": 0,
+    "hit_rate_of_decided": null,
+    "miss": 0,
+    "no_clear_move": 0,
+    "partial": 0,
+    "still_open": 1
+   },
+   {
+    "forecasts": 1,
+    "group": "selector: predicted move is",
+    "hit": 0,
+    "hit_rate_of_decided": null,
+    "miss": 0,
+    "no_clear_move": 0,
+    "partial": 0,
+    "still_open": 1
    }
   ]
  },
@@ -1547,7 +1626,7 @@
   "taker": 0.0005,
   "tier": "Tier 1 (30-day futures volume under $5M)"
  },
- "generated": "2026-12-09T19:06:57.296154+00:00",
+ "generated": "2026-12-09T19:26:50.921620+00:00",
  "health": {
   "assets": {
    "Bitcoin": "ok",
@@ -1557,20 +1636,20 @@
   "freshness": {
    "Bitcoin": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.9,
+    "last_closed_candle_lag_min": 0.8,
     "minute_candles": 360
    },
    "Gold": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.9,
+    "last_closed_candle_lag_min": 0.8,
     "minute_candles": 360
    }
   },
-  "run_id": "d226159f15",
-  "time": "2026-12-09T19:06:54.244490+00:00",
+  "run_id": "e41ce0ef0f",
+  "time": "2026-12-09T19:26:47.961242+00:00",
   "warnings": []
  },
- "last_run": "2026-12-09T19:06:54.244490+00:00",
+ "last_run": "2026-12-09T19:26:47.961242+00:00",
  "mode": "validation",
  "open_positions": [
   {
@@ -1661,22 +1740,22 @@
   "checks": [
    {
     "check": "State file valid (checksum, schema)",
-    "evidence": "seq 102, last run 2026-12-09T19:06:54.244490+00:00",
+    "evidence": "seq 106, last run 2026-12-09T19:26:47.961242+00:00",
     "result": "PASS"
    },
    {
     "check": "Ledger: no duplicate ids, no corrupt lines",
-    "evidence": "44 records, 0 duplicate ids, 0 unreadable lines",
+    "evidence": "100 records, 0 duplicate ids, 0 unreadable lines",
     "result": "PASS"
    },
    {
     "check": "Workflow: runs every ~5 min, few gaps",
-    "evidence": "102 runs over 8.5 h; gaps >10 min: 1 (max 10.5 min); median gap 5.0 min",
+    "evidence": "106 runs over 8.8 h; gaps >10 min: 1 (max 10.5 min); median gap 5.0 min",
     "result": "PASS"
    },
    {
     "check": "Workflow: runs without data errors",
-    "evidence": "0 of 102 runs had errors",
+    "evidence": "0 of 106 runs had errors",
     "result": "PASS"
    },
    {
@@ -1686,7 +1765,7 @@
    },
    {
     "check": "Data freshness: 1-minute candles current at decision time",
-    "evidence": "204 checks; max lag 1.00 min; 0 over the limit",
+    "evidence": "212 checks; max lag 1.00 min; 0 over the limit",
     "result": "PASS"
    },
    {
@@ -1721,12 +1800,12 @@
    },
    {
     "check": "Every eligible signal has one decision per trading portfolio",
-    "evidence": "0 eligible signals x 54 portfolios; 0 incomplete",
+    "evidence": "1 eligible signals x 54 portfolios; 0 incomplete",
     "result": "PASS"
    },
    {
     "check": "Every decision (including no-trade) has a recorded reason",
-    "evidence": "2 decisions, 0 without a reason",
+    "evidence": "56 decisions, 0 without a reason",
     "result": "PASS"
    },
    {
@@ -1736,7 +1815,7 @@
    },
    {
     "check": "Dashboard matches state and ledger",
-    "evidence": "equity mismatches ['G']; trade-count mismatches []; dashboard 4 min behind state",
+    "evidence": "equity mismatches ['G']; trade-count mismatches []; dashboard 20 min behind state",
     "result": "FAIL"
    },
    {
@@ -1746,12 +1825,12 @@
    },
    {
     "check": "Market data accuracy: Kraken vs MINT's independent price source (within 1.5%)",
-    "evidence": "Bitcoin: 102 comparisons, median +0.031%, max |2.439|%; Gold: 102 comparisons, median -0.043%, max |1.307|% (gold perp tracks PAX Gold; small basis expected)",
+    "evidence": "Bitcoin: 106 comparisons, median +0.016%, max |2.565|%; Gold: 106 comparisons, median -0.046%, max |1.513|% (gold perp tracks PAX Gold; small basis expected)",
     "result": "FAIL"
    },
    {
     "check": "MINT unaffected: run frequency, success rate and duration vs the window before paper trading",
-    "evidence": "before: 103 runs, 100.0% ok, median 15 s; during: 101 runs, 100.0% ok, median 16 s (paper trading runs after MINT's save step)",
+    "evidence": "before: 107 runs, 100.0% ok, median 15 s; during: 105 runs, 100.0% ok, median 16 s (paper trading runs after MINT's save step)",
     "result": "PASS"
    },
    {
@@ -1826,8 +1905,8 @@
    },
    {
     "check": "Scenario: Adaptive portfolio chose 'no trade'",
-    "evidence": "did not occur during this run; not tested live",
-    "result": "UNVERIFIED"
+    "evidence": "occurred 1 time(s)",
+    "result": "VERIFIED"
    },
    {
     "check": "Scenario: Order rejected by a risk limit",
@@ -1861,23 +1940,23 @@
    },
    {
     "check": "Scenario: Portfolio A made at least one decision",
-    "evidence": "did not occur during this run; not tested live",
-    "result": "UNVERIFIED"
+    "evidence": "occurred 1 time(s)",
+    "result": "VERIFIED"
    },
    {
     "check": "Scenario: Portfolio B made at least one decision",
-    "evidence": "did not occur during this run; not tested live",
-    "result": "UNVERIFIED"
+    "evidence": "occurred 1 time(s)",
+    "result": "VERIFIED"
    },
    {
     "check": "Scenario: Portfolio C made at least one decision",
-    "evidence": "did not occur during this run; not tested live",
-    "result": "UNVERIFIED"
+    "evidence": "occurred 1 time(s)",
+    "result": "VERIFIED"
    },
    {
     "check": "Scenario: Portfolio D made at least one decision",
-    "evidence": "did not occur during this run; not tested live",
-    "result": "UNVERIFIED"
+    "evidence": "occurred 1 time(s)",
+    "result": "VERIFIED"
    },
    {
     "check": "Scenario: Portfolio G made at least one decision",
@@ -1885,9 +1964,22 @@
     "result": "VERIFIED"
    }
   ],
-  "time": "2026-12-09T19:06:57.254345+00:00"
+  "time": "2026-12-09T19:26:50.883476+00:00"
  },
  "signals": [
+  {
+   "asset": "Gold",
+   "direction": "up",
+   "eligible": true,
+   "event_id": "GOLD-20261209-07",
+   "mid_pct": 0.65,
+   "probability": 0.61,
+   "reason": null,
+   "sources": 1,
+   "time": "2026-12-09T19:26:47.961242+00:00",
+   "title": "Gold rebounds toward $3,800, silver jumps over 1% before Fed rate announcement - Kitco AM Report",
+   "window_hours": 4.2
+  },
   {
    "asset": "Gold",
    "direction": "down",
