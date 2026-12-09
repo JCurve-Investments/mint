@@ -26,6 +26,12 @@ class KrakenFutures:
 
     def __init__(self, get=http_get_json):
         self.get = get                       # injectable, so tests run on recorded responses without a network
+        self._tickers = None                 # one tickers download per engine run (it lists every contract)
+
+    def _all_tickers(self):
+        if self._tickers is None:
+            self._tickers = self.get(f"{BASE}/derivatives/api/v3/tickers")
+        return self._tickers
 
     # -- reference data (cached by the engine for up to a day) ---------------------------------------------
     def instruments(self):
@@ -68,7 +74,7 @@ class KrakenFutures:
 
     # -- live data (fetched every run, at decision time) ------------------------------------------------------
     def ticker(self, symbol):
-        d = self.get(f"{BASE}/derivatives/api/v3/tickers")
+        d = self._all_tickers()
         for t in d.get("tickers") or []:
             if str(t.get("symbol", "")).upper() == symbol:
                 bid, ask = fnum(t.get("bid")), fnum(t.get("ask"))

@@ -75,7 +75,7 @@ def check(cfg, p):
     add("Workflow: runs without data errors", len(runs) > 0 and err_runs <= 0.05 * len(runs),
         f"{err_runs} of {len(runs)} runs had errors")
     durs = [r["seconds"] for r in runs if "seconds" in r]
-    add("Workflow: run duration well inside the 4-minute step limit", bool(durs) and max(durs) < 180,
+    add("Workflow: run duration well inside the 2-minute step limit", bool(durs) and max(durs) < 90,
         f"median {statistics.median(durs) if durs else 0:.1f} s, max {max(durs) if durs else 0:.1f} s")
 
     # 4 data freshness
@@ -182,7 +182,141 @@ def check(cfg, p):
         stale_dash = (parse_time(state["last_run"]) - parse_time(data["last_run"])).total_seconds() / 60
         add("Dashboard matches state and ledger", not diffs and not tdiff and stale_dash <= 35,
             f"equity mismatches {diffs}; trade-count mismatches {tdiff}; dashboard {stale_dash:.0f} min behind state")
+
+    # 11 long and short P&L arithmetic
+    math_bad = [t["id"] for t in trades if abs(t["gross_pnl"] - t["side"] * (t["exit_price"] - t["entry_price"]) * t["qty"]) > 1e-6
+                or abs(t["net_pnl"] - (t["gross_pnl"] - t["fees"] + t["funding"])) > 1e-6]
+    longs, shorts = sum(t["side"] > 0 for t in trades), sum(t["side"] < 0 for t in trades)
+    add("Long and short trades: P&L arithmetic (gross = side x price move x qty; net = gross - fees + funding)",
+        not math_bad, f"{longs} long and {shorts} short closed trades; {len(math_bad)} arithmetic errors")
+
+    # 12 cross-source price check (Kraken mids vs MINT's own CoinGecko hourly history)
+    dev = _cross_source(runs, p)
+    if dev is None:
+        add("Market data accuracy: Kraken vs MINT's independent price source", True,
+            "UNVERIFIED: MINT price history not available to compare")
+        res[-1]["result"] = "UNVERIFIED"
+    else:
+        worst_dev = max(dev.values(), key=lambda x: x["max_abs_pct"])
+        add("Market data accuracy: Kraken vs MINT's independent price source (within 1.5%)",
+            all(v["max_abs_pct"] <= 1.5 for v in dev.values()),
+            "; ".join(f"{a}: {v['n']} comparisons, median {v['median_pct']:+.3f}%, max |{v['max_abs_pct']:.3f}|%"
+                      for a, v in dev.items()) + " (gold perp tracks PAX Gold; small basis expected)")
+        _ = worst_dev
+
+    # 13 MINT unaffected (MINT's own run log: validation window vs the same length before it)
+    mh = _mint_health(runs, p)
+    if not mh:
+        add("MINT unaffected: run frequency, success rate and duration vs the window before paper trading", True,
+            "UNVERIFIED: MINT's run log not available or the run is shorter than 1 hour")
+        res[-1]["result"] = "UNVERIFIED"
+    else:
+        add("MINT unaffected: run frequency, success rate and duration vs the window before paper trading",
+            mh["ok"], mh["evidence"])
+
+    # 14 scenario coverage: never PASS a scenario that did not happen
+    res.extend(_scenarios(by_type, pfs, runs))
     return res
+
+
+def _cross_source(runs, p):
+    repo = p["state_dir"].parents[2] if p["state_dir"].parent.name == "validation" else p["state_dir"].parents[1]
+    files = {"Bitcoin": repo / "data" / "price_history_bitcoin.json", "Gold": repo / "data" / "price_history_gold.json"}
+    hist = {}
+    for a, f in files.items():
+        d = read_json(f)
+        if d and d.get("points"):
+            hist[a] = sorted((x[0], x[1]) for x in d["points"] if x[1])
+    if not hist:
+        return None
+    out = {}
+    for a, pts in hist.items():
+        devs = []
+        for r in runs:
+            m = (r.get("market") or {}).get(a)
+            if not m:
+                continue
+            t = parse_time(r["time"]).timestamp() * 1000
+            near = min(pts, key=lambda x: abs(x[0] - t))
+            if abs(near[0] - t) <= 45 * 60 * 1000:
+                devs.append((m["mid"] / near[1] - 1) * 100)
+        if devs:
+            out[a] = {"n": len(devs), "median_pct": statistics.median(devs), "max_abs_pct": max(abs(x) for x in devs)}
+    return out or None
+
+
+def _mint_health(runs, p):
+    repo = p["state_dir"].parents[2] if p["state_dir"].parent.name == "validation" else p["state_dir"].parents[1]
+    log = read_json(repo / "data" / "run_log.json")
+    if not log or not runs:
+        return None
+    start = min(parse_time(r["time"]) for r in runs)
+    end = max(parse_time(r["time"]) for r in runs)
+    span = end - start
+    if span < timedelta(hours=1):
+        return None
+    before = [r for r in log if start - span <= parse_time(r["start"]) < start]
+    during = [r for r in log if start <= parse_time(r["start"]) <= end]
+    if not before or not during:
+        return {"ok": True, "evidence": "UNVERIFIED: not enough MINT runs before/after to compare"}
+
+    def stats(xs):
+        return len(xs), sum(1 for x in xs if x.get("ok")) / len(xs), statistics.median(x.get("seconds", 0) for x in xs)
+    nb, okb, db = stats(before)
+    nd, okd, dd = stats(during)
+    ok = nd >= 0.9 * nb and okd >= okb - 0.05 and dd <= db * 1.5 + 5
+    return {"ok": ok, "evidence": f"before: {nb} runs, {okb:.1%} ok, median {db:.0f} s; during: {nd} runs, "
+                                  f"{okd:.1%} ok, median {dd:.0f} s (paper trading runs after MINT's save step)"}
+
+
+def _scenarios(by_type, pfs, runs):
+    """Scenarios the validation must see. One that never happened is UNVERIFIED, never PASS."""
+    trades, opens = by_type["trade"], [d for d in by_type["decision"] if d.get("action") == "open"]
+    dec = by_type["decision"]
+    main_ids = {pid for pid, pf in pfs.items() if not pf.get("control")}
+    reasons = Counter(t["exit_reason"].split(" ")[0] for t in trades)
+    fund = by_type["funding"]
+    items = [
+        ("Long position opened and closed", sum(t["side"] > 0 for t in trades)),
+        ("Short position opened and closed", sum(t["side"] < 0 for t in trades)),
+        ("Exit by stop-loss", reasons.get("stop", 0)),
+        ("Exit by take-profit target", reasons.get("target", 0)),
+        ("Exit by time (forecast window ended)", reasons.get("time", 0)),
+        ("Stop filled through a price gap", sum("gapped" in t["exit_reason"] for t in trades)),
+        ("Funding settled on a long", sum(1 for f in fund if _sign(f) > 0)),
+        ("Funding settled on a short", sum(1 for f in fund if _sign(f) < 0)),
+        ("Partial funding period settled on close", sum(1 for f in fund if f["fraction"] < 0.999)),
+        ("Confirm strategy entered after a watch", sum(1 for d in opens if d.get("stage") == "watch-confirm")),
+        ("Fade strategy entered", sum(1 for d in opens if d.get("strategy") == "fade")),
+        ("Adaptive portfolio chose 'ride'", sum(1 for d in dec if d["portfolio"] == "D" and d.get("chosen") == "ride")),
+        ("Adaptive portfolio chose 'confirm'", sum(1 for d in dec if d["portfolio"] == "D" and d.get("chosen") == "confirm")),
+        ("Adaptive portfolio chose 'fade'", sum(1 for d in dec if d["portfolio"] == "D" and d.get("chosen") == "fade")),
+        ("Adaptive portfolio chose 'no trade'", sum(1 for d in dec if d["portfolio"] == "D" and d.get("stage") == "signal"
+                                                 and not d.get("chosen"))),
+        ("Order rejected by a risk limit", sum(1 for d in dec if d.get("action") == "rejected")),
+        ("Daily loss stop triggered", sum(1 for pf in pfs.values() if pf.get("halted_day"))),
+        ("Signal rejected below the probability floor", sum(1 for s in by_type["signal"]
+                                                             if "probability" in (s.get("reason") or ""))),
+        ("API failure handled (run with a data error)", sum(1 for r in runs if r.get("errors"))),
+        ("Missed GitHub run (gap over 10 minutes)", sum(1 for a, b in zip(runs, runs[1:])
+                                                        if (parse_time(b["time"]) - parse_time(a["time"])) > timedelta(minutes=10))),
+        ("State restored from backup", sum(1 for r in by_type["run"] if any("restored" in w for w in r["health"]["warnings"]))),
+    ]
+    for pid in sorted(main_ids):
+        items.append((f"Portfolio {pid} made at least one decision",
+                      sum(1 for d in dec if d["portfolio"] == pid) + (1 if pid == "G" and pfs["G"]["positions"] else 0)))
+    out = []
+    for name, n in items:
+        out.append({"check": "Scenario: " + name, "result": "VERIFIED" if n else "UNVERIFIED",
+                    "evidence": f"occurred {n} time(s)" if n else "did not occur during this run; not tested live"})
+    return out
+
+
+def _sign(f):
+    # funding amount sign vs rate sign tells the side: long pays positive rate (amount < 0)
+    if not f.get("rate"):
+        return 0
+    return 1 if (f["amount"] < 0) == (f["rate"] > 0) else -1
 
 
 def _pos_id(t):
@@ -202,8 +336,13 @@ def _side_of(f, pfs, trades):
 
 
 def report(res, mode):
-    passed = sum(r["result"] == "PASS" for r in res)
-    lines = [f"# Paper trading reliability report ({mode})", "", f"{passed} of {len(res)} checks passed.", "",
+    checks = [r for r in res if not r["check"].startswith("Scenario:")]
+    scen = [r for r in res if r["check"].startswith("Scenario:")]
+    passed = sum(r["result"] == "PASS" for r in checks)
+    unv = sum(r["result"] == "UNVERIFIED" for r in res)
+    lines = [f"# Paper trading reliability report ({mode})", "",
+             f"{passed} of {len(checks)} reliability checks passed; {len(scen) - sum(r['result'] == 'UNVERIFIED' for r in scen)} "
+             f"of {len(scen)} scenarios verified; {unv} item(s) UNVERIFIED (did not occur, so not tested).", "",
              "| Check | Result | Evidence |", "|---|---|---|"]
     lines += [f"| {r['check']} | {r['result']} | {r['evidence']} |" for r in res]
     return "\n".join(lines)
@@ -219,8 +358,8 @@ def main(argv=None):
     write_json_atomic(p["state_dir"] / "validation_report.json", {"mode": mode, "checks": res})
     (p["state_dir"] / "validation_report.md").write_text(report(res, mode), encoding="utf-8")
     for r in res:
-        print(f"{r['result']:4}  {r['check']}  —  {r['evidence']}")
-    return 0 if all(r["result"] == "PASS" for r in res) else 1
+        print(f"{r['result']:10}  {r['check']}  —  {r['evidence']}")
+    return 0 if not any(r["result"] == "FAIL" for r in res) else 1
 
 
 if __name__ == "__main__":

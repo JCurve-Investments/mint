@@ -469,3 +469,36 @@ def test_position_size_respects_risk_and_caps(tmp_path):
     assert qty * 100 <= eq * 0.5 + 1e-6
     qty, _ = rs(10.0)                                                       # wide stop: risk-limited
     assert qty * 100 * 0.10 <= 100 + 1e-6
+
+
+def test_kill_switch_disables_the_run(monkeypatch, capsys):
+    import paper.run as R
+    real = R.load_config
+    monkeypatch.setattr(R, "load_config", lambda: {**real(), "enabled": False})
+    monkeypatch.setattr(R, "make_engine", lambda *a, **k: (_ for _ in ()).throw(AssertionError("must not run")))
+    assert R.main([]) == 0 and "disabled" in capsys.readouterr().out
+
+
+def test_workflow_runs_paper_after_mint_save_with_kill_switch_and_no_secrets():
+    wf = (PAPER.parent / ".github" / "workflows" / "main.yml").read_text()
+    mint_save = wf.index("Save MINT's memory")
+    paper_step = wf.index("Paper trading (simulation only)")
+    assert mint_save < paper_step                                   # MINT saves first
+    tail = wf[paper_step:]
+    assert "secrets." not in tail                                   # paper steps receive no secrets
+    assert tail.count("vars.PAPER_TRADING != 'off'") == 2           # kill switch on both steps
+    assert "continue-on-error: true" in tail and "git add data docs results\n" in wf
+
+
+def test_validation_and_official_paths_never_overlap():
+    import paper.run as R
+    v, o = R.paths("validation"), R.paths("official")
+    for k in ("state", "prev", "ledger", "runlog", "docs"):
+        assert v[k] != o[k] and "validation" in str(v[k])
+
+
+def test_unhappened_scenarios_are_unverified_not_passed():
+    from paper import validate
+    out = validate._scenarios({"trade": [], "decision": [], "funding": [], "signal": [], "run": []},
+                              {"A": {"kind": "strategy", "positions": {}}}, [])
+    assert out and all(r["result"] == "UNVERIFIED" for r in out)

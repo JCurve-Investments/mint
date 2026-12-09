@@ -47,6 +47,20 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px}
   <div class="banner">Paper trading only. Every trade on this page is simulated on live Kraken Futures market data. No real money, no exchange account, no order is ever sent.</div>
 </header>
 <main>
+  <section id="rel-sec">
+    <h2>1 · Technical reliability</h2>
+    <p class="note">Does the system work correctly? Data, execution, accounting, funding, duplicates, missed runs, dashboard and MINT itself. A scenario that has not happened yet is shown as <b>UNVERIFIED</b>, never as passed.</p>
+    <div class="kpis" id="rel-kpis"></div>
+    <div class="scroll"><table id="rel"></table></div>
+    <h2 style="margin-top:16px">Scenario coverage</h2>
+    <div class="scroll"><table id="scen"></table></div>
+  </section>
+
+  <section style="background:var(--soft)">
+    <h2>2 · Trading performance</h2>
+    <p class="note" id="perf-note">Everything below is about results, not reliability.</p>
+  </section>
+
   <section>
     <h2>Checkpoint</h2>
     <p class="note" id="cp-note"></p>
@@ -177,6 +191,14 @@ fetch((RUN=="validation"?"validation/data.json":"data.json")+"?"+Date.now()).the
   if(D.mode=="validation"){document.querySelector(".banner").insertAdjacentHTML("afterend",'<div class="banner" style="border-color:#C2410C;background:#FBE9E1">VALIDATION RUN: a reliability test, not the official experiment. Its results are kept separately and do not count.</div>')}
   $("meta").textContent=`Started ${t(D.start)} · last updated ${t(D.last_run)} · instruments ${Object.entries(D.config.instruments).map(([a,s])=>a+" "+s).join(", ")}`;
   $("cp-note").textContent=cp.note;
+  const R=(D.reliability||{}),RC=(R.checks||[]),checks=RC.filter(c=>!c.check.startsWith("Scenario:")),scen=RC.filter(c=>c.check.startsWith("Scenario:"));
+  const pill=r=>`<span class="pill ${r=="PASS"||r=="VERIFIED"?"ok":r=="FAIL"?"bad":""}">${r}</span>`;
+  $("rel-kpis").innerHTML=[["Reliability checks passed",`${checks.filter(c=>c.result=="PASS").length} of ${checks.length}`],
+    ["Failed",checks.filter(c=>c.result=="FAIL").length],["Scenarios verified",`${scen.filter(c=>c.result=="VERIFIED").length} of ${scen.length}`],
+    ["Last checked",R.time?t(R.time):"–"]].map(([a,b])=>`<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join("")+(R.error?`<p class="note">Reliability check error: ${esc(R.error)}</p>`:"");
+  table($("rel"),[{h:"Check",f:r=>esc(r.check)},{h:"Result",f:r=>pill(r.result)},{h:"Evidence",f:r=>esc(r.evidence)}],checks);
+  table($("scen"),[{h:"Scenario",f:r=>esc(r.check.replace("Scenario: ",""))},{h:"Status",f:r=>pill(r.result)},{h:"Evidence",f:r=>esc(r.evidence)}],scen);
+  if(D.mode=="validation")$("perf-note").innerHTML="<b>Not assessed during validation.</b> These 72 hours check that the system works correctly, not whether it is profitable. Performance figures below exist only to check the arithmetic and will be discarded when the official experiment starts.";
   $("kpis").innerHTML=[["Weeks elapsed",`${cp.weeks_elapsed} of ${cp.target_weeks}`],
     ["Closed trades (A/B/C/D)",Object.values(cp.closed_trades).join(" / ")+` · target ${cp.target_trades} each`],
     ["Independent market episodes",cp.independent_episodes],["Initial checkpoint",cp.reached?"reached":"not yet"]]

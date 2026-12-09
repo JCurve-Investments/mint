@@ -38,22 +38,40 @@ jobs:
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: python cloud_run.py
 
-      # Paper trading: a separate, simulation-only extension. It only reads MINT's events and writes to paper/ and
-      # docs/paper/. continue-on-error + its own timeout mean a problem here can never stop MINT's save step.
-      - name: Paper trading (simulation only)
-        continue-on-error: true
-        timeout-minutes: 4
-        run: python -m paper.run
-
       - name: Save MINT's memory back into the repository
         run: |
           git config user.name "mint-bot"
           git config user.email "mint-bot@users.noreply.github.com"
-          git add data docs results paper
+          git add data docs results
           if git diff --cached --quiet; then
             echo "Nothing changed."
           else
             git commit -m "MINT run $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase --autostash
+            git push
+          fi
+
+      # ---- Paper trading (simulation only) ------------------------------------------------------------------
+      # Runs only AFTER MINT has saved its memory, so it can never delay or block MINT's alerts or data.
+      # It reads MINT's events, writes only paper/ and docs/paper/, gets no secrets, and holds no exchange keys.
+      # ROLLBACK / KILL SWITCH: set the repository variable PAPER_TRADING to "off"
+      # (Settings > Secrets and variables > Actions > Variables) and both steps below are skipped from the next run.
+      - name: Paper trading (simulation only)
+        if: ${{ vars.PAPER_TRADING != 'off' }}
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python -m paper.run
+
+      - name: Save paper trading records
+        if: ${{ vars.PAPER_TRADING != 'off' }}
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          git add paper docs/paper
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Paper trading run $(date -u +'%Y-%m-%d %H:%M') UTC"
             git pull --rebase --autostash
             git push
           fi

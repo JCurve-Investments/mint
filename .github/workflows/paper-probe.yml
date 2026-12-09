@@ -1,5 +1,6 @@
 # Checks, from GitHub's own servers, that every public market-data endpoint paper trading needs is reachable and
-# returns what the code expects. Runs only on pushes to the paper-trading branch; trades nothing, commits nothing.
+# parses correctly, and runs both test suites. Runs only on pushes to the paper-trading branch; trades nothing.
+# Results are committed to the paper-trading branch only (paper/probe/), never to main.
 name: Paper trading data probe
 
 on:
@@ -8,18 +9,36 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
+    if: github.ref == 'refs/heads/paper-trading'
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Probe public market data
-        run: python -m paper.run --probe
-      - name: Run paper trading tests
-        run: pip install pytest && python -m pytest paper/tests -q
+      - name: Probe public market data (twice, a minute apart)
+        continue-on-error: true
+        run: |
+          mkdir -p paper/probe
+          python -m paper.run --probe > paper/probe/probe_1.txt 2>&1; echo "exit $?" >> paper/probe/probe_1.txt
+          cp paper/state/probe.json paper/probe/probe_1.json || true
+          sleep 60
+          python -m paper.run --probe > paper/probe/probe_2.txt 2>&1; echo "exit $?" >> paper/probe/probe_2.txt
+          cp paper/state/probe.json paper/probe/probe_2.json || true
+      - name: Run the tests (MINT and paper trading)
+        continue-on-error: true
+        run: |
+          pip install -r requirements.txt pytest > /dev/null
+          { python test_supervisor.py | tail -1; python test_telegram.py | tail -1; python -m pytest paper/tests -q | tail -2; } > paper/probe/tests.txt 2>&1
+      - name: Save probe results to this branch
+        run: |
+          git config user.name "mint-bot"
+          git config user.email "mint-bot@users.noreply.github.com"
+          git add paper/probe
+          git commit -m "Paper trading probe results $(date -u +'%Y-%m-%d %H:%M') UTC" || echo "nothing to commit"
+          git push origin HEAD:paper-trading

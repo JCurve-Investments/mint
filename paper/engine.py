@@ -136,6 +136,8 @@ class Engine:
     def _run_log(self, now, run_id, t_start, new_sig, fills, written):
         rec = {"run_id": run_id, "time": iso(now), "seconds": round(time.monotonic() - t_start, 2),
                "assets": self.health["assets"], "freshness": self.health["freshness"],
+               "market": {a: {"mid": sn["mid"], "spread_bps": sn["spread_bps"], "mark": sn.get("mark"),
+                              "funding_rel_current": sn.get("funding_rel_current")} for a, sn in self.snaps.items()},
                "execution": self.exec_info, "new_signals": new_sig, "fills": fills, "ledger_records": written,
                "errors": len(self.health["errors"]), "warnings": len(self.health["warnings"])}
         self.runlog_path.parent.mkdir(parents=True, exist_ok=True)

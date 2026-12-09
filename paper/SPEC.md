@@ -17,7 +17,8 @@ It is a measuring instrument, not a money-maker. It holds no credentials and can
 | # | Constraint | How it is enforced |
 |---|---|---|
 | C1 | Paper trading only | No API keys anywhere. Only public GET endpoints are called. `config.json` must contain `paper_only: true`, or the run refuses to start. A test fails if any order or account endpoint, or any key name, appears in the code. |
-| C2 | Cannot harm MINT | Separate package (`paper/`) that never imports MINT modules (enforced by a test). It reads `data/seen_events.json` read-only and writes only to `paper/` and `docs/paper/`. The workflow step has `continue-on-error: true`, its own 4-minute timeout and no secrets. |
+| C2 | Cannot harm MINT | Separate package (`paper/`) that never imports MINT modules (enforced by a test). It reads `data/seen_events.json` read-only and writes only to `paper/` and `docs/paper/`. Its workflow steps run **after** MINT's own save step, have `continue-on-error: true`, a 2-minute timeout and no secrets, and commit separately. |
+| C4 | Rollback | Kill switch: set the GitHub repository variable `PAPER_TRADING` to `off` (Settings → Secrets and variables → Actions → Variables) and both paper steps are skipped from the next run, with no code change. Alternatively set `"enabled": false` in `config.json`. For full removal, `git revert` the merge commit: MINT's own lines in the workflow are unchanged. |
 | C3 | No overengineering | Python standard library only. Runs inside MINT's existing 5-minute GitHub Actions job. No server and no database. |
 
 ## 3. Market data and venue

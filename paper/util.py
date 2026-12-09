@@ -77,7 +77,7 @@ def read_json(path, default=None):
         return default
 
 
-def http_get_json(url, timeout=15, retries=2, pause=1.5):
+def http_get_json(url, timeout=10, retries=1, pause=1.0):
     """GET a public JSON endpoint. No credentials are ever sent."""
     last = None
     for attempt in range(retries + 1):

@@ -86,6 +86,9 @@ def probe(cfg):
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     cfg = load_config()
+    if cfg.get("enabled") is False and "--probe" not in argv:
+        print("paper trading is disabled in paper/config.json (enabled: false)")
+        return 0
     if "--probe" in argv:
         return 0 if probe(cfg)["all_ok"] else 1
     try:
@@ -99,7 +102,13 @@ def main(argv=None):
         last = (read_json(meta) or {}).get("written")
         due = not last or (utcnow() - parse_time(last)).total_seconds() >= DASHBOARD_EVERY_MIN * 60
         if res["ledger_records"] or due:        # rewrite the page data only when something happened, or every 30 min
-            dashboard.write(state, store.read_ledger(p["ledger"]), sigmod.load_events(), cfg, folder=p["docs"])
+            try:
+                from . import validate
+                rel = {"time": iso(utcnow()), "checks": validate.check(cfg, p)}
+            except Exception as e:                     # the reliability panel must never stop the run
+                rel = {"time": iso(utcnow()), "error": f"{type(e).__name__}: {e}", "checks": []}
+            dashboard.write(state, store.read_ledger(p["ledger"]), sigmod.load_events(), cfg, folder=p["docs"],
+                            reliability=rel)
             write_json_atomic(meta, {"written": iso(utcnow())})
         h = res["health"]
         print(f"paper trading [{cfg['mode']}] run {h['run_id']}: assets {h['assets']}; ledger +{res['ledger_records']}; "

@@ -12,7 +12,7 @@ def _round(x, n=4):
     return round(x, n) if isinstance(x, float) else x
 
 
-def build(state, ledger_records, events, cfg):
+def build(state, ledger_records, events, cfg, reliability=None):
     ev = evaluate.evaluate(state, ledger_records, events, cfg, sigmod)
     pfs = state["portfolios"]
     open_pos = []
@@ -42,6 +42,7 @@ def build(state, ledger_records, events, cfg):
         band[prefix] = rows
     return {
         "generated": iso(utcnow()), "paper_only": True, "mode": state.get("mode", "official"),
+        "reliability": reliability,
         "fees": cfg.get("fees"), "start": state["start"], "last_run": state["last_run"],
         "health": state.get("health"), "reference": state.get("reference"),
         "portfolios": [{"id": pid, "name": pf.get("name"), "kind": pf["kind"]} for pid, pf in pfs.items()
@@ -64,7 +65,7 @@ def build(state, ledger_records, events, cfg):
     }
 
 
-def write(state, ledger_records, events, cfg, folder=DOCS_DIR):
-    data = build(state, ledger_records, events, cfg)
+def write(state, ledger_records, events, cfg, folder=DOCS_DIR, reliability=None):
+    data = build(state, ledger_records, events, cfg, reliability)
     write_json_atomic(folder / "data.json", data)
     return data
