@@ -1,23 +1,31 @@
 {
  "buy_hold_opened": true,
- "checksum": "0d164e34b18a75df02e5f2dfc56576b75feff4eb6d30991d470a96d46a7a4587",
+ "checksum": "c4391935c88cb19c9ac00de0dc2076df53cd69c69e27bac3e6d943331d3387d6",
  "config_version": 1,
  "created": "2026-12-09T10:36:41.209857+00:00",
  "health": {
   "assets": {
-   "Bitcoin": "no reference data: no new trades, exits deferred",
-   "Gold": "no reference data: no new trades, exits deferred"
+   "Bitcoin": "ok",
+   "Gold": "ok"
   },
-  "errors": [
-   "Bitcoin: funding unavailable: GET https://futures.kraken.com/derivatives/api/v4/historicalfundingrates failed: HTTP Error 503: Service Unavailable",
-   "Gold: funding unavailable: GET https://futures.kraken.com/derivatives/api/v4/historicalfundingrates failed: HTTP Error 503: Service Unavailable"
-  ],
-  "freshness": {},
-  "run_id": "d95a6eaf1f",
-  "time": "2026-12-10T08:22:06.049976+00:00",
+  "errors": [],
+  "freshness": {
+   "Bitcoin": {
+    "hourly_candles": 191,
+    "last_closed_candle_lag_min": 0.64,
+    "minute_candles": 360
+   },
+   "Gold": {
+    "hourly_candles": 191,
+    "last_closed_candle_lag_min": 0.64,
+    "minute_candles": 360
+   }
+  },
+  "run_id": "7fa3d2d597",
+  "time": "2026-12-10T08:26:38.559971+00:00",
   "warnings": []
  },
- "last_run": "2026-12-10T08:22:06.049976+00:00",
+ "last_run": "2026-12-10T08:26:38.559971+00:00",
  "mode": "validation",
  "portfolios": {
   "A": {
@@ -91,33 +99,7 @@
    "slippage": 0.0,
    "start_capital": 10000.0,
    "strategy": "confirm",
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "1ca4b4906070dde2",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "wait for a 25% move the predicted way before entering",
-     "ref_price": 3778.2,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "confirm",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "C": {
@@ -154,33 +136,7 @@
    "slippage": 0.0,
    "start_capital": 10000.0,
    "strategy": "fade",
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "a18fd6d899401d4d",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "no overreaction yet; watching until 08:25 UTC",
-     "ref_price": 3759.2982484070094,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "fade",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "D": {
@@ -216,33 +172,7 @@
    "realized": 0.0,
    "slippage": 0.0,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "3031e0979b30e71d",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "wait for a 25% move the predicted way before entering",
-     "ref_price": 3778.2,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "confirm",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E01": {
@@ -318,33 +248,7 @@
    "run": 2,
    "slippage": 5.35262261160806,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "6b1ac1d57cb95cb6",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "no overreaction yet; watching until 08:25 UTC",
-     "ref_price": 3759.2982484070094,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "fade",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E03": {
@@ -382,33 +286,7 @@
    "run": 3,
    "slippage": 0.0,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "7ff45af5df58370c",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "no overreaction yet; watching until 08:25 UTC",
-     "ref_price": 3759.2982484070094,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "fade",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E04": {
@@ -446,33 +324,7 @@
    "run": 4,
    "slippage": 0.0,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "ece5a7e1f1407f3d",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "no overreaction yet; watching until 08:25 UTC",
-     "ref_price": 3759.2982484070094,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "fade",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E05": {
@@ -548,33 +400,7 @@
    "run": 6,
    "slippage": 0.0,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "8c1453cacc4a561c",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "wait for a 25% move the predicted way before entering",
-     "ref_price": 3778.2,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "confirm",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E07": {
@@ -612,33 +438,7 @@
    "run": 7,
    "slippage": 0.0,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "f1b94e9274b164c9",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "no overreaction yet; watching until 08:25 UTC",
-     "ref_price": 3759.2982484070094,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "fade",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E08": {
@@ -676,33 +476,7 @@
    "run": 8,
    "slippage": 0.0,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "d69974066cf05a44",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "wait for a 25% move the predicted way before entering",
-     "ref_price": 3778.2,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "confirm",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E09": {
@@ -778,33 +552,7 @@
    "run": 10,
    "slippage": 0.0,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "02fd0ec343ef2917",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "no overreaction yet; watching until 08:25 UTC",
-     "ref_price": 3759.2982484070094,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "fade",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E11": {
@@ -842,33 +590,7 @@
    "run": 11,
    "slippage": 0.0,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "0112f7ecc3ded4a4",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "wait for a 25% move the predicted way before entering",
-     "ref_price": 3778.2,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "confirm",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E12": {
@@ -906,33 +628,7 @@
    "run": 12,
    "slippage": 5.35262261160806,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "755f2d9165179342",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "no overreaction yet; watching until 08:25 UTC",
-     "ref_price": 3759.2982484070094,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "fade",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E13": {
@@ -970,33 +666,7 @@
    "run": 13,
    "slippage": 0.0,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "65f742e9a58e2731",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "no overreaction yet; watching until 08:25 UTC",
-     "ref_price": 3759.2982484070094,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "fade",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E14": {
@@ -1034,33 +704,7 @@
    "run": 14,
    "slippage": 0.0,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "0a4ce147531ede27",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "no overreaction yet; watching until 08:25 UTC",
-     "ref_price": 3759.2982484070094,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "fade",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E15": {
@@ -1098,33 +742,7 @@
    "run": 15,
    "slippage": 0.0,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "1cf53c2637821f72",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "wait for a 25% move the predicted way before entering",
-     "ref_price": 3778.2,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "confirm",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E16": {
@@ -1276,33 +894,7 @@
    "run": 19,
    "slippage": 0.0,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "887a17b7a6d12402",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "wait for a 25% move the predicted way before entering",
-     "ref_price": 3778.2,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "confirm",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E20": {
@@ -1340,33 +932,7 @@
    "run": 20,
    "slippage": 5.35262261160806,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "616ac6a4eca68ef8",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "wait for a 25% move the predicted way before entering",
-     "ref_price": 3778.2,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "confirm",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E21": {
@@ -1404,33 +970,7 @@
    "run": 21,
    "slippage": 5.35262261160806,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "5b3529fb6700dfb3",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "wait for a 25% move the predicted way before entering",
-     "ref_price": 3778.2,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "confirm",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "E22": {
@@ -1582,33 +1122,7 @@
    "run": 25,
    "slippage": 0.0,
    "start_capital": 10000.0,
-   "watches": {
-    "GOLD-20261210-03": {
-     "decision_id": "f2976bbf45ab9539",
-     "event_id": "GOLD-20261210-03",
-     "feats": {
-      "reaction_pct": 0.5028,
-      "round_trip_cost_pct": 0.2131,
-      "sigma_window_pct": 1.0625
-     },
-     "kind": "watch",
-     "opened": "2026-12-10T05:27:08.306157+00:00",
-     "reason": "wait for a 25% move the predicted way before entering",
-     "ref_price": 3778.2,
-     "sig": {
-      "asset": "Gold",
-      "direction": "up",
-      "event_id": "GOLD-20261210-03",
-      "made": "2026-12-10T05:25:55.948190+00:00",
-      "mid_pct": 0.97,
-      "probability": 0.62,
-      "sources": 1,
-      "window_hours": 8.8
-     },
-     "strategy": "confirm",
-     "until": "2026-12-10T08:25:27.148190+00:00"
-    }
-   },
+   "watches": {},
    "wins": 0
   },
   "F01": {
@@ -2567,7 +2081,7 @@
    "day": "2026-12-10",
    "day_start_equity": 10205.891189799231,
    "decided": [],
-   "equity": 9988.802250722063,
+   "equity": 9926.074524621314,
    "equity_history": [
     [
      "2026-12-09",
@@ -2575,7 +2089,7 @@
     ],
     [
      "2026-12-10",
-     9988.8023
+     9926.0745
     ]
    ],
    "fees": 4.981131041145001,
@@ -2600,11 +2114,11 @@
      "event_id": null,
      "expiry": "2036-12-06T10:36:41.209857+00:00",
      "funding": 1.1640906888199145,
-     "funding_open": 0.012948415175751456,
+     "funding_open": 0.02896032589642945,
      "funding_periods": 22,
      "funding_settled_to": "2026-12-10T08:00:00+00:00",
      "id": "8cad583c8e634e73",
-     "last_candle": "2026-12-10T08:10:00+00:00",
+     "last_candle": "2026-12-10T08:25:00+00:00",
      "portfolio": "G",
      "probability": null,
      "qty": 0.10210000000000001,
@@ -2629,11 +2143,11 @@
      "event_id": null,
      "expiry": "2036-12-06T10:36:41.209857+00:00",
      "funding": -2.5062326923371714,
-     "funding_open": -0.020692358447254228,
+     "funding_open": -0.0462803699189727,
      "funding_periods": 22,
      "funding_settled_to": "2026-12-10T08:00:00+00:00",
      "id": "7c1e31c1fe4d2296",
-     "last_candle": "2026-12-10T08:10:00+00:00",
+     "last_candle": "2026-12-10T08:25:00+00:00",
      "portfolio": "G",
      "probability": null,
      "qty": 1.326,
@@ -2677,7 +2191,7 @@
   "time": "2026-12-09T10:36:41.209857+00:00"
  },
  "schema": 1,
- "seq": 261,
+ "seq": 262,
  "signals": {
   "BTC-20261208-02": {
    "reason": "MINT state is 'context', not an alert",
@@ -2843,7 +2357,7 @@
   },
   "GOLD-20261210-04": {
    "reason": "MINT state is 'context', not an alert",
-   "since": "2026-12-10T08:22:06.049976+00:00",
+   "since": "2026-12-10T08:26:38.559971+00:00",
    "status": "pending"
   }
  },
