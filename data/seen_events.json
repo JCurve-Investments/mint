@@ -85343,6 +85343,250 @@
         "first_sent_at": "2026-12-10T01:06:02.490776+00:00",
         "sent_state": "rejected"
       }
+    },
+    {
+      "id": "GOLD-20261210-01",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Bloomberg",
+      "first_seen": "2026-12-10T02:01:21.661958+00:00",
+      "earliest_report": "2026-12-10T00:00:00+00:00",
+      "last_updated": "2026-12-10T02:01:21.661958+00:00",
+      "words": [
+        "asses",
+        "fed",
+        "gain",
+        "golds",
+        "hike",
+        "holds",
+        "rate",
+        "signal",
+        "trader"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Bloomberg",
+          "kind": "news",
+          "site": "bloomberg.com",
+          "title": "Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWXdONVdHb1JiaFhoc2FORllYVGFmRmpaVTd6YXBqbkVHY19wY3hNQ3NQWS1nb3R0VERkN29TNkJMa0dJcXVUV0lWYXpHMEFfLXdxTlJhWFIyamlldjNVSmFLenhhODJRNkp5OExJREh6QTN4cEVRUHVTVHZ1TVRHb0QwTXc1R3k5c3plSFhYSVdWcmhNaUhTS0daczhKRjdkckZuVVduanRWZDZ0ZVQ3MA?oc=5",
+          "published": "2026-12-10T00:00:00+00:00",
+          "found_at": "2026-12-10T02:01:21.661958+00:00",
+          "summary": "",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-10T02:01:21.661958+00:00",
+          "note": "new event, first report by Bloomberg"
+        },
+        {
+          "time": "2026-12-10T02:01:21.661958+00:00",
+          "note": "new -> confirmed: reliable source: Bloomberg - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-10T02:01:21.661958+00:00",
+          "note": "confirmed -> alerted: A new Fed\u2011related news event caused a noticeable price drop, matching past patterns, so an alert is needed."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-10",
+        "date_evidence": "The Bloomberg article was published on 2026-12-10 00:00 UTC.",
+        "send_alert": true,
+        "impact": "high",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Fed rate\u2011hike signals have historically pushed gold lower.",
+        "alert_title": "Fed Signals May Push Gold Down",
+        "alert_message": "Traders see Fed hints of rate hikes; gold fell 1.5% already. Rate\u2011rise expectations often hurt gold.",
+        "why_it_matters": [
+          "Fed signals directly influence gold prices",
+          "Gold has already dropped, indicating possible further decline"
+        ],
+        "reason": "A new Fed\u2011related news event caused a noticeable price drop, matching past patterns, so an alert is needed.",
+        "time": "2026-12-10T02:01:21.661958+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nFed Signals May Push Gold Down\n\nTraders see Fed hints of rate hikes; gold fell 1.5% already. Rate\u2011rise expectations often hurt gold.\n\nMINT's prediction: Gold DOWN - In past similar moments, gold rose a little (+0.3%) when big hikes were expected, but fell when the Fed gave hawkish signals (down 0.4% to 1.6%). The majority of comparable cases saw a decline.\n\nGold had already moved -1.5% since the first report.\nSources: Bloomberg\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 10 Dec 02:01 UTC",
+        "telegram_sent_at": "2026-12-10T02:01:21.661958+00:00"
+      },
+      "outcome": {
+        "start_price": 3799.08,
+        "start_time": "2026-12-10T00:00:00+00:00",
+        "moved_before_mint": -1.49,
+        "delay_hours": 2.0,
+        "h1": {
+          "price": 3792.89,
+          "move": -0.16,
+          "time": "2026-12-10T01:00:00+00:00",
+          "verdict": "right"
+        },
+        "now": {
+          "move": -1.49,
+          "time": "2026-12-10T01:54:40+00:00",
+          "hours": 1.9,
+          "verdict": "right"
+        },
+        "checks": {
+          "done": 1,
+          "right": 1,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 4 hours window (biggest move so far -0.0%)",
+        "impact": {
+          "peak": -1.49,
+          "peak_hours": 1.9,
+          "faded_hours": null,
+          "against": 0.0,
+          "against_hours": 0.0,
+          "until_hours": 1.9,
+          "text": "Clear impact: Gold fell up to 1.5% (after 2 h). Still in the predicted direction after 2 h (-1.5%)."
+        },
+        "result": {
+          "start_price": 3742.43,
+          "start_time": "2026-12-10T02:01:21.661958+00:00",
+          "threshold": 0.65,
+          "window_hours": 4,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 4 hours window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "In past similar moments, gold rose a little (+0.3%) when big hikes were expected, but fell when the Fed gave hawkish signals (down 0.4% to 1.6%). The majority of comparable cases saw a decline.",
+        "similar": [
+          {
+            "id": "START-20220921-G",
+            "date": "2022-09-21",
+            "title": "Fed raises rates by 0.75 point again and signals more hikes",
+            "d1": 0.28,
+            "d7": -0.07,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.9
+          },
+          {
+            "id": "GOLD-20261109-07",
+            "date": "2026-11-09",
+            "title": "Gold Holds Decline as US Jobs Data Fan December Rate Hike Bets",
+            "d1": -1.65,
+            "d7": -6.04,
+            "peak_hours": 122.7,
+            "source": "MINT",
+            "score": 0.84
+          },
+          {
+            "id": "START-20241218-G",
+            "date": "2024-12-18",
+            "title": "Fed cuts rates but signals fewer cuts next year",
+            "d1": -0.33,
+            "d7": -0.3,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.82
+          },
+          {
+            "id": "START-20220615-G",
+            "date": "2022-06-15",
+            "title": "Fed raises rates by 0.75 point, biggest hike since 1994",
+            "d1": 0.34,
+            "d7": 1.37,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.77
+          },
+          {
+            "id": "START-20221214-G",
+            "date": "2022-12-14",
+            "title": "Fed slows to a half-point hike but says rates will stay higher for longer",
+            "d1": -0.37,
+            "d7": -0.01,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.75
+          }
+        ],
+        "votes": {
+          "up": 2.42,
+          "down": 3.91
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-10T02:01:35.016136+00:00",
+          "low": -0.22,
+          "mid": -0.37,
+          "high": -0.52,
+          "window_hours": 4,
+          "probability": 0.44,
+          "agree": 3,
+          "similar": 5,
+          "basis": "3 of 5 similar past events moved this way (typical move 0.4%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.59,
+          "threshold": 0.65,
+          "floor": 0.65,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 1
+          },
+          "lens_text": {
+            "volume": "normal: 1.1x a normal day, price +0.9%",
+            "buy_sell": "74% of futures volume in rising hours (24 h); big speculators cut 6,111 contracts of bets on a rise (week to 2026-12-01)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "disagrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.57,
+            "volume": 0.5,
+            "buy_sell": 0.25
+          },
+          "rule_votes": {
+            "up": 2.42,
+            "down": 3.91
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold kept its recent gain while traders watched the Fed\u2019s hints about future rate hikes, which could affect gold\u2019s appeal.",
+        "what_past_events_show": "In past similar moments, gold rose a little (+0.3%) when big hikes were expected, but fell when the Fed gave hawkish signals (down 0.4% to 1.6%). The majority of comparable cases saw a decline.",
+        "direction": "down",
+        "why": [
+          "Hawkish Fed signals usually make gold less attractive.",
+          "Most past events with similar Fed talk led to a price drop."
+        ],
+        "watch_next": "A surprise dovish comment or a rate cut would lessen the downside, while continued hawkish guidance would push gold lower.",
+        "confidence": "medium",
+        "confidence_reason": "3 of 5 similar past events moved this way",
+        "time": "2026-12-10T02:01:21.661958+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-10T02:01:39.568256+00:00"
+      }
     }
   ],
   "counter": {
@@ -85414,26 +85658,27 @@
     "GOLD-20261208": 8,
     "GOLD-20261209": 10,
     "BTC-20261209": 3,
-    "BTC-20261210": 1
+    "BTC-20261210": 1,
+    "GOLD-20261210": 1
   },
   "last_run": {
-    "run_time": "2026-12-10T01:55:37.710711+00:00",
+    "run_time": "2026-12-10T02:01:21.661958+00:00",
     "test_mode": false,
-    "stories": 164,
-    "off_topic": 74,
-    "repeats": 90,
-    "new_events": 0,
+    "stories": 115,
+    "off_topic": 47,
+    "repeats": 67,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -85453,7 +85698,8 @@
           "Alert: Gold gains as dollar takes a breather, investors await Fed verdict",
           "Alert: Economic Projections of Federal Reserve Board Members and Federal Reserve Bank Presidents: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261",
           "Alert: Gold Dipped After Fed Decision",
-          "Alert: Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields"
+          "Alert: Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields",
+          "Being checked: Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes (reliable source: Bloomberg)"
         ]
       }
     }
@@ -85476,7 +85722,8 @@
         "Alert: Gold gains as dollar takes a breather, investors await Fed verdict",
         "Alert: Economic Projections of Federal Reserve Board Members and Federal Reserve Bank Presidents: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261",
         "Alert: Gold Dipped After Fed Decision",
-        "Alert: Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields"
+        "Alert: Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields",
+        "Alert: Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes"
       ]
     }
   },
