@@ -87675,6 +87675,212 @@
         "first_sent_at": "2026-12-10T15:21:18.092941+00:00",
         "sent_state": "rejected"
       }
+    },
+    {
+      "id": "GOLD-20261210-11",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Gold on track for biggest intraday decline in over two weeks as Fed outlook weighs",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Reuters",
+      "first_seen": "2026-12-10T17:05:55.401272+00:00",
+      "earliest_report": "2026-12-10T14:33:39+00:00",
+      "last_updated": "2026-12-10T17:05:55.401272+00:00",
+      "words": [
+        "biggest",
+        "decline",
+        "fed",
+        "gold",
+        "intraday",
+        "outlook",
+        "over",
+        "track",
+        "two",
+        "weeks",
+        "weigh"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Reuters",
+          "kind": "news",
+          "site": "reuters.com",
+          "title": "Gold on track for biggest intraday decline in over two weeks as Fed outlook weighs",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORldfMC1ycDBqODdPN3NQRTZYLVJnenY5YmxJcm1sUTN2aU50blFYUWxpSWRQUldWT0ZEWEJpMEI2eDBRSGxuc3k5NEx4TTFVTVZyNjhURHlaNmxZUjZxdnBUc3ppQ2tGTkpWWVVqNjFia2I4S0dmLWFBS3ZTM0V6QWtpcG92V29QV2lLTFhFZUtYWlJObWRJdXlNN3JCQTBuRmNR?oc=5",
+          "published": "2026-12-10T14:33:39+00:00",
+          "found_at": "2026-12-10T17:05:55.401272+00:00",
+          "summary": "",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-10T17:05:55.401272+00:00",
+          "note": "new event, first report by Reuters"
+        },
+        {
+          "time": "2026-12-10T17:05:55.401272+00:00",
+          "note": "new -> confirmed: reliable source: Reuters - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-10T17:05:55.401272+00:00",
+          "note": "confirmed -> alerted: New Fed-related news caused a noticeable drop, so an alert is warranted"
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-10",
+        "date_evidence": "Reuters article published 2026-12-10 reports the decline",
+        "send_alert": true,
+        "impact": "high",
+        "possible_effect": "risk of further drop",
+        "expected_direction": "down",
+        "direction_reason": "Fed outlook suggests higher rates, which historically push gold down",
+        "alert_title": "Fed outlook pushes gold lower",
+        "alert_message": "Reuters says the Fed outlook is weighing on gold, causing a 0.7% intraday drop and could lead to more decline.",
+        "why_it_matters": [
+          "Fed signals affect interest rates",
+          "Gold typically falls when rates rise"
+        ],
+        "reason": "New Fed-related news caused a noticeable drop, so an alert is warranted",
+        "time": "2026-12-10T17:05:55.401272+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nFed outlook pushes gold lower\n\nReuters says the Fed outlook is weighing on gold, causing a 0.7% intraday drop and could lead to more decline.\n\nMINT's prediction: Gold DOWN - The only close past case (Dec\u202f9\u202f2026) saw gold rise 0.8% after a cautious pre\u2011Fed session, but that event was before a Fed decision, not after a hawkish outlook.\n\nGold had already moved -0.7% since the first report.\nSources: Reuters\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 10 Dec 17:05 UTC",
+        "telegram_sent_at": "2026-12-10T17:05:55.401272+00:00"
+      },
+      "outcome": {
+        "start_price": 3746.94,
+        "start_time": "2026-12-10T15:00:00+00:00",
+        "moved_before_mint": -0.69,
+        "delay_hours": 2.5,
+        "h1": {
+          "price": 3720.35,
+          "move": -0.71,
+          "time": "2026-12-10T15:33:39+00:00",
+          "verdict": "right"
+        },
+        "now": {
+          "move": -0.69,
+          "time": "2026-12-10T16:44:50+00:00",
+          "hours": 2.2,
+          "verdict": "right"
+        },
+        "checks": {
+          "done": 1,
+          "right": 1,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 11 hours window (biggest move so far -0.0%)",
+        "impact": {
+          "peak": 0.0,
+          "peak_hours": 0.4,
+          "faded_hours": 1.4,
+          "against": -0.71,
+          "against_hours": 1.4,
+          "until_hours": 2.2,
+          "text": "Never moved the predicted way. It fell up to 0.7% (after 1 h)."
+        },
+        "result": {
+          "start_price": 3721.18,
+          "start_time": "2026-12-10T17:05:55.401272+00:00",
+          "threshold": 0.65,
+          "window_hours": 10.6,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 11 hours window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "The only close past case (Dec\u202f9\u202f2026) saw gold rise 0.8% after a cautious pre\u2011Fed session, but that event was before a Fed decision, not after a hawkish outlook.",
+        "similar": [
+          {
+            "id": "GOLD-20261209-02",
+            "date": "2026-12-09",
+            "title": "Gold Trades Cautiously Ahead of Fed",
+            "d1": 0.75,
+            "d7": null,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.46
+          }
+        ],
+        "votes": {
+          "up": 0.46,
+          "down": 0
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-10T17:06:14.362273+00:00",
+          "low": -0.48,
+          "mid": -1.06,
+          "high": -2.04,
+          "window_hours": 10.6,
+          "probability": 0.36,
+          "agree": 0,
+          "similar": 1,
+          "basis": "no similar past event moved this way; size from 64 past G2 events",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.59,
+          "threshold": 0.65,
+          "floor": 0.65,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 1
+          },
+          "lens_text": {
+            "volume": "normal: 1.2x a normal day, price -0.8%",
+            "buy_sell": "63% of futures volume in rising hours (24 h); big speculators cut 6,111 contracts of bets on a rise (week to 2026-12-01)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "disagrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.33,
+            "volume": 0.5,
+            "buy_sell": 0.25
+          },
+          "rule_votes": {
+            "up": 0.46,
+            "down": 0
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold is falling sharply because the market thinks the Fed will keep interest rates high or raise them, which makes gold less attractive.",
+        "what_past_events_show": "The only close past case (Dec\u202f9\u202f2026) saw gold rise 0.8% after a cautious pre\u2011Fed session, but that event was before a Fed decision, not after a hawkish outlook.",
+        "direction": "down",
+        "why": [
+          "Higher or steady rates make bonds and savings more appealing than gold.",
+          "The headline signals a hawkish Fed outlook, which historically pushes gold lower."
+        ],
+        "watch_next": "If the Fed later signals a rate cut or a more dovish stance, the drop could be smaller or reverse.",
+        "confidence": "low",
+        "confidence_reason": "only 0 of 1 similar past events moved this way",
+        "time": "2026-12-10T17:05:55.401272+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-10T17:06:15.160885+00:00"
+      }
     }
   ],
   "counter": {
@@ -87747,26 +87953,26 @@
     "GOLD-20261209": 10,
     "BTC-20261209": 3,
     "BTC-20261210": 4,
-    "GOLD-20261210": 10
+    "GOLD-20261210": 11
   },
   "last_run": {
-    "run_time": "2026-12-10T17:01:36.234128+00:00",
+    "run_time": "2026-12-10T17:05:55.401272+00:00",
     "test_mode": false,
-    "stories": 137,
-    "off_topic": 61,
-    "repeats": 76,
-    "new_events": 0,
+    "stories": 164,
+    "off_topic": 69,
+    "repeats": 94,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -87774,7 +87980,7 @@
           "Alert: Binance Hack Pushed Crypto 'Up the Agenda,' Says Global Watchdog FATF",
           "Alert: Binance tightens employee device controls after October security breach and faces Abu Dhabi regulatory scrutiny",
           "Alert: JUST IN: Bitcoin developer Matt Corallo warns $BTC could face \"mass theft\" and system \"failure\" if precautionary action is not taken to protect against cryptogr",
-          "Interest in Bitcoin jumped (2.29x last week's Wikipedia views)"
+          "Interest in Bitcoin jumped (1.99x last week's Wikipedia views)"
         ]
       },
       "Gold": {
@@ -87788,7 +87994,8 @@
           "Alert: Economic Projections of Federal Reserve Board Members and Federal Reserve Bank Presidents: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261",
           "Alert: Gold Dipped After Fed Decision",
           "Alert: Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields",
-          "Alert: Gold\u2019s 2027 Outlook: Upside Potential Outweighs Downside Risks"
+          "Alert: Gold\u2019s 2027 Outlook: Upside Potential Outweighs Downside Risks",
+          "Being checked: Gold on track for biggest intraday decline in over two weeks as Fed outlook weighs (reliable source: Reuters)"
         ]
       }
     }
@@ -87813,7 +88020,8 @@
         "Alert: Economic Projections of Federal Reserve Board Members and Federal Reserve Bank Presidents: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261",
         "Alert: Gold Dipped After Fed Decision",
         "Alert: Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields",
-        "Alert: Gold\u2019s 2027 Outlook: Upside Potential Outweighs Downside Risks"
+        "Alert: Gold\u2019s 2027 Outlook: Upside Potential Outweighs Downside Risks",
+        "Alert: Gold on track for biggest intraday decline in over two weeks as Fed outlook weighs"
       ]
     }
   },
