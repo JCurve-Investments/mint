@@ -558,7 +558,7 @@
    ],
    [
     "2026-12-10",
-    9779.951
+    9781.1892
    ]
   ]
  },
@@ -1853,7 +1853,7 @@
     "avg_win": null,
     "closed_trades": 0,
     "costs_share_of_gross": null,
-    "equity": 9779.95,
+    "equity": 9781.19,
     "fees": 4.98,
     "funding": -2.04,
     "gross_pnl": 0,
@@ -1864,7 +1864,7 @@
     "net_pnl_closed": 0,
     "open_positions": 2,
     "profit_factor": null,
-    "return_pct": -2.2,
+    "return_pct": -2.188,
     "sharpe_daily_annualised": null,
     "slippage_cost": 4.87,
     "win_rate": null
@@ -1988,14 +1988,14 @@
   ],
   "threshold_rejections": [
    {
-    "forecasts": 9,
+    "forecasts": 10,
     "group": "below probability floor",
     "hit": 3,
     "hit_rate_of_decided": 0.6,
     "miss": 2,
     "no_clear_move": 0,
     "partial": 0,
-    "still_open": 4
+    "still_open": 5
    },
    {
     "forecasts": 5,
@@ -2037,7 +2037,7 @@
   "taker": 0.0005,
   "tier": "Tier 1 (30-day futures volume under $5M)"
  },
- "generated": "2026-12-10T18:37:22.673957+00:00",
+ "generated": "2026-12-10T18:41:57.492878+00:00",
  "health": {
   "assets": {
    "Bitcoin": "ok",
@@ -2047,20 +2047,20 @@
   "freshness": {
    "Bitcoin": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.34,
+    "last_closed_candle_lag_min": 0.92,
     "minute_candles": 360
    },
    "Gold": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.34,
+    "last_closed_candle_lag_min": 0.92,
     "minute_candles": 360
    }
   },
-  "run_id": "92df1494ca",
-  "time": "2026-12-10T18:37:20.113158+00:00",
+  "run_id": "c204488657",
+  "time": "2026-12-10T18:41:55.122453+00:00",
   "warnings": []
  },
- "last_run": "2026-12-10T18:37:20.113158+00:00",
+ "last_run": "2026-12-10T18:41:55.122453+00:00",
  "mode": "validation",
  "open_positions": [
   {
@@ -2151,22 +2151,22 @@
   "checks": [
    {
     "check": "State file valid (checksum, schema)",
-    "evidence": "seq 382, last run 2026-12-10T18:37:20.113158+00:00",
+    "evidence": "seq 383, last run 2026-12-10T18:41:55.122453+00:00",
     "result": "PASS"
    },
    {
     "check": "Ledger: no duplicate ids, no corrupt lines",
-    "evidence": "618 records, 0 duplicate ids, 0 unreadable lines",
+    "evidence": "619 records, 0 duplicate ids, 0 unreadable lines",
     "result": "PASS"
    },
    {
     "check": "Workflow: runs every ~5 min, few gaps",
-    "evidence": "382 runs over 32.0 h; gaps >10 min: 2 (max 10.5 min); median gap 5.0 min",
+    "evidence": "383 runs over 32.1 h; gaps >10 min: 2 (max 10.5 min); median gap 5.0 min",
     "result": "PASS"
    },
    {
     "check": "Workflow: runs without data errors",
-    "evidence": "2 of 382 runs had errors",
+    "evidence": "2 of 383 runs had errors",
     "result": "PASS"
    },
    {
@@ -2176,7 +2176,7 @@
    },
    {
     "check": "Data freshness: 1-minute candles current at decision time",
-    "evidence": "760 checks; max lag 1.00 min; 0 over the limit",
+    "evidence": "762 checks; max lag 1.00 min; 0 over the limit",
     "result": "PASS"
    },
    {
@@ -2226,7 +2226,7 @@
    },
    {
     "check": "Dashboard matches state and ledger",
-    "evidence": "equity mismatches ['G']; trade-count mismatches []; dashboard 34 min behind state",
+    "evidence": "equity mismatches ['G']; trade-count mismatches []; dashboard 5 min behind state",
     "result": "FAIL"
    },
    {
@@ -2236,12 +2236,12 @@
    },
    {
     "check": "Market data accuracy: Kraken vs MINT's independent price source (within 1.5%)",
-    "evidence": "Bitcoin: 380 comparisons, median +0.001%, max |2.592|%; Gold: 380 comparisons, median -0.016%, max |1.734|% (gold perp tracks PAX Gold; small basis expected)",
+    "evidence": "Bitcoin: 381 comparisons, median -0.001%, max |2.592|%; Gold: 381 comparisons, median -0.017%, max |1.734|% (gold perp tracks PAX Gold; small basis expected)",
     "result": "FAIL"
    },
    {
     "check": "MINT unaffected: run frequency, success rate and duration vs the window before paper trading",
-    "evidence": "before: 386 runs, 100.0% ok, median 15 s; during: 381 runs, 100.0% ok, median 15 s (paper trading runs after MINT's save step)",
+    "evidence": "before: 387 runs, 100.0% ok, median 15 s; during: 382 runs, 100.0% ok, median 15 s (paper trading runs after MINT's save step)",
     "result": "PASS"
    },
    {
@@ -2331,7 +2331,7 @@
    },
    {
     "check": "Scenario: Signal rejected below the probability floor",
-    "evidence": "occurred 9 time(s)",
+    "evidence": "occurred 10 time(s)",
     "result": "VERIFIED"
    },
    {
@@ -2375,9 +2375,22 @@
     "result": "VERIFIED"
    }
   ],
-  "time": "2026-12-10T18:37:22.546351+00:00"
+  "time": "2026-12-10T18:41:57.411221+00:00"
  },
  "signals": [
+  {
+   "asset": "Gold",
+   "direction": "down",
+   "eligible": false,
+   "event_id": "GOLD-20261210-12",
+   "mid_pct": -1.46,
+   "probability": 0.48,
+   "reason": "probability 48% below 55%",
+   "sources": 1,
+   "time": "2026-12-10T18:41:55.122453+00:00",
+   "title": "Gold Falls on Fed Rate-Hike Outlook After U.S. Inflation Data",
+   "window_hours": 20.4
+  },
   {
    "asset": "Gold",
    "direction": "down",
