@@ -77867,7 +77867,7 @@
           "verdict": "flat"
         },
         "checks": {
-          "done": 6,
+          "done": 7,
           "right": 1,
           "wrong": 1,
           "total": 9
@@ -77935,6 +77935,12 @@
           "move": 6.46,
           "time": "2026-12-09T16:29:55+00:00",
           "verdict": "right"
+        },
+        "h84": {
+          "price": 46755.66,
+          "move": -1.73,
+          "time": "2026-12-11T04:29:55+00:00",
+          "verdict": "flat"
         }
       },
       "prediction": {
@@ -89539,6 +89545,242 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-11T01:55:55.679194+00:00"
       }
+    },
+    {
+      "id": "GOLD-20261211-02",
+      "asset": "Gold",
+      "factor": "G1",
+      "factor_name": "US dollar",
+      "title": "Gold heads for weekly loss on firm dollar, Fed tightening outlook",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Reuters",
+      "first_seen": "2026-12-11T04:40:50.424166+00:00",
+      "earliest_report": "2026-12-11T03:09:55+00:00",
+      "last_updated": "2026-12-11T04:40:50.424166+00:00",
+      "words": [
+        "dollar",
+        "fed",
+        "firm",
+        "gold",
+        "heads",
+        "loss",
+        "outlook",
+        "tighten",
+        "weekly"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Reuters",
+          "kind": "news",
+          "site": "reuters.com",
+          "title": "Gold heads for weekly loss on firm dollar, Fed tightening outlook",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOT3J5LWhXT01JekxvZlpHNC02VkpuS1pTTXBJbXR4Q0JnbDJyaVhiMk00X3Q3UGt4R3BpVmVaY3h6a2JrWUNnTG1MeFNkdzJSV0hucFVhM3Fhd1dHaEUydHRTajlRRVBfX0lGcTJUNWdCUkUxSkRiMUQzc0M3U0pqZU03QVV0ZUo2WHZzNEt3MnBFZnlGc1dNT2dNbnRsSXJoT3ZjaWdZQnI?oc=5",
+          "published": "2026-12-11T03:09:55+00:00",
+          "found_at": "2026-12-11T04:40:50.424166+00:00",
+          "summary": "",
+          "factor": "G1"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-11T04:40:50.424166+00:00",
+          "note": "new event, first report by Reuters"
+        },
+        {
+          "time": "2026-12-11T04:40:50.424166+00:00",
+          "note": "new -> confirmed: reliable source: Reuters - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-11T04:40:50.424166+00:00",
+          "note": "confirmed -> alerted: The article reports a new, immediate factor (strong dollar) that is already moving gold down, so an alert is warranted."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-11",
+        "date_evidence": "The Reuters article was published on 2026-12-11 03:09 UTC describing the current strong dollar.",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "A stronger dollar historically pushes gold lower.",
+        "alert_title": "Strong Dollar Hits Gold",
+        "alert_message": "Gold is set for a weekly loss as the US dollar strengthens and Fed tightening expectations rise, which could push gold lower.",
+        "why_it_matters": [
+          "A firm dollar pressures gold prices",
+          "Fed tightening outlook reduces gold appeal"
+        ],
+        "reason": "The article reports a new, immediate factor (strong dollar) that is already moving gold down, so an alert is warranted.",
+        "time": "2026-12-11T04:40:50.424166+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nStrong Dollar Hits Gold\n\nGold is set for a weekly loss as the US dollar strengthens and Fed tightening expectations rise, which could push gold lower.\n\nMINT's prediction: Gold DOWN - In similar past cases, a firmer dollar and Fed\u2011tightening outlook led gold to fall about 0.5\u20110.9% the next day.\n\nGold had already moved -0.1% since the first report.\nSources: Reuters\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 11 Dec 04:40 UTC",
+        "telegram_sent_at": "2026-12-11T04:40:50.424166+00:00"
+      },
+      "outcome": {
+        "start_price": 3632.19,
+        "start_time": "2026-12-11T03:00:00+00:00",
+        "moved_before_mint": -0.12,
+        "delay_hours": 1.5,
+        "h1": {
+          "price": 3627.71,
+          "move": -0.12,
+          "time": "2026-12-11T04:09:55+00:00",
+          "verdict": "right"
+        },
+        "now": {
+          "move": -0.12,
+          "time": "2026-12-11T04:09:30+00:00",
+          "hours": 1.0,
+          "verdict": "right"
+        },
+        "checks": {
+          "done": 1,
+          "right": 1,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 4 hours window (biggest move so far -0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 3627.71,
+          "start_time": "2026-12-11T04:40:50.424166+00:00",
+          "threshold": 0.65,
+          "window_hours": 4,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 4 hours window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "In similar past cases, a firmer dollar and Fed\u2011tightening outlook led gold to fall about 0.5\u20110.9% the next day.",
+        "similar": [
+          {
+            "id": "GOLD-20261116-03",
+            "date": "2026-11-16",
+            "title": "Weekly Markets Monitor - Waller the Dollar",
+            "d1": -0.11,
+            "d7": -6.51,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.72
+          },
+          {
+            "id": "GOLD-20261207-04",
+            "date": "2026-12-07",
+            "title": "Gold falls as firm dollar shifts focus to Fed meeting",
+            "d1": 0.56,
+            "d7": null,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.64
+          },
+          {
+            "id": "GOLD-20261109-04",
+            "date": "2026-11-09",
+            "title": "Weekly Markets Monitor - Surprise, surprise",
+            "d1": -0.52,
+            "d7": -5.82,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.55
+          },
+          {
+            "id": "GOLD-20261118-01",
+            "date": "2026-11-18",
+            "title": "Gold Down 2.5% on Firmer Dollar, Rate-Hike Bets",
+            "d1": -0.95,
+            "d7": -6.22,
+            "peak_hours": 68.8,
+            "source": "MINT",
+            "score": 0.5
+          },
+          {
+            "id": "GOLD-20261209-05",
+            "date": "2026-12-09",
+            "title": "Gold gains as dollar takes a breather, investors await Fed verdict",
+            "d1": -0.35,
+            "d7": null,
+            "peak_hours": 46.0,
+            "source": "MINT",
+            "score": 0.48
+          }
+        ],
+        "votes": {
+          "up": 0.64,
+          "down": 2.71
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-11T04:41:05.210221+00:00",
+          "low": -0.17,
+          "mid": -0.43,
+          "high": -0.84,
+          "window_hours": 4,
+          "probability": 0.65,
+          "agree": 4,
+          "similar": 5,
+          "basis": "4 of 5 similar past events moved this way (typical move 0.4%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.6,
+          "threshold": 0.65,
+          "floor": 0.65,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "volume": "normal: 0.8x a normal day, price -3.8%",
+            "buy_sell": "36% of futures volume in rising hours (24 h); big speculators cut 6,111 contracts of bets on a rise (week to 2026-12-01)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.71,
+            "volume": 0.5,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 0.64,
+            "down": 2.71
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold is heading for a weekly loss because the US dollar is firm and the market expects tighter Fed policy.",
+        "what_past_events_show": "In similar past cases, a firmer dollar and Fed\u2011tightening outlook led gold to fall about 0.5\u20110.9% the next day.",
+        "direction": "down",
+        "why": [
+          "A stronger dollar makes gold pricier for non\u2011USD buyers, cutting demand.",
+          "Fed tightening expectations boost the dollar and weigh on gold."
+        ],
+        "watch_next": "If the dollar eases or the Fed signals a pause, the downside pressure on gold could lessen.",
+        "confidence": "high",
+        "confidence_reason": "4 of 5 similar past events moved this way",
+        "time": "2026-12-11T04:40:50.424166+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-11T04:41:09.448087+00:00"
+      }
     }
   ],
   "counter": {
@@ -89612,26 +89854,26 @@
     "BTC-20261209": 3,
     "BTC-20261210": 4,
     "GOLD-20261210": 17,
-    "GOLD-20261211": 1
+    "GOLD-20261211": 2
   },
   "last_run": {
-    "run_time": "2026-12-11T04:35:45.429769+00:00",
+    "run_time": "2026-12-11T04:40:50.424166+00:00",
     "test_mode": false,
-    "stories": 188,
-    "off_topic": 77,
-    "repeats": 110,
-    "new_events": 0,
+    "stories": 185,
+    "off_topic": 76,
+    "repeats": 108,
+    "new_events": 1,
     "joined": 0,
-    "updates_ignored": 1,
+    "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -89657,7 +89899,8 @@
           "Alert: The Federal Reserve Board just drove down the Stock Market 1500 points, or 2.3 Trillion Dollars. Their Interest Rate Policy is INSANE! If they would lower Rates",
           "Alert: JUST IN: \ud83c\uddfa\ud83c\uddf8 President Trump says the Federal Reserve just crashed the stock market by $2.3 trillion. @WatcherGuru",
           "Alert: Gold still looks resilient as some fear the Fed\u2019s hyperfocus on inflation is a mistake",
-          "Alert: Gold plunges nearly 4%, silver drops 8% amid Fed fears and equity selloff \u2013 Kitco PM Report"
+          "Alert: Gold plunges nearly 4%, silver drops 8% amid Fed fears and equity selloff \u2013 Kitco PM Report",
+          "Being checked: Gold heads for weekly loss on firm dollar, Fed tightening outlook (reliable source: Reuters)"
         ]
       }
     }
@@ -89685,7 +89928,8 @@
         "Alert: The Federal Reserve Board just drove down the Stock Market 1500 points, or 2.3 Trillion Dollars. Their Interest Rate Policy is INSANE! If they would lower Rates",
         "Alert: JUST IN: \ud83c\uddfa\ud83c\uddf8 President Trump says the Federal Reserve just crashed the stock market by $2.3 trillion. @WatcherGuru",
         "Alert: Gold still looks resilient as some fear the Fed\u2019s hyperfocus on inflation is a mistake",
-        "Alert: Gold plunges nearly 4%, silver drops 8% amid Fed fears and equity selloff \u2013 Kitco PM Report"
+        "Alert: Gold plunges nearly 4%, silver drops 8% amid Fed fears and equity selloff \u2013 Kitco PM Report",
+        "Alert: Gold heads for weekly loss on firm dollar, Fed tightening outlook"
       ]
     }
   },
