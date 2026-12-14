@@ -95421,8 +95421,8 @@
           "verdict": "right"
         },
         "checks": {
-          "done": 2,
-          "right": 0,
+          "done": 3,
+          "right": 1,
           "wrong": 0,
           "total": 9
         },
@@ -95457,6 +95457,12 @@
           "move": -0.19,
           "time": "2026-12-14T06:39:03+00:00",
           "verdict": "flat"
+        },
+        "h10": {
+          "price": 3669.17,
+          "move": -0.6,
+          "time": "2026-12-14T11:39:03+00:00",
+          "verdict": "right"
         }
       },
       "prediction": {
@@ -96069,6 +96075,209 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-14T05:55:51.670178+00:00"
       }
+    },
+    {
+      "id": "GOLD-20261214-04",
+      "asset": "Gold",
+      "factor": "G1",
+      "factor_name": "US dollar",
+      "title": "Weekly Markets Monitor: \u201cFalse\u201d claims",
+      "state": "rejected",
+      "state_reason": "Decision agent: The event is new but has low impact and no clear price direction, so no alert is needed.",
+      "proof": "official",
+      "proof_reason": "official source: World Gold Council",
+      "first_seen": "2026-12-14T11:50:53.437153+00:00",
+      "earliest_report": "2026-12-14T11:46:04+00:00",
+      "last_updated": "2026-12-14T11:50:53.437153+00:00",
+      "words": [
+        "claim",
+        "false",
+        "market",
+        "monitor",
+        "weekly"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "World Gold Council",
+          "kind": "data",
+          "site": "gold.org",
+          "title": "Weekly Markets Monitor: \u201cFalse\u201d claims",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNZnp4dktsdGtnaC1VZ2x3WDZmZFhTV2JBRkRhM0hEblFIRzB3WUViUFhwSGVLNWJCUWNzd2cteFo3a2xQUXY4c0E2b2ZiSWUtVllWRFpGM0lZYkJhbE5pM05Vc1FQXzkzckxkQTduVnU4emlKQlpna0kxc2NaNkRzN280VTg3allpazVZ?oc=5",
+          "published": "2026-12-14T11:46:04+00:00",
+          "found_at": "2026-12-14T11:50:53.437153+00:00",
+          "summary": "",
+          "factor": "G1"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-14T11:50:53.437153+00:00",
+          "note": "new event, first report by World Gold Council"
+        },
+        {
+          "time": "2026-12-14T11:50:53.437153+00:00",
+          "note": "new -> confirmed: official source: World Gold Council - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-14T11:50:53.437153+00:00",
+          "note": "confirmed -> rejected: The event is new but has low impact and no clear price direction, so no alert is needed."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-14",
+        "date_evidence": "Report published 2026-12-14 11:46 UTC",
+        "send_alert": false,
+        "impact": "low",
+        "possible_effect": "risk of confusion",
+        "expected_direction": "unclear",
+        "direction_reason": "no clear link to gold price",
+        "alert_title": "Weekly Monitor Issues False Claims",
+        "alert_message": "The World Gold Council released a weekly monitor stating false claims. No immediate price change, but market sentiment could be affected.",
+        "why_it_matters": [
+          "Potential market confusion",
+          "Sentiment may shift"
+        ],
+        "reason": "The event is new but has low impact and no clear price direction, so no alert is needed.",
+        "time": "2026-12-14T11:50:53.437153+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b"
+      },
+      "outcome": {
+        "start_price": 3669.17,
+        "start_time": "2026-12-14T11:44:50+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.1,
+        "now": {
+          "move": 0.0,
+          "time": "2026-12-14T11:44:50+00:00",
+          "hours": -0.0,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 4 hours window (biggest move so far -0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 3669.17,
+          "start_time": "2026-12-14T11:50:53.437153+00:00",
+          "threshold": 0.65,
+          "window_hours": 4,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 4 hours window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "Two similar monitor pieces saw gold fall 0.5% and 0.1% the next day, while one with a strong dollar but other drivers saw gold rise 2%.",
+        "similar": [
+          {
+            "id": "GOLD-20261109-04",
+            "date": "2026-11-09",
+            "title": "Weekly Markets Monitor - Surprise, surprise",
+            "d1": -0.52,
+            "d7": -5.82,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.95
+          },
+          {
+            "id": "GOLD-20261116-03",
+            "date": "2026-11-16",
+            "title": "Weekly Markets Monitor - Waller the Dollar",
+            "d1": -0.11,
+            "d7": -6.51,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.78
+          },
+          {
+            "id": "GOLD-20261211-02",
+            "date": "2026-12-11",
+            "title": "Gold heads for weekly loss on firm dollar, Fed tightening outlook",
+            "d1": 1.99,
+            "d7": null,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.48
+          }
+        ],
+        "votes": {
+          "up": 0.48,
+          "down": 1.73
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-14T11:51:07.191808+00:00",
+          "low": -0.19,
+          "mid": -0.32,
+          "high": -0.44,
+          "window_hours": 4,
+          "probability": 0.53,
+          "agree": 2,
+          "similar": 3,
+          "basis": "2 of 3 similar past events moved this way (typical move 0.3%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.59,
+          "threshold": 0.65,
+          "floor": 0.65,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 0
+          },
+          "lens_text": {
+            "volume": "quiet: 0.4x a normal day (moves are less reliable)",
+            "buy_sell": "32% of futures volume in rising hours (24 h); big speculators added 9,022 contracts of bets on a rise (week to 2026-12-08)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "no signal: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.6,
+            "volume": 0.5,
+            "buy_sell": 0.5
+          },
+          "rule_votes": {
+            "up": 0.48,
+            "down": 1.73
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "The World Gold Council\u2019s Weekly Markets Monitor flagged \u201cfalse\u201d claims, which could change how traders view the US dollar and affect gold demand.",
+        "what_past_events_show": "Two similar monitor pieces saw gold fall 0.5% and 0.1% the next day, while one with a strong dollar but other drivers saw gold rise 2%.",
+        "direction": "down",
+        "why": [
+          "Gold usually drops when the dollar is seen as strong, and false claims often hint at a stronger dollar.",
+          "Most past similar reports led to a short\u2011term decline in gold."
+        ],
+        "watch_next": "If a clear dollar move or major news (like a Fed decision) follows, it could make the effect bigger or smaller.",
+        "confidence": "medium",
+        "confidence_reason": "2 of 3 similar past events moved this way",
+        "time": "2026-12-14T11:50:53.437153+00:00"
+      },
+      "telegram": {
+        "first_sent_at": "2026-12-14T11:51:11.374160+00:00",
+        "sent_state": "rejected"
+      }
     }
   ],
   "counter": {
@@ -96147,26 +96356,26 @@
     "BTC-20261212": 2,
     "GOLD-20261212": 1,
     "BTC-20261214": 2,
-    "GOLD-20261214": 3
+    "GOLD-20261214": 4
   },
   "last_run": {
-    "run_time": "2026-12-14T11:45:50.217342+00:00",
+    "run_time": "2026-12-14T11:50:53.437153+00:00",
     "test_mode": false,
-    "stories": 130,
-    "off_topic": 40,
-    "repeats": 90,
-    "new_events": 0,
+    "stories": 139,
+    "off_topic": 45,
+    "repeats": 93,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Calm",
@@ -96183,7 +96392,8 @@
           "Alert: Wall Street still split on gold\u2019s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700",
           "Alert: Gold Dipped After Fed Decision",
           "Alert: Gold slips on Fed rate-hike fears; inflation data in focus",
-          "Alert: Gold Ticks Up as Markets Weigh Rate Headwinds Against Haven Flows"
+          "Alert: Gold Ticks Up as Markets Weigh Rate Headwinds Against Haven Flows",
+          "Being checked: Weekly Markets Monitor: \u201cFalse\u201d claims (official source: World Gold Council)"
         ]
       }
     }
