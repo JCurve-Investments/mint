@@ -95697,6 +95697,227 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-14T04:55:55.246393+00:00"
       }
+    },
+    {
+      "id": "GOLD-20261214-03",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Gold Ticks Up as Markets Weigh Rate Headwinds Against Haven Flows",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Wall Street Journal",
+      "first_seen": "2026-12-14T05:55:35.938400+00:00",
+      "earliest_report": "2026-12-14T01:08:00+00:00",
+      "last_updated": "2026-12-14T05:55:35.938400+00:00",
+      "words": [
+        "against",
+        "flows",
+        "gold",
+        "haven",
+        "headwind",
+        "market",
+        "rate",
+        "ticks",
+        "weigh"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Wall Street Journal",
+          "kind": "news",
+          "site": "wsj.com",
+          "title": "Gold Ticks Up as Markets Weigh Rate Headwinds Against Haven Flows",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQdnB1M194YUNMRG5BeGJuQzRsbjBadHBWOTZsTWVZNl9QQmgxTzlIY3AtOG5uVVhpNjFFX3MxNTBMcnBMNmEyMEp0cjNFYTNCZkhsWFhiTmZaUVU2VDByWnJGRHNCTkVkY0FuVEVXdEFHWXdhaHJSWUpRM2dFWElQcDdRUHlYS1JnUUkxU2pHalBGODI5VEM4RkFZX2tub0Z2MERtdktVWHJQcWlsTnZ1WHZOWjRtNlh0MVlObnFZSQ?oc=5",
+          "published": "2026-12-14T01:08:00+00:00",
+          "found_at": "2026-12-14T05:55:35.938400+00:00",
+          "summary": "",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-14T05:55:35.938400+00:00",
+          "note": "new event, first report by Wall Street Journal"
+        },
+        {
+          "time": "2026-12-14T05:55:35.938400+00:00",
+          "note": "new -> confirmed: reliable source: Wall Street Journal - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-14T05:55:35.938400+00:00",
+          "note": "confirmed -> alerted: New Fed\u2011related news, price already moved but still relevant for future direction"
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-14",
+        "date_evidence": "Article published 2026-12-14",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of further drop",
+        "expected_direction": "down",
+        "direction_reason": "Higher rates usually push gold lower",
+        "alert_title": "Rate Headwinds Pressure Gold",
+        "alert_message": "Markets see Fed rate concerns, gold fell 0.6% already; further pressure may keep gold lower.",
+        "why_it_matters": [
+          "Fed rate outlook affects gold demand",
+          "Gold already slipped after news"
+        ],
+        "reason": "New Fed\u2011related news, price already moved but still relevant for future direction",
+        "time": "2026-12-14T05:55:35.938400+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nRate Headwinds Pressure Gold\n\nMarkets see Fed rate concerns, gold fell 0.6% already; further pressure may keep gold lower.\n\nMINT's prediction: Gold UP - In two of three similar cases gold rose the next day (+1.1% and +1.2%), while one case saw a drop (\u20111.7%).\n\nGold had already moved -0.6% since the first report.\nSources: Wall Street Journal\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 14 Dec 05:55 UTC",
+        "telegram_sent_at": "2026-12-14T05:55:35.938400+00:00"
+      },
+      "outcome": {
+        "start_price": 3711.13,
+        "start_time": "2026-12-14T01:00:00+00:00",
+        "moved_before_mint": -0.61,
+        "delay_hours": 4.8,
+        "h1": {
+          "price": 3691.43,
+          "move": -0.53,
+          "time": "2026-12-14T02:08:00+00:00",
+          "verdict": "wrong"
+        },
+        "now": {
+          "move": -0.61,
+          "time": "2026-12-14T05:39:50+00:00",
+          "hours": 4.5,
+          "verdict": "wrong"
+        },
+        "checks": {
+          "done": 1,
+          "right": 0,
+          "wrong": 1,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 13 hours window (biggest move so far +0.0%)",
+        "impact": {
+          "peak": -0.47,
+          "peak_hours": 1.9,
+          "faded_hours": 2.9,
+          "against": -0.8,
+          "against_hours": 3.9,
+          "until_hours": 4.5,
+          "text": "Never moved the predicted way. It fell up to 0.8% (after 4 h)."
+        },
+        "result": {
+          "start_price": 3688.42,
+          "start_time": "2026-12-14T05:55:35.938400+00:00",
+          "threshold": 0.65,
+          "window_hours": 13.3,
+          "peak": 0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 13 hours window (biggest move so far +0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "up",
+        "by": "AI + past events",
+        "reason": "In two of three similar cases gold rose the next day (+1.1% and +1.2%), while one case saw a drop (\u20111.7%).",
+        "similar": [
+          {
+            "id": "GOLD-20261204-01",
+            "date": "2026-12-04",
+            "title": "Gold Drops Amid Interest-Rate Headwinds",
+            "d1": 1.1,
+            "d7": -2.04,
+            "peak_hours": 139.9,
+            "source": "MINT",
+            "score": 0.61
+          },
+          {
+            "id": "GOLD-20261105-05",
+            "date": "2026-11-05",
+            "title": "Gold market holding solid gains even as BoE raises interest rates due to rising inflation",
+            "d1": -1.72,
+            "d7": -4.57,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.46
+          },
+          {
+            "id": "GOLD-20261126-07",
+            "date": "2026-11-26",
+            "title": "Gold\u2019s rebound shows markets fear recession and doubt Fed rate follow-through \u2013 StoneX\u2019s Stanley",
+            "d1": 1.25,
+            "d7": 5.13,
+            "peak_hours": 166.6,
+            "source": "MINT",
+            "score": 0.46
+          }
+        ],
+        "votes": {
+          "up": 1.07,
+          "down": 0.46
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-14T05:55:47.542576+00:00",
+          "low": 0.7,
+          "mid": 1.18,
+          "high": 1.65,
+          "window_hours": 13.3,
+          "probability": 0.55,
+          "agree": 2,
+          "similar": 3,
+          "basis": "2 of 3 similar past events moved this way (typical move 1.2%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.58,
+          "threshold": 0.65,
+          "floor": 0.65,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 0
+          },
+          "lens_text": {
+            "buy_sell": "37% of futures volume in rising hours (24 h); big speculators added 9,022 contracts of bets on a rise (week to 2026-12-08)"
+          },
+          "lens_notes": [
+            "no signal: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.6,
+            "buy_sell": 0.5
+          },
+          "rule_votes": {
+            "up": 1.07,
+            "down": 0.46
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold edged higher as investors balanced the drag from high interest\u2011rate expectations with safe\u2011haven buying.",
+        "what_past_events_show": "In two of three similar cases gold rose the next day (+1.1% and +1.2%), while one case saw a drop (\u20111.7%).",
+        "direction": "up",
+        "why": [
+          "Most past events with rate\u2011headwind headlines led to a next\u2011day rise.",
+          "Safe\u2011haven demand can outweigh the negative impact of high rates."
+        ],
+        "watch_next": "A surprise Fed cut or dovish guidance would boost gold further, while a reaffirmed hawkish stance could push it lower.",
+        "confidence": "medium",
+        "confidence_reason": "2 of 3 similar past events moved this way",
+        "time": "2026-12-14T05:55:35.938400+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-14T05:55:51.670178+00:00"
+      }
     }
   ],
   "counter": {
@@ -95775,26 +95996,26 @@
     "BTC-20261212": 2,
     "GOLD-20261212": 1,
     "BTC-20261214": 1,
-    "GOLD-20261214": 2
+    "GOLD-20261214": 3
   },
   "last_run": {
-    "run_time": "2026-12-14T05:50:49.359071+00:00",
+    "run_time": "2026-12-14T05:55:35.938400+00:00",
     "test_mode": false,
-    "stories": 104,
-    "off_topic": 43,
-    "repeats": 61,
-    "new_events": 0,
+    "stories": 139,
+    "off_topic": 49,
+    "repeats": 89,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Calm",
@@ -95812,7 +96033,8 @@
           "Alert: Gold rebounds as dollar, Treasury yields retreat; on track for weekly loss",
           "Alert: Wall Street still split on gold\u2019s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700",
           "Alert: Gold Dipped After Fed Decision",
-          "Alert: Gold slips on Fed rate-hike fears; inflation data in focus"
+          "Alert: Gold slips on Fed rate-hike fears; inflation data in focus",
+          "Being checked: Gold Ticks Up as Markets Weigh Rate Headwinds Against Haven Flows (reliable source: Wall Street Journal)"
         ]
       }
     }
@@ -95834,7 +96056,8 @@
         "Alert: Gold rebounds as dollar, Treasury yields retreat; on track for weekly loss",
         "Alert: Wall Street still split on gold\u2019s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700",
         "Alert: Gold Dipped After Fed Decision",
-        "Alert: Gold slips on Fed rate-hike fears; inflation data in focus"
+        "Alert: Gold slips on Fed rate-hike fears; inflation data in focus",
+        "Alert: Gold Ticks Up as Markets Weigh Rate Headwinds Against Haven Flows"
       ]
     }
   },
