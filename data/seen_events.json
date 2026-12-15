@@ -98515,9 +98515,9 @@
           "verdict": "wrong"
         },
         "checks": {
-          "done": 2,
+          "done": 3,
           "right": 0,
-          "wrong": 1,
+          "wrong": 2,
           "total": 9
         },
         "final": false,
@@ -98557,6 +98557,12 @@
           "price": 3674.44,
           "move": 0.89,
           "time": "2026-12-15T03:54:08+00:00",
+          "verdict": "wrong"
+        },
+        "h10": {
+          "price": 3684.61,
+          "move": 1.16,
+          "time": "2026-12-15T08:54:08+00:00",
           "verdict": "wrong"
         }
       },
@@ -99365,6 +99371,234 @@
         "first_sent_at": "2026-12-15T04:51:15.970172+00:00",
         "sent_state": "context"
       }
+    },
+    {
+      "id": "BTC-20261215-01",
+      "asset": "Bitcoin",
+      "factor": "B2",
+      "factor_name": "Exchange collapses and hacks",
+      "title": "11,898 $ETH (16,310,725 USD) of stolen funds transferred from Binance Hack 2026 to Binance Hack 2026 Details",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "social",
+      "proof_reason": "approved social media account: Whale Alert (Telegram) (from social media)",
+      "first_seen": "2026-12-15T09:05:44.565364+00:00",
+      "earliest_report": "2026-12-15T09:03:01+00:00",
+      "last_updated": "2026-12-15T09:05:44.565364+00:00",
+      "words": [
+        "binance",
+        "detail",
+        "eth",
+        "funds",
+        "hack",
+        "transferr",
+        "usd"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Whale Alert (Telegram)",
+          "kind": "social",
+          "site": "whale_alert_io",
+          "title": "11,898 $ETH (16,310,725 USD) of stolen funds transferred from Binance Hack 2026 to Binance Hack 2026 Details",
+          "link": "https://t.me/whale_alert_io/106397",
+          "published": "2026-12-15T09:03:01+00:00",
+          "found_at": "2026-12-15T09:05:44.565364+00:00",
+          "summary": "11,898 $ETH (16,310,725 USD) of stolen funds transferred from Binance Hack 2026 to Binance Hack 2026 Details",
+          "factor": "B2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-15T09:05:44.565364+00:00",
+          "note": "new event, first report by Whale Alert (Telegram)"
+        },
+        {
+          "time": "2026-12-15T09:05:44.565364+00:00",
+          "note": "new -> confirmed: approved social media account: Whale Alert (Telegram) (from social media) - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-15T09:05:44.565364+00:00",
+          "note": "confirmed -> alerted: New hack event on a major exchange likely to affect Bitcoin price"
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-15",
+        "date_evidence": "Report published 2026-12-15 09:03 UTC mentions Binance Hack 2026",
+        "send_alert": true,
+        "impact": "high",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Exchange hacks have historically pushed Bitcoin lower",
+        "alert_title": "Binance hack moves stolen ETH",
+        "alert_message": "A Binance hack in 2026 saw 11,898 ETH (about $16.3\u202fM) transferred out. Major exchange breaches often shake market confidence and can push Bitcoin prices down.",
+        "why_it_matters": [
+          "Major exchange security breach",
+          "Potential loss of confidence in crypto markets"
+        ],
+        "reason": "New hack event on a major exchange likely to affect Bitcoin price",
+        "time": "2026-12-15T09:05:44.565364+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Bitcoin\nBinance hack moves stolen ETH\n\nA Binance hack in 2026 saw 11,898 ETH (about $16.3\u202fM) transferred out. Major exchange breaches often shake market confidence and can push Bitcoin prices down.\n\nMINT's prediction: Bitcoin DOWN - In similar Binance hack news, Bitcoin fell between 0.8% and 9.8% the next day, with most drops around 2\u20114%.\n\nBitcoin had already moved +0.0% since the first report.\nSources: Whale Alert (Telegram)\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 15 Dec 09:05 UTC",
+        "telegram_sent_at": "2026-12-15T09:05:44.565364+00:00"
+      },
+      "outcome": {
+        "start_price": 44556.72,
+        "start_time": "2026-12-15T08:47:30+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.0,
+        "now": {
+          "move": 0.0,
+          "time": "2026-12-15T08:47:30+00:00",
+          "hours": -0.3,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 2.9 days window (biggest move so far -0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 44556.72,
+          "start_time": "2026-12-15T09:05:44.565364+00:00",
+          "threshold": 1.71,
+          "window_hours": 70.3,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 2.9 days window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "In similar Binance hack news, Bitcoin fell between 0.8% and 9.8% the next day, with most drops around 2\u20114%.",
+        "similar": [
+          {
+            "id": "BTC-20261124-03",
+            "date": "2026-11-24",
+            "title": "Behind Binance Hack, a Reckoning Over Who Controls Crypto",
+            "d1": -2.97,
+            "d7": 1.23,
+            "peak_hours": 25.0,
+            "source": "MINT",
+            "score": 0.81
+          },
+          {
+            "id": "BTC-20261111-02",
+            "date": "2026-11-11",
+            "title": "Binance hack reveals crypto's uphill battle against hackers",
+            "d1": -0.76,
+            "d7": -13.12,
+            "peak_hours": 152.6,
+            "source": "MINT",
+            "score": 0.77
+          },
+          {
+            "id": "BTC-20261112-07",
+            "date": "2026-11-12",
+            "title": "Coinbase CEO Brian Armstrong talks Binance hack, Democrats' sweep",
+            "d1": -3.78,
+            "d7": -11.13,
+            "peak_hours": 153.3,
+            "source": "MINT",
+            "score": 0.74
+          },
+          {
+            "id": "BTC-20261118-03",
+            "date": "2026-11-18",
+            "title": "After $6.3 billion crypto heist, Binance plans foray into 5 Asian markets",
+            "d1": -1.82,
+            "d7": -8.51,
+            "peak_hours": 70.3,
+            "source": "MINT",
+            "score": 0.74
+          },
+          {
+            "id": "BTC-20261120-02",
+            "date": "2026-11-20",
+            "title": "DOJ Says It Helped Freeze Nearly Half of More Than $6 Billion Stolen in North Korea\u2019s Binance Hack",
+            "d1": -9.77,
+            "d7": -0.13,
+            "peak_hours": 23.7,
+            "source": "MINT",
+            "score": 0.74
+          }
+        ],
+        "votes": {
+          "up": 0.74,
+          "down": 5.3
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-15T09:05:57.029860+00:00",
+          "low": -1.29,
+          "mid": -2.97,
+          "high": -6.77,
+          "window_hours": 70.3,
+          "probability": 0.7,
+          "agree": 5,
+          "similar": 5,
+          "basis": "5 of 5 similar past events moved this way (typical move 3.0%)",
+          "window_basis": "similar past moves peaked after about 2.9 days",
+          "sigma": 4.18,
+          "threshold": 1.71,
+          "floor": 1.71,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "volume": "normal: 1.0x a normal day, price -4.5%",
+            "buy_sell": "buyers started 43% of trades (24 h); 50% of waiting orders near the price are buy orders"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.86,
+            "volume": 0.5,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 0.74,
+            "down": 5.3
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "A large amount of ETH stolen in a Binance hack was moved, raising concerns about security and trust in the exchange.",
+        "what_past_events_show": "In similar Binance hack news, Bitcoin fell between 0.8% and 9.8% the next day, with most drops around 2\u20114%.",
+        "direction": "down",
+        "why": [
+          "Hack news hurts confidence and can trigger selling.",
+          "Fear of contagion to other platforms may push holders to exit."
+        ],
+        "watch_next": "If Binance quickly reimburses users or recovers the funds, the drop could be limited; further negative news would amplify it.",
+        "confidence": "high",
+        "confidence_reason": "5 of 5 similar past events moved this way",
+        "time": "2026-12-15T09:05:44.565364+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-15T09:05:59.989504+00:00"
+      }
     }
   ],
   "counter": {
@@ -99444,31 +99678,33 @@
     "GOLD-20261212": 1,
     "BTC-20261214": 3,
     "GOLD-20261214": 15,
-    "GOLD-20261215": 2
+    "GOLD-20261215": 2,
+    "BTC-20261215": 1
   },
   "last_run": {
-    "run_time": "2026-12-15T09:01:30.784714+00:00",
+    "run_time": "2026-12-15T09:05:44.565364+00:00",
     "test_mode": false,
-    "stories": 118,
-    "off_topic": 43,
-    "repeats": 75,
-    "new_events": 0,
+    "stories": 163,
+    "off_topic": 57,
+    "repeats": 105,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
         "reasons": [
-          "Alert: Crypto Hacks Hit Record Near $9 Billion in AI Threat, TRM Says"
+          "Alert: Crypto Hacks Hit Record Near $9 Billion in AI Threat, TRM Says",
+          "Being checked: 11,898 $ETH (16,310,725 USD) of stolen funds transferred from Binance Hack 2026 to Binance Hack 2026 Details (approved social media account: Whale Alert (Telegram) (from social media))"
         ]
       },
       "Gold": {
@@ -99489,7 +99725,8 @@
     "Bitcoin": {
       "state": "Alert",
       "reasons": [
-        "Alert: Crypto Hacks Hit Record Near $9 Billion in AI Threat, TRM Says"
+        "Alert: Crypto Hacks Hit Record Near $9 Billion in AI Threat, TRM Says",
+        "Alert: 11,898 $ETH (16,310,725 USD) of stolen funds transferred from Binance Hack 2026 to Binance Hack 2026 Details"
       ]
     },
     "Gold": {
