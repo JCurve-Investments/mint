@@ -93062,7 +93062,7 @@
           "verdict": "flat"
         },
         "checks": {
-          "done": 6,
+          "done": 7,
           "right": 0,
           "wrong": 6,
           "total": 9
@@ -93130,6 +93130,12 @@
           "move": 3.72,
           "time": "2026-12-13T16:02:15+00:00",
           "verdict": "wrong"
+        },
+        "h84": {
+          "price": 45295.86,
+          "move": -1.9,
+          "time": "2026-12-15T04:02:15+00:00",
+          "verdict": "flat"
         }
       },
       "prediction": {
@@ -98532,6 +98538,249 @@
         "first_sent_at": "2026-12-14T23:11:21.451023+00:00",
         "sent_state": "context"
       }
+    },
+    {
+      "id": "GOLD-20261215-01",
+      "asset": "Gold",
+      "factor": "G1",
+      "factor_name": "US dollar",
+      "title": "Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Bloomberg",
+      "first_seen": "2026-12-15T04:15:50.362659+00:00",
+      "earliest_report": "2026-12-15T01:53:00+00:00",
+      "last_updated": "2026-12-15T04:15:50.362659+00:00",
+      "words": [
+        "bets",
+        "buoyant",
+        "dollar",
+        "drop",
+        "gold",
+        "hike",
+        "holds",
+        "rate"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Bloomberg",
+          "kind": "news",
+          "site": "bloomberg.com",
+          "title": "Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWU12VWUxZ3ozTWVtckJWWThVNWJQbXdYTERrQUNUdHZJMFNZTnd2Q1gwNFhESE5LQlNqMlBybUZOaXAwRzZubXo4bDZfdERweUhsNmdOTFd0MUVvSFNfeExqSFlVcmVrS0doNkh4QjJBeXpuaHkySnFUSGZMTTdvVWFnTnI3Z0o2alktLV9sQnIwTUdfWlFLMzZlbkxwWi1idDRvZFhTYXlMOFZLQXQ2cUlyRQ?oc=5",
+          "published": "2026-12-15T01:53:00+00:00",
+          "found_at": "2026-12-15T04:15:50.362659+00:00",
+          "summary": "",
+          "factor": "G1"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-15T04:15:50.362659+00:00",
+          "note": "new event, first report by Bloomberg"
+        },
+        {
+          "time": "2026-12-15T04:15:50.362659+00:00",
+          "note": "new -> confirmed: reliable source: Bloomberg - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-15T04:15:50.362659+00:00",
+          "note": "confirmed -> alerted: The report shows a strong dollar, a known downside for gold, making this a fresh risk event."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-15",
+        "date_evidence": "Article published 2026-12-15 reports a buoyant dollar",
+        "send_alert": true,
+        "impact": "high",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Dollar strength historically lowers gold",
+        "alert_title": "Strong Dollar Pressures Gold",
+        "alert_message": "A buoyant US dollar and expectations of more rate hikes are weighing on gold, which could push prices lower.",
+        "why_it_matters": [
+          "Dollar strength hurts gold",
+          "Rate hike bets can lower gold"
+        ],
+        "reason": "The report shows a strong dollar, a known downside for gold, making this a fresh risk event.",
+        "time": "2026-12-15T04:15:50.362659+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nStrong Dollar Pressures Gold\n\nA buoyant US dollar and expectations of more rate hikes are weighing on gold, which could push prices lower.\n\nMINT's prediction: Gold DOWN - In four similar past cases, gold fell about 1% the next day when the dollar rose and rate\u2011hike bets grew; one case showed a rise when other factors (like Bitcoin moves) were dominant.\n\nGold had already moved +0.7% since the first report.\nSources: Bloomberg\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 15 Dec 04:15 UTC",
+        "telegram_sent_at": "2026-12-15T04:15:50.362659+00:00"
+      },
+      "outcome": {
+        "start_price": 3650.51,
+        "start_time": "2026-12-15T02:00:00+00:00",
+        "moved_before_mint": 0.66,
+        "delay_hours": 2.4,
+        "h1": {
+          "price": 3668.37,
+          "move": 0.49,
+          "time": "2026-12-15T02:53:00+00:00",
+          "verdict": "wrong"
+        },
+        "now": {
+          "move": 0.66,
+          "time": "2026-12-15T03:30:10+00:00",
+          "hours": 1.6,
+          "verdict": "wrong"
+        },
+        "checks": {
+          "done": 1,
+          "right": 0,
+          "wrong": 1,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 4 days window (biggest move so far -0.0%)",
+        "impact": {
+          "peak": 0.0,
+          "peak_hours": 0.1,
+          "faded_hours": 1.1,
+          "against": 0.66,
+          "against_hours": 1.6,
+          "until_hours": 1.6,
+          "text": "Never moved the predicted way. It rose up to 0.7% (after 2 h)."
+        },
+        "result": {
+          "start_price": 3674.44,
+          "start_time": "2026-12-15T04:15:50.362659+00:00",
+          "threshold": 0.65,
+          "window_hours": 96.7,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 4 days window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "In four similar past cases, gold fell about 1% the next day when the dollar rose and rate\u2011hike bets grew; one case showed a rise when other factors (like Bitcoin moves) were dominant.",
+        "similar": [
+          {
+            "id": "GOLD-20261130-02",
+            "date": "2026-11-30",
+            "title": "Gold Headed for Monthly Decline on Dollar, Rate Bets",
+            "d1": -1.02,
+            "d7": 2.63,
+            "peak_hours": 47.2,
+            "source": "MINT",
+            "score": 0.77
+          },
+          {
+            "id": "GOLD-20261118-01",
+            "date": "2026-11-18",
+            "title": "Gold Down 2.5% on Firmer Dollar, Rate-Hike Bets",
+            "d1": -0.95,
+            "d7": -6.22,
+            "peak_hours": 68.8,
+            "source": "MINT",
+            "score": 0.68
+          },
+          {
+            "id": "GOLD-20261116-01",
+            "date": "2026-11-16",
+            "title": "Gold hits over one-year low on resilient dollar as hawkish Fed bets build",
+            "d1": -1.12,
+            "d7": -8.02,
+            "peak_hours": 124.6,
+            "source": "MINT",
+            "score": 0.57
+          },
+          {
+            "id": "GOLD-20261119-05",
+            "date": "2026-11-19",
+            "title": "Strong dollar, tighter Fed policy bets leave gold to languish at 14-month low",
+            "d1": -4.87,
+            "d7": -4.09,
+            "peak_hours": 156.5,
+            "source": "MINT",
+            "score": 0.57
+          },
+          {
+            "id": "GOLD-20261125-10",
+            "date": "2026-11-25",
+            "title": "Bitcoin retreats toward $59,000 as gold loses ground in dollars but holds up against BTC",
+            "d1": 3.62,
+            "d7": 5.93,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.57
+          }
+        ],
+        "votes": {
+          "up": 0.57,
+          "down": 3.16
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-15T04:16:03.672842+00:00",
+          "low": -0.86,
+          "mid": -1.07,
+          "high": -3.16,
+          "window_hours": 96.7,
+          "probability": 0.57,
+          "agree": 4,
+          "similar": 5,
+          "basis": "4 of 5 similar past events moved this way (typical move 1.1%)",
+          "window_basis": "similar past moves peaked after about 4 days",
+          "sigma": 1.58,
+          "threshold": 0.65,
+          "floor": 0.65,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 0
+          },
+          "lens_text": {
+            "volume": "quiet: 0.5x a normal day (moves are less reliable)",
+            "buy_sell": "39% of futures volume in rising hours (24 h); big speculators added 9,022 contracts of bets on a rise (week to 2026-12-08)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "no signal: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.71,
+            "volume": 0.5,
+            "buy_sell": 0.5
+          },
+          "rule_votes": {
+            "up": 0.57,
+            "down": 3.16
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold stayed lower as the US dollar stayed strong and traders bet on more Fed rate hikes, which can make gold less attractive.",
+        "what_past_events_show": "In four similar past cases, gold fell about 1% the next day when the dollar rose and rate\u2011hike bets grew; one case showed a rise when other factors (like Bitcoin moves) were dominant.",
+        "direction": "down",
+        "why": [
+          "A stronger dollar makes gold more expensive for non\u2011dollar buyers.",
+          "Expectations of higher rates reduce the appeal of non\u2011yielding assets like gold."
+        ],
+        "watch_next": "A surprise change in dollar strength or Fed policy (or a new safe\u2011haven shock) could make the move bigger or smaller.",
+        "confidence": "high",
+        "confidence_reason": "4 of 5 similar past events moved this way",
+        "time": "2026-12-15T04:15:50.362659+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-15T04:16:07.964686+00:00"
+      }
     }
   ],
   "counter": {
@@ -98610,26 +98859,27 @@
     "BTC-20261212": 2,
     "GOLD-20261212": 1,
     "BTC-20261214": 3,
-    "GOLD-20261214": 14
+    "GOLD-20261214": 14,
+    "GOLD-20261215": 1
   },
   "last_run": {
-    "run_time": "2026-12-15T04:10:53.867105+00:00",
+    "run_time": "2026-12-15T04:15:50.362659+00:00",
     "test_mode": false,
-    "stories": 136,
-    "off_topic": 48,
-    "repeats": 88,
-    "new_events": 0,
+    "stories": 149,
+    "off_topic": 53,
+    "repeats": 95,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -98644,7 +98894,8 @@
           "Alert: Gold Ticks Up as Markets Weigh Rate Headwinds Against Haven Flows",
           "Alert: Gold falls on dollar strength, higher energy prices stir hawkish Fed bets",
           "Alert: Gold Extends Retreat as Rate Expectations, Dollar Weigh",
-          "Alert: Gold Futures Extend Losses on Fed Outlook, Strong U.S. Dollar"
+          "Alert: Gold Futures Extend Losses on Fed Outlook, Strong U.S. Dollar",
+          "Being checked: Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes (reliable source: Bloomberg)"
         ]
       }
     }
@@ -98663,7 +98914,8 @@
         "Alert: Gold Ticks Up as Markets Weigh Rate Headwinds Against Haven Flows",
         "Alert: Gold falls on dollar strength, higher energy prices stir hawkish Fed bets",
         "Alert: Gold Extends Retreat as Rate Expectations, Dollar Weigh",
-        "Alert: Gold Futures Extend Losses on Fed Outlook, Strong U.S. Dollar"
+        "Alert: Gold Futures Extend Losses on Fed Outlook, Strong U.S. Dollar",
+        "Alert: Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes"
       ]
     }
   },
