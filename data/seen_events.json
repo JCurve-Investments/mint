@@ -99625,6 +99625,234 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-15T09:05:59.989504+00:00"
       }
+    },
+    {
+      "id": "GOLD-20261215-03",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Gold gains 1% as US yields ease ahead of inflation data",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Reuters",
+      "first_seen": "2026-12-15T10:01:31.787968+00:00",
+      "earliest_report": "2026-12-15T09:15:28+00:00",
+      "last_updated": "2026-12-15T10:01:31.787968+00:00",
+      "words": [
+        "ahead",
+        "data",
+        "ease",
+        "gains",
+        "gold",
+        "inflation",
+        "yield"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Reuters",
+          "kind": "news",
+          "site": "reuters.com",
+          "title": "Gold gains 1% as US yields ease ahead of inflation data",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdjlDZGVwQXNYcTZPSVZkSldjRnhHclgtQ3FJOWJTTjdkUndZU1NDdUZ3SUxkUXNmUnREM0VlWjU5M1ctV3lRWDRtcldLMm5PSmVCVnhETTItZlFBTGx0b3ByYzU1WHRzZldCRlhva2tlMUZyRFh0QktjaWwtY0dSS1Jmdm9VclFnWE13Nm1uRDNaUnFh?oc=5",
+          "published": "2026-12-15T09:15:28+00:00",
+          "found_at": "2026-12-15T10:01:31.787968+00:00",
+          "summary": "",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-15T10:01:31.787968+00:00",
+          "note": "new event, first report by Reuters"
+        },
+        {
+          "time": "2026-12-15T10:01:31.787968+00:00",
+          "note": "new -> confirmed: reliable source: Reuters - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-15T10:01:31.787968+00:00",
+          "note": "confirmed -> alerted: New yield\u2011easing news could lift gold despite a small recent dip."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-15",
+        "date_evidence": "Article published 2026-12-15 09:15 reports US yields easing",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of a rise",
+        "expected_direction": "up",
+        "direction_reason": "Yield easing usually lifts gold",
+        "alert_title": "US yields ease, gold may rise",
+        "alert_message": "Reuters reports US yields easing ahead of inflation data, which normally supports gold; price already slipped 0.1% but could rebound.",
+        "why_it_matters": [
+          "Yield easing can boost gold prices",
+          "Gold previously jumped 1% on the news"
+        ],
+        "reason": "New yield\u2011easing news could lift gold despite a small recent dip.",
+        "time": "2026-12-15T10:01:31.787968+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nUS yields ease, gold may rise\n\nReuters reports US yields easing ahead of inflation data, which normally supports gold; price already slipped 0.1% but could rebound.\n\nMINT's prediction: Gold UP - When yields eased in similar situations, gold rose 0.8%\u20131.7% the next day, but a few comparable events saw drops of 0.3%\u20132.0%, so the record is mixed.\n\nGold had already moved -0.1% since the first report.\nSources: Reuters\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 15 Dec 10:01 UTC",
+        "telegram_sent_at": "2026-12-15T10:01:31.787968+00:00"
+      },
+      "outcome": {
+        "start_price": 3679.91,
+        "start_time": "2026-12-15T09:00:00+00:00",
+        "moved_before_mint": -0.1,
+        "delay_hours": 0.8,
+        "now": {
+          "move": -0.1,
+          "time": "2026-12-15T09:39:30+00:00",
+          "hours": 0.4,
+          "verdict": "wrong"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 14 hours window (biggest move so far +0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 3676.33,
+          "start_time": "2026-12-15T10:01:31.787968+00:00",
+          "threshold": 0.65,
+          "window_hours": 14.5,
+          "peak": 0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 14 hours window (biggest move so far +0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "up",
+        "by": "AI + past events",
+        "reason": "When yields eased in similar situations, gold rose 0.8%\u20131.7% the next day, but a few comparable events saw drops of 0.3%\u20132.0%, so the record is mixed.",
+        "similar": [
+          {
+            "id": "GOLD-20261209-02",
+            "date": "2026-12-09",
+            "title": "Gold Trades Cautiously Ahead of Fed",
+            "d1": 0.75,
+            "d7": null,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.7
+          },
+          {
+            "id": "GOLD-20261204-06",
+            "date": "2026-12-04",
+            "title": "Gold pares losses sharply after weak US jobs data eases higher-rate worries",
+            "d1": 1.71,
+            "d7": -1.38,
+            "peak_hours": 135.3,
+            "source": "MINT",
+            "score": 0.66
+          },
+          {
+            "id": "GOLD-20261209-10",
+            "date": "2026-12-09",
+            "title": "Gold hits three-week high as Fed Chairman Warsh's dovish remarks weigh on yields",
+            "d1": -1.96,
+            "d7": null,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.66
+          },
+          {
+            "id": "GOLD-20261105-05",
+            "date": "2026-11-05",
+            "title": "Gold market holding solid gains even as BoE raises interest rates due to rising inflation",
+            "d1": -1.72,
+            "d7": -4.57,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.62
+          },
+          {
+            "id": "GOLD-20261114-02",
+            "date": "2026-11-14",
+            "title": "Gold Futures Fall as Yields, Dollar Rise on U.S. CPI Data",
+            "d1": -0.32,
+            "d7": -7.48,
+            "peak_hours": 157.8,
+            "source": "MINT",
+            "score": 0.62
+          }
+        ],
+        "votes": {
+          "up": 3.43,
+          "down": 1.9
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-15T10:01:44.562701+00:00",
+          "low": 0.74,
+          "mid": 1.23,
+          "high": 1.72,
+          "window_hours": 14.5,
+          "probability": 0.48,
+          "agree": 2,
+          "similar": 5,
+          "basis": "2 of 5 similar past events moved this way (typical move 1.2%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.58,
+          "threshold": 0.65,
+          "floor": 0.65,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 0
+          },
+          "lens_text": {
+            "volume": "quiet: 0.5x a normal day (moves are less reliable)",
+            "buy_sell": "42% of futures volume in rising hours (24 h); big speculators added 9,022 contracts of bets on a rise (week to 2026-12-08)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "no signal: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.43,
+            "volume": 0.5,
+            "buy_sell": 0.5
+          },
+          "rule_votes": {
+            "up": 3.43,
+            "down": 1.9
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold jumped about 1% as U.S. Treasury yields fell ahead of the next inflation report, a move that can make gold look more attractive.",
+        "what_past_events_show": "When yields eased in similar situations, gold rose 0.8%\u20131.7% the next day, but a few comparable events saw drops of 0.3%\u20132.0%, so the record is mixed.",
+        "direction": "up",
+        "why": [
+          "Lower yields signal cheaper borrowing and make gold more appealing versus interest\u2011bearing assets",
+          "Most past easing events gave gold a short\u2011term boost"
+        ],
+        "watch_next": "If the upcoming inflation numbers surprise to the upside, yields could climb again and curb gold\u2019s rise.",
+        "confidence": "low",
+        "confidence_reason": "only 2 of 5 similar past events moved this way",
+        "time": "2026-12-15T10:01:31.787968+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-15T10:01:49.325430+00:00"
+      }
     }
   ],
   "counter": {
@@ -99704,27 +99932,27 @@
     "GOLD-20261212": 1,
     "BTC-20261214": 3,
     "GOLD-20261214": 15,
-    "GOLD-20261215": 2,
+    "GOLD-20261215": 3,
     "BTC-20261215": 1
   },
   "last_run": {
-    "run_time": "2026-12-15T09:55:39.824575+00:00",
+    "run_time": "2026-12-15T10:01:31.787968+00:00",
     "test_mode": false,
-    "stories": 162,
-    "off_topic": 56,
-    "repeats": 106,
-    "new_events": 0,
+    "stories": 152,
+    "off_topic": 48,
+    "repeats": 103,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -99742,7 +99970,8 @@
           "Alert: Gold Extends Retreat as Rate Expectations, Dollar Weigh",
           "Alert: Gold Futures Extend Losses on Fed Outlook, Strong U.S. Dollar",
           "Alert: Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes",
-          "Alert: Gold's 2027 outlook hinges on a Fed that may be near 'peak hawkishness' \u2013 Axel Merk"
+          "Alert: Gold's 2027 outlook hinges on a Fed that may be near 'peak hawkishness' \u2013 Axel Merk",
+          "Being checked: Gold gains 1% as US yields ease ahead of inflation data (reliable source: Reuters)"
         ]
       }
     }
@@ -99764,7 +99993,8 @@
         "Alert: Gold Extends Retreat as Rate Expectations, Dollar Weigh",
         "Alert: Gold Futures Extend Losses on Fed Outlook, Strong U.S. Dollar",
         "Alert: Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes",
-        "Alert: Gold's 2027 outlook hinges on a Fed that may be near 'peak hawkishness' \u2013 Axel Merk"
+        "Alert: Gold's 2027 outlook hinges on a Fed that may be near 'peak hawkishness' \u2013 Axel Merk",
+        "Alert: Gold gains 1% as US yields ease ahead of inflation data"
       ]
     }
   },
