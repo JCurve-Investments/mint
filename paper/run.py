@@ -9,7 +9,7 @@ import json
 import sys
 import traceback
 
-from . import dashboard, signals as sigmod, store
+from . import dashboard, equity_log, signals as sigmod, store
 from .engine import Engine
 from .util import DOCS_DIR, ROOT, STATE_DIR, ConfigError, iso, require_mode, parse_time, read_json, utcnow, write_json_atomic
 
@@ -111,6 +111,10 @@ def main(argv=None):
             print("paper trading:", res["skipped"])
             return 0
         state = res["state"]
+        try:
+            equity_log.append(state, p["docs"])        # one chart point per run; a chart must never stop a cycle
+        except Exception:
+            pass
         meta = p["meta"]
         last = (read_json(meta) or {}).get("written")
         due = not last or (utcnow() - parse_time(last)).total_seconds() >= DASHBOARD_EVERY_MIN * 60
