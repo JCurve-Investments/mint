@@ -102353,8 +102353,8 @@
       "proof": "news",
       "proof_reason": "reliable source: Reuters",
       "first_seen": "2026-12-16T09:55:40.478828+00:00",
-      "earliest_report": "2026-12-16T08:57:04+00:00",
-      "last_updated": "2026-12-16T09:55:40.478828+00:00",
+      "earliest_report": "2026-12-16T03:48:00+00:00",
+      "last_updated": "2026-12-16T14:25:46.848057+00:00",
       "words": [
         "dollar",
         "fall",
@@ -102364,7 +102364,9 @@
         "gold",
         "hike",
         "inflation",
+        "interest",
         "keeps",
+        "rate",
         "sticky"
       ],
       "amounts": [],
@@ -102378,6 +102380,17 @@
           "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNU2ppajdSUU5uUWVjcVFwNUp4M0p6XzEzQU9QRmFkSzlfajZxY3dNOWg4Rmxlbzl4YXNsZlZaT2RLTkRLLVFIaEt0OGR3LWRxVTRTS0U5TVdTenZPdF9oZ1d5VHhFS0pOWk15S08yMEdGd3NCMHo3NGhFUlFYak9veVdkSQ?oc=5",
           "published": "2026-12-16T08:57:04+00:00",
           "found_at": "2026-12-16T09:55:40.478828+00:00",
+          "summary": "",
+          "factor": "G1"
+        },
+        {
+          "organisation": "CNBC",
+          "kind": "news",
+          "site": "cnbc.com",
+          "title": "Gold falls on firm dollar as sticky inflation keeps interest rates in focus",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOS2JRZ01NNWFxRXBwSEI2TU5Pc3E1UTJMQk9aSWs5UmJzOHp1U1lqMlN3Uk9walVBeHgybFg1MGdxYl9VczhxUWtaOFVqckc0YnpWbDhlZnZ6dUZTUzktZWNpMXZZRURFT0Y5Q0loMENRM1RMbnE1QkRmRjQ0U2d6SU9B0gGHAUFVX3lxTE9TTmt5dFFxaDd2SS0zWXBfVTJrRi1iMFU5azVkM1pRbnEwcjFuVzdwYVdOYmFVTjVtZmZoeXU5WThjNEJFb3VxY29WSHJsU25Kam1yRVB1YWo1WTlMZS13VFQ0N2hzNUdJNWVMWE1JaGZnMUJJcVBpWlJPQW9mcVpIT0RldGs4OA?oc=5",
+          "published": "2026-12-16T03:48:00+00:00",
+          "found_at": "2026-12-16T14:25:46.848057+00:00",
           "summary": "",
           "factor": "G1"
         }
@@ -102394,6 +102407,10 @@
         {
           "time": "2026-12-16T09:55:40.478828+00:00",
           "note": "confirmed -> alerted: The report shows a fresh dollar\u2011strengthening move that aligns with the known pattern of gold falling, so an alert is warranted."
+        },
+        {
+          "time": "2026-12-16T14:25:46.848057+00:00",
+          "note": "another report from CNBC - same event, no new alert"
         }
       ],
       "decision": {
@@ -102427,26 +102444,26 @@
         "now": {
           "move": -1.01,
           "time": "2026-12-16T13:39:20+00:00",
-          "hours": 4.7,
+          "hours": 9.9,
           "verdict": "wrong"
         },
         "checks": {
-          "done": 2,
+          "done": 3,
           "right": 0,
-          "wrong": 1,
+          "wrong": 2,
           "total": 9
         },
         "final": false,
-        "effect": "tracking",
-        "effect_reason": "still inside the 4 hours window (biggest move so far +0.0%)",
+        "effect": "no_clear_move",
+        "effect_reason": "no clear move either way within 4 hours (biggest +0.0%)",
         "impact": {
-          "peak": 0.0,
-          "peak_hours": 0.0,
-          "faded_hours": 1.0,
+          "peak": 0.59,
+          "peak_hours": 0.2,
+          "faded_hours": 5.2,
           "against": -1.01,
-          "against_hours": 4.7,
-          "until_hours": 4.7,
-          "text": "Never moved the predicted way. It fell up to 1.0% (after 5 h)."
+          "against_hours": 9.9,
+          "until_hours": 9.9,
+          "text": "Clear impact: Gold rose up to 0.6% (after 0 h). The effect lasted about 5 h, then faded - later it fell up to 1.0% (after 10 h)."
         },
         "result": {
           "start_price": 3645.46,
@@ -102457,10 +102474,11 @@
           "peak_hours": 0.1,
           "held_hours": 0.0,
           "checked_until": 3.7,
-          "verdict": "tracking",
-          "final": false,
-          "text": "still inside the 4 hours window (biggest move so far +0.0%)",
-          "size": null
+          "verdict": "no_clear_move",
+          "final": true,
+          "text": "no clear move either way within 4 hours (biggest +0.0%)",
+          "size": null,
+          "opposite": "partial"
         },
         "h1": {
           "price": 3645.46,
@@ -102472,6 +102490,12 @@
           "price": 3612.15,
           "move": -1.01,
           "time": "2026-12-16T13:57:04+00:00",
+          "verdict": "wrong"
+        },
+        "h10": {
+          "price": 3612.15,
+          "move": -1.01,
+          "time": "2026-12-16T13:48:00+00:00",
           "verdict": "wrong"
         }
       },
@@ -102590,7 +102614,8 @@
       },
       "telegram": {
         "sent_state": "alerted",
-        "first_sent_at": "2026-12-16T09:55:59.622726+00:00"
+        "first_sent_at": "2026-12-16T09:55:59.622726+00:00",
+        "verdict_sent": "2026-12-16T14:25:46.848057+00:00"
       }
     },
     {
@@ -103113,14 +103138,14 @@
     "BTC-20261216": 2
   },
   "last_run": {
-    "run_time": "2026-12-16T14:21:05.326290+00:00",
+    "run_time": "2026-12-16T14:25:46.848057+00:00",
     "test_mode": false,
-    "stories": 133,
-    "off_topic": 56,
-    "repeats": 77,
+    "stories": 182,
+    "off_topic": 74,
+    "repeats": 107,
     "new_events": 0,
     "joined": 0,
-    "updates_ignored": 0,
+    "updates_ignored": 1,
     "changes": {
       "confirmed": 0,
       "context": 0,
