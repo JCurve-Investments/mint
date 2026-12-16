@@ -102304,6 +102304,245 @@
         "first_sent_at": "2026-12-16T08:11:11.621598+00:00",
         "sent_state": "context"
       }
+    },
+    {
+      "id": "GOLD-20261216-02",
+      "asset": "Gold",
+      "factor": "G1",
+      "factor_name": "US dollar",
+      "title": "Gold falls on firm dollar as sticky inflation keeps Fed hikes in focus",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Reuters",
+      "first_seen": "2026-12-16T09:55:40.478828+00:00",
+      "earliest_report": "2026-12-16T08:57:04+00:00",
+      "last_updated": "2026-12-16T09:55:40.478828+00:00",
+      "words": [
+        "dollar",
+        "fall",
+        "fed",
+        "firm",
+        "focus",
+        "gold",
+        "hike",
+        "inflation",
+        "keeps",
+        "sticky"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Reuters",
+          "kind": "news",
+          "site": "reuters.com",
+          "title": "Gold falls on firm dollar as sticky inflation keeps Fed hikes in focus",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNU2ppajdSUU5uUWVjcVFwNUp4M0p6XzEzQU9QRmFkSzlfajZxY3dNOWg4Rmxlbzl4YXNsZlZaT2RLTkRLLVFIaEt0OGR3LWRxVTRTS0U5TVdTenZPdF9oZ1d5VHhFS0pOWk15S08yMEdGd3NCMHo3NGhFUlFYak9veVdkSQ?oc=5",
+          "published": "2026-12-16T08:57:04+00:00",
+          "found_at": "2026-12-16T09:55:40.478828+00:00",
+          "summary": "",
+          "factor": "G1"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-16T09:55:40.478828+00:00",
+          "note": "new event, first report by Reuters"
+        },
+        {
+          "time": "2026-12-16T09:55:40.478828+00:00",
+          "note": "new -> confirmed: reliable source: Reuters - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-16T09:55:40.478828+00:00",
+          "note": "confirmed -> alerted: The report shows a fresh dollar\u2011strengthening move that aligns with the known pattern of gold falling, so an alert is warranted."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-16",
+        "date_evidence": "Article published 2026-12-16 08:57 reports gold falling due to a firm dollar",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "A stronger dollar usually pushes gold lower",
+        "alert_title": "Gold drops as dollar strengthens",
+        "alert_message": "Gold fell as the US dollar rose, driven by sticky inflation and possible Fed hikes. A stronger dollar can keep pressure on gold prices.",
+        "why_it_matters": [
+          "Dollar strength typically hurts gold",
+          "Inflation and Fed policy may keep the dollar firm"
+        ],
+        "reason": "The report shows a fresh dollar\u2011strengthening move that aligns with the known pattern of gold falling, so an alert is warranted.",
+        "time": "2026-12-16T09:55:40.478828+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nGold drops as dollar strengthens\n\nGold fell as the US dollar rose, driven by sticky inflation and possible Fed hikes. A stronger dollar can keep pressure on gold prices.\n\nMINT's prediction: Gold UP - In five similar cases, gold went up three times, down once and stayed flat once the day after a firm dollar and inflation worries.\n\nGold had already moved -0.1% since the first report.\nSources: Reuters\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 16 Dec 09:55 UTC",
+        "telegram_sent_at": "2026-12-16T09:55:40.478828+00:00"
+      },
+      "outcome": {
+        "start_price": 3648.89,
+        "start_time": "2026-12-16T09:00:00+00:00",
+        "moved_before_mint": -0.08,
+        "delay_hours": 1.0,
+        "now": {
+          "move": -0.08,
+          "time": "2026-12-16T09:14:50+00:00",
+          "hours": 0.3,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 4 hours window (biggest move so far +0.0%)",
+        "impact": {
+          "peak": 0.0,
+          "peak_hours": 0.0,
+          "faded_hours": 0.3,
+          "against": -0.08,
+          "against_hours": 0.3,
+          "until_hours": 0.3,
+          "text": "Never moved the predicted way. It fell up to 0.1% (after 0 h)."
+        },
+        "result": {
+          "start_price": 3645.94,
+          "start_time": "2026-12-16T09:55:40.478828+00:00",
+          "threshold": 0.64,
+          "window_hours": 4,
+          "peak": 0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 4 hours window (biggest move so far +0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "up",
+        "by": "AI + past events",
+        "reason": "In five similar cases, gold went up three times, down once and stayed flat once the day after a firm dollar and inflation worries.",
+        "similar": [
+          {
+            "id": "GOLD-20261207-04",
+            "date": "2026-12-07",
+            "title": "Gold falls as firm dollar shifts focus to Fed meeting",
+            "d1": 0.56,
+            "d7": -1.42,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.95
+          },
+          {
+            "id": "GOLD-20261111-04",
+            "date": "2026-11-11",
+            "title": "Gold falls as hot inflation figures, higher dollar weigh",
+            "d1": -1.56,
+            "d7": -6.23,
+            "peak_hours": 167.3,
+            "source": "MINT",
+            "score": 0.7
+          },
+          {
+            "id": "GOLD-20261116-08",
+            "date": "2026-11-16",
+            "title": "Inflation is back - so why is gold falling?",
+            "d1": 0.03,
+            "d7": -5.18,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.7
+          },
+          {
+            "id": "GOLD-20261211-02",
+            "date": "2026-12-11",
+            "title": "Gold heads for weekly loss on firm dollar, Fed tightening outlook",
+            "d1": 1.99,
+            "d7": null,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.59
+          },
+          {
+            "id": "GOLD-20261215-01",
+            "date": "2026-12-15",
+            "title": "Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes",
+            "d1": 0.57,
+            "d7": null,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.57
+          }
+        ],
+        "votes": {
+          "up": 2.11,
+          "down": 1.25
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-16T09:55:55.103308+00:00",
+          "low": 0.34,
+          "mid": 0.57,
+          "high": 0.8,
+          "window_hours": 4,
+          "probability": 0.61,
+          "agree": 3,
+          "similar": 5,
+          "basis": "3 of 5 similar past events moved this way (typical move 0.6%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.57,
+          "threshold": 0.64,
+          "floor": 0.64,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 1
+          },
+          "lens_text": {
+            "volume": "quiet: 0.6x a normal day (moves are less reliable)",
+            "buy_sell": "50% of futures volume in rising hours (24 h); big speculators added 9,022 contracts of bets on a rise (week to 2026-12-08)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.57,
+            "volume": 0.5,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 2.11,
+            "down": 1.25
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold slipped as the US dollar stayed strong and sticky inflation kept the market focused on possible Fed rate hikes.",
+        "what_past_events_show": "In five similar cases, gold went up three times, down once and stayed flat once the day after a firm dollar and inflation worries.",
+        "direction": "up",
+        "why": [
+          "Past events more often saw gold rise despite a strong dollar when inflation and Fed\u2011rate concerns were present.",
+          "The mixed record shows the link isn\u2019t certain, so the move could go either way."
+        ],
+        "watch_next": "If the dollar jumps further or the Fed actually raises rates, gold could turn lower; a softer dollar or easing inflation would push it higher.",
+        "confidence": "medium",
+        "confidence_reason": "3 of 5 similar past events moved this way",
+        "time": "2026-12-16T09:55:40.478828+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-16T09:55:59.622726+00:00"
+      }
     }
   ],
   "counter": {
@@ -102385,27 +102624,27 @@
     "GOLD-20261214": 16,
     "GOLD-20261215": 8,
     "BTC-20261215": 2,
-    "GOLD-20261216": 1,
+    "GOLD-20261216": 2,
     "BTC-20261216": 1
   },
   "last_run": {
-    "run_time": "2026-12-16T09:50:54.312712+00:00",
+    "run_time": "2026-12-16T09:55:40.478828+00:00",
     "test_mode": false,
-    "stories": 175,
-    "off_topic": 66,
-    "repeats": 109,
-    "new_events": 0,
+    "stories": 173,
+    "off_topic": 65,
+    "repeats": 107,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Calm",
@@ -102425,7 +102664,8 @@
           "Alert: Gold gains 1% as US yields ease ahead of inflation data",
           "Alert: Gold and bitcoin buckled in 2026 as bond yields rose. Here is how the \u2018store of value\u2019 debate is shifting.",
           "Alert: JUST IN: \ud83c\uddfa\ud83c\uddf8 Goldman Sachs raises odds of a US recession and warns the Federal Reserve could crash the economy. @WatcherGuru",
-          "Alert: US bank stocks slide as high rates and cyber risks threaten \u2018Goldilocks\u2019 era"
+          "Alert: US bank stocks slide as high rates and cyber risks threaten \u2018Goldilocks\u2019 era",
+          "Being checked: Gold falls on firm dollar as sticky inflation keeps Fed hikes in focus (reliable source: Reuters)"
         ]
       }
     }
@@ -102449,7 +102689,8 @@
         "Alert: Gold gains 1% as US yields ease ahead of inflation data",
         "Alert: Gold and bitcoin buckled in 2026 as bond yields rose. Here is how the \u2018store of value\u2019 debate is shifting.",
         "Alert: JUST IN: \ud83c\uddfa\ud83c\uddf8 Goldman Sachs raises odds of a US recession and warns the Federal Reserve could crash the economy. @WatcherGuru",
-        "Alert: US bank stocks slide as high rates and cyber risks threaten \u2018Goldilocks\u2019 era"
+        "Alert: US bank stocks slide as high rates and cyber risks threaten \u2018Goldilocks\u2019 era",
+        "Alert: Gold falls on firm dollar as sticky inflation keeps Fed hikes in focus"
       ]
     }
   },
