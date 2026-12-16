@@ -1,6 +1,6 @@
 {
  "buy_hold_opened": true,
- "checksum": "a090aaa1e1bed0f48c92e269a9f9b63e1f8d631b11284d788984a9da653acf23",
+ "checksum": "ea5fb1a930f96cdac16f95270952065205b9711c40e90a1431ff14d0a6352677",
  "config_version": 1,
  "created": "2026-12-09T10:36:41.209857+00:00",
  "health": {
@@ -12,24 +12,24 @@
   "freshness": {
    "Bitcoin": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.17,
+    "last_closed_candle_lag_min": 0.1,
     "minute_candles": 360
    },
    "Gold": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.17,
+    "last_closed_candle_lag_min": 0.1,
     "minute_candles": 360
    }
   },
-  "run_id": "e39d6f6ee0",
-  "time": "2026-12-16T15:04:10.309423+00:00",
+  "run_id": "e51bcc4ea0",
+  "time": "2026-12-16T15:08:05.933322+00:00",
   "warnings": []
  },
- "last_run": "2026-12-16T15:04:10.309423+00:00",
+ "last_run": "2026-12-16T15:08:05.933322+00:00",
  "mode": "validation",
  "portfolios": {
   "A": {
-   "cash": 9936.81493190896,
+   "cash": 9935.32767252067,
    "closed_trades": 9,
    "day": "2026-12-16",
    "day_start_equity": 9899.0567129295,
@@ -56,9 +56,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9936.81493190896,
+   "equity": 9933.91874910067,
    "equity_history": [
     [
      "2026-12-09",
@@ -90,10 +91,10 @@
     ],
     [
      "2026-12-16",
-     9936.8149
+     9933.9187
     ]
    ],
-   "fees": 28.407140856549375,
+   "fees": 29.894400244839375,
    "funding": 1.9832653965475817,
    "halted_day": null,
    "id": "A",
@@ -101,9 +102,39 @@
    "max_dd": 0.02308555411266502,
    "name": "Ride the news",
    "peak": 10008.518739313542,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "cadafee0151a3a0f",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.4872593882900003,
+     "entry_half_spread_cost": 0.28769999999992524,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6359812408764,
+     "entry_slip_cost": 1.4089234199995326,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "f1a159f3e564d312",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "A",
+     "probability": 0.57,
+     "qty": 0.8220000000000001,
+     "reason": "ride: down 1.75% within 120 h",
+     "side": -1,
+     "stop": 3739.4513807465655,
+     "strategy": "ride",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.3098515691613
+    }
+   },
    "realized": -63.18506809103868,
-   "slippage": 25.12388273940771,
+   "slippage": 26.53280615940724,
    "start_capital": 10000.0,
    "strategy": "ride",
    "watches": {},
@@ -137,7 +168,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 10006.301371418624,
    "equity_history": [
@@ -187,7 +219,33 @@
    "slippage": 8.681984840831353,
    "start_capital": 10000.0,
    "strategy": "confirm",
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "65fcceba796c18dd",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 3621.2,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 3
   },
   "C": {
@@ -218,7 +276,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 9912.40878392363,
    "equity_history": [
@@ -293,6 +352,31 @@
      },
      "strategy": "fade",
      "until": "2026-12-17T06:49:54.517084+00:00"
+    },
+    "GOLD-20261215-09": {
+     "decision_id": "0482d3a8fb4b522e",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "no overreaction yet; watching until 07:54 UTC",
+     "ref_price": 3669.899567257507,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-18T07:54:03.092124+00:00"
     }
    },
    "wins": 1
@@ -325,7 +409,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 10059.044959053268,
    "equity_history": [
@@ -374,7 +459,33 @@
    "realized": 59.044959053260456,
    "slippage": 14.373522987298887,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "28c644e5a1d52954",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 3621.2,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 5
   },
   "E01": {
@@ -406,7 +517,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 9935.130934898289,
    "equity_history": [
@@ -456,7 +568,33 @@
    "run": 1,
    "slippage": 14.772709551865065,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "c414607ea651ada3",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "no overreaction yet; watching until 07:54 UTC",
+     "ref_price": 3669.899567257507,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 4
   },
   "E02": {
@@ -488,7 +626,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 10006.571992349933,
    "equity_history": [
@@ -538,7 +677,33 @@
    "run": 2,
    "slippage": 12.671416068895404,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "87904818a249d6a9",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "no overreaction yet; watching until 07:54 UTC",
+     "ref_price": 3669.899567257507,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 3
   },
   "E03": {
@@ -570,7 +735,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 9964.382718607489,
    "equity_history": [
@@ -620,11 +786,37 @@
    "run": 3,
    "slippage": 5.7266068575418245,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "78f938bfb7a4bc25",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 3621.2,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 1
   },
   "E04": {
-   "cash": 9958.772144476623,
+   "cash": 9957.283076081198,
    "closed_trades": 7,
    "control": true,
    "day": "2026-12-16",
@@ -652,9 +844,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9958.772144476623,
+   "equity": 9955.871816931198,
    "equity_history": [
     [
      "2026-12-09",
@@ -686,10 +879,10 @@
     ],
     [
      "2026-12-16",
-     9958.7721
+     9955.8718
     ]
    ],
-   "fees": 20.64847337293016,
+   "fees": 22.13754176835516,
    "funding": 2.813343154814168,
    "halted_day": null,
    "id": "E04",
@@ -697,16 +890,46 @@
    "max_dd": 0.01761257639633491,
    "name": "Random selector #4",
    "peak": 10033.013090098733,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "c4565d36f155519a",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.489068395425,
+     "entry_half_spread_cost": 0.28804999999992514,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6352258201696,
+     "entry_slip_cost": 1.4112591500003606,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "8e649149659f0328",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "E04",
+     "probability": 0.57,
+     "qty": 0.8230000000000001,
+     "reason": "ride: down 1.75% within 120 h",
+     "side": -1,
+     "stop": 3739.450600104628,
+     "strategy": "ride",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.309109368317
+    }
+   },
    "realized": -41.22785552338363,
    "run": 4,
-   "slippage": 16.562283033429388,
+   "slippage": 17.97354218342975,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 4
   },
   "E05": {
-   "cash": 9878.664534433341,
+   "cash": 9877.186320080726,
    "closed_trades": 10,
    "control": true,
    "day": "2026-12-16",
@@ -734,9 +957,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9878.664534433341,
+   "equity": 9875.789075310726,
    "equity_history": [
     [
      "2026-12-09",
@@ -768,10 +992,10 @@
     ],
     [
      "2026-12-16",
-     9878.6645
+     9875.7891
     ]
    ],
-   "fees": 33.28899411294149,
+   "fees": 34.767208465556486,
    "funding": 2.507999143195027,
    "halted_day": null,
    "id": "E05",
@@ -779,10 +1003,40 @@
    "max_dd": 0.02411222756780037,
    "name": "Random selector #5",
    "peak": 10008.518739313542,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "af0363e1f5fcb26b",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.4782143526150002,
+     "entry_half_spread_cost": 0.2859499999999257,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6397860832317,
+     "entry_slip_cost": 1.3972447699996402,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "f58b6370ad700421",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "E05",
+     "probability": 0.57,
+     "qty": 0.8170000000000001,
+     "reason": "ride: down 1.75% within 120 h",
+     "side": -1,
+     "stop": 3739.4553126211927,
+     "strategy": "ride",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.313589826775
+    }
+   },
    "realized": -121.33546556666043,
    "run": 5,
-   "slippage": 29.102490115465965,
+   "slippage": 30.499734885465607,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
@@ -816,7 +1070,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 9937.183165319371,
    "equity_history": [
@@ -891,6 +1146,31 @@
      },
      "strategy": "fade",
      "until": "2026-12-17T06:49:54.517084+00:00"
+    },
+    "GOLD-20261215-09": {
+     "decision_id": "b96a9c1bb801216f",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "no overreaction yet; watching until 07:54 UTC",
+     "ref_price": 3669.899567257507,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-18T07:54:03.092124+00:00"
     }
    },
    "wins": 2
@@ -924,7 +1204,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 9993.36262050898,
    "equity_history": [
@@ -999,6 +1280,31 @@
      },
      "strategy": "fade",
      "until": "2026-12-17T06:49:54.517084+00:00"
+    },
+    "GOLD-20261215-09": {
+     "decision_id": "cc843af25f93091b",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 3621.2,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-18T07:54:03.092124+00:00"
     }
    },
    "wins": 3
@@ -1032,7 +1338,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 10127.404134324408,
    "equity_history": [
@@ -1082,7 +1389,33 @@
    "run": 8,
    "slippage": 12.446525590031436,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "4c0c485695b66fc7",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "no overreaction yet; watching until 07:54 UTC",
+     "ref_price": 3669.899567257507,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 4
   },
   "E09": {
@@ -1114,7 +1447,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 10011.40704660141,
    "equity_history": [
@@ -1164,11 +1498,37 @@
    "run": 9,
    "slippage": 13.928981956699397,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "0b1a8141f63adb73",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "no overreaction yet; watching until 07:54 UTC",
+     "ref_price": 3669.899567257507,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 5
   },
   "E10": {
-   "cash": 10124.563323422966,
+   "cash": 10123.04893102702,
    "closed_trades": 6,
    "control": true,
    "day": "2026-12-16",
@@ -1196,9 +1556,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10124.563323422966,
+   "equity": 10121.600772917021,
    "equity_history": [
     [
      "2026-12-09",
@@ -1230,10 +1591,10 @@
     ],
     [
      "2026-12-16",
-     10124.5633
+     10121.6008
     ]
    ],
-   "fees": 13.557141402701468,
+   "fees": 15.071533798646469,
    "funding": 2.9661886203191514,
    "halted_day": null,
    "id": "E10",
@@ -1241,10 +1602,40 @@
    "max_dd": 0.010253648339021327,
    "name": "Random selector #10",
    "peak": 10124.563323422966,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "da0f412550f00648",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.514392395945,
+     "entry_half_spread_cost": 0.2929499999999239,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6198230465952,
+     "entry_slip_cost": 1.448158109999717,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "b4a1acb4bae2f87a",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "E10",
+     "probability": 0.57,
+     "qty": 0.837,
+     "reason": "ride: down 1.75% within 120 h",
+     "side": -1,
+     "stop": 3739.434683078652,
+     "strategy": "ride",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.29397614328
+    }
+   },
    "realized": 124.56332342296031,
    "run": 10,
-   "slippage": 11.099397737591504,
+   "slippage": 12.547555847591221,
    "start_capital": 10000.0,
    "watches": {
     "GOLD-20261215-05": {
@@ -1304,7 +1695,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 10015.297942746192,
    "equity_history": [
@@ -1354,11 +1746,37 @@
    "run": 11,
    "slippage": 14.77238890201437,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "5c244b21110ed9a0",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "no overreaction yet; watching until 07:54 UTC",
+     "ref_price": 3669.899567257507,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 4
   },
   "E12": {
-   "cash": 9920.298470440852,
+   "cash": 9918.814829066832,
    "closed_trades": 5,
    "control": true,
    "day": "2026-12-16",
@@ -1386,9 +1804,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9920.298470440852,
+   "equity": 9917.410577106832,
    "equity_history": [
     [
      "2026-12-09",
@@ -1420,10 +1839,10 @@
     ],
     [
      "2026-12-16",
-     9920.2985
+     9917.4106
     ]
    ],
-   "fees": 13.247812144049792,
+   "fees": 14.731453518069792,
    "funding": 3.4735814223394517,
    "halted_day": null,
    "id": "E12",
@@ -1431,10 +1850,40 @@
    "max_dd": 0.014299406362664208,
    "name": "Random selector #12",
    "peak": 10008.518739313542,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "14dfd70b30fdcb79",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.48364137402,
+     "entry_half_spread_cost": 0.2869999999999254,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.637497609756,
+     "entry_slip_cost": 1.4042519600001016,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "3e448198291a041a",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "E12",
+     "probability": 0.57,
+     "qty": 0.8200000000000001,
+     "reason": "ride: down 1.75% within 120 h",
+     "side": -1,
+     "stop": 3739.452947742453,
+     "strategy": "ride",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.311341401585
+    }
+   },
    "realized": -79.70152955913906,
    "run": 12,
-   "slippage": 11.616731708354346,
+   "slippage": 13.020983668354447,
    "start_capital": 10000.0,
    "watches": {
     "GOLD-20261215-05": {
@@ -1494,7 +1943,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 10035.159897131376,
    "equity_history": [
@@ -1544,11 +1994,37 @@
    "run": 13,
    "slippage": 12.028086189670574,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "27e44834e7d68dcb",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "no overreaction yet; watching until 07:54 UTC",
+     "ref_price": 3669.899567257507,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 4
   },
   "E14": {
-   "cash": 9879.742100110921,
+   "cash": 9878.263885758306,
    "closed_trades": 5,
    "control": true,
    "day": "2026-12-16",
@@ -1576,9 +2052,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9879.742100110921,
+   "equity": 9876.866640988306,
    "equity_history": [
     [
      "2026-12-09",
@@ -1610,10 +2087,10 @@
     ],
     [
      "2026-12-16",
-     9879.7421
+     9876.8666
     ]
    ],
-   "fees": 11.770989354282515,
+   "fees": 13.249203706897514,
    "funding": 3.390616162596951,
    "halted_day": null,
    "id": "E14",
@@ -1621,16 +2098,46 @@
    "max_dd": 0.023588795590129347,
    "name": "Random selector #14",
    "peak": 10024.888149519355,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "6052089a1f91f206",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.4782143526150002,
+     "entry_half_spread_cost": 0.2859499999999257,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6397860832317,
+     "entry_slip_cost": 1.3972447699996402,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "6d6930672cb31b5f",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "E14",
+     "probability": 0.57,
+     "qty": 0.8170000000000001,
+     "reason": "ride: down 1.75% within 120 h",
+     "side": -1,
+     "stop": 3739.4553126211927,
+     "strategy": "ride",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.313589826775
+    }
+   },
    "realized": -120.25789988907626,
    "run": 14,
-   "slippage": 8.87578417922296,
+   "slippage": 10.2730289492226,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 2
   },
   "E15": {
-   "cash": 10124.63532679803,
+   "cash": 10123.120934402084,
    "closed_trades": 4,
    "control": true,
    "day": "2026-12-16",
@@ -1658,9 +2165,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10124.63532679803,
+   "equity": 10121.672776292085,
    "equity_history": [
     [
      "2026-12-09",
@@ -1692,10 +2200,10 @@
     ],
     [
      "2026-12-16",
-     10124.6353
+     10121.6728
     ]
    ],
-   "fees": 8.49970092159293,
+   "fees": 10.014093317537931,
    "funding": 1.0058725054836055,
    "halted_day": null,
    "id": "E15",
@@ -1703,10 +2211,40 @@
    "max_dd": 0.007163978986295726,
    "name": "Random selector #15",
    "peak": 10124.63532679803,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "04cb7606a9b04fe8",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.514392395945,
+     "entry_half_spread_cost": 0.2929499999999239,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6198230465952,
+     "entry_slip_cost": 1.448158109999717,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "1eafb1dd324dc88b",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "E15",
+     "probability": 0.57,
+     "qty": 0.837,
+     "reason": "ride: down 1.75% within 120 h",
+     "side": -1,
+     "stop": 3739.434683078652,
+     "strategy": "ride",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.29397614328
+    }
+   },
    "realized": 124.63532679803316,
    "run": 15,
-   "slippage": 5.789982903563721,
+   "slippage": 7.238141013563438,
    "start_capital": 10000.0,
    "watches": {
     "GOLD-20261215-05": {
@@ -1766,7 +2304,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 9979.993186379148,
    "equity_history": [
@@ -1816,7 +2355,33 @@
    "run": 16,
    "slippage": 14.517672555108156,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "092fac60aa646981",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "no overreaction yet; watching until 07:54 UTC",
+     "ref_price": 3669.899567257507,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 2
   },
   "E17": {
@@ -1848,7 +2413,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 9804.128850134512,
    "equity_history": [
@@ -1898,11 +2464,37 @@
    "run": 17,
    "slippage": 16.3803636365807,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "190bd1c4b39cc07d",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "no overreaction yet; watching until 07:54 UTC",
+     "ref_price": 3669.899567257507,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 3
   },
   "E18": {
-   "cash": 10033.17336699442,
+   "cash": 10031.671636598736,
    "closed_trades": 6,
    "control": true,
    "day": "2026-12-16",
@@ -1930,9 +2522,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10033.17336699442,
+   "equity": 10030.241927968736,
    "equity_history": [
     [
      "2026-12-09",
@@ -1964,10 +2557,10 @@
     ],
     [
      "2026-12-16",
-     10033.1734
+     10030.2419
     ]
    ],
-   "fees": 16.912971343927598,
+   "fees": 18.4147017396126,
    "funding": 2.801328421543043,
    "halted_day": null,
    "id": "E18",
@@ -1975,10 +2568,40 @@
    "max_dd": 0.0122403729952488,
    "name": "Random selector #18",
    "peak": 10033.17336699442,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "67a6a3241e2a0bb4",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.5017303956850003,
+     "entry_half_spread_cost": 0.29049999999992454,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.627459481928,
+     "entry_slip_cost": 1.429708629999791,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "c974092cacc7b899",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "E18",
+     "probability": 0.57,
+     "qty": 0.8300000000000001,
+     "reason": "ride: down 1.75% within 120 h",
+     "side": -1,
+     "stop": 3739.4425744716514,
+     "strategy": "ride",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.3014789409945
+    }
+   },
    "realized": 33.173366994416426,
    "run": 18,
-   "slippage": 14.812987975307447,
+   "slippage": 16.242696605307238,
    "start_capital": 10000.0,
    "watches": {
     "GOLD-20261215-05": {
@@ -2038,7 +2661,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 9933.566987705486,
    "equity_history": [
@@ -2113,6 +2737,31 @@
      },
      "strategy": "fade",
      "until": "2026-12-17T06:49:54.517084+00:00"
+    },
+    "GOLD-20261215-09": {
+     "decision_id": "eb54114f4d62d755",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "no overreaction yet; watching until 07:54 UTC",
+     "ref_price": 3669.899567257507,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-18T07:54:03.092124+00:00"
     }
    },
    "wins": 3
@@ -2146,7 +2795,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 9957.092152467276,
    "equity_history": [
@@ -2221,6 +2871,31 @@
      },
      "strategy": "fade",
      "until": "2026-12-17T06:49:54.517084+00:00"
+    },
+    "GOLD-20261215-09": {
+     "decision_id": "aebaccd4b2e44648",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 3621.2,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-18T07:54:03.092124+00:00"
     }
    },
    "wins": 1
@@ -2254,7 +2929,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 10035.424733854652,
    "equity_history": [
@@ -2304,7 +2980,33 @@
    "run": 21,
    "slippage": 13.138546675112794,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "53d680a63b0719c0",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 3621.2,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 3
   },
   "E22": {
@@ -2336,7 +3038,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 9840.733768837757,
    "equity_history": [
@@ -2386,11 +3089,37 @@
    "run": 22,
    "slippage": 26.94606741827348,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "87a7b0d3a31be18d",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "no overreaction yet; watching until 07:54 UTC",
+     "ref_price": 3669.899567257507,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 4
   },
   "E23": {
-   "cash": 9937.798072281726,
+   "cash": 9936.310812893436,
    "closed_trades": 7,
    "control": true,
    "day": "2026-12-16",
@@ -2418,9 +3147,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9937.798072281726,
+   "equity": 9934.901889473436,
    "equity_history": [
     [
      "2026-12-09",
@@ -2452,10 +3182,10 @@
     ],
     [
      "2026-12-16",
-     9937.7981
+     9934.9019
     ]
    ],
-   "fees": 20.921233416694477,
+   "fees": 22.408492804984476,
    "funding": 2.6842827151355357,
    "halted_day": null,
    "id": "E23",
@@ -2463,16 +3193,46 @@
    "max_dd": 0.0210560673023303,
    "name": "Random selector #23",
    "peak": 10000.0,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "2db7195c94d5ea5a",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.4872593882900003,
+     "entry_half_spread_cost": 0.28769999999992524,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6359812408764,
+     "entry_slip_cost": 1.4089234199995326,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "84f2ac723444a698",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "E23",
+     "probability": 0.57,
+     "qty": 0.8220000000000001,
+     "reason": "ride: down 1.75% within 120 h",
+     "side": -1,
+     "stop": 3739.4513807465655,
+     "strategy": "ride",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.3098515691613
+    }
+   },
    "realized": -62.201927718288324,
    "run": 23,
-   "slippage": 17.304237222915045,
+   "slippage": 18.713160642914577,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 3
   },
   "E24": {
-   "cash": 9801.22149933411,
+   "cash": 9799.75594803144,
    "closed_trades": 8,
    "control": true,
    "day": "2026-12-16",
@@ -2500,9 +3260,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9801.22149933411,
+   "equity": 9798.37505337144,
    "equity_history": [
     [
      "2026-12-09",
@@ -2534,10 +3295,10 @@
     ],
     [
      "2026-12-16",
-     9801.2215
+     9798.3751
     ]
    ],
-   "fees": 25.493940225691418,
+   "fees": 26.95949152836142,
    "funding": 2.8887507406387387,
    "halted_day": null,
    "id": "E24",
@@ -2545,10 +3306,40 @@
    "max_dd": 0.03128334294664539,
    "name": "Random selector #24",
    "peak": 10008.518739313542,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "751bc988a166c568",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.4655513026700002,
+     "entry_half_spread_cost": 0.28349999999992637,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.645191777778,
+     "entry_slip_cost": 1.380894659999658,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "4366ca87ae4b6232",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "E24",
+     "probability": 0.57,
+     "qty": 0.81,
+     "reason": "ride: down 1.75% within 120 h",
+     "side": -1,
+     "stop": 3739.460898795663,
+     "strategy": "ride",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.318900921667
+    }
+   },
    "realized": -198.7785006658838,
    "run": 24,
-   "slippage": 22.08524965648778,
+   "slippage": 23.466144316487437,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 3
@@ -2582,7 +3373,8 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
    "equity": 10166.701558359544,
    "equity_history": [
@@ -2632,11 +3424,37 @@
    "run": 25,
    "slippage": 16.69267916634233,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "GOLD-20261215-09": {
+     "decision_id": "5f6b137fb42be91e",
+     "event_id": "GOLD-20261215-09",
+     "feats": {
+      "reaction_pct": -1.327,
+      "round_trip_cost_pct": 0.2167,
+      "sigma_window_pct": 3.3387
+     },
+     "kind": "watch",
+     "opened": "2026-12-16T15:08:05.933322+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 3621.2,
+     "sig": {
+      "asset": "Gold",
+      "direction": "down",
+      "event_id": "GOLD-20261215-09",
+      "made": "2026-12-16T15:06:03.092124+00:00",
+      "mid_pct": -1.75,
+      "probability": 0.57,
+      "sources": 2,
+      "window_hours": 120.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-18T07:54:03.092124+00:00"
+    }
+   },
    "wins": 6
   },
   "F01": {
-   "cash": 9928.96086664856,
+   "cash": 9927.475416267405,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -2664,9 +3482,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9928.96086664856,
+   "equity": 9926.068828577405,
    "equity_history": [
     [
      "2026-12-09",
@@ -2698,10 +3517,10 @@
     ],
     [
      "2026-12-16",
-     9928.9609
+     9926.0688
     ]
    ],
-   "fees": 28.700767204227027,
+   "fees": 30.18621758538203,
    "funding": -2.779235928896675,
    "halted_day": null,
    "id": "F01",
@@ -2709,16 +3528,46 @@
    "max_dd": 0.02020702139692013,
    "name": "Random entry #1",
    "peak": 10071.32791234949,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "27a3b469fb7839f1",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.485450381155,
+     "entry_half_spread_cost": 0.28734999999992533,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6367385018266,
+     "entry_slip_cost": 1.4065876900002992,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "7b8d9f33e1b8a162",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F01",
+     "probability": 0.57,
+     "qty": 0.8210000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4521632901874,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.3105955780447
+    }
+   },
    "realized": -71.03913335144365,
    "run": 1,
-   "slippage": 23.423958312054665,
+   "slippage": 24.830546002054966,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
   },
   "F02": {
-   "cash": 9926.265855356733,
+   "cash": 9924.780404975578,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -2746,9 +3595,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9926.265855356733,
+   "equity": 9923.373817285577,
    "equity_history": [
     [
      "2026-12-09",
@@ -2780,10 +3630,10 @@
     ],
     [
      "2026-12-16",
-     9926.2659
+     9923.3738
     ]
    ],
-   "fees": 28.713518544395033,
+   "fees": 30.198968925550034,
    "funding": 5.025687452999875,
    "halted_day": null,
    "id": "F02",
@@ -2791,16 +3641,46 @@
    "max_dd": 0.01852726321072276,
    "name": "Random entry #2",
    "peak": 10071.32791234949,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "49b8999fd08ec49e",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.485450381155,
+     "entry_half_spread_cost": 0.28734999999992533,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6367385018266,
+     "entry_slip_cost": 1.4065876900002992,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "8e3357672a24ecd8",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F02",
+     "probability": 0.57,
+     "qty": 0.8210000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4521632901874,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.3105955780447
+    }
+   },
    "realized": -73.7341446432754,
    "run": 2,
-   "slippage": 23.67285817299782,
+   "slippage": 25.07944586299812,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
   },
   "F03": {
-   "cash": 9909.742129552635,
+   "cash": 9908.25884275005,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -2828,9 +3708,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9909.742129552635,
+   "equity": 9906.75188758005,
    "equity_history": [
     [
      "2026-12-09",
@@ -2862,10 +3743,10 @@
     ],
     [
      "2026-12-16",
-     9909.7421
+     9906.7519
     ]
    ],
-   "fees": 28.74326022174213,
+   "fees": 30.22654702432713,
    "funding": 3.6673715497358894,
    "halted_day": null,
    "id": "F03",
@@ -2873,16 +3754,46 @@
    "max_dd": 0.02820194187196217,
    "name": "Random entry #3",
    "peak": 10103.115527882752,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "ccdc4ec1b2b56f8c",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.4832868025850003,
+     "entry_half_spread_cost": 0.2866499999999255,
+     "entry_mid": 3620.35,
+     "entry_price": 3622.1899941025645,
+     "entry_slip_cost": 1.506955170000375,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "46d6f4398845219c",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F03",
+     "probability": 0.57,
+     "qty": 0.8190000000000001,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 3501.255936769462,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3685.5783189993595
+    }
+   },
    "realized": -90.25787044737567,
    "run": 3,
-   "slippage": 24.353801818801564,
+   "slippage": 25.86075698880194,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
   },
   "F04": {
-   "cash": 9928.96086664856,
+   "cash": 9927.473956659345,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -2910,9 +3821,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9928.96086664856,
+   "equity": 9925.961328229345,
    "equity_history": [
     [
      "2026-12-09",
@@ -2944,10 +3856,10 @@
     ],
     [
      "2026-12-16",
-     9928.9609
+     9925.9613
     ]
    ],
-   "fees": 28.700767204227027,
+   "fees": 30.187677193442028,
    "funding": -2.779235928896675,
    "halted_day": null,
    "id": "F04",
@@ -2955,16 +3867,46 @@
    "max_dd": 0.02020702139692013,
    "name": "Random entry #4",
    "peak": 10071.32791234949,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "c5c4ab5524cfa09e",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.486909989215,
+     "entry_half_spread_cost": 0.28734999999992533,
+     "entry_mid": 3620.35,
+     "entry_price": 3622.192421961023,
+     "entry_slip_cost": 1.512628429999772,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "09c5f8a274c4822b",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F04",
+     "probability": 0.57,
+     "qty": 0.8210000000000001,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 3501.25828356901,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3685.580789345341
+    }
+   },
    "realized": -71.03913335144365,
    "run": 4,
-   "slippage": 23.423958312054665,
+   "slippage": 24.936586742054438,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
   },
   "F05": {
-   "cash": 10003.471561140677,
+   "cash": 10001.973781591572,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -2992,9 +3934,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10003.471561140677,
+   "equity": 10000.444133381572,
    "equity_history": [
     [
      "2026-12-09",
@@ -3026,10 +3969,10 @@
     ],
     [
      "2026-12-16",
-     10003.4716
+     10000.4441
     ]
    ],
-   "fees": 28.669767437217576,
+   "fees": 30.167546986322577,
    "funding": 5.053782100202998,
    "halted_day": null,
    "id": "F05",
@@ -3037,16 +3980,46 @@
    "max_dd": 0.013526299077370988,
    "name": "Random entry #5",
    "peak": 10098.201144961211,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "1d67ecd3c54267bb",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.497779549105,
+     "entry_half_spread_cost": 0.2894499999999248,
+     "entry_mid": 3620.35,
+     "entry_price": 3622.199635078597,
+     "entry_slip_cost": 1.5296482099998867,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "ecf33aa4fcc657cf",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F05",
+     "probability": 0.57,
+     "qty": 0.8270000000000001,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 3501.2652558622276,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3685.5881286924728
+    }
+   },
    "realized": 3.471561140676876,
    "run": 5,
-   "slippage": 24.921464448378323,
+   "slippage": 26.45111265837821,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
   },
   "F06": {
-   "cash": 10031.153636627496,
+   "cash": 10029.65371508899,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -3074,9 +4047,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10031.153636627496,
+   "equity": 10028.22664209899,
    "equity_history": [
     [
      "2026-12-09",
@@ -3108,10 +4082,10 @@
     ],
     [
      "2026-12-16",
-     10031.1536
+     10028.2266
     ]
    ],
-   "fees": 28.44458258389299,
+   "fees": 29.94450412239799,
    "funding": 2.3336789920952823,
    "halted_day": null,
    "id": "F06",
@@ -3119,16 +4093,46 @@
    "max_dd": 0.019367502426245825,
    "name": "Random entry #6",
    "peak": 10031.153636627496,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "ac12c7b02fb74774",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.4999215385050002,
+     "entry_half_spread_cost": 0.29014999999992463,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6285609288298,
+     "entry_slip_cost": 1.4270729900000567,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "aa770d853b47b37b",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F06",
+     "probability": 0.57,
+     "qty": 0.8290000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.443712692561,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.3025611125754
+    }
+   },
    "realized": 31.153636627498845,
    "run": 6,
-   "slippage": 25.04030624015269,
+   "slippage": 26.467379230152748,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
   },
   "F07": {
-   "cash": 10360.230454685663,
+   "cash": 10358.680137980138,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -3156,9 +4160,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10360.230454685663,
+   "equity": 10357.066326930139,
    "equity_history": [
     [
      "2026-12-09",
@@ -3190,10 +4195,10 @@
     ],
     [
      "2026-12-16",
-     10360.2305
+     10357.0663
     ]
    ],
-   "fees": 28.98451900149182,
+   "fees": 30.534835707016818,
    "funding": -3.3380528873864383,
    "halted_day": null,
    "id": "F07",
@@ -3201,16 +4206,46 @@
    "max_dd": 0.007590254245598865,
    "name": "Random entry #7",
    "peak": 10369.102053553252,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "f187c89eac88676d",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.5503167055249998,
+     "entry_half_spread_cost": 0.29959999999992215,
+     "entry_mid": 3620.35,
+     "entry_price": 3622.2352932827102,
+     "entry_slip_cost": 1.6138110500000475,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "90fd608eeb26b5f4",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F07",
+     "probability": 0.57,
+     "qty": 0.856,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 3501.29972354588,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3685.624410915158
+    }
+   },
    "realized": 360.2304546856677,
    "run": 7,
-   "slippage": 24.495348295833562,
+   "slippage": 26.10915934583361,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 8
   },
   "F08": {
-   "cash": 9928.808610905033,
+   "cash": 9927.323160523878,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -3238,9 +4273,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9928.808610905033,
+   "equity": 9925.916572833878,
    "equity_history": [
     [
      "2026-12-09",
@@ -3272,10 +4308,10 @@
     ],
     [
      "2026-12-16",
-     9928.8086
+     9925.9166
     ]
    ],
-   "fees": 28.48149785504428,
+   "fees": 29.966948236199283,
    "funding": 3.375012697795253,
    "halted_day": null,
    "id": "F08",
@@ -3283,16 +4319,46 @@
    "max_dd": 0.025683293605049392,
    "name": "Random entry #8",
    "peak": 10027.274993965118,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "6fb6b91dda1266be",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.485450381155,
+     "entry_half_spread_cost": 0.28734999999992533,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6367385018266,
+     "entry_slip_cost": 1.4065876900002992,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "6ffa210479034800",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F08",
+     "probability": 0.57,
+     "qty": 0.8210000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4521632901874,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.3105955780447
+    }
+   },
    "realized": -71.19138909496823,
    "run": 8,
-   "slippage": 23.914946103385393,
+   "slippage": 25.321533793385694,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 4
   },
   "F09": {
-   "cash": 9953.068660068811,
+   "cash": 9951.579591673386,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -3320,9 +4386,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9953.068660068811,
+   "equity": 9950.168332523386,
    "equity_history": [
     [
      "2026-12-09",
@@ -3354,10 +4421,10 @@
     ],
     [
      "2026-12-16",
-     9953.0687
+     9950.1683
     ]
    ],
-   "fees": 28.37938132731862,
+   "fees": 29.86844972274362,
    "funding": 3.34551391393233,
    "halted_day": null,
    "id": "F09",
@@ -3365,16 +4432,46 @@
    "max_dd": 0.027002666611153373,
    "name": "Random entry #9",
    "peak": 10008.518739313542,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "6751ca7595e38e85",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.489068395425,
+     "entry_half_spread_cost": 0.28804999999992514,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6352258201696,
+     "entry_slip_cost": 1.4112591500003606,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "6905a6da40699cb3",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F09",
+     "probability": 0.57,
+     "qty": 0.8230000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.450600104628,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.309109368317
+    }
+   },
    "realized": -46.931339931190436,
    "run": 9,
-   "slippage": 24.4476783581063,
+   "slippage": 25.858937508106663,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 4
   },
   "F10": {
-   "cash": 10111.595437979251,
+   "cash": 10110.082854440487,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -3402,9 +4499,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10111.595437979251,
+   "equity": 10108.637331970487,
    "equity_history": [
     [
      "2026-12-09",
@@ -3436,10 +4534,10 @@
     ],
     [
      "2026-12-16",
-     10111.5954
+     10108.6373
     ]
    ],
-   "fees": 28.661047745032963,
+   "fees": 30.173631283797963,
    "funding": -3.3123857198811835,
    "halted_day": null,
    "id": "F10",
@@ -3447,16 +4545,46 @@
    "max_dd": 0.011894430849052702,
    "name": "Random entry #10",
    "peak": 10120.326217817199,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "7fa0568757033440",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.5125835387649997,
+     "entry_half_spread_cost": 0.292599999999924,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6209061363634,
+     "entry_slip_cost": 1.4455224700001434,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "f3d685b33a9005a4",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F10",
+     "probability": 0.57,
+     "qty": 0.836,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4358023295385,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.295040278977
+    }
+   },
    "realized": 111.59543797925755,
    "run": 10,
-   "slippage": 24.780443115917212,
+   "slippage": 26.225965585917354,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
   },
   "F11": {
-   "cash": 9808.339785604314,
+   "cash": 9806.872425294509,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -3484,9 +4612,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9808.339785604314,
+   "equity": 9805.489194904509,
    "equity_history": [
     [
      "2026-12-09",
@@ -3518,10 +4647,10 @@
     ],
     [
      "2026-12-16",
-     9808.3398
+     9805.4892
     ]
    ],
-   "fees": 28.44908625662412,
+   "fees": 29.91644656642912,
    "funding": 3.759221618289857,
    "halted_day": null,
    "id": "F11",
@@ -3529,16 +4658,46 @@
    "max_dd": 0.024089317710122744,
    "name": "Random entry #11",
    "peak": 10008.518739313542,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "0b4905ffb110f296",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.467360309805,
+     "entry_half_spread_cost": 0.2838499999999263,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6444138224415,
+     "entry_slip_cost": 1.3832303899998757,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "9c7e7252169f3bb8",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F11",
+     "probability": 0.57,
+     "qty": 0.811,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4600948667317,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.318136580549
+    }
+   },
    "realized": -191.6602143956857,
    "run": 11,
-   "slippage": 25.04893826289059,
+   "slippage": 26.432168652890468,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 3
   },
   "F12": {
-   "cash": 10360.161992877882,
+   "cash": 10358.611423338336,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -3566,9 +4725,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10360.161992877882,
+   "equity": 10357.110552428336,
    "equity_history": [
     [
      "2026-12-09",
@@ -3600,10 +4760,10 @@
     ],
     [
      "2026-12-16",
-     10360.162
+     10357.1106
     ]
    ],
-   "fees": 28.929823609439648,
+   "fees": 30.48039314898465,
    "funding": -3.5878230416652412,
    "halted_day": null,
    "id": "F12",
@@ -3611,16 +4771,46 @@
    "max_dd": 0.007590267294977424,
    "name": "Random entry #12",
    "peak": 10360.161992877882,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "de79be9040fa517a",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.5505695395450003,
+     "entry_half_spread_cost": 0.29994999999992206,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.598692053676,
+     "entry_slip_cost": 1.500870909999477,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "1a4274ea6ea54e42",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F12",
+     "probability": 0.57,
+     "qty": 0.857,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4128465852723,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.273214942737
+    }
+   },
    "realized": 360.16199287789567,
    "run": 12,
-   "slippage": 24.586281069043753,
+   "slippage": 26.08715197904323,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 8
   },
   "F13": {
-   "cash": 10188.737867328402,
+   "cash": 10187.212621789376,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -3648,9 +4838,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10188.737867328402,
+   "equity": 10185.748649839376,
    "equity_history": [
     [
      "2026-12-09",
@@ -3682,10 +4873,10 @@
     ],
     [
      "2026-12-16",
-     10188.7379
+     10185.7486
     ]
    ],
-   "fees": 28.78301825832874,
+   "fees": 30.308263797353742,
    "funding": 3.727269500239905,
    "halted_day": null,
    "id": "F13",
@@ -3693,16 +4884,46 @@
    "max_dd": 0.012570820899907666,
    "name": "Random entry #13",
    "peak": 10217.048210342335,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "bc89ecc3f28cf2a4",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.5252455390249997,
+     "entry_half_spread_cost": 0.2950499999999233,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6133784697504,
+     "entry_slip_cost": 1.463971950000347,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "c1114187910dd06a",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F13",
+     "probability": 0.57,
+     "qty": 0.843,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4280233367203,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.2876443465298
+    }
+   },
    "realized": 188.7378673284033,
    "run": 13,
-   "slippage": 25.54843175070536,
+   "slippage": 27.012403700705708,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 6
   },
   "F14": {
-   "cash": 10111.42261263921,
+   "cash": 10109.910029100445,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -3730,9 +4951,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10111.42261263921,
+   "equity": 10108.464506630446,
    "equity_history": [
     [
      "2026-12-09",
@@ -3764,10 +4986,10 @@
     ],
     [
      "2026-12-16",
-     10111.4226
+     10108.4645
     ]
    ],
-   "fees": 28.609665596604323,
+   "fees": 30.122249135369323,
    "funding": -3.532372977683496,
    "halted_day": null,
    "id": "F14",
@@ -3775,16 +4997,46 @@
    "max_dd": 0.011894430849052702,
    "name": "Random entry #14",
    "peak": 10111.42261263921,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "ed566a1ccfc42bc9",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.5125835387649997,
+     "entry_half_spread_cost": 0.292599999999924,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6209061363634,
+     "entry_slip_cost": 1.4455224700001434,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "30b4f076362b6203",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F14",
+     "probability": 0.57,
+     "qty": 0.836,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4358023295385,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.295040278977
+    }
+   },
    "realized": 111.4226126392135,
    "run": 14,
-   "slippage": 24.865313823705275,
+   "slippage": 26.310836293705417,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
   },
   "F15": {
-   "cash": 10006.767746036876,
+   "cash": 10005.27144221273,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -3812,9 +5064,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10006.767746036876,
+   "equity": 10003.84964050273,
    "equity_history": [
     [
      "2026-12-09",
@@ -3846,10 +5099,10 @@
     ],
     [
      "2026-12-16",
-     10006.7677
+     10003.8496
     ]
    ],
-   "fees": 28.57918619727629,
+   "fees": 30.075490021421288,
    "funding": 2.5250651152732724,
    "halted_day": null,
    "id": "F15",
@@ -3857,16 +5110,46 @@
    "max_dd": 0.018041827804949718,
    "name": "Random entry #15",
    "peak": 10027.274993965118,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "193f4d3b3c15a178",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.4963038241450002,
+     "entry_half_spread_cost": 0.2894499999999248,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6307718137846,
+     "entry_slip_cost": 1.42180171000008,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "a16cb45f49847545",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F15",
+     "probability": 0.57,
+     "qty": 0.8270000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4459973923317,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.3047333070435
+    }
+   },
    "realized": 6.767746036869262,
    "run": 15,
-   "slippage": 24.41651621560858,
+   "slippage": 25.83831792560866,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
   },
   "F16": {
-   "cash": 10110.102681146132,
+   "cash": 10108.590097607368,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -3894,9 +5177,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10110.102681146132,
+   "equity": 10107.144575137369,
    "equity_history": [
     [
      "2026-12-09",
@@ -3928,10 +5212,10 @@
     ],
     [
      "2026-12-16",
-     10110.1027
+     10107.1446
     ]
    ],
-   "fees": 28.771457459437812,
+   "fees": 30.284040998202812,
    "funding": 3.472082957776542,
    "halted_day": null,
    "id": "F16",
@@ -3939,16 +5223,46 @@
    "max_dd": 0.015362085532923396,
    "name": "Random entry #16",
    "peak": 10110.102681146132,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "e4642305b38f8b2b",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.5125835387649997,
+     "entry_half_spread_cost": 0.292599999999924,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6209061363634,
+     "entry_slip_cost": 1.4455224700001434,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "6c7c6b683c6d7b5b",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F16",
+     "probability": 0.57,
+     "qty": 0.836,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4358023295385,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.295040278977
+    }
+   },
    "realized": 110.10268114612758,
    "run": 16,
-   "slippage": 24.37543821550624,
+   "slippage": 25.820960685506382,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 6
   },
   "F17": {
-   "cash": 9953.068660068811,
+   "cash": 9951.579591673386,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -3976,9 +5290,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9953.068660068811,
+   "equity": 9950.168332523386,
    "equity_history": [
     [
      "2026-12-09",
@@ -4010,10 +5325,10 @@
     ],
     [
      "2026-12-16",
-     9953.0687
+     9950.1683
     ]
    ],
-   "fees": 28.37938132731862,
+   "fees": 29.86844972274362,
    "funding": 3.34551391393233,
    "halted_day": null,
    "id": "F17",
@@ -4021,16 +5336,46 @@
    "max_dd": 0.027002666611153373,
    "name": "Random entry #17",
    "peak": 10008.518739313542,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "e7746bdf4f0e5899",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.489068395425,
+     "entry_half_spread_cost": 0.28804999999992514,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6352258201696,
+     "entry_slip_cost": 1.4112591500003606,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "4f5bac486d189e99",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F17",
+     "probability": 0.57,
+     "qty": 0.8230000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.450600104628,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.309109368317
+    }
+   },
    "realized": -46.931339931190436,
    "run": 17,
-   "slippage": 24.4476783581063,
+   "slippage": 25.858937508106663,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 4
   },
   "F18": {
-   "cash": 9808.35696737959,
+   "cash": 9806.889607069785,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -4058,9 +5403,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9808.35696737959,
+   "equity": 9805.506376679785,
    "equity_history": [
     [
      "2026-12-09",
@@ -4092,10 +5438,10 @@
     ],
     [
      "2026-12-16",
-     9808.357
+     9805.5064
     ]
    ],
-   "fees": 28.455456874116194,
+   "fees": 29.922817183921193,
    "funding": 3.7827783221340985,
    "halted_day": null,
    "id": "F18",
@@ -4103,16 +5449,46 @@
    "max_dd": 0.024087600995019966,
    "name": "Random entry #18",
    "peak": 10008.518739313542,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "f367ea0ac762ebc6",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.467360309805,
+     "entry_half_spread_cost": 0.2838499999999263,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6444138224415,
+     "entry_slip_cost": 1.3832303899998757,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "27c1c098f84bd427",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F18",
+     "probability": 0.57,
+     "qty": 0.811,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4600948667317,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.318136580549
+    }
+   },
    "realized": -191.64303262040838,
    "run": 18,
-   "slippage": 25.052760633729424,
+   "slippage": 26.4359910237293,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 3
   },
   "F19": {
-   "cash": 10101.753019907257,
+   "cash": 10100.242245225672,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -4140,9 +5516,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10101.753019907257,
+   "equity": 10098.799358395672,
    "equity_history": [
     [
      "2026-12-09",
@@ -4174,10 +5551,10 @@
     ],
     [
      "2026-12-16",
-     10101.753
+     10098.7994
     ]
    ],
-   "fees": 28.66365814578472,
+   "fees": 30.17443282736972,
    "funding": 3.098352690023234,
    "halted_day": null,
    "id": "F19",
@@ -4185,16 +5562,46 @@
    "max_dd": 0.01430480790603833,
    "name": "Random entry #19",
    "peak": 10129.559003134946,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "e72da6c72f8cc26b",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.5107746815849998,
+     "entry_half_spread_cost": 0.29224999999992407,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.621991820359,
+     "entry_slip_cost": 1.442886829999993,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "9369d21f40dd6ae6",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F19",
+     "probability": 0.57,
+     "qty": 0.835,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4369242612656,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.296106963503
+    }
+   },
    "realized": 101.75301990726422,
    "run": 19,
-   "slippage": 24.245207893958185,
+   "slippage": 25.688094723958177,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 6
   },
   "F20": {
-   "cash": 10025.377857311483,
+   "cash": 10023.878266169064,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -4222,9 +5629,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10025.377857311483,
+   "equity": 10022.345781329064,
    "equity_history": [
     [
      "2026-12-09",
@@ -4256,10 +5664,10 @@
     ],
     [
      "2026-12-16",
-     10025.3779
+     10022.3458
     ]
    ],
-   "fees": 28.495110911314207,
+   "fees": 29.99470205373421,
    "funding": -4.022084288641094,
    "halted_day": null,
    "id": "F20",
@@ -4267,16 +5675,46 @@
    "max_dd": 0.024566534886457752,
    "name": "Random entry #20",
    "peak": 10027.274993965118,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "1153c80ae153123c",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.4995911424200001,
+     "entry_half_spread_cost": 0.28979999999992473,
+     "entry_mid": 3620.35,
+     "entry_price": 3622.2008271014492,
+     "entry_slip_cost": 1.532484840000054,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "a886348810952267",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F20",
+     "probability": 0.57,
+     "qty": 0.8280000000000001,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 3501.266408087013,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3685.589341575725
+    }
+   },
    "realized": 25.377857311474003,
    "run": 20,
-   "slippage": 23.581323296079695,
+   "slippage": 25.11380813607975,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
   },
   "F21": {
-   "cash": 10084.96437145396,
+   "cash": 10083.455722344965,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -4304,9 +5742,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10084.96437145396,
+   "equity": 10081.909054354965,
    "equity_history": [
     [
      "2026-12-09",
@@ -4338,10 +5777,10 @@
     ],
     [
      "2026-12-16",
-     10084.9644
+     10081.9091
     ]
    ],
-   "fees": 28.59652368640921,
+   "fees": 30.105172795404208,
    "funding": 2.802640683188859,
    "halted_day": null,
    "id": "F21",
@@ -4349,16 +5788,46 @@
    "max_dd": 0.012568363410960081,
    "name": "Random entry #21",
    "peak": 10112.980504592584,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "2b06be010bbccf74",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.5086491089949998,
+     "entry_half_spread_cost": 0.2915499999999242,
+     "entry_mid": 3620.35,
+     "entry_price": 3622.2067442857137,
+     "entry_slip_cost": 1.5466679899996205,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "6c6f0e8f35b28d79",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F21",
+     "probability": 0.57,
+     "qty": 0.833,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 3501.2721277142464,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3685.595362310714
+    }
+   },
    "realized": 84.96437145396678,
    "run": 21,
-   "slippage": 25.583875724300682,
+   "slippage": 27.130543714300302,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
   },
   "F22": {
-   "cash": 9808.171963044579,
+   "cash": 9806.704602734773,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -4386,9 +5855,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9808.171963044579,
+   "equity": 9805.321372344773,
    "equity_history": [
     [
      "2026-12-09",
@@ -4420,10 +5890,10 @@
     ],
     [
      "2026-12-16",
-     9808.172
+     9805.3214
     ]
    ],
-   "fees": 28.399181192064127,
+   "fees": 29.866541501869126,
    "funding": 3.5455525323826502,
    "halted_day": null,
    "id": "F22",
@@ -4431,16 +5901,46 @@
    "max_dd": 0.029068661781395784,
    "name": "Random entry #22",
    "peak": 10008.518739313542,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "890aac9a56047581",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.467360309805,
+     "entry_half_spread_cost": 0.2838499999999263,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.6444138224415,
+     "entry_slip_cost": 1.3832303899998757,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "8cba4a9a6711cc0b",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F22",
+     "probability": 0.57,
+     "qty": 0.811,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4600948667317,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.318136580549
+    }
+   },
    "realized": -191.82803695542282,
    "run": 22,
-   "slippage": 25.129995221094525,
+   "slippage": 26.513225611094402,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 3
   },
   "F23": {
-   "cash": 10285.632552478779,
+   "cash": 10284.093105633234,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -4468,9 +5968,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10285.632552478779,
+   "equity": 10282.496914543233,
    "equity_history": [
     [
      "2026-12-09",
@@ -4502,10 +6003,10 @@
     ],
     [
      "2026-12-16",
-     10285.6326
+     10282.4969
     ]
    ],
-   "fees": 28.821170409589335,
+   "fees": 30.360617255134336,
    "funding": 4.088892922691715,
    "halted_day": null,
    "id": "F23",
@@ -4513,16 +6014,46 @@
    "max_dd": 0.00702578991917682,
    "name": "Random entry #23",
    "peak": 10313.942895492712,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "09ebf0c32a350193",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.5394468455449999,
+     "entry_half_spread_cost": 0.29749999999992266,
+     "entry_mid": 3620.35,
+     "entry_price": 3622.227871870588,
+     "entry_slip_cost": 1.5961910899998202,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "d182fbb7b03b93a9",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F23",
+     "probability": 0.57,
+     "qty": 0.85,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 3501.2925499124444,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3685.6168596283233
+    }
+   },
    "realized": 285.632552478771,
    "run": 23,
-   "slippage": 25.46118173493189,
+   "slippage": 27.05737282493171,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 7
   },
   "F24": {
-   "cash": 10041.030378446181,
+   "cash": 10039.528648050496,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -4550,9 +6081,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 10041.030378446181,
+   "equity": 10038.098939420497,
    "equity_history": [
     [
      "2026-12-09",
@@ -4584,10 +6116,10 @@
     ],
     [
      "2026-12-16",
-     10041.0304
+     10038.0989
     ]
    ],
-   "fees": 28.581267063946317,
+   "fees": 30.08299745963132,
    "funding": -4.886268015802332,
    "halted_day": null,
    "id": "F24",
@@ -4595,16 +6127,46 @@
    "max_dd": 0.017268155478503855,
    "name": "Random entry #24",
    "peak": 10041.030378446181,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "44060e7fceb3a098",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.5017303956850003,
+     "entry_half_spread_cost": 0.29049999999992454,
+     "entry_mid": 3620.35,
+     "entry_price": 3618.627459481928,
+     "entry_slip_cost": 1.429708629999791,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "bdd281bb30324d08",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F24",
+     "probability": 0.57,
+     "qty": 0.8300000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 3739.4425744716514,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3555.3014789409945
+    }
+   },
    "realized": 41.03037844617863,
    "run": 24,
-   "slippage": 24.83361848656859,
+   "slippage": 26.26332711656838,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
   },
   "F25": {
-   "cash": 9901.902965142568,
+   "cash": 9900.421489933298,
    "closed_trades": 9,
    "control": true,
    "day": "2026-12-16",
@@ -4632,9 +6194,10 @@
     "GOLD-20261215-04",
     "GOLD-20261215-05",
     "GOLD-20261216-02",
-    "GOLD-20261216-03"
+    "GOLD-20261216-03",
+    "GOLD-20261215-09"
    ],
-   "equity": 9901.902965142568,
+   "equity": 9898.917371393298,
    "equity_history": [
     [
      "2026-12-09",
@@ -4666,10 +6229,10 @@
     ],
     [
      "2026-12-16",
-     9901.903
+     9898.9174
     ]
    ],
-   "fees": 28.582056996067212,
+   "fees": 30.063532205337214,
    "funding": 3.048860140488799,
    "halted_day": null,
    "id": "F25",
@@ -4677,10 +6240,40 @@
    "max_dd": 0.02163117106985032,
    "name": "Random entry #25",
    "peak": 10027.274993965118,
-   "positions": {},
+   "positions": {
+    "Gold": {
+     "asset": "Gold",
+     "decision_id": "a4c6d4f6a4990546",
+     "decision_mid": 3621.2,
+     "entry_fee": 1.4814752092700003,
+     "entry_half_spread_cost": 0.2862999999999256,
+     "entry_mid": 3620.35,
+     "entry_price": 3622.1887757212717,
+     "entry_slip_cost": 1.5041185400002988,
+     "entry_time": "2026-12-16T15:08:10.117156+00:00",
+     "event_id": "GOLD-20261215-09",
+     "expiry": "2026-12-21T15:06:03.092124+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-16T15:08:10.117156+00:00",
+     "id": "7165cf8f0504299b",
+     "last_candle": "2026-12-16T15:08:00+00:00",
+     "portfolio": "F25",
+     "probability": 0.57,
+     "qty": 0.8180000000000001,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 3501.2547590662653,
+     "strategy": "random_entry",
+     "symbol": "PF_PAXGUSD",
+     "taker_fee": 0.0005,
+     "target": 3685.577079296394
+    }
+   },
    "realized": -98.09703485743668,
    "run": 25,
-   "slippage": 24.30807921032492,
+   "slippage": 25.81219775032522,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
@@ -4691,7 +6284,7 @@
    "day": "2026-12-16",
    "day_start_equity": 9417.703237383941,
    "decided": [],
-   "equity": 9241.591695022154,
+   "equity": 9236.219477014982,
    "equity_history": [
     [
      "2026-12-09",
@@ -4723,7 +6316,7 @@
     ],
     [
      "2026-12-16",
-     9241.5917
+     9236.2195
     ]
    ],
    "fees": 4.981131041145001,
@@ -4731,7 +6324,7 @@
    "halted_day": "2026-12-14",
    "id": "G",
    "kind": "buy_hold",
-   "max_dd": 0.09867334766709174,
+   "max_dd": 0.09919729672606344,
    "name": "Buy and hold (50/50)",
    "peak": 10253.321224998836,
    "positions": {
@@ -4748,11 +6341,11 @@
      "event_id": null,
      "expiry": "2036-12-06T10:36:41.209857+00:00",
      "funding": 3.804925181019671,
-     "funding_open": 4.30215773243588e-05,
+     "funding_open": 8.351910102443702e-05,
      "funding_periods": 173,
      "funding_settled_to": "2026-12-16T15:00:00+00:00",
      "id": "8cad583c8e634e73",
-     "last_candle": "2026-12-16T15:03:00+00:00",
+     "last_candle": "2026-12-16T15:07:00+00:00",
      "portfolio": "G",
      "probability": null,
      "qty": 0.10210000000000001,
@@ -4777,11 +6370,11 @@
      "event_id": null,
      "expiry": "2036-12-06T10:36:41.209857+00:00",
      "funding": -12.625734398398615,
-     "funding_open": 0.004824549097494114,
+     "funding_open": 0.009366044402161466,
      "funding_periods": 173,
      "funding_settled_to": "2026-12-16T15:00:00+00:00",
      "id": "7c1e31c1fe4d2296",
-     "last_candle": "2026-12-16T15:03:00+00:00",
+     "last_candle": "2026-12-16T15:07:00+00:00",
      "portfolio": "G",
      "probability": null,
      "qty": 1.326,
@@ -4825,7 +6418,7 @@
   "time": "2026-12-16T10:52:25.262348+00:00"
  },
  "schema": 1,
- "seq": 2066,
+ "seq": 2067,
  "signals": {
   "BTC-20261214-01": {
    "reason": "MINT state is 'context', not an alert",
@@ -4975,6 +6568,10 @@
    "status": "ineligible",
    "time": "2026-12-15T19:26:40.447613+00:00"
   },
+  "GOLD-20261215-09": {
+   "status": "decided",
+   "time": "2026-12-16T15:08:05.933322+00:00"
+  },
   "GOLD-20261216-01": {
    "reason": "MINT state is 'context', not an alert",
    "status": "ineligible",
@@ -4990,7 +6587,7 @@
   },
   "GOLD-20261216-04": {
    "reason": "MINT state is 'context', not an alert",
-   "since": "2026-12-16T15:04:10.309423+00:00",
+   "since": "2026-12-16T15:08:05.933322+00:00",
    "status": "pending"
   },
   "GOLD-20261216-05": {
