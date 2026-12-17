@@ -106586,6 +106586,251 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-17T14:36:02.085315+00:00"
       }
+    },
+    {
+      "id": "GOLD-20261217-06",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Spot gold pulls back after Philly Fed survey slides to 2.3 in December",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Kitco News",
+      "first_seen": "2026-12-17T16:05:50.572839+00:00",
+      "earliest_report": "2026-12-17T13:30:40+00:00",
+      "last_updated": "2026-12-17T16:05:50.572839+00:00",
+      "words": [
+        "2.3",
+        "back",
+        "december",
+        "fall",
+        "fed",
+        "gold",
+        "philly",
+        "pulls",
+        "spot",
+        "survey"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Kitco News",
+          "kind": "news",
+          "site": "kitco.com",
+          "title": "Spot gold pulls back after Philly Fed survey slides to 2.3 in December",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOLWg1LUEwTUo5cjFDRWhPbm9fME5IeWhuZWJyS1FKVUdKc3dzZ0NsN0YwbWxBdjdOSlN0S21kVjVxSEI1NHo4SHE0bFVBRkZoVHpMbHlndWwtQVI4bVdUNG5fcVJ6ZjdrQmo3TGpGQjFmYlZ3TUgtdkFlSF9SWHhfM3dGRmo1R3NfZUFGNlA1OHh3NV85cmMtakZpU0xIV0h1Uk00dTNZM2ZsWE10enc?oc=5",
+          "published": "2026-12-17T13:30:40+00:00",
+          "found_at": "2026-12-17T16:05:50.572839+00:00",
+          "summary": "",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17T16:05:50.572839+00:00",
+          "note": "new event, first report by Kitco News"
+        },
+        {
+          "time": "2026-12-17T16:05:50.572839+00:00",
+          "note": "new -> confirmed: reliable source: Kitco News - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-17T16:05:50.572839+00:00",
+          "note": "confirmed -> alerted: New Fed survey data released today could change rate expectations, making it a fresh event worth alerting."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-17",
+        "date_evidence": "published 2026-12-17 UTC",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of a rise",
+        "expected_direction": "up",
+        "direction_reason": "Lower inflation eases pressure for rate hikes, which historically supports gold",
+        "alert_title": "Fed survey shows lower inflation",
+        "alert_message": "Philadelphia Fed's December inflation reading fell to 2.3%, easing rate\u2011hike pressure. Gold often rises when rate pressure eases, so price could move.",
+        "why_it_matters": [
+          "Inflation data influences Fed rate outlook",
+          "Rate expectations affect gold demand"
+        ],
+        "reason": "New Fed survey data released today could change rate expectations, making it a fresh event worth alerting.",
+        "time": "2026-12-17T16:05:50.572839+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nFed survey shows lower inflation\n\nPhiladelphia Fed's December inflation reading fell to 2.3%, easing rate\u2011hike pressure. Gold often rises when rate pressure eases, so price could move.\n\nMINT's prediction: Gold UP - 6 similar past event(s): gold rose after 3 and fell after 2 (average 1-day move +0.0%)\n\nGold had already moved -0.0% since the first report.\nSources: Kitco News\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 17 Dec 16:05 UTC",
+        "telegram_sent_at": "2026-12-17T16:05:50.572839+00:00"
+      },
+      "outcome": {
+        "start_price": 3657.67,
+        "start_time": "2026-12-17T14:00:00+00:00",
+        "moved_before_mint": -0.02,
+        "delay_hours": 2.6,
+        "h1": {
+          "price": 3652.91,
+          "move": -0.13,
+          "time": "2026-12-17T14:30:40+00:00",
+          "verdict": "wrong"
+        },
+        "now": {
+          "move": -0.02,
+          "time": "2026-12-17T15:54:40+00:00",
+          "hours": 2.4,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 1,
+          "right": 0,
+          "wrong": 1,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 7 hours window (biggest move so far +0.0%)",
+        "impact": {
+          "peak": 0.0,
+          "peak_hours": 0.5,
+          "faded_hours": 1.5,
+          "against": -0.13,
+          "against_hours": 1.5,
+          "until_hours": 2.4,
+          "text": "Never moved the predicted way. It fell up to 0.1% (after 2 h)."
+        },
+        "result": {
+          "start_price": 3657.06,
+          "start_time": "2026-12-17T16:05:50.572839+00:00",
+          "threshold": 0.64,
+          "window_hours": 6.7,
+          "peak": 0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 7 hours window (biggest move so far +0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "up",
+        "by": "past events",
+        "reason": "6 similar past event(s): gold rose after 3 and fell after 2 (average 1-day move +0.0%)",
+        "similar": [
+          {
+            "id": "GOLD-20261116-08",
+            "date": "2026-11-16",
+            "title": "Inflation is back - so why is gold falling?",
+            "d1": 0.03,
+            "d7": -5.18,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.7
+          },
+          {
+            "id": "GOLD-20261204-01",
+            "date": "2026-12-04",
+            "title": "Gold Drops Amid Interest-Rate Headwinds",
+            "d1": 1.1,
+            "d7": -2.04,
+            "peak_hours": 139.9,
+            "source": "MINT",
+            "score": 0.61
+          },
+          {
+            "id": "GOLD-20261127-03",
+            "date": "2026-11-27",
+            "title": "Gold will reach $4,600/oz by Q4 2027 as rates fall, USD gives back 10% overvaluation \u2013 J.P. Morgan\u2019s Tang",
+            "d1": 0.83,
+            "d7": 2.2,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.52
+          },
+          {
+            "id": "GOLD-20261208-09",
+            "date": "2026-12-08",
+            "title": "Gold & the Fed: What really matters?",
+            "d1": 0.36,
+            "d7": -1.18,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.48
+          },
+          {
+            "id": "GOLD-20261209-09",
+            "date": "2026-12-09",
+            "title": "Gold Dipped After Fed Decision",
+            "d1": -1.97,
+            "d7": -3.44,
+            "peak_hours": 163.1,
+            "source": "MINT",
+            "score": 0.48
+          }
+        ],
+        "votes": {
+          "up": 1.61,
+          "down": 0.96
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-17T16:06:09.420213+00:00",
+          "low": 0.5,
+          "mid": 0.83,
+          "high": 1.16,
+          "window_hours": 6.7,
+          "probability": 0.52,
+          "agree": 3,
+          "similar": 5,
+          "basis": "3 of 5 similar past events moved this way (typical move 0.8%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.57,
+          "threshold": 0.64,
+          "floor": 0.64,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 0
+          },
+          "lens_text": {
+            "volume": "quiet: 0.7x a normal day (moves are less reliable)",
+            "buy_sell": "55% of futures volume in rising hours (24 h); big speculators added 7,453 contracts of bets on a rise (week to 2026-12-14)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "no signal: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.57,
+            "volume": 0.5,
+            "buy_sell": 0.5
+          },
+          "rule_votes": {
+            "up": 1.61,
+            "down": 0.96
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Spot gold fell after the Philly Fed\u2019s inflation survey slipped to 2.3% in December, a sign of lower inflation but not a surprise to markets.",
+        "what_past_events_show": "Recent similar news gave mixed 1\u2011day moves \u2013 four showed small gains (0.0% to +1.1%) while one showed a 2% drop.",
+        "direction": "down",
+        "why": [
+          "The data was expected, so gold got no positive surprise.",
+          "Gold already pulled back and without a new dovish shock it may keep falling."
+        ],
+        "watch_next": "A later Fed statement that hints at a rate cut would help gold, while a hawkish comment would push it lower.",
+        "confidence": "medium",
+        "confidence_reason": "3 of 5 similar past events moved this way",
+        "time": "2026-12-17T16:05:50.572839+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-17T16:06:14.670095+00:00"
+      }
     }
   ],
   "counter": {
@@ -106670,26 +106915,26 @@
     "GOLD-20261216": 7,
     "BTC-20261216": 5,
     "BTC-20261217": 5,
-    "GOLD-20261217": 5
+    "GOLD-20261217": 6
   },
   "last_run": {
-    "run_time": "2026-12-17T16:01:28.459781+00:00",
+    "run_time": "2026-12-17T16:05:50.572839+00:00",
     "test_mode": false,
-    "stories": 133,
-    "off_topic": 52,
-    "repeats": 81,
-    "new_events": 0,
+    "stories": 183,
+    "off_topic": 75,
+    "repeats": 107,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -106721,7 +106966,8 @@
           "Alert: Gold gains 1% as US yields ease ahead of inflation data",
           "Alert: Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
           "Alert: India gold market update: Price dip draws buyers",
-          "Alert: Gold sees a modest bid as BoE leaves interest rates unchanged"
+          "Alert: Gold sees a modest bid as BoE leaves interest rates unchanged",
+          "Being checked: Spot gold pulls back after Philly Fed survey slides to 2.3 in December (reliable source: Kitco News)"
         ]
       }
     }
@@ -106757,7 +107003,8 @@
         "Alert: Gold gains 1% as US yields ease ahead of inflation data",
         "Alert: Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
         "Alert: India gold market update: Price dip draws buyers",
-        "Alert: Gold sees a modest bid as BoE leaves interest rates unchanged"
+        "Alert: Gold sees a modest bid as BoE leaves interest rates unchanged",
+        "Alert: Spot gold pulls back after Philly Fed survey slides to 2.3 in December"
       ]
     }
   },
