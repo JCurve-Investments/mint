@@ -106292,6 +106292,240 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-17T14:31:37.099695+00:00"
       }
+    },
+    {
+      "id": "GOLD-20261217-05",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Gold sees a modest bid as BoE leaves interest rates unchanged",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Kitco News",
+      "first_seen": "2026-12-17T14:35:42.427307+00:00",
+      "earliest_report": "2026-12-17T11:55:22+00:00",
+      "last_updated": "2026-12-17T14:35:42.427307+00:00",
+      "words": [
+        "bid",
+        "boe",
+        "gold",
+        "interest",
+        "leav",
+        "modest",
+        "rate",
+        "sees",
+        "unchang"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Kitco News",
+          "kind": "news",
+          "site": "kitco.com",
+          "title": "Gold sees a modest bid as BoE leaves interest rates unchanged",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQYVZQTHZUbHNzeU93RnpTZWI4WDhkaWEwZEFfSVhiSFhBcVVteUpxVjM3NjY5Tld1bHFBb2RsMl9PWExQbGdVbXphZU5TVGF1YjRrT0tHVER2WXVTbDZOZk5ibC1iM2IxNGZrVmMza29IcVExWjFqY2piLWdjTnU1bENtSmQwUkZGYnBnRXd1a0wwV1JEXzd4M1JBSVVQNkxpU1RjXw?oc=5",
+          "published": "2026-12-17T11:55:22+00:00",
+          "found_at": "2026-12-17T14:35:42.427307+00:00",
+          "summary": "",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17T14:35:42.427307+00:00",
+          "note": "new event, first report by Kitco News"
+        },
+        {
+          "time": "2026-12-17T14:35:42.427307+00:00",
+          "note": "new -> confirmed: reliable source: Kitco News - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-17T14:35:42.427307+00:00",
+          "note": "confirmed -> alerted: The BoE\u2019s unchanged rate decision is a fresh event that can affect gold, so we issue an alert despite the small prior price drop."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-17",
+        "date_evidence": "report published 2026-12-17 11:55 UTC about BoE leaving rates unchanged",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of a rise",
+        "expected_direction": "up",
+        "direction_reason": "stable rates usually support gold",
+        "alert_title": "BoE Holds Rates, Gold May Rise",
+        "alert_message": "The Bank of England kept interest rates unchanged, which historically helps gold. Price already fell 0.3% before we saw it, but the move could still push gold higher.",
+        "why_it_matters": [
+          "Rate decision influences gold demand",
+          "Stable rates can boost gold prices"
+        ],
+        "reason": "The BoE\u2019s unchanged rate decision is a fresh event that can affect gold, so we issue an alert despite the small prior price drop.",
+        "time": "2026-12-17T14:35:42.427307+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nBoE Holds Rates, Gold May Rise\n\nThe Bank of England kept interest rates unchanged, which historically helps gold. Price already fell 0.3% before we saw it, but the move could still push gold higher.\n\nMINT's prediction: Gold DOWN - In similar recent cases, three out of four events saw gold fall the next day (\u20111.7%, \u20113.7%, \u20110.1%) while only one showed a tiny rise (+0.6%).\n\nGold had already moved -0.3% since the first report.\nSources: Kitco News\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 17 Dec 14:35 UTC",
+        "telegram_sent_at": "2026-12-17T14:35:42.427307+00:00"
+      },
+      "outcome": {
+        "start_price": 3659.39,
+        "start_time": "2026-12-17T12:00:00+00:00",
+        "moved_before_mint": -0.3,
+        "delay_hours": 2.7,
+        "h1": {
+          "price": 3669.99,
+          "move": 0.29,
+          "time": "2026-12-17T12:55:22+00:00",
+          "verdict": "wrong"
+        },
+        "now": {
+          "move": -0.3,
+          "time": "2026-12-17T14:10:00+00:00",
+          "hours": 2.2,
+          "verdict": "right"
+        },
+        "checks": {
+          "done": 1,
+          "right": 0,
+          "wrong": 1,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 2.2 days window (biggest move so far -0.0%)",
+        "impact": {
+          "peak": -0.3,
+          "peak_hours": 2.2,
+          "faded_hours": null,
+          "against": 0.29,
+          "against_hours": 1.1,
+          "until_hours": 2.2,
+          "text": "Clear impact: Gold fell up to 0.3% (after 2 h). Still in the predicted direction after 2 h (-0.3%)."
+        },
+        "result": {
+          "start_price": 3648.5,
+          "start_time": "2026-12-17T14:35:42.427307+00:00",
+          "threshold": 1.19,
+          "window_hours": 54.0,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 2.2 days window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "In similar recent cases, three out of four events saw gold fall the next day (\u20111.7%, \u20113.7%, \u20110.1%) while only one showed a tiny rise (+0.6%).",
+        "similar": [
+          {
+            "id": "GOLD-20261105-05",
+            "date": "2026-11-05",
+            "title": "Gold market holding solid gains even as BoE raises interest rates due to rising inflation",
+            "d1": -1.72,
+            "d7": -4.57,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.65
+          },
+          {
+            "id": "GOLD-20261119-03",
+            "date": "2026-11-19",
+            "title": "JUST IN: \ud83c\uddfa\ud83c\uddf8 JPMorgan excepts the Fed to raise interest rates at its next three meetings. @WatcherGuru",
+            "d1": -3.67,
+            "d7": -3.82,
+            "peak_hours": 145.4,
+            "source": "MINT",
+            "score": 0.49
+          },
+          {
+            "id": "GOLD-20261206-01",
+            "date": "2026-12-06",
+            "title": "U.S. INTEREST RATES ARE FAR TOO HIGH! THE FEDERAL RESERVE IS AT FAULT! WE ARE PAYING HIGHER RATES THAN COUNTRIES THAT, WITHOUT OUR TRADE SUPPORT, WOULD BE BANKR",
+            "d1": -0.06,
+            "d7": -1.43,
+            "peak_hours": 108.7,
+            "source": "MINT",
+            "score": 0.49
+          },
+          {
+            "id": "GOLD-20261214-10",
+            "date": "2026-12-14",
+            "title": "Gold Extends Retreat as Rate Expectations, Dollar Weigh",
+            "d1": 0.59,
+            "d7": null,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.46
+          }
+        ],
+        "votes": {
+          "up": 0.46,
+          "down": 1.14
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-17T14:35:57.120961+00:00",
+          "low": -1.62,
+          "mid": -2.37,
+          "high": -3.16,
+          "window_hours": 54.0,
+          "probability": 0.5,
+          "agree": 2,
+          "similar": 4,
+          "basis": "2 of 4 similar past events moved this way (typical move 2.7%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.58,
+          "threshold": 1.19,
+          "floor": 0.65,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 0
+          },
+          "lens_text": {
+            "volume": "quiet: 0.6x a normal day (moves are less reliable)",
+            "buy_sell": "51% of futures volume in rising hours (24 h); big speculators added 7,453 contracts of bets on a rise (week to 2026-12-14)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "no signal: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.5,
+            "volume": 0.5,
+            "buy_sell": 0.5
+          },
+          "rule_votes": {
+            "up": 0.46,
+            "down": 1.14
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold got a small boost as the Bank of England left its interest rate unchanged, a move that can affect gold because higher rates make other assets more attractive.",
+        "what_past_events_show": "In similar recent cases, three out of four events saw gold fall the next day (\u20111.7%, \u20113.7%, \u20110.1%) while only one showed a tiny rise (+0.6%).",
+        "direction": "down",
+        "why": [
+          "Most comparable events led to a drop in gold the next day",
+          "The rate\u2011hold was largely expected, so there was little surprise to lift gold"
+        ],
+        "watch_next": "A surprise Fed rate cut or a clear change in future guidance would make the move larger.",
+        "confidence": "low",
+        "confidence_reason": "only 2 of 4 similar past events moved this way",
+        "time": "2026-12-17T14:35:42.427307+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-17T14:36:02.085315+00:00"
+      }
     }
   ],
   "counter": {
@@ -106376,14 +106610,14 @@
     "GOLD-20261216": 7,
     "BTC-20261216": 5,
     "BTC-20261217": 5,
-    "GOLD-20261217": 4
+    "GOLD-20261217": 5
   },
   "last_run": {
-    "run_time": "2026-12-17T14:31:13.538126+00:00",
+    "run_time": "2026-12-17T14:35:42.427307+00:00",
     "test_mode": false,
-    "stories": 125,
-    "off_topic": 50,
-    "repeats": 74,
+    "stories": 191,
+    "off_topic": 75,
+    "repeats": 115,
     "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
@@ -106405,7 +106639,7 @@
           "Alert: U.S. charges telecom operator and sanctions Laos Mobile over Myanmar crypto scam infrastructure",
           "Alert: Turkey makes first known arrests over promotion of crypto prediction markets",
           "Alert: EU adopts new Russia sanctions package targeting athletes and crypto",
-          "Being checked: Nebraska sues Crypto.com and Underdog prediction markets over sports contracts (reliable source: The Block)"
+          "Alert: Nebraska sues Crypto.com and Underdog prediction markets over sports contracts"
         ]
       },
       "Gold": {
@@ -106426,7 +106660,8 @@
           "Alert: Gold and silver prices decline as U.S. dollar tests yearly highs, Wall Street rebounds \u2013 Kitco PM Report",
           "Alert: Gold gains 1% as US yields ease ahead of inflation data",
           "Alert: Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
-          "Alert: India gold market update: Price dip draws buyers"
+          "Alert: India gold market update: Price dip draws buyers",
+          "Being checked: Gold sees a modest bid as BoE leaves interest rates unchanged (reliable source: Kitco News)"
         ]
       }
     }
@@ -106461,7 +106696,8 @@
         "Alert: Gold and silver prices decline as U.S. dollar tests yearly highs, Wall Street rebounds \u2013 Kitco PM Report",
         "Alert: Gold gains 1% as US yields ease ahead of inflation data",
         "Alert: Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
-        "Alert: India gold market update: Price dip draws buyers"
+        "Alert: India gold market update: Price dip draws buyers",
+        "Alert: Gold sees a modest bid as BoE leaves interest rates unchanged"
       ]
     }
   },
