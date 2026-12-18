@@ -127,3 +127,8 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - Install page (8 files, supersedes the gates page): https://claude.ai/artifact/G37UArz6ppFrmW5USi4UjQ. Not installed yet.
 - Remaining: user installs; verify first runs; weekly task reports U vs A-D and controls; first proposal ~28 days after U inception.
 - 18 Dec 14:10 UTC: user installed all 8 files (verified identical). U inception 2026-12-18T14:13:25Z; first trade short Bitcoin at 14:13 (expected +0.065%). Fix commits 665e12272 (entry_fee in docs) and 00b0591d8 (Leading badge = benchmarks only) await install via the same page (now a 2-file fix page).
+
+## Update 18 Dec 2026 ~14:45 UTC (first-decision investigation + U review)
+- Commit 228a5ae4d: research/unified/FIRST_DECISION.md (+ first_decision.py/json, make_shadow.py), paper/unified_review.py (read-only, hourly -> docs/paper/validation/unified_review.json), paper/unified_shadow.json (frozen challengers P1-confident >=80% bootstrap agreement, P2 14-day recency refit, P3 news <=60 min, ALL; frozen ~14:38 UTC), paper/tests/test_unified_review.py (5 tests), run.py hook, dashboard section "Is the Unified Model working?". Paper tests 93/93.
+- Verdict: first trade = regime bias (Bitcoin -31% in the training month; Bitcoin-down forecasts +0.78%), expected +0.065% with 57% refit confidence, i.e. a coin flip. Next design candidate: a trend-regime feature in place of the asset flag.
+- Install page (6 files incl. the 2 display fixes): https://claude.ai/artifact/G37UArz6ppFrmW5USi4UjQ. Not installed yet.
