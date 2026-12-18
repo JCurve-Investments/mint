@@ -9,7 +9,7 @@ import json
 import sys
 import traceback
 
-from . import challengers, dashboard, equity_log, forecast_quality, gates, signals as sigmod, store, unified
+from . import challengers, dashboard, equity_log, forecast_quality, gates, signals as sigmod, store, unified, unified_review
 from .engine import Engine
 from .util import DOCS_DIR, REPO, ROOT, STATE_DIR, ConfigError, iso, require_mode, parse_time, read_json, utcnow, write_json_atomic
 
@@ -132,6 +132,10 @@ def main(argv=None):
             unified.run(cfg, KrakenFutures(), p["ledger"], p["docs"], REPO)   # portfolio U: separate account; never touches the trial
         except Exception as e:
             print("unified strategy:", type(e).__name__, str(e)[:200])
+        try:
+            unified_review.run(p["ledger"], p["docs"], REPO)                  # read-only review of U, hourly; must never stop a cycle
+        except Exception as e:
+            print("unified review:", type(e).__name__, str(e)[:200])
         meta = p["meta"]
         last = (read_json(meta) or {}).get("written")
         due = not last or (utcnow() - parse_time(last)).total_seconds() >= DASHBOARD_EVERY_MIN * 60
