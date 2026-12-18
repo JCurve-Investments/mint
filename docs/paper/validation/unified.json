@@ -1,5 +1,5 @@
 {
- "closed_trades": 1,
+ "closed_trades": 2,
  "decisions": [
   {
    "action": "short",
@@ -412,6 +412,50 @@
    "title": "Gold could return to $5,000 in 2027 as pent-up demand is unleashed \u2013 EverBank\u2019s Gaffney",
    "type": "decision",
    "window_hours": 4.4
+  },
+  {
+   "action": "short",
+   "asset": "Bitcoin",
+   "contributions": {
+    "done_fraction": 0.0042,
+    "gold": 0.094,
+    "sources": -0.0215
+   },
+   "direction": "down",
+   "equity_at_open": 9901.31023292005,
+   "event_id": "BTC-20261218-08",
+   "expected_net_pct": 0.0767,
+   "expiry": "2026-12-21T14:51:04.939123+00:00",
+   "facts": {
+    "alerted": false,
+    "asset": "Bitcoin",
+    "direction": "down",
+    "done_fraction": -0.253,
+    "forecast_vs_noise": 0.29,
+    "news_age_min": 361.7,
+    "probability": 0.57,
+    "relevant": false,
+    "sources": 1,
+    "trend_with_side": -0.701
+   },
+   "fill": 45778.2624,
+   "forecast_pct": -1.53,
+   "id": "80cdfd1055b54c84",
+   "margin_pct": 0.0,
+   "model": "v1-initial",
+   "notional": 1872.33093216,
+   "portfolio": "U",
+   "position_id": "b094d5f4964bdaeb",
+   "qty": 0.0409,
+   "reason": "short: expected +0.08% after costs",
+   "round_trip_cost_pct": 0.1636,
+   "state": "context",
+   "stop": 48193.752415536,
+   "target": 45077.85498528,
+   "time": "2026-12-18T23:53:09.400472+00:00",
+   "title": "Bitcoin Falls 2% to $44,800 as Spot ETFs Log $89 Million in Outflows",
+   "type": "decision",
+   "window_hours": 63.0
   }
  ],
  "equity": [
@@ -866,12 +910,16 @@
   [
    "2026-12-18T23:48:13.270749+00:00",
    9899.93
+  ],
+  [
+   "2026-12-18T23:53:09.400472+00:00",
+   9899.79
   ]
  ],
- "equity_now": 9899.93,
- "fees": 4.75,
- "funding": 0.07,
- "generated": "2026-12-18T23:48:13.270749+00:00",
+ "equity_now": 9899.79,
+ "fees": 8.17,
+ "funding": 0.05,
+ "generated": "2026-12-18T23:53:09.400472+00:00",
  "inception": "2026-12-18T14:13:25.556867+00:00",
  "learning": [],
  "max_drawdown_pct": 1.189,
@@ -973,25 +1021,25 @@
  "open_positions": [
   {
    "asset": "Bitcoin",
-   "entry_fee": 2.4720835026300008,
-   "entry_price": 45694.704300000005,
-   "entry_time": "2026-12-18T23:08:38.297762+00:00",
-   "event_id": "BTC-20261218-07",
-   "expected_net_pct": 0.074,
-   "expiry": "2026-12-19T03:06:02.563832+00:00",
+   "entry_fee": 0.93616546608,
+   "entry_price": 45778.2624,
+   "entry_time": "2026-12-18T23:53:13.091161+00:00",
+   "event_id": "BTC-20261218-08",
+   "expected_net_pct": 0.0767,
+   "expiry": "2026-12-21T14:51:04.939123+00:00",
    "model": "v1-initial",
-   "qty": 0.1082,
-   "reason": "buy: expected +0.07% after costs",
-   "side": 1,
-   "stop": 45045.839498940004,
-   "target": 46343.569101060006,
-   "unrealized": 5.17
+   "qty": 0.0409,
+   "reason": "short: expected +0.08% after costs",
+   "side": -1,
+   "stop": 48193.752415536,
+   "target": 45077.85498528,
+   "unrealized": -0.62
   }
  ],
  "portfolio": "U",
- "realized": -102.74,
- "return_pct": -1.001,
- "slippage": 2.93,
+ "realized": -98.69,
+ "return_pct": -1.002,
+ "slippage": 5.06,
  "start_capital": 10000.0,
  "trades": [
   {
@@ -1034,8 +1082,49 @@
    "symbol": "PF_XBTUSD",
    "target": 42927.15218974,
    "type": "trade"
+  },
+  {
+   "asset": "Bitcoin",
+   "closed_at": "2026-12-18T23:53:09.400472+00:00",
+   "control": false,
+   "decision_id": "3ecd76637a4957f7",
+   "decision_mid": 45677.5,
+   "entry_fee": 2.4720835026300008,
+   "entry_half_spread_cost": 0.0541,
+   "entry_mid": 45680.5,
+   "entry_price": 45694.704300000005,
+   "entry_slip_cost": 1.5369052600005277,
+   "entry_time": "2026-12-18T23:08:38.297762+00:00",
+   "event_id": "BTC-20261218-07",
+   "exit_decision_mid": 45793.5,
+   "exit_fee": 2.4765989973400004,
+   "exit_price": 45778.170006284665,
+   "exit_reason": "exit: new opposite forecast clears the margin",
+   "exit_slip_cost": 1.5505053199992633,
+   "exit_time": "2026-12-18T23:53:13.091161+00:00",
+   "expected_net_pct": 0.074,
+   "expiry": "2026-12-19T03:06:02.563832+00:00",
+   "fees": 4.948682499970001,
+   "funding": -0.02795961145899276,
+   "funding_periods": 1,
+   "gross_pnl": 9.030989420000209,
+   "id": "46a4c2a85599661b",
+   "model": "v1-initial",
+   "net_pnl": 4.054347308571215,
+   "notional": 4944.167005260001,
+   "portfolio": "U",
+   "portfolio_kind": "unified",
+   "probability": 0.57,
+   "qty": 0.1082,
+   "reason": "buy: expected +0.07% after costs",
+   "side": 1,
+   "stop": 45045.839498940004,
+   "strategy": "unified",
+   "symbol": "PF_XBTUSD",
+   "target": 46343.569101060006,
+   "type": "trade"
   }
  ],
  "warnings": [],
- "wins": 0
+ "wins": 1
 }
