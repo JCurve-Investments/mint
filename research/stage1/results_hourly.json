@@ -1,0 +1,2479 @@
+[
+ {
+  "asset": "Bitcoin",
+  "H": 6,
+  "missing_bars": 0,
+  "validation": {
+   "logit": {
+    "C": 0.01,
+    "logloss": 0.69189,
+    "climatology_logloss": 0.69286,
+    "chosen_margin": null,
+    "val_net_at_margin": {
+     "trades_per_year": 129.4,
+     "mean_net_pct": -0.1131,
+     "total_net_pct_per_year": -14.63,
+     "win_rate": 0.488,
+     "sharpe": -0.75
+    },
+    "val_samples": 24120
+   },
+   "gbm": {
+    "C": 0,
+    "logloss": 0.69436,
+    "climatology_logloss": 0.69286,
+    "chosen_margin": null,
+    "val_net_at_margin": {
+     "trades_per_year": 573.8,
+     "mean_net_pct": -0.1669,
+     "total_net_pct_per_year": -95.75,
+     "win_rate": 0.43,
+     "sharpe": -3.24
+    },
+    "val_samples": 24120
+   }
+  },
+  "test": {
+   "test_hours": 6263,
+   "test_years": 0.715,
+   "test_up_share": 0.505,
+   "train_up_share": 0.507,
+   "shuffled-label control (logistic): hit rate / Brier skill": [
+    0.4993,
+    -0.00032
+   ],
+   "strategies": {
+    "always down": {
+     "hit_rate": 0.4951,
+     "coverage": 1.0,
+     "hit_ci95": [
+      47.48,
+      51.46
+     ],
+     "net": {
+      "trades_per_year": 1460.0,
+      "mean_net_pct": -0.1373,
+      "total_net_pct_per_year": -200.42,
+      "win_rate": 0.391,
+      "sharpe": -4.45
+     },
+     "gross_mean_pct": 0.0427,
+     "net_mean_ci95_pct": [
+      -0.2206,
+      -0.0534
+     ]
+    },
+    "always up": {
+     "hit_rate": 0.5049,
+     "coverage": 1.0,
+     "hit_ci95": [
+      48.48,
+      52.47
+     ],
+     "net": {
+      "trades_per_year": 1460.0,
+      "mean_net_pct": -0.2227,
+      "total_net_pct_per_year": -325.18,
+      "win_rate": 0.389,
+      "sharpe": -7.23
+     },
+     "gross_mean_pct": -0.0427,
+     "net_mean_ci95_pct": [
+      -0.3096,
+      -0.1358
+     ]
+    },
+    "momentum (24h sign)": {
+     "hit_rate": 0.4967,
+     "coverage": 1.0,
+     "hit_ci95": [
+      47.79,
+      51.64
+     ],
+     "net": {
+      "trades_per_year": 1459.5,
+      "mean_net_pct": -0.1387,
+      "total_net_pct_per_year": -202.45,
+      "win_rate": 0.385,
+      "sharpe": -4.5
+     },
+     "gross_mean_pct": 0.0413,
+     "net_mean_ci95_pct": [
+      -0.2301,
+      -0.0452
+     ]
+    },
+    "reversal (24h sign)": {
+     "hit_rate": 0.5033,
+     "coverage": 1.0,
+     "hit_ci95": [
+      48.43,
+      52.33
+     ],
+     "net": {
+      "trades_per_year": 1459.5,
+      "mean_net_pct": -0.2213,
+      "total_net_pct_per_year": -322.98,
+      "win_rate": 0.394,
+      "sharpe": -7.18
+     },
+     "gross_mean_pct": -0.0413,
+     "net_mean_ci95_pct": [
+      -0.318,
+      -0.134
+     ]
+    },
+    "trend (price vs 7d avg)": {
+     "hit_rate": 0.495,
+     "coverage": 1.0,
+     "hit_ci95": [
+      47.06,
+      51.81
+     ],
+     "net": {
+      "trades_per_year": 1460.0,
+      "mean_net_pct": -0.1396,
+      "total_net_pct_per_year": -203.86,
+      "win_rate": 0.388,
+      "sharpe": -4.53
+     },
+     "gross_mean_pct": 0.0404,
+     "net_mean_ci95_pct": [
+      -0.2173,
+      -0.0561
+     ]
+    },
+    "coin flip": {
+     "hit_rate": 0.4942,
+     "coverage": 1.0,
+     "hit_ci95": [
+      48.17,
+      50.81
+     ],
+     "net": {
+      "trades_per_year": 1460.0,
+      "mean_net_pct": -0.1987,
+      "total_net_pct_per_year": -290.03,
+      "win_rate": 0.381,
+      "sharpe": -6.44
+     },
+     "gross_mean_pct": -0.0187,
+     "net_mean_ci95_pct": [
+      -0.2885,
+      -0.1452
+     ]
+    },
+    "logistic (margin None)": {
+     "hit_rate": null,
+     "coverage": 0.0,
+     "brier": 0.25031,
+     "brier_skill_vs_climatology": -0.00133,
+     "logloss": 0.69375,
+     "logloss_climatology": 0.69311,
+     "calibration": {
+      "slope": 0.305,
+      "intercept": 0.01,
+      "reliability(bin,n,actual up share)": [
+       [
+        "0.00-0.45",
+        94,
+        0.585
+       ],
+       [
+        "0.45-0.48",
+        452,
+        0.496
+       ],
+       [
+        "0.48-0.50",
+        1928,
+        0.511
+       ],
+       [
+        "0.50-0.52",
+        2227,
+        0.497
+       ],
+       [
+        "0.52-0.55",
+        1226,
+        0.49
+       ],
+       [
+        "0.55-1.00",
+        336,
+        0.565
+       ]
+      ]
+     },
+     "net": {
+      "trades_per_year": 0,
+      "mean_net_pct": null,
+      "total_net_pct_per_year": 0.0
+     },
+     "gross_mean_pct": null
+    },
+    "gradient boosting (margin None)": {
+     "hit_rate": null,
+     "coverage": 0.0,
+     "brier": 0.25078,
+     "brier_skill_vs_climatology": -0.0032,
+     "logloss": 0.69473,
+     "logloss_climatology": 0.69311,
+     "calibration": {
+      "slope": 0.305,
+      "intercept": 0.011,
+      "reliability(bin,n,actual up share)": [
+       [
+        "0.00-0.45",
+        662,
+        0.473
+       ],
+       [
+        "0.45-0.48",
+        1210,
+        0.504
+       ],
+       [
+        "0.48-0.50",
+        883,
+        0.51
+       ],
+       [
+        "0.50-0.52",
+        872,
+        0.505
+       ],
+       [
+        "0.52-0.55",
+        1489,
+        0.491
+       ],
+       [
+        "0.55-1.00",
+        1147,
+        0.539
+       ]
+      ]
+     },
+     "net": {
+      "trades_per_year": 0,
+      "mean_net_pct": null,
+      "total_net_pct_per_year": 0.0
+     },
+     "gross_mean_pct": null
+    }
+   },
+   "regimes": {
+    "bullish (30d > +10%)": {
+     "hours": 1276,
+     "up_share": 0.527,
+     "always down": {
+      "hit": 0.473,
+      "n": 1276,
+      "net_mean_pct": -0.214,
+      "net_pct_per_year_of_regime": -312.44
+     },
+     "momentum (24h sign)": {
+      "hit": 0.496,
+      "n": 1275,
+      "net_mean_pct": -0.1625,
+      "net_pct_per_year_of_regime": -237.13
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.473,
+      "n": 1276,
+      "net_mean_pct": -0.218,
+      "net_pct_per_year_of_regime": -318.24
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "bearish (30d < -10%)": {
+     "hours": 1704,
+     "up_share": 0.475,
+     "always down": {
+      "hit": 0.525,
+      "n": 1704,
+      "net_mean_pct": 0.0364,
+      "net_pct_per_year_of_regime": 53.2
+     },
+     "momentum (24h sign)": {
+      "hit": 0.526,
+      "n": 1704,
+      "net_mean_pct": -0.021,
+      "net_pct_per_year_of_regime": -30.72
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.526,
+      "n": 1704,
+      "net_mean_pct": -0.0312,
+      "net_pct_per_year_of_regime": -45.54
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "sideways": {
+     "hours": 3283,
+     "up_share": 0.512,
+     "always down": {
+      "hit": 0.488,
+      "n": 3283,
+      "net_mean_pct": -0.1976,
+      "net_pct_per_year_of_regime": -288.52
+     },
+     "momentum (24h sign)": {
+      "hit": 0.482,
+      "n": 3282,
+      "net_mean_pct": -0.1905,
+      "net_pct_per_year_of_regime": -278.11
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.487,
+      "n": 3283,
+      "net_mean_pct": -0.1655,
+      "net_pct_per_year_of_regime": -241.58
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "high volatility": {
+     "hours": 1326,
+     "up_share": 0.482,
+     "always down": {
+      "hit": 0.518,
+      "n": 1326,
+      "net_mean_pct": -0.0397,
+      "net_pct_per_year_of_regime": -57.9
+     },
+     "momentum (24h sign)": {
+      "hit": 0.514,
+      "n": 1326,
+      "net_mean_pct": -0.0476,
+      "net_pct_per_year_of_regime": -69.45
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.508,
+      "n": 1326,
+      "net_mean_pct": -0.1034,
+      "net_pct_per_year_of_regime": -150.92
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "normal volatility": {
+     "hours": 4937,
+     "up_share": 0.511,
+     "always down": {
+      "hit": 0.489,
+      "n": 4937,
+      "net_mean_pct": -0.1635,
+      "net_pct_per_year_of_regime": -238.7
+     },
+     "momentum (24h sign)": {
+      "hit": 0.492,
+      "n": 4935,
+      "net_mean_pct": -0.1632,
+      "net_pct_per_year_of_regime": -238.18
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.491,
+      "n": 4937,
+      "net_mean_pct": -0.1494,
+      "net_pct_per_year_of_regime": -218.08
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    }
+   }
+  },
+  "seconds": 5.2
+ },
+ {
+  "asset": "Bitcoin",
+  "H": 24,
+  "missing_bars": 0,
+  "validation": {
+   "logit": {
+    "C": 0.01,
+    "logloss": 0.69355,
+    "climatology_logloss": 0.69253,
+    "chosen_margin": 0.05,
+    "val_net_at_margin": {
+     "trades_per_year": 54.9,
+     "mean_net_pct": 0.007,
+     "total_net_pct_per_year": 0.38,
+     "win_rate": 0.505,
+     "sharpe": 0.02
+    },
+    "val_samples": 24120
+   },
+   "gbm": {
+    "C": 0,
+    "logloss": 0.70551,
+    "climatology_logloss": 0.69253,
+    "chosen_margin": null,
+    "val_net_at_margin": {
+     "trades_per_year": 184.8,
+     "mean_net_pct": -0.3219,
+     "total_net_pct_per_year": -59.5,
+     "win_rate": 0.457,
+     "sharpe": -1.74
+    },
+    "val_samples": 24120
+   }
+  },
+  "test": {
+   "test_hours": 6245,
+   "test_years": 0.713,
+   "test_up_share": 0.503,
+   "train_up_share": 0.508,
+   "shuffled-label control (logistic): hit rate / Brier skill": [
+    0.5132,
+    0.00116
+   ],
+   "strategies": {
+    "always down": {
+     "hit_rate": 0.4969,
+     "coverage": 1.0,
+     "hit_ci95": [
+      45.19,
+      54.37
+     ],
+     "net": {
+      "trades_per_year": 365.0,
+      "mean_net_pct": -0.0118,
+      "total_net_pct_per_year": -4.29,
+      "win_rate": 0.456,
+      "sharpe": -0.09
+     },
+     "gross_mean_pct": 0.1682,
+     "net_mean_ci95_pct": [
+      -0.3102,
+      0.337
+     ]
+    },
+    "always up": {
+     "hit_rate": 0.5031,
+     "coverage": 1.0,
+     "hit_ci95": [
+      45.56,
+      54.74
+     ],
+     "net": {
+      "trades_per_year": 365.0,
+      "mean_net_pct": -0.3482,
+      "total_net_pct_per_year": -127.11,
+      "win_rate": 0.446,
+      "sharpe": -2.68
+     },
+     "gross_mean_pct": -0.1682,
+     "net_mean_ci95_pct": [
+      -0.6878,
+      -0.0261
+     ]
+    },
+    "momentum (24h sign)": {
+     "hit_rate": 0.4991,
+     "coverage": 1.0,
+     "hit_ci95": [
+      46.64,
+      52.92
+     ],
+     "net": {
+      "trades_per_year": 364.9,
+      "mean_net_pct": -0.0382,
+      "total_net_pct_per_year": -13.92,
+      "win_rate": 0.451,
+      "sharpe": -0.29
+     },
+     "gross_mean_pct": 0.1418,
+     "net_mean_ci95_pct": [
+      -0.4011,
+      0.3553
+     ]
+    },
+    "reversal (24h sign)": {
+     "hit_rate": 0.5009,
+     "coverage": 1.0,
+     "hit_ci95": [
+      46.8,
+      53.55
+     ],
+     "net": {
+      "trades_per_year": 364.9,
+      "mean_net_pct": -0.3218,
+      "total_net_pct_per_year": -117.43,
+      "win_rate": 0.451,
+      "sharpe": -2.47
+     },
+     "gross_mean_pct": -0.1418,
+     "net_mean_ci95_pct": [
+      -0.7058,
+      0.0292
+     ]
+    },
+    "trend (price vs 7d avg)": {
+     "hit_rate": 0.4865,
+     "coverage": 1.0,
+     "hit_ci95": [
+      44.2,
+      52.62
+     ],
+     "net": {
+      "trades_per_year": 365.0,
+      "mean_net_pct": -0.0679,
+      "total_net_pct_per_year": -24.78,
+      "win_rate": 0.44,
+      "sharpe": -0.52
+     },
+     "gross_mean_pct": 0.1121,
+     "net_mean_ci95_pct": [
+      -0.3301,
+      0.3659
+     ]
+    },
+    "coin flip": {
+     "hit_rate": 0.4908,
+     "coverage": 1.0,
+     "hit_ci95": [
+      47.73,
+      50.22
+     ],
+     "net": {
+      "trades_per_year": 365.0,
+      "mean_net_pct": -0.2234,
+      "total_net_pct_per_year": -81.56,
+      "win_rate": 0.44,
+      "sharpe": -1.72
+     },
+     "gross_mean_pct": -0.0434,
+     "net_mean_ci95_pct": [
+      -0.4315,
+      0.0709
+     ]
+    },
+    "logistic (margin 0.05)": {
+     "hit_rate": 0.4241,
+     "coverage": 0.076,
+     "hit_ci95": [
+      41.35,
+      43.46
+     ],
+     "brier": 0.25121,
+     "brier_skill_vs_climatology": -0.00479,
+     "logloss": 0.69563,
+     "logloss_climatology": 0.69318,
+     "calibration": {
+      "slope": -0.201,
+      "intercept": 0.021,
+      "reliability(bin,n,actual up share)": [
+       [
+        "0.00-0.45",
+        91,
+        0.571
+       ],
+       [
+        "0.45-0.48",
+        484,
+        0.434
+       ],
+       [
+        "0.48-0.50",
+        1563,
+        0.512
+       ],
+       [
+        "0.50-0.52",
+        2351,
+        0.504
+       ],
+       [
+        "0.52-0.55",
+        1373,
+        0.532
+       ],
+       [
+        "0.55-1.00",
+        383,
+        0.423
+       ]
+      ]
+     },
+     "net": {
+      "trades_per_year": 27.7,
+      "mean_net_pct": -1.4654,
+      "total_net_pct_per_year": -40.6,
+      "win_rate": 0.401,
+      "sharpe": -1.7
+     },
+     "gross_mean_pct": -1.2854,
+     "net_mean_ci95_pct": [
+      -0.8496,
+      -0.8234
+     ]
+    },
+    "gradient boosting (margin None)": {
+     "hit_rate": null,
+     "coverage": 0.0,
+     "brier": 0.25052,
+     "brier_skill_vs_climatology": -0.00201,
+     "logloss": 0.69423,
+     "logloss_climatology": 0.69318,
+     "calibration": {
+      "slope": 0.405,
+      "intercept": -0.011,
+      "reliability(bin,n,actual up share)": [
+       [
+        "0.00-0.45",
+        237,
+        0.544
+       ],
+       [
+        "0.45-0.48",
+        1309,
+        0.461
+       ],
+       [
+        "0.48-0.50",
+        1231,
+        0.475
+       ],
+       [
+        "0.50-0.52",
+        937,
+        0.527
+       ],
+       [
+        "0.52-0.55",
+        931,
+        0.521
+       ],
+       [
+        "0.55-1.00",
+        1600,
+        0.529
+       ]
+      ]
+     },
+     "net": {
+      "trades_per_year": 0,
+      "mean_net_pct": null,
+      "total_net_pct_per_year": 0.0
+     },
+     "gross_mean_pct": null
+    }
+   },
+   "regimes": {
+    "bullish (30d > +10%)": {
+     "hours": 1276,
+     "up_share": 0.522,
+     "always down": {
+      "hit": 0.478,
+      "n": 1276,
+      "net_mean_pct": -0.2454,
+      "net_pct_per_year_of_regime": -89.56
+     },
+     "momentum (24h sign)": {
+      "hit": 0.453,
+      "n": 1275,
+      "net_mean_pct": -0.2368,
+      "net_pct_per_year_of_regime": -86.35
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.444,
+      "n": 1276,
+      "net_mean_pct": -0.4753,
+      "net_pct_per_year_of_regime": -173.47
+     },
+     "logistic (margin 0.05)": {
+      "hit": null,
+      "n": 27
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "bearish (30d < -10%)": {
+     "hours": 1686,
+     "up_share": 0.44,
+     "always down": {
+      "hit": 0.56,
+      "n": 1686,
+      "net_mean_pct": 0.6545,
+      "net_pct_per_year_of_regime": 238.91
+     },
+     "momentum (24h sign)": {
+      "hit": 0.558,
+      "n": 1686,
+      "net_mean_pct": 0.4535,
+      "net_pct_per_year_of_regime": 165.53
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.543,
+      "n": 1686,
+      "net_mean_pct": 0.3726,
+      "net_pct_per_year_of_regime": 135.99
+     },
+     "logistic (margin 0.05)": {
+      "hit": 0.404,
+      "n": 359,
+      "net_mean_pct": -1.4667,
+      "net_pct_per_year_of_regime": -113.99
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "sideways": {
+     "hours": 3283,
+     "up_share": 0.528,
+     "always down": {
+      "hit": 0.472,
+      "n": 3283,
+      "net_mean_pct": -0.2632,
+      "net_pct_per_year_of_regime": -96.05
+     },
+     "momentum (24h sign)": {
+      "hit": 0.487,
+      "n": 3282,
+      "net_mean_pct": -0.2136,
+      "net_pct_per_year_of_regime": -77.93
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.474,
+      "n": 3283,
+      "net_mean_pct": -0.1358,
+      "net_pct_per_year_of_regime": -49.56
+     },
+     "logistic (margin 0.05)": {
+      "hit": null,
+      "n": 88
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "high volatility": {
+     "hours": 1308,
+     "up_share": 0.482,
+     "always down": {
+      "hit": 0.518,
+      "n": 1308,
+      "net_mean_pct": 0.3955,
+      "net_pct_per_year_of_regime": 144.37
+     },
+     "momentum (24h sign)": {
+      "hit": 0.492,
+      "n": 1308,
+      "net_mean_pct": 0.1605,
+      "net_pct_per_year_of_regime": 58.57
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.506,
+      "n": 1308,
+      "net_mean_pct": 0.0968,
+      "net_pct_per_year_of_regime": 35.33
+     },
+     "logistic (margin 0.05)": {
+      "hit": 0.49,
+      "n": 251,
+      "net_mean_pct": -1.0609,
+      "net_pct_per_year_of_regime": -74.31
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "normal volatility": {
+     "hours": 4937,
+     "up_share": 0.509,
+     "always down": {
+      "hit": 0.491,
+      "n": 4937,
+      "net_mean_pct": -0.1197,
+      "net_pct_per_year_of_regime": -43.68
+     },
+     "momentum (24h sign)": {
+      "hit": 0.501,
+      "n": 4935,
+      "net_mean_pct": -0.0908,
+      "net_pct_per_year_of_regime": -33.13
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.481,
+      "n": 4937,
+      "net_mean_pct": -0.1115,
+      "net_pct_per_year_of_regime": -40.71
+     },
+     "logistic (margin 0.05)": {
+      "hit": 0.35,
+      "n": 223,
+      "net_mean_pct": -1.9207,
+      "net_pct_per_year_of_regime": -31.67
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    }
+   }
+  },
+  "seconds": 5.0
+ },
+ {
+  "asset": "Bitcoin",
+  "H": 48,
+  "missing_bars": 0,
+  "validation": {
+   "logit": {
+    "C": 0.01,
+    "logloss": 0.69655,
+    "climatology_logloss": 0.69182,
+    "chosen_margin": null,
+    "val_net_at_margin": {
+     "trades_per_year": 62.0,
+     "mean_net_pct": -0.3415,
+     "total_net_pct_per_year": -21.19,
+     "win_rate": 0.46,
+     "sharpe": -0.8
+    },
+    "val_samples": 24120
+   },
+   "gbm": {
+    "C": 0,
+    "logloss": 0.71069,
+    "climatology_logloss": 0.69182,
+    "chosen_margin": null,
+    "val_net_at_margin": {
+     "trades_per_year": 75.0,
+     "mean_net_pct": -0.5387,
+     "total_net_pct_per_year": -40.4,
+     "win_rate": 0.44,
+     "sharpe": -1.35
+    },
+    "val_samples": 24120
+   }
+  },
+  "test": {
+   "test_hours": 6221,
+   "test_years": 0.71,
+   "test_up_share": 0.479,
+   "train_up_share": 0.512,
+   "shuffled-label control (logistic): hit rate / Brier skill": [
+    0.4785,
+    -0.00058
+   ],
+   "strategies": {
+    "always down": {
+     "hit_rate": 0.521,
+     "coverage": 1.0,
+     "hit_ci95": [
+      46.08,
+      58.08
+     ],
+     "net": {
+      "trades_per_year": 182.5,
+      "mean_net_pct": 0.161,
+      "total_net_pct_per_year": 29.39,
+      "win_rate": 0.495,
+      "sharpe": 0.59
+     },
+     "gross_mean_pct": 0.341,
+     "net_mean_ci95_pct": [
+      -0.5008,
+      0.8512
+     ]
+    },
+    "always up": {
+     "hit_rate": 0.479,
+     "coverage": 1.0,
+     "hit_ci95": [
+      40.88,
+      54.76
+     ],
+     "net": {
+      "trades_per_year": 182.5,
+      "mean_net_pct": -0.521,
+      "total_net_pct_per_year": -95.09,
+      "win_rate": 0.448,
+      "sharpe": -1.91
+     },
+     "gross_mean_pct": -0.341,
+     "net_mean_ci95_pct": [
+      -1.1538,
+      0.1222
+     ]
+    },
+    "momentum (24h sign)": {
+     "hit_rate": 0.4793,
+     "coverage": 1.0,
+     "hit_ci95": [
+      43.9,
+      51.75
+     ],
+     "net": {
+      "trades_per_year": 182.4,
+      "mean_net_pct": -0.0545,
+      "total_net_pct_per_year": -9.95,
+      "win_rate": 0.453,
+      "sharpe": -0.2
+     },
+     "gross_mean_pct": 0.1255,
+     "net_mean_ci95_pct": [
+      -1.4095,
+      0.0481
+     ]
+    },
+    "reversal (24h sign)": {
+     "hit_rate": 0.5207,
+     "coverage": 1.0,
+     "hit_ci95": [
+      48.25,
+      55.9
+     ],
+     "net": {
+      "trades_per_year": 182.4,
+      "mean_net_pct": -0.3055,
+      "total_net_pct_per_year": -55.73,
+      "win_rate": 0.49,
+      "sharpe": -1.11
+     },
+     "gross_mean_pct": -0.1255,
+     "net_mean_ci95_pct": [
+      -0.407,
+      1.0423
+     ]
+    },
+    "trend (price vs 7d avg)": {
+     "hit_rate": 0.5102,
+     "coverage": 1.0,
+     "hit_ci95": [
+      46.0,
+      55.87
+     ],
+     "net": {
+      "trades_per_year": 182.5,
+      "mean_net_pct": 0.1287,
+      "total_net_pct_per_year": 23.49,
+      "win_rate": 0.484,
+      "sharpe": 0.47
+     },
+     "gross_mean_pct": 0.3087,
+     "net_mean_ci95_pct": [
+      -0.8232,
+      0.6418
+     ]
+    },
+    "coin flip": {
+     "hit_rate": 0.4935,
+     "coverage": 1.0,
+     "hit_ci95": [
+      48.14,
+      50.58
+     ],
+     "net": {
+      "trades_per_year": 182.5,
+      "mean_net_pct": -0.2164,
+      "total_net_pct_per_year": -39.49,
+      "win_rate": 0.465,
+      "sharpe": -0.79
+     },
+     "gross_mean_pct": -0.0364,
+     "net_mean_ci95_pct": [
+      -0.8055,
+      0.5293
+     ]
+    },
+    "logistic (margin None)": {
+     "hit_rate": null,
+     "coverage": 0.0,
+     "brier": 0.251,
+     "brier_skill_vs_climatology": -0.00137,
+     "logloss": 0.69519,
+     "logloss_climatology": 0.69446,
+     "calibration": {
+      "slope": 0.163,
+      "intercept": -0.092,
+      "reliability(bin,n,actual up share)": [
+       [
+        "0.00-0.45",
+        34,
+        0.618
+       ],
+       [
+        "0.45-0.48",
+        147,
+        0.497
+       ],
+       [
+        "0.48-0.50",
+        1652,
+        0.486
+       ],
+       [
+        "0.50-0.52",
+        2560,
+        0.446
+       ],
+       [
+        "0.52-0.55",
+        1514,
+        0.509
+       ],
+       [
+        "0.55-1.00",
+        314,
+        0.545
+       ]
+      ]
+     },
+     "net": {
+      "trades_per_year": 0,
+      "mean_net_pct": null,
+      "total_net_pct_per_year": 0.0
+     },
+     "gross_mean_pct": null
+    },
+    "gradient boosting (margin None)": {
+     "hit_rate": null,
+     "coverage": 0.0,
+     "brier": 0.25274,
+     "brier_skill_vs_climatology": -0.0083,
+     "logloss": 0.69872,
+     "logloss_climatology": 0.69446,
+     "calibration": {
+      "slope": 0.162,
+      "intercept": -0.095,
+      "reliability(bin,n,actual up share)": [
+       [
+        "0.00-0.45",
+        258,
+        0.523
+       ],
+       [
+        "0.45-0.48",
+        1283,
+        0.422
+       ],
+       [
+        "0.48-0.50",
+        798,
+        0.564
+       ],
+       [
+        "0.50-0.52",
+        1097,
+        0.499
+       ],
+       [
+        "0.52-0.55",
+        1464,
+        0.458
+       ],
+       [
+        "0.55-1.00",
+        1321,
+        0.481
+       ]
+      ]
+     },
+     "net": {
+      "trades_per_year": 0,
+      "mean_net_pct": null,
+      "total_net_pct_per_year": 0.0
+     },
+     "gross_mean_pct": null
+    }
+   },
+   "regimes": {
+    "bullish (30d > +10%)": {
+     "hours": 1276,
+     "up_share": 0.488,
+     "always down": {
+      "hit": 0.512,
+      "n": 1276,
+      "net_mean_pct": -0.4046,
+      "net_pct_per_year_of_regime": -73.84
+     },
+     "momentum (24h sign)": {
+      "hit": 0.459,
+      "n": 1275,
+      "net_mean_pct": -0.3897,
+      "net_pct_per_year_of_regime": -71.07
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.422,
+      "n": 1276,
+      "net_mean_pct": -0.6218,
+      "net_pct_per_year_of_regime": -113.49
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "bearish (30d < -10%)": {
+     "hours": 1662,
+     "up_share": 0.394,
+     "always down": {
+      "hit": 0.606,
+      "n": 1662,
+      "net_mean_pct": 1.5312,
+      "net_pct_per_year_of_regime": 279.44
+     },
+     "momentum (24h sign)": {
+      "hit": 0.502,
+      "n": 1662,
+      "net_mean_pct": 0.5155,
+      "net_pct_per_year_of_regime": 94.07
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.557,
+      "n": 1662,
+      "net_mean_pct": 0.7205,
+      "net_pct_per_year_of_regime": 131.49
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "sideways": {
+     "hours": 3283,
+     "up_share": 0.519,
+     "always down": {
+      "hit": 0.481,
+      "n": 3283,
+      "net_mean_pct": -0.3128,
+      "net_pct_per_year_of_regime": -57.08
+     },
+     "momentum (24h sign)": {
+      "hit": 0.476,
+      "n": 3282,
+      "net_mean_pct": -0.2129,
+      "net_pct_per_year_of_regime": -38.85
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.521,
+      "n": 3283,
+      "net_mean_pct": 0.1208,
+      "net_pct_per_year_of_regime": 22.05
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "high volatility": {
+     "hours": 1284,
+     "up_share": 0.472,
+     "always down": {
+      "hit": 0.528,
+      "n": 1284,
+      "net_mean_pct": 0.9422,
+      "net_pct_per_year_of_regime": 171.95
+     },
+     "momentum (24h sign)": {
+      "hit": 0.407,
+      "n": 1284,
+      "net_mean_pct": -0.0683,
+      "net_pct_per_year_of_regime": -12.47
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.487,
+      "n": 1284,
+      "net_mean_pct": 0.1276,
+      "net_pct_per_year_of_regime": 23.29
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "normal volatility": {
+     "hours": 4937,
+     "up_share": 0.481,
+     "always down": {
+      "hit": 0.519,
+      "n": 4937,
+      "net_mean_pct": -0.0422,
+      "net_pct_per_year_of_regime": -7.69
+     },
+     "momentum (24h sign)": {
+      "hit": 0.498,
+      "n": 4935,
+      "net_mean_pct": -0.0509,
+      "net_pct_per_year_of_regime": -9.29
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.516,
+      "n": 4937,
+      "net_mean_pct": 0.129,
+      "net_pct_per_year_of_regime": 23.54
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    }
+   }
+  },
+  "seconds": 5.0
+ },
+ {
+  "asset": "Gold (PAXG perp)",
+  "H": 6,
+  "missing_bars": 0,
+  "validation": {
+   "logit": {
+    "C": 0.1,
+    "logloss": 0.70061,
+    "climatology_logloss": 0.69314,
+    "chosen_margin": null,
+    "val_net_at_margin": {
+     "trades_per_year": 1078.3,
+     "mean_net_pct": -0.2106,
+     "total_net_pct_per_year": -227.07,
+     "win_rate": 0.249,
+     "sharpe": -11.11
+    },
+    "val_samples": 10920
+   },
+   "gbm": {
+    "C": 0,
+    "logloss": 0.69293,
+    "climatology_logloss": 0.69314,
+    "chosen_margin": null,
+    "val_net_at_margin": {
+     "trades_per_year": 889.6,
+     "mean_net_pct": -0.183,
+     "total_net_pct_per_year": -162.76,
+     "win_rate": 0.279,
+     "sharpe": -8.23
+    },
+    "val_samples": 10920
+   }
+  },
+  "test": {
+   "test_hours": 6263,
+   "test_years": 0.715,
+   "test_up_share": 0.475,
+   "train_up_share": 0.45,
+   "shuffled-label control (logistic): hit rate / Brier skill": [
+    0.5245,
+    0.00028
+   ],
+   "strategies": {
+    "always down": {
+     "hit_rate": 0.5245,
+     "coverage": 1.0,
+     "hit_ci95": [
+      50.04,
+      54.77
+     ],
+     "net": {
+      "trades_per_year": 1460.0,
+      "mean_net_pct": -0.1499,
+      "total_net_pct_per_year": -218.84,
+      "win_rate": 0.321,
+      "sharpe": -9.28
+     },
+     "gross_mean_pct": 0.0301,
+     "net_mean_ci95_pct": [
+      -0.1885,
+      -0.1093
+     ]
+    },
+    "always up": {
+     "hit_rate": 0.4755,
+     "coverage": 1.0,
+     "hit_ci95": [
+      45.34,
+      49.93
+     ],
+     "net": {
+      "trades_per_year": 1460.0,
+      "mean_net_pct": -0.2101,
+      "total_net_pct_per_year": -306.76,
+      "win_rate": 0.274,
+      "sharpe": -13.0
+     },
+     "gross_mean_pct": -0.0301,
+     "net_mean_ci95_pct": [
+      -0.2521,
+      -0.1717
+     ]
+    },
+    "momentum (24h sign)": {
+     "hit_rate": 0.4758,
+     "coverage": 0.998,
+     "hit_ci95": [
+      45.7,
+      49.54
+     ],
+     "net": {
+      "trades_per_year": 1457.2,
+      "mean_net_pct": -0.1956,
+      "total_net_pct_per_year": -285.0,
+      "win_rate": 0.278,
+      "sharpe": -12.07
+     },
+     "gross_mean_pct": -0.0156,
+     "net_mean_ci95_pct": [
+      -0.2215,
+      -0.1589
+     ]
+    },
+    "reversal (24h sign)": {
+     "hit_rate": 0.5242,
+     "coverage": 0.998,
+     "hit_ci95": [
+      50.48,
+      54.44
+     ],
+     "net": {
+      "trades_per_year": 1457.2,
+      "mean_net_pct": -0.1644,
+      "total_net_pct_per_year": -239.59,
+      "win_rate": 0.317,
+      "sharpe": -10.15
+     },
+     "gross_mean_pct": 0.0156,
+     "net_mean_ci95_pct": [
+      -0.2003,
+      -0.1373
+     ]
+    },
+    "trend (price vs 7d avg)": {
+     "hit_rate": 0.4916,
+     "coverage": 1.0,
+     "hit_ci95": [
+      46.76,
+      51.49
+     ],
+     "net": {
+      "trades_per_year": 1460.0,
+      "mean_net_pct": -0.1775,
+      "total_net_pct_per_year": -259.16,
+      "win_rate": 0.292,
+      "sharpe": -10.97
+     },
+     "gross_mean_pct": 0.0025,
+     "net_mean_ci95_pct": [
+      -0.2175,
+      -0.1348
+     ]
+    },
+    "coin flip": {
+     "hit_rate": 0.4988,
+     "coverage": 1.0,
+     "hit_ci95": [
+      48.49,
+      51.22
+     ],
+     "net": {
+      "trades_per_year": 1460.0,
+      "mean_net_pct": -0.1759,
+      "total_net_pct_per_year": -256.88,
+      "win_rate": 0.3,
+      "sharpe": -10.88
+     },
+     "gross_mean_pct": 0.0041,
+     "net_mean_ci95_pct": [
+      -0.2111,
+      -0.1273
+     ]
+    },
+    "logistic (margin None)": {
+     "hit_rate": null,
+     "coverage": 0.0,
+     "brier": 0.25032,
+     "brier_skill_vs_climatology": -0.00107,
+     "logloss": 0.69382,
+     "logloss_climatology": 0.69325,
+     "calibration": {
+      "slope": 0.231,
+      "intercept": -0.066,
+      "reliability(bin,n,actual up share)": [
+       [
+        "0.00-0.45",
+        2313,
+        0.467
+       ],
+       [
+        "0.45-0.48",
+        2046,
+        0.474
+       ],
+       [
+        "0.48-0.50",
+        909,
+        0.472
+       ],
+       [
+        "0.50-0.52",
+        519,
+        0.501
+       ],
+       [
+        "0.52-0.55",
+        311,
+        0.492
+       ],
+       [
+        "0.55-1.00",
+        165,
+        0.515
+       ]
+      ]
+     },
+     "net": {
+      "trades_per_year": 0,
+      "mean_net_pct": null,
+      "total_net_pct_per_year": 0.0
+     },
+     "gross_mean_pct": null
+    },
+    "gradient boosting (margin None)": {
+     "hit_rate": null,
+     "coverage": 0.0,
+     "brier": 0.25276,
+     "brier_skill_vs_climatology": -0.01083,
+     "logloss": 0.69874,
+     "logloss_climatology": 0.69325,
+     "calibration": {
+      "slope": -0.018,
+      "intercept": -0.098,
+      "reliability(bin,n,actual up share)": [
+       [
+        "0.00-0.45",
+        1293,
+        0.463
+       ],
+       [
+        "0.45-0.48",
+        1122,
+        0.496
+       ],
+       [
+        "0.48-0.50",
+        774,
+        0.46
+       ],
+       [
+        "0.50-0.52",
+        809,
+        0.485
+       ],
+       [
+        "0.52-0.55",
+        1220,
+        0.478
+       ],
+       [
+        "0.55-1.00",
+        1045,
+        0.471
+       ]
+      ]
+     },
+     "net": {
+      "trades_per_year": 0,
+      "mean_net_pct": null,
+      "total_net_pct_per_year": 0.0
+     },
+     "gross_mean_pct": null
+    }
+   },
+   "regimes": {
+    "bearish (30d < -10%)": {
+     "hours": 617,
+     "up_share": 0.502,
+     "always down": {
+      "hit": 0.498,
+      "n": 617,
+      "net_mean_pct": -0.2472,
+      "net_pct_per_year_of_regime": -360.85
+     },
+     "momentum (24h sign)": {
+      "hit": 0.517,
+      "n": 617,
+      "net_mean_pct": -0.1749,
+      "net_pct_per_year_of_regime": -255.31
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.511,
+      "n": 617,
+      "net_mean_pct": -0.2068,
+      "net_pct_per_year_of_regime": -301.91
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "sideways": {
+     "hours": 5426,
+     "up_share": 0.473,
+     "always down": {
+      "hit": 0.527,
+      "n": 5426,
+      "net_mean_pct": -0.1409,
+      "net_pct_per_year_of_regime": -205.68
+     },
+     "momentum (24h sign)": {
+      "hit": 0.47,
+      "n": 5414,
+      "net_mean_pct": -0.1977,
+      "net_pct_per_year_of_regime": -288.01
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.487,
+      "n": 5426,
+      "net_mean_pct": -0.178,
+      "net_pct_per_year_of_regime": -259.9
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "high volatility": {
+     "hours": 2625,
+     "up_share": 0.476,
+     "always down": {
+      "hit": 0.524,
+      "n": 2625,
+      "net_mean_pct": -0.1517,
+      "net_pct_per_year_of_regime": -221.47
+     },
+     "momentum (24h sign)": {
+      "hit": 0.476,
+      "n": 2619,
+      "net_mean_pct": -0.2004,
+      "net_pct_per_year_of_regime": -291.98
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.486,
+      "n": 2625,
+      "net_mean_pct": -0.1923,
+      "net_pct_per_year_of_regime": -280.75
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "normal volatility": {
+     "hours": 3638,
+     "up_share": 0.475,
+     "always down": {
+      "hit": 0.525,
+      "n": 3638,
+      "net_mean_pct": -0.1486,
+      "net_pct_per_year_of_regime": -216.95
+     },
+     "momentum (24h sign)": {
+      "hit": 0.475,
+      "n": 3632,
+      "net_mean_pct": -0.1921,
+      "net_pct_per_year_of_regime": -279.96
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.496,
+      "n": 3638,
+      "net_mean_pct": -0.1668,
+      "net_pct_per_year_of_regime": -243.59
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    }
+   }
+  },
+  "seconds": 2.9
+ },
+ {
+  "asset": "Gold (PAXG perp)",
+  "H": 24,
+  "missing_bars": 0,
+  "validation": {
+   "logit": {
+    "C": 0.01,
+    "logloss": 0.69332,
+    "climatology_logloss": 0.68433,
+    "chosen_margin": null,
+    "val_net_at_margin": {
+     "trades_per_year": 75.3,
+     "mean_net_pct": -0.1593,
+     "total_net_pct_per_year": -11.99,
+     "win_rate": 0.467,
+     "sharpe": -0.82
+    },
+    "val_samples": 10920
+   },
+   "gbm": {
+    "C": 0,
+    "logloss": 0.70212,
+    "climatology_logloss": 0.68433,
+    "chosen_margin": null,
+    "val_net_at_margin": {
+     "trades_per_year": 171.3,
+     "mean_net_pct": -0.0503,
+     "total_net_pct_per_year": -8.61,
+     "win_rate": 0.429,
+     "sharpe": -0.47
+    },
+    "val_samples": 10920
+   }
+  },
+  "test": {
+   "test_hours": 6245,
+   "test_years": 0.713,
+   "test_up_share": 0.468,
+   "train_up_share": 0.534,
+   "shuffled-label control (logistic): hit rate / Brier skill": [
+    0.47,
+    0.00208
+   ],
+   "strategies": {
+    "always down": {
+     "hit_rate": 0.5324,
+     "coverage": 1.0,
+     "hit_ci95": [
+      48.85,
+      57.37
+     ],
+     "net": {
+      "trades_per_year": 365.0,
+      "mean_net_pct": -0.0554,
+      "total_net_pct_per_year": -20.22,
+      "win_rate": 0.437,
+      "sharpe": -0.87
+     },
+     "gross_mean_pct": 0.1246,
+     "net_mean_ci95_pct": [
+      -0.2006,
+      0.1128
+     ]
+    },
+    "always up": {
+     "hit_rate": 0.4676,
+     "coverage": 1.0,
+     "hit_ci95": [
+      43.06,
+      50.81
+     ],
+     "net": {
+      "trades_per_year": 365.0,
+      "mean_net_pct": -0.3046,
+      "total_net_pct_per_year": -111.18,
+      "win_rate": 0.348,
+      "sharpe": -4.77
+     },
+     "gross_mean_pct": -0.1246,
+     "net_mean_ci95_pct": [
+      -0.4757,
+      -0.1594
+     ]
+    },
+    "momentum (24h sign)": {
+     "hit_rate": 0.4696,
+     "coverage": 0.998,
+     "hit_ci95": [
+      43.76,
+      50.26
+     ],
+     "net": {
+      "trades_per_year": 364.3,
+      "mean_net_pct": -0.2028,
+      "total_net_pct_per_year": -73.86,
+      "win_rate": 0.36,
+      "sharpe": -3.15
+     },
+     "gross_mean_pct": -0.0228,
+     "net_mean_ci95_pct": [
+      -0.2902,
+      -0.0509
+     ]
+    },
+    "reversal (24h sign)": {
+     "hit_rate": 0.5304,
+     "coverage": 0.998,
+     "hit_ci95": [
+      49.84,
+      56.19
+     ],
+     "net": {
+      "trades_per_year": 364.3,
+      "mean_net_pct": -0.1572,
+      "total_net_pct_per_year": -57.28,
+      "win_rate": 0.426,
+      "sharpe": -2.44
+     },
+     "gross_mean_pct": 0.0228,
+     "net_mean_ci95_pct": [
+      -0.3116,
+      -0.0708
+     ]
+    },
+    "trend (price vs 7d avg)": {
+     "hit_rate": 0.4825,
+     "coverage": 1.0,
+     "hit_ci95": [
+      44.48,
+      52.71
+     ],
+     "net": {
+      "trades_per_year": 365.0,
+      "mean_net_pct": -0.1504,
+      "total_net_pct_per_year": -54.89,
+      "win_rate": 0.37,
+      "sharpe": -2.34
+     },
+     "gross_mean_pct": 0.0296,
+     "net_mean_ci95_pct": [
+      -0.2724,
+      0.0458
+     ]
+    },
+    "coin flip": {
+     "hit_rate": 0.5041,
+     "coverage": 1.0,
+     "hit_ci95": [
+      49.22,
+      51.62
+     ],
+     "net": {
+      "trades_per_year": 365.0,
+      "mean_net_pct": -0.165,
+      "total_net_pct_per_year": -60.22,
+      "win_rate": 0.394,
+      "sharpe": -2.57
+     },
+     "gross_mean_pct": 0.015,
+     "net_mean_ci95_pct": [
+      -0.3305,
+      -0.0349
+     ]
+    },
+    "logistic (margin None)": {
+     "hit_rate": null,
+     "coverage": 0.0,
+     "brier": 0.25311,
+     "brier_skill_vs_climatology": 0.00079,
+     "logloss": 0.69939,
+     "logloss_climatology": 0.69978,
+     "calibration": {
+      "slope": -0.192,
+      "intercept": -0.11,
+      "reliability(bin,n,actual up share)": [
+       [
+        "0.00-0.45",
+        45,
+        0.511
+       ],
+       [
+        "0.45-0.48",
+        145,
+        0.545
+       ],
+       [
+        "0.48-0.50",
+        433,
+        0.506
+       ],
+       [
+        "0.50-0.52",
+        1627,
+        0.475
+       ],
+       [
+        "0.52-0.55",
+        3252,
+        0.445
+       ],
+       [
+        "0.55-1.00",
+        743,
+        0.509
+       ]
+      ]
+     },
+     "net": {
+      "trades_per_year": 0,
+      "mean_net_pct": null,
+      "total_net_pct_per_year": 0.0
+     },
+     "gross_mean_pct": null
+    },
+    "gradient boosting (margin None)": {
+     "hit_rate": null,
+     "coverage": 0.0,
+     "brier": 0.25738,
+     "brier_skill_vs_climatology": -0.01606,
+     "logloss": 0.70842,
+     "logloss_climatology": 0.69978,
+     "calibration": {
+      "slope": -0.278,
+      "intercept": -0.116,
+      "reliability(bin,n,actual up share)": [
+       [
+        "0.00-0.45",
+        1072,
+        0.46
+       ],
+       [
+        "0.45-0.48",
+        673,
+        0.464
+       ],
+       [
+        "0.48-0.50",
+        732,
+        0.541
+       ],
+       [
+        "0.50-0.52",
+        699,
+        0.479
+       ],
+       [
+        "0.52-0.55",
+        1288,
+        0.443
+       ],
+       [
+        "0.55-1.00",
+        1781,
+        0.456
+       ]
+      ]
+     },
+     "net": {
+      "trades_per_year": 0,
+      "mean_net_pct": null,
+      "total_net_pct_per_year": 0.0
+     },
+     "gross_mean_pct": null
+    }
+   },
+   "regimes": {
+    "bearish (30d < -10%)": {
+     "hours": 617,
+     "up_share": 0.611,
+     "always down": {
+      "hit": 0.389,
+      "n": 617,
+      "net_mean_pct": -0.389,
+      "net_pct_per_year_of_regime": -142.0
+     },
+     "momentum (24h sign)": {
+      "hit": 0.554,
+      "n": 617,
+      "net_mean_pct": 0.039,
+      "net_pct_per_year_of_regime": 14.23
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.386,
+      "n": 617,
+      "net_mean_pct": -0.3526,
+      "net_pct_per_year_of_regime": -128.71
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "sideways": {
+     "hours": 5408,
+     "up_share": 0.451,
+     "always down": {
+      "hit": 0.549,
+      "n": 5408,
+      "net_mean_pct": -0.0218,
+      "net_pct_per_year_of_regime": -7.96
+     },
+     "momentum (24h sign)": {
+      "hit": 0.457,
+      "n": 5396,
+      "net_mean_pct": -0.2336,
+      "net_pct_per_year_of_regime": -85.07
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.488,
+      "n": 5408,
+      "net_mean_pct": -0.1455,
+      "net_pct_per_year_of_regime": -53.1
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "high volatility": {
+     "hours": 2623,
+     "up_share": 0.471,
+     "always down": {
+      "hit": 0.529,
+      "n": 2623,
+      "net_mean_pct": -0.0477,
+      "net_pct_per_year_of_regime": -17.42
+     },
+     "momentum (24h sign)": {
+      "hit": 0.485,
+      "n": 2617,
+      "net_mean_pct": -0.162,
+      "net_pct_per_year_of_regime": -59.01
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.431,
+      "n": 2623,
+      "net_mean_pct": -0.2031,
+      "net_pct_per_year_of_regime": -74.11
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    },
+    "normal volatility": {
+     "hours": 3622,
+     "up_share": 0.465,
+     "always down": {
+      "hit": 0.535,
+      "n": 3622,
+      "net_mean_pct": -0.061,
+      "net_pct_per_year_of_regime": -22.25
+     },
+     "momentum (24h sign)": {
+      "hit": 0.459,
+      "n": 3616,
+      "net_mean_pct": -0.2322,
+      "net_pct_per_year_of_regime": -84.62
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.52,
+      "n": 3622,
+      "net_mean_pct": -0.1122,
+      "net_pct_per_year_of_regime": -40.96
+     },
+     "logistic (margin None)": {
+      "hit": null,
+      "n": 0
+     },
+     "gradient boosting (margin None)": {
+      "hit": null,
+      "n": 0
+     }
+    }
+   }
+  },
+  "seconds": 2.9
+ },
+ {
+  "asset": "Gold (PAXG perp)",
+  "H": 48,
+  "missing_bars": 0,
+  "validation": {
+   "logit": {
+    "C": 0.01,
+    "logloss": 0.68405,
+    "climatology_logloss": 0.67563,
+    "chosen_margin": 0.01,
+    "val_net_at_margin": {
+     "trades_per_year": 167.0,
+     "mean_net_pct": 0.0803,
+     "total_net_pct_per_year": 13.4,
+     "win_rate": 0.516,
+     "sharpe": 0.56
+    },
+    "val_samples": 10920
+   },
+   "gbm": {
+    "C": 0,
+    "logloss": 0.69669,
+    "climatology_logloss": 0.67563,
+    "chosen_margin": 0.05,
+    "val_net_at_margin": {
+     "trades_per_year": 121.9,
+     "mean_net_pct": 0.0592,
+     "total_net_pct_per_year": 7.22,
+     "win_rate": 0.504,
+     "sharpe": 0.35
+    },
+    "val_samples": 10920
+   }
+  },
+  "test": {
+   "test_hours": 6221,
+   "test_years": 0.71,
+   "test_up_share": 0.437,
+   "train_up_share": 0.566,
+   "shuffled-label control (logistic): hit rate / Brier skill": [
+    0.4369,
+    0.00653
+   ],
+   "strategies": {
+    "always down": {
+     "hit_rate": 0.5631,
+     "coverage": 1.0,
+     "hit_ci95": [
+      50.18,
+      61.39
+     ],
+     "net": {
+      "trades_per_year": 182.5,
+      "mean_net_pct": 0.067,
+      "total_net_pct_per_year": 12.22,
+      "win_rate": 0.517,
+      "sharpe": 0.53
+     },
+     "gross_mean_pct": 0.247,
+     "net_mean_ci95_pct": [
+      -0.182,
+      0.3265
+     ]
+    },
+    "always up": {
+     "hit_rate": 0.4369,
+     "coverage": 1.0,
+     "hit_ci95": [
+      38.44,
+      49.19
+     ],
+     "net": {
+      "trades_per_year": 182.5,
+      "mean_net_pct": -0.427,
+      "total_net_pct_per_year": -77.92,
+      "win_rate": 0.359,
+      "sharpe": -3.38
+     },
+     "gross_mean_pct": -0.247,
+     "net_mean_ci95_pct": [
+      -0.6698,
+      -0.1813
+     ]
+    },
+    "momentum (24h sign)": {
+     "hit_rate": 0.4687,
+     "coverage": 0.998,
+     "hit_ci95": [
+      43.3,
+      50.58
+     ],
+     "net": {
+      "trades_per_year": 182.1,
+      "mean_net_pct": -0.2006,
+      "total_net_pct_per_year": -36.54,
+      "win_rate": 0.408,
+      "sharpe": -1.57
+     },
+     "gross_mean_pct": -0.0206,
+     "net_mean_ci95_pct": [
+      -0.3186,
+      0.1128
+     ]
+    },
+    "reversal (24h sign)": {
+     "hit_rate": 0.5313,
+     "coverage": 0.998,
+     "hit_ci95": [
+      49.51,
+      57.02
+     ],
+     "net": {
+      "trades_per_year": 182.1,
+      "mean_net_pct": -0.1594,
+      "total_net_pct_per_year": -29.03,
+      "win_rate": 0.468,
+      "sharpe": -1.25
+     },
+     "gross_mean_pct": 0.0206,
+     "net_mean_ci95_pct": [
+      -0.4809,
+      -0.034
+     ]
+    },
+    "trend (price vs 7d avg)": {
+     "hit_rate": 0.4846,
+     "coverage": 1.0,
+     "hit_ci95": [
+      43.27,
+      54.27
+     ],
+     "net": {
+      "trades_per_year": 182.5,
+      "mean_net_pct": -0.121,
+      "total_net_pct_per_year": -22.08,
+      "win_rate": 0.424,
+      "sharpe": -0.95
+     },
+     "gross_mean_pct": 0.059,
+     "net_mean_ci95_pct": [
+      -0.2565,
+      0.2634
+     ]
+    },
+    "coin flip": {
+     "hit_rate": 0.5063,
+     "coverage": 1.0,
+     "hit_ci95": [
+      49.15,
+      51.94
+     ],
+     "net": {
+      "trades_per_year": 182.5,
+      "mean_net_pct": -0.1655,
+      "total_net_pct_per_year": -30.21,
+      "win_rate": 0.443,
+      "sharpe": -1.3
+     },
+     "gross_mean_pct": 0.0145,
+     "net_mean_ci95_pct": [
+      -0.3778,
+      0.113
+     ]
+    },
+    "logistic (margin 0.01)": {
+     "hit_rate": 0.426,
+     "coverage": 0.952,
+     "hit_ci95": [
+      36.68,
+      48.62
+     ],
+     "brier": 0.26148,
+     "brier_skill_vs_climatology": 0.00426,
+     "logloss": 0.71627,
+     "logloss_climatology": 0.71851,
+     "calibration": {
+      "slope": -1.701,
+      "intercept": 0.08,
+      "reliability(bin,n,actual up share)": [
+       [
+        "0.45-0.48",
+        73,
+        0.507
+       ],
+       [
+        "0.48-0.50",
+        188,
+        0.633
+       ],
+       [
+        "0.50-0.52",
+        475,
+        0.552
+       ],
+       [
+        "0.52-0.55",
+        2286,
+        0.438
+       ],
+       [
+        "0.55-1.00",
+        3188,
+        0.406
+       ]
+      ]
+     },
+     "net": {
+      "trades_per_year": 173.8,
+      "mean_net_pct": -0.4514,
+      "total_net_pct_per_year": -78.44,
+      "win_rate": 0.349,
+      "sharpe": -3.51
+     },
+     "gross_mean_pct": -0.2714,
+     "net_mean_ci95_pct": [
+      -0.7169,
+      -0.2081
+     ]
+    },
+    "gradient boosting (margin 0.05)": {
+     "hit_rate": 0.4622,
+     "coverage": 0.577,
+     "hit_ci95": [
+      40.2,
+      52.68
+     ],
+     "brier": 0.26274,
+     "brier_skill_vs_climatology": -0.00055,
+     "logloss": 0.71971,
+     "logloss_climatology": 0.71851,
+     "calibration": {
+      "slope": -0.215,
+      "intercept": -0.226,
+      "reliability(bin,n,actual up share)": [
+       [
+        "0.00-0.45",
+        857,
+        0.435
+       ],
+       [
+        "0.45-0.48",
+        556,
+        0.417
+       ],
+       [
+        "0.48-0.50",
+        441,
+        0.426
+       ],
+       [
+        "0.50-0.52",
+        516,
+        0.483
+       ],
+       [
+        "0.52-0.55",
+        1119,
+        0.448
+       ],
+       [
+        "0.55-1.00",
+        2732,
+        0.43
+       ]
+      ]
+     },
+     "net": {
+      "trades_per_year": 105.3,
+      "mean_net_pct": -0.2115,
+      "total_net_pct_per_year": -22.27,
+      "win_rate": 0.399,
+      "sharpe": -1.3
+     },
+     "gross_mean_pct": -0.0315,
+     "net_mean_ci95_pct": [
+      -0.7318,
+      0.0032
+     ]
+    }
+   },
+   "regimes": {
+    "bearish (30d < -10%)": {
+     "hours": 617,
+     "up_share": 0.673,
+     "always down": {
+      "hit": 0.327,
+      "n": 617,
+      "net_mean_pct": -0.8707,
+      "net_pct_per_year_of_regime": -158.89
+     },
+     "momentum (24h sign)": {
+      "hit": 0.522,
+      "n": 617,
+      "net_mean_pct": -0.0866,
+      "net_pct_per_year_of_regime": -15.8
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.331,
+      "n": 617,
+      "net_mean_pct": -0.7276,
+      "net_pct_per_year_of_regime": -132.78
+     },
+     "logistic (margin 0.01)": {
+      "hit": 0.62,
+      "n": 547,
+      "net_mean_pct": 0.4053,
+      "net_pct_per_year_of_regime": 65.58
+     },
+     "gradient boosting (margin 0.05)": {
+      "hit": 0.534,
+      "n": 365,
+      "net_mean_pct": 0.0088,
+      "net_pct_per_year_of_regime": 0.95
+     }
+    },
+    "sideways": {
+     "hours": 5384,
+     "up_share": 0.41,
+     "always down": {
+      "hit": 0.59,
+      "n": 5384,
+      "net_mean_pct": 0.1662,
+      "net_pct_per_year_of_regime": 30.33
+     },
+     "momentum (24h sign)": {
+      "hit": 0.455,
+      "n": 5372,
+      "net_mean_pct": -0.2337,
+      "net_pct_per_year_of_regime": -42.55
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.495,
+      "n": 5384,
+      "net_mean_pct": -0.0765,
+      "net_pct_per_year_of_regime": -13.97
+     },
+     "logistic (margin 0.01)": {
+      "hit": 0.408,
+      "n": 5174,
+      "net_mean_pct": -0.5247,
+      "net_pct_per_year_of_regime": -92.03
+     },
+     "gradient boosting (margin 0.05)": {
+      "hit": 0.461,
+      "n": 3112,
+      "net_mean_pct": -0.2333,
+      "net_pct_per_year_of_regime": -24.61
+     }
+    },
+    "high volatility": {
+     "hours": 2599,
+     "up_share": 0.435,
+     "always down": {
+      "hit": 0.565,
+      "n": 2599,
+      "net_mean_pct": 0.0897,
+      "net_pct_per_year_of_regime": 16.38
+     },
+     "momentum (24h sign)": {
+      "hit": 0.485,
+      "n": 2593,
+      "net_mean_pct": -0.1877,
+      "net_pct_per_year_of_regime": -34.17
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.446,
+      "n": 2599,
+      "net_mean_pct": -0.1588,
+      "net_pct_per_year_of_regime": -28.97
+     },
+     "logistic (margin 0.01)": {
+      "hit": 0.424,
+      "n": 2399,
+      "net_mean_pct": -0.4445,
+      "net_pct_per_year_of_regime": -74.88
+     },
+     "gradient boosting (margin 0.05)": {
+      "hit": 0.502,
+      "n": 1452,
+      "net_mean_pct": -0.0953,
+      "net_pct_per_year_of_regime": -9.72
+     }
+    },
+    "normal volatility": {
+     "hours": 3622,
+     "up_share": 0.438,
+     "always down": {
+      "hit": 0.562,
+      "n": 3622,
+      "net_mean_pct": 0.0506,
+      "net_pct_per_year_of_regime": 9.24
+     },
+     "momentum (24h sign)": {
+      "hit": 0.457,
+      "n": 3616,
+      "net_mean_pct": -0.2099,
+      "net_pct_per_year_of_regime": -38.25
+     },
+     "trend (price vs 7d avg)": {
+      "hit": 0.512,
+      "n": 3622,
+      "net_mean_pct": -0.0938,
+      "net_pct_per_year_of_regime": -17.13
+     },
+     "logistic (margin 0.01)": {
+      "hit": 0.427,
+      "n": 3524,
+      "net_mean_pct": -0.4561,
+      "net_pct_per_year_of_regime": -80.99
+     },
+     "gradient boosting (margin 0.05)": {
+      "hit": 0.435,
+      "n": 2137,
+      "net_mean_pct": -0.2904,
+      "net_pct_per_year_of_regime": -31.27
+     }
+    }
+   }
+  },
+  "seconds": 3.4
+ }
+]
