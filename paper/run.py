@@ -9,7 +9,7 @@ import json
 import sys
 import traceback
 
-from . import dashboard, equity_log, signals as sigmod, store
+from . import challengers, dashboard, equity_log, signals as sigmod, store
 from .engine import Engine
 from .util import DOCS_DIR, ROOT, STATE_DIR, ConfigError, iso, require_mode, parse_time, read_json, utcnow, write_json_atomic
 
@@ -113,6 +113,10 @@ def main(argv=None):
         state = res["state"]
         try:
             equity_log.append(state, p["docs"])        # one chart point per run; a chart must never stop a cycle
+        except Exception:
+            pass
+        try:
+            challengers.run(p["ledger"], p["docs"], KrakenFutures())     # read-only side experiment; must never stop a cycle
         except Exception:
             pass
         meta = p["meta"]
