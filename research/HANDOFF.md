@@ -126,3 +126,4 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - Adoption: a proposal must beat the active model on forecasts made after its checkpoint (paired episode bootstrap, lower bound > 0, >=60 forecasts/30 episodes) AND be listed in `approved` in paper/unified_model.json (auto_adopt false).
 - Install page (8 files, supersedes the gates page): https://claude.ai/artifact/G37UArz6ppFrmW5USi4UjQ. Not installed yet.
 - Remaining: user installs; verify first runs; weekly task reports U vs A-D and controls; first proposal ~28 days after U inception.
+- 18 Dec 14:10 UTC: user installed all 8 files (verified identical). U inception 2026-12-18T14:13:25Z; first trade short Bitcoin at 14:13 (expected +0.065%). Fix commits 665e12272 (entry_fee in docs) and 00b0591d8 (Leading badge = benchmarks only) await install via the same page (now a 2-file fix page).
