@@ -120,3 +120,9 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - Install page (3 files, not installed yet): https://claude.ai/artifact/FWcSuUb6qUiVonHgV34q9R. Tests: paper 79/79, supervisor 27/27, telegram 28/28.
 - History (in-sample): fresh +0.32% vs +0.03%; fresh+above_noise +1.33% (n=14, Holm 0.27); relevance gate does not help; MINT's ex-ante EV does not rank outcomes. Weights: only sources (+) and gold (-, drift) have evidence; walk-forward p=0.33 (no advantage).
 - The weekly task prompt now includes the gate study and, from about 2027-01-18, the monthly fit.
+
+## Update 18 Dec 2026 (Unified strategy U: primary development focus)
+- Commit cbd5bafd5 on `chal` (unpushed): paper/unified.py (portfolio U, own $10,000 account, live Kraken data, engine-identical costs and risk limits), paper/unified_learn.py (pure-Python ridge, episode bootstrap, zero weight without evidence, 28-day checkpoints, validation on unseen data only), paper/unified_model.json (v1-initial: done_fraction -0.020, sources +0.048, gold -0.082, intercept 0; in-sample), paper/tests/test_unified.py (9 tests), run.py hook, docs/paper/index.html (U card + line + stories + learning analytics + clickable markers). Paper tests 88/88.
+- Adoption: a proposal must beat the active model on forecasts made after its checkpoint (paired episode bootstrap, lower bound > 0, >=60 forecasts/30 episodes) AND be listed in `approved` in paper/unified_model.json (auto_adopt false).
+- Install page (8 files, supersedes the gates page): https://claude.ai/artifact/G37UArz6ppFrmW5USi4UjQ. Not installed yet.
+- Remaining: user installs; verify first runs; weekly task reports U vs A-D and controls; first proposal ~28 days after U inception.
