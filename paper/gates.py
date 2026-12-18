@@ -373,11 +373,17 @@ def run(events_path, docs_dir, journal_dir, ledger_dir, venue, calendar_path, no
     rows = list(J["items"].values())
     fresh = [r for r in rows if parse_time(r["made"]) >= inc]
     hist = [r for r in rows if parse_time(r["made"]) < inc]
+    try:
+        prev = json.load(open(out_path, encoding="utf-8"))
+    except (OSError, ValueError):
+        prev = {}
+    same_hist = (prev.get("history") or {}).get("all", {}).get("n") == len(hist) and prev.get("rules") == J["rules"]
     res = {"generated": iso(now), "inception": J["inception"], "rules": J["rules"], "rules_version": J["rules_version"],
            "cost_pct": ROUND_TRIP_COST_PCT, "note": "Read-only study. Every MINT forecast gets the same hypothetical trade; gates only label it. "
-           "Nothing here changes a live rule.", "fresh": evaluate(fresh), "history": evaluate(hist)}
+           "Nothing here changes a live rule.", "fresh": evaluate(fresh),
+           "history": {"all": prev["history"]["all"], "sets": prev["history"]["sets"]} if same_hist and hist else evaluate(hist)}
     for key, isf in (("fresh", True), ("history", False)):
-        for s in res[key]["sets"]:
+        for s in res[key]["sets"]:                                    # (history sets are reused once history stops growing)
             s["status"] = _status(s, isf)
         sub = fresh if isf else hist
         res[key]["single_gate_counts"] = {g: {"pass": sum(r["gates"][g] for r in sub), "fail": sum(not r["gates"][g] for r in sub)} for g in GATES}
