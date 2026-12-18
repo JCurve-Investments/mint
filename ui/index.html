@@ -30,6 +30,9 @@ button{cursor:pointer}
 .nav button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--soft);transition:background .2s,color .2s}
 .nav button:hover{background:#EFEBE3;color:var(--ink)}
 .nav button.on{background:var(--ink);color:#fff}
+.nav a.navlink{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--soft);transition:background .2s,color .2s}
+.nav a.navlink:hover{background:#EFEBE3;color:var(--ink)}
+.nav a.navlink .new{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:var(--gold);color:var(--ink)}
 .nav .sm{display:none}
 .topright{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);flex-wrap:wrap}
 .cta{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:600;font-size:14px;border:0;transition:transform .2s,box-shadow .2s}
@@ -213,7 +216,7 @@ footer.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;f
   .asset{padding:20px}
   .nav{position:fixed;left:16px;right:16px;bottom:16px;justify-content:space-around;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 10px 30px -14px rgba(23,25,28,.3);z-index:30;flex-wrap:nowrap}
   .nav button{padding:10px 12px;font-size:13px;white-space:nowrap}
-  .nav .lg{display:none}.nav .sm{display:inline}
+  .nav .lg{display:none}.nav .sm{display:inline}.nav a.navlink .new{display:none}
   .topright .upd{display:none}
   body{padding-bottom:84px}
   .lenses{grid-template-columns:minmax(0,1fr)}
@@ -324,7 +327,8 @@ function renderTop(){
   const tabs = [["today","Today"],["events","Events"],["record","Track record","Record"],["how","How it works","How"]];
   if (!STATIC) tabs.push(["settings","Settings"]);
   const cur = UI.tab === "asset" ? "today" : UI.tab;
-  document.getElementById("nav").innerHTML = tabs.map(([k,l,sh]) => `<button class="${cur===k?"on":""}" onclick="go('${k}')" ${cur===k?'aria-current="page"':""}>${sh ? `<span class="lg">${l}</span><span class="sm">${sh}</span>` : l}</button>`).join("");
+  document.getElementById("nav").innerHTML = tabs.map(([k,l,sh]) => `<button class="${cur===k?"on":""}" onclick="go('${k}')" ${cur===k?'aria-current="page"':""}>${sh ? `<span class="lg">${l}</span><span class="sm">${sh}</span>` : l}</button>`).join("")
+    + (STATIC ? `<a class="navlink" href="paper/"><span class="lg">Paper trading</span><span class="sm">Paper</span> <span class="new">New</span></a>` : "");   // simulated trading page, public site only
   const t = S.telegram || {};
   const link = t.channel_link || ((t.channel||"").startsWith("@") ? "https://t.me/" + t.channel.slice(1) : t.username ? "https://t.me/" + t.username : "");
   const join = link ? `<a class="cta" href="${esc(link)}" target="_blank" rel="noopener">Get alerts</a>` : "";
