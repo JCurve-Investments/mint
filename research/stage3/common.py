@@ -1,5 +1,5 @@
 """Stage 3 shared helpers: price access, cost model, split, risk-adjusted metrics. READ-ONLY research (paper/backtest only)."""
-import numpy as np, calendar
+import numpy as np, calendar, os
 from datetime import datetime, timezone, timedelta
 D = "/tmp/claude-0/s/829126457879/scratchpad/stage3/"
 COST = 0.0018            # round trip: taker 0.05%x2 + slippage 3bp x2 + half-spread 1bp x2 (same as the paper engine)
@@ -9,10 +9,13 @@ _z = np.load(D + "m1.npz"); T0 = int(_z["t0"])
 def _ffill(c, lim=5):
     c = c.copy(); idx = np.where(~np.isnan(c), np.arange(len(c)), 0); np.maximum.accumulate(idx, out=idx)
     gap = np.arange(len(c)) - idx; f = c[idx]; f[gap > lim] = np.nan; return f
-PX = {s: _ffill(_z[s][3]) for s in ("PF_XBTUSD", "PF_PAXGUSD")}       # close of minute i, short gaps filled
-import os
+_raw = {s: _z[s][3] for s in ("PF_XBTUSD", "PF_PAXGUSD")}
 if os.path.exists(D + "m1_spot.npz"):   # gold: Kraken's 1-minute SPOT INDEX (the perp's own trade candles are 92% flat = stale)
-    PX["PF_PAXGUSD"] = _ffill(np.load(D + "m1_spot.npz")["PF_PAXGUSD"][3])
+    _raw["PF_PAXGUSD"] = np.load(D + "m1_spot.npz")["PF_PAXGUSD"][3][:len(_raw["PF_XBTUSD"])]
+if os.environ.get("MINT_LONG") == "1":  # opt-in (stage 5): prepend 2022-2023 so stages 3-4 stay reproducible
+    _o = np.load(D + "m1_2022.npz"); _os = np.load(D + "m1_spot_2022.npz"); T0 = int(_o["t0"])
+    _raw = {"PF_XBTUSD": np.r_[_o["PF_XBTUSD"][3], _raw["PF_XBTUSD"]], "PF_PAXGUSD": np.r_[_os["PF_PAXGUSD"][3], _raw["PF_PAXGUSD"]]}
+PX = {s: _ffill(v) for s, v in _raw.items()}       # close of minute i, short gaps filled
 ASSET = {"Bitcoin": "PF_XBTUSD", "Gold": "PF_PAXGUSD"}
 N = len(PX["PF_XBTUSD"])
 def idx(dt):   # minute index whose CLOSE is the last price known at time dt
