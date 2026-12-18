@@ -35,7 +35,7 @@ Branch `chal` (base origin/main 00e717f93):
 - f95339b10 research/stage1 (fetch.py, backtest.py, gold_daily.py, results JSON, REPORT.md)
 - b6fae3dfc research/stage2 (fetch1m.py, event_study.py, directional.py, REPORT.md)
 Branch `dash-v3`: 3 old commits (homepage nav link, 53-test test_paper.py, full equity.json); dashboard itself already live.
-Patches: scratchpad/chal.patch.txt, scratchpad/dash-v3.patch.txt (also saved in the backup artifact, see below).
+Patches: scratchpad/chal.patch.txt, scratchpad/dash-v3.patch.txt. Durable private backup artifact (HANDOFF + both patches): https://claude.ai/artifact/1dRJgSGeE36PpFcSNkcYcD (slug 0515c10c-c9fb-4e21-85e4-9a7c83596a5e).
 Install page artifact (challengers + tracker, 5 files incl. full run.py): https://claude.ai/artifact/3a8TbK1AooxuUMpJTst6vq
 (slug 14d26b0d-c0a4-4fc1-be9a-40993b5774fe). User has NOT yet confirmed install / PR link. Don't merge before I check CI.
 Tests at last run: paper 67/67 (47 old + 14 challengers + 6 tracker), MINT 27/27 + 28/28.
@@ -62,12 +62,20 @@ Tests at last run: paper 67/67 (47 old + 14 challengers + 6 tracker), MINT 27/27
    market+news BSS +0.024 (n=103, not significant). Abstention filter chosen on train failed on test.
    Limits: RSS timestamps unverifiable (no pre-publication rise), no consensus data, GDELT connection resets, 5.5 weeks, one regime.
 
+8. Stage 3 (research/stage3, commit f7509977c on chal): Kraken 1m 2024-01..2026-12 (gold = PAXG spot index; perp trades 92% flat).
+   Train 2024-01..2025-06 / val 2025-07..2026-03 / test 2026-04... ALL THREE REJECTED. Speed-first: every direction source negative at
+   every latency incl. L=0 (AI L=0 60m: -18 train / -21 test bp; ~-3bp gross); oracle 42bp/60m -> moves exist, direction doesn't.
+   Surprise (08:30 ET market-implied, 216 cfgs): train+val pick BTC k5 top10% rev 240m -> TEST -41bp [-127,+46] n16, -23bp gross;
+   placebo 62% as good; 08:30 moves 1.5-2.2x larger; FOMC oracle clears cost 75%. Reaction (144 cfgs): 0 pass train+val; sign flips
+   (24/72 persist); news-conditioned shocks no better. Conclusion: magnitude predictable, direction not -> next proposal:
+   volatility-managed / event-risk de-risking vs buy-and-hold (not started; needs user go-ahead).
+
 ## Environment
 Default env allowed hosts: futures.kraken.com, api.gdeltproject.org (resets), query1.finance.yahoo.com (works).
 pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage1/data.pkl, stage2/min.pkl (re-fetchable).
 
 ## Remaining tasks
-- Await user: Stage 3 decision (proposed: speed-first scheduled releases with exact times + consensus source -> user must provide
+- DONE Stage 3 (see 8). Await user: Stage 4 decision (vol-managed risk) or consensus-data source. Old note: Stage 3 decision (proposed: speed-first scheduled releases with exact times + consensus source -> user must provide
   a consensus data source; still must clear 56-60% break-even), or pause.
 - Await user: install challengers + tracker via artifact, send PR link -> verify CI before merge.
 - Weekly scheduled check (Mon 10:17 IST).
