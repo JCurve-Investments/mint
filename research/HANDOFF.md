@@ -91,7 +91,8 @@ Tests at last run: paper 67/67 (47 old + 14 challengers + 6 tracker), MINT 27/27
    proposed, NOT made (need approval).
 13. Install page v2 (artifact 14d26b0d..., https://claude.ai/artifact/3a8TbK1AooxuUMpJTst6vq): 7 files (challengers, tracker,
    3 test files, validate.py, run.py) - run.py/validate.py on main unchanged since base, so full replacements are safe.
-   User to install on branch 'challengers', open PR, send link; verify CI before merge.
+   INSTALLED by user directly on main 2026-12-18 (commits ebe686a9b..89ade839c). Live since run 07:27 UTC: challengers +
+   tracker inception 2026-12-18T07:27:19Z; reliability panel 07:37 UTC: 19 PASS, 0 FAIL. Engine/config/strategies unchanged.
 14. Weekly task renamed 'MINT weekly evaluation' with pre-registered decision rules (a) challenger passes -> practice portfolio,
    (b) >=100 fresh forecasts beat always-down p<0.05 -> resume directional research, (c) 8 weeks (to 2026-02-12) neither -> redesign.
    New strategy research PAUSED by user until weekly evaluations decide.
@@ -101,7 +102,7 @@ Default env allowed hosts: futures.kraken.com, api.gdeltproject.org (resets), qu
 pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage1/data.pkl, stage2/min.pkl (re-fetchable).
 
 ## Remaining tasks
-- Research paused (see 14). Await: user installs page v2 and sends PR link; optional approval for website display changes. Old note: Stage 3 decision (proposed: speed-first scheduled releases with exact times + consensus source -> user must provide
+- Research paused (see 14); install DONE. Await: weekly evaluations; optional approval for website display changes. Old note: Stage 3 decision (proposed: speed-first scheduled releases with exact times + consensus source -> user must provide
   a consensus data source; still must clear 56-60% break-even), or pause.
 - Await user: install challengers + tracker via artifact, send PR link -> verify CI before merge.
 - Weekly scheduled check (Mon 10:17 IST).
