@@ -9,9 +9,9 @@ import json
 import sys
 import traceback
 
-from . import challengers, dashboard, equity_log, signals as sigmod, store
+from . import challengers, dashboard, equity_log, forecast_quality, signals as sigmod, store
 from .engine import Engine
-from .util import DOCS_DIR, ROOT, STATE_DIR, ConfigError, iso, require_mode, parse_time, read_json, utcnow, write_json_atomic
+from .util import DOCS_DIR, REPO, ROOT, STATE_DIR, ConfigError, iso, require_mode, parse_time, read_json, utcnow, write_json_atomic
 
 DASHBOARD_EVERY_MIN = 30
 from .venue import KrakenFutures
@@ -119,6 +119,10 @@ def main(argv=None):
             challengers.run(p["ledger"], p["docs"], KrakenFutures())     # read-only side experiment; must never stop a cycle
         except Exception:
             pass
+        try:
+            forecast_quality.run(REPO / "data" / "seen_events.json", p["docs"], p["ledger"].parent / "challengers")
+        except Exception:
+            pass                                                          # read-only report; must never stop a cycle
         meta = p["meta"]
         last = (read_json(meta) or {}).get("written")
         due = not last or (utcnow() - parse_time(last)).total_seconds() >= DASHBOARD_EVERY_MIN * 60
