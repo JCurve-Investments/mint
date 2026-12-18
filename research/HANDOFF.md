@@ -1,0 +1,74 @@
+# MINT handoff (updated 2026-12-18 ~06:30 UTC)
+
+## Objective
+MINT (repo JCurve-Investments/mint, org repo) = news/forecast system for Bitcoin and gold. V1 paper-trading engine (paper/) simulates
+strategies on live Kraken Futures data (PF_XBTUSD, PF_PAXGUSD). User's ultimate goal: understand how real-world events move markets
+and reach SUSTAINABLE PROFITABILITY AFTER REALISTIC COSTS (not just accuracy). Paper trading / backtesting only.
+
+## Standing constraints (all still in force)
+- Never: real trading credentials, real orders, secrets in code/env, push to main, merge without user approval, official mode
+  (stays OFF until separate approval). User merges manually.
+- Frozen trial: no change to original strategies, engine rules, config, balances. Approved forward what-if trial (TRIAL_PLAN.md)
+  frozen: Idea 1 min confidence 65%, Idea 2 breakeven stop at half-way; cutoff 2026-12-18T04:17:30Z; pass = >=50 independent events,
+  97.5% bootstrap range > 0, positive in both halves, worst trade not worse.
+- Original MINT forecasting engine (predict.py, library.py, forecast.py, decision.py) must NOT be modified; improvements developed
+  and evaluated independently. Present evidence before each next stage.
+- Minimise context/tool output going forward.
+
+## Live system state
+- Validation run live since 2026-12-09T10:36:41Z, mode "validation", every 5 min (main.yml). 72h passed; still running. End-of-test
+  `python -m paper.validate --mode validation` NOT run (user undecided). Kill switch = repo variable PAPER_TRADING=off (not set).
+- Premium dashboard live via PR #3 (docs/paper/index.html + paper/equity_log.py + run.py hook + equity.json). URL unverified, best
+  guess https://jcurve-investments.github.io/mint/paper/?run=validation (check Settings > Pages).
+- Scheduled task trig_01Pm43XnX3ruLrvwnXNS4Azd "MINT trial weekly check", Mondays 10:17 IST (cron CRON_TZ=Asia/Kolkata 17 10 * * 1),
+  fires INTO THIS SESSION: run scratchpad/whatif/trial_report.py, report events toward 50 + health; no rule changes.
+  Extend it to also read docs/paper/validation/challengers.json and forecast_quality.json once installed.
+
+## Delivery constraint
+This session can clone/read but CANNOT push (git proxy 403: repo not in session's authorized set; add_repo "service unavailable").
+User's PC not reachable. Working delivery route: artifact copy-paste pages + GitHub web editor.
+
+## Unpushed work (local clone /home/user/work/mint)
+Branch `chal` (base origin/main 00e717f93):
+- a86088b60 challengers (paper/challengers.py, paper/tests/test_challengers.py, run.py hook)
+- 44551284c forecast-quality tracker (paper/forecast_quality.py, paper/tests/test_forecast_quality.py, run.py hook)
+- f95339b10 research/stage1 (fetch.py, backtest.py, gold_daily.py, results JSON, REPORT.md)
+- b6fae3dfc research/stage2 (fetch1m.py, event_study.py, directional.py, REPORT.md)
+Branch `dash-v3`: 3 old commits (homepage nav link, 53-test test_paper.py, full equity.json); dashboard itself already live.
+Patches: scratchpad/chal.patch.txt, scratchpad/dash-v3.patch.txt (also saved in the backup artifact, see below).
+Install page artifact (challengers + tracker, 5 files incl. full run.py): https://claude.ai/artifact/3a8TbK1AooxuUMpJTst6vq
+(slug 14d26b0d-c0a4-4fc1-be9a-40993b5774fe). User has NOT yet confirmed install / PR link. Don't merge before I check CI.
+Tests at last run: paper 67/67 (47 old + 14 challengers + 6 tracker), MINT 27/27 + 28/28.
+
+## Completed research and results
+1. Reliability checks (verified): "dashboard matches state" FAIL = data.json 30-min throttle staleness (exact match at same time).
+   "Market data accuracy" FAIL = MINT hourly reference staleness; vs Kraken 1m spot index median |dev| 0.025% BTC / 0.015% gold,
+   max 1.0% / 0.23%; mid vs mark max 0.11%. Validator fix (use 1m reference) proposed, not made.
+2. Results review (27 closed A-D trades to 12-18): all four negative; payoff asymmetry (avg win $39 vs loss $59), costs ~0.175% RT.
+3. What-if replay (in-sample): C65 +$439, BE +$414 vs baseline; fidelity 27/27.
+4. Challengers built: replay-based C65 / BE / C65BE + SAME control (fidelity 27/27, $0.16 total diff). Caveat: replay, not
+   independent portfolios; forecast audit shows probability not predictive, so C65 likely spurious.
+5. Forecast audit (309 live forecasts, MINT's own forecast-time HIT/MISS, 194 decisive): MINT 54% vs always-down 53%, chance 54%
+   (p=0.60); alerted only 48%. Components: rule 50%, library votes 53%, AI 53%. Bitcoin predicted up 2/94. Stated probability
+   non-monotonic. Hit rate decays 74%->55%->43% by fortnight. Markets don't move more after alerts than random times.
+   Root causes: down-biased keyword rules + self-reinforcing library (own events, d1 incl. pre-news), probability = library
+   agreement not calibration, late detection (25% >4.9h).
+6. Stage 1 (research/stage1): market-state walk-forward (train/val to 2026-03-31, untouched test after; costs 0.18% RT + funding):
+   no model beats climatology (Brier skill BTC -0.005, gold +0.001); baselines ~50%; break-even hit rate 56% BTC / 60% gold at 24h
+   (62-72% at 6h). 10y daily gold: model 53.2% vs always-up 53.7%. Shuffled-label control clean.
+7. Stage 2 (research/stage2): 370 events, 234 episodes, Kraken 1m. No abnormal movement around news overall (ratio ~1.0).
+   AI "high impact" = 1.38x in first hour after publication, but 0.81x after MINT detection -> opportunity gone. Median 13% of 24h
+   move done at detection. Direction vs always-down: 0 to +0.24% pre-Dec, -0.52 to 0 in Dec test (all CIs incl 0). Combined
+   market+news BSS +0.024 (n=103, not significant). Abstention filter chosen on train failed on test.
+   Limits: RSS timestamps unverifiable (no pre-publication rise), no consensus data, GDELT connection resets, 5.5 weeks, one regime.
+
+## Environment
+Default env allowed hosts: futures.kraken.com, api.gdeltproject.org (resets), query1.finance.yahoo.com (works).
+pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage1/data.pkl, stage2/min.pkl (re-fetchable).
+
+## Remaining tasks
+- Await user: Stage 3 decision (proposed: speed-first scheduled releases with exact times + consensus source -> user must provide
+  a consensus data source; still must clear 56-60% break-even), or pause.
+- Await user: install challengers + tracker via artifact, send PR link -> verify CI before merge.
+- Weekly scheduled check (Mon 10:17 IST).
+- Optional: validator fix (1m reference; compare dashboard against same-time snapshot); end-of-test validate run; homepage link + tests from dash-v3.
