@@ -70,12 +70,18 @@ Tests at last run: paper 67/67 (47 old + 14 challengers + 6 tracker), MINT 27/27
    (24/72 persist); news-conditioned shocks no better. Conclusion: magnitude predictable, direction not -> next proposal:
    volatility-managed / event-risk de-risking vs buy-and-hold (not started; needs user go-ahead).
 
+9. Stage 4 (research/stage4, commit 680133cde): vol targeting vs exposure-matched benchmarks on Kraken hourly + Yahoo daily
+   (BTC 2014+, gold 2000+). 5 cases passed val; 3 improved test, 2 meaningfully (D gold BH Sharpe .97 vs .82, DD 23 vs 28; H gold
+   TSMOM .54 vs .29); H gold BH worse. Event de-risking by trading costs 24-45%/yr -> rejected; zero-cost alternative = no new
+   entries 30 min before releases/FOMC. Consensus sources (unverified, hosts blocked): FMP $29-69/mo, EODHD ~$100, Kalshi/Polymarket free.
+   Recommended next: timeboxed genuine-surprise test (free Kalshi/Polymarket first; needs allowlist), low prior.
+
 ## Environment
 Default env allowed hosts: futures.kraken.com, api.gdeltproject.org (resets), query1.finance.yahoo.com (works).
 pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage1/data.pkl, stage2/min.pkl (re-fetchable).
 
 ## Remaining tasks
-- DONE Stage 3 (see 8). Await user: Stage 4 decision (vol-managed risk) or consensus-data source. Old note: Stage 3 decision (proposed: speed-first scheduled releases with exact times + consensus source -> user must provide
+- DONE Stages 3-4 (see 8-9). Await user: approve surprise test (allow Kalshi/Polymarket hosts or buy FMP month). Old note: Stage 3 decision (proposed: speed-first scheduled releases with exact times + consensus source -> user must provide
   a consensus data source; still must clear 56-60% break-even), or pause.
 - Await user: install challengers + tracker via artifact, send PR link -> verify CI before merge.
 - Weekly scheduled check (Mon 10:17 IST).
