@@ -356,7 +356,7 @@ class Unified:
                "fees": round(st["fees"], 2), "funding": round(st["funding"], 2), "slippage": round(st["slippage"], 2),
                "max_drawdown_pct": round(st["max_dd"] * 100, 3),
                "open_positions": [{**{k: p.get(k) for k in ("asset", "side", "qty", "entry_time", "entry_price", "stop", "target",
-                                                           "expiry", "event_id", "reason", "expected_net_pct", "model")},
+                                                           "expiry", "event_id", "reason", "expected_net_pct", "model", "entry_fee")},
                                    "unrealized": round(p["side"] * (mids.get(a, p["entry_mid"]) - p["entry_price"]) * p["qty"], 2)}
                                   for a, p in st["positions"].items()],
                "trades": trades[-300:], "decisions": decisions[-300:],
