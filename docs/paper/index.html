@@ -294,7 +294,7 @@ function buildPoints0(){
   const t0 = new Date(D.start).getTime(), t1 = new Date(D.last_run || D.generated).getTime(), row = (t, f) => { const p = {t}; ["A","B","C","D","G"].forEach(k => p[k] = f(k)); p.F_median = (((D.evaluation||{}).controls||{}).random_entry||{}).median ?? START_CASH; return p; };
   return [row(t0, () => START_CASH), row(t1, k => equity(k))];
 }
-const leader = () => { const e = STRATS.map(s => [s.id, equity(s.id)]).sort((a,b) => b[1] - a[1]); return e[0][1] - e[1][1] > 0.005 ? e[0][0] : null; };
+const leader = () => { const e = BSTRATS.map(s => [s.id, equity(s.id)]).sort((a,b) => b[1] - a[1]); return e[0][1] - e[1][1] > 0.005 ? e[0][0] : null; };
 const rankOrder = () => BSTRATS.map(s => s.id).sort((a,b) => equity(b) - equity(a) || a.localeCompare(b));
 
 // ---------------------------------------------------------------- plain-English helpers for the recorded decisions
@@ -413,7 +413,7 @@ function sparkUpdate(c, s){
 
 // ---------------------------------------------------------------- headline numbers above the chart
 function headline(){
-  const lead = leader(), id = S.sel || lead, st = id ? by(id) : null, t1 = PTS[PTS.length-1].t, t0 = Math.max(PTS[0].t, t1 - RANGES[S.range]);
+  const lead = leader(), id = S.sel || (UJ ? "U" : lead), st = id ? by(id) : null, t1 = PTS[PTS.length-1].t, t0 = Math.max(PTS[0].t, t1 - RANGES[S.range]);
   const at = (sid, t) => { let j = 0; while (j < PTS.length - 2 && PTS[j+1].t < t) j++; const a = PTS[j], b = PTS[Math.min(j+1, PTS.length-1)], k = b.t > a.t ? Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t))) : 0; return (a[sid] ?? START_CASH) + ((b[sid] ?? START_CASH) - (a[sid] ?? START_CASH)) * k; };
   const cur = id ? equity(id) : START_CASH, from = id ? at(id, t0) : START_CASH, d = cur - from, dp = from ? d / from * 100 : 0;
   return {st, label:S.sel ? st.name : lead ? "Leading · " + st.name : "All strategies · level", cur, d, dp, when:S.range === "ALL" ? "since the start" : S.range === "1D" ? "past 24 hours" : "past 7 days"};
@@ -687,7 +687,7 @@ function footUpdate(){
 function select(id){ S.sel = S.sel === id ? null : id; HOVER = null; cardsUpdate(); headlineUpdate(); controlsUpdate(); chartUpdate(true); }
 function bindShell(){
   $("#cards").addEventListener("click", e => { const c = e.target.closest(".card"); if (!c) return; select(c.dataset.id); if (matchMedia("(max-width:760px)").matches) $("#panel").scrollIntoView({behavior:"smooth", block:"start"}); });
-  $("#modes").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; S.sel = b.dataset.m === "single" ? (S.sel || leader() || "A") : null; HOVER = null; cardsUpdate(); headlineUpdate(); controlsUpdate(); chartUpdate(true); });
+  $("#modes").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; S.sel = b.dataset.m === "single" ? (S.sel || (UJ ? "U" : leader()) || "A") : null; HOVER = null; cardsUpdate(); headlineUpdate(); controlsUpdate(); chartUpdate(true); });
   $("#ranges").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; S.range = b.dataset.r; headlineUpdate(); controlsUpdate(); chartUpdate(true); });
   $("#units").addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (!b) return; S.unit = b.dataset.u; CH = null; controlsUpdate(); chartUpdate(false); });
   $("#mk").addEventListener("click", () => { S.markers = !S.markers; controlsUpdate(); chartUpdate(true); });
