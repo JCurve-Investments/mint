@@ -55,6 +55,7 @@ h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:62px;line-heig
 .cbars{display:grid;gap:7px;margin-top:12px}.cbar{display:grid;grid-template-columns:minmax(120px,1fr) 1.2fr 64px;gap:10px;align-items:center;font-size:13.5px;color:var(--soft)}
 .cbar .tr{position:relative;height:8px;border-radius:99px;background:var(--track)}.cbar .tr::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#CFCABD}
 .cbar .tr i{position:absolute;top:0;bottom:0;border-radius:99px}.cbar b{text-align:right;font-weight:600;color:var(--ink)}
+.fit table{min-width:0}.fit td:first-child,.fit th:first-child{white-space:normal;text-align:left}@media(max-width:560px){.fit th,.fit td{padding:10px 6px}}
 .ubadge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--track);color:var(--soft)}.ubadge.go{background:var(--upbg);color:var(--up)}.ubadge.no{background:var(--downbg);color:var(--down)}
 .card:active{transform:translateY(-1px) scale(.995)}
 .card.sel{border-color:transparent;box-shadow:0 0 0 1.5px var(--c),var(--shh)}
@@ -262,7 +263,7 @@ const ago = iso => { const s = (Date.now() - new Date(iso)) / 1000; if (!isFinit
 const clock = t => new Date(t).toLocaleTimeString(undefined, {hour:"numeric", minute:"2-digit"});
 const when = iso => { const d = new Date(iso); return isFinite(d) ? d.toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) : "–"; };
 
-let D = null, EQ = null, UJ = null, RUN = "official", PTS = [], first = true;
+let D = null, EQ = null, UJ = null, RV = null, RUN = "official", PTS = [], first = true;
 const S = {sel:null, range:"ALL", unit:"pct", markers:true, vis:new Set(["U","A","B","C","D"]), bench:new Set(), filter:"all", showAll:false, open:new Set()};
 let CH = null, tween = null, HOVER = null, lastSig = {};
 
@@ -275,7 +276,8 @@ async function load(){
   if (!data) { try { data = await getJSON("validation/data.json"); run = "validation"; } catch(e) { return null; } }
   try { eq = await getJSON(run === "validation" ? "validation/equity.json" : "equity.json"); } catch(e) { eq = null; }
   let u = null; try { u = await getJSON(run === "validation" ? "validation/unified.json" : "unified.json"); } catch(e) { u = null; }
-  return {data, eq, run, u};
+  let rv = null; try { rv = await getJSON(run === "validation" ? "validation/unified_review.json" : "unified_review.json"); } catch(e) { rv = null; }
+  return {data, eq, run, u, rv};
 }
 const uMetric = () => { const u = UJ || {}; return {equity: u.equity_now ?? START_CASH, closed_trades: u.closed_trades || 0, open_positions: (u.open_positions || []).length,
   return_pct: u.return_pct ?? 0, win_rate: u.closed_trades ? u.wins / u.closed_trades : null, max_drawdown_pct: u.max_drawdown_pct, fees: u.fees || 0, funding: u.funding || 0,
@@ -294,7 +296,7 @@ function buildPoints0(){
   const t0 = new Date(D.start).getTime(), t1 = new Date(D.last_run || D.generated).getTime(), row = (t, f) => { const p = {t}; ["A","B","C","D","G"].forEach(k => p[k] = f(k)); p.F_median = (((D.evaluation||{}).controls||{}).random_entry||{}).median ?? START_CASH; return p; };
   return [row(t0, () => START_CASH), row(t1, k => equity(k))];
 }
-const leader = () => { const e = STRATS.map(s => [s.id, equity(s.id)]).sort((a,b) => b[1] - a[1]); return e[0][1] - e[1][1] > 0.005 ? e[0][0] : null; };
+const leader = () => { const e = BSTRATS.map(s => [s.id, equity(s.id)]).sort((a,b) => b[1] - a[1]); return e[0][1] - e[1][1] > 0.005 ? e[0][0] : null; };
 const rankOrder = () => BSTRATS.map(s => s.id).sort((a,b) => equity(b) - equity(a) || a.localeCompare(b));
 
 // ---------------------------------------------------------------- plain-English helpers for the recorded decisions
@@ -413,7 +415,7 @@ function sparkUpdate(c, s){
 
 // ---------------------------------------------------------------- headline numbers above the chart
 function headline(){
-  const lead = leader(), id = S.sel || lead, st = id ? by(id) : null, t1 = PTS[PTS.length-1].t, t0 = Math.max(PTS[0].t, t1 - RANGES[S.range]);
+  const lead = leader(), id = S.sel || (UJ ? "U" : lead), st = id ? by(id) : null, t1 = PTS[PTS.length-1].t, t0 = Math.max(PTS[0].t, t1 - RANGES[S.range]);
   const at = (sid, t) => { let j = 0; while (j < PTS.length - 2 && PTS[j+1].t < t) j++; const a = PTS[j], b = PTS[Math.min(j+1, PTS.length-1)], k = b.t > a.t ? Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t))) : 0; return (a[sid] ?? START_CASH) + ((b[sid] ?? START_CASH) - (a[sid] ?? START_CASH)) * k; };
   const cur = id ? equity(id) : START_CASH, from = id ? at(id, t0) : START_CASH, d = cur - from, dp = from ? d / from * 100 : 0;
   return {st, label:S.sel ? st.name : lead ? "Leading · " + st.name : "All strategies · level", cur, d, dp, when:S.range === "ALL" ? "since the start" : S.range === "1D" ? "past 24 hours" : "past 7 days"};
@@ -631,6 +633,27 @@ function groups(){
       `<div class="sub2">Learning: proposed weight changes</div><p class="l">Every 4 weeks the model refits on all forecasts so far. A proposal must beat the model in use on forecasts made after it (data it has never seen) before it can be used, and it is only switched on after your approval.</p>` +
       (L.length ? TB(["Proposal","Checkpoint","Status","On unseen data"], L.map(c => ({c:[esc(c.id), when(c.checkpoint), `<span class="ubadge ${c.status === "validated" ? "go" : c.status === "rejected" ? "no" : ""}">${esc(c.status)}</span>`, c.validation && c.validation.diff_ci95 ? `proposal ${pct(c.validation.candidate_value_pct, 3)} vs current ${pct(c.validation.active_value_pct, 3)} per forecast` : esc((c.validation || {}).status || "–")]}))) : `<p class="l">First proposal due ${when(due.toISOString())}.</p>`) +
       `<div class="sub2">Latest decisions</div>` + (dd.length ? dd.map(x => `<div class="li"><b>${esc(UACT[x.action] || x.action)}</b> · ${esc(x.asset)} · expected ${pct(x.expected_net_pct)}<br>${esc(x.title || "")}<small>${when(x.time)} · ${esc(x.reason || "")}</small></div>`).join("") : `<p class="l">Nothing yet. It decides as soon as MINT makes a fresh forecast.</p>`)]); }
+  if (RV) { const uf = RV.unseen_forecasts || {}, ea = RV.expected_vs_actual || {}, rt = ea.real_trades || {}, us = ea.unseen_forecasts || {}, un = RV.uncertainty || {},
+      rc = RV.reversals_costs || {}, ms = RV.missed || {}, ch = (RV.challengers || {}).policies || {}, sp = (RV.same_period || {}).strategies || {}, cg = (RV.conditions || {}).groups || {};
+    const NAMES = {U:"Unified Model", A:"Ride the News", B:"Wait for Confirmation", C:"Fade the Overreaction", D:"Adaptive Selector", G:"Buy and hold", E_median:"Random selector (median)", F_median:"Random entry (median)"};
+    const nm = k => esc(NAMES[k] || (STRATS.find(s => s.id === k) || {}).name || k), na = v => v == null ? "–" : v;
+    G.push(["uwork", "Is the Unified Model working?", `${uf.n || 0} of ${RV.thresholds.min_outcomes} finished forecasts · ${uf.episodes || 0} of ${RV.thresholds.min_episodes} news episodes · ${uf.status === "collecting" ? "collecting evidence" : "enough data"}`,
+      `<p class="l">Measured on forecasts made after the model started, which it has never seen. Nothing here changes a trade or a weight. Until there are ${RV.thresholds.min_outcomes} finished forecasts from ${RV.thresholds.min_episodes} separate news episodes, treat every number as early.</p>` +
+      `<div class="sub2">Same period, every strategy</div><p class="l">Change since the Unified Model started on ${when(RV.inception)}.</p>` +
+      `<div class="fit">` + TB(["Strategy","Change","Largest drop"], Object.entries(sp).sort((a,b) => b[1].return_pct - a[1].return_pct).map(([k, v]) => ({c:[nm(k), pct(v.return_pct, 2), pct(-v.max_drawdown_pct, 2)]}))) + `</div>` +
+      `<div class="sub2">Expected vs actual profit</div>` +
+      `<div class="fit">` + TB(["","Count","Expected","Actual"], [{c:["Its real trades", rt.n || 0, rt.n ? pct(rt.mean_expected_pct) : "–", rt.n ? pct(rt.mean_actual_pct) : "–"]},
+        {c:["Unseen forecasts it would take", us.traded || 0, us.traded ? pct(us.mean_expected_traded_pct) : "–", us.traded ? pct(us.mean_actual_traded_pct) : "–"]},
+        {c:["Unseen forecasts it would skip", (us.n || 0) - (us.traded || 0), "below 0", us.n > us.traded ? pct(us.mean_actual_skipped_pct) : "–"]}]) + `</div>` +
+      `<p class="l" style="margin-top:8px">Per trade, as % of position, after costs.${us.corr_expected_actual != null ? ` Link between expected and actual on unseen forecasts: ${fmt(us.corr_expected_actual, 2)} (0 means none, 1 means perfect).` : ""}</p>` +
+      `<div class="sub2">How sure was each expected profit?</div><p class="l">For each trade: the share of 200 refits of the model, each on a reshuffled history, that also expected a profit. Below 80% means the expected profit could easily be zero or negative.</p>` +
+      ((un.live_decisions || []).length ? `<div class="fit">` + TB(["Trade","Expected","Confidence"], un.live_decisions.slice(-8).reverse().map(d => ({c:[`${esc(d.asset)} · ${when(d.time)}`, pct(d.expected_pct), `${Math.round(d.confidence * 100)}%`]}))) + `</div>` : `<p class="l">No trades yet.</p>`) +
+      `<div class="sub2">Costs and reversals</div><p class="l">${rc.closed_trades || 0} closed trades · ${rc.reversals || 0} reversals (${usd(rc.reversal_net_pnl || 0)}, of which ${usd(-(rc.reversal_costs || 0))} costs) · fees and slippage ${usd(-(rc.fees_slippage_total || 0))} · funding ${usd(rc.funding_total || 0)}${rc.costs_vs_gross_moves != null ? ` · costs were ${Math.round(rc.costs_vs_gross_moves * 100)}% of the price moves it traded` : ""}${rc.mean_hold_hours != null ? ` · average hold ${fmt(rc.mean_hold_hours, 1)} h` : ""}.</p>` +
+      `<div class="sub2">Missed opportunities</div><p class="l">${ms.considered ? `Of ${ms.considered} finished forecasts it looked at, it took ${ms.taken_n} (average ${pct(ms.taken_mean_pct)}) and passed on ${ms.passed_n} (average ${pct(ms.passed_mean_pct)}; ${ms.passed_would_have_won} would have made money).` : "Nothing finished yet."}</p>` +
+      (Object.values(cg).some(v => v.n) ? `<div class="sub2">Across market conditions</div><div class="fit">` + TB(["Condition","Forecasts","Taken","Skipped"], Object.entries(cg).map(([k, v]) => ({c:[esc(cap(k)), v.n, v.traded ? pct(v.traded_mean_pct) : "–", v.n > v.traded ? pct(v.skipped_mean_pct) : "–"]}))) + `<p class="l" style="margin-top:6px">Average result per forecast taken or skipped.</p></div>` : "") +
+      `<div class="sub2">Possible improvements, tested on unseen forecasts</div><p class="l">Frozen on ${when((RV.challengers || {}).since)} and never traded. One is only recommended if it beats the model in use with enough data, and it is only switched on after your approval.</p>` +
+      TB(["Idea","Taken","Per forecast","vs model in use","Status"], Object.entries(ch).map(([k, v]) => ({c:[`<b>${esc(k)}</b><br><small style="color:var(--muted)">${esc(v.what || "")}</small>`, `${v.traded} of ${v.forecasts}`, v.forecasts ? pct(v.value_per_forecast_pct, 3) : "–",
+        v.diff_vs_v1_ci95 ? `${pct(v.diff_vs_v1_ci95[0], 2)} to ${pct(v.diff_vs_v1_ci95[1], 2)}` : "–", `<span class="ubadge ${/advantage/.test(v.status || "") ? "go" : ""}">${esc(v.status || "in use")}</span>`]})))]); }
   const row = s => { const m = s.id === "U" ? metric("U") : mt[s.id] || {}; return {c:[dot(s.hex, s.name), bal(m.equity ?? START_CASH), pct(m.return_pct), dash(m.closed_trades), m.win_rate != null ? fmt(m.win_rate*100, 0) + "%" : "–", m.profit_factor != null ? fmt(m.profit_factor, 2) : "–", m.max_drawdown_pct != null ? fmt(m.max_drawdown_pct, 2) + "%" : "–", usd(-(m.fees || 0)), usd(m.funding || 0), usd(-(m.slippage_cost || 0))]}; };
   const g = mt.G || {}, re = ctl.random_entry || {}, rs = ctl.random_selector || {}, ctrl = (n, c) => ({cls:"bm", c:[dot("#B3AEA2", `${n} (median of ${c.runs || 25})`), c.median != null ? bal(c.median) : "–", c.median != null ? pct((c.median / START_CASH - 1) * 100) : "–", "–", "–", "–", "–", "–", "–", c.p5 != null ? `${bal0(c.p5)} to ${bal0(c.p95)}` : "–"]});
   G.push(["compare", "Strategies and benchmarks", "balances, returns, win rate, drawdown, costs",
@@ -687,7 +710,7 @@ function footUpdate(){
 function select(id){ S.sel = S.sel === id ? null : id; HOVER = null; cardsUpdate(); headlineUpdate(); controlsUpdate(); chartUpdate(true); }
 function bindShell(){
   $("#cards").addEventListener("click", e => { const c = e.target.closest(".card"); if (!c) return; select(c.dataset.id); if (matchMedia("(max-width:760px)").matches) $("#panel").scrollIntoView({behavior:"smooth", block:"start"}); });
-  $("#modes").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; S.sel = b.dataset.m === "single" ? (S.sel || leader() || "A") : null; HOVER = null; cardsUpdate(); headlineUpdate(); controlsUpdate(); chartUpdate(true); });
+  $("#modes").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; S.sel = b.dataset.m === "single" ? (S.sel || (UJ ? "U" : leader()) || "A") : null; HOVER = null; cardsUpdate(); headlineUpdate(); controlsUpdate(); chartUpdate(true); });
   $("#ranges").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; S.range = b.dataset.r; headlineUpdate(); controlsUpdate(); chartUpdate(true); });
   $("#units").addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (!b) return; S.unit = b.dataset.u; CH = null; controlsUpdate(); chartUpdate(false); });
   $("#mk").addEventListener("click", () => { S.markers = !S.markers; controlsUpdate(); chartUpdate(true); });
@@ -708,8 +731,8 @@ async function refresh(initial){
   try {
     const r = await load();
     if (!r) { if (initial) $("#app").innerHTML = `<div class="msg"><b>Nothing here yet</b>This page fills in after the first scheduled check. Try again in a few minutes.</div>`; return; }
-    const changed = initial || r.data.generated !== (D && D.generated) || (r.eq && EQ && r.eq.points.length !== EQ.points.length) || ((r.u && r.u.generated) !== (UJ && UJ.generated));
-    D = r.data; EQ = r.eq; RUN = r.run; UJ = r.u;
+    const changed = initial || r.data.generated !== (D && D.generated) || (r.eq && EQ && r.eq.points.length !== EQ.points.length) || ((r.u && r.u.generated) !== (UJ && UJ.generated)) || ((r.rv && r.rv.generated) !== (RV && RV.generated));
+    D = r.data; EQ = r.eq; RUN = r.run; UJ = r.u; RV = r.rv;
     if (!changed) { statusUpdate(); return; }
     PTS = buildPoints();
     if (initial) { shell(); update(); first = false; setTimeout(() => document.body.classList.remove("intro"), 2400); requestAnimationFrame(controlsUpdate); }
