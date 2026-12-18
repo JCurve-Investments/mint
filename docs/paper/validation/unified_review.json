@@ -1,41 +1,49 @@
 {
  "challengers": {
-  "episodes": 0,
-  "forecasts": 0,
+  "episodes": 1,
+  "forecasts": 1,
   "policies": {
    "ALL": {
-    "forecasts": 0,
-    "traded": 0,
-    "traded_mean_pct": null,
-    "value_per_forecast_pct": null,
+    "diff_vs_v1_ci95": null,
+    "forecasts": 1,
+    "status": "collecting",
+    "traded": 1,
+    "traded_mean_pct": -0.0692,
+    "value_per_forecast_pct": -0.0692,
     "what": "Baseline: take every forecast."
    },
    "P1-confident": {
-    "forecasts": 0,
+    "diff_vs_v1_ci95": null,
+    "forecasts": 1,
+    "status": "collecting",
     "traded": 0,
     "traded_mean_pct": null,
-    "value_per_forecast_pct": null,
+    "value_per_forecast_pct": 0.0,
     "what": "Same weights as v1, but trade only when at least 80% of 200 bootstrap refits also expect a profit (prediction uncertainty)."
    },
    "P2-recency": {
-    "forecasts": 0,
+    "diff_vs_v1_ci95": null,
+    "forecasts": 1,
+    "status": "collecting",
     "traded": 0,
     "traded_mean_pct": null,
-    "value_per_forecast_pct": null,
+    "value_per_forecast_pct": 0.0,
     "what": "Refit with recent forecasts counting more (14-day half-life), so a fading market regime fades from the weights."
    },
    "P3-fresh": {
-    "forecasts": 0,
+    "diff_vs_v1_ci95": null,
+    "forecasts": 1,
+    "status": "collecting",
     "traded": 0,
     "traded_mean_pct": null,
-    "value_per_forecast_pct": null,
+    "value_per_forecast_pct": 0.0,
     "what": "v1, but only on news at most 60 minutes old."
    },
    "v1 (live)": {
-    "forecasts": 0,
+    "forecasts": 1,
     "traded": 0,
     "traded_mean_pct": null,
-    "value_per_forecast_pct": null,
+    "value_per_forecast_pct": 0.0,
     "what": "the model in use"
    }
   },
@@ -50,20 +58,20 @@
     "traded_mean_pct": null
    },
    "Gold": {
-    "n": 1,
-    "skipped_mean_pct": 0.37,
+    "n": 2,
+    "skipped_mean_pct": 0.1504,
     "traded": 0,
     "traded_mean_pct": null
    },
    "calm market": {
-    "n": 0,
-    "skipped_mean_pct": null,
+    "n": 1,
+    "skipped_mean_pct": -0.0692,
     "traded": 0,
     "traded_mean_pct": null
    },
    "price falling (24 h)": {
-    "n": 1,
-    "skipped_mean_pct": 0.37,
+    "n": 2,
+    "skipped_mean_pct": 0.1504,
     "traded": 0,
     "traded_mean_pct": null
    },
@@ -93,7 +101,7 @@
   "done_fraction": {
    "corr_with_outcome_unseen": null,
    "largest_in_trades": 0,
-   "mean_abs_live_pct": 0.0078,
+   "mean_abs_live_pct": 0.0046,
    "weight": -0.0203
   },
   "forecast_vs_noise": {
@@ -104,7 +112,7 @@
   },
   "gold": {
    "corr_with_outcome_unseen": null,
-   "largest_in_trades": 1,
+   "largest_in_trades": 2,
    "mean_abs_live_pct": 0.094,
    "weight": -0.0816
   },
@@ -164,24 +172,24 @@
   },
   "unseen_forecasts": {
    "corr_expected_actual": null,
-   "mean_actual_skipped_pct": 0.37,
+   "mean_actual_skipped_pct": 0.1504,
    "mean_actual_traded_pct": null,
    "mean_expected_traded_pct": null,
-   "n": 1,
+   "n": 2,
    "status": "collecting",
    "traded": 0
   }
  },
- "generated": "2026-12-18T22:23:11.067596+00:00",
+ "generated": "2026-12-18T23:24:00.575296+00:00",
  "inception": "2026-12-18T14:13:25.556867+00:00",
  "interactions": {
   "pairs": {},
   "status": "collecting"
  },
  "missed": {
-  "considered": 1,
-  "passed_mean_pct": 0.37,
-  "passed_n": 1,
+  "considered": 2,
+  "passed_mean_pct": 0.1504,
+  "passed_n": 2,
   "passed_would_have_won": 1,
   "taken_mean_pct": null,
   "taken_n": 0
@@ -204,14 +212,14 @@
   "strategies": {
    "A": {
     "max_drawdown_pct": 0.883,
-    "now": 9867.59,
-    "return_pct": -0.765,
+    "now": 9875.55,
+    "return_pct": -0.685,
     "start": 9943.65
    },
    "B": {
     "max_drawdown_pct": 0.893,
-    "now": 9818.88,
-    "return_pct": -0.773,
+    "now": 9826.88,
+    "return_pct": -0.693,
     "start": 9895.41
    },
    "C": {
@@ -222,36 +230,36 @@
    },
    "D": {
     "max_drawdown_pct": 0.252,
-    "now": 9951.99,
-    "return_pct": -0.111,
+    "now": 9952.11,
+    "return_pct": -0.11,
     "start": 9963.05
    },
    "E_median": {
     "max_drawdown_pct": 0.895,
-    "now": 9844.82,
-    "return_pct": -0.775,
+    "now": 9852.85,
+    "return_pct": -0.694,
     "start": 9921.71
    },
    "F_median": {
     "max_drawdown_pct": 0.523,
-    "now": 10048.72,
-    "return_pct": -0.281,
+    "now": 10056.44,
+    "return_pct": -0.204,
     "start": 10077.02
    },
    "G": {
     "max_drawdown_pct": 0.74,
-    "now": 9510.52,
-    "return_pct": 2.048,
+    "now": 9489.49,
+    "return_pct": 1.822,
     "start": 9319.66
    },
    "U": {
-    "max_drawdown_pct": 1.009,
-    "now": 9897.26,
-    "return_pct": -1.027,
+    "max_drawdown_pct": 1.171,
+    "now": 9881.12,
+    "return_pct": -1.189,
     "start": 10000.0
    }
   },
-  "to": "2026-12-18T22:23:08.499213+00:00"
+  "to": "2026-12-18T23:23:53.940187+00:00"
  },
  "thresholds": {
   "min_episodes": 30,
@@ -264,6 +272,12 @@
     "confidence": 0.57,
     "expected_pct": 0.0647,
     "time": "2026-12-18T14:13:25.556867+00:00"
+   },
+   {
+    "asset": "Bitcoin",
+    "confidence": 0.235,
+    "expected_pct": 0.074,
+    "time": "2026-12-18T23:08:34.141419+00:00"
    }
   ],
   "share_live_trades_below_80pct": 1.0,
@@ -273,8 +287,8 @@
   "unseen_unsure_n": 0
  },
  "unseen_forecasts": {
-  "episodes": 1,
-  "n": 1,
+  "episodes": 2,
+  "n": 2,
   "status": "collecting"
  }
 }
