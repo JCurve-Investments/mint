@@ -114,3 +114,9 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - Findings: 29 trades from 15 events. 16 of 23 barrier exits won vs 15.5 expected by chance. MINT trades averaged -0.23%/trade vs random-entry +0.44%. Systematic causes: stale news, forecasts inside the noise band, weak event relevance, down bias, costs.
 - Proposal (awaiting approval): add 4 gates as tracker labels, then a "D + gates" challenger, later a slow-learning probability layer. Pass criteria are in REPORT section 5.
 - Artifact: https://claude.ai/artifact/5tjpm8cWhpnan77bQbAMKW (report, trade table, install page for clickable trade markers).
+
+## Update 18 Dec 2026 (gate study + unified design)
+- Commits 7e36437bb and 9dafefce2 on `chal` (unpushed): paper/gates.py (read-only gate tracker), paper/tests/test_gates.py (10 tests), run.py hook; research/gates/ (history backfill: 291 forecasts), research/unified/ (fit.py, DESIGN.md, fit_history.json).
+- Install page (3 files, not installed yet): https://claude.ai/artifact/FWcSuUb6qUiVonHgV34q9R. Tests: paper 79/79, supervisor 27/27, telegram 28/28.
+- History (in-sample): fresh +0.32% vs +0.03%; fresh+above_noise +1.33% (n=14, Holm 0.27); relevance gate does not help; MINT's ex-ante EV does not rank outcomes. Weights: only sources (+) and gold (-, drift) have evidence; walk-forward p=0.33 (no advantage).
+- The weekly task prompt now includes the gate study and, from about 2027-01-18, the monthly fit.
