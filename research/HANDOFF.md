@@ -107,3 +107,10 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - Await user: install challengers + tracker via artifact, send PR link -> verify CI before merge.
 - Weekly scheduled check (Mon 10:17 IST).
 - Optional: validator fix (1m reference; compare dashboard against same-time snapshot); end-of-test validate run; homepage link + tests from dash-v3.
+
+
+## Update 18 Dec 2026 (trade audit)
+- Commit 6e3057e21 on `chal` (unpushed: git proxy 403): `research/trade_audit/` holds the audit scripts, REPORT.md, TRADES.md and the proposed dashboard change (dashboard/index.html.proposed plus patch_markers.py, applied to main's docs/paper/index.html at 5081d3ad2).
+- Findings: 29 trades from 15 events. 16 of 23 barrier exits won vs 15.5 expected by chance. MINT trades averaged -0.23%/trade vs random-entry +0.44%. Systematic causes: stale news, forecasts inside the noise band, weak event relevance, down bias, costs.
+- Proposal (awaiting approval): add 4 gates as tracker labels, then a "D + gates" challenger, later a slow-learning probability layer. Pass criteria are in REPORT section 5.
+- Artifact: https://claude.ai/artifact/5tjpm8cWhpnan77bQbAMKW (report, trade table, install page for clickable trade markers).
