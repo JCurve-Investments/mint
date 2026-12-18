@@ -171,17 +171,33 @@ def check(cfg, p):
         f"{len(over)} over-size fills; max open positions {maxpos}; {len(stale)} overdue time exits; "
         f"{len(side_bad)} stop/target on the wrong side")
 
-    # 10 dashboard accuracy
+    # 10 dashboard accuracy. The page data is rewritten AFTER this check in the same cycle, so data.json is compared
+    # with the state AS OF ITS OWN TIME: equity against equity.json (logged from state every run) at data.json's
+    # run time, closed-trade counts against trades that had closed by then; plus how far the page lags the state.
     data = read_json(p["docs"] / "data.json")
     if not data:
         add("Dashboard matches state and ledger", False, "no dashboard data file")
     else:
-        m = data["evaluation"]["metrics"]
-        diffs = [pid for pid in m if pid in pfs and abs(m[pid]["equity"] - round(pfs[pid]["equity"], 2)) > 0.011]
-        tdiff = [pid for pid in m if pid in pfs and m[pid]["closed_trades"] != len(tby[pid])]
-        stale_dash = (parse_time(state["last_run"]) - parse_time(data["last_run"])).total_seconds() / 60
-        add("Dashboard matches state and ledger", not diffs and not tdiff and stale_dash <= 35,
-            f"equity mismatches {diffs}; trade-count mismatches {tdiff}; dashboard {stale_dash:.0f} min behind state")
+        m = data["evaluation"]["metrics"]; t_dash = parse_time(data["last_run"])
+        eq = read_json(p["docs"] / "equity.json") or {}
+        cols = eq.get("columns") or []
+        row = next((r for r in reversed(eq.get("points") or []) if parse_time(r[0]) == t_dash), None)
+        diffs, compared = [], 0
+        if row:
+            logged = dict(zip(cols[1:], row[1:]))
+            for pid, v in logged.items():
+                if pid in m and v is not None:
+                    compared += 1
+                    if abs(m[pid]["equity"] - v) > 0.011: diffs.append(pid)
+        tdiff = [pid for pid in m if pid in pfs and
+                 m[pid]["closed_trades"] != sum(parse_time(t["exit_time"]) <= t_dash for t in tby[pid])]
+        stale_dash = (parse_time(state["last_run"]) - t_dash).total_seconds() / 60
+        ok = row is not None and not diffs and not tdiff and stale_dash <= 35
+        add("Dashboard matches state and ledger", ok,
+            (f"equity checked for {compared} portfolios at the page's own run time, mismatches {diffs}"
+             if row else "no equity log row at the page's run time")
+            + f"; closed-trade counts as of that time: {len(m) - len(tdiff)} match, mismatches {tdiff}"
+            + f"; page {stale_dash:.0f} min behind state (limit 35)")
 
     # 11 long and short P&L arithmetic
     math_bad = [t["id"] for t in trades if abs(t["gross_pnl"] - t["side"] * (t["exit_price"] - t["entry_price"]) * t["qty"]) > 1e-6
@@ -238,7 +254,7 @@ def _cross_source(runs, p):
                 continue
             t = parse_time(r["time"]).timestamp() * 1000
             near = min(pts, key=lambda x: abs(x[0] - t))
-            if abs(near[0] - t) <= 45 * 60 * 1000:
+            if abs(near[0] - t) <= 5 * 60 * 1000:      # hourly reference: compare only runs within 5 min of a point
                 devs.append((m["mid"] / near[1] - 1) * 100)
         if devs:
             out[a] = {"n": len(devs), "median_pct": statistics.median(devs), "max_abs_pct": max(abs(x) for x in devs)}
