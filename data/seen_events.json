@@ -104261,8 +104261,8 @@
           "verdict": "right"
         },
         "checks": {
-          "done": 4,
-          "right": 0,
+          "done": 5,
+          "right": 1,
           "wrong": 1,
           "total": 9
         },
@@ -104317,7 +104317,13 @@
           "time": "2026-12-18T02:01:38+00:00",
           "verdict": "flat"
         },
-        "old_effect": "wrong"
+        "old_effect": "no_clear_move",
+        "h36": {
+          "price": 44022.17,
+          "move": -2.16,
+          "time": "2026-12-18T14:01:38+00:00",
+          "verdict": "right"
+        }
       },
       "prediction": {
         "direction": "down",
@@ -105638,8 +105644,8 @@
           "verdict": "right"
         },
         "checks": {
-          "done": 3,
-          "right": 1,
+          "done": 4,
+          "right": 2,
           "wrong": 2,
           "total": 9
         },
@@ -105687,7 +105693,14 @@
           "move": -1.34,
           "time": "2026-12-18T00:04:00+00:00",
           "verdict": "right"
-        }
+        },
+        "d1": {
+          "price": 44022.17,
+          "move": -2.91,
+          "time": "2026-12-18T14:04:00+00:00",
+          "verdict": "right"
+        },
+        "old_effect": "no_clear_move"
       },
       "prediction": {
         "direction": "down",
@@ -111002,6 +111015,242 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-18T14:06:10.312681+00:00"
       }
+    },
+    {
+      "id": "GOLD-20261218-06",
+      "asset": "Gold",
+      "factor": "G1",
+      "factor_name": "US dollar",
+      "title": "Gold falls below $3,650, silver sheds 2.5% as Bank of Japan hikes rates, U.S. dollar firms \u2013 Kitco AM Report",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Kitco News",
+      "first_seen": "2026-12-18T14:16:00.886097+00:00",
+      "earliest_report": "2026-12-18T13:57:35+00:00",
+      "last_updated": "2026-12-18T14:16:00.886097+00:00",
+      "words": [
+        "2.5",
+        "bank",
+        "below",
+        "dollar",
+        "fall",
+        "firms",
+        "gold",
+        "hike",
+        "japan",
+        "kitco",
+        "rate",
+        "report",
+        "sheds",
+        "silver",
+        "u.s"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Kitco News",
+          "kind": "news",
+          "site": "kitco.com",
+          "title": "Gold falls below $3,650, silver sheds 2.5% as Bank of Japan hikes rates, U.S. dollar firms \u2013 Kitco AM Report",
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPT1pEYkVCNzhOTVNIUEJMQmw1ZktSOHBkN2h6WF9aYUt2al9PTDdWX2c1a1JfMHBpVWkwdTdONlVWSGFEajFBU2xBZFZkb1JMRnBvYlowVmhNX0huYnhwS01YQUgxTnZYNWtmMTBkcnY5U0ZNU0Y2ZkRPNjJUTUJsSzRHQTJpeC1odkVHZGpGZUk0VWJNa2Jtb3d0X1plSFl3Y0k5eXY5TkVvdnlWcmloaF8tcDZ3cDQ?oc=5",
+          "published": "2026-12-18T13:57:35+00:00",
+          "found_at": "2026-12-18T14:16:00.886097+00:00",
+          "summary": "",
+          "factor": "G1"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-18T14:16:00.886097+00:00",
+          "note": "new event, first report by Kitco News"
+        },
+        {
+          "time": "2026-12-18T14:16:00.886097+00:00",
+          "note": "new -> confirmed: reliable source: Kitco News - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-18T14:16:00.886097+00:00",
+          "note": "confirmed -> alerted: The article reports a fresh gold price decline linked to a stronger dollar, matching the known pattern, so an alert is warranted."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-18",
+        "date_evidence": "article published 2026-12-18 reports gold fell below $3,650",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "stronger dollar usually pushes gold lower",
+        "alert_title": "Gold drops as dollar strengthens",
+        "alert_message": "Gold fell below $3,650 while the U.S. dollar rose after the Bank of Japan rate hike, signaling possible further gold weakness.",
+        "why_it_matters": [
+          "Dollar strength typically lowers gold",
+          "Rate hike hints at tighter global policy"
+        ],
+        "reason": "The article reports a fresh gold price decline linked to a stronger dollar, matching the known pattern, so an alert is warranted.",
+        "time": "2026-12-18T14:16:00.886097+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nGold drops as dollar strengthens\n\nGold fell below $3,650 while the U.S. dollar rose after the Bank of Japan rate hike, signaling possible further gold weakness.\n\nMINT's prediction: Gold UP - In four recent similar cases gold rose 0.2\u20112.4% the next day, while one case saw a 2.7% drop after a dollar jump.\n\nGold had already moved +0.0% since the first report.\nSources: Kitco News\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 18 Dec 14:16 UTC",
+        "telegram_sent_at": "2026-12-18T14:16:00.886097+00:00"
+      },
+      "outcome": {
+        "start_price": 3625.25,
+        "start_time": "2026-12-18T13:47:20+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.3,
+        "now": {
+          "move": 0.0,
+          "time": "2026-12-18T13:47:20+00:00",
+          "hours": -0.2,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 4 hours window (biggest move so far +0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 3625.25,
+          "start_time": "2026-12-18T14:16:00.886097+00:00",
+          "threshold": 0.64,
+          "window_hours": 4,
+          "peak": 0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 4 hours window (biggest move so far +0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "up",
+        "by": "AI + past events",
+        "reason": "In four recent similar cases gold rose 0.2\u20112.4% the next day, while one case saw a 2.7% drop after a dollar jump.",
+        "similar": [
+          {
+            "id": "GOLD-20261204-03",
+            "date": "2026-12-04",
+            "title": "Gold eases as dollar firms ahead of US payrolls data",
+            "d1": 2.4,
+            "d7": -1.21,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.82
+          },
+          {
+            "id": "GOLD-20261204-09",
+            "date": "2026-12-04",
+            "title": "Gold Settles Lower As Yields, U.S. Dollar Rise",
+            "d1": 0.25,
+            "d7": -1.07,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.82
+          },
+          {
+            "id": "GOLD-20261123-03",
+            "date": "2026-11-23",
+            "title": "Gold climbs more than 2% as dollar rally pauses",
+            "d1": 0.45,
+            "d7": 1.29,
+            "peak_hours": 162.2,
+            "source": "MINT",
+            "score": 0.75
+          },
+          {
+            "id": "GOLD-20261130-03",
+            "date": "2026-11-30",
+            "title": "Gold slips below $3,650, silver weakens as Fed tightening expectations persist - Kitco AM Report",
+            "d1": 0.65,
+            "d7": 3.18,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.72
+          },
+          {
+            "id": "START-20241106-G",
+            "date": "2024-11-06",
+            "title": "Dollar jumps after US election result",
+            "d1": -2.67,
+            "d7": -5.94,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.7
+          }
+        ],
+        "votes": {
+          "up": 3.81,
+          "down": 2.2
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-18T14:16:20.271540+00:00",
+          "low": 0.3,
+          "mid": 0.55,
+          "high": 1.96,
+          "window_hours": 4,
+          "probability": 0.57,
+          "agree": 4,
+          "similar": 5,
+          "basis": "4 of 5 similar past events moved this way (typical move 0.6%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.56,
+          "threshold": 0.64,
+          "floor": 0.64,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 0
+          },
+          "lens_text": {
+            "volume": "quiet: 0.7x a normal day (moves are less reliable)",
+            "buy_sell": "54% of futures volume in rising hours (24 h); big speculators added 7,453 contracts of bets on a rise (week to 2026-12-14)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "no signal: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.71,
+            "volume": 0.5,
+            "buy_sell": 0.5
+          },
+          "rule_votes": {
+            "up": 3.81,
+            "down": 2.2
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold slipped below $3,650 as the U.S. dollar got stronger and the Bank of Japan raised rates, which can make gold less attractive.",
+        "what_past_events_show": "In four recent similar cases gold rose 0.2\u20112.4% the next day, while one case saw a 2.7% drop after a dollar jump.",
+        "direction": "up",
+        "why": [
+          "Most comparable events showed gold gaining modestly the day after a stronger dollar",
+          "The dollar move isn\u2019t huge and the BOJ hike may offset some downside pressure"
+        ],
+        "watch_next": "A continued dollar rally or new risk\u2011off news could push gold lower, while a weaker dollar would support further gains.",
+        "confidence": "high",
+        "confidence_reason": "4 of 5 similar past events moved this way",
+        "time": "2026-12-18T14:16:00.886097+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-18T14:16:25.222152+00:00"
+      }
     }
   ],
   "counter": {
@@ -111088,37 +111337,37 @@
     "BTC-20261217": 9,
     "GOLD-20261217": 10,
     "BTC-20261218": 5,
-    "GOLD-20261218": 5
+    "GOLD-20261218": 6
   },
   "last_run": {
-    "run_time": "2026-12-18T14:10:58.481588+00:00",
+    "run_time": "2026-12-18T14:16:00.886097+00:00",
     "test_mode": false,
-    "stories": 154,
-    "off_topic": 67,
-    "repeats": 87,
-    "new_events": 0,
+    "stories": 125,
+    "off_topic": 46,
+    "repeats": 78,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
         "reasons": [
-          "Alert: EU adopts new Russia sanctions package targeting athletes and crypto",
           "Alert: Nebraska sues Crypto.com and Underdog prediction markets over sports contracts",
           "Alert: Block to pay nearly $1 billion to settle DOJ charges over Cash App anti-money-laundering failures tied to illicit Bitcoin activity",
           "Alert: JUST IN: Crypto thefts surpass $9,000,000,000 this year, a new all-time high. @WatcherGuru",
           "Alert: Tether\u2019s $526 Million Case Exposes Battle Over Crypto Freezes",
           "Alert: Binance Will Cease Support for Deposits and Withdrawals of Tokens on Selected Networks - 2026-12-25 Binance will be ceasing support for deposits and withdrawals",
-          "Alert: FBI says TraderTraitor used fake company to target crypto firms as North Korean thefts near $8 billion"
+          "Alert: FBI says TraderTraitor used fake company to target crypto firms as North Korean thefts near $8 billion",
+          "1 check(s) failed in the last run (internet problem?) - see Agents"
         ]
       },
       "Gold": {
@@ -111139,7 +111388,8 @@
           "Alert: federalreserve.gov invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy:",
           "Alert: Gold Futures Extend Losses on Fed Outlook, Strong U.S. Dollar",
           "Alert: Gold Holds Gain as Dollar Softens and Risk Appetite Returns",
-          "Alert: Gold on Track for Weekly Loss on Fed Rate-Hike Outlook"
+          "Alert: Gold on Track for Weekly Loss on Fed Rate-Hike Outlook",
+          "Being checked: Gold falls below $3,650, silver sheds 2.5% as Bank of Japan hikes rates, U.S. dollar firms \u2013 Kitco AM Report (reliable source: Kitco News)"
         ]
       }
     }
@@ -111148,7 +111398,6 @@
     "Bitcoin": {
       "state": "Alert",
       "reasons": [
-        "Alert: EU adopts new Russia sanctions package targeting athletes and crypto",
         "Alert: Nebraska sues Crypto.com and Underdog prediction markets over sports contracts",
         "Alert: Block to pay nearly $1 billion to settle DOJ charges over Cash App anti-money-laundering failures tied to illicit Bitcoin activity",
         "Alert: JUST IN: Crypto thefts surpass $9,000,000,000 this year, a new all-time high. @WatcherGuru",
@@ -111175,7 +111424,8 @@
         "Alert: federalreserve.gov invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy:",
         "Alert: Gold Futures Extend Losses on Fed Outlook, Strong U.S. Dollar",
         "Alert: Gold Holds Gain as Dollar Softens and Risk Appetite Returns",
-        "Alert: Gold on Track for Weekly Loss on Fed Rate-Hike Outlook"
+        "Alert: Gold on Track for Weekly Loss on Fed Rate-Hike Outlook",
+        "Alert: Gold falls below $3,650, silver sheds 2.5% as Bank of Japan hikes rates, U.S. dollar firms \u2013 Kitco AM Report"
       ]
     }
   },
