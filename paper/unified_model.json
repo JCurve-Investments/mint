@@ -1,0 +1,128 @@
+{
+ "note": "Unified strategy models. 'initial' is used until a later candidate is VALIDATED on unseen data (see paper/validation/unified/learning.json) AND its id is added to 'approved' (or auto_adopt is true). Only a person edits this file.",
+ "initial": "v1-initial",
+ "approved": [],
+ "auto_adopt": false,
+ "models": {
+  "v1-initial": {
+   "version": "v1-initial",
+   "features": [
+    "log_news_age",
+    "done_fraction",
+    "forecast_vs_noise",
+    "probability",
+    "sources",
+    "trend_with_side",
+    "alerted",
+    "relevant",
+    "gold",
+    "short"
+   ],
+   "mu": [
+    3.609888,
+    0.013095,
+    0.748591,
+    0.558522,
+    1.436426,
+    0.261715,
+    0.508591,
+    0.501718,
+    0.570447,
+    0.752577
+   ],
+   "sd": [
+    2.124234,
+    1.271055,
+    0.270417,
+    0.10354,
+    0.973134,
+    1.103292,
+    0.499926,
+    0.499997,
+    0.495012,
+    0.431514
+   ],
+   "weights": [
+    0.0,
+    -0.0203,
+    0.0,
+    0.0,
+    0.048,
+    0.0,
+    0.0,
+    0.0,
+    -0.0816,
+    0.0
+   ],
+   "intercept": 0.0,
+   "fitted_weights": [
+    -0.0102,
+    -0.0203,
+    -0.0146,
+    0.0016,
+    0.048,
+    -0.0523,
+    -0.0112,
+    -0.011,
+    -0.0816,
+    0.046
+   ],
+   "fitted_intercept": 0.1904,
+   "ci95": {
+    "log_news_age": [
+     -0.0558,
+     0.0313
+    ],
+    "done_fraction": [
+     -0.0401,
+     -0.0004
+    ],
+    "forecast_vs_noise": [
+     -0.0512,
+     0.0335
+    ],
+    "probability": [
+     -0.0688,
+     0.0689
+    ],
+    "sources": [
+     0.0053,
+     0.0926
+    ],
+    "trend_with_side": [
+     -0.1395,
+     0.0245
+    ],
+    "alerted": [
+     -0.0558,
+     0.0434
+    ],
+    "relevant": [
+     -0.0618,
+     0.0387
+    ],
+    "gold": [
+     -0.1391,
+     -0.0194
+    ],
+    "short": [
+     -0.006,
+     0.0939
+    ]
+   },
+   "intercept_ci95": [
+    -0.0747,
+    0.4459
+   ],
+   "ridge_alpha": 1000.0,
+   "margin_pct": 0.0,
+   "trained_on": {
+    "forecasts": 291,
+    "episodes": 179,
+    "from": "2026-11-17T12:05:58.273237+00:00",
+    "to": "2026-12-18T07:31:31.618723+00:00"
+   },
+   "note": "Initial weights, fitted on the gate journal's history (291 forecasts, 179 episodes, 9 Nov - 18 Dec 2026) by paper/unified_learn.fit. In-sample: these weights have NOT yet been validated on unseen data; the first checkpoint candidate will be tested against them."
+  }
+ }
+}
