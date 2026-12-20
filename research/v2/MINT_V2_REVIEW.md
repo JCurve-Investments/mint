@@ -114,12 +114,12 @@ Legend: **Prior** = my honest expectation of incremental net value at a daily ho
 | **Momentum / trend** | Trend-following works across commodities | Strong: Moskowitz-Ooi-Pedersen (2012); our Stage 4 (Sharpe .54 vs .29) | Yahoo GC=F 2000+, GLD 2004+; free, allowed | Yes | Baseline factor | **High** |
 | **Volatility (sizing)** | Same as BTC | Strong; Stage 4 | Same | Yes | Same | **High (risk)** |
 | **US dollar (DXY)** | Gold priced in USD | Strong *contemporaneous* link, weak *predictive* | Yahoo DX-Y.NYB daily, allowed | Yes | Does dollar momentum lead gold beyond gold's own trend? | Low–Med |
-| **Real yields** (10y TIPS) | Opportunity cost of holding gold | Erb & Harvey (2013); **relationship broke in 2022–24** with central-bank buying | FRED DFII10 daily, free, **host not allowed yet**; Yahoo TIP ETF as proxy (allowed) | Yes | Change in real yield → next 1–4 week gold return; regime stability check | Med (unstable) |
+| **Real yields** (10y TIPS) | Opportunity cost of holding gold | Erb & Harvey (2013); **relationship broke in 2022–24** with central-bank buying | FRED DFII10 daily, free, allowed; Yahoo TIP ETF as proxy (allowed) | Yes | Change in real yield → next 1–4 week gold return; regime stability check | Med (unstable) |
 | **Nominal yields** | Same as above | Weaker than real yields | Yahoo ^TNX, ^IRX, allowed | Yes | Same | Low |
-| **Inflation expectations** (breakevens) | Gold as inflation hedge | Weak at short horizons (Erb & Harvey) | FRED T10YIE (not allowed yet); Yahoo RINF proxy | Yes | Same framework | Low |
+| **Inflation expectations** (breakevens) | Gold as inflation hedge | Weak at short horizons (Erb & Harvey) | FRED T10YIE (allowed); Yahoo RINF proxy | Yes | Same framework | Low |
 | **Central-bank purchases** | Structural demand since 2022 | Real driver of the recent bull market, but **quarterly** and lagged | World Gold Council (free summaries, quarterly) | Only as a regime tag | Cannot be tested at daily horizon (too few observations) | Low (for timing) |
 | **ETF flows** (GLD/IAU holdings) | Investor demand | Flows mostly follow price | Yahoo volume; holdings from SPDR site (no API) | Weak | Same as BTC ETF test | Low |
-| **Futures positioning (CFTC COT)** | Extreme speculator positioning → reversal | Mixed: hedging-pressure literature (de Roon et al. 2000) modest; weekly, 3-day lag | CFTC public API free, weekly since 1986; **host not allowed yet** | Yes (weekly) | Extreme net-spec percentile → next 1–4 week return, beyond trend | Low–Med |
+| **Futures positioning (CFTC COT)** | Extreme speculator positioning → reversal | Mixed: hedging-pressure literature (de Roon et al. 2000) modest; weekly, 3-day lag | CFTC public API free, weekly since 1986, allowed | Yes (weekly) | Extreme net-spec percentile → next 1–4 week return, beyond trend | Low–Med |
 | **Geopolitical risk** | Safe-haven demand | Caldara & Iacoviello (2022) GPR index; effects mostly contemporaneous | GPR index (free monthly/daily CSV, host not allowed); GDELT (allowed, rate-limited); MINT's own news | Yes, via MINT | As **volatility/risk** input, not direction | Low (direction), Med (risk) |
 | **Economic surprises** | New information on rates | **Our Stage 5: real but priced within 1 minute** | Kalshi (allowed) | No | Already rejected for direction | **Very low** |
 | **Carry (PAXG perp funding)** | Shorts pay longs or vice versa | Same as BTC carry | Kraken: **≈ +9.4% annualised average over the last year** (vs BTC ≈ +3.6%) | Yes | Cash-and-carry backtest net of costs and basis risk | **Med** (worth checking first) |
@@ -216,7 +216,7 @@ portfolio.
 | # | Stage | Work | Time / difficulty | Cost | Gate to proceed |
 |---|---|---|---|---|---|
 | 0 | **Stop & preserve** | Stop directional news research, R-rule expansion and exit-geometry tuning. Keep UB/UG, benchmarks and the trial running untouched as controls. | done in a day | $0 | your approval |
-| 1 | **Data foundation** | Daily point-in-time dataset: Kraken candles/funding/OI, Yahoo macro, Coin Metrics history; add FRED + CFTC (free hosts need allowing). Start *collecting* Kraken liquidations/OI hourly going forward (no history exists). | 3–5 days, easy | $0 | data checks pass (gaps, timestamps, lag rules) |
+| 1 | **Data foundation** | Daily point-in-time dataset: Kraken candles/funding/OI, Yahoo macro, Coin Metrics history; FRED + CFTC (now allowed). Start *collecting* Kraken liquidations/OI hourly going forward (no history exists). | 3–5 days, easy | $0 | data checks pass (gaps, timestamps, lag rules) |
 | 2 | **Benchmark suite** | Buy-and-hold, vol-targeted BH, MA, TSMOM for both assets, full protocol. This is the bar every factor must beat. | 3–5 days, easy | $0 | reproducible numbers; Stage 4 results replicated |
 | 3a | **Carry sleeve test** | BTC and PAXG cash-and-carry backtest on Kraken funding (1 year available) + regime notes. | 2–3 days, easy | $0 | net annualised > 0 with CI > 0 after costs, drawdown small |
 | 3b | **Factor admission** | Pre-registered list (≈ 10–12 variables from section 2, High/Med priors first), each tested for incremental value. | 2–3 weeks, medium | $0 | ≥ 1 factor per asset passes 2.3 incl. corrections; otherwise V2 = trend + vol only |
@@ -230,7 +230,7 @@ expansions), seconds-level surprise trading, order-book signals, adding more var
 without admission tests, and major dashboard work until V2 has something worth showing.
 
 **Data worth acquiring (all free first)**: Kraken funding/OI/candles (have), Yahoo macro (have), Coin Metrics
-community history (have), FRED (real yields, breakevens) and CFTC COT (need hosts allowed). **Not worth paying for
+community history (have), FRED (real yields, breakevens) and CFTC COT (now allowed). **Not worth paying for
 yet**: on-chain flow feeds, ETF flow APIs, liquidation aggregators, economic-surprise indices.
 
 **Honest expectations**: the most likely good outcome is a trend + volatility-targeting engine with net Sharpe
@@ -252,5 +252,5 @@ in futures markets*; Cont, Kukanov & Stoikov (2014) *The price impact of order b
 Kraken BTC funding history 8,832 hourly rows from 2025-12-17 (≈ +3.6%/yr average, positive 67% of hours); PAXG
 funding ≈ +9.4%/yr; Kraken OI daily from 2023-03-07; liquidations/aggressor/long-short only last 30 days; Coin Metrics
 GitHub CSV daily 2009/2011 → 2026-05-23 (exchange flows, active addresses, MVRV; no live updates); Yahoo daily for
-BTC-USD 2014+, GC=F 2000+, GLD, TIP, DXY, ^TNX, ^IRX, ^VIX, SPY, IBIT, GBTC, RINF; FRED and CFTC blocked by network
-policy (free, need allowing); GDELT rate-limited.
+BTC-USD 2014+, GC=F 2000+, GLD, TIP, DXY, ^TNX, ^IRX, ^VIX, SPY, IBIT, GBTC, RINF; FRED and CFTC were blocked at first;
+both hosts allowed by you on 20 Dec and confirmed reachable (DFII10 to 2026-12-17); GDELT rate-limited.
