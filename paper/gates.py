@@ -198,6 +198,9 @@ def build_record(e, p, f, made, venue, cal, now):
         exit_p = path[-1][4]
     gross = side * 100 * (exit_p / entry - 1)
     move_end = side * 100 * (path[-1][4] / entry - 1)
+    # downside of holding to the window end (rule R2), and the standard stop with no profit target (rule R5)
+    mae = min(side * 100 * ((l if side > 0 else h) / entry - 1) for t, o, h, l, cl in path)
+    r5 = next((-stp for t, o, h, l, cl in path if side * 100 * ((l if side > 0 else h) / entry - 1) <= -stp), move_end)
     prob = float(f.get("probability") or 0.5)
     return {
         "id": e["id"], "asset": asset, "direction": p["direction"], "made": iso(made), "window_h": win, "state": e.get("state"),
@@ -209,7 +212,8 @@ def build_record(e, p, f, made, venue, cal, now):
         "gates": g, "passes_all": all(g.values()),
         "trade": {"entry": entry, "target_pct": round(tgt, 4), "stop_pct": round(stp, 4), "exit": round(exit_p, 6), "exit_reason": why,
                   "hours": round((t_exit - path[0][0]) / 3600, 2), "gross_pct": round(gross, 4), "net_pct": round(gross - ROUND_TRIP_COST_PCT, 4),
-                  "move_to_window_end_pct": round(move_end, 4), "beyond_noise": abs(move_end) >= sig_win},
+                  "move_to_window_end_pct": round(move_end, 4), "beyond_noise": abs(move_end) >= sig_win,
+                  "worst_against_to_end_pct": round(mae, 4), "stop_no_target_net_pct": round(r5 - ROUND_TRIP_COST_PCT, 4)},
         "ex_ante_ev_pct": round(prob * tgt - (1 - prob) * stp - ROUND_TRIP_COST_PCT, 4),
         "rules": RULES_HASH, "recorded_at": iso(now),
     }

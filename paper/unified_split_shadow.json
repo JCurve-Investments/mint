@@ -5,8 +5,10 @@
  "rules": {
   "R0-every-forecast": "Take every forecast in MINT's direction, standard target and stop (the plain baseline).",
   "R1-reversal": "Only forecasts that go against the last 24 hours' price trend (reversal calls).",
-  "R2-hold-to-end": "Every forecast, no target or stop: hold to the end of the forecast window.",
+  "R2-hold-to-end": "EXPERIMENTAL, NOT TRADABLE as is: every forecast, no target or stop, held to the window end. Historical worst move against a Bitcoin position while held: -28% (5% of trades worse than -13%).",
   "R3-fresh": "Only forecasts whose news is at most 60 minutes old.",
-  "R4-fresh-reversal-hold": "Fresh (60 min) reversal calls, held to the end of the window."
- }
+  "R4-fresh-reversal-hold": "Fresh (60 min) reversal calls, held to the end of the window.",
+  "R5-stop-no-target": "The standard stop, but no profit target: exit at the stop or at the window end (lets winners run, cuts losers). Added 20 Dec; recorded for forecasts from then on."
+ },
+ "r5_added_at": "2026-12-20"
 }
