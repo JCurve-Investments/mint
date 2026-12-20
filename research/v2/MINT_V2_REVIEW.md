@@ -45,8 +45,8 @@ trading used to confirm implementation rather than to discover the edge.**
 1. **No directional information in the input (fundamental for this approach).** Public headlines are seen by
    everyone; for liquid assets they are priced in seconds to minutes. MINT sees them 5 minutes to 5 hours later
    (25% of detections > 4.9 h). This cannot be fixed by better prompts or better weights.
-2. **Wrong horizon for the cost structure (solvable).** 0.18% round trip vs gold's typical 1–6 h move of a few
-   basis points makes intraday gold trading a cost machine. BTC is better but still marginal. At daily/weekly
+2. **Wrong horizon for the cost structure (solvable).** Following MINT on gold earned +0.07% gross per forecast
+   against a 0.18% round-trip cost, and Stage 1 found intraday break-even needs a 62–72% hit rate at 6 h. BTC is better but still marginal. At daily/weekly
    horizons, the same cost is 5–20× smaller relative to the move.
 3. **Statistical power (partly fundamental).** 307 forecasts in one month, one regime (BTC −27%, 88% of forecasts
    "down"). The positive BTC result in the first half was the bear market, not MINT. To confirm a Sharpe-1 strategy
