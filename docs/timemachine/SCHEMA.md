@@ -26,7 +26,7 @@ expected_net_pct, expected_range:[lo,hi], evidence_n, cost_pct, vol_pct, exit_da
 days_held, grade, evidence:{label, n, won, avg_net_pct}, next_checkpoint, open?}`
 
 - Everything known at entry (contributions, expected values, size, costs) must use only data up to `entry_date`.
-- `grade` ∈ `sound_good`, `sound_unlucky`, `weak_lucky`, `weak_poor`, `wrong` (decision quality separated from outcome).
+- `grade` ∈ `sound_good`, `sound_unlucky`, `weak_lucky`, `weak_poor`, `wrong`. Decision quality must come only from information at entry (sample rule: sound = expected net > costs AND ≥10 similar past trades AND |signal| ≥ 0.2); the outcome only picks good/unlucky or lucky/poor; `wrong` = net result below `expected_range[0]`.
 - `evidence` uses only trades closed on or before `exit_date`.
 - `next_checkpoint` = id of the first checkpoint after `exit_date` (the viewer shows its changes only once reached).
 
