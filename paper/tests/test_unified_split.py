@@ -112,7 +112,9 @@ def test_per_asset_review_and_rule_challengers(tmp_path):
         r = _two_asset_rows(1, 100 + i, start=T0 + timedelta(hours=3 * i))[0]
         r.update(id=f"R{i}", asset=a)
         r["features"]["news_age_min"] = 10 if i % 2 else 300
-        r["trade"].update(net_pct=-0.5, move_to_window_end_pct=1.0)       # standard trade loses; holding to the end wins
+        r["trade"].update(net_pct=-0.5, move_to_window_end_pct=1.0, worst_against_to_end_pct=-2.0 - i % 3)   # standard loses; holding wins
+        if i >= 50:
+            r["trade"]["stop_no_target_net_pct"] = 0.3                                  # R5 recorded from the 20 Dec change on
         rows.append(r)
     (base / "gates" / "opportunities.json").write_text(json.dumps({"items": {r["id"]: r for r in rows}}))
     m = asset_model("Bitcoin", intercept=-0.18)
@@ -128,4 +130,7 @@ def test_per_asset_review_and_rule_challengers(tmp_path):
     assert p["live model"]["traded"] == 0 and p["R2-hold-to-end"]["value_per_forecast_pct"] == round(1.0 - 0.18, 4)
     assert p["R2-hold-to-end"]["status"].startswith("advantage shown") and p["R0-every-forecast"]["status"] == "no advantage yet"
     assert p["R3-fresh"]["traded"] == sum(1 for r in rows if r["asset"] == "Bitcoin" and r["features"]["news_age_min"] <= 60)
+    assert p["R5-stop-no-target"]["traded"] == sum(1 for i, r in enumerate(rows) if r["asset"] == "Bitcoin" and i >= 50)
+    d = p["R2-hold-to-end"]["downside"]
+    assert d["worst_pct"] == round(1.0 - 0.18, 4) and d["worst_against_while_held_pct"] == -4.0 and d["share_losing"] == 0.0
     assert json.loads((tmp_path / "docs" / "unified_btc_review.json").read_text())["portfolio"] == "UB"

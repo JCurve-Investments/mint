@@ -152,3 +152,14 @@ def test_holm_is_monotone_and_never_below_raw():
     assert all(x["p_holm"] >= x["p_vs_random"] for x in s)
     fresh_only = next(x for x in ev["sets"] if x["gates"] == ["fresh"])
     assert fresh_only["accepted"]["mean_net_pct"] == 1.0 and fresh_only["diff_ci95"][0] > 0
+
+
+def test_records_downside_and_stop_without_target():
+    up = lambda t: wave(t) if t < T0.timestamp() + 600 else 100 * 1.02      # +2% ten minutes in, held to the end
+    r = rec(event(mid=1.0), price=up)["trade"]
+    assert r["exit_reason"] == "target"                                     # the standard trade takes +1%
+    assert abs(r["stop_no_target_net_pct"] - (r["move_to_window_end_pct"] - gates.ROUND_TRIP_COST_PCT)) < 1e-6   # R5 keeps the +2%
+    assert r["worst_against_to_end_pct"] <= 0
+    s = rec(event(direction="down", mid=1.0), price=up)["trade"]
+    assert abs(s["stop_no_target_net_pct"] - (-s["stop_pct"] - gates.ROUND_TRIP_COST_PCT)) < 1e-6        # R5 is stopped like the standard trade
+    assert s["worst_against_to_end_pct"] <= -1.5                        # about -2% from an entry near 100

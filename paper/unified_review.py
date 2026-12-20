@@ -132,15 +132,21 @@ def rule_challengers(rows, model, shadow):
     fresh = lambda r: (r["features"]["news_age_min"] or 0) <= FRESH_MIN
     against = lambda r: (r["x"][L.FEATURES.index("trend_with_side")] or 0) < 0
     live = [r["y"] if L.decide(model, r["x"])[0] else 0.0 for r in rows]
+    r5 = lambda r: r["trade"].get("stop_no_target_net_pct")
     pol = {"live model": live,
            "R0-every-forecast": [r["y"] for r in rows],
            "R1-reversal": [r["y"] if against(r) else 0.0 for r in rows],
            "R2-hold-to-end": [hold_to_end(r) for r in rows],
            "R3-fresh": [r["y"] if fresh(r) else 0.0 for r in rows],
            "R4-fresh-reversal-hold": [hold_to_end(r) if fresh(r) and against(r) else 0.0 for r in rows]}
+    r5rows = [i for i, r in enumerate(rows) if r5(r) is not None]          # recorded from 20 Dec on
+    traded_r5 = [i in r5rows for i in range(len(rows))]
     traded = {"live model": [L.decide(model, r["x"])[0] for r in rows], "R0-every-forecast": [True] * len(rows),
               "R1-reversal": [against(r) for r in rows], "R2-hold-to-end": [True] * len(rows),
               "R3-fresh": [fresh(r) for r in rows], "R4-fresh-reversal-hold": [fresh(r) and against(r) for r in rows]}
+    if r5rows:                                                              # compared with the live model on the same forecasts only
+        pol["R5-stop-no-target"] = [r5(rows[i]) if traded_r5[i] else 0.0 for i in range(len(rows))]
+        traded["R5-stop-no-target"] = traded_r5
     n, ep = len(rows), len({r["ep"] for r in rows})
     what = (shadow or {}).get("rules", {})
     out = {}
@@ -148,6 +154,13 @@ def rule_challengers(rows, model, shadow):
         o = {"what": what.get(k, "the per-asset model in use" if k == "live model" else ""), "forecasts": n, "traded": sum(traded[k]),
              "value_per_forecast_pct": _mean(v), "traded_mean_pct": _mean([x for x, t in zip(v, traded[k]) if t]),
              "cumulative_pct": round(sum(v), 3) if v else None}
+        tv = [x for x, t in zip(v, traded[k]) if t]
+        if tv:                                                              # downside of each rule's own trades
+            o["downside"] = {"share_losing": round(sum(x < 0 for x in tv) / len(tv), 3), "p5_pct": _q(tv, .05), "worst_pct": round(min(tv), 4)}
+        if k in ("R2-hold-to-end", "R4-fresh-reversal-hold"):
+            m = [r["trade"].get("worst_against_to_end_pct") for r, t in zip(rows, traded[k]) if t and r["trade"].get("worst_against_to_end_pct") is not None]
+            if m:
+                o["downside"].update(worst_against_while_held_p5_pct=_q(m, .05), worst_against_while_held_pct=round(min(m), 4))
         if k != "live model" and n:
             o["diff_vs_live_ci95"] = _boot_diff(rows, v, live) if n >= 5 else None
             ok = _status(n, ep) == "enough data" and o["diff_vs_live_ci95"] and o["diff_vs_live_ci95"][0] > 0 and (o["value_per_forecast_pct"] or 0) > 0
