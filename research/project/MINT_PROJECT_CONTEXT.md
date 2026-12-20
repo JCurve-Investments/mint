@@ -287,8 +287,8 @@ Components (new code under `research/timemachine/` first; promoted to `paper/` o
 
 | Period | Use |
 |---|---|
-| 2021-12 → 2022-11 | Warm-up (features need history; frozen twin fitted here) — includes 2022 bear (LUNA, FTX) |
-| 2022-12 → 2025-06 | Development: simulation runs, method comparison, design choices (2023–24 bull, ETF launch, halving; gold bull) |
+| 2019-01 → 2019-12 | Warm-up (features need history; frozen twin fitted here). Daily spot data (Yahoo BTC-USD, GC=F); Kraken perps did not exist yet, so costs use the Kraken fee model and funding is **estimated and flagged** |
+| 2020-01 → 2025-06 | Development: simulation runs, method comparison, design choices. The user wants the replay to start in **2020** (COVID crash, 2020–21 bull, 2022 bear with LUNA/FTX, 2023–24 bull with ETF launch and halving, gold bull) |
 | 2025-07 → 2026-12 | **Locked historical holdout** — opened once per final design (partly seen in Stages 1–5: caveat 5) |
 | 2027-01 → | Forward paper trading = truly unseen final judge (≥3 months, ideally 6+) |
 
@@ -382,6 +382,10 @@ frozen twin with CI > 0 and drawdown not worse; else ship frozen.
 sizing, execution, cost, regime); pattern mining produces hypotheses tagged with the fold they came from; they
 can only be tested in later folds.
 
+**T11 — Time Machine replay viewer (user request, 20 Dec).** See section 11. Build once T2 produces a real
+simulation journal (T7 adds the lessons). Until then only a layout prototype with clearly labelled sample data.
+Gate: plays smoothly on phone and laptop, every trade opens its explanation, every number traceable to the journal.
+
 **T8 — Final assembly + holdout.** Freeze the V2 design per asset from T2–T7, write the pre-registration, open the
 2025-07→2026-12 holdout once, report against Section 5 criteria, with limitations (Section 6.6).
 
@@ -391,9 +395,59 @@ UB/UG with dashboard cards, tests, no real orders. Merge only on "Merge <branch>
 **T10 — Monitoring.** Weekly read of live portfolios (UB/UG, A–D, benchmarks, challengers, R0–R5) and rule
 (a)–(e) decisions. (Currently done by the scheduled task in the original session.)
 
-Order: T1 → T2 → (T3, T4, T5 in parallel) → T6 → T7 (can start with T2) → T8 → T9. T10 continuous.
+Order: T1 → T2 → (T3, T4, T5 in parallel) → T6 → T7 (can start with T2) → T11 (after T2/T7) → T8 → T9. T10 continuous.
 
 ---
+
+## 11. Time Machine replay viewer — user's requirements and design spec
+
+User's request (20 Dec 2026): *"I want to see an animation of the strategy at work, e.g. in 2020 we can see the
+trades it makes and there is a small explanation attached if I want more info on why it made that trade, and
+later, X days later, we can see what it learnt from that trade, whether it was good or not, why, and what it will
+do next time. Smooth, interactive animations. Clean."*
+
+**What the user sees**
+- Tabs: **Bitcoin** · **Gold** (independent models). Header shows the simulated date, portfolio value and
+  "Simulated on historical data — not real trading" (always visible).
+- **Playback bar:** play / pause, speed (1 day/s, 1 week/s, 1 month/s), draggable scrubber 2020 → today, jump
+  to next trade, jump to next learning checkpoint. Keyboard: space, ← →.
+- **Animated price chart:** the line draws forward as time passes; background bands tint the regime
+  (bull / bear / sideways / high volatility) with a small legend.
+- **Trade markers** appear as they happen (▲ long, ▼ short, ● exit; hollow ○ = missed opportunity or
+  abstained decision). Hover: one-line summary. Click/tap: the **trade card** slides in.
+- **Trade card, part 1 — "Why it traded"** (shown at entry): plain sentence ("Bought because the 3-month trend
+  was up and funding was not crowded"), top 3 factor contributions as small bars, expected net profit after
+  costs with its uncertainty range, position size and why (volatility), costs paid.
+- **Trade card, part 2 — "X days later"** (unlocks only when playback reaches the exit, so no hindsight in the
+  animation): result after costs; **decision grade** separated from outcome —
+  good decision + good result / good decision + bad luck / bad decision + lucky / bad decision + bad result —
+  judged by whether the result sat inside the expected range and whether the inputs were valid at the time;
+  **what it learnt:** the evidence this trade added (e.g. "trend-up trades in high volatility: 14 so far, average
+  −0.3%"); **what it will do next time:** shown only when a scheduled learning checkpoint actually changed a
+  weight or rule, with the before → after values and the evidence; otherwise "No change yet — one trade is not
+  enough evidence" (rules are never changed by a single trade).
+- **Learning checkpoints** appear as small diamonds on the timeline; clicking shows the weight changes, the
+  test they passed, and the frozen-twin comparison.
+- **Equity panel:** learning model vs frozen twin vs buy-and-hold, drawn in step with playback; numbers for
+  return, drawdown, win rate, costs.
+- **Trade list** (collapsible): every trade with filters (won/lost, long/short, regime), clicking jumps the
+  playback there.
+
+**Rules**
+- All text in cards is generated **mechanically** from the simulation journal (templates filled with logged
+  numbers). No LLM writes explanations of historical trades (hindsight risk), and nothing is shown that the
+  model could not have known at that moment, except in part 2 after the exit date is reached.
+- Data source: `docs/timemachine/replay_btc.json`, `replay_gold.json` exported by T2/T7 (trades, decisions,
+  abstentions, checkpoints, equity series, regimes, factor contributions). Thinned to daily points to keep
+  files small (< 2 MB each).
+- Style: same quiet-luxury look as the paper dashboard (muted colours, gold accent, strong typography,
+  generous spacing); smooth 60 fps animation with `requestAnimationFrame` on canvas/SVG, eased card
+  transitions (200–300 ms), respects "reduce motion". Works on phone (cards become bottom sheets) and laptop.
+  No external libraries required.
+- Location: `docs/timemachine/index.html` (served at https://jcurve-investments.github.io/mint/timemachine/),
+  linked from the paper dashboard and the main site. Merge to main only with user approval.
+- Tests: JSON schema check, every trade id in the list opens a card, part 2 hidden before exit date, page loads
+  with no console errors (Playwright, desktop + phone).
 
 ## 10. Glossary (plain English)
 - **Paper trading:** pretend trades with real live prices; no money.
