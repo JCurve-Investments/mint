@@ -262,9 +262,10 @@ def series(name):
     return _read(name)
 
 
-def panel(names, field="close", start="2014-01-01", end=None):
+def panel(names, field="close", start="2014-01-01", end=None, stamp=False):
     """Daily panel on the 00:00 UTC decision clock: value[name][day] = latest `field` with available_at <= day 00:00Z.
-    Returns (days, {name: [values]}). This is the only sanctioned way to align series of different calendars."""
+    Returns (days, {name: [values]}). stamp=True returns the observation date (t) of that value instead.
+    This is the only sanctioned way to align series of different calendars."""
     end = end or iso(dt.datetime.now(UTC))[:10]
     d0, d1 = dt.date.fromisoformat(start), dt.date.fromisoformat(end)
     days = [d0 + dt.timedelta(days=k) for k in range((d1 - d0).days + 1)]
@@ -276,7 +277,7 @@ def panel(names, field="close", start="2014-01-01", end=None):
             cut = d.isoformat() + "T00:00:00Z"
             while j < len(rows) and rows[j]["available_at"] <= cut:
                 if rows[j].get(f) is not None:
-                    last = rows[j][f]
+                    last = rows[j]["t"][:10] if stamp else rows[j][f]
                 j += 1
             vals.append(last)
         out[n] = vals
