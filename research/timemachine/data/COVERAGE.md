@@ -30,7 +30,7 @@ y_vix              3264  2014-01-02  2026-12-18  Yahoo Finance chart API
 ## Gaps and caveats
 - **Kraken funding**: only about one year (API limit). The carry sleeve (T3) can only be tested on that year.
 - **Kraken perp candles**: BTC from 2022-03, PAXG from 2023-08. Before that, simulations use Yahoo spot prices plus modelled costs, and say so.
-- **FRED**: DFII10 (10y real yield) stored. T10YIE and DGS10 blocked by FRED rate limiting from this container. They are not needed: nominal 10y = Yahoo ^TNX/10, breakeven = nominal - DFII10. Latest vintage only (ALFRED unreachable); these Treasury series are rarely revised.
+- **FRED**: DFII10, DGS10 and T10YIE stored (FRED rate-limits browser-like clients; the fetcher retries). Latest vintage only (ALFRED unreachable); these Treasury series are rarely revised.
 - **COT**: release timing modelled as Saturday 00:00 UTC after the Tuesday position (normal Friday 15:30 ET release), next Tuesday for holiday weeks. Conservative: data becomes usable on or after its real release.
 - **Yahoo adjclose** is back-adjusted with later dividends: signals use `close` only.
 - **Coin Metrics on-chain CSV** (ends 2026-05-23, revisable) deliberately not included yet; add only if T4 pre-registers an on-chain factor.
