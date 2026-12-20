@@ -353,7 +353,7 @@ function viewport(dt){const full=S.t1-S.t0,tgt=(WINDOWS[S.win]||0)*DAY||full,k=r
 function X(c,t){return PAD.l+(t-S.vx0)/(S.vx1-S.vx0)*(c._w-PAD.l-PAD.r);}
 function tAtX(c,x){return S.vx0+(x-PAD.l)/(c._w-PAD.l-PAD.r)*(S.vx1-S.vx0);}
 function niceTicks(lo,hi,n){const span=hi-lo;if(!(span>0))return [];const step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0))),f=step0/mag,step=(f<1.5?1:f<3?2:f<7?5:10)*mag;const out=[];for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)out.push(v);return out;}
-function axisMoney(v){return v>=1e4?"$"+Math.round(v/1000)+"k":"$"+Math.round(v).toLocaleString("en-US");}
+function axisMoney(v){if(v>=1e4){const k=v/1000;return "$"+(Math.abs(k-Math.round(k))<1e-6?Math.round(k):+k.toFixed(1))+"k";}return "$"+Math.round(v).toLocaleString("en-US");}
 function easeR(cur,tgt,dt){if(!cur||dt>=1||reduce)return tgt.slice();const k=1-Math.exp(-dt*7);return [cur[0]+(tgt[0]-cur[0])*k,cur[1]+(tgt[1]-cur[1])*k];}
 function timeTicks(c,g,top,bot){const span=S.vx1-S.vx0,ticks=[],d0=new Date(Math.max(S.vx0,S.t0-400*DAY)),y1=new Date(S.vx1).getUTCFullYear();
   const day0=Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth(),d0.getUTCDate()),short=t=>fmtD(t).replace(/ \d{4}$/,"");
