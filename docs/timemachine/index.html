@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MINT · Time Machine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--surface:#FFFFFF;--ink:#17191C;--soft:#4A4F57;--muted:#6B7079;--faint:#9A9DA4;--line:#E7E2D8;--line2:#EFEBE3;--track:#F1EEE7;
+--gold:#C9A227;--goldtext:#9A7714;--up:#13795B;--upbg:#EAF5F0;--down:#B6430F;--downbg:#FBEDE6;--amber:#8A5A00;--amberbg:#FBF3E2;
+--ease:cubic-bezier(.22,.8,.22,1);--r:22px;
+--sh:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(23,25,28,.04),0 14px 34px -20px rgba(23,25,28,.22);
+--shh:0 1px 0 rgba(255,255,255,.9) inset,0 2px 4px rgba(23,25,28,.05),0 24px 44px -22px rgba(23,25,28,.32)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:110px}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px}
+.serif{font-family:Newsreader,Georgia,serif}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:10px}
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:26px;letter-spacing:-.01em}
+.brand span{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.nav{display:flex;gap:14px;font-size:13px;color:var(--muted)}
+.nav a{text-decoration:none}.nav a:hover{color:var(--ink)}
+.seg{display:inline-flex;background:var(--track);border-radius:999px;padding:4px;position:relative}
+.seg button{position:relative;z-index:1;padding:8px 18px;border-radius:999px;font-weight:500;font-size:14px;color:var(--muted);transition:color .3s var(--ease)}
+.seg button[aria-selected=true]{color:var(--ink)}
+.seg .pill{position:absolute;top:4px;bottom:4px;border-radius:999px;background:var(--surface);box-shadow:0 1px 3px rgba(23,25,28,.12);transition:left .45s var(--ease),width .45s var(--ease)}
+.seg.small button{padding:6px 12px;font-size:12.5px}
+/* data badge */
+.badge{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.badge.sample{background:var(--amberbg);color:var(--amber)}
+.badge.real{background:var(--upbg);color:var(--up)}
+.badge i{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.notice{margin-top:18px;border-radius:16px;background:var(--amberbg);color:#5E4300;padding:12px 16px;font-size:13.5px;display:flex;gap:10px;align-items:flex-start}
+.notice.real{background:var(--upbg);color:#0C4F3B}
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:14px;margin-top:22px}
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--sh);padding:20px 22px;border:1px solid rgba(231,226,216,.6)}
+.k{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.big{font-family:Newsreader,Georgia,serif;font-size:34px;line-height:1.15;letter-spacing:-.01em;margin-top:6px;font-variant-numeric:tabular-nums}
+.mid{font-size:22px;font-weight:600;margin-top:8px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600;transition:background .4s var(--ease),color .4s var(--ease)}
+.chip.long{background:var(--upbg);color:var(--up)}.chip.short{background:var(--downbg);color:var(--down)}.chip.flat{background:var(--track);color:var(--soft)}
+.chip.r0{background:var(--upbg);color:var(--up)}.chip.r1{background:var(--downbg);color:var(--down)}.chip.r2{background:var(--track);color:var(--soft)}.chip.r3{background:var(--amberbg);color:var(--amber)}
+.up{color:var(--up)}.down{color:var(--down)}
+/* chart */
+.chartcard{margin-top:14px;padding:18px 18px 12px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 4px 10px}
+.chead h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:20px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.canvaswrap{position:relative}
+canvas{display:block;width:100%}
+#price{height:360px}#strip{height:46px;margin-top:6px}#equity{height:230px}
+.tip{position:absolute;pointer-events:none;background:rgba(23,25,28,.92);color:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.45;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:5}
+.tip.on{opacity:1;transform:none}
+.tip b{font-weight:600}
+.tip .t{color:#C8CBD0}
+.watermark{position:absolute;right:58px;top:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);opacity:.55;pointer-events:none}
+/* grid below */
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:var(--bg);border-radius:14px;padding:10px 12px}
+.stat .n{font-weight:600;font-size:17px;font-variant-numeric:tabular-nums;margin-top:2px}
+.stat .s{font-size:12px;color:var(--muted)}
+.caution{margin-top:12px;font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+/* weights */
+.w-row{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;margin-top:12px;font-size:13.5px}
+.w-bar{position:relative;height:10px;background:var(--track);border-radius:6px}
+.w-zero{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line)}
+.w-fill{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--gold);transition:left .8s var(--ease),width .8s var(--ease),background .8s}
+.w-ghost{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--soft);opacity:.35;border-radius:2px;transition:left .8s var(--ease)}
+.w-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.w-name{color:var(--soft)}
+.flash{animation:flash 1.2s var(--ease)}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(201,162,39,.45)}100%{box-shadow:0 0 0 14px rgba(201,162,39,0)}}
+/* checkpoints */
+.cps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;min-height:34px}
+.cp{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:var(--bg);font-size:12.5px;color:var(--soft);transition:transform .25s var(--ease),background .25s;animation:pop .45s var(--ease)}
+.cp:hover{transform:translateY(-1px);background:var(--track)}
+.cp .d{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--goldtext);border-radius:2px}
+.cp.ok .d{background:var(--gold);border-color:var(--gold)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+/* feed */
+.feed{margin-top:10px;display:flex;flex-direction:column;gap:2px}
+.ev{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:9px 8px;border-radius:12px;text-align:left;width:100%;transition:background .2s;animation:slide .45s var(--ease)}
+.ev:hover{background:var(--bg)}
+.ev .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700}
+.ev .tx{font-size:13.5px;color:var(--soft);line-height:1.35}
+.ev .tx b{color:var(--ink);font-weight:600}
+.ev .dt{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+@keyframes slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.empty{color:var(--faint);font-size:13px;padding:10px 4px}
+/* controls */
+.controls{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(1136px,calc(100% - 24px));background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-radius:20px;box-shadow:var(--shh);border:1px solid rgba(231,226,216,.8);padding:10px 14px;display:flex;align-items:center;gap:12px;z-index:20}
+.cbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;transition:background .2s,transform .15s}
+.cbtn:hover{background:var(--track)}.cbtn:active{transform:scale(.94)}
+.cbtn.play{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff}
+.cbtn.play:hover{background:#2B2E33}
+.cbtn svg{width:18px;height:18px}
+.scrub{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.scrub .lab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--p,0%),var(--track) var(--p,0%))}
+input[type=range]::-moz-range-track{height:5px;border-radius:4px;background:var(--track)}
+input[type=range]::-moz-range-progress{height:5px;border-radius:4px;background:var(--gold)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--gold);margin-top:-5.5px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--gold)}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(23,25,28,.18);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);z-index:30}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:12px;right:12px;bottom:12px;width:min(440px,calc(100% - 24px));background:var(--surface);border-radius:24px;box-shadow:0 30px 80px -20px rgba(23,25,28,.35);transform:translateX(calc(100% + 24px));transition:transform .45s var(--ease);z-index:31;display:flex;flex-direction:column;overflow:hidden}
+.drawer.on{transform:none}
+.dhead{padding:20px 22px 14px;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.dhead h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:23px;line-height:1.2}
+.dbody{padding:6px 22px 26px;overflow:auto;flex:1}
+.sec{padding:16px 0;border-bottom:1px solid var(--line2)}
+.sec:last-child{border-bottom:0}
+.sec h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px}
+.sec p{font-size:14px;color:var(--soft);margin-top:6px}
+.sec p b{color:var(--ink)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:13.5px;margin-top:8px}
+.kv span:nth-child(odd){color:var(--muted)}.kv span:nth-child(even){font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.cbar{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:12.5px;margin-top:8px;color:var(--soft)}
+.cbar .tr{position:relative;height:8px;background:var(--track);border-radius:5px}
+.cbar .tr i{position:absolute;top:0;bottom:0;border-radius:5px}
+.lock{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:14px;color:var(--muted);font-size:13.5px}
+.lock svg{flex:none;width:22px;height:22px;color:var(--faint)}
+.grade{display:inline-flex;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.g-sound_good{background:var(--upbg);color:var(--up)}.g-sound_unlucky{background:var(--track);color:var(--soft)}
+.g-weak_lucky{background:var(--amberbg);color:var(--amber)}.g-weak_poor{background:var(--downbg);color:var(--down)}.g-wrong{background:var(--downbg);color:var(--down)}
+.x{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}.x:hover{background:var(--track)}
+table.wt{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+table.wt th{font-weight:500;color:var(--muted);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line2)}
+table.wt th:first-child,table.wt td:first-child{text-align:left}
+table.wt td{padding:7px 4px;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line2)}
+.foot{margin-top:26px;color:var(--faint);font-size:12.5px;line-height:1.6}
+details.tbl{margin-top:14px}
+details.tbl summary{cursor:pointer;color:var(--soft);font-size:13.5px;font-weight:500;list-style:none;display:flex;align-items:center;gap:8px}
+details.tbl summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .25s var(--ease)}
+details.tbl[open] summary::before{transform:rotate(45deg)}
+.tlist{max-height:360px;overflow:auto;margin-top:10px}
+.tlist table{width:100%;border-collapse:collapse;font-size:13px}
+.tlist th{position:sticky;top:0;background:var(--surface);text-align:left;font-weight:500;color:var(--muted);padding:7px 6px;border-bottom:1px solid var(--line2)}
+.tlist td{padding:8px 6px;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums}
+.tlist tr{cursor:pointer;transition:background .15s}.tlist tbody tr:hover{background:var(--bg)}
+.err{margin-top:30px}
+.skeleton{height:360px;border-radius:16px;background:linear-gradient(90deg,var(--track),#F7F4EE,var(--track));background-size:200% 100%;animation:sk 1.4s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.fade{animation:fadein .5s var(--ease)}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.hero{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}#price{height:300px}}
+@media (max-width:560px){.wrap{padding:18px 14px}.big{font-size:24px}.mid{font-size:18px}.hero{gap:10px;margin-top:14px}.hero .card{padding:14px 16px}.notice{font-size:12.5px;padding:10px 12px}.nav{width:100%;justify-content:flex-end;margin-top:-6px}.scrub .lab span:first-child,.scrub .lab span:last-child{display:none}.scrub .lab{justify-content:center}.chartcard{padding:14px 10px 10px}#price{height:260px}#equity{height:200px}
+ .controls{gap:6px;padding:8px 10px;bottom:10px}.cbtn{width:36px;height:36px}.hide-s{display:none!important}
+ .drawer{top:auto;left:0;right:0;bottom:0;width:100%;height:86vh;border-radius:24px 24px 0 0;transform:translateY(100%)}
+ .drawer.on{transform:none}.stats{grid-template-columns:1fr 1fr 1fr}.watermark{right:10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><b>MINT</b><span>Time Machine</span></div>
+    <div class="seg" id="tabs" role="tablist" aria-label="Asset">
+      <div class="pill"></div>
+      <button role="tab" data-a="btc" aria-selected="true">Bitcoin</button>
+      <button role="tab" data-a="gold" aria-selected="false">Gold</button>
+    </div>
+    <div class="nav"><a href="../paper/">Paper trading</a><a href="../">MINT home</a></div>
+  </div>
+  <div id="noticeBox"></div>
+  <div id="app"><div class="skeleton" style="margin-top:22px"></div></div>
+  <div class="foot">The replay only shows what the model could have known on each date: prices, trades and lessons appear as the date reaches them. A single profitable trade is never evidence of skill; judge the model by many trades, its learning record against the frozen twin, and the comparison with buy-and-hold. Paper research only: no real money, no orders.</div>
+</div>
+
+<div class="controls" id="controls" aria-label="Playback">
+  <button class="cbtn" id="bStart" title="Back to start (Home)" aria-label="Back to start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 5v14M19 6l-9 6 9 6V6z"/></svg></button>
+  <button class="cbtn" id="bPrev" title="Previous event (←)" aria-label="Previous event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="cbtn play" id="bPlay" title="Play / pause (space)" aria-label="Play"><svg id="icPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+  <button class="cbtn" id="bNext" title="Next event (→)" aria-label="Next event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="scrub">
+    <div class="lab"><span id="lStart"></span><span id="lNow" style="color:var(--ink);font-weight:600"></span><span id="lEnd"></span></div>
+    <input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-label="Replay date">
+  </div>
+  <div class="seg small hide-s" id="speed" aria-label="Speed">
+    <div class="pill"></div>
+    <button data-s="1" aria-selected="false">1d/s</button>
+    <button data-s="7" aria-selected="false">1w/s</button>
+    <button data-s="30" aria-selected="true">1m/s</button>
+    <button data-s="91" aria-selected="false">3m/s</button>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-labelledby="dTitle">
+  <div class="dhead"><div><div class="k" id="dKicker"></div><h3 id="dTitle"></h3></div><button class="x" id="dClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dbody" id="dBody"></div>
+</aside>
+
+<script>
+"use strict";
+/* ---------- data loading: real simulation output first, sample as fallback ---------- */
+const FILES={btc:{real:"replay_btc.json",sample:"sample_btc.json"},gold:{real:"replay_gold.json",sample:"sample_gold.json"}};
+const REQUIRED=["meta","factors","days","weights","checkpoints","trades"];
+async function getJSON(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(u+" "+r.status);return r.json();}
+function valid(j){return j&&REQUIRED.every(k=>k in j)&&Array.isArray(j.days)&&j.days.length>1;}
+let MANIFEST;
+async function loadAsset(a){
+  if(window.TM_EMBED&&window.TM_EMBED[a])return window.TM_EMBED[a];
+  // manifest.json names the real simulation files once the backend writes them (null until then)
+  if(MANIFEST===undefined){try{MANIFEST=await getJSON("manifest.json");}catch(e){MANIFEST=null;}}
+  const real=MANIFEST?(MANIFEST.real||{})[a]:FILES[a].real;
+  if(real){try{const j=await getJSON(real);if(valid(j)&&j.meta.kind==="simulation")return j;}catch(e){}}
+  const j=await getJSON(FILES[a].sample);if(!valid(j))throw new Error("Replay file is incomplete.");return j;
+}
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const DAY=864e5;
+const toT=d=>Date.parse(d+"T00:00:00Z");
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtD=d=>{const x=new Date(toT(d));return x.getUTCDate()+" "+MON[x.getUTCMonth()]+" "+x.getUTCFullYear();};
+const money=v=>"$"+Math.round(v).toLocaleString("en-US");
+const px=v=>v>=1000?"$"+Math.round(v).toLocaleString("en-US"):"$"+v.toFixed(2);
+const pct=(v,d=1)=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(d)+"%";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const REG_DEFAULT=["Rising","Falling","Sideways","Very volatile"];
+const GRADE={sound_good:["Sound decision, good result","The model expected a profit with enough supporting evidence, and it came."],
+ sound_unlucky:["Sound decision, unlucky result","The loss was inside the range the model expected. Losses like this are part of a working strategy."],
+ weak_lucky:["Weak decision, lucky result","The evidence behind this trade was thin. The profit was luck, not proof of skill."],
+ weak_poor:["Weak decision, poor result","The evidence behind this trade was thin, and it lost."],
+ wrong:["The model was wrong","The result fell below the range the model expected. This is the kind of trade learning should reduce."]};
+
+/* ---------- state ---------- */
+const S={a:"btc",D:null,cache:{},T:0,t0:0,t1:0,idx:0,playing:false,speed:30,last:0,
+  yr:null,ye:null,hover:null,marks:[],sel:null,lastKey:""};
+
+/* ---------- tabs & segmented pills ---------- */
+function placePill(seg){const on=seg.querySelector('[aria-selected=true]'),p=seg.querySelector(".pill");if(!on)return;p.style.left=on.offsetLeft+"px";p.style.width=on.offsetWidth+"px";}
+document.querySelectorAll(".seg").forEach(seg=>{seg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b));placePill(seg);
+  if(b.dataset.a)switchAsset(b.dataset.a);if(b.dataset.s)S.speed=+b.dataset.s;});});
+addEventListener("resize",()=>{document.querySelectorAll(".seg").forEach(placePill);resize();});
+
+async function switchAsset(a){
+  S.a=a;history.replaceState(null,"","#"+a);closeDrawer();
+  try{S.D=S.cache[a]||(S.cache[a]=await loadAsset(a));}catch(e){$("#app").innerHTML='<div class="card err"><b>Replay data could not be loaded.</b><p class="sub">'+esc(e.message)+"</p></div>";return;}
+  prepare();buildApp();S.T=S.t0;S.yr=null;S.ye=null;S.lastKey="";setPlaying(false);resize();frame(true);
+}
+
+/* ---------- prepare data ---------- */
+function prepare(){
+  const D=S.D;D.regimes=D.regimes||REG_DEFAULT;
+  D._t=D.days.map(r=>toT(r[0]));S.t0=D._t[0];S.t1=D._t[D._t.length-1];
+  D._fac=Object.fromEntries(D.factors.map(f=>[f.id,f]));
+  D.trades.forEach(t=>{t._te=toT(t.entry_date);t._tx=t.exit_date?toT(t.exit_date):null;});
+  D.checkpoints.forEach(c=>c._t=toT(c.date));
+  (D.missed||[]).forEach(m=>{m._t=toT(m.date);m._r=toT(m.reveal_date);});
+  // events for prev/next and the feed (time = when the information becomes known)
+  const ev=[];D.trades.forEach(t=>{ev.push({t:t._te,k:"entry",o:t});if(t._tx)ev.push({t:t._tx,k:"exit",o:t});});
+  D.checkpoints.forEach(c=>ev.push({t:c._t,k:"cp",o:c}));(D.missed||[]).forEach(m=>ev.push({t:m._r,k:"miss",o:m}));
+  D._ev=ev.sort((a,b)=>a.t-b.t);
+  $("#lStart").textContent=fmtD(D.days[0][0]);$("#lEnd").textContent=fmtD(D.days[D.days.length-1][0]);
+  const real=D.meta.kind==="simulation";
+  $("#noticeBox").innerHTML=real?
+    '<div class="notice real fade"><span class="badge real"><i></i>Simulation result</span><span>'+esc(D.meta.notice||("Run "+(D.meta.run_id||"")+" · generated "+(D.meta.generated||"")))+"</span></div>":
+    '<div class="notice fade"><span class="badge sample"><i></i>Sample data</span><span>'+esc(D.meta.notice||"Illustrative data, not a MINT result.")+" The real historical simulation replaces this automatically when it is ready.</span></div>";
+}
+function idxAt(T){const t=S.D._t;let lo=0,hi=t.length-1;if(T<t[0])return 0;while(lo<hi){const m=(lo+hi+1)>>1;if(t[m]<=T)lo=m;else hi=m-1;}return lo;}
+
+/* ---------- layout ---------- */
+function buildApp(){
+  const D=S.D,real=D.meta.kind==="simulation";
+  $("#app").innerHTML=`
+  <div class="hero fade">
+    <div class="card"><div class="k">Replay date</div><div class="big" id="hDate">–</div><div class="sub" id="hReg"></div></div>
+    <div class="card"><div class="k">Learning model</div><div class="mid" id="hEq">–</div><div class="sub" id="hEqS"></div></div>
+    <div class="card"><div class="k">${esc(D.meta.asset)} price</div><div class="mid" id="hPx">–</div><div class="sub" id="hPxS"></div></div>
+    <div class="card"><div class="k">Position now</div><div class="mid" id="hPos">–</div><div class="sub" id="hPosS"></div></div>
+  </div>
+  <div class="card chartcard fade">
+    <div class="chead"><h2>${esc(D.meta.asset)} and MINT's decisions</h2>
+      <div class="legend"><span><span class="sw" style="background:var(--up)"></span>Buy (long)</span><span><span class="sw" style="background:var(--down)"></span>Sell (short)</span><span><span class="sw" style="border:1.5px solid var(--faint);border-radius:50%"></span>Missed chance</span><span><span class="sw" style="background:var(--gold);transform:rotate(45deg) scale(.8)"></span>Learning checkpoint</span></div></div>
+    <div class="canvaswrap">${real?"":'<div class="watermark">Sample data</div>'}<canvas id="price" aria-label="Price chart with trades"></canvas><canvas id="strip" aria-label="Market type and position over time"></canvas><div class="tip" id="tip"></div></div>
+    <div class="legend" style="padding:8px 4px 0"><span><span class="sw" style="background:#E2F0EA"></span>Rising market</span><span><span class="sw" style="background:#F8E3D8"></span>Falling</span><span><span class="sw" style="background:var(--track)"></span>Sideways</span><span><span class="sw" style="background:#F6E7C4"></span>Very volatile</span><span style="color:var(--faint)">Bottom row: MINT's position (green long, red short, blank out of market)</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card fade"><div class="chead" style="padding:0 0 6px"><h2>Does learning help?</h2>
+      <div class="legend"><span><span class="sw" style="background:var(--gold)"></span>Learning model</span><span><span class="sw" style="background:var(--soft)"></span>Frozen twin (never learns)</span><span><span class="sw" style="background:var(--faint)"></span>Buy and hold</span></div></div>
+      <div class="canvaswrap"><canvas id="equity" aria-label="Portfolio value comparison"></canvas><div class="tip" id="tip2"></div></div>
+      <div class="stats" id="stats"></div>
+      <div class="caution" id="caution"></div>
+    </div>
+    <div class="card fade"><div class="chead" style="padding:0"><h2>How MINT weighs the evidence</h2></div>
+      <div class="sub" id="wSince"></div><div id="weights"></div>
+      <div class="sub" style="margin-top:12px">Gold bar = weight in use now. Grey tick = the starting weight, which the frozen twin keeps forever.</div>
+      <div class="k" style="margin-top:18px">Learning checkpoints</div>
+      <div class="cps" id="cps"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card fade"><div class="chead" style="padding:0"><h2>Decision timeline</h2><span class="sub" id="feedN"></span></div><div class="feed" id="feed"></div></div>
+    <div class="card fade"><div class="chead" style="padding:0"><h2>How to read this</h2></div>
+      <p class="sub" style="font-size:13.5px;color:var(--soft)">Press play and MINT moves through history one day at a time. It only knows what was known on that day. Tap a ▲ or ▼ to see <b>why</b> it traded. The <b>result and lesson</b> unlock only once the replay reaches the day the trade closed.</p>
+      <p class="sub" style="font-size:13.5px;color:var(--soft);margin-top:8px">MINT changes its rules only at <b>learning checkpoints</b>, never after a single trade. A change is adopted only when it beats the current rules on data the model had not used to make it.</p>
+      <details class="tbl"><summary>All trades so far</summary><div class="tlist" id="tlist"></div></details>
+    </div>
+  </div>`;
+  $("#price").addEventListener("mousemove",e=>hoverAt(e,"price"));$("#price").addEventListener("mouseleave",()=>{S.hover=null;tipOff();});
+  $("#strip").addEventListener("mousemove",e=>hoverAt(e,"strip"));$("#strip").addEventListener("mouseleave",()=>{S.hover=null;tipOff();});
+  $("#equity").addEventListener("mousemove",e=>hoverAt(e,"equity"));$("#equity").addEventListener("mouseleave",()=>{S.hover=null;tipOff();});
+  $("#price").addEventListener("click",clickPrice);
+  buildWeights();
+}
+
+/* ---------- canvas setup ---------- */
+const PAD={l:12,r:62,t:14,b:26};
+function resize(){["price","strip","equity"].forEach(id=>{const c=document.getElementById(id);if(!c)return;const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);c._w=r.width;c._h=r.height;c._d=d;});frame(true);}
+function X(c,t){return PAD.l+(t-S.t0)/(S.t1-S.t0)*(c._w-PAD.l-PAD.r);}
+function tAtX(c,x){return S.t0+(x-PAD.l)/(c._w-PAD.l-PAD.r)*(S.t1-S.t0);}
+function niceTicks(lo,hi,n){const span=hi-lo,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0))),f=step0/mag,step=(f<1.5?1:f<3?2:f<7?5:10)*mag;const out=[];for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)out.push(v);return out;}
+function ease(cur,tgt,dt){if(!cur)return tgt.slice();const k=reduce?1:1-Math.exp(-dt*7);return [cur[0]+(tgt[0]-cur[0])*k,cur[1]+(tgt[1]-cur[1])*k];}
+function yearTicks(c,g){g.fillStyle=css("--faint");g.font="11px Inter";g.textAlign="center";const y0=new Date(S.t0).getUTCFullYear(),y1=new Date(S.t1).getUTCFullYear();
+  for(let y=y0;y<=y1+1;y++){let t=Date.UTC(y,0,1);if(y===y0&&t<S.t0&&S.t0-t<20*DAY)t=S.t0;if(t<S.t0||t>S.t1)continue;const x=X(c,t);g.fillText(String(y),x,c._h-8);g.strokeStyle=css("--line2");g.beginPath();g.moveTo(x,PAD.t);g.lineTo(x,c._h-PAD.b);g.stroke();}}
+const REGCOL=["rgba(19,121,91,.07)","rgba(182,67,15,.07)","rgba(23,25,28,.025)","rgba(201,162,39,.13)"];
+
+/* ---------- price chart ---------- */
+function drawPrice(dt){
+  const c=document.getElementById("price");if(!c||!c._w)return;const g=c.getContext("2d"),D=S.D,i=S.idx,d=c._d;
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,c._w,c._h);
+  // y range from data seen so far only (never from the future)
+  let lo=Infinity,hi=-Infinity;for(let k=0;k<=i;k++){const p=D.days[k][1];if(p<lo)lo=p;if(p>hi)hi=p;}
+  const pad=(hi-lo)*.12||hi*.05;S.yr=ease(S.yr,[Math.max(0,lo-pad),hi+pad],dt);const [ylo,yhi]=S.yr;
+  const Y=v=>PAD.t+(1-(v-ylo)/(yhi-ylo))*(c._h-PAD.t-PAD.b);
+  // regime bands
+  let k0=0;for(let k=1;k<=i+1;k++){if(k>i||D.days[k][5]!==D.days[k0][5]){const r=D.days[k0][5];if(r!=null){g.fillStyle=REGCOL[r];g.fillRect(X(c,D._t[k0]),PAD.t,X(c,D._t[Math.min(k,i)])-X(c,D._t[k0])+1,c._h-PAD.t-PAD.b);}k0=k;}}
+  yearTicks(c,g);
+  // y grid + labels
+  g.textAlign="left";g.font="11px Inter";for(const v of niceTicks(ylo,yhi,4)){const y=Y(v);g.strokeStyle=css("--line2");g.beginPath();g.moveTo(PAD.l,y);g.lineTo(c._w-PAD.r,y);g.stroke();g.fillStyle=css("--faint");g.fillText(v>=1000?"$"+(v>=1e5?Math.round(v/1000)+"k":(v/1000).toFixed(v%1000?1:0)+"k"):"$"+v.toFixed(0),c._w-PAD.r+8,y+4);}
+  // area + line
+  const grad=g.createLinearGradient(0,PAD.t,0,c._h-PAD.b);grad.addColorStop(0,"rgba(201,162,39,.14)");grad.addColorStop(1,"rgba(201,162,39,0)");
+  g.beginPath();for(let k=0;k<=i;k++){const x=X(c,D._t[k]),y=Y(D.days[k][1]);k?g.lineTo(x,y):g.moveTo(x,y);}
+  g.lineTo(X(c,D._t[i]),c._h-PAD.b);g.lineTo(X(c,D._t[0]),c._h-PAD.b);g.closePath();g.fillStyle=grad;g.fill();
+  g.beginPath();for(let k=0;k<=i;k++){const x=X(c,D._t[k]),y=Y(D.days[k][1]);k?g.lineTo(x,y):g.moveTo(x,y);}
+  g.strokeStyle=css("--ink");g.lineWidth=1.6;g.lineJoin="round";g.stroke();g.lineWidth=1;
+  // markers (only what is known by now)
+  const now=D._t[i];S.marks=[];
+  for(const m of (D.missed||[])){if(m._r>now)continue;const x=X(c,m._t),y=Y(D.days[idxAt(m._t)][1]);g.beginPath();g.arc(x,y,4.5,0,7);g.strokeStyle=css("--faint");g.lineWidth=1.5;g.stroke();g.lineWidth=1;S.marks.push({x,y,k:"miss",o:m});}
+  for(const t of D.trades){if(t._te>now)continue;const x=X(c,t._te),y=Y(t.entry_price),long=t.side==="long",sel=S.sel&&S.sel.o===t;
+    if(t._tx&&t._tx<=now){const x2=X(c,t._tx),y2=Y(t.exit_price);g.setLineDash([2,3]);g.strokeStyle=t.net_pct>=0?"rgba(19,121,91,.45)":"rgba(182,67,15,.45)";g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);
+      g.beginPath();g.arc(x2,y2,3,0,7);g.fillStyle="#fff";g.fill();g.strokeStyle=css("--soft");g.stroke();}
+    const s=sel?8:5.5;if(sel){g.beginPath();g.arc(x,y,14,0,7);g.fillStyle="rgba(201,162,39,.18)";g.fill();}
+    g.beginPath();if(long){g.moveTo(x,y-s-1);g.lineTo(x+s,y+s-1);g.lineTo(x-s,y+s-1);}else{g.moveTo(x,y+s+1);g.lineTo(x+s,y-s+1);g.lineTo(x-s,y-s+1);}g.closePath();
+    g.fillStyle=long?css("--up"):css("--down");g.strokeStyle="#fff";g.lineWidth=2;g.stroke();g.fill();g.lineWidth=1;S.marks.push({x,y,k:"trade",o:t});}
+  for(const cp of D.checkpoints){if(cp._t>now)continue;const x=X(c,cp._t),y=c._h-PAD.b-1;g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillStyle=cp.adopted?css("--gold"):"#fff";g.strokeStyle=css("--goldtext");g.lineWidth=1.2;g.fillRect(-3.5,-3.5,7,7);g.strokeRect(-3.5,-3.5,7,7);g.restore();S.marks.push({x,y,k:"cp",o:cp});}
+  // head
+  const hx=X(c,now),hy=Y(D.days[i][1]),pulse=reduce?0:(Math.sin(performance.now()/260)+1)/2;
+  g.beginPath();g.arc(hx,hy,6+pulse*5,0,7);g.fillStyle="rgba(201,162,39,"+(.28-.2*pulse)+")";g.fill();g.beginPath();g.arc(hx,hy,3.5,0,7);g.fillStyle=css("--gold");g.fill();
+  // hover crosshair
+  if(S.hover&&S.hover.c==="price"){const hi2=S.hover.i;if(hi2<=i){const x=X(c,D._t[hi2]);g.strokeStyle="rgba(23,25,28,.25)";g.beginPath();g.moveTo(x,PAD.t);g.lineTo(x,c._h-PAD.b);g.stroke();g.beginPath();g.arc(x,Y(D.days[hi2][1]),4,0,7);g.fillStyle=css("--ink");g.fill();}}
+}
+/* ---------- strip (regime + position) ---------- */
+function drawStrip(){
+  const c=document.getElementById("strip");if(!c||!c._w)return;const g=c.getContext("2d"),D=S.D,i=S.idx,d=c._d;
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,c._w,c._h);
+  const RC=["#E2F0EA","#F8E3D8",css("--track"),"#F6E7C4"];
+  g.fillStyle=css("--bg");g.fillRect(PAD.l,4,c._w-PAD.l-PAD.r,14);g.fillRect(PAD.l,24,c._w-PAD.l-PAD.r,14);
+  for(let k=0;k<=i;k++){const x=X(c,D._t[k]),w=Math.max(1,X(c,D._t[Math.min(k+1,D._t.length-1)])-x+.6);const r=D.days[k][5];if(r!=null){g.fillStyle=RC[r];g.fillRect(x,4,w,14);}
+    const p=D.days[k][6];if(p){g.fillStyle=p>0?"rgba(19,121,91,"+(.35+.5*Math.min(1,Math.abs(p)))+")":"rgba(182,67,15,"+(.35+.5*Math.min(1,Math.abs(p)))+")";g.fillRect(x,24,w,14);}}
+  g.fillStyle=css("--faint");g.font="10.5px Inter";g.textAlign="left";g.fillText("Market",c._w-PAD.r+8,15);g.fillText("Position",c._w-PAD.r+8,35);
+}
+/* ---------- equity ---------- */
+function drawEquity(dt){
+  const c=document.getElementById("equity");if(!c||!c._w)return;const g=c.getContext("2d"),D=S.D,i=S.idx,d=c._d;
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,c._w,c._h);
+  let lo=Infinity,hi=-Infinity;for(let k=0;k<=i;k++)for(const j of [2,3,4]){const v=D.days[k][j];if(v<lo)lo=v;if(v>hi)hi=v;}
+  const pad=(hi-lo)*.12||500;S.ye=ease(S.ye,[lo-pad,hi+pad],dt);const [ylo,yhi]=S.ye;
+  const Y=v=>PAD.t+(1-(v-ylo)/(yhi-ylo))*(c._h-PAD.t-PAD.b);
+  yearTicks(c,g);g.textAlign="left";g.font="11px Inter";
+  for(const v of niceTicks(ylo,yhi,4)){const y=Y(v);g.strokeStyle=css("--line2");g.beginPath();g.moveTo(PAD.l,y);g.lineTo(c._w-PAD.r,y);g.stroke();g.fillStyle=css("--faint");g.fillText("$"+(v>=1000?(v/1000).toFixed(v%1000?1:0)+"k":Math.round(v)),c._w-PAD.r+8,y+4);}
+  const y10=Y(10000);g.setLineDash([3,4]);g.strokeStyle=css("--faint");g.beginPath();g.moveTo(PAD.l,y10);g.lineTo(c._w-PAD.r,y10);g.stroke();g.setLineDash([]);
+  const L=[[4,css("--faint"),1.4,[4,3]],[3,css("--soft"),1.6,[]],[2,css("--gold"),2.2,[]]];
+  for(const [j,col,w,dash] of L){g.beginPath();for(let k=0;k<=i;k++){const x=X(c,D._t[k]),y=Y(D.days[k][j]);k?g.lineTo(x,y):g.moveTo(x,y);}g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.lineJoin="round";g.stroke();g.setLineDash([]);g.lineWidth=1;
+    g.beginPath();g.arc(X(c,D._t[i]),Y(D.days[i][j]),3,0,7);g.fillStyle=col;g.fill();}
+  if(S.hover&&S.hover.c==="equity"&&S.hover.i<=i){const x=X(c,D._t[S.hover.i]);g.strokeStyle="rgba(23,25,28,.25)";g.beginPath();g.moveTo(x,PAD.t);g.lineTo(x,c._h-PAD.b);g.stroke();}
+}
+/* ---------- hover / click ---------- */
+function hoverAt(e,cid){const c=document.getElementById(cid),r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  const t=tAtX(c,x);let i=idxAt(t);if(i>S.idx){S.hover=null;tipOff();return;}S.hover={c:cid,i};
+  const D=S.D,row=D.days[i];let mk=null;if(cid==="price"){let best=196;for(const m of S.marks){const dd=(m.x-x)**2+(m.y-y)**2;if(dd<best){best=dd;mk=m;}}}
+  c.style.cursor=mk?"pointer":"default";
+  let h;if(mk&&mk.k==="trade"){const t=mk.o;h=`<b>${t.side==="long"?"▲ Bought":"▼ Sold short"} · ${fmtD(t.entry_date)}</b><br><span class="t">${esc(whyLine(t))}</span><br><span class="t">Tap for the full story</span>`;}
+  else if(mk&&mk.k==="cp"){h=`<b>◆ Learning checkpoint · ${fmtD(mk.o.date)}</b><br><span class="t">${mk.o.adopted?"New rules adopted":"Rules kept"} — tap for details</span>`;}
+  else if(mk&&mk.k==="miss"){h=`<b>○ Missed chance · ${fmtD(mk.o.date)}</b><br><span class="t">Price moved ${pct(mk.o.move_pct)} in the next ${S.D.meta.horizon_days||20} days while MINT stayed out</span>`;}
+  else if(cid==="equity"){h=`<b>${fmtD(row[0])}</b><br>Learning <b>${money(row[2])}</b><br><span class="t">Frozen twin</span> ${money(row[3])}<br><span class="t">Buy and hold</span> ${money(row[4])}`;}
+  else{const p=row[6];h=`<b>${fmtD(row[0])}</b><br>${px(row[1])}<br><span class="t">${D.regimes[row[5]]||"–"} market · ${p>0?"long":p<0?"short":"out of market"}</span>`;}
+  const tip=cid==="equity"?$("#tip2"):$("#tip");tip.innerHTML=h;tip.classList.add("on");
+  const wrap=tip.parentElement.getBoundingClientRect(),cx=e.clientX-wrap.left,cy=e.clientY-wrap.top,tw=tip.offsetWidth;
+  tip.style.left=Math.max(4,Math.min(cx+14,wrap.width-tw-4))+"px";tip.style.top=Math.max(4,cy-50)+"px";
+  if(!S.playing)frame(true);}
+function tipOff(){document.querySelectorAll(".tip").forEach(t=>t.classList.remove("on"));if(!S.playing)frame(true);}
+function clickPrice(e){const c=$("#price"),r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let mk=null,best=324;
+  for(const m of S.marks){const dd=(m.x-x)**2+(m.y-y)**2;if(dd<best){best=dd;mk=m;}}if(!mk)return;
+  if(mk.k==="trade")openTrade(mk.o);else if(mk.k==="cp")openCp(mk.o);else openMiss(mk.o);}
+
+/* ---------- text builders (from logged numbers only) ---------- */
+function topFactors(t){return Object.entries(t.contributions||{}).map(([id,v])=>({id,v,f:S.D._fac[id]||{name:id}})).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));}
+function whyLine(t){const dir=t.side==="long"?1:-1,f=topFactors(t),pro=f.filter(x=>x.v*dir>0).slice(0,2).map(x=>x.f.name.toLowerCase());
+  return (t.side==="long"?"Bought":"Sold short")+(pro.length?" mainly because of the "+pro.join(" and the "):"")+".";}
+function regName(r){return (S.D.regimes||REG_DEFAULT)[r]||"–";}
+
+/* ---------- drawer ---------- */
+function openDrawer(k,title,html){$("#dKicker").textContent=k;$("#dTitle").textContent=title;$("#dBody").innerHTML=html;$("#dBody").scrollTop=0;$("#drawer").classList.add("on");$("#scrim").classList.add("on");}
+function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");S.sel=null;if(S.D)frame(true);}
+$("#dClose").onclick=closeDrawer;$("#scrim").onclick=closeDrawer;
+function lockHTML(msg){return `<div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>${msg}</span></div>`;}
+function openTrade(t){
+  S.sel={k:"trade",o:t};const D=S.D,now=D._t[S.idx],dir=t.side==="long"?1:-1,f=topFactors(t),mx=Math.max(...f.map(x=>Math.abs(x.v)),1e-9);
+  const bars=f.map(x=>{const sup=x.v*dir>0,w=Math.abs(x.v)/mx*50;return `<div class="cbar"><span>${esc(x.f.name)}</span><span class="tr"><i style="left:${x.v<0?50-w:50}%;width:${w}%;background:${sup?"var(--gold)":"var(--faint)"}"></i><i style="left:50%;width:1px;background:var(--line)"></i></span><span style="text-align:right">${x.v>0?"+":""}${x.v.toFixed(2)}</span></div>`;}).join("");
+  const neg=t.expected_net_pct<=0;
+  let html=`<div class="sec"><h4>Why it traded · ${fmtD(t.entry_date)}</h4>
+    <p><b>${esc(whyLine(t))}</b> Market type: ${regName(t.regime)}.</p>
+    ${bars}<p class="sub" style="font-size:12px;margin-top:8px">Gold = pushed toward this trade, grey = pushed against it.</p>
+    <div class="kv"><span>Entry price</span><span>${px(t.entry_price)}</span>
+    <span>Expected profit after costs</span><span class="${neg?"down":"up"}">${pct(t.expected_net_pct,2)}</span>
+    <span>Likely range</span><span>${pct(t.expected_range[0])} to ${pct(t.expected_range[1])}</span>
+    <span>Based on</span><span>${t.evidence_n!=null?t.evidence_n+" earlier "+t.side+(t.evidence_n===1?" trade":" trades"):"model estimate"}</span>
+    <span>Position size</span><span>${Math.round(t.size*100)}% of portfolio</span>
+    <span>Why that size</span><span>volatility ${t.vol_pct}%/yr</span>
+    <span>Trading costs</span><span>${pct(-t.cost_pct,2)}</span></div>
+    ${neg?'<p style="font-size:13px">The expected profit was not positive. A model that abstains when the evidence is weak would have skipped this trade; MINT V2 is designed to.</p>':""}</div>`;
+  if(!t._tx)html+=`<div class="sec"><h4>Result</h4>${lockHTML("This trade is still open at the end of the replay.")}</div>`;
+  else if(t._tx>now)html+=`<div class="sec"><h4>Result and lesson</h4>${lockHTML("Unlocks on <b>"+fmtD(t.exit_date)+"</b>, when the trade closes. The replay hasn't reached it yet, so neither MINT nor you can know the outcome.")}</div>`;
+  else{const G=GRADE[t.grade]||["–",""],ev=t.evidence||{};const cp=t.next_checkpoint&&D.checkpoints.find(c=>c.id===t.next_checkpoint);
+    html+=`<div class="sec"><h4>${Math.round((t._tx-t._te)/DAY)} days later · ${fmtD(t.exit_date)}</h4>
+      <div class="kv"><span>Exit price</span><span>${px(t.exit_price)}</span><span>Result after costs</span><span class="${t.net_pct>=0?"up":"down"}">${pct(t.net_pct,2)} of portfolio</span><span>Before costs</span><span>${pct(t.gross_pct,2)}</span></div>
+      <p style="margin-top:12px"><span class="grade g-${t.grade}">${G[0]}</span></p><p>${G[1]}</p></div>
+      <div class="sec"><h4>What it learnt</h4><p>${esc(ev.label||"Trades like this")}: <b>${ev.n||0}</b> so far, ${ev.won||0} won, average <b>${pct(ev.avg_net_pct||0,2)}</b>.</p>
+      <p>This trade adds one data point. ${ev.n>=30?"There is now enough history to start judging this kind of trade.":"That is still too few trades to judge this kind of trade (fewer than 30)."}</p></div>
+      <div class="sec"><h4>What it will do next time</h4>${cp?(cp._t<=now?cpChangeHTML(cp):lockHTML("The next learning checkpoint is on <b>"+fmtD(cp.date)+"</b>. Until then the rules stay as they are. One trade is never enough to change them.")):"<p>No later checkpoint in this replay.</p>"}</div>`;}
+  openDrawer(t.id+" · "+(t.side==="long"?"Long ":"Short ")+D.meta.asset,t.side==="long"?"Bought "+D.meta.asset:"Sold "+D.meta.asset+" short",html);frame(true);}
+function cpChangeHTML(cp){const D=S.D;if(!cp.before)return "<p>Starting rules.</p>";
+  const ch=D.factors.map(f=>({f,b:cp.before[f.id],p:cp.proposed[f.id]})).filter(x=>Math.abs(x.p-x.b)>=.005);
+  return `<p><b>${fmtD(cp.date)}: ${cp.adopted?"rules changed":"rules kept"}.</b> ${esc(cp.summary||"")}</p>`+(cp.adopted&&ch.length?`<table class="wt"><tr><th>Evidence</th><th>Before</th><th>After</th></tr>${ch.map(x=>`<tr><td>${esc(x.f.name)}</td><td>${x.b.toFixed(2)}</td><td>${x.p.toFixed(2)}</td></tr>`).join("")}</table>`:"");}
+function openCp(cp){S.sel={k:"cp",o:cp};const D=S.D,e=cp.evidence||{};
+  const rows=D.factors.map(f=>{const b=cp.before?cp.before[f.id]:null,p=cp.proposed[f.id],dlt=b==null?"":(p-b>=0?"+":"")+(p-b).toFixed(2);return `<tr><td>${esc(f.name)}</td><td>${b==null?"–":b.toFixed(2)}</td><td>${p.toFixed(2)}</td><td>${dlt}</td></tr>`;}).join("");
+  const html=`<div class="sec"><h4>Decision</h4><p><span class="grade ${cp.adopted?"g-sound_good":"g-sound_unlucky"}">${cp.kind==="start"?"Starting rules":cp.adopted?"Improvement adopted":"Proposal rejected"}</span></p><p>${esc(cp.summary||"")}</p></div>
+    <div class="sec"><h4>${cp.kind==="start"?"Starting weights":"Previous rules vs proposed improvement"}</h4><table class="wt"><tr><th>Evidence</th><th>Previous</th><th>Proposed</th><th>Change</th></tr>${rows}</table></div>
+    <div class="sec"><h4>Supporting evidence</h4><div class="kv">${e.n!=null?`<span>Observations used</span><span>${e.n.toLocaleString()}</span>`:""}${e.test_gain_pct!=null?`<span>Gain on the test window</span><span>${pct(e.test_gain_pct,2)}</span><span>Bar to clear</span><span>${pct(e.threshold_pct,1)}</span>`:""}${e.frozen_vs_learn!=null?`<span>Learning minus frozen</span><span>${pct(e.frozen_vs_learn,2)}</span>`:""}${e.ci?`<span>90% range</span><span>${pct(e.ci[0],2)} to ${pct(e.ci[1],2)}</span>`:""}</div>${e.note?`<p style="font-size:13px">${esc(e.note)}</p>`:""}
+    <p style="font-size:13px">The frozen twin ignores every checkpoint and keeps the starting rules. That's how we can tell whether learning helps.</p></div>`;
+  openDrawer("Learning checkpoint · "+fmtD(cp.date),cp.kind==="start"?"Starting rules":cp.adopted?"New rules adopted":"Rules kept",html);frame(true);}
+function openMiss(m){S.sel={k:"miss",o:m};openDrawer("Missed chance · "+fmtD(m.date),"Stayed out of the market",
+  `<div class="sec"><h4>What happened</h4><p>MINT was out of the market on ${fmtD(m.date)}. Over the next ${S.D.meta.horizon_days||20} days the price moved <b>${pct(m.move_pct)}</b>.</p><p>${esc(m.reason||"")}</p></div>
+   <div class="sec"><h4>Why it is shown only now</h4><p>Nobody could know this on ${fmtD(m.date)}. It appears on the chart on ${fmtD(m.reveal_date)}, when the move was complete.</p></div>
+   <div class="sec"><h4>Lesson</h4><p>Missed chances are recorded and checked at learning checkpoints together with every trade. Big moves are often visible only in hindsight, so a missed chance alone is not a reason to change the rules.</p></div>`);frame(true);}
+
+/* ---------- weights panel ---------- */
+function buildWeights(){const D=S.D;$("#weights").innerHTML=D.factors.map(f=>`<div class="w-row" title="${esc(f.plain||"")}"><span class="w-name">${esc(f.name)}</span><span class="w-bar"><span class="w-zero"></span><span class="w-ghost" data-g="${f.id}"></span><span class="w-fill" data-w="${f.id}"></span></span><span class="w-val" data-v="${f.id}">–</span></div>`).join("");}
+function weightsAt(now){const W=S.D.weights;let w=W[0];for(const x of W)if(toT(x.date)<=now)w=x;return w;}
+function setWeights(now){const D=S.D,w=weightsAt(now),w0=D.weights[0].w,mx=Math.max(.5,...D.weights.flatMap(x=>Object.values(x.w).map(Math.abs)));
+  const key=w.date;if(S._wkey===key)return;const changed=S._wkey!=null;S._wkey=key;
+  $("#wSince").textContent="Rules in use since "+fmtD(w.date)+".";
+  for(const f of D.factors){const v=w.w[f.id]||0,el=document.querySelector(`[data-w="${f.id}"]`),gh=document.querySelector(`[data-g="${f.id}"]`),vv=document.querySelector(`[data-v="${f.id}"]`);
+    const wd=Math.abs(v)/mx*50;el.style.left=(v<0?50-wd:50)+"%";el.style.width=wd+"%";el.style.background=v<0?"var(--faint)":"var(--gold)";
+    gh.style.left=(50+(w0[f.id]||0)/mx*50)+"%";vv.textContent=(v>0?"+":"")+v.toFixed(2);if(changed){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");}}}
+
+/* ---------- panels refreshed when the day changes ---------- */
+function maxDD(j,i){let pk=-Infinity,dd=0;for(let k=0;k<=i;k++){const v=S.D.days[k][j];if(v>pk)pk=v;dd=Math.min(dd,v/pk-1);}return dd*100;}
+function panels(){
+  const D=S.D,i=S.idx,row=D.days[i],now=D._t[i],cap=D.meta.capital||10000;
+  $("#hDate").textContent=fmtD(row[0]);$("#lNow").textContent=fmtD(row[0]);
+  $("#hReg").innerHTML=`<span class="chip r${row[5]}">${regName(row[5])} market</span>`;
+  $("#hEq").textContent=money(row[2]);$("#hEqS").innerHTML=`<span class="${row[2]>=cap?"up":"down"}">${pct((row[2]/cap-1)*100)}</span> since ${fmtD(D.days[0][0])}`;
+  $("#hPx").textContent=px(row[1]);const ch=(row[1]/D.days[0][1]-1)*100;$("#hPxS").innerHTML=`<span class="${ch>=0?"up":"down"}">${pct(ch)}</span> since start`;
+  const p=row[6];$("#hPos").innerHTML=`<span class="chip ${p>0?"long":p<0?"short":"flat"}">${p>0?"Long":p<0?"Short":"Out of market"}</span>`;
+  $("#hPosS").textContent=p?Math.round(Math.abs(p)*100)+"% of portfolio":"Waiting for clearer evidence";
+  setWeights(now);
+  const closed=D.trades.filter(t=>t._tx&&t._tx<=now),n=closed.length,won=closed.filter(t=>t.net_pct>0).length,avg=n?closed.reduce((a,t)=>a+t.net_pct,0)/n:0;
+  const st=[["Learning model",2],["Frozen twin",3],["Buy and hold",4]].map(([l,j])=>`<div class="stat"><div class="s">${l}</div><div class="n">${money(row[j])}</div><div class="s">${pct((row[j]/cap-1)*100)} · worst drop ${pct(maxDD(j,i))}</div></div>`).join("");
+  $("#stats").innerHTML=st;
+  $("#caution").innerHTML=`<span>ⓘ</span><span>${n} trade${n===1?"":"s"} closed${n?`, ${won} won (${Math.round(won/n*100)}%), average ${pct(avg,2)} each`:""}. ${n<30?"Too few trades to judge yet: early results are mostly luck.":"Judge learning by the gap between the gold and dark lines over many trades, not by any single trade."}</span>`;
+  // checkpoints chips
+  const cps=D.checkpoints.filter(c=>c._t<=now),ck=cps.length+"|"+S.a;
+  if($("#cps").dataset.k!==ck){$("#cps").dataset.k=ck;$("#cps").innerHTML=cps.length?cps.slice(-8).reverse().map(c=>`<button class="cp ${c.adopted?"ok":""}" data-cp="${c.id}"><span class="d"></span>${fmtD(c.date).replace(/^\d+ /,"")} · ${c.kind==="start"?"start":c.adopted?"changed":"kept"}</button>`).join("")+(cps.length>8?`<span class="sub" style="align-self:center">+${cps.length-8} earlier</span>`:""):'<span class="empty">None yet.</span>';
+    $("#cps").querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>openCp(D.checkpoints.find(c=>c.id===b.dataset.cp)));}
+  // feed
+  const known=D._ev.filter(e=>e.t<=now),fk=known.length+"|"+S.a;
+  if($("#feed").dataset.k!==fk){$("#feed").dataset.k=fk;$("#feedN").textContent=known.length+" events so far";
+    $("#feed").innerHTML=known.length?known.slice(-7).reverse().map(evHTML).join(""):'<div class="empty">Press play to start the replay.</div>';
+    $("#feed").querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>{const e=known[+b.dataset.ev];if(e.k==="cp")openCp(e.o);else if(e.k==="miss")openMiss(e.o);else openTrade(e.o);});
+    $("#tlist").innerHTML=`<table><thead><tr><th>Trade</th><th>Opened</th><th>Side</th><th>Result</th><th>Market</th></tr></thead><tbody>${D.trades.filter(t=>t._te<=now).slice().reverse().map(t=>`<tr data-t="${t.id}"><td>${t.id}</td><td>${fmtD(t.entry_date)}</td><td>${t.side}</td><td class="${t._tx&&t._tx<=now?(t.net_pct>=0?"up":"down"):""}">${t._tx&&t._tx<=now?pct(t.net_pct,2):"open"}</td><td>${regName(t.regime)}</td></tr>`).join("")}</tbody></table>`;
+    $("#tlist").querySelectorAll("[data-t]").forEach(r=>r.onclick=()=>openTrade(D.trades.find(t=>t.id===r.dataset.t)));}
+}
+function evHTML(e,_){const D=S.D,k=D._ev.indexOf(e),known=D._ev.filter(x=>x.t<=D._t[S.idx]),idx=known.indexOf(e);
+  const o=e.o;let ic,bg,col,tx;
+  if(e.k==="entry"){ic=o.side==="long"?"▲":"▼";bg=o.side==="long"?"var(--upbg)":"var(--downbg)";col=o.side==="long"?"var(--up)":"var(--down)";tx=`<b>${o.side==="long"?"Bought":"Sold short"}</b> at ${px(o.entry_price)}, ${esc(whyLine(o).replace(/^(Bought|Sold short) /,""))}`;}
+  else if(e.k==="exit"){ic="●";bg="var(--track)";col="var(--soft)";tx=`<b>Closed ${o.id}</b> ${pct(o.net_pct,2)} after costs. <span style="color:var(--muted)">${(GRADE[o.grade]||[""])[0]}</span>`;}
+  else if(e.k==="cp"){ic="◆";bg="var(--amberbg)";col="var(--goldtext)";tx=`<b>Learning checkpoint</b>: ${o.kind==="start"?"starting rules":o.adopted?"rules changed":"rules kept"}.`;}
+  else{ic="○";bg="var(--bg)";col="var(--faint)";tx=`<b>Missed chance</b>: ${pct(o.move_pct)} move while out of the market.`;}
+  return `<button class="ev" data-ev="${idx}"><span class="ic" style="background:${bg};color:${col}">${ic}</span><span class="tx">${tx}</span><span class="dt">${fmtD(new Date(e.t).toISOString().slice(0,10))}</span></button>`;}
+
+/* ---------- playback ---------- */
+function setPlaying(p){S.playing=p;$("#bPlay").setAttribute("aria-label",p?"Pause":"Play");$("#icPlay").innerHTML=p?'<rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/>':'<path d="M8 5.5v13l11-6.5z"/>';
+  if(p){if(S.T>=S.t1)S.T=S.t0;S.last=performance.now();}}
+function frame(force){if(!S.D)return;const now=performance.now(),dt=Math.min(.05,(now-(S.last||now))/1000);S.last=now;
+  if(S.playing){S.T+=dt*S.speed*DAY;if(S.T>=S.t1){S.T=S.t1;setPlaying(false);}}
+  S.idx=idxAt(S.T);const sc=$("#scrub"),v=Math.round((S.T-S.t0)/(S.t1-S.t0)*1000);if(+sc.value!==v&&!S.drag){sc.value=v;}sc.style.setProperty("--p",(v/10)+"%");
+  drawPrice(force&&!S.playing?1:dt||.016);drawStrip();drawEquity(force&&!S.playing?1:dt||.016);
+  const key=S.idx+"|"+S.a;if(key!==S.lastKey){S.lastKey=key;panels();}}
+function loop(){frame(false);requestAnimationFrame(loop);}
+$("#bPlay").onclick=()=>setPlaying(!S.playing);
+$("#bStart").onclick=()=>{S.T=S.t0;S.yr=null;S.ye=null;setPlaying(false);closeDrawer();frame(true);};
+function jump(dir){const D=S.D,now=D._t[S.idx];const evs=D._ev;let e;if(dir>0)e=evs.find(x=>x.t>now);else{const prev=evs.filter(x=>x.t<now);e=prev[prev.length-1];}
+  if(e){S.T=e.t;setPlaying(false);frame(true);}else if(dir<0){S.T=S.t0;frame(true);}}
+$("#bPrev").onclick=()=>jump(-1);$("#bNext").onclick=()=>jump(1);
+const sc=$("#scrub");sc.addEventListener("input",()=>{S.drag=true;S.T=S.t0+(+sc.value/1000)*(S.t1-S.t0);if(S.sel&&S.sel.o._te>S.T)closeDrawer();frame(true);});
+sc.addEventListener("change",()=>{S.drag=false;});
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"&&e.target.type!=="range")return;
+  if(e.code==="Space"){e.preventDefault();setPlaying(!S.playing);}else if(e.key==="ArrowRight"&&e.target!==sc){jump(1);}else if(e.key==="ArrowLeft"&&e.target!==sc){jump(-1);}
+  else if(e.key==="Home"){$("#bStart").click();}else if(e.key==="Escape")closeDrawer();});
+
+/* ---------- start ---------- */
+const startA=location.hash==="#gold"?"gold":"btc";
+document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.a===startA));
+requestAnimationFrame(()=>document.querySelectorAll(".seg").forEach(placePill));
+document.fonts&&document.fonts.ready.then(()=>document.querySelectorAll(".seg").forEach(placePill));
+switchAsset(startA).then(()=>requestAnimationFrame(loop));
+</script>
+</body>
+</html>
