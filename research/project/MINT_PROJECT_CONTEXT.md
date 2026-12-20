@@ -382,7 +382,7 @@ frozen twin with CI > 0 and drawdown not worse; else ship frozen.
 sizing, execution, cost, regime); pattern mining produces hypotheses tagged with the fold they came from; they
 can only be tested in later folds.
 
-**T11 — Time Machine replay viewer (user request, 20 Dec).** See section 11. Build once T2 produces a real
+**T11 — Time Machine replay viewer (user request, 20 Dec).** See section 10. Build once T2 produces a real
 simulation journal (T7 adds the lessons). Until then only a layout prototype with clearly labelled sample data.
 Gate: plays smoothly on phone and laptop, every trade opens its explanation, every number traceable to the journal.
 
@@ -399,7 +399,7 @@ Order: T1 → T2 → (T3, T4, T5 in parallel) → T6 → T7 (can start with T2) 
 
 ---
 
-## 11. Time Machine replay viewer — user's requirements and design spec
+## 10. Time Machine replay viewer — user's requirements and design spec
 
 User's request (20 Dec 2026): *"I want to see an animation of the strategy at work, e.g. in 2020 we can see the
 trades it makes and there is a small explanation attached if I want more info on why it made that trade, and
@@ -449,7 +449,7 @@ do next time. Smooth, interactive animations. Clean."*
 - Tests: JSON schema check, every trade id in the list opens a card, part 2 hidden before exit date, page loads
   with no console errors (Playwright, desktop + phone).
 
-## 10. Glossary (plain English)
+## 11. Glossary (plain English)
 - **Paper trading:** pretend trades with real live prices; no money.
 - **Walk-forward:** test the model only on data that comes after what it learned from, step by step.
 - **Holdout:** a period kept locked and looked at once, at the end.
