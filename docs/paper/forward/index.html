@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MINT · Bitcoin forward test</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='1' y='1' width='24' height='24' rx='7' fill='%2317191C'/%3E%3Cpath d='M7 17V9l6 5 6-5v8' fill='none' stroke='%23C9A227' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--surface:#FFFFFF;--ink:#17191C;--soft:#4A4F57;--muted:#6B7079;--faint:#9A9DA4;--line:#E7E2D8;--line2:#EFEBE3;--gold:#C9A227;--goldtext:#9A7714;--up:#13795B;--upbg:#EAF5F0;--down:#B6430F;--downbg:#FBEDE6;--amber:#8A5A00;--amberbg:#FBF3E2;--ease:cubic-bezier(.22,.8,.22,1);--r:22px;--sh:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(23,25,28,.04),0 14px 34px -20px rgba(23,25,28,.22)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);background:rgba(247,245,240,.85);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.1em;font-size:14px}
+.nav{display:flex;gap:18px}.nav a{font-size:14px;color:var(--muted);transition:color .2s}.nav a:hover{color:var(--ink)}
+.eyebrow{margin-top:56px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldtext);font-weight:600}
+h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:52px;line-height:1.04;letter-spacing:-.02em;margin:12px 0 12px}
+.lead{max-width:720px;color:var(--soft);font-size:17px;margin:0}
+.note{display:inline-block;margin-top:18px;font-size:13px;color:var(--amber);background:var(--amberbg);padding:7px 13px;border-radius:999px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--sh);padding:20px 22px;opacity:0;transform:translateY(8px);animation:rise .7s var(--ease) forwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.k{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:500}
+.sw{width:10px;height:10px;border-radius:3px;flex:none}
+.v{font-family:Newsreader,Georgia,serif;font-size:32px;font-weight:500;letter-spacing:-.02em;margin-top:6px}
+.d{font-size:13px;font-weight:600;margin-top:2px}.d.up{color:var(--up)}.d.dn{color:var(--down)}.d.fl{color:var(--muted)}
+.s{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--line2);color:var(--soft);margin-left:auto}
+.tag.on{background:var(--upbg);color:var(--up)}.tag.halt{background:var(--downbg);color:var(--down)}
+.panel{margin-top:20px;padding:22px 22px 14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.legend button{font:inherit;font-size:13px;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;color:var(--soft);cursor:pointer;transition:opacity .2s,border-color .2s}
+.legend button[aria-pressed=false]{opacity:.45}
+.legend button:hover{border-color:var(--faint)}
+svg.chart{width:100%;height:360px;display:block;overflow:visible}
+.axis text{fill:var(--faint);font-size:11px}.grid line{stroke:var(--line2)}
+.line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;transition:opacity .25s}
+.tip{position:absolute;pointer-events:none;background:rgba(23,25,28,.95);color:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.6;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:5}
+.tip b{font-weight:600}.tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.empty{height:360px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center;padding:0 20px}
+h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:28px;letter-spacing:-.015em;margin:52px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line2);vertical-align:top}
+td.n{text-align:right}th.n{text-align:right}
+.tbl{padding:6px 10px;overflow-x:auto}
+.ev{display:grid;grid-template-columns:150px 120px 1fr;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line2);font-size:14px}
+.ev:last-child{border-bottom:0}.ev .t{color:var(--muted)}.ev .w{color:var(--soft)}
+.foot{margin:56px 0 64px;font-size:13px;color:var(--muted);max-width:760px}
+@media (max-width:880px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:40px}}
+@media (max-width:560px){.wrap{padding:0 18px}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.card{padding:16px}.v{font-size:25px}h1{font-size:34px}svg.chart,.empty{height:280px}.ev{grid-template-columns:1fr;gap:2px}.nav a.hm{display:none}.k{flex-wrap:wrap;row-gap:6px}.tag{margin-left:0;order:3}.tbl table{min-width:620px}}
+@media (prefers-reduced-motion:reduce){.card{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="../../" aria-label="MINT home"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#17191C"/><path d="M7 17V9l6 5 6-5v8" fill="none" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>MINT</a>
+  <div class="nav"><a href="../">Paper trading</a><a class="hm" href="../../timemachine/">Time Machine</a><a class="hm" href="../../">Back to MINT</a></div>
+</div></div>
+<main class="wrap">
+  <div class="eyebrow">Forward test · Bitcoin</div>
+  <h1>Two Bitcoin strategies, tested live</h1>
+  <p class="lead">Each strategy has its own $10,000 of paper money and trades on live Kraken prices with real costs and real funding. The rules were fixed before the start and cannot be tuned along the way.</p>
+  <span class="note">Paper only. No real money, no exchange account, no order is ever sent.</span>
+  <div class="grid" id="cards"></div>
+  <div class="card panel" style="--i:4">
+    <div class="legend" id="legend"></div>
+    <div style="position:relative" id="chartBox"></div>
+  </div>
+  <h2>How we will judge them</h2>
+  <div class="card tbl" style="--i:5"><table id="crit"></table></div>
+  <h2>Trades</h2>
+  <div class="card tbl" style="--i:6" id="events"></div>
+  <p class="foot" id="foot"></p>
+</main>
+<script>
+const SER = [
+  {id: "BC", name: "Carry", hex: "#3F6FB5", desc: "Owns Bitcoin and shorts the same amount of futures, so price moves cancel out. Earns the funding fee that futures traders pay."},
+  {id: "BM", name: "Momentum", hex: "#C8782E", desc: "Holds Bitcoin only while its price is higher than 30 days ago. Holds less when prices swing wildly."},
+  {id: "BV", name: "Benchmark: steady holder", hex: "#8D8A82", dash: "5 4", desc: "Same size as Momentum but always holds. Shows whether the 30-day rule helps."},
+  {id: "hold", name: "Benchmark: buy and hold", hex: "#22252A", dash: "2 4", desc: "$10,000 of Bitcoin bought on day one and never sold."}
+];
+const on = Object.fromEntries(SER.map(s => [s.id, true]));
+const fmt = v => v == null ? "–" : "$" + v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const pct = v => v == null ? "–" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2) + "%";
+const dt = s => new Date(s).toLocaleString("en-GB", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC"}) + " UTC";
+let D = null;
+
+async function load() {
+  try {
+    const r = await fetch("../validation/forward.json?" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    D = await r.json();
+  } catch (e) { D = null; }
+  render();
+}
+
+function equityOf(id) {
+  if (!D) return null;
+  return id === "hold" ? (D.hold ? D.hold.equity : null) : (D.portfolios[id] ? D.portfolios[id].equity : null);
+}
+
+function status(id) {
+  if (id === "hold") return "";
+  const p = D.portfolios[id];
+  if (p.halted) return `<span class="tag halt">Stopped</span>`;
+  if (id === "BC") return p.in_trade ? `<span class="tag on">In trade</span>` : `<span class="tag">Waiting</span>`;
+  return p.weight > 0 ? `<span class="tag on">${Math.round(p.weight * 100)}% invested</span>` : `<span class="tag">In cash</span>`;
+}
+
+function render() {
+  const cards = document.getElementById("cards");
+  if (!D) {
+    cards.innerHTML = `<div class="card" style="grid-column:1/-1">The forward test starts with the next engine run after it is installed. This page fills in automatically.</div>`;
+    drawChart();
+    return;
+  }
+  cards.innerHTML = SER.map((s, i) => {
+    const e = equityOf(s.id), ch = e == null ? null : (e / 10000 - 1) * 100;
+    const p = D.portfolios[s.id];
+    const extra = p ? `Fees ${fmt(p.fees)} · funding <span style="white-space:nowrap">${p.funding >= 0 ? "+" : "−"}${fmt(Math.abs(p.funding))}</span>` : `Bought at ${fmt(D.hold && D.hold.entry)} per BTC`;
+    return `<div class="card" style="--i:${i}"><div class="k"><span class="sw" style="background:${s.hex}"></span>${s.name}${status(s.id)}</div>
+      <div class="v">${fmt(e)}</div><div class="d ${ch == null ? "fl" : ch > 0 ? "up" : ch < 0 ? "dn" : "fl"}">${pct(ch)}</div>
+      <div class="s">${s.desc}</div><div class="s">${extra}</div></div>`;
+  }).join("");
+  drawChart();
+  crit();
+  events();
+  const m = D.metrics || {};
+  document.getElementById("foot").innerHTML = `Started ${dt(D.launched)} · updated ${dt(D.generated)} · rules ${D.rules.version} (fingerprint ${D.rules_hash}). ` +
+    (m.note ? m.note + ". " : "") + `Daily decisions at 00:00 UTC. Pre-registration: paper/FORWARD_BTC_PREREG.md in the MINT repository.`;
+}
+
+function legend() {
+  const L = document.getElementById("legend");
+  L.innerHTML = SER.map(s => `<button data-id="${s.id}" aria-pressed="${on[s.id]}"><span class="sw" style="background:${s.hex}"></span>${s.name}</button>`).join("");
+  L.querySelectorAll("button").forEach(b => b.onclick = () => { on[b.dataset.id] = !on[b.dataset.id]; legend(); drawChart(); });
+}
+
+function drawChart() {
+  const box = document.getElementById("chartBox");
+  const pts = D ? D.points : [];
+  if (pts.length < 2) { box.innerHTML = `<div class="empty">The graph appears after the first hours of the test.<br>One point is added every hour.</div>`; return; }
+  const W = box.clientWidth || 900, H = window.innerWidth < 560 ? 280 : 360, P = {l: 64, r: 14, t: 12, b: 28};
+  const xs = pts.map(p => Date.parse(p.t)), x0 = xs[0], x1 = xs[xs.length - 1];
+  const vis = SER.filter(s => on[s.id]);
+  let lo = Infinity, hi = -Infinity;
+  for (const p of pts) for (const s of vis) { if (p[s.id] != null) { lo = Math.min(lo, p[s.id]); hi = Math.max(hi, p[s.id]); } }
+  if (!isFinite(lo)) { lo = 9900; hi = 10100; }
+  const pad = Math.max((hi - lo) * .12, 25); lo -= pad; hi += pad;
+  const X = t => P.l + (t - x0) / Math.max(1, x1 - x0) * (W - P.l - P.r), Y = v => P.t + (hi - v) / (hi - lo) * (H - P.t - P.b);
+  const ticks = 5, step = (hi - lo) / (ticks - 1);
+  let g = `<g class="grid">`, ax = `<g class="axis">`;
+  for (let i = 0; i < ticks; i++) { const v = lo + step * i, y = Y(v); g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y}" y2="${y}"/>`; ax += `<text x="${P.l - 10}" y="${y + 4}" text-anchor="end">$${(v / 1000).toFixed(2)}k</text>`; }
+  for (let i = 0; i < 4; i++) { const t = x0 + (x1 - x0) * i / 3; ax += `<text x="${X(t)}" y="${H - 6}" text-anchor="${i == 0 ? "start" : i == 3 ? "end" : "middle"}">${new Date(t).toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"})}</text>`; }
+  g += `</g>`; ax += `</g>`;
+  const base = `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(10000)}" y2="${Y(10000)}" stroke="#C9A227" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>`;
+  const lines = vis.map(s => {
+    const d = pts.map((p, i) => p[s.id] == null ? "" : `${i && pts[i - 1][s.id] != null ? "L" : "M"}${X(xs[i]).toFixed(1)},${Y(p[s.id]).toFixed(1)}`).join("");
+    return `<path class="line" d="${d}" stroke="${s.hex}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""}/>`;
+  }).join("");
+  box.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Portfolio value over time">${g}${base}${ax}${lines}<line id="xh" y1="${P.t}" y2="${H - P.b}" stroke="#17191C" stroke-opacity=".25" style="display:none"/><g id="dots"></g><rect x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent" id="hit"/></svg><div class="tip" id="tip"></div>`;
+  const hit = box.querySelector("#hit"), tip = box.querySelector("#tip"), xh = box.querySelector("#xh"), dots = box.querySelector("#dots");
+  const move = ev => {
+    const r = box.getBoundingClientRect(), cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left, sx = cx * W / r.width;
+    let i = 0, best = Infinity;
+    xs.forEach((t, j) => { const d = Math.abs(X(t) - sx); if (d < best) { best = d; i = j; } });
+    const p = pts[i], px = X(xs[i]);
+    xh.setAttribute("x1", px); xh.setAttribute("x2", px); xh.style.display = "";
+    dots.innerHTML = vis.filter(s => p[s.id] != null).map(s => `<circle cx="${px}" cy="${Y(p[s.id])}" r="4.5" fill="${s.hex}" stroke="#fff" stroke-width="2"/>`).join("");
+    tip.innerHTML = `<b>${dt(p.t)}</b><br>` + vis.map(s => `<i style="background:${s.hex}"></i>${s.name}: ${fmt(p[s.id])}`).join("<br>");
+    tip.style.opacity = 1;
+    const left = px * r.width / W;
+    tip.style.left = Math.min(Math.max(8, left + 14), r.width - tip.offsetWidth - 8) + "px"; tip.style.top = "10px";
+  };
+  const out = () => { tip.style.opacity = 0; xh.style.display = "none"; dots.innerHTML = ""; };
+  hit.addEventListener("mousemove", move); hit.addEventListener("touchmove", move, {passive: true}); hit.addEventListener("touchstart", move, {passive: true});
+  hit.addEventListener("mouseleave", out); hit.addEventListener("touchend", () => setTimeout(out, 1500));
+}
+
+function crit() {
+  const m = D.metrics || {}, row = (id, name, rule, kill, min) => {
+    const x = m[id];
+    return `<tr><td><b>${name}</b><div class="s">${rule}</div></td><td>${min}</td><td>${kill}</td>
+      <td class="n">${x ? x.sharpe ?? "–" : "–"}</td><td class="n">${x ? pct(x.maxdd_pct) : "–"}</td><td class="n">${x && x.alpha_annual_pct != null ? pct(x.alpha_annual_pct) : "–"}</td></tr>`;
+  };
+  document.getElementById("crit").innerHTML = `<tr><th>Strategy and pass rule</th><th>Earliest verdict</th><th>Stopped if</th><th class="n">Sharpe</th><th class="n">Worst drop</th><th class="n">Alpha / yr</th></tr>` +
+    row("BC", "Carry", "Beats US Treasury bills after all costs, with Sharpe above 1, no drop worse than 5% and no margin problem.", "drop worse than 5% or a margin breach", "26 weeks") +
+    row("BM", "Momentum", "Earns more than its Bitcoin exposure explains (alpha clearly above zero) and a better Sharpe than the steady holder.", "drop worse than 45%", "52 weeks") +
+    row("BV", "Steady holder", "Benchmark, not judged.", "–", "–");
+}
+
+function events() {
+  const ev = (D.events || []).slice().reverse();
+  const name = {BC: "Carry", BM: "Momentum", BV: "Steady holder"};
+  const what = r => {
+    if (r.type === "rebalance") return `Moved money between the two legs to keep the futures safe (margin ${Math.round(r.margin_ratio_before * 100)}% → ${Math.round(r.margin_ratio_after * 100)}%).`;
+    if (r.type === "liquidation") return `Futures short would have been closed by the exchange. Carry stopped.`;
+    const cost = (r.fills || []).reduce((a, f) => a + f.fee + Math.max(0, f.slippage), 0);
+    if (r.pf === "BC") return r.in_trade_after ? `Started the carry trade: funding averaged ${(r.funding_7d_annual * 100).toFixed(1)}% a year over 7 days. Costs ${fmt(cost)}.` : `Closed the carry trade: funding fell to ${(r.funding_7d_annual * 100).toFixed(1)}% a year. Costs ${fmt(cost)}.`;
+    return `${r.weight_after > r.weight_before ? "Bought" : "Sold"}: now ${Math.round(r.weight_after * 100)}% invested. 30-day change ${(r.momentum_30d * 100).toFixed(1)}%, swings ${(r.vol_annual * 100).toFixed(0)}% a year. Costs ${fmt(cost)}.`;
+  };
+  document.getElementById("events").innerHTML = ev.length ? ev.slice(0, 40).map(r => `<div class="ev"><span class="t">${dt(r.t)}</span><b>${name[r.pf] || r.pf}</b><span class="w">${what(r)}</span></div>`).join("")
+    : `<div class="ev" style="grid-template-columns:1fr"><span class="w">No trades yet. Decisions are made once a day at 00:00 UTC.</span></div>`;
+}
+
+legend();
+load();
+setInterval(load, 60000);
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawChart, 120); });
+</script>
+</body>
+</html>
