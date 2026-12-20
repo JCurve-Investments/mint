@@ -1,38 +1,50 @@
 {
  "challengers": {
-  "episodes": 4,
-  "forecasts": 4,
+  "episodes": 5,
+  "forecasts": 5,
   "policies": {
    "ALL": {
-    "diff_vs_v1_ci95": null,
-    "forecasts": 4,
+    "diff_vs_v1_ci95": [
+     -0.1826,
+     -0.0138
+    ],
+    "forecasts": 5,
     "status": "collecting",
-    "traded": 4,
-    "traded_mean_pct": -0.1509,
-    "value_per_forecast_pct": -0.1509,
+    "traded": 5,
+    "traded_mean_pct": -0.2281,
+    "value_per_forecast_pct": -0.2281,
     "what": "Baseline: take every forecast."
    },
    "P1-confident": {
-    "diff_vs_v1_ci95": null,
-    "forecasts": 4,
+    "diff_vs_v1_ci95": [
+     0.0,
+     0.0999
+    ],
+    "forecasts": 5,
     "status": "collecting",
-    "traded": 0,
-    "traded_mean_pct": null,
-    "value_per_forecast_pct": 0.0,
+    "traded": 1,
+    "traded_mean_pct": -0.537,
+    "value_per_forecast_pct": -0.1074,
     "what": "Same weights as v1, but trade only when at least 80% of 200 bootstrap refits also expect a profit (prediction uncertainty)."
    },
    "P2-recency": {
-    "diff_vs_v1_ci95": null,
-    "forecasts": 4,
+    "diff_vs_v1_ci95": [
+     0.0,
+     0.0999
+    ],
+    "forecasts": 5,
     "status": "collecting",
-    "traded": 0,
-    "traded_mean_pct": null,
-    "value_per_forecast_pct": 0.0,
+    "traded": 1,
+    "traded_mean_pct": -0.537,
+    "value_per_forecast_pct": -0.1074,
     "what": "Refit with recent forecasts counting more (14-day half-life), so a fading market regime fades from the weights."
    },
    "P3-fresh": {
-    "diff_vs_v1_ci95": null,
-    "forecasts": 4,
+    "diff_vs_v1_ci95": [
+     0.0,
+     0.3222
+    ],
+    "forecasts": 5,
     "status": "collecting",
     "traded": 0,
     "traded_mean_pct": null,
@@ -40,10 +52,10 @@
     "what": "v1, but only on news at most 60 minutes old."
    },
    "v1 (live)": {
-    "forecasts": 4,
-    "traded": 1,
-    "traded_mean_pct": -0.1665,
-    "value_per_forecast_pct": -0.0416,
+    "forecasts": 5,
+    "traded": 2,
+    "traded_mean_pct": -0.3518,
+    "value_per_forecast_pct": -0.1407,
     "what": "the model in use"
    }
   },
@@ -52,10 +64,10 @@
  "conditions": {
   "groups": {
    "Bitcoin": {
-    "n": 0,
+    "n": 1,
     "skipped_mean_pct": null,
-    "traded": 0,
-    "traded_mean_pct": null
+    "traded": 1,
+    "traded_mean_pct": -0.537
    },
    "Gold": {
     "n": 5,
@@ -64,8 +76,8 @@
     "traded_mean_pct": -0.1665
    },
    "calm market": {
-    "n": 2,
-    "skipped_mean_pct": -0.1296,
+    "n": 3,
+    "skipped_mean_pct": -0.0994,
     "traded": 1,
     "traded_mean_pct": -0.1665
    },
@@ -76,16 +88,16 @@
     "traded_mean_pct": null
    },
    "price rising (24 h)": {
-    "n": 1,
+    "n": 2,
     "skipped_mean_pct": null,
-    "traded": 1,
-    "traded_mean_pct": -0.1665
+    "traded": 2,
+    "traded_mean_pct": -0.3518
    },
    "volatile market": {
     "n": 3,
-    "skipped_mean_pct": 0.0209,
-    "traded": 0,
-    "traded_mean_pct": null
+    "skipped_mean_pct": 0.0659,
+    "traded": 1,
+    "traded_mean_pct": -0.537
    }
   },
   "refit_on_unseen": null,
@@ -99,7 +111,7 @@
    "weight": 0.0
   },
   "done_fraction": {
-   "corr_with_outcome_unseen": -0.311,
+   "corr_with_outcome_unseen": 0.055,
    "largest_in_trades": 0,
    "mean_abs_live_pct": 0.0146,
    "weight": -0.0203
@@ -111,7 +123,7 @@
    "weight": 0.0
   },
   "gold": {
-   "corr_with_outcome_unseen": null,
+   "corr_with_outcome_unseen": -0.681,
    "largest_in_trades": 4,
    "mean_abs_live_pct": 0.0882,
    "weight": -0.0816
@@ -141,7 +153,7 @@
    "weight": 0.0
   },
   "sources": {
-   "corr_with_outcome_unseen": -0.278,
+   "corr_with_outcome_unseen": -0.063,
    "largest_in_trades": 0,
    "mean_abs_live_pct": 0.0231,
    "weight": 0.048
@@ -195,16 +207,16 @@
    "win_rate": 0.5
   },
   "unseen_forecasts": {
-   "corr_expected_actual": -0.289,
+   "corr_expected_actual": -0.618,
    "mean_actual_skipped_pct": -0.0167,
-   "mean_actual_traded_pct": -0.1665,
-   "mean_expected_traded_pct": 0.0504,
-   "n": 5,
+   "mean_actual_traded_pct": -0.3518,
+   "mean_expected_traded_pct": 0.058,
+   "n": 6,
    "status": "collecting",
-   "traded": 1
+   "traded": 2
   }
  },
- "generated": "2026-12-20T00:43:23.504515+00:00",
+ "generated": "2026-12-20T01:48:29.965981+00:00",
  "inception": "2026-12-18T14:13:25.556867+00:00",
  "interactions": {
   "pairs": {},
@@ -236,14 +248,14 @@
   "strategies": {
    "A": {
     "max_drawdown_pct": 1.334,
-    "now": 9814.89,
-    "return_pct": -1.295,
+    "now": 9814.6,
+    "return_pct": -1.298,
     "start": 9943.65
    },
    "B": {
     "max_drawdown_pct": 1.23,
-    "now": 9777.58,
-    "return_pct": -1.191,
+    "now": 9777.29,
+    "return_pct": -1.194,
     "start": 9895.41
    },
    "C": {
@@ -254,8 +266,8 @@
    },
    "D": {
     "max_drawdown_pct": 0.252,
-    "now": 9950.59,
-    "return_pct": -0.125,
+    "now": 9950.29,
+    "return_pct": -0.128,
     "start": 9963.05
    },
    "E_median": {
@@ -266,14 +278,14 @@
    },
    "F_median": {
     "max_drawdown_pct": 0.551,
-    "now": 10064.53,
-    "return_pct": -0.124,
+    "now": 10064.11,
+    "return_pct": -0.128,
     "start": 10077.02
    },
    "G": {
     "max_drawdown_pct": 0.796,
-    "now": 9634.2,
-    "return_pct": 3.375,
+    "now": 9625.5,
+    "return_pct": 3.282,
     "start": 9319.66
    },
    "U": {
@@ -283,7 +295,7 @@
     "start": 10000.0
    }
   },
-  "to": "2026-12-20T00:43:21.010434+00:00"
+  "to": "2026-12-20T01:48:26.704401+00:00"
  },
  "thresholds": {
   "min_episodes": 30,
@@ -317,14 +329,14 @@
    }
   ],
   "share_live_trades_below_80pct": 0.75,
-  "unseen_confident_mean_pct": null,
-  "unseen_confident_n": 0,
+  "unseen_confident_mean_pct": -0.537,
+  "unseen_confident_n": 1,
   "unseen_unsure_mean_pct": -0.1665,
   "unseen_unsure_n": 1
  },
  "unseen_forecasts": {
-  "episodes": 5,
-  "n": 5,
+  "episodes": 6,
+  "n": 6,
   "status": "collecting"
  }
 }
