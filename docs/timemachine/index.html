@@ -329,6 +329,7 @@ const PAD={l:12,r:62,t:14,b:26};
 function resize(){["price","strip","equity"].forEach(id=>{const c=document.getElementById(id);if(!c)return;const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);c._w=r.width;c._h=r.height;c._d=d;});frame(true);}
 function X(c,t){return PAD.l+(t-S.t0)/(S.t1-S.t0)*(c._w-PAD.l-PAD.r);}
 function tAtX(c,x){return S.t0+(x-PAD.l)/(c._w-PAD.l-PAD.r)*(S.t1-S.t0);}
+function axisMoney(v){return v>=1e4?"$"+Math.round(v/1000)+"k":"$"+Math.round(v).toLocaleString("en-US");}
 function niceTicks(lo,hi,n){const span=hi-lo,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0))),f=step0/mag,step=(f<1.5?1:f<3?2:f<7?5:10)*mag;const out=[];for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)out.push(v);return out;}
 function ease(cur,tgt,dt){if(!cur)return tgt.slice();const k=reduce?1:1-Math.exp(-dt*7);return [cur[0]+(tgt[0]-cur[0])*k,cur[1]+(tgt[1]-cur[1])*k];}
 function yearTicks(c,g){g.fillStyle=css("--faint");g.font="11px Inter";g.textAlign="center";const y0=new Date(S.t0).getUTCFullYear(),y1=new Date(S.t1).getUTCFullYear();
@@ -347,7 +348,7 @@ function drawPrice(dt){
   let k0=0;for(let k=1;k<=i+1;k++){if(k>i||D.days[k][5]!==D.days[k0][5]){const r=D.days[k0][5];if(r!=null){g.fillStyle=REGCOL[r];g.fillRect(X(c,D._t[k0]),PAD.t,X(c,D._t[Math.min(k,i)])-X(c,D._t[k0])+1,c._h-PAD.t-PAD.b);}k0=k;}}
   yearTicks(c,g);
   // y grid + labels
-  g.textAlign="left";g.font="11px Inter";for(const v of niceTicks(ylo,yhi,4)){const y=Y(v);g.strokeStyle=css("--line2");g.beginPath();g.moveTo(PAD.l,y);g.lineTo(c._w-PAD.r,y);g.stroke();g.fillStyle=css("--faint");g.fillText(v>=1000?"$"+(v>=1e5?Math.round(v/1000)+"k":(v/1000).toFixed(v%1000?1:0)+"k"):"$"+v.toFixed(0),c._w-PAD.r+8,y+4);}
+  g.textAlign="left";g.font="11px Inter";for(const v of niceTicks(ylo,yhi,4)){const y=Y(v);g.strokeStyle=css("--line2");g.beginPath();g.moveTo(PAD.l,y);g.lineTo(c._w-PAD.r,y);g.stroke();g.fillStyle=css("--faint");g.fillText(axisMoney(v),c._w-PAD.r+8,y+4);}
   // area + line
   const grad=g.createLinearGradient(0,PAD.t,0,c._h-PAD.b);grad.addColorStop(0,"rgba(201,162,39,.14)");grad.addColorStop(1,"rgba(201,162,39,0)");
   g.beginPath();for(let k=0;k<=i;k++){const x=X(c,D._t[k]),y=Y(D.days[k][1]);k?g.lineTo(x,y):g.moveTo(x,y);}
@@ -388,7 +389,7 @@ function drawEquity(dt){
   const pad=(hi-lo)*.12||500;S.ye=ease(S.ye,[lo-pad,hi+pad],dt);const [ylo,yhi]=S.ye;
   const Y=v=>PAD.t+(1-(v-ylo)/(yhi-ylo))*(c._h-PAD.t-PAD.b);
   yearTicks(c,g);g.textAlign="left";g.font="11px Inter";
-  for(const v of niceTicks(ylo,yhi,4)){const y=Y(v);g.strokeStyle=css("--line2");g.beginPath();g.moveTo(PAD.l,y);g.lineTo(c._w-PAD.r,y);g.stroke();g.fillStyle=css("--faint");g.fillText("$"+(v>=1000?(v/1000).toFixed(v%1000?1:0)+"k":Math.round(v)),c._w-PAD.r+8,y+4);}
+  for(const v of niceTicks(ylo,yhi,4)){const y=Y(v);g.strokeStyle=css("--line2");g.beginPath();g.moveTo(PAD.l,y);g.lineTo(c._w-PAD.r,y);g.stroke();g.fillStyle=css("--faint");g.fillText(axisMoney(v),c._w-PAD.r+8,y+4);}
   const y10=Y(10000);g.setLineDash([3,4]);g.strokeStyle=css("--faint");g.beginPath();g.moveTo(PAD.l,y10);g.lineTo(c._w-PAD.r,y10);g.stroke();g.setLineDash([]);
   const L=[[4,css("--faint"),1.4,[4,3]],[3,css("--soft"),1.6,[]],[2,css("--gold"),2.2,[]]];
   for(const [j,col,w,dash] of L){g.beginPath();for(let k=0;k<=i;k++){const x=X(c,D._t[k]),y=Y(D.days[k][j]);k?g.lineTo(x,y):g.moveTo(x,y);}g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.lineJoin="round";g.stroke();g.setLineDash([]);g.lineWidth=1;
