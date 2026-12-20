@@ -264,6 +264,9 @@ tr.bm td{color:var(--soft)}
  .trow{grid-template-columns:auto 1fr auto;padding:15px 16px;gap:12px}.trow .cv{display:none}.story{padding:4px 18px 24px 18px}.two{grid-template-columns:minmax(0,1fr)}.sh{margin-bottom:14px}.delta{font-size:12px;padding:3px 9px}.back{display:none}}
 @media (max-width:400px){.leadtag span{display:none}.bal{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.views{margin-top:22px}
+.views button{min-width:78px}
+@media (max-width:560px){.views{display:flex;width:100%}.views button{flex:1;min-width:0;padding-left:6px;padding-right:6px}}
 </style>
 </head>
 <body class="intro">
@@ -307,8 +310,27 @@ const ago = iso => { const s = (Date.now() - new Date(iso)) / 1000; if (!isFinit
 const clock = t => new Date(t).toLocaleTimeString(undefined, {hour:"numeric", minute:"2-digit"});
 const when = iso => { const d = new Date(iso); return isFinite(d) ? d.toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) : "–"; };
 
-let D = null, EQ = null, UJ = null, RV = null, RUN = "official", PTS = [], first = true;
-const S = {sel:null, range:"ALL", unit:"pct", markers:true, vis:new Set(["U"]), bench:new Set(), filter:"all", utab:"open", ushowAll:false, showAll:false, open:new Set()};
+let D = null, EQ = null, UJ = null, RV = null, RUN = "official", PTS = [], first = true, UV = {}, RVV = {};
+const VIEWS = {all:{tab:"Overall", h:"Unified Model", name:"Unified Model", intro:"Two independent portfolios, Bitcoin and gold, each trading with its own $10,000 of virtual money and its own model, learning only from evidence."},
+  btc:{tab:"Bitcoin", h:"Unified Model · Bitcoin", name:"Unified · Bitcoin", intro:"Trades Bitcoin only, with its own $10,000, its own weights and its own learning."},
+  gold:{tab:"Gold", h:"Unified Model · Gold", name:"Unified · Gold", intro:"Trades gold only, with its own $10,000, its own weights and its own learning."},
+  arch:{tab:"Archived", h:"Combined model · archived", name:"Combined (archived)", intro:"The first Unified Model traded Bitcoin and gold from one $10,000 account. It stopped at the split; its full history is kept here unchanged."}};
+const UC = () => (UJ && UJ.start_capital) || START_CASH;
+function combineU(list){
+  list = list.filter(Boolean); if (!list.length) return null; if (list.length === 1) return list[0];
+  const sum = k => list.reduce((a, u) => a + (u[k] || 0), 0), cap = sum("start_capital"), times = [...new Set(list.flatMap(u => (u.equity || []).map(p => p[0])))].sort();
+  const ptr = list.map(() => -1), eq = times.map(t => { const tt = new Date(t).getTime(); return [t, list.reduce((a, u, i) => { const e = u.equity || []; while (ptr[i] + 1 < e.length && new Date(e[ptr[i]+1][0]).getTime() <= tt) ptr[i]++; return a + (ptr[i] >= 0 ? e[ptr[i]][1] : u.start_capital); }, 0)]; });
+  const now = sum("equity_now"); let peak = cap, dd = 0; eq.map(p => p[1]).concat([now]).forEach(v => { peak = Math.max(peak, v); dd = Math.max(dd, 1 - v / peak); });
+  const byT = (a, b) => new Date(a.time || a.exit_time) - new Date(b.time || b.exit_time);
+  return {portfolio:"U", name:"Unified Model", combined:true, generated:list.map(u => u.generated).sort().pop(), inception:list.map(u => u.inception).sort()[0], start_capital:cap, equity_now:now,
+    return_pct:(now / cap - 1) * 100, closed_trades:sum("closed_trades"), wins:sum("wins"), realized:sum("realized"), fees:sum("fees"), funding:sum("funding"), slippage:sum("slippage"), max_drawdown_pct:dd * 100,
+    open_positions:list.flatMap(u => u.open_positions || []), trades:list.flatMap(u => u.trades || []).sort(byT), decisions:list.flatMap(u => u.decisions || []).sort(byT), equity:eq, model:null, learning:[]};
+}
+function setView(){
+  const v = S.view; UJ = v === "all" ? combineU([UV.btc, UV.gold]) : UV[v]; RV = v === "all" ? null : RVV[v];
+  STRATS[0].name = VIEWS[v].name; BNAME.U = VIEWS[v].name;
+}
+const S = {view:({"#bitcoin":"btc", "#gold":"gold", "#archived":"arch"})[location.hash] || "all", sel:null, range:"ALL", unit:"pct", markers:true, vis:new Set(["U"]), bench:new Set(), filter:"all", utab:"open", ushowAll:false, showAll:false, open:new Set()};
 let CH = null, tween = null, HOVER = null, lastSig = {};
 
 // ---------------------------------------------------------------- data
@@ -319,18 +341,18 @@ async function load(){
   if (!wantTest) { try { data = await getJSON("data.json"); } catch(e) { run = "validation"; } }
   if (!data) { try { data = await getJSON("validation/data.json"); run = "validation"; } catch(e) { return null; } }
   try { eq = await getJSON(run === "validation" ? "validation/equity.json" : "equity.json"); } catch(e) { eq = null; }
-  let u = null; try { u = await getJSON(run === "validation" ? "validation/unified.json" : "unified.json"); } catch(e) { u = null; }
-  let rv = null; try { rv = await getJSON(run === "validation" ? "validation/unified_review.json" : "unified_review.json"); } catch(e) { rv = null; }
-  return {data, eq, run, u, rv};
+  const pre = run === "validation" ? "validation/" : "", get = async f => { try { return await getJSON(pre + f); } catch(e) { return null; } };
+  const [btc, gold, arch, rbtc, rgold, rarch] = await Promise.all(["unified_btc.json", "unified_gold.json", "unified.json", "unified_btc_review.json", "unified_gold_review.json", "unified_review.json"].map(get));
+  return {data, eq, run, uv:{btc, gold, arch}, rvv:{btc:rbtc, gold:rgold, arch:rarch}};
 }
-const uMetric = () => { const u = UJ || {}; return {equity: u.equity_now ?? START_CASH, closed_trades: u.closed_trades || 0, open_positions: (u.open_positions || []).length,
+const uMetric = () => { const u = UJ || {}; return {equity: u.equity_now ?? UC(), closed_trades: u.closed_trades || 0, open_positions: (u.open_positions || []).length,
   return_pct: u.return_pct ?? 0, win_rate: u.closed_trades ? u.wins / u.closed_trades : null, max_drawdown_pct: u.max_drawdown_pct, fees: u.fees || 0, funding: u.funding || 0,
   slippage_cost: u.slippage || 0, net_pnl_closed: u.realized || 0, profit_factor: null}; };
 const metric = id => id === "U" ? uMetric() : ((D.evaluation || {}).metrics || {})[id] || {};
 const equity = id => metric(id).equity ?? START_CASH;
 function buildPoints(){
   const pts = buildPoints0(), ue = (UJ && UJ.equity) || [], t0 = UJ ? new Date(UJ.inception).getTime() : Infinity; let j = -1;
-  pts.forEach(p => { while (j + 1 < ue.length && new Date(ue[j+1][0]).getTime() <= p.t) j++; p.U = j >= 0 ? ue[j][1] : p.t >= t0 ? START_CASH : null; });
+  pts.forEach(p => { while (j + 1 < ue.length && new Date(ue[j+1][0]).getTime() <= p.t) j++; p.U = j >= 0 ? ue[j][1] : p.t >= t0 ? UC() : null; });
   if (UJ && pts.length) pts[pts.length-1].U = UJ.equity_now;
   return pts;
 }
@@ -387,8 +409,9 @@ function shell(){
   $("#app").innerHTML = `
   <div class="hero">
     <div class="eyebrow rise" style="--i:0"><i></i><span id="eyebrow">Paper trading</span></div>
-    <h1 class="rise" style="--i:1">Unified Model</h1>
-    <p class="intro-p rise" style="--i:2">One weighted model reads every MINT forecast, trades live Bitcoin and gold with $10,000 of virtual money, and learns only from evidence.</p>
+    <h1 class="rise" style="--i:1" id="vh">Unified Model</h1>
+    <p class="intro-p rise" style="--i:2" id="vintro"></p>
+    <div class="seg views rise" style="--i:2" id="views" role="tablist" aria-label="Portfolio"><span class="pillbg"></span>${Object.entries(VIEWS).map(([k, v]) => `<button role="tab" data-v="${k}">${v.tab}</button>`).join("")}</div>
     <p class="umeta rise" style="--i:3" id="umeta"></p>
   </div>
 
@@ -450,8 +473,12 @@ function statusUpdate(){
 }
 function eyebrowUpdate(){
   $("#eyebrow").textContent = RUN === "validation" ? "Paper trading · Practice run" : "Paper trading";
-  const u = UJ || {}, m = u.model || {}, op = (u.open_positions || []).length;
-  $("#umeta").textContent = UJ ? `Started ${when(u.inception)} · model ${m.version || "–"} · ${op} open ${op === 1 ? "trade" : "trades"} · ${u.closed_trades || 0} completed` : "Starting up: the first data arrives within five minutes.";
+  const u = UJ || {}, m = u.model || {}, op = (u.open_positions || []).length, V = VIEWS[S.view];
+  $("#vh").textContent = V.h; $("#vintro").textContent = V.intro;
+  $$("#views button").forEach(b => { b.classList.toggle("on", b.dataset.v === S.view); b.setAttribute("aria-selected", b.dataset.v === S.view); });
+  const mv = S.view === "all" ? ["btc", "gold"].map(k => UV[k] && UV[k].model ? UV[k].model.version : null).filter(Boolean).join(" + ") : m.version;
+  slider($("#views"));
+  $("#umeta").textContent = UJ ? `${S.view === "arch" ? `Ran ${when(u.inception)} to ${when((u.archived || {}).date || u.generated)}` : `Started ${when(u.inception)}`} · model ${mv || "–"} · ${op} open ${op === 1 ? "trade" : "trades"} · ${u.closed_trades || 0} completed` : "Starting up: the first data arrives within five minutes.";
 }
 function cardsUpdate(){
   const order = rankOrder(), lead = leader(), host = $("#cards"); if (!host) return;
@@ -477,13 +504,13 @@ function sparkUpdate(c, s){
 
 // ---------------------------------------------------------------- headline numbers above the chart
 function headline(){
-  const t1 = PTS[PTS.length-1].t, t0 = Math.max(PTS[0].t, U0() ?? -Infinity, t1 - RANGES[S.range]), cur = equity("U"), from = S.range === "ALL" ? START_CASH : (atRaw("U", t0) ?? START_CASH), d = cur - from, dp = from ? d / from * 100 : 0;
-  return {st:by("U"), label:"Unified Model · portfolio value", cur, d, dp, when:S.range === "ALL" ? "since it started" : S.range === "1D" ? "past 24 hours" : "past 7 days"};
+  const t1 = PTS[PTS.length-1].t, t0 = Math.max(PTS[0].t, U0() ?? -Infinity, t1 - RANGES[S.range]), cur = equity("U"), from = S.range === "ALL" ? UC() : (atRaw("U", t0) ?? UC()), d = cur - from, dp = from ? d / from * 100 : 0;
+  return {st:by("U"), label:VIEWS[S.view].name + " · portfolio value", cur, d, dp, when:S.range === "ALL" ? "since it started" : S.range === "1D" ? "past 24 hours" : "past 7 days"};
 }
 function headlineUpdate(){
   const h = HOVER || headline(), pl = $("#pl");
   pl.style.setProperty("--c", h.st ? h.st.hex : "var(--ink)"); $("span", pl).textContent = h.label;
-  const k = kls(h.d); countTo($("#big"), h.cur, bal, START_CASH, HOVER ? 90 : 1200);
+  const k = kls(h.d); countTo($("#big"), h.cur, bal, UC(), HOVER ? 90 : 1200);
   $("#dl1").className = k; $("#dl1").textContent = `${k === "up" ? "▲ " : k === "down" ? "▼ " : ""}${usd(h.d)} (${pct(h.dp)})`; $("#dl2").textContent = h.when;
 }
 
@@ -503,8 +530,8 @@ function controlsUpdate(){
 }
 
 // ---------------------------------------------------------------- chart
-const val = (p, id) => { let v = p[id]; if (v == null) return null; if (BASEV[id]) v = v * START_CASH / BASEV[id]; return S.unit === "pct" ? (v / START_CASH - 1) * 100 : v; };   // benchmarks rebased to $10,000 at the Unified Model's start
-const BASE = () => S.unit === "pct" ? 0 : START_CASH;
+const val = (p, id) => { let v = p[id]; if (v == null) return null; if (BASEV[id]) v = v * UC() / BASEV[id]; return S.unit === "pct" ? (v / UC() - 1) * 100 : v; };   // benchmarks rebased to $10,000 at the Unified Model's start
+const BASE = () => S.unit === "pct" ? 0 : UC();
 const visibleIds = () => (S.sel ? [S.sel] : STRATS.filter(s => S.vis.has(s.id)).map(s => s.id)).concat([...S.bench]);
 function target(){
   const last = PTS[PTS.length-1].t, t0 = Math.max(PTS[0].t, U0() ?? -Infinity, last - RANGES[S.range]), t1 = last, y = {};
@@ -573,14 +600,14 @@ function wireHover(svg, box){
     const x = m.l + idx / (N-1) * iw, t = T.t0 + (T.t1 - T.t0) * idx / (N-1), Y = v => m.t + (1 - (v - T.lo) / (T.hi - T.lo)) * ih, ids = T.vis.filter(id => T.y[id][idx] != null);
     xh.setAttribute("x1", x); xh.setAttribute("x2", x); xh.style.display = "";
     hd.innerHTML = ids.map(id => `<circle cx="${x}" cy="${Y(T.y[id][idx])}" r="4.5" fill="${by(id).hex}" stroke="#fff" stroke-width="2"/>`).join("");
-    const bl = v => S.unit === "pct" ? START_CASH * (1 + v / 100) : v, rt = v => S.unit === "pct" ? v : (v / START_CASH - 1) * 100;
+    const bl = v => S.unit === "pct" ? UC() * (1 + v / 100) : v, rt = v => S.unit === "pct" ? v : (v / UC() - 1) * 100;
     const near = HM || mk.find(q => Math.abs(((q.t - T.t0) / (T.t1 - T.t0) * (N-1)) - idx) < 2.2); KM = near || null;
     if (HM) hd.innerHTML += `<circle cx="${HM.x}" cy="${HM.y}" r="11" fill="${by(HM.id).hex}" opacity=".16"/><circle cx="${HM.x}" cy="${HM.y}" r="6.5" fill="${HM.kind === "in" ? by(HM.id).hex : "#fff"}" stroke="${HM.kind === "in" ? "#fff" : by(HM.id).hex}" stroke-width="2.2"/>`;
     tip.innerHTML = `<div class="t">${esc(new Date(t).toLocaleString(undefined, {weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}))}</div>` +
       ids.slice().sort((a,b) => T.y[b][idx] - T.y[a][idx]).map(id => `<div class="r" style="--c:${by(id).hex}"><span><i></i>${esc(by(id).name)}</span><b>${bal(bl(T.y[id][idx]))} <em>${pct(rt(T.y[id][idx]))}</em></b></div>`).join("") +
       (near ? `<div class="mk"><b>${near.kind === "in" ? (near.tr.side > 0 ? "Bought" : "Sold") : "Closed"} ${esc(near.tr.asset)}</b> · ${esc(by(near.id).short)}${near.tr.status === "closed" ? ` · <span style="color:var(--${near.tr.net_pnl >= 0 ? "up" : "down"})">${usd(near.tr.net_pnl)}</span>` : " · open"}<small>${matchMedia("(pointer:coarse)").matches ? "Tap the dot" : "Click"} to open this trade</small></div>` : "");
     const bw = box.clientWidth, tw = tip.offsetWidth || 210, cx = x / W * bw; let left = cx + 16; if (left + tw > bw) left = cx - tw - 16; tip.style.transform = `translate(${Math.max(0, left)}px, 8px)`; tip.classList.add("on");
-    const hid = S.sel || "U"; if (T.vis.includes(hid)) { const v = T.y[hid][idx]; if (v != null) { const b = bl(v); HOVER = {st:by(hid), label:by(hid).name + " · portfolio value", cur:b, d:b - START_CASH, dp:(b / START_CASH - 1) * 100, when:new Date(t).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"})}; headlineUpdate(); } }
+    const hid = S.sel || "U"; if (T.vis.includes(hid)) { const v = T.y[hid][idx]; if (v != null) { const b = bl(v); HOVER = {st:by(hid), label:by(hid).name + " · portfolio value", cur:b, d:b - UC(), dp:(b / UC() - 1) * 100, when:new Date(t).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"})}; headlineUpdate(); } }
   };
   const hide = () => { HM = null; KM = null; box.classList.remove("onmk"); tip.classList.remove("on"); xh.style.display = "none"; hd.innerHTML = ""; if (HOVER) { HOVER = null; headlineUpdate(); } idx = null; };
   const idxAt = ev => { const r = hit.getBoundingClientRect(); return Math.round((ev.clientX - r.left) / r.width * (N-1)); };
@@ -622,10 +649,10 @@ function closeTrade(){ const el = $("#sheet"); if (!el || !el.classList.contains
 // ---------------------------------------------------------------- Unified Model: key numbers ("–" = not available yet, never shown as 0)
 const NA = "–";
 function kpiUpdate(){
-  const u = UJ || {}, cl = u.closed_trades || 0, op = (u.open_positions || []), un = op.reduce((a, p) => a + (p.unrealized || 0), 0), eq = u.equity_now ?? START_CASH, ret = (eq / START_CASH - 1) * 100;
-  const ea = ((RV || {}).expected_vs_actual || {}).real_trades || {}, costs = (u.fees || 0) + (u.slippage || 0), k = kls(eq - START_CASH);
+  const u = UJ || {}, cl = u.closed_trades || 0, op = (u.open_positions || []), un = op.reduce((a, p) => a + (p.unrealized || 0), 0), eq = u.equity_now ?? UC(), ret = (eq / UC() - 1) * 100;
+  const ea = ((RV || {}).expected_vs_actual || {}).real_trades || {}, costs = (u.fees || 0) + (u.slippage || 0), k = kls(eq - UC());
   const T = [
-    {k:"Portfolio value", v:bal(eq), c:k, s:`${usd(eq - START_CASH)} since it started`, cls:"pv"},
+    {k:"Portfolio value", v:bal(eq), c:k, s:`${usd(eq - UC())} since it started${u.combined ? " · $20,000 in two accounts" : ""}`, cls:"pv"},
     {k:"Return", v:pct(ret), c:k, s:`since ${when(u.inception)}`},
     {k:"Win rate", v:cl ? fmt(u.wins / cl * 100, 0) + "%" : NA, s:cl ? `${u.wins} of ${cl} completed trades made money` : "After the first completed trade"},
     {k:"Largest drop", v:u.max_drawdown_pct != null ? pct(-u.max_drawdown_pct) : NA, c:u.max_drawdown_pct > 0 ? "down" : "", s:"From its highest value so far"},
@@ -664,32 +691,63 @@ function btradesUpdate(){
   if (lastSig.btrades === html) return; lastSig.btrades = html; $("#btlist").innerHTML = html;
 }
 
+const SHARE = {own:"Learned from this asset only", shared:"Learned from both assets: same effect on each"};
 function modelUpdate(){
+  if (S.view === "all") {
+    const one = k => UV[k] && UV[k].model ? weightsHTML(UV[k].model, `${VIEWS[k].tab} · model ${esc(UV[k].model.version || "–")}`) : `<h3>${VIEWS[k].tab}</h3><p class="l">Starts with the next scheduled run.</p>`;
+    const a = one("btc"), b = one("gold");
+    if (lastSig.w !== a) { lastSig.w = a; $("#weights").innerHTML = a; }
+    if (lastSig.l !== b) { lastSig.l = b; $("#learn").innerHTML = b; }
+    return;
+  }
+  modelUpdate1();
+}
+function weightsHTML(m, title){
+  const f = m.features || [], w = m.weights || [], ci = m.ci95 || {}, to = m.trained_on || {}, sh = m.sharing || {};
+  const ev = f.map((k, i) => ({k, w:w[i] || 0, ci:ci[k]})).filter(x => x.w).sort((a, b) => Math.abs(b.w) - Math.abs(a.w)), zero = f.filter((k, i) => !w[i]);
+  const mx = Math.max(.02, ...ev.map(x => Math.max(Math.abs(x.w), ...(x.ci || []).map(Math.abs)))), X = v => 50 + v / mx * 50;
+  const rows = ev.map(x => { const c = x.w > 0 ? "var(--up)" : "var(--down)", lo = X(Math.min(...(x.ci || [x.w, x.w]))), hi = X(Math.max(...(x.ci || [x.w, x.w])));
+    return `<div class="wrow"><span class="wn">${esc(FACT[x.k] || x.k)}<small>${x.k === "short" ? (x.w > 0 ? "Favours down over up" : "Favours up over down") : x.w > 0 ? "Counts in favour of trading" : "Counts against trading"}${sh[x.k] && SHARE[sh[x.k].mode] ? ` · ${SHARE[sh[x.k].mode]}` : ""}</small></span>
+      <span class="wtr" style="--c:${c}"><i class="ci" style="left:${lo}%;width:${Math.max(.8, hi - lo)}%"></i><i class="wv" style="${x.w > 0 ? `left:50%;width:${X(x.w) - 50}%` : `left:${X(x.w)}%;width:${50 - X(x.w)}%`}"></i></span><b style="color:${c}">${x.w > 0 ? "+" : "−"}${fmt(Math.abs(x.w), 3)}</b></div>`; }).join("");
+  const b0 = m.intercept != null ? `<p class="l" style="margin-top:14px">Starting point for an average forecast: <b>${pct(m.intercept)}</b> after costs${/^no stable/.test(m.intercept_rule || "") ? ": no lasting edge has been shown yet, so it assumes a forecast only loses the trading costs" : m.intercept_rule ? ` (${esc(m.intercept_rule)})` : ""}. It trades only when the facts lift the total above zero.</p>` : "";
+  return `<h3>${title}</h3>${b0}<div class="wrows">${rows || `<p class="l">No fact has proven weight yet.</p>`}</div>
+    ${zero.length ? `<h3 style="margin-top:22px">No lasting evidence yet · weight 0</h3><div class="zchips">${zero.map(k => `<span class="zchip">${esc(FACT[k] || k)}</span>`).join("")}</div>` : ""}
+    <p class="l" style="margin-top:18px;font-size:13px">Fitted on ${to.forecasts || "–"} past ${m.asset ? esc(m.asset) + " " : ""}forecasts (${to.episodes || "–"} separate news stories), ${when(to.from)} to ${when(to.to)}.</p>`;
+}
+function modelUpdate1(){
   const m = (UJ || {}).model || {}, f = m.features || [], w = m.weights || [], ci = m.ci95 || {}, to = m.trained_on || {};
   const ev = f.map((k, i) => ({k, w:w[i] || 0, ci:ci[k]})).filter(x => x.w).sort((a, b) => Math.abs(b.w) - Math.abs(a.w)), zero = f.filter((k, i) => !w[i]);
   const mx = Math.max(.02, ...ev.map(x => Math.max(Math.abs(x.w), ...(x.ci || []).map(Math.abs)))), X = v => 50 + v / mx * 50;
   const rows = ev.map(x => { const c = x.w > 0 ? "var(--up)" : "var(--down)", lo = X(Math.min(...(x.ci || [x.w, x.w]))), hi = X(Math.max(...(x.ci || [x.w, x.w])));
     return `<div class="wrow"><span class="wn">${esc(FACT[x.k] || x.k)}<small>${x.k === "gold" ? (x.w > 0 ? "Favours gold over Bitcoin" : "Favours Bitcoin over gold") : x.k === "short" ? (x.w > 0 ? "Favours down over up" : "Favours up over down") : x.w > 0 ? "Counts in favour of trading" : "Counts against trading"}${x.ci ? ` · likely ${fmt(x.ci[0], 3)} to ${fmt(x.ci[1], 3)}` : ""}</small></span>
       <span class="wtr" style="--c:${c}"><i class="ci" style="left:${lo}%;width:${Math.max(.8, hi - lo)}%"></i><i class="wv" style="--o:${x.w > 0 ? "0%" : "100%"};${x.w > 0 ? `left:50%;width:${X(x.w) - 50}%` : `left:${X(x.w)}%;width:${50 - X(x.w)}%`}"></i></span><b style="color:${c}">${x.w > 0 ? "+" : "−"}${fmt(Math.abs(x.w), 3)}</b></div>`; }).join("");
-  const wh = `<h3>Weights in use · model ${esc(m.version || "–")}</h3><p class="l">Each fresh forecast gets an expected profit after costs: a weighted sum of the facts below. It trades only above zero. A fact gets weight only when the evidence for it holds up; the rest stay at zero.</p>
+  const wh = m.asset ? weightsHTML(m, `Weights in use · model ${esc(m.version || "–")}`) : `<h3>Weights in use · model ${esc(m.version || "–")}</h3><p class="l">Each fresh forecast gets an expected profit after costs: a weighted sum of the facts below. It trades only above zero. A fact gets weight only when the evidence for it holds up; the rest stay at zero.</p>
     <div class="wrows">${rows || `<p class="l">No fact has proven weight yet.</p>`}</div>
     ${zero.length ? `<h3 style="margin-top:22px">No evidence yet · weight 0</h3><div class="zchips">${zero.map(k => `<span class="zchip">${esc(FACT[k] || k)}</span>`).join("")}</div>` : ""}
     <p class="l" style="margin-top:18px;font-size:13px">Fitted on ${to.forecasts || "–"} past forecasts (${to.episodes || "–"} separate news stories), ${when(to.from)} to ${when(to.to)}. These starting weights were checked on the same data they came from, so they are a starting point, not proof. Weight units: % of position per typical change in the fact.</p>`;
-  const rv = RV || {}, uf = rv.unseen_forecasts || {n:0, episodes:0}, th = rv.thresholds || {min_outcomes:60, min_episodes:30}, inc = UJ ? new Date(UJ.inception).getTime() : Date.now(), due = inc + 28 * 864e5, L = (UJ || {}).learning || [];
+  const rv = RV || {}, uf = rv.unseen_forecasts || {n:0, episodes:0}, th = rv.thresholds || {min_outcomes:60, min_episodes:30}, inc = UJ ? new Date(UJ.inception).getTime() : Date.now(), due = inc + (m.asset ? 14 : 28) * 864e5, L = (UJ || {}).learning || [];
   const bar = (label, a, b, txt) => `<div class="prow"><div class="pt"><span>${label}</span><b>${txt || `${a} of ${b}`}</b></div><div class="pbar"><i data-w="${Math.min(100, Math.max(a ? 2 : 0, a / b * 100))}"></i></div></div>`;
   const ch = ((rv.challengers || {}).policies) || {};
   const lh = `<h3>Learning progress</h3><p class="l">It learns from every decision, including the forecasts it passed on. Changes are only proposed with enough new evidence, tested on forecasts the model has never seen, and switched on only with your approval.</p>
     ${bar("Finished forecasts since it started", uf.n || 0, th.min_outcomes)}${bar("Separate news stories", uf.episodes || 0, th.min_episodes)}
     ${bar("Next weight proposal", Math.max(0, Date.now() - inc), due - inc, new Date(due).toLocaleDateString(undefined, {month:"short", day:"numeric"}))}
-    <h3 style="margin-top:22px">Proposals</h3><p class="l">${L.length ? L.map(c => `${esc(c.id)}: ${esc(c.status)}`).join(" · ") : "None yet. The first comes four weeks after the start."}</p>
-    <h3 style="margin-top:18px">Ideas being tested</h3>${Object.keys(ch).length ? `<div class="fit">` + TB(["Idea", "Taken", "Status"], Object.entries(ch).filter(([k]) => !k.startsWith("v1")).map(([k, v]) => ({c:[`<b>${esc(k)}</b><br><small style="color:var(--muted);white-space:normal">${esc(v.what || "")}</small>`, `${v.traded} of ${v.forecasts}`, `<span class="ubadge ${/advantage/.test(v.status || "") ? "go" : ""}">${esc(v.status || "collecting")}</span>`]}))) + `</div>` : `<p class="l">Starts with the first hourly review.</p>`}`;
+    <h3 style="margin-top:22px">Proposals</h3><p class="l">${L.length ? L.map(c => `${esc(c.id)}: ${esc(c.status)}`).join(" · ") : `None yet. The first comes ${m.asset ? "two" : "four"} weeks after the start.`}</p>
+    <h3 style="margin-top:18px">Ideas being tested</h3>${Object.keys(ch).length ? `<div class="fit">` + TB(["Idea", "Taken", "Per forecast", "Status"], Object.entries(ch).filter(([k]) => !k.startsWith("v1") && k !== "live model").map(([k, v]) => ({c:[`<b>${esc(k)}</b><br><small style="color:var(--muted);white-space:normal">${esc(v.what || "")}</small>`, `${v.traded} of ${v.forecasts}`, v.forecasts ? pct(v.value_per_forecast_pct) : NA, `<span class="ubadge ${/advantage/.test(v.status || "") ? "go" : ""}">${esc(v.status || "collecting")}</span>`]}))) + `</div>` : `<p class="l">Starts with the first hourly review.</p>`}`;
   if (lastSig.w !== wh) { lastSig.w = wh; $("#weights").innerHTML = wh; }
   if (lastSig.l !== lh) { lastSig.l = lh; $("#learn").innerHTML = lh; }
   requestAnimationFrame(() => $$("#learn .pbar i").forEach(i => i.style.width = i.dataset.w + "%"));
 }
 
+function workAllHTML(){
+  const row = k => { const u = UV[k], r = RVV[k] || {}, uf = r.unseen_forecasts || {}, us = (r.expected_vs_actual || {}).unseen_forecasts || {}, rt = (r.expected_vs_actual || {}).real_trades || {};
+    if (!u) return {c:[VIEWS[k].tab, NA, NA, NA, NA, NA]};
+    return {c:[`<b>${VIEWS[k].tab}</b>`, pct(u.return_pct), u.closed_trades ? `${u.wins} of ${u.closed_trades}` : NA, `${uf.n || 0} of ${(r.thresholds || {}).min_outcomes || 60}`, us.traded ? `${us.traded} · ${pct(us.mean_actual_traded_pct)}` : NA, rt.n ? `${pct(rt.mean_expected_pct)} → ${pct(rt.mean_actual_pct)}` : NA]}; };
+  return `<p class="l">Each portfolio is judged on its own forecasts, made after it started and never used to train it. Open the Bitcoin or Gold tab for the full review.</p><div class="fit">` +
+    TB(["Portfolio", "Return", "Winning trades", "Finished forecasts", "Would take · result", "Expected → actual"], ["btc", "gold"].map(row)) + `</div>`;
+}
 function workUpdate(){
   const rv = RV;
+  if (S.view === "all") { const h = workAllHTML(); if (lastSig.wk !== h) { lastSig.wk = h; $("#work").innerHTML = h; } return; }
   if (!rv) { const h = `<p class="l">The first hourly review has not run yet.</p>`; if (lastSig.wk !== h) { lastSig.wk = h; $("#work").innerHTML = h; } return; }
   const uf = rv.unseen_forecasts || {}, ea = rv.expected_vs_actual || {}, rt = ea.real_trades || {}, us = ea.unseen_forecasts || {}, un = rv.uncertainty || {}, rc = rv.reversals_costs || {}, ms = rv.missed || {}, cg = (rv.conditions || {}).groups || {};
   const h = `<p class="l">${uf.status === "collecting" ? `Early days: ${uf.n || 0} of ${rv.thresholds.min_outcomes} finished forecasts so far. Treat every number below as early until then.` : "Enough new forecasts have finished to judge the model."} Unseen forecasts are those made after the model started; it was never trained on them.</p>
@@ -711,7 +769,7 @@ function samePeriod(){
   const t0 = U0(); if (t0 == null) return [];
   return ["U", "A", "B", "C", "D", "G", "F_median", "E_median"].map(id => {
     let start, ser;
-    if (id === "U") { start = START_CASH; ser = ((UJ.equity || []).map(p => p[1])).concat([UJ.equity_now]); }
+    if (id === "U") { start = UC(); ser = ((UJ.equity || []).map(p => p[1])).concat([UJ.equity_now]); }
     else { start = BASEV[id]; ser = PTS.filter(p => p.t >= t0 && p[id] != null).map(p => p[id]); }
     if (!start || !ser.length) return null;
     let peak = start, dd = 0; ser.forEach(v => { peak = Math.max(peak, v); dd = Math.max(dd, 1 - v / peak); });
@@ -721,7 +779,7 @@ function samePeriod(){
 }
 function benchUpdate(){
   const sp = samePeriod(), u = sp.find(x => x.id === "U"), best = sp.filter(x => x.id !== "U").sort((a, b) => b.ret - a.ret)[0];
-  $("#bsum").textContent = u && best ? `Since the Unified Model started: Unified ${pct(u.ret)} · best benchmark ${BNAME[best.id]} ${pct(best.ret)}` : "The four original strategies keep running for research.";
+  $("#bsum").textContent = u && best ? `Since ${BNAME.U} started: ${pct(u.ret)} · best benchmark ${BNAME[best.id]} ${pct(best.ret)}` : "The four original strategies keep running for research.";
   const t1 = `<p class="l">Change since ${UJ ? when(UJ.inception) : "the start"}. Each benchmark is measured from its value at that moment, so every row covers exactly the same time.</p><div class="fit">` +
     TB(["Strategy", "Change", "Largest drop", "Trades"], sp.slice().sort((a, b) => b.ret - a.ret).map(x => ({cls:x.id === "U" ? "me" : "", c:[esc(BNAME[x.id]), pct(x.ret), pct(-x.dd), x.tr == null ? NA : x.tr]}))) + `</div>`;
   const mt = (D.evaluation || {}).metrics || {}, ctl = (D.evaluation || {}).controls || {};
@@ -876,6 +934,9 @@ function footUpdate(){
 function select(id){ S.sel = S.sel === id ? null : id; HOVER = null; cardsUpdate(); headlineUpdate(); controlsUpdate(); chartUpdate(true); }
 function bindShell(){
   $("#cards").addEventListener("click", e => { const c = e.target.closest(".card"); if (!c) return; const id = c.dataset.id; S.vis.has(id) ? S.vis.delete(id) : S.vis.add(id); S.vis.add("U"); HOVER = null; cardsUpdate(); controlsUpdate(); chartUpdate(true); $("#panel").scrollIntoView({behavior:"smooth", block:"start"}); });
+  $("#views").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b || b.dataset.v === S.view) return; S.view = b.dataset.v;
+    history.replaceState(null, "", S.view === "all" ? location.pathname + location.search : "#" + ({btc:"bitcoin", gold:"gold", arch:"archived"})[S.view]);
+    setView(); HOVER = null; S.utab = "open"; S.ushowAll = false; lastSig = {}; PTS = buildPoints(); computeBase(); CH = null; $("#chart").innerHTML = ""; update(); slider($("#views")); });
   $("#ranges").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; S.range = b.dataset.r; headlineUpdate(); controlsUpdate(); chartUpdate(true); });
   $("#units").addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (!b) return; S.unit = b.dataset.u; CH = null; controlsUpdate(); chartUpdate(false); });
   $("#mk").addEventListener("click", () => { S.markers = !S.markers; controlsUpdate(); chartUpdate(true); });
@@ -898,8 +959,9 @@ async function refresh(initial){
   try {
     const r = await load();
     if (!r) { if (initial) $("#app").innerHTML = `<div class="msg"><b>Nothing here yet</b>This page fills in after the first scheduled check. Try again in a few minutes.</div>`; return; }
-    const changed = initial || r.data.generated !== (D && D.generated) || (r.eq && EQ && r.eq.points.length !== EQ.points.length) || ((r.u && r.u.generated) !== (UJ && UJ.generated)) || ((r.rv && r.rv.generated) !== (RV && RV.generated));
-    D = r.data; EQ = r.eq; RUN = r.run; UJ = r.u; RV = r.rv;
+    const sig = o => Object.values(o).map(x => x && x.generated).join("|");
+    const changed = initial || r.data.generated !== (D && D.generated) || (r.eq && EQ && r.eq.points.length !== EQ.points.length) || sig(r.uv) !== sig(UV) || sig(r.rvv) !== sig(RVV);
+    D = r.data; EQ = r.eq; RUN = r.run; UV = r.uv; RVV = r.rvv; setView();
     if (!changed) { statusUpdate(); return; }
     PTS = buildPoints(); computeBase();
     if (initial) { shell(); update(); first = false; setTimeout(() => document.body.classList.remove("intro"), 2400); requestAnimationFrame(controlsUpdate); }

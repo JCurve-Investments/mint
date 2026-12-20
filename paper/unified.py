@@ -56,8 +56,13 @@ def equity(st, mids):
 
 
 class Unified:
-    def __init__(self, cfg, venue, folder, docs, journal_path, model_path, events_path=None, sleep=time.sleep, clock=utcnow):
+    """pid/asset/name/docs_name: the same architecture runs the archived combined portfolio U (asset None) and the
+    per-asset portfolios UB (Bitcoin) and UG (Gold), each with its own account, model, learning and files."""
+
+    def __init__(self, cfg, venue, folder, docs, journal_path, model_path, events_path=None, sleep=time.sleep, clock=utcnow,
+                 pid=PID, asset=None, name="Unified (weighted model)", docs_name="unified.json"):
         self.cfg, self.venue, self.sleep, self.clock, self.events_path = cfg, venue, sleep, clock, events_path
+        self.pid, self.asset, self.name, self.docs_name = pid, asset, name, docs_name
         self.folder, self.docs = Path(folder), Path(docs)
         self.journal_path, self.model_path = Path(journal_path), Path(model_path)
         self.records, self.snaps, self.live, self.meta, self.warn = [], {}, {}, {}, []
@@ -68,6 +73,7 @@ class Unified:
             st = json.load(open(self.folder / "state.json", encoding="utf-8"))
         except (OSError, ValueError):
             st = _new_state(now)
+            st["portfolio"] = self.pid
         return st
 
     def _reference(self, st, now):
@@ -75,6 +81,8 @@ class Unified:
         if not cache.get("time") or (now - parse_time(cache["time"])).total_seconds() > 86400:
             inst, per = self.venue.instruments(), {}
             for asset, sym in self.cfg["instruments"].items():
+                if self.asset and asset != self.asset:
+                    continue
                 i = inst.get(sym)
                 if not i or not i["tradeable"]:
                     raise DataError(f"{sym} is not listed or not tradeable")
@@ -114,7 +122,7 @@ class Unified:
         st["realized"] += t["net_pnl"]
         st["closed_trades"] += 1
         st["wins"] += 1 if t["net_pnl"] > 0 else 0
-        t.update(portfolio=PID, portfolio_kind="unified", control=False, model=pos.get("model"), expected_net_pct=pos.get("expected_net_pct"))
+        t.update(portfolio=self.pid, portfolio_kind="unified", control=False, model=pos.get("model"), expected_net_pct=pos.get("expected_net_pct"))
         self.records.append(t)
 
     def _size(self, st, side, stop_pct, asset, bid, ask, mids, now, book):
@@ -159,11 +167,13 @@ class Unified:
             learn = json.load(open(self.folder / "learning.json", encoding="utf-8"))
         except (OSError, ValueError):
             learn = {}
-        model, learn = L.step(journal, model_file, learn, inception, now)
+        model, learn = L.step(journal, model_file, learn, inception, now, asset=self.asset)
 
         events = sigmod.load_events(self.events_path) if self.events_path else sigmod.load_events()
         cands = []
         for s in sigmod.signals(events, now):
+            if self.asset and s["asset"] != self.asset:
+                continue
             seen = st["seen"].get(s["event_id"])
             if s["state"] not in STATES or (seen and seen["status"] != "waiting") or s["age_min"] > MAX_AGE_MIN:
                 if seen and seen["status"] == "waiting" and s["age_min"] > MAX_AGE_MIN:
@@ -291,7 +301,7 @@ class Unified:
                 rec = self._decision(st, s, "buy" if intent["side"] > 0 else "short", now, ev, intent["reason"])
                 full = {**intent, "decision_id": rec["id"], "asset": a, "symbol": self.cfg["instruments"][a]}
                 eq_before = equity(st, mids)
-                pos, why = broker.open_position({"id": PID}, full, qty, b, t_exec[a], self.meta[a]["taker"], self.cfg,
+                pos, why = broker.open_position({"id": self.pid}, full, qty, b, t_exec[a], self.meta[a]["taker"], self.cfg,
                                                 decision_mid=self.snaps[a]["mid"])
                 if not pos:
                     rec.update(action="rejected", reason=f"fill: {why}")
@@ -326,7 +336,7 @@ class Unified:
         return {"equity": eq, "records": len(self.records), "warnings": self.warn}
 
     def _decision(self, st, s, action, now, ev, reason):
-        rec = {"type": "decision", "id": sid("udec", s["event_id"], action, iso(now)), "portfolio": PID, "time": iso(now),
+        rec = {"type": "decision", "id": sid("udec" if self.pid == PID else f"{self.pid.lower()}dec", s["event_id"], action, iso(now)), "portfolio": self.pid, "time": iso(now),
                "event_id": s["event_id"], "asset": s["asset"], "direction": s["direction"], "title": s["title"],
                "state": s["state"], "forecast_pct": s["mid_pct"], "window_hours": s["window_hours"], "action": action,
                "reason": reason, **{k: ev.get(k) for k in ("expected_net_pct", "contributions", "facts", "model", "margin_pct", "round_trip_cost_pct")}}
@@ -334,7 +344,7 @@ class Unified:
         return rec
 
     def _publish(self, st, eq, model, learn, now):
-        path = self.docs / "unified.json"
+        path = self.docs / self.docs_name
         try:
             old = json.load(open(path, encoding="utf-8"))
         except (OSError, ValueError):
@@ -350,7 +360,7 @@ class Unified:
         except OSError:
             pass
         mids = {a: s["mid"] for a, s in self.snaps.items()}
-        out = {"portfolio": PID, "name": "Unified (weighted model)", "generated": iso(now), "inception": st["inception"],
+        out = {"portfolio": self.pid, "asset": self.asset, "name": self.name, "generated": iso(now), "inception": st["inception"],
                "start_capital": START_CAPITAL, "equity_now": round(eq, 2), "return_pct": round((eq / START_CAPITAL - 1) * 100, 3),
                "closed_trades": st["closed_trades"], "wins": st["wins"], "realized": round(st["realized"], 2),
                "fees": round(st["fees"], 2), "funding": round(st["funding"], 2), "slippage": round(st["slippage"], 2),
@@ -360,8 +370,8 @@ class Unified:
                                    "unrealized": round(p["side"] * (mids.get(a, p["entry_mid"]) - p["entry_price"]) * p["qty"], 2)}
                                   for a, p in st["positions"].items()],
                "trades": trades[-300:], "decisions": decisions[-300:],
-               "model": {k: model.get(k) for k in ("version", "features", "weights", "intercept", "fitted_weights", "ci95",
-                                                   "intercept_ci95", "margin_pct", "trained_on", "ridge_alpha")},
+               "model": {k: model.get(k) for k in ("version", "asset", "features", "weights", "intercept", "fitted_weights", "ci95",
+                                                   "intercept_ci95", "intercept_rule", "margin_pct", "trained_on", "ridge_alpha", "sharing")},
                "learning": [{k: c.get(k) for k in ("id", "checkpoint", "status", "proposed_at", "decided_at", "validation")}
                             | {"weights": (c.get("model") or {}).get("weights")} for c in learn.get("candidates", [])],
                "equity": pts, "warnings": self.warn[-10:]}
@@ -369,8 +379,39 @@ class Unified:
         write_json_atomic(path, out)
 
 
+# per-asset portfolios (since the split): id, asset, name, folder, page file, model file
+SPLIT = (("UB", "Bitcoin", "Unified Model · Bitcoin", "unified_btc", "unified_btc.json", "unified_btc_model.json"),
+         ("UG", "Gold", "Unified Model · Gold", "unified_gold", "unified_gold.json", "unified_gold_model.json"))
+
+
 def run(cfg, venue, ledger_dir, docs_dir, repo):
-    """Entry point from paper/run.py (wrapped there: a failure must never stop the trial's cycle)."""
-    folder = Path(ledger_dir).parent / "unified"
-    return Unified(cfg, venue, folder, docs_dir, Path(ledger_dir).parent / "gates" / "opportunities.json",
-                   Path(repo) / "paper" / "unified_model.json").run()
+    """Entry point from paper/run.py (wrapped there: a failure must never stop the trial's cycle). Runs UB and UG, each
+    in its own try so one cannot stop the other; the combined portfolio U is archived and no longer trades."""
+    base, out = Path(ledger_dir).parent, {}
+    for pid, asset, name, folder, page, model in SPLIT:
+        try:
+            out[pid] = Unified(cfg, venue, base / folder, docs_dir, base / "gates" / "opportunities.json",
+                               Path(repo) / "paper" / model, pid=pid, asset=asset, name=name, docs_name=page).run()
+        except Exception as e:                       # noqa: BLE001 - reported, never fatal
+            print(f"unified {pid}:", type(e).__name__, str(e)[:200])
+    archive_combined(base / "unified", docs_dir)
+    return out
+
+
+ARCHIVED_AT = "2026-12-20"
+
+
+def archive_combined(folder, docs_dir):
+    """The combined portfolio U stopped trading at the split. Its state, ledger and learning stay untouched; its page
+    file is marked archived once (history kept)."""
+    path = Path(docs_dir) / "unified.json"
+    try:
+        d = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    if d.get("archived"):
+        return
+    d["archived"] = {"date": ARCHIVED_AT, "open_positions_at_archive": len(d.get("open_positions") or []),
+                     "why": "Split into two independent portfolios, Bitcoin (UB) and Gold (UG), each with its own $10,000. "
+                            "History kept as it was; this portfolio makes no new decisions."}
+    write_json_atomic(path, d)

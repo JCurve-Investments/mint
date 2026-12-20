@@ -17,6 +17,8 @@ from .util import iso, parse_time, utcnow, write_json_atomic
 
 MIN_N, MIN_EP, BOOT, EVERY_MIN = 60, 30, 400, 60
 PAIRS = [("gold", "short"), ("forecast_vs_noise", "done_fraction"), ("log_news_age", "gold"), ("log_news_age", "done_fraction")]
+PAIRS_ASSET = [("forecast_vs_noise", "done_fraction"), ("log_news_age", "done_fraction"), ("short", "trend_with_side")]
+FRESH_MIN = 60
 
 
 def _mean(v):
@@ -69,10 +71,12 @@ def _boot_diff(rows, a, b, seed=3):
     return [_q(out, .025), _q(out, .975)]
 
 
-def confidence(boot, model, x):
-    """Share of bootstrap refits (intercept 0, as the live model) that expect a profit for this forecast."""
+def confidence(boot, model, x, b0=0.0):
+    """Share of bootstrap refits that expect a profit for this forecast (intercept b0: 0 for U, as its live model;
+    the per-asset models' own intercept for UB/UG)."""
+    x = L._select(model, x)
     z = [(v - m) / s for v, m, s in zip(x, model["mu"], model["sd"])]
-    return round(sum(1 for w in boot if sum(wi * zi for wi, zi in zip(w, z)) > 0) / len(boot), 3) if boot else None
+    return round(sum(1 for w in boot if b0 + sum(wi * zi for wi, zi in zip(w, z)) > 0) / len(boot), 3) if boot else None
 
 
 def fresh_rows(journal, since):
@@ -114,7 +118,45 @@ def challengers(rows, model, shadow):
     return {"since": frozen, "forecasts": n, "episodes": ep, "policies": out}
 
 
-def review(u_dir, docs_dir, journal_path, model_path, shadow_path, now=None):
+def hold_to_end(r):
+    """Net % of the same forecast held to the end of its window with no target or stop."""
+    m = r["trade"].get("move_to_window_end_pct")
+    return None if m is None else m - L.COST_PCT
+
+
+def rule_challengers(rows, model, shadow):
+    """Per-asset frozen rules (paper/unified_split_shadow.json), each scored on every unseen forecast of the asset:
+    value = the rule's outcome if it trades, else 0; compared with the live model on the same forecasts."""
+    frozen = (shadow or {}).get("frozen_at", "")
+    rows = [r for r in rows if r["made"] >= frozen and hold_to_end(r) is not None]
+    fresh = lambda r: (r["features"]["news_age_min"] or 0) <= FRESH_MIN
+    against = lambda r: (r["x"][L.FEATURES.index("trend_with_side")] or 0) < 0
+    live = [r["y"] if L.decide(model, r["x"])[0] else 0.0 for r in rows]
+    pol = {"live model": live,
+           "R0-every-forecast": [r["y"] for r in rows],
+           "R1-reversal": [r["y"] if against(r) else 0.0 for r in rows],
+           "R2-hold-to-end": [hold_to_end(r) for r in rows],
+           "R3-fresh": [r["y"] if fresh(r) else 0.0 for r in rows],
+           "R4-fresh-reversal-hold": [hold_to_end(r) if fresh(r) and against(r) else 0.0 for r in rows]}
+    traded = {"live model": [L.decide(model, r["x"])[0] for r in rows], "R0-every-forecast": [True] * len(rows),
+              "R1-reversal": [against(r) for r in rows], "R2-hold-to-end": [True] * len(rows),
+              "R3-fresh": [fresh(r) for r in rows], "R4-fresh-reversal-hold": [fresh(r) and against(r) for r in rows]}
+    n, ep = len(rows), len({r["ep"] for r in rows})
+    what = (shadow or {}).get("rules", {})
+    out = {}
+    for k, v in pol.items():
+        o = {"what": what.get(k, "the per-asset model in use" if k == "live model" else ""), "forecasts": n, "traded": sum(traded[k]),
+             "value_per_forecast_pct": _mean(v), "traded_mean_pct": _mean([x for x, t in zip(v, traded[k]) if t]),
+             "cumulative_pct": round(sum(v), 3) if v else None}
+        if k != "live model" and n:
+            o["diff_vs_live_ci95"] = _boot_diff(rows, v, live) if n >= 5 else None
+            ok = _status(n, ep) == "enough data" and o["diff_vs_live_ci95"] and o["diff_vs_live_ci95"][0] > 0 and (o["value_per_forecast_pct"] or 0) > 0
+            o["status"] = "advantage shown (report only; needs approval)" if ok else _status(n, ep) if _status(n, ep) == "collecting" else "no advantage yet"
+        out[k] = o
+    return {"since": frozen, "forecasts": n, "episodes": ep, "policies": out}
+
+
+def review(u_dir, docs_dir, journal_path, model_path, shadow_path, now=None, asset=None, docs_name="unified.json", pid="U"):
     now = now or utcnow()
     st = _read_json(u_dir / "state.json", {}) or {}
     inception = st.get("inception")
@@ -132,8 +174,13 @@ def review(u_dir, docs_dir, journal_path, model_path, shadow_path, now=None):
     shadow = _read_json(shadow_path, {})
     journal = _read_json(journal_path, {}) or {}
     rows = fresh_rows(journal, max(inception, journal.get("inception") or inception))
+    if asset:
+        rows = [r for r in rows if r["asset"] == asset]
+        ep_ = L.episodes(rows)
+        for r in rows:
+            r["ep"] = ep_[r["id"]]
     n, ep = len(rows), len({r["ep"] for r in rows})
-    out = {"generated": iso(now), "inception": inception, "model": model.get("version"),
+    out = {"generated": iso(now), "portfolio": pid, "asset": asset, "inception": inception, "model": model.get("version"),
            "thresholds": {"min_outcomes": MIN_N, "min_episodes": MIN_EP},
            "unseen_forecasts": {"n": n, "episodes": ep, "status": _status(n, ep)}}
 
@@ -169,6 +216,8 @@ def review(u_dir, docs_dir, journal_path, model_path, shadow_path, now=None):
     cond = {"Bitcoin": lambda r: r["asset"] == "Bitcoin", "Gold": lambda r: r["asset"] == "Gold",
             "calm market": lambda r: (r["features"]["sigma_daily_pct"] or 0) < med, "volatile market": lambda r: (r["features"]["sigma_daily_pct"] or 0) >= med,
             "price rising (24 h)": lambda r: (r["features"]["trend_24h_pct"] or 0) > 0, "price falling (24 h)": lambda r: (r["features"]["trend_24h_pct"] or 0) <= 0}
+    if asset:
+        cond.pop("Bitcoin"), cond.pop("Gold")
     cs = {}
     for k, fn in cond.items():
         sub = [r for r in rows if fn(r)]
@@ -177,30 +226,32 @@ def review(u_dir, docs_dir, journal_path, model_path, shadow_path, now=None):
                  "skipped_mean_pct": _mean([r["y"] for r, x in zip(sub, d) if not x])}
     refit = None
     if _status(n, ep) == "enough data":
-        f = L.fit(rows, "review-refit")
+        f = L.fit(rows, "review-refit", features=model["features"])
         refit = {"weights": dict(zip(f["features"], f["fitted_weights"])), "ci95": f["ci95"],
                  "sign_agrees": {k: (w > 0) == (fw > 0) for k, w, fw in zip(f["features"], model["weights"], f["fitted_weights"]) if w}}
     out["conditions"] = {"groups": cs, "refit_on_unseen": refit, "status": _status(n, ep)}
 
     # 4 uncertainty: how sure is each expected profit? (frozen bootstrap refits of the live weights)
-    boot = ((shadow or {}).get("challengers", {}).get("P1-confident") or {}).get("boot_weights")
+    boot = model.get("boot_weights") if asset else ((shadow or {}).get("challengers", {}).get("P1-confident") or {}).get("boot_weights")
+    b0 = model.get("intercept", 0.0) if asset else 0.0
     acts = [d for d in dec_list if d.get("action") in ("buy", "short") and d.get("facts")]
     conf = []
     for d in acts:
         fx = dict(d["facts"])
         fx["sources"] = fx.get("sources")
         try:
-            conf.append({"time": d["time"], "asset": d["asset"], "expected_pct": d.get("expected_net_pct"), "confidence": confidence(boot, model, L.vector(fx))})
+            conf.append({"time": d["time"], "asset": d["asset"], "expected_pct": d.get("expected_net_pct"), "confidence": confidence(boot, model, L.vector(fx), b0)})
         except (KeyError, TypeError):
             pass
-    hi = [(r["y"]) for r in rows if L.decide(model, r["x"])[0] and confidence(boot, model, r["x"]) >= 0.8] if boot else []
-    lo = [(r["y"]) for r in rows if L.decide(model, r["x"])[0] and confidence(boot, model, r["x"]) < 0.8] if boot else []
+    conf = [c for c in conf if c["confidence"] is not None]
+    hi = [(r["y"]) for r in rows if L.decide(model, r["x"])[0] and confidence(boot, model, r["x"], b0) >= 0.8] if boot else []
+    lo = [(r["y"]) for r in rows if L.decide(model, r["x"])[0] and confidence(boot, model, r["x"], b0) < 0.8] if boot else []
     out["uncertainty"] = {"live_decisions": conf[-30:], "share_live_trades_below_80pct": round(sum(c["confidence"] < 0.8 for c in conf) / len(conf), 3) if conf else None,
                           "unseen_confident_mean_pct": _mean(hi), "unseen_confident_n": len(hi), "unseen_unsure_mean_pct": _mean(lo), "unseen_unsure_n": len(lo)}
 
     # 5 identical period: every strategy from U's start to now
     eq = _read_json(docs_dir / "equity.json", {}) or {}
-    uj = _read_json(docs_dir / "unified.json", {}) or {}
+    uj = _read_json(docs_dir / docs_name, {}) or {}
     cols, pts = eq.get("columns") or [], [p for p in (eq.get("points") or []) if p[0] >= inception]
     same = {}
     if pts:
@@ -216,7 +267,7 @@ def review(u_dir, docs_dir, journal_path, model_path, shadow_path, now=None):
         peak, dd = ue[0], 0.0
         for x in ue:
             peak = max(peak, x); dd = max(dd, 1 - x / peak)
-        same["U"] = {"start": 10000.0, "now": ue[-1], "return_pct": round((ue[-1] / 10000.0 - 1) * 100, 3), "max_drawdown_pct": round(dd * 100, 3)}
+        same[pid] = {"start": 10000.0, "now": ue[-1], "return_pct": round((ue[-1] / 10000.0 - 1) * 100, 3), "max_drawdown_pct": round(dd * 100, 3)}
     out["same_period"] = {"from": inception, "to": pts[-1][0] if pts else None, "strategies": same,
                           "note": "Each strategy's change since U started; the others began on 9 Dec with whatever they held then."}
 
@@ -239,7 +290,7 @@ def review(u_dir, docs_dir, journal_path, model_path, shadow_path, now=None):
         for i, r in enumerate(rows):
             g.setdefault(r["ep"], []).append(i)
         keys, rng, ps = list(g), random.Random(9), {}
-        for a, b in PAIRS:
+        for a, b in (PAIRS_ASSET if asset else PAIRS):
             ia, ib = L.FEATURES.index(a), L.FEATURES.index(b)
             XX = [x + [x[ia] * x[ib]] for x in X]
             mu, sd = L._stats(XX)
@@ -264,18 +315,23 @@ def review(u_dir, docs_dir, journal_path, model_path, shadow_path, now=None):
                      "passed_would_have_won": sum(1 for v in left if v > 0)}
 
     # 9 frozen challengers on the same unseen forecasts
-    out["challengers"] = challengers(rows, model, shadow)
+    out["challengers"] = rule_challengers(rows, model, shadow) if asset else challengers(rows, model, shadow)
     return out
 
 
 def run(ledger_dir, docs_dir, repo, now=None):
-    now = now or utcnow()
-    path = docs_dir / "unified_review.json"
-    old = _read_json(path, {}) or {}
-    if old.get("generated") and now - parse_time(old["generated"]) < timedelta(minutes=EVERY_MIN):
-        return old
-    out = review(ledger_dir.parent / "unified", docs_dir, ledger_dir.parent / "gates" / "opportunities.json",
-                 repo / "paper" / "unified_model.json", repo / "paper" / "unified_shadow.json", now)
-    if out:
-        write_json_atomic(path, out)
-    return out
+    """Hourly review of the per-asset portfolios UB and UG (the archived combined U keeps its last review)."""
+    from .unified import SPLIT
+    now, res = now or utcnow(), {}
+    for pid, asset, _name, folder, page, model in SPLIT:
+        path = docs_dir / page.replace(".json", "_review.json")
+        old = _read_json(path, {}) or {}
+        if old.get("generated") and now - parse_time(old["generated"]) < timedelta(minutes=EVERY_MIN):
+            res[pid] = old
+            continue
+        out = review(ledger_dir.parent / folder, docs_dir, ledger_dir.parent / "gates" / "opportunities.json",
+                     repo / "paper" / model, repo / "paper" / "unified_split_shadow.json", now, asset=asset, docs_name=page, pid=pid)
+        if out:
+            write_json_atomic(path, out)
+        res[pid] = out
+    return res
