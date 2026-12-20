@@ -1,0 +1,12 @@
+{
+ "note": "Frozen per-asset rule challengers for UB and UG, chosen from the 17 Nov - 19 Dec analysis (research/profit). Scored only on forecasts made after frozen_at, against each portfolio's live model on the same forecasts, by paper/unified_review.py. Never traded; never adopted without an advantage on unseen data and the owner's approval.",
+ "frozen_at": "2026-12-20T04:48:21.197867+00:00",
+ "fresh_max_news_age_min": 60,
+ "rules": {
+  "R0-every-forecast": "Take every forecast in MINT's direction, standard target and stop (the plain baseline).",
+  "R1-reversal": "Only forecasts that go against the last 24 hours' price trend (reversal calls).",
+  "R2-hold-to-end": "Every forecast, no target or stop: hold to the end of the forecast window.",
+  "R3-fresh": "Only forecasts whose news is at most 60 minutes old.",
+  "R4-fresh-reversal-hold": "Fresh (60 min) reversal calls, held to the end of the window."
+ }
+}

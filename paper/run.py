@@ -129,11 +129,11 @@ def main(argv=None):
         except Exception:
             pass
         try:
-            unified.run(cfg, KrakenFutures(), p["ledger"], p["docs"], REPO)   # portfolio U: separate account; never touches the trial
+            unified.run(cfg, KrakenFutures(), p["ledger"], p["docs"], REPO)   # portfolios UB and UG (U archived); never touch the trial
         except Exception as e:
             print("unified strategy:", type(e).__name__, str(e)[:200])
         try:
-            unified_review.run(p["ledger"], p["docs"], REPO)                  # read-only review of U, hourly; must never stop a cycle
+            unified_review.run(p["ledger"], p["docs"], REPO)                  # read-only review of UB and UG, hourly; must never stop a cycle
         except Exception as e:
             print("unified review:", type(e).__name__, str(e)[:200])
         meta = p["meta"]

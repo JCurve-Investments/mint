@@ -98,12 +98,16 @@ def test_confidence_counts_bootstrap_agreement():
 def test_read_only_and_hourly(tmp_path):
     rows = [row(i, "Bitcoin", "down", 0.3) for i in range(5)]
     u, d, j, mp, sp = setup(tmp_path, rows)
-    files = [u / "state.json", u / "ledger.jsonl", j, mp, sp, d / "equity.json", d / "unified.json"]
+    ub = u.parent / "unified_btc"; ub.mkdir()
+    for f in ("state.json", "ledger.jsonl"):
+        (ub / f).write_text((u / f).read_text())
+    files = [u / "state.json", u / "ledger.jsonl", ub / "state.json", ub / "ledger.jsonl", j, mp, sp, d / "equity.json", d / "unified.json"]
     h = [hashlib.sha1(p.read_bytes()).hexdigest() for p in files]
     repo = tmp_path / "repo"; (repo / "paper").mkdir(parents=True)
-    (repo / "paper" / "unified_model.json").write_text(mp.read_text()); (repo / "paper" / "unified_shadow.json").write_text(sp.read_text())
-    a = R.run(tmp_path / "paper" / "validation" / "ledger", d, repo, now=T0 + timedelta(hours=1))
-    b = R.run(tmp_path / "paper" / "validation" / "ledger", d, repo, now=T0 + timedelta(hours=1, minutes=30))
-    c = R.run(tmp_path / "paper" / "validation" / "ledger", d, repo, now=T0 + timedelta(hours=2, minutes=5))
+    m = json.loads(mp.read_text()); m["models"]["t"].update(features=L.ASSET_FEATURES, mu=[0.0] * 9, sd=[1.0] * 9, weights=[0.0] * 9)
+    (repo / "paper" / "unified_btc_model.json").write_text(json.dumps(m)); (repo / "paper" / "unified_split_shadow.json").write_text("{}")
+    a = R.run(tmp_path / "paper" / "validation" / "ledger", d, repo, now=T0 + timedelta(hours=1))["UB"]
+    b = R.run(tmp_path / "paper" / "validation" / "ledger", d, repo, now=T0 + timedelta(hours=1, minutes=30))["UB"]
+    c = R.run(tmp_path / "paper" / "validation" / "ledger", d, repo, now=T0 + timedelta(hours=2, minutes=5))["UB"]
     assert a["generated"] == b["generated"] != c["generated"]
     assert h == [hashlib.sha1(p.read_bytes()).hexdigest() for p in files]
