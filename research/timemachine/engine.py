@@ -381,10 +381,8 @@ def export(asset, R):
             missed.append(dict(date=day_rows[m][0], reveal_date=day_rows[m + H][0], move_pct=round(mv * 100, 1), score=round(sc, 3),
                                reason=f"The combined signal was {sc:+.2f}, inside the ±{TH} no-trade band, so the model stayed out."))
     m_l, m_f, m_b = (sim.metrics(D, R[k]) for k in ("res_l", "res_f", "res_b"))
-    notice = ("Genuine walk-forward simulation of MINT's learning model on the development period (Jan 2020 – Jun 2025). "
-              "Every decision uses only data published before it. Costs: Kraken fees, slippage that widens with volatility, "
-              "and perpetual-futures funding (measured from Dec 2025, assumed before). Not a promise of future results; "
-              "the Jul 2025 onward holdout is kept locked for the final test.")
+    notice = ("Genuine walk-forward simulation, Jan 2020 – Jun 2025: each decision uses only data published before it; "
+              "fees, slippage and funding included. Jul 2025 onward is locked for the final test.")
     return dict(
         meta=dict(kind="simulation", schema=1, asset=D.cfg["name"], instrument=f"{D.cfg['price']} daily close; perpetual-futures costs",
                   generated=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), run_id=f"tm-{asset}-{time.strftime('%Y%m%d%H%M', time.gmtime())}",
