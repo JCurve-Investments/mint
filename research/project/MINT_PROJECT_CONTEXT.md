@@ -382,7 +382,7 @@ frozen twin with CI > 0 and drawdown not worse; else ship frozen.
 sizing, execution, cost, regime); pattern mining produces hypotheses tagged with the fold they came from; they
 can only be tested in later folds.
 
-**T11 — Time Machine replay viewer (user request, 20 Dec).** See section 10. Build once T2 produces a real
+**T11 — Time Machine replay viewer (user request, 20 Dec).** See section 10. **Status: preview BUILT** on branch `timemachine-preview` (not merged); the viewer reads `docs/timemachine/manifest.json` and switches from sample files to `replay_btc.json` / `replay_gold.json` automatically. Exporter contract: `docs/timemachine/SCHEMA.md`; validate with `research/timemachine/check_replay.py`. Remaining work for T11: only polish after real data arrives. Build once T2 produces a real
 simulation journal (T7 adds the lessons). Until then only a layout prototype with clearly labelled sample data.
 Gate: plays smoothly on phone and laptop, every trade opens its explanation, every number traceable to the journal.
 
