@@ -29,7 +29,7 @@ const {chromium,devices}=require('playwright');
  await p.screenshot({path:out+'/desk_gold.png'});
  // phone
  const ctx=await b.newContext({...devices['iPhone 13']});const m=await ctx.newPage();m.on('pageerror',e=>errs.push('m '+e.message));
- await m.goto('http://localhost:8791/timemachine/#btc');await m.waitForTimeout(1200);await m.click('#bPlay');await m.waitForTimeout(5000);await m.click('#bPlay');
+ await m.goto('http://localhost:8791/timemachine/#btc');await m.waitForTimeout(1200);await m.evaluate(()=>setSpeed(30));await m.click('#bPlay');await m.waitForTimeout(5000);await m.click('#bPlay');
  await m.screenshot({path:out+'/phone.png'});
  await m.evaluate(()=>{const now=S.D._t[S.idx];openTrade(S.D.trades.filter(t=>t._tx&&t._tx<=now)[2]);});await m.waitForTimeout(700);
  await m.screenshot({path:out+'/phone_trade.png'});
