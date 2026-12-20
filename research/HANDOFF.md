@@ -156,3 +156,13 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - study.py → STUDY.md/study.json. Learning shows NO genuine advantage (BTC learner gain = higher beta; −41 points vs frozen in 2022). No factor admitted. BTC TSMOM 1m long-flat alpha +20.5%/yr [+2.6, +37.9] (1 of 9 benchmarks). BTC carry with basis CAGR +4.8%, Sharpe 4.2, max drawdown −1.2%.
 - Replay regenerated on chal with Binance funding; live site still has the previous run (needs merge approval to update).
 - Next candidates: forward paper test of BTC carry + TSMOM 1m long-flat (needs approval, T9); combined "carry when not long"; holdout stays locked until T8.
+
+## 21. BTC forward portfolios built (20 Dec 2026) — branch btc-forward, commit 560248d4b, NOT merged
+- paper/btc_forward.py: BC carry (75% spot / 25% perp collateral, rebalance outside 20–50% margin, liquidation = kill),
+  BM 1m momentum long-flat vol-target 40%, BV cost-matched always-long benchmark, buy-and-hold line.
+- Rules frozen in paper/FORWARD_BTC_PREREG.md (BTC-FWD-1); RULES hash stored at launch, edits halt portfolios.
+- First daily decision is the 00:00 UTC after launch. evaluate() gives the frozen verdict (BC 26 wk, BM 52 wk).
+- Page docs/paper/forward/ + one header link. Time Machine replays updated to the Binance-proxy run.
+- 114/114 paper tests pass. Waiting for the user's explicit merge approval.
+- Live signals at 20 Dec 14:41 UTC: 7-day funding 2.9%/yr (below 5% → carry waits); 30-day momentum −21% (→ flat).
+- Next: gold research on chal (longer GC=F history, pre-registered MA/regime variants, PAXG carry forward-only).
