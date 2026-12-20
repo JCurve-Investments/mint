@@ -62,3 +62,36 @@ python3 research/timemachine/engine.py
 ```bash
 python3 -m pytest research/timemachine -q
 ```
+
+---
+
+# Round 2 (2026-12-20): does self-learning add value beyond rising markets? (dev only, see STUDY.md)
+
+**Method.** Every strategy is scored by **alpha**: the return per year that holding the same asset at the same market exposure (beta) cannot explain. 90% CI from a 20-day block bootstrap. Learner versus frozen is scored as the alpha of the daily difference, so market drift common to both cancels. Factor signs and all parameters were set before testing. Factor tests use Holm correction for testing several at once. BTC funding before Dec 2025 now uses Binance 8h history (third-party Hugging Face mirror, May 2021 onward, correlation 0.71 with Kraken over the overlap). **These are historical development results, not unseen performance.** The holdout is still locked.
+
+**Answers.**
+1. **Self-learning has not shown a genuine advantage.**
+   - BTC: the learner's higher total return (+243% versus +159%) came with higher market exposure (beta 0.40 versus 0.25). Its alpha versus the frozen twin is **−4.7%/yr [−15.7, +7.5]**.
+   - In the 2022 bear market the learned long tilt cost **−41 points** against the frozen twin.
+   - Removing the drift factor makes learning **worse** than frozen (−5.5%/yr [−11.4, +1.1]).
+   - Gold: learner minus frozen is **+0.6%/yr [−3.2, +4.3]**, effectively zero.
+   - Online learning (RLS) and a bandit over fixed sleeves also show no significant edge over their no-learning counterparts.
+2. **No new factor earns admission.** Tested over the frozen trend core with pre-registered signs:
+   - BTC: calm, VIX, equities.
+   - Gold: calm, VIX, dollar, real yield, COT.
+
+   All Holm-adjusted p = 1.00. Most added nothing or slightly hurt.
+3. **One fixed, untuned rule shows significant alpha on BTC:** 1-month time-series momentum.
+   - Long-flat: alpha +20.5%/yr [+2.6, +37.9], Sharpe 1.33, max drawdown −37%.
+   - Long-short: +39.9%/yr [+6.9, +74.2].
+   - It is one of nine fixed benchmarks, so some of this may be luck from testing many rules. It needs forward confirmation.
+   - Gold has **no** strategy with positive alpha. Best: 50/200-day average, +2.9%/yr [−1.7, +7.6].
+4. **The funding (carry) sleeve on BTC is the most consistent source found.** It holds long spot and short perp when trailing funding exceeds 5%/yr.
+   - With basis P&L (Kraken perp versus index, 2022-03 to 2025-06): CAGR +4.8%, Sharpe 4.2, max drawdown −1.2%, in trade 82% of days.
+   - Without basis (2021-05 onward): CAGR +5.6%.
+   - Caveats: Binance funding is a proxy for Kraken; exchange and counterparty risk is not modelled. There is no gold funding history before Dec 2025, so gold carry can only be tested forward.
+
+**Implications.**
+- The current learner should stay frozen.
+- Profit candidates to confirm on genuinely unseen data: (a) BTC carry, (b) BTC 1-month momentum long-flat, (c) a combined "carry when not long" portfolio. Confirm through the locked holdout (once, at T8) and forward paper trading.
+- The Time Machine replay was regenerated with Binance funding (out/replay_*.json). The live site still shows the previous run (flat 8% funding assumption) until a merge is approved.

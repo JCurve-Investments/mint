@@ -149,3 +149,10 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - Results (dev 2020-01..2025-06): BTC learning +264% (Sharpe 0.89, max drawdown −33%) vs frozen twin +184% vs buy-and-hold +871% (−79%). Gold learning +29% (0.49) vs frozen +12% vs buy-and-hold +65%. Learning−frozen CIs include 0, so the T6 gate is NOT passed. The gain is mostly the learned "long-term drift" tilt.
 - Branch timemachine-real (from main): replay_*.json + manifest real.* set + phone open-label fix. NOT merged; awaiting the user's "Merge timemachine-real".
 - Next: T4/T5 factor admission (pre-registered), learner variants (long-flat, RLS, bandit), T3 carry, then T8 holdout.
+
+## 20. 2026-12-20: timemachine-real merged (user approved); dev study round 2
+- Live Time Machine shows genuine dev-period results (badge "Simulation result"); verified on desktop and phone.
+- Added b_btc_funding_8h (Binance via HF mirror Torch-Trade/btcusdt_perp_funding_8h_05_2021_to_02_2026, MIT; pip pyarrow needed) as the BTC funding proxy in sim.
+- study.py → STUDY.md/study.json. Learning shows NO genuine advantage (BTC learner gain = higher beta; −41 points vs frozen in 2022). No factor admitted. BTC TSMOM 1m long-flat alpha +20.5%/yr [+2.6, +37.9] (1 of 9 benchmarks). BTC carry with basis CAGR +4.8%, Sharpe 4.2, max drawdown −1.2%.
+- Replay regenerated on chal with Binance funding; live site still has the previous run (needs merge approval to update).
+- Next candidates: forward paper test of BTC carry + TSMOM 1m long-flat (needs approval, T9); combined "carry when not long"; holdout stays locked until T8.
