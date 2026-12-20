@@ -1,4 +1,4 @@
-# MINT — full project context (as of 20 Dec 2026)
+# MINT — full project context (as of 20 Dec 2026, 13:30 UTC)
 
 Upload this file to the MINT Project's knowledge. Every thread should read it first.
 Companion files in the repo: `research/HANDOFF.md` (running log), `research/v2/MINT_V2_REVIEW.md`
@@ -336,7 +336,8 @@ surprise trading, order-book signals, adding untested variables to the Unified r
 - `paper/` engine: run.py (hooks), engine.py, broker.py, strategies, validate.py, gates.py, challengers.py,
   forecast_quality.py, unified*.py, equity_log.py; `paper/config.json`; `paper/validation/` (state, ledgers,
   journals); `paper/tests/`.
-- `docs/paper/index.html` dashboard (views Overall / Bitcoin / Gold / Archived); `docs/paper/validation/*.json`.
+- `docs/paper/index.html` dashboard (views Overall / Bitcoin / Gold / Archived; header link to Time Machine); `docs/paper/validation/*.json`.
+- `docs/timemachine/` replay viewer (index.html, manifest.json, sample_btc/gold.json, SCHEMA.md); `research/timemachine/` (make_sample.py, check_replay.py, viewer_check.js).
 - `ui/index.html`, `docs/index.html` main site (has nav link to paper dashboard).
 - `research/` (branch `chal`): HANDOFF.md, stage1–5, whatif (TRIAL_PLAN.md frozen), gates, trade_audit, audit,
   unified, split, r2, profit, v2 (MINT_V2_REVIEW.md), project (this file).
@@ -382,7 +383,7 @@ frozen twin with CI > 0 and drawdown not worse; else ship frozen.
 sizing, execution, cost, regime); pattern mining produces hypotheses tagged with the fold they came from; they
 can only be tested in later folds.
 
-**T11 — Time Machine replay viewer (user request, 20 Dec).** See section 10. **Status: preview BUILT** on branch `timemachine-preview` (not merged); the viewer reads `docs/timemachine/manifest.json` and switches from sample files to `replay_btc.json` / `replay_gold.json` automatically. Exporter contract: `docs/timemachine/SCHEMA.md`; validate with `research/timemachine/check_replay.py`. Remaining work for T11: only polish after real data arrives. Build once T2 produces a real
+**T11 — Time Machine replay viewer (user request, 20 Dec).** See section 10. **Status: preview LIVE** (merged to main 20 Dec 2026 13:25 UTC, user approved) at https://jcurve-investments.github.io/mint/timemachine/ , showing labelled SAMPLE data; the viewer reads `docs/timemachine/manifest.json` and switches from sample files to `replay_btc.json` / `replay_gold.json` automatically. Exporter contract: `docs/timemachine/SCHEMA.md`; validate with `research/timemachine/check_replay.py`. Remaining work for T11: only polish after real data arrives. Build once T2 produces a real
 simulation journal (T7 adds the lessons). Until then only a layout prototype with clearly labelled sample data.
 Gate: plays smoothly on phone and laptop, every trade opens its explanation, every number traceable to the journal.
 
@@ -394,6 +395,8 @@ UB/UG with dashboard cards, tests, no real orders. Merge only on "Merge <branch>
 
 **T10 — Monitoring.** Weekly read of live portfolios (UB/UG, A–D, benchmarks, challengers, R0–R5) and rule
 (a)–(e) decisions. (Currently done by the scheduled task in the original session.)
+
+**Current priority (user, 20 Dec): T1 data store and T2/T6 learning engine, to replace the sample replay with genuine results. The objective is profitable BTC and Gold paper models, not the viewer.**
 
 Order: T1 → T2 → (T3, T4, T5 in parallel) → T6 → T7 (can start with T2) → T11 (after T2/T7) → T8 → T9. T10 continuous.
 
