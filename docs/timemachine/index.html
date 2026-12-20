@@ -101,7 +101,8 @@ canvas{display:block;width:100%}
 @keyframes slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .empty{color:var(--faint);font-size:13px;padding:10px 4px}
 /* controls */
-.controls{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(1136px,calc(100% - 24px));background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-radius:20px;box-shadow:var(--shh);border:1px solid rgba(231,226,216,.8);padding:10px 14px;display:flex;align-items:center;gap:12px;z-index:20}
+.controls{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(1136px,calc(100% - 24px));background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-radius:20px;box-shadow:var(--shh);border:1px solid rgba(231,226,216,.8);padding:10px 14px;display:flex;align-items:center;gap:12px;z-index:31;transition:width .45s var(--ease),left .45s var(--ease)}
+@media (min-width:561px){body.dopen .controls{width:calc(100% - 492px);left:calc((100% - 468px)/2)}body.dopen .controls .seg.small{display:none}}
 .cbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;transition:background .2s,transform .15s}
 .cbtn:hover{background:var(--track)}.cbtn:active{transform:scale(.94)}
 .cbtn.play{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff}
@@ -116,9 +117,9 @@ input[type=range]::-moz-range-progress{height:5px;border-radius:4px;background:v
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--gold);margin-top:-5.5px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--gold)}
 /* drawer */
-.scrim{position:fixed;inset:0;background:rgba(23,25,28,.18);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);z-index:30}
+.scrim{position:fixed;inset:0;background:rgba(23,25,28,.14);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);z-index:30}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:12px;right:12px;bottom:12px;width:min(440px,calc(100% - 24px));background:var(--surface);border-radius:24px;box-shadow:0 30px 80px -20px rgba(23,25,28,.35);transform:translateX(calc(100% + 24px));transition:transform .45s var(--ease);z-index:31;display:flex;flex-direction:column;overflow:hidden}
+.drawer{position:fixed;top:12px;right:12px;bottom:12px;width:min(440px,calc(100% - 24px));background:var(--surface);border-radius:24px;box-shadow:0 30px 80px -20px rgba(23,25,28,.35);transform:translateX(calc(100% + 24px));transition:transform .45s var(--ease);z-index:32;display:flex;flex-direction:column;overflow:hidden}
 .drawer.on{transform:none}
 .dhead{padding:20px 22px 14px;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .dhead h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:23px;line-height:1.2}
@@ -161,7 +162,7 @@ details.tbl[open] summary::before{transform:rotate(45deg)}
 @media (max-width:900px){.hero{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}#price{height:300px}}
 @media (max-width:560px){.wrap{padding:18px 14px}.big{font-size:24px}.mid{font-size:18px}.hero{gap:10px;margin-top:14px}.hero .card{padding:14px 16px}.notice{font-size:12.5px;padding:10px 12px}.nav{width:100%;justify-content:flex-end;margin-top:-6px}.scrub .lab span:first-child,.scrub .lab span:last-child{display:none}.scrub .lab{justify-content:center}.chartcard{padding:14px 10px 10px}#price{height:260px}#equity{height:200px}
  .controls{gap:6px;padding:8px 10px;bottom:10px}.cbtn{width:36px;height:36px}.hide-s{display:none!important}
- .drawer{top:auto;left:0;right:0;bottom:0;width:100%;height:86vh;border-radius:24px 24px 0 0;transform:translateY(100%)}
+ .drawer{top:10vh;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));width:auto;border-radius:24px;transform:translateY(calc(100% + 120px))}
  .drawer.on{transform:none}.stats{grid-template-columns:1fr 1fr 1fr}.watermark{right:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -420,12 +421,12 @@ function whyLine(t){const dir=t.side==="long"?1:-1,f=topFactors(t),pro=f.filter(
 function regName(r){return (S.D.regimes||REG_DEFAULT)[r]||"–";}
 
 /* ---------- drawer ---------- */
-function openDrawer(k,title,html){$("#dKicker").textContent=k;$("#dTitle").textContent=title;$("#dBody").innerHTML=html;$("#dBody").scrollTop=0;$("#drawer").classList.add("on");$("#scrim").classList.add("on");}
-function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");S.sel=null;if(S.D)frame(true);}
+function openDrawer(k,title,html){$("#dKicker").textContent=k;$("#dTitle").textContent=title;$("#dBody").innerHTML=html;$("#dBody").scrollTop=0;$("#drawer").classList.add("on");$("#scrim").classList.add("on");document.body.classList.add("dopen");}
+function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");document.body.classList.remove("dopen");S.sel=null;if(S.D)frame(true);}
 $("#dClose").onclick=closeDrawer;$("#scrim").onclick=closeDrawer;
 function lockHTML(msg){return `<div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>${msg}</span></div>`;}
 function openTrade(t){
-  S.sel={k:"trade",o:t};const D=S.D,now=D._t[S.idx],dir=t.side==="long"?1:-1,f=topFactors(t),mx=Math.max(...f.map(x=>Math.abs(x.v)),1e-9);
+  if(!S.sel||S.sel.o!==t)S._selst=null;S.sel={k:"trade",o:t};const D=S.D,now=D._t[S.idx],dir=t.side==="long"?1:-1,f=topFactors(t),mx=Math.max(...f.map(x=>Math.abs(x.v)),1e-9);
   const bars=f.map(x=>{const sup=x.v*dir>0,w=Math.abs(x.v)/mx*50;return `<div class="cbar"><span>${esc(x.f.name)}</span><span class="tr"><i style="left:${x.v<0?50-w:50}%;width:${w}%;background:${sup?"var(--gold)":"var(--faint)"}"></i><i style="left:50%;width:1px;background:var(--line)"></i></span><span style="text-align:right">${x.v>0?"+":""}${x.v.toFixed(2)}</span></div>`;}).join("");
   const neg=t.expected_net_pct<=0;
   let html=`<div class="sec"><h4>Why it traded · ${fmtD(t.entry_date)}</h4>
@@ -444,7 +445,7 @@ function openTrade(t){
   else{const G=GRADE[t.grade]||["–",""],ev=t.evidence||{};const cp=t.next_checkpoint&&D.checkpoints.find(c=>c.id===t.next_checkpoint);
     html+=`<div class="sec"><h4>${Math.round((t._tx-t._te)/DAY)} days later · ${fmtD(t.exit_date)}</h4>
       <div class="kv"><span>Exit price</span><span>${px(t.exit_price)}</span><span>Result after costs</span><span class="${t.net_pct>=0?"up":"down"}">${pct(t.net_pct,2)} of portfolio</span><span>Before costs</span><span>${pct(t.gross_pct,2)}</span></div>
-      <p style="margin-top:12px"><span class="grade g-${t.grade}">${G[0]}</span></p><p>${G[1]}</p></div>
+      <p style="margin-top:12px"><span class="grade g-${t.grade}">${G[0]}</span></p><p>${G[1]}</p><p class="sub" style="font-size:12px">How this is graded: the decision is judged only on what was known at entry (expected profit after costs, how many similar past trades backed it, signal strength). The outcome only decides lucky or unlucky, or "wrong" if it fell below the expected range.</p></div>
       <div class="sec"><h4>What it learnt</h4><p>${esc(ev.label||"Trades like this")}: <b>${ev.n||0}</b> so far, ${ev.won||0} won, average <b>${pct(ev.avg_net_pct||0,2)}</b>.</p>
       <p>This trade adds one data point. ${ev.n>=30?"There is now enough history to start judging this kind of trade.":"That is still too few trades to judge this kind of trade (fewer than 30)."}</p></div>
       <div class="sec"><h4>What it will do next time</h4>${cp?(cp._t<=now?cpChangeHTML(cp):lockHTML("The next learning checkpoint is on <b>"+fmtD(cp.date)+"</b>. Until then the rules stay as they are. One trade is never enough to change them.")):"<p>No later checkpoint in this replay.</p>"}</div>`;}
@@ -485,6 +486,10 @@ function panels(){
   const p=row[6];$("#hPos").innerHTML=`<span class="chip ${p>0?"long":p<0?"short":"flat"}">${p>0?"Long":p<0?"Short":"Out of market"}</span>`;
   $("#hPosS").textContent=p?Math.round(Math.abs(p)*100)+"% of portfolio":"Waiting for clearer evidence";
   setWeights(now);
+  // keep an open card consistent with the replay date: close it if rewound before it existed, refresh when its result unlocks
+  if(S.sel){const o=S.sel.o,born=S.sel.k==="trade"?o._te:S.sel.k==="cp"?o._t:o._r;
+    if(born>now)closeDrawer();
+    else if(S.sel.k==="trade"){const st=(o._tx&&o._tx<=now?1:0)+"|"+((D.checkpoints.find(c=>c.id===o.next_checkpoint)||{})._t<=now?1:0);if(S._selst!==st){const keep=S._selst!=null;S._selst=st;if(keep){const sc2=$("#dBody").scrollTop;openTrade(o);$("#dBody").scrollTop=sc2;}}}}
   const closed=D.trades.filter(t=>t._tx&&t._tx<=now),n=closed.length,won=closed.filter(t=>t.net_pct>0).length,avg=n?closed.reduce((a,t)=>a+t.net_pct,0)/n:0;
   const st=[["Learning model",2],["Frozen twin",3],["Buy and hold",4]].map(([l,j])=>`<div class="stat"><div class="s">${l}</div><div class="n">${money(row[j])}</div><div class="s">${pct((row[j]/cap-1)*100)} · worst drop ${pct(maxDD(j,i))}</div></div>`).join("");
   $("#stats").innerHTML=st;
