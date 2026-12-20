@@ -91,10 +91,12 @@ def factor_matrix(D):
     return ids, spec, np.column_stack([F[i] for i in ids]), vol
 
 
-def positions(D, Fm, W, vol):
+def positions(D, Fm, W, vol, allow_short=True):
     """W: (n x k) weights in force each day. Score -> no-trade band -> vol-targeted exposure."""
     s = np.nansum(np.nan_to_num(Fm) * W, axis=1)
     raw = np.where(np.abs(s) < TH, 0.0, np.clip(s / 0.5, -1, 1))
+    if not allow_short:
+        raw = np.maximum(raw, 0.0)
     scale = np.nan_to_num(np.clip(TARGET_VOL[D.asset] / np.where(vol > 0, vol, np.nan), 0, 1))
     return s, raw * scale
 
@@ -159,9 +161,13 @@ def calibrate(s_hist, yraw, rows):
     return a0, b, resid
 
 
-def simulate(asset):
-    D = sim.Data(asset)  # dev period only; raises if the holdout is touched
+def simulate(asset, allow_short=True, drop=(), learn=True, D=None):
+    """Walk-forward learner + frozen twin. Variants: allow_short=False (long-flat), drop=factor ids, learn=False (frozen only)."""
+    D = D or sim.Data(asset)  # dev period only; raises if the holdout is touched
     ids, spec, Fm, vol = factor_matrix(D)
+    keep = [j for j, i in enumerate(ids) if i not in drop]
+    ids, spec, Fm = [ids[j] for j in keep], [spec[j] for j in keep], Fm[:, keep]
+    pos = lambda W: positions(D, Fm, W, vol, allow_short)
     n, k = len(D.px), len(ids)
     prior = np.array([s[3] for s in spec], float)
     y, yraw, known = labels(D, vol)
@@ -183,18 +189,18 @@ def simulate(asset):
                                       note="Starting weights chosen before the replay from first principles (mostly trend), not fitted. The frozen twin keeps them forever."),
                         summary="Starting rules: trend-following across 1, 3 and 12 months plus the 50/200-day average. Every other factor starts at zero and must earn its weight.")]
     calib = {}
-    s_live_all, _ = positions(D, Fm, W_live, vol)
+    s_live_all, _ = pos(W_live)
     rows0 = np.flatnonzero((known <= start) & (np.arange(n) >= fit_from) & ~np.isnan(y))
     calib[start] = calibrate(s_live_all, yraw, rows0)
-    for c in cps:
+    for c in (cps if learn else []):
         v0 = next(i for i in idx if D.days[i] >= D.days[c] - dt.timedelta(days=VAL_DAYS))
         rows = np.flatnonzero((known <= v0) & (np.arange(n) >= fit_from) & ~np.isnan(y))
         prop, ic, tstat, alpha = propose(Fm, y, rows, prior, ids)
         # counterfactual validation on [v0, c): returns realised before c only
         last_real = max(i for i in idx if i < c and D.exec_idx[i] >= 0 and i + 1 <= c) if True else c
         Wc = np.tile(live, (n, 1)); Wp = np.tile(prop, (n, 1))
-        rc = sim.run(D, positions(D, Fm, Wc, vol)[1], band=0.1)
-        rp = sim.run(D, positions(D, Fm, Wp, vol)[1], band=0.1)
+        rc = sim.run(D, pos(Wc)[1], band=0.1)
+        rp = sim.run(D, pos(Wp)[1], band=0.1)
         # last day whose return is fully realised by c: decision days whose fill+1 close is before c
         i1 = v0
         for m, i in enumerate(idx):
@@ -225,16 +231,16 @@ def simulate(asset):
         if ok:
             live = prop.copy()
             W_live[c:] = live
-            s_tmp, _ = positions(D, Fm, W_live, vol)
+            s_tmp, _ = pos(W_live)
             rows_c = np.flatnonzero((known <= c) & (np.arange(n) >= fit_from) & ~np.isnan(y))
             calib[c] = calibrate(s_tmp, yraw, rows_c)
-    s_l, w_l = positions(D, Fm, W_live, vol)
-    s_f, w_f = positions(D, Fm, W_frozen, vol)
+    s_l, w_l = pos(W_live)
+    s_f, w_f = pos(W_frozen)
     res_l = sim.run(D, w_l, "Learning model", band=0.1)
     res_f = sim.run(D, w_f, "Frozen twin", band=0.1)
     res_b = sim.run(D, np.ones(n), "Buy and hold")
     return dict(D=D, ids=ids, spec=spec, Fm=Fm, vol=vol, idx=idx, start=start, cps=checkpoints, W=W_live, calib=calib,
-                s_l=s_l, res_l=res_l, res_f=res_f, res_b=res_b, prior=prior)
+                s_l=s_l, res_l=res_l, res_f=res_f, res_b=res_b, prior=prior, w_l=w_l, w_f=w_f)
 
 
 def regime_codes(D, vol):

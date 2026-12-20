@@ -30,7 +30,7 @@ HOLDOUT_START = dt.date(2025, 7, 1)
 
 ASSETS = {
     "btc": dict(name="Bitcoin", price="y_btc", lag=0, fee=0.0005, slip=0.0003, vol_slip=0.02,
-                funding="k_btc_funding_1h", funding_assumed=0.08, ppy=365),
+                funding="k_btc_funding_1h", funding_proxy="b_btc_funding_8h", funding_assumed=0.08, ppy=365),
     "gold": dict(name="Gold", price="y_gold_fut", lag=1, fee=0.0005, slip=0.0007, vol_slip=0.02,
                  funding="k_paxg_funding_1h", funding_assumed=0.05, ppy=252),
 }
@@ -87,6 +87,14 @@ class Data:
             rows = pit.series(a["funding"])
         except FileNotFoundError:
             return out
+        idx = {d.isoformat(): i for i, d in enumerate(days)}
+        if a.get("funding_proxy"):  # Binance 8h funding (third-party mirror) where Kraken has no history
+            px = {}
+            for r in pit.series(a["funding_proxy"]):
+                px.setdefault(r["t"][:10], []).append(r["funding_rate_8h"])
+            for d, v in px.items():
+                if d in idx and len(v) == 3:
+                    out[idx[d]] = sum(v)
         agg = {}
         for r in rows:
             agg.setdefault(r["t"][:10], []).append(r["relative_funding_rate"])

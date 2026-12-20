@@ -200,6 +200,22 @@ def fetch_cot_gold():
                 "rule": "Tuesday position available Saturday 00:00 UTC (holiday weeks: next Tuesday)"})
 
 
+def fetch_binance_funding_hf():
+    """Binance BTCUSDT perp funding (8h), May 2021 - Feb 2026, from a public Hugging Face mirror (MIT).
+    Third-party copy: cross-checked against Kraken over the overlap (Dec 2025 - Feb 2026: corr 0.71, mean 3.3% vs 4.4%/yr)."""
+    import pandas as pd  # needs pyarrow
+    url = "https://huggingface.co/datasets/Torch-Trade/btcusdt_perp_funding_8h_05_2021_to_02_2026/resolve/main/data/train-00000-of-00001.parquet"
+    df = pd.read_parquet(io.BytesIO(get(url)))
+    rows = []
+    for t, r in zip(df["timestamp"], df["funding_rate"]):
+        t = t.to_pydatetime().replace(tzinfo=UTC, microsecond=0)
+        rows.append({"t": iso(t), "available_at": iso(t), "funding_rate_8h": float(r)})
+    save("b_btc_funding_8h", ["funding_rate_8h"], rows,
+         {"source": "Hugging Face Torch-Trade/btcusdt_perp_funding_8h_05_2021_to_02_2026 (mirror of Binance public data)",
+          "rule": "rate settled at t available at t",
+          "caveat": "third-party mirror, Binance not Kraken; used only as a funding proxy where Kraken history is missing"})
+
+
 def _holidays():
     out = set()
     for y in range(2005, 2028):
@@ -224,7 +240,7 @@ def fetch_all():
     jobs = [(fetch_yahoo, (n, t, d)) for n, (t, d) in YAHOO.items()]
     for a, s in KRAKEN.items():
         jobs += [(fetch_kraken_candles, (a, s)), (fetch_kraken_funding, (a, s)), (fetch_kraken_oi, (a, s))]
-    jobs += [(fetch_fred, (n, s)) for n, s in FRED.items()] + [(fetch_cot_gold, ())]
+    jobs += [(fetch_fred, (n, s)) for n, s in FRED.items()] + [(fetch_cot_gold, ()), (fetch_binance_funding_hf, ())]
     failed = []
     for fn, args in jobs:
         try:
