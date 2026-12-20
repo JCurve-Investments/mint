@@ -39,11 +39,11 @@ Every forecast was given the same standard paper trade, with 0.18% round-trip co
 ## Ideas for profitability, tested on unseen forecasts (frozen, never traded, adopted only with your approval)
 | Rule | Older half | Newer half |
 |---|---|---|
-| R1 reversal calls (forecast against the 24 h trend) | | |
+| R1 reversal calls (forecast against the 24 h trend), standard trade; analysed only together with hold-to-end, both assets | +1.05 | +0.21 |
 | R2 hold to the window end (no target or stop) | BTC +3.22 | BTC +0.28 |
 | R3 fresh news only (≤ 60 min) | BTC +0.84 | BTC +0.19 |
 | R4 fresh reversal calls held to the end | Gold +0.97 | Gold +0.64 (range 0.11 to 1.16) |
-| R0 every forecast (baseline) | | |
+| R0 every forecast (baseline) | BTC +1.01 · Gold −0.12 | BTC −0.27 · Gold −0.10 |
 
 - These rules were chosen after seeing both halves, so they are hypotheses, not findings.
 - Each one is scored per asset against the live model on the same new forecasts.
