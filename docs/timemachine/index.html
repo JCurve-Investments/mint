@@ -400,9 +400,9 @@ function drawPrice(dt){
     if(span<=35*DAY)for(const p of pts){g.beginPath();g.arc(p[0],p[1],2.6,0,7);g.fillStyle="#fff";g.fill();g.strokeStyle=COL.ink;g.stroke();}}
   if(open){const ye=Y(open.entry_price),long=open.side==="long",col=long?COL.up:COL.down,xe=Math.max(L,X(c,open._te));
     g.setLineDash([5,5]);g.strokeStyle=long?"rgba(19,121,91,.55)":"rgba(182,67,15,.55)";g.beginPath();g.moveTo(xe,ye);g.lineTo(hx,ye);g.stroke();g.setLineDash([]);
-    const pl=(D.days[i][1]/open.entry_price-1)*(long?1:-1)*100*open.size,lab=(long?"Long":"Short")+" · open "+pct(pl,2);
+    if(c._w>520){const pl=(D.days[i][1]/open.entry_price-1)*(long?1:-1)*100*open.size,lab=(long?"Long":"Short")+" · open "+pct(pl,2);
     g.font="600 11.5px Inter";const tw=g.measureText(lab).width+16,lx=Math.min(hx+12,R-tw-2),ly=Math.max(PAD.t,Math.min(B-24,ye-11));
-    g.fillStyle="rgba(255,255,255,.94)";rr(g,lx,ly,tw,22,11);g.fill();g.strokeStyle=long?"rgba(19,121,91,.35)":"rgba(182,67,15,.35)";g.stroke();g.fillStyle=col;g.textAlign="left";g.fillText(lab,lx+8,ly+15);}
+    g.fillStyle="rgba(255,255,255,.94)";rr(g,lx,ly,tw,22,11);g.fill();g.strokeStyle=long?"rgba(19,121,91,.35)":"rgba(182,67,15,.35)";g.stroke();g.fillStyle=col;g.textAlign="left";g.fillText(lab,lx+8,ly+15);}}
   for(const m of (D.missed||[])){if(m._r>now||m._t<S.vx0)continue;const x=X(c,m._t),y=Y(D.days[idxAt(m._t)][1]);g.beginPath();g.arc(x,y,6,0,7);g.fillStyle="rgba(255,255,255,.85)";g.fill();g.strokeStyle=COL.faint;g.lineWidth=1.6;g.setLineDash([2,2]);g.stroke();g.setLineDash([]);g.lineWidth=1;S.marks.push({x,y,k:"miss",o:m});}
   for(const t of D.trades){if(t._te>now)continue;if((t._tx&&t._tx<=now?t._tx:now)<S.vx0)continue;const x=X(c,t._te),y=Y(t.entry_price),long=t.side==="long",sel=S.sel&&S.sel.o===t;
     if(t._tx&&t._tx<=now){const x2=X(c,t._tx),y2=Y(t.exit_price),win=t.net_pct>=0;g.setLineDash([2,4]);g.strokeStyle=win?"rgba(19,121,91,.5)":"rgba(182,67,15,.5)";g.lineWidth=1.3;g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.lineWidth=1;
