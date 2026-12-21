@@ -232,3 +232,8 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - **Nothing passes to Phase 2** (gate failed; reader cannot be replayed on history anyway). Proposed V2-R2 fixes (24-h same-asset
   candidates, detection gap, running-total rule, taxonomy) to be pre-registered and tested on 136 dev-pool + fresh forward headlines.
 - Limits: labeller and reader are both Claude (AP audit sheet `audit_for_AP.csv`, 25 headlines); production Groq model untested.
+## 24. FOMC causal-intelligence pilot validation (21 Dec 2026) — branch claude/project-thread-kbd9og (from chal), research only
+- Independent re-implementation of AP's uploaded pilot (MINT_Causal_Intelligence_Pilot.md) in research/causal_pilot. Pre-registration FOMC-CAUSAL-VAL-1 (PREREG.md) pushed before sections B/C.
+- Replication matches the pilot's event counts (47/36) and conclusions; hourly BTC rows match almost exactly. No test passes its gate after Holm.
+- Gold 5-session candidate NOT confirmed: fails 2008–2014 out-of-sample (Holm p 0.83), only works at 4–5 session exits, flips under the pit.py DST date bug, placebo 16%.
+- Potential: low as a direction signal (~125 events needed to confirm); possible use as an event-risk/volatility input (untested). Report: research/causal_pilot/REPORT.md.
