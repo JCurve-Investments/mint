@@ -219,13 +219,13 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - Gold 5-session candidate NOT confirmed: fails 2008–2014 out-of-sample (Holm p 0.83), only works at 4–5 session exits, flips under the pit.py DST date bug, placebo 16%.
 - Potential: low as a direction signal (~125 events needed to confirm); possible use as an event-risk/volatility input (untested). Report: research/causal_pilot/REPORT.md.
 
-## 27. Direction research DIR-1 (21 Dec 2026) — branch claude/project-thread-ft6fta (from chal + Phase 0-2 + causal pilot branches), research only, NOT merged
+## 27d. Direction research DIR-1 (21 Dec 2026) — branch claude/project-thread-ft6fta (from chal + Phase 0-2 + causal pilot branches), research only, NOT merged
 - research/direction/DIAGNOSIS.md: why every earlier direction model failed (no information at MINT's speed; explanation mistaken for prediction; wrong yardstick vs base rate; tests too small for realistic 51–55% edges, with a power table; cost/horizon; forced calls; self-reference/leakage; gold has no trend).
 - PREREG.md (DIR-1, commit 57f1e8bfe, before results): 10 daily direction tests with a fixed abstention rule, judged by excess hit rate over a same-mix caller, circular-shift p, one Holm family. BTC: trend, attention (volume), crowding (funding + OI), VRP (DVOL), risk appetite, combined. Gold: GPR, flight to safety, GLD-volume attention, combined.
 - **Result: 0/10 pass, Holm 1.00 for all; no model nominated for either asset.** Best leads: BTC trend EH +1.3 pp (p 0.13), gold flight-to-safety +0.9 pp (p 0.17), both positive in both segments but too small to confirm. Brier skill negative for all. RESULTS.md.
 - Forecast files out/forecasts_{btc,gold}.csv in research/v3/INTERFACE.md format (sent to the unified-strategy thread).
 - News reader direction: forward-only protocol (PREREG §6); not testable historically.
 
-## 28. Direction research DIR-2 (21 Dec 2026) — branch claude/project-thread-ft6fta, research only, NOT merged
+## 28d. Direction research DIR-2 (21 Dec 2026) — branch claude/project-thread-ft6fta, research only, NOT merged
 - AP (10:41 UTC) asked to keep investigating direction without repeats. PREREG_DIR2.md (commit 8814e970d, before data): DIR-1's frozen trend (H1) and flight-to-safety (H8) rules applied to 22 other markets / 4 havens (Yahoo daily, research/direction/data/), pooled excess hit rate, common-date circular shift, Holm over 12.
 - **Both fail (Holm 1.00).** Trend pooled +0.2 pp on 56,882 calls, negative since 2020; safe havens −0.9 pp, all four negative in both segments. Daily trend and safe-haven direction calls for BTC/gold closed as a research line (pre-registered consequence). RESULTS_DIR2.md, out/dir2.json.
