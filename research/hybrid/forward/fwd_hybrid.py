@@ -29,8 +29,11 @@ DEV_END = dt.date(2025, 6, 30)
 CAPITAL = 10000.0
 FIELDS = ["date", "model", "asset", "position", "base", "p_up", "mu_r", "e_net", "abstain", "gate_open", "reason",
           "contrib", "available_inputs", "params_version", "rule_change", "backfilled", "run_at", "rules_hash"]
-if os.environ.get("FWD_TEST_START"):  # dry-run only: never used by the scheduled run
+TEST_END = None
+if os.environ.get("FWD_TEST_START"):  # dry-run only, development dates only (never >= 2025-07-01)
     LOG, OUT = "/tmp/fwd_hyb_test_journal.csv", "/tmp/fwd_hyb_test_out"
+    TEST_END = dt.date.fromisoformat(os.environ.get("FWD_TEST_END", "2025-06-30"))
+    assert TEST_END <= dt.date(2025, 6, 30) and dt.date.fromisoformat(os.environ["FWD_TEST_START"]) <= TEST_END
 
 
 def sha(path):
@@ -49,7 +52,8 @@ def rules_hash():
 def launch_info():
     if os.environ.get("FWD_TEST_START"):
         s = dt.date.fromisoformat(os.environ["FWD_TEST_START"])
-        return dict(first_decision=s.isoformat(), gap_end=(s - dt.timedelta(days=1)).isoformat(), rules_hash=rules_hash(), test=True, nominated=os.environ.get("FWD_NOMINATED", "frozen"))
+        return dict(first_decision=s.isoformat(), gap_end=(s - dt.timedelta(days=1)).isoformat(), rules_hash=rules_hash(), test=True,
+                    nominated=json.load(open(os.path.join(PARAMS, "nomination.json"))), params_dir="/tmp/fwd_hyb_test_params")
     return json.load(open(LAUNCH_JSON))
 
 
@@ -70,16 +74,77 @@ def forward_panel(asset, end):
     return D, F, hv
 
 
-def stack_series(D, F, P):
-    """mu_z, p_up, contrib per day from params P (names missing in F -> NaN -> standardised 0)."""
+def hi_vol_flags(D):
+    import u3
+    ev = u3.ewma_vol(D)
+    med = np.array([np.nanmedian(ev[max(0, j - 365):j + 1]) for j in range(len(ev))])
+    return (ev > med).astype(int)
+
+
+def to_np(P):
+    Q = dict(mu=np.array(P["mu"]), sd=np.array(P["sd"]), w=np.array(P["w"]), wl=np.array(P["wl"]))
+    if P.get("reg"):
+        Q["reg"] = {int(g): to_np(v) for g, v in P["reg"].items()}
+    return Q
+
+
+def to_json(P):
+    out = dict(mu=[float(v) for v in P["mu"]], sd=[float(v) for v in P["sd"]], w=[float(v) for v in P["w"]],
+               wl=[float(v) for v in P["wl"]], lam=float(P.get("lam", 0)), n=int(P.get("n", 0)))
+    if P.get("reg"):
+        out["reg"] = {str(g): to_json(v) for g, v in P["reg"].items()}
+    return out
+
+
+def fit_mode(X, z, up, rows, mode, hi, D, i):
+    """One fit exactly as hybrid.walk does for `mode` (frozen/quarterly: pooled; regime: + vol-regime stacks; adaptive:
+    time-decayed rows)."""
+    import hybrid as HY
+    if mode == "adaptive":
+        age = np.array([(D.days[i] - d).days for d in D.days], float)
+        return HY.fit_stack(X, z, up, rows, wt=0.5 ** (age / 730.0))
+    P = HY.fit_stack(X, z, up, rows)
+    if mode == "regime":
+        P["reg"] = {}
+        for g in (0, 1):
+            rr = rows[hi[rows] == g]
+            if len(rr) >= 250:
+                P["reg"][g] = HY.fit_stack(X, z, up, rr, prior=np.r_[P["w"][0], P["w"][1:] * P["sd"] / P["sd"]])
+    return P
+
+
+def design(D, F, names):
+    n = len(D.days)
+    return np.column_stack([F[k][1] if k in F else np.full(n, np.nan) for k in names])
+
+
+def series(D, F, names, P0, mode, gap_end, first, learn):
+    """Per-day mu_z, p_up, contrib from launch params; if learn, refit at each new quarter (month for adaptive) on
+    development + forward rows whose outcome is known (holdout/gap rows excluded)."""
     import hybrid as HY
     n = len(D.days)
-    X = np.column_stack([F[k][1] if k in F else np.full(n, np.nan) for k in P["names"]])
-    Pn = dict(mu=np.array(P["mu"]), sd=np.array(P["sd"]), w=np.array(P["w"]), wl=np.array(P["wl"]))
-    mu_z, p_up, con = np.full(n, np.nan), np.full(n, np.nan), np.zeros((n, len(P["names"])))
+    X = design(D, F, names)
+    z, f, sig, known = HY.targets(D)
+    up = (f > 0).astype(float)
+    ok = D.decide & np.isfinite(z) & ~excluded(D, gap_end)
+    hi = hi_vol_flags(D)
+    P = to_np(P0)
+    mu_z, p_up, con = np.full(n, np.nan), np.full(n, np.nan), np.zeros((n, len(names)))
+    version, versions, last = "launch", {}, None
     for i in np.flatnonzero(D.decide):
-        mu_z[i], p_up[i], con[i] = HY.predict(Pn, X[i])
-    return mu_z, p_up, con, X
+        d = D.days[i]
+        if learn and d >= first:
+            key = (d.year, d.month) if mode == "adaptive" else (d.year, (d.month - 1) // 3)
+            if last is not None and key != last:
+                rows = np.flatnonzero(ok & (known <= i))
+                if len(rows) >= HY.MIN_ROWS:
+                    P = fit_mode(X, z, up, rows, mode, hi, D, i)
+                    version = f"refit {d}"
+            last = key
+        versions[i] = version
+        PP = P.get("reg", {}).get(int(hi[i]), P) if mode == "regime" else P
+        mu_z[i], p_up[i], con[i] = HY.predict(PP, X[i])
+    return mu_z, p_up, con, versions
 
 
 def excluded(D, gap_end):
@@ -87,54 +152,27 @@ def excluded(D, gap_end):
     return np.array([g0 <= d <= g1 for d in D.days])
 
 
-def learning_series(D, F, P0, gap_end, first):
-    """HYB forward learning: params P0 at launch; quarterly refit (hybrid.fit_stack) on dev + forward rows only."""
-    import hybrid as HY
-    n = len(D.days)
-    names = P0["names"]
-    X = np.column_stack([F[k][1] if k in F else np.full(n, np.nan) for k in names])
-    z, f, sig, known = HY.targets(D)
-    up = (f > 0).astype(float)
-    ok = D.decide & np.isfinite(z) & ~excluded(D, gap_end)
-    P = dict(mu=np.array(P0["mu"]), sd=np.array(P0["sd"]), w=np.array(P0["w"]), wl=np.array(P0["wl"]))
-    mu_z, p_up, con = np.full(n, np.nan), np.full(n, np.nan), np.zeros((n, len(names)))
-    version, versions, last = "launch", {}, None
-    for i in np.flatnonzero(D.decide):
-        d = D.days[i]
-        if d >= first:
-            key = (d.year, (d.month - 1) // 3)
-            if last is not None and key != last:
-                rows = np.flatnonzero(ok & (known <= i))
-                if len(rows) >= HY.MIN_ROWS:
-                    P = HY.fit_stack(X, z, up, rows)
-                    version = f"refit {d}"
-            last = key
-        versions[i] = version
-        mu_z[i], p_up[i], con[i] = HY.predict(P, X[i])
-    return mu_z, p_up, con, versions
-
-
-def dev_oos(D, asset):
-    """The stack's out-of-sample development record (hybrid quarterly walk, journal_<asset>_HYB.csv): mu_z per day.
+def dev_oos(D, asset, variant):
+    """The variant's out-of-sample development record (hybrid walk journal_<asset>_<variant>.csv): mu_z per day.
     Launch parameters are fitted on all development rows, so their own dev predictions are in-sample and must not
     feed the skill gate."""
     import hybrid as HY
     z, f, sig, known = HY.targets(D)
     j = {d.isoformat(): i for i, d in enumerate(D.days)}
     out = np.full(len(D.days), np.nan)
-    for r in csv.DictReader(open(os.path.join(PARAMS, f"journal_{asset}_HYB.csv"))):
+    for r in csv.DictReader(open(os.path.join(PARAMS, f"journal_{asset}_{variant}.csv"))):
         i = j.get(r["date"])
         if i is not None and r["mu_r"] not in ("", None) and dt.date.fromisoformat(r["date"]) <= DEV_END and sig[i] > 0:
             out[i] = float(r["mu_r"]) / sig[i]
     return out
 
 
-def decide_all(D, F, hvol, mu_z, p_up, gap_end, first):
+def decide_all(D, F, hvol, mu_z, p_up, gap_end, first, variant):
     """Skill gate + hybrid.positions with holdout/gap outcomes hidden and equity (brake) starting at the first decision."""
     import hybrid as HY
     z, f, sig, known = HY.targets(D)
     dev = np.array([d <= DEV_END for d in D.days])
-    hist = dev_oos(D, D.asset)
+    hist = dev_oos(D, D.asset, variant)
     gate_mu = np.where(dev, hist, np.where(excluded(D, gap_end), np.nan, mu_z))  # never holdout/gap, never in-sample dev
     S = dict(mu_z=gate_mu, sig=sig)
     gate = HY.skill_gate(D, S)
@@ -150,18 +188,41 @@ def decide_all(D, F, hvol, mu_z, p_up, gap_end, first):
 
 # ---------------------------------------------------------------- commands
 def cmd_launch():
-    """Day 3: freeze. Records hashes and the component list; first decision = next 00:00 UTC."""
+    """Freeze: fit launch params on development rows only (hybrid.fit_stack, as in hybrid.walk), record hashes.
+    First decision = next 00:00 UTC."""
+    import hybrid as HY
     now = dt.datetime.now(UTC)
-    first = (now + dt.timedelta(days=1)).date()
-    comps = {}
-    for a in ("btc", "gold"):
-        P = json.load(open(os.path.join(PARAMS, f"params_{a}_HYB.json")))
-        comps[a] = dict(names=P["names"], params_HYB=sha(os.path.join(PARAMS, f"params_{a}_HYB.json")),
-                        params_HYBF=sha(os.path.join(PARAMS, f"params_{a}_HYBF.json")))
-    nominated = os.environ.get("FWD_NOMINATED", "frozen")  # set from HYB-1 gate G2 by rule; "frozen" if none passes
+    test = bool(os.environ.get("FWD_TEST_START"))
+    first = dt.date.fromisoformat(os.environ["FWD_TEST_START"]) if test else (now + dt.timedelta(days=1)).date()
+    nom = json.load(open(os.path.join(PARAMS, "nomination.json")))
+    pdir = launch_info()["params_dir"] if test else os.path.join(HERE, "params")
+    os.makedirs(pdir, exist_ok=True)
     info = dict(launched=now.isoformat(timespec="seconds"), first_decision=first.isoformat(),
                 gap_end=(first - dt.timedelta(days=1)).isoformat(), verdict=(first + dt.timedelta(days=364)).isoformat(),
-                nominated=nominated, rules_hash=rules_hash(), components=comps)
+                nominated=nom, nomination_source="research/hybrid/engine/out/nomination.json (HYB-1 gate G2)", assets={})
+    for a in ("btc", "gold"):
+        D, F, hvol = forward_panel(a, now.date() if not test else dt.date(2025, 6, 30))
+        names = json.load(open(os.path.join(PARAMS, f"params_{a}_HYBF.json")))["names"]
+        X = design(D, F, names)
+        z, f, sig, known = HY.targets(D)
+        up = (f > 0).astype(float)
+        i_dev = max(i for i, d in enumerate(D.days) if d <= DEV_END)
+        rows = np.flatnonzero(D.decide & np.isfinite(z) & (known <= i_dev))
+        hi = hi_vol_flags(D)
+        mode = {"HYBF": "frozen", "HYB": "quarterly", "REGIME": "regime", "ADAPT": "adaptive"}.get(nom[a], "frozen")
+        Pf = fit_mode(X, z, up, rows, "frozen", hi, D, i_dev)
+        json.dump(dict(names=names, **to_json(Pf)), open(os.path.join(pdir, f"{a}_HYBF.json"), "w"), indent=1)
+        ent = dict(missing_features=[k for k in names if k not in F], train_rows=int(len(rows)), mode_HYB=mode,
+                   HYBF=sha(os.path.join(pdir, f"{a}_HYBF.json")))
+        if mode != "frozen":
+            Pl = fit_mode(X, z, up, rows, mode, hi, D, i_dev)
+            json.dump(dict(names=names, **to_json(Pl)), open(os.path.join(pdir, f"{a}_HYB.json"), "w"), indent=1)
+            ent["HYB"] = sha(os.path.join(pdir, f"{a}_HYB.json"))
+        info["assets"][a] = ent
+    info["rules_hash"] = rules_hash()
+    if test:
+        print(json.dumps(info, indent=1)); return
+    info["params_dir"] = os.path.relpath(pdir, ROOT)
     json.dump(info, open(LAUNCH_JSON, "w"), indent=1)
     with open(LAUNCH_FILE, "w") as fh:
         fh.write("# FWD-HYB launch record (section 7 of the pre-registration)\n\n```\n" + json.dumps(info, indent=1) + "\n```\n")
@@ -181,21 +242,25 @@ def cmd_run():
     new = []
     for asset in ("btc", "gold"):
         D, F, hvol = forward_panel(asset, today)
-        P = json.load(open(os.path.join(PARAMS, f"params_{asset}_HYB.json")))
+        pdir = L["params_dir"] if os.path.isabs(L["params_dir"]) else os.path.join(ROOT, L["params_dir"])
+        P = json.load(open(os.path.join(pdir, f"{asset}_HYBF.json")))
         avail = {k: (str(D.days[np.flatnonzero(np.isfinite(F[k][1]))[-1]]) if np.isfinite(F[k][1]).any() else "none") for k in P["names"] if k in F}
         missing = [k for k in P["names"] if k not in F]
-        muF, pF, cF, _ = stack_series(D, F, P)
-        wF, mrF, gF = decide_all(D, F, hvol, muF, pF, L["gap_end"], first)
+        muF, pF, cF, _ = series(D, F, P["names"], P, "frozen", L["gap_end"], first, learn=False)
+        wF, mrF, gF = decide_all(D, F, hvol, muF, pF, L["gap_end"], first, "HYBF")
         models = {"HYBF": (wF, mrF, gF, pF, cF, {})}
-        if L.get("nominated", "frozen") != "frozen":
-            muL, pL, cL, ver = learning_series(D, F, P, L["gap_end"], first)
-            wL, mrL, gL = decide_all(D, F, hvol, muL, pL, L["gap_end"], first)
+        nom = L["nominated"][asset] if isinstance(L["nominated"], dict) else L["nominated"]
+        mode = {"HYB": "quarterly", "REGIME": "regime", "ADAPT": "adaptive"}.get(nom)
+        if mode:  # nominated learning variant = HYB; frozen nomination -> HYBF is the nominated model
+            PL = json.load(open(os.path.join(pdir, f"{asset}_HYB.json")))
+            muL, pL, cL, ver = series(D, F, PL["names"], PL, mode, L["gap_end"], first, learn=True)
+            wL, mrL, gL = decide_all(D, F, hvol, muL, pL, L["gap_end"], first, nom)
             models["HYB"] = (wL, mrL, gL, pL, cL, ver)
         base = u3.base_signal(D)
         qnt = base * np.nan_to_num(sim.vol_scale(D, u3.TARGET[asset]))
         c = 2 * (D.cfg["fee"] + D.cfg["slip"])
         for i, d in enumerate(D.days):
-            if d < first or d > today or not D.decide[i]:
+            if d < first or d > (TEST_END or today) or not D.decide[i]:
                 continue
             bf = int(d < today)
             for m, (w, mr, g, p, con, ver) in models.items():
