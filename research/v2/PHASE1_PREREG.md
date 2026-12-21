@@ -88,3 +88,26 @@ Terms that pass are combined only in Phase 2, where the combination is tested ag
 - A fail is reported plainly; the track continues with the next pre-registered idea, it is not abandoned.
 - No threshold, sign, horizon, class boundary or event list above may change after outcomes are seen. A change needs a new
   pre-registration with a new name, and the old result stays in the record.
+
+## 6. Implementation details fixed before coding (21 Dec 2026, still before any outcome)
+- **Returns.** Log returns for features; simple returns for P&L. σ20 = std of the last 20 daily log returns up to D.
+  Event-day moves use the previous available value as the base (previous session for prices, previous FRED value for yields).
+- **D3 features.** Own-reaction model: [r_own(D)/σ20]. Cross-market model: [r_own(D)/σ20, three class dummies
+  (Hawkish is the omitted class; unclassified days get all zeros), the two D2 drivers standardised by their training
+  mean and sd (gold: Δ real yield, Δ log dollar; BTC: r_spx, Δ log dollar)]. Target: 5-session simple return > 0.
+  L2 logistic with sklearn's convention (C·Σ log-loss + ½‖w‖², intercept unpenalised), C = 0.1. Base rate = training
+  share of up moves.
+- **Bootstrap.** Events in calendar order, moving blocks of 10 events, 5,000 resamples, seed 20261221. One-sided
+  p = share of resampled mean differences (or mean net returns) ≤ 0. Holm within each family (D: 9, M: 4, V: 10).
+- **Hit rate vs drift (D1, D2, D4).** Hit = sign × 5-session return > 0 on traded events. Drift benchmark = share of the
+  same traded events whose 5-session return was up. Abstentions are counted and reported, not scored.
+- **M targets.** σ5 = √(5·h), h = Track V baseline variance forecast for the day after entry. z = |R5| / σ5.
+  Baseline prediction = mean z of prior events whose exit is on or before the current entry date (≥ 15 such events,
+  else no prediction and the event is skipped for all M models). M1 = class mean of such prior events when the class
+  has ≥ 15, else the baseline. M2 = OLS of z on [1, |r_own(D)|/σ20, |Δy2| in percentage points] over such prior events
+  (≥ 30, else the baseline). Predicted |move| = prediction × σ5. Error = | predicted − |R5| |.
+- **V terms.** V1: 1 if the forecast day is an event day. V2: regressors use the Parkinson range √(ln(H/L)²/(4 ln 2))
+  in place of |r| (same lags). V3: DVOL/100/√365 at the previous UTC close. V4: funding (mean of the day's 8h rates, as
+  % per year) and its change over 7 days. V5: (GPR − mean of the prior 90 days)/sd of the prior 90 days. When a term
+  starts later than the price series, baseline and augmented models are both fitted only on days where the term exists,
+  first forecast after 250 such days (as in Stage 6 H5).
