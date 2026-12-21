@@ -10,7 +10,7 @@
 <style>
 :root{--bg:#F7F5F0;--surface:#FFFFFF;--ink:#17191C;--soft:#4A4F57;--muted:#6B7079;--faint:#9A9DA4;--line:#E7E2D8;--line2:#EFEBE3;--track:#F1EEE7;
 --gold:#C9A227;--goldtext:#9A7714;--up:#13795B;--upbg:#EAF5F0;--down:#B6430F;--downbg:#FBEDE6;--amber:#8A5A00;--amberbg:#FBF3E2;
---ease:cubic-bezier(.22,.8,.22,1);--r:22px;--panel:380px;
+--blue:#3E6E9E;--ease:cubic-bezier(.22,.8,.22,1);--r:22px;--panel:380px;
 --sh:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(23,25,28,.04),0 14px 34px -20px rgba(23,25,28,.22);
 --shh:0 1px 0 rgba(255,255,255,.9) inset,0 2px 4px rgba(23,25,28,.05),0 24px 44px -22px rgba(23,25,28,.32)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -143,6 +143,22 @@ table.wt{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
 table.wt th{font-weight:500;color:var(--muted);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line2)}
 table.wt th:first-child,table.wt td:first-child{text-align:left}
 table.wt td{padding:7px 4px;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line2)}
+.mtog{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;font-size:12px;color:var(--soft);transition:background .2s,opacity .25s}
+.mtog:hover{background:var(--track)}.mtog[aria-pressed=false]{opacity:.42}.mtog[aria-pressed=false] .sw{background:transparent!important;border:1.5px solid var(--faint)}
+.ln{width:16px;height:0;border-top:2.5px solid;display:inline-block;border-radius:2px}
+table.cmp{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+table.cmp th{font-weight:500;color:var(--muted);text-align:right;padding:6px 6px;border-bottom:1px solid var(--line2);font-size:12px}
+table.cmp td{padding:8px 6px;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line2)}
+table.cmp th:first-child,table.cmp td:first-child{text-align:left}
+table.cmp tr.off td{opacity:.4}table.cmp .mn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+#cmpReg{overflow-x:auto}
+.grp{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-top:12px}
+.scn{display:grid;grid-template-columns:minmax(0,1fr) 44px 58px;gap:8px;font-size:13px;margin-top:6px;color:var(--soft)}
+.scn span:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.yes{color:var(--up);font-weight:600}.no{color:var(--down);font-weight:600}
+details.inp summary{cursor:pointer;font-size:13px;color:var(--soft);margin-top:10px}
+details.inp .kv{font-size:12.5px}
+@media (max-width:560px){table.cmp .hm{display:none}}
 .foot{margin-top:26px;color:var(--faint);font-size:12.5px;line-height:1.6}
 details.tbl{margin-top:14px}
 details.tbl summary{cursor:pointer;color:var(--soft);font-size:13.5px;font-weight:500;list-style:none;display:flex;align-items:center;gap:8px}
@@ -226,12 +242,13 @@ const FILES={btc:{real:"replay_btc.json",sample:"sample_btc.json"},gold:{real:"r
 const REQUIRED=["meta","factors","days","weights","checkpoints","trades"];
 async function getJSON(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(u+" "+r.status);return r.json();}
 function valid(j){return j&&REQUIRED.every(k=>k in j)&&Array.isArray(j.days)&&j.days.length>1;}
-let MANIFEST;
+let MANIFEST;const VIEW=new URLSearchParams(location.search).get("model");
 async function loadAsset(a){
   if(window.TM_EMBED&&window.TM_EMBED[a])return window.TM_EMBED[a];
   if(MANIFEST===undefined){try{MANIFEST=await getJSON("manifest.json");}catch(e){MANIFEST=null;}}
-  const V2=new URLSearchParams(location.search).get("model")==="v2";
-  const real=MANIFEST?((V2&&MANIFEST.v2&&MANIFEST.v2[a])||(MANIFEST.real||{})[a]):FILES[a].real;
+  const view=VIEW&&MANIFEST&&MANIFEST[VIEW]&&typeof MANIFEST[VIEW]==="object"&&MANIFEST[VIEW][a];
+  if(view){try{const j=await getJSON(view);if(valid(j))return j;}catch(e){}}
+  const real=MANIFEST?(MANIFEST.real||{})[a]:FILES[a].real;
   if(real){try{const j=await getJSON(real);if(valid(j)&&j.meta.kind==="simulation")return j;}catch(e){}}
   const j=await getJSON(FILES[a].sample);if(!valid(j))throw new Error("Replay file is incomplete.");return j;
 }
@@ -258,7 +275,7 @@ const WINDOWS={"1W":7,"1M":30,"3M":91,"1Y":365,"All":0};
 /* ---------- state ---------- */
 const S={a:"btc",D:null,cache:{},T:0,t0:0,t1:0,idx:0,playing:false,speed:7,last:0,win:"3M",
   span:91*DAY,allK:0,yr:null,ye:null,hover:null,marks:[],sel:null,lastKey:"",prevT:0,revealAt:0,revealIdx:-1,
-  ripples:[],tw:{},lastToast:0,vx0:0,vx1:1};
+  ripples:[],tw:{},lastToast:0,vx0:0,vx1:1,mvis:{}};
 
 /* ---------- segmented controls ---------- */
 function placePill(seg){const on=seg.querySelector('[aria-selected=true]'),p=seg.querySelector(".pill");if(!on||!p)return;p.style.left=on.offsetLeft+"px";p.style.width=on.offsetWidth+"px";}
@@ -289,13 +306,37 @@ function prepare(){
   const ev=[];D.trades.forEach(t=>{ev.push({t:t._te,k:"entry",o:t});if(t._tx)ev.push({t:t._tx,k:"exit",o:t});});
   D.checkpoints.forEach(c=>ev.push({t:c._t,k:"cp",o:c}));(D.missed||[]).forEach(m=>ev.push({t:m._r,k:"miss",o:m}));
   D._ev=ev.sort((a,b)=>a.t-b.t);
+  (D.abstentions||[]).forEach(x=>x._t=toT(x.date));
+  if(D.models){const st={primary:[COL.gold,2.4,[]],frozen:[COL.goldtext,1.6,[5,4]]},bench={original:[C("--blue"),1.6,[]],quant:[COL.ink,1.6,[]],buyhold:[COL.faint,1.4,[4,3]]},spare=[[COL.soft,1.5,[]],[COL.up,1.5,[2,3]],[COL.down,1.5,[2,3]]];let si=0;
+    D.models.forEach(m=>{m._st=m.role==="primary"||m.role==="frozen"?st[m.role]:bench[m.id]||spare[si++%spare.length];if(S.mvis[m.id]==null)S.mvis[m.id]=true;});
+    D._prim=D.models.find(m=>m.role==="primary")||D.models[0];
+    const gap=(D._t[D._t.length-1]-D._t[0])/DAY/(D._t.length-1);D._ann=gap<1.2?365:252;}
   $("#lStart").textContent=fmtD(D.days[0][0]);$("#lEnd").textContent=fmtD(D.days[D.days.length-1][0]);
   const real=D.meta.kind==="simulation";
   $("#noticeBox").innerHTML=real?
     '<div class="notice real fade"><span class="badge real"><i></i>Simulation result</span><span>'+esc(D.meta.notice||("Run "+(D.meta.run_id||"")+" · generated "+(D.meta.generated||"")))+"</span></div>":
-    '<div class="notice fade"><span class="badge sample"><i></i>Sample data</span><span>'+esc(D.meta.notice||"Illustrative data, not a MINT result.")+" The real historical simulation replaces this automatically when it is ready.</span></div>";
+    '<div class="notice fade"><span class="badge sample"><i></i>Sample data</span><span>'+esc(D.meta.notice||"Illustrative data, not a MINT result.")+(D.models?"":" The real historical simulation replaces this automatically when it is ready.")+"</span></div>";
 }
 function idxAt(T){const t=S.D._t;let lo=0,hi=t.length-1;if(T<t[0])return 0;while(lo<hi){const m=(lo+hi+1)>>1;if(t[m]<=T)lo=m;else hi=m-1;}return lo;}
+
+/* ---------- model comparison (schema 2) ---------- */
+function lnHTML(m){const [c,w,d]=m._st;return `<span class="ln" style="border-top:${Math.max(2,w)}px ${d.length?"dashed":"solid"} ${c}"></span>`;}
+function cmpCardHTML(){const D=S.D;return `<div class="card fade"><div class="chead"><h2>How the models compare</h2></div>
+  <div class="legend" style="gap:4px;margin:-2px 0 8px">${D.models.map(m=>`<button class="mtog" data-mv="${m.id}" aria-pressed="${!!S.mvis[m.id]}" title="${esc(m.plain||"")}">${lnHTML(m)}${esc(m.name)}</button>`).join("")}</div>
+  <div class="canvaswrap"><canvas id="equity" aria-label="Portfolio value of each model"></canvas><div class="tip" id="tip2"></div></div>
+  <table class="cmp" id="cmp"></table>
+  <details class="tbl"><summary>By market type</summary><div id="cmpReg"></div></details>
+  <div class="caution" id="caution"></div></div>`;}
+// statistics use only rows up to the replay date
+function mStats(v,i,ann){const cap=v[0];let pk=-Infinity,dd=0,s1=0,s2=0,n=0;for(let k=0;k<=i;k++){const x=v[k];if(x>pk)pk=x;dd=Math.min(dd,x/pk-1);if(k){const r=x/v[k-1]-1;s1+=r;s2+=r*r;n++;}}
+  const yrs=(S.D._t[i]-S.D._t[0])/DAY/365.25,tot=v[i]/cap-1,m=n?s1/n:0,sd=n>1?Math.sqrt(Math.max(0,s2/n-m*m)):0;
+  return {val:v[i],tot:tot*100,cagr:yrs>=.5?(Math.pow(v[i]/cap,1/yrs)-1)*100:null,dd:dd*100,sh:sd>0&&n>=60?m/sd*Math.sqrt(ann):null};}
+function regStats(v,i){const D=S.D,acc=[1,1,1,1],cnt=[0,0,0,0];for(let k=1;k<=i;k++){const r=D.days[k-1][5];if(r==null)continue;acc[r]*=v[k]/v[k-1];cnt[r]++;}return acc.map((a,j)=>cnt[j]?(a-1)*100:null);}
+function cmpPanel(){const D=S.D,i=S.idx,key=i+"|"+Object.values(S.mvis).join();if(S._cmpk===key)return;S._cmpk=key;
+  const f=(x,d=1)=>x==null?"–":pct(x,d),rows=D.models.map(m=>({m,s:mStats(D.equity[m.id],i,D._ann)}));
+  const best=Math.max(...rows.filter(r=>S.mvis[r.m.id]).map(r=>r.s.tot));
+  $("#cmp").innerHTML=`<tr><th>Model</th><th>Value</th><th>Return</th><th class="hm">Per year</th><th>Worst drop</th><th class="hm">Sharpe</th></tr>`+rows.map(({m,s})=>`<tr class="${S.mvis[m.id]?"":"off"}"><td><span class="mn">${lnHTML(m)}${esc(m.name)}</span></td><td>${money(s.val)}</td><td class="${s.tot>=0?"up":"down"}" style="${s.tot===best?"font-weight:600":""}">${f(s.tot)}</td><td class="hm">${f(s.cagr)}</td><td>${f(s.dd)}</td><td class="hm">${s.sh==null?"–":(s.sh<0?"−":"")+Math.abs(s.sh).toFixed(2)}</td></tr>`).join("");
+  const R=D.regimes||REG_DEFAULT;$("#cmpReg").innerHTML=`<table class="cmp"><tr><th>Model</th>${R.map(r=>`<th>${esc(r)}</th>`).join("")}</tr>${D.models.map(m=>{const g=regStats(D.equity[m.id],i);return `<tr class="${S.mvis[m.id]?"":"off"}"><td><span class="mn">${lnHTML(m)}${esc(m.name)}</span></td>${g.map(x=>`<td class="${x==null?"":x>=0?"up":"down"}">${f(x)}</td>`).join("")}</tr>`;}).join("")}</table><p class="sub" style="font-size:12px;margin-top:8px">Return earned on days of each market type so far. The market type is judged from past prices only.</p>`;}
 
 /* ---------- layout ---------- */
 function buildApp(){
@@ -308,21 +349,21 @@ function buildApp(){
     <div class="canvaswrap" id="cw">
       <canvas id="price" aria-label="Price chart with MINT's trades"></canvas>
       <div class="hud"><div class="d" id="hDate">–</div><div class="row"><span id="hReg"></span><span id="hPos"></span></div><div class="sub" id="hPosS" hidden></div></div>
-      <div class="hudr"><div><div class="k">Learning model</div><div class="v" id="hEq">–</div><div class="s" id="hEqS"></div></div>
+      <div class="hudr"><div><div class="k">${D.models?esc(D._prim.name):"Learning model"}</div><div class="v" id="hEq">–</div><div class="s" id="hEqS"></div></div>
         <div><div class="k">${esc(D.meta.asset)}</div><div class="v" id="hPx">–</div><div class="s" id="hPxS"></div></div></div>
       ${real?"":'<div class="watermark">Sample data</div>'}
       <div class="toasts" id="toasts"></div><div class="tip" id="tip"></div>
     </div>
     <canvas id="strip" aria-label="Market type and position over time"></canvas>
-    <div class="legend" style="padding:8px 4px 0"><span><span class="sw" style="background:var(--up)"></span>Buy</span><span><span class="sw" style="background:var(--down)"></span>Sell short</span><span><span class="sw" style="border:1.5px solid var(--faint);border-radius:50%"></span>Missed chance</span><span><span class="sw" style="background:var(--gold);transform:rotate(45deg) scale(.8)"></span>Learning checkpoint</span></div>
+    <div class="legend" style="padding:8px 4px 0"><span><span class="sw" style="background:var(--up)"></span>Buy</span><span><span class="sw" style="background:var(--down)"></span>Sell short</span><span><span class="sw" style="border:1.5px solid var(--faint);border-radius:50%"></span>Missed chance</span><span><span class="sw" style="background:var(--gold);transform:rotate(45deg) scale(.8)"></span>Learning checkpoint</span>${D.abstentions?'<span><span class="sw" style="border:1.5px solid var(--soft);border-radius:2px"></span>Chose to wait</span>':""}</div>
     <div class="legend reg" style="padding:6px 4px 0;color:var(--faint)"><span><span class="sw" style="background:#E2F0EA"></span>Rising market</span><span><span class="sw" style="background:#F8E3D8"></span>Falling</span><span><span class="sw" style="background:var(--track)"></span>Sideways</span><span><span class="sw" style="background:#F6E7C4"></span>Very volatile</span><span>Lower strip: market type, then MINT's position</span></div>
   </section>
   <div class="grid2">
-    <div class="card fade"><div class="chead"><h2>Does learning help?</h2>
+    ${D.models?cmpCardHTML():`<div class="card fade"><div class="chead"><h2>Does learning help?</h2>
       <div class="legend"><span><span class="sw" style="background:var(--gold)"></span>Learning model</span><span><span class="sw" style="background:var(--soft)"></span>Frozen twin (never learns)</span><span><span class="sw" style="background:var(--faint)"></span>Buy and hold</span></div></div>
       <div class="canvaswrap"><canvas id="equity" aria-label="Portfolio value comparison"></canvas><div class="tip" id="tip2"></div></div>
       <div class="stats" id="stats">${[["Learning model",2],["Frozen twin",3],["Buy and hold",4]].map(([l,j])=>`<div class="stat"><div class="s">${l}</div><div class="n" id="st${j}">–</div><div class="s" id="ss${j}"></div></div>`).join("")}</div>
-      <div class="caution" id="caution"></div></div>
+      <div class="caution" id="caution"></div></div>`}
     <div class="card fade"><div class="chead" style="padding:0"><h2>How MINT weighs the evidence</h2></div>
       <div class="sub" id="wSince"></div><div id="weights"></div>
       <div class="sub" style="margin-top:12px">Gold bar = weight in use now. Grey tick = the starting weight, which the frozen twin keeps forever.</div>
@@ -336,6 +377,7 @@ function buildApp(){
       <details class="tbl"><summary>All trades so far</summary><div class="tlist" id="tlist"></div></details></div>
   </div>`;
   bindSeg($("#win"),b=>setWin(b.dataset.w));
+  if(D.models)document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const id=b.dataset.mv,on=!S.mvis[id];if(!on&&D.models.filter(m=>S.mvis[m.id]).length<=1)return;S.mvis[id]=on;b.setAttribute("aria-pressed",on);S.ye=null;S._cmpk=null;frame(true);});
   $("#bFs2").onclick=toggleFs;
   for(const id of ["price","strip","equity"]){const c=document.getElementById(id);c.addEventListener("mousemove",e=>hoverAt(e,id));c.addEventListener("mouseleave",()=>{S.hover=null;tipOff();});}
   $("#price").addEventListener("click",clickPrice);
@@ -405,6 +447,7 @@ function drawPrice(dt){
     g.font="600 11.5px Inter";const tw=g.measureText(lab).width+16,lx=Math.min(hx+12,R-tw-2),ly=Math.max(PAD.t,Math.min(B-24,ye-11));
     g.fillStyle="rgba(255,255,255,.94)";rr(g,lx,ly,tw,22,11);g.fill();g.strokeStyle=long?"rgba(19,121,91,.35)":"rgba(182,67,15,.35)";g.stroke();g.fillStyle=col;g.textAlign="left";g.fillText(lab,lx+8,ly+15);}}
   for(const m of (D.missed||[])){if(m._r>now||m._t<S.vx0)continue;const x=X(c,m._t),y=Y(D.days[idxAt(m._t)][1]);g.beginPath();g.arc(x,y,6,0,7);g.fillStyle="rgba(255,255,255,.85)";g.fill();g.strokeStyle=COL.faint;g.lineWidth=1.6;g.setLineDash([2,2]);g.stroke();g.setLineDash([]);g.lineWidth=1;S.marks.push({x,y,k:"miss",o:m});}
+  if(zoom)for(const ab of (D.abstentions||[])){if(ab._t>now||ab._t<S.vx0)continue;const x=X(c,ab._t),y=Y(D.days[idxAt(ab._t)][1])+16;g.fillStyle="rgba(255,255,255,.9)";g.fillRect(x-4.5,y-4.5,9,9);g.strokeStyle=COL.soft;g.lineWidth=1.5;g.strokeRect(x-4.5,y-4.5,9,9);g.lineWidth=1;S.marks.push({x,y,k:"abst",o:ab});}
   for(const t of D.trades){if(t._te>now)continue;if((t._tx&&t._tx<=now?t._tx:now)<S.vx0)continue;const x=X(c,t._te),y=Y(t.entry_price),long=t.side==="long",sel=S.sel&&S.sel.o===t;
     if(t._tx&&t._tx<=now){const x2=X(c,t._tx),y2=Y(t.exit_price),win=t.net_pct>=0;g.setLineDash([2,4]);g.strokeStyle=win?"rgba(19,121,91,.5)":"rgba(182,67,15,.5)";g.lineWidth=1.3;g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.lineWidth=1;
       g.beginPath();g.arc(x2,y2,4.5,0,7);g.fillStyle="#fff";g.fill();g.strokeStyle=win?COL.up:COL.down;g.lineWidth=2;g.stroke();g.lineWidth=1;
@@ -432,17 +475,21 @@ function drawStrip(){
 /* ---------- equity (same window as the price chart) ---------- */
 function drawEquity(dt){
   const c=document.getElementById("equity");if(!c||!c._w)return;const g=c.getContext("2d"),D=S.D,i=S.idx,d=c._d;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,c._w,c._h);
-  const [a,b]=visRange();let lo=Infinity,hi=-Infinity;for(let k=a;k<=b;k++)for(const j of [2,3,4]){const v=D.days[k][j];if(v<lo)lo=v;if(v>hi)hi=v;}
+  const [a,b]=visRange(),SER=eqSeries();let lo=Infinity,hi=-Infinity;for(let k=a;k<=b;k++)for(const s of SER){const v=s.v[k];if(v<lo)lo=v;if(v>hi)hi=v;}
   const pad=(hi-lo)*.14||200;S.ye=easeR(S.ye,[lo-pad,hi+pad],dt);const [ylo,yhi]=S.ye,T0=14,L=PAD.l,R=c._w-PAD.r,B=c._h-PAD.b;
   const Y=v=>T0+(1-(v-ylo)/(yhi-ylo))*(B-T0);
   timeTicks(c,g,T0,B);g.textAlign="left";g.font="11px Inter";
   for(const v of niceTicks(ylo,yhi,4)){const y=Y(v);g.strokeStyle=COL.line2;g.beginPath();g.moveTo(L,y);g.lineTo(R,y);g.stroke();g.fillStyle=COL.faint;g.fillText(axisMoney(v),R+8,y+4);}
   g.save();g.beginPath();g.rect(L,0,R-L+1,c._h);g.clip();
   const y10=Y(10000);if(y10>T0&&y10<B){g.setLineDash([3,4]);g.strokeStyle=COL.faint;g.beginPath();g.moveTo(L,y10);g.lineTo(R,y10);g.stroke();g.setLineDash([]);}
-  for(const [j,col,w,dash] of [[4,COL.faint,1.4,[4,3]],[3,COL.soft,1.6,[]],[2,COL.gold,2.4,[]]]){g.beginPath();for(let k=a;k<=b;k++){const x=X(c,D._t[k]),y=Y(D.days[k][j]);k>a?g.lineTo(x,y):g.moveTo(x,y);}
-    g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.lineJoin="round";g.stroke();g.setLineDash([]);g.lineWidth=1;g.beginPath();g.arc(X(c,D._t[i]),Y(D.days[i][j]),3.2,0,7);g.fillStyle=col;g.fill();}
+  for(const {v,col,w,dash} of SER){g.beginPath();for(let k=a;k<=b;k++){const x=X(c,D._t[k]),y=Y(v[k]);k>a?g.lineTo(x,y):g.moveTo(x,y);}
+    g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.lineJoin="round";g.stroke();g.setLineDash([]);g.lineWidth=1;g.beginPath();g.arc(X(c,D._t[i]),Y(v[i]),3.2,0,7);g.fillStyle=col;g.fill();}
   if(S.hover&&S.hover.c==="equity"&&S.hover.i<=i){const x=X(c,D._t[S.hover.i]);g.strokeStyle="rgba(23,25,28,.25)";g.beginPath();g.moveTo(x,T0);g.lineTo(x,B);g.stroke();}
   g.restore();}
+// schema 1: learning, frozen, buy-and-hold from the day rows; schema 2: every visible model, primary drawn last (on top)
+function eqSeries(){const D=S.D;if(!D.models)return [[4,COL.faint,1.4,[4,3]],[3,COL.soft,1.6,[]],[2,COL.gold,2.4,[]]].map(([j,col,w,dash])=>({v:D.days.map(r=>r[j]),col,w,dash}));
+  const order=D.models.filter(m=>S.mvis[m.id]).sort((x,y)=>(x.role==="primary")-(y.role==="primary"));
+  return order.map(m=>({v:D.equity[m.id],col:m._st[0],w:m._st[1],dash:m._st[2],m}));}
 /* ---------- hover / click ---------- */
 function nearest(x,y,r2){let mk=null,best=r2;for(const m of S.marks){const dd=(m.x-x)**2+(m.y-y)**2;if(dd<best){best=dd;mk=m;}}return mk;}
 function hoverAt(e,cid){const c=document.getElementById(cid),r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
@@ -450,7 +497,9 @@ function hoverAt(e,cid){const c=document.getElementById(cid),r=c.getBoundingClie
   const D=S.D,row=D.days[i],mk=cid==="price"?nearest(x,y,240):null;c.style.cursor=mk?"pointer":"default";
   let h;if(mk&&mk.k==="trade"){const t=mk.o;h=`<b>${t.side==="long"?"▲ Bought":"▼ Sold short"} · ${fmtD(t.entry_date)}</b><br><span class="t">${esc(whyLine(t))}</span><br><span class="t">Click for the full story</span>`;}
   else if(mk&&mk.k==="cp"){h=`<b>◆ Learning checkpoint · ${fmtD(mk.o.date)}</b><br><span class="t">${mk.o.adopted?"New rules adopted":"Rules kept"}. Click for the evidence</span>`;}
+  else if(mk&&mk.k==="abst"){h=`<b>□ Chose to wait · ${fmtD(mk.o.date)}</b><br><span class="t">${esc(mk.o.reason||"")}</span><br><span class="t">Click for details</span>`;}
   else if(mk&&mk.k==="miss"){h=`<b>○ Missed chance · ${fmtD(mk.o.date)}</b><br><span class="t">Price moved ${pct(mk.o.move_pct)} in the next ${S.D.meta.horizon_days||20} days while MINT stayed out</span>`;}
+  else if(cid==="equity"&&D.models){h=`<b>${fmtD(row[0])}</b>`+D.models.filter(m=>S.mvis[m.id]).map(m=>`<br><span class="t">${esc(m.name)}</span> <b>${money(D.equity[m.id][i])}</b>`).join("");}
   else if(cid==="equity"){h=`<b>${fmtD(row[0])}</b><br>Learning <b>${money(row[2])}</b><br><span class="t">Frozen twin</span> ${money(row[3])}<br><span class="t">Buy and hold</span> ${money(row[4])}`;}
   else{const p=row[6];h=`<b>${fmtD(row[0])}</b><br>${px(row[1])}<br><span class="t">${D.regimes[row[5]]||"–"} market · ${p>0?"long":p<0?"short":"out of market"}</span>`;}
   const tip=cid==="equity"?$("#tip2"):$("#tip");tip.innerHTML=h;tip.classList.add("on");
@@ -458,7 +507,7 @@ function hoverAt(e,cid){const c=document.getElementById(cid),r=c.getBoundingClie
   tip.style.left=Math.max(4,Math.min(cx+14,wrap.width-tw-4))+"px";tip.style.top=Math.max(4,Math.min(cy-50,wrap.height-60))+"px";}
 function tipOff(){document.querySelectorAll(".tip").forEach(t=>t.classList.remove("on"));}
 function clickPrice(e){const c=$("#price"),r=c.getBoundingClientRect(),mk=nearest(e.clientX-r.left,e.clientY-r.top,400);if(!mk)return;
-  if(mk.k==="trade")openTrade(mk.o);else if(mk.k==="cp")openCp(mk.o);else openMiss(mk.o);}
+  if(mk.k==="trade")openTrade(mk.o);else if(mk.k==="cp")openCp(mk.o);else if(mk.k==="abst")openAbst(mk.o);else openMiss(mk.o);}
 
 /* ---------- text builders (from logged numbers only) ---------- */
 function topFactors(t){return Object.entries(t.contributions||{}).map(([id,v])=>({id,v,f:S.D._fac[id]||{name:id}})).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));}
@@ -487,7 +536,7 @@ function closeDrawer(){const was=document.body.classList.contains("dopen");$("#d
 $("#dClose").onclick=closeDrawer;$("#scrim").onclick=closeDrawer;
 function lockHTML(msg){return `<div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>${msg}</span></div>`;}
 function tradeState(o,now){return (o._tx&&o._tx<=now?1:0)+"|"+((S.D.checkpoints.find(c=>c.id===o.next_checkpoint)||{})._t<=now?1:0);}
-function openTrade(t){
+function openTrade(t){if(t.inspect)return openInspect(t);
   S.sel={k:"trade",o:t};const D=S.D,now=D._t[S.idx];S._selst=tradeState(t,now);const dir=t.side==="long"?1:-1,f=topFactors(t),mx=Math.max(...f.map(x=>Math.abs(x.v)),1e-9);
   const bars=f.map(x=>{const sup=x.v*dir>0,w=Math.abs(x.v)/mx*50;return `<div class="cbar"><span>${esc(x.f.name)}</span><span class="tr"><i style="left:${x.v<0?50-w:50}%;width:${w}%;background:${sup?"var(--gold)":"var(--faint)"}"></i><i style="left:50%;width:1px;background:var(--line)"></i></span><span style="text-align:right">${x.v>0?"+":""}${x.v.toFixed(2)}</span></div>`;}).join("");
   const neg=t.expected_net_pct<=0;
@@ -512,6 +561,45 @@ function openTrade(t){
       <p>This trade adds one data point. ${ev.n>=30?"There is now enough history to start judging this kind of trade.":"That is still too few trades to judge this kind of trade (fewer than 30)."}</p></div>
       <div class="sec"><h4>What it will do next time</h4>${cp?(cp._t<=now?cpChangeHTML(cp):lockHTML("The next learning checkpoint is on <b>"+fmtD(cp.date)+"</b>. Until then the rules stay as they are. One trade is never enough to change them.")):"<p>No later checkpoint in this replay.</p>"}</div>`;}
   openDrawer(t.id+" · "+(t.side==="long"?"Long ":"Short ")+D.meta.asset,t.side==="long"?"Bought "+D.meta.asset:"Sold "+D.meta.asset+" short",html);}
+/* ---------- hybrid trade inspector (schema 2): each part unlocks only when the replay date allows ---------- */
+const GRPN={economic:"Economic intelligence",quant:"Quantitative signals",risk:"Risk and execution"};
+function openInspect(t){
+  S.sel={k:"trade",o:t};const D=S.D,now=D._t[S.idx];S._selst=tradeState(t,now);const I=t.inspect,sit=I.situation||{},ex=I.expectations||{},dc=I.decision||{};
+  const comps=Object.entries(I.components||{}).map(([id,v])=>({id,lg:v.logit||0,sz:v.size||0,f:D._fac[id]||{name:id,group:"quant"}}));
+  const mx=Math.max(...comps.map(x=>Math.abs(x.lg)),1e-9);
+  const bar=x=>{const w=Math.abs(x.lg)/mx*50,sup=x.lg>0;return `<div class="cbar" title="${esc(x.f.plain||"")}"><span>${esc(x.f.name)}</span><span class="tr"><i style="left:${x.lg<0?50-w:50}%;width:${w}%;background:${sup?"var(--gold)":"var(--faint)"}"></i><i style="left:50%;width:1px;background:var(--line)"></i></span><span style="text-align:right">${x.lg>0?"+":""}${x.lg.toFixed(2)}</span></div>`;};
+  const groups=["economic","quant","risk"].map(g=>{const xs=comps.filter(x=>(x.f.group||"quant")===g).sort((a,b)=>Math.abs(b.lg)-Math.abs(a.lg));if(!xs.length)return "";const tot=xs.reduce((a,x)=>a+x.lg,0);
+    return `<div class="grp">${GRPN[g]} · net ${tot>=0?"+":""}${tot.toFixed(2)}</div>`+xs.map(bar).join("");}).join("");
+  const szs=comps.filter(x=>Math.abs(x.sz)>=.005).sort((a,b)=>Math.abs(b.sz)-Math.abs(a.sz)).slice(0,4);
+  let html=`<div class="sec"><h4>Economic situation · ${fmtD(t.entry_date)}</h4>${sit.headline?`<p><b>${esc(sit.headline)}</b></p>`:""}
+    <div class="kv">${(sit.items||[]).map(([k,v])=>`<span>${esc(k)}</span><span>${esc(v)}</span>`).join("")}</div></div>
+   <div class="sec"><h4>MINT's expectations</h4><div class="kv">
+    ${ex.p_up!=null?`<span>Chance of a rise</span><span>${Math.round(ex.p_up*100)}%</span>`:""}
+    <span>Expected profit after costs</span><span class="${t.expected_net_pct>0?"up":"down"}">${pct(ex.e_net_pct??t.expected_net_pct,2)}</span>
+    <span>Likely range${ex.horizon_days?" ("+ex.horizon_days+" days)":""}</span><span>${pct((ex.range||t.expected_range)[0])} to ${pct((ex.range||t.expected_range)[1])}</span></div>
+    ${ex.scenarios&&ex.scenarios.length?`<div class="grp">Scenarios</div>${ex.scenarios.map(x=>`<div class="scn"><span>${esc(x.name)}</span><span>${Math.round(x.prob*100)}%</span><span class="${x.move_pct>=0?"up":"down"}">${pct(x.move_pct)}</span></div>`).join("")}`:""}
+    ${ex.note?`<p class="sub" style="font-size:12px">${esc(ex.note)}</p>`:""}</div>
+   <div class="sec"><h4>Quantitative signals</h4><div class="kv">${(I.signals||[]).map(x=>`<span>${esc(x.name)}</span><span>${esc(x.value)}${x.reading?` <span style="font-weight:400;color:var(--muted)">${esc(x.reading)}</span>`:""}</span>`).join("")}</div></div>
+   <div class="sec"><h4>How each component influenced the decision</h4><p><b>${esc(dc.action?dc.action[0].toUpperCase()+dc.action.slice(1):"Decision")}.</b> ${esc(dc.reason||"")}</p>
+    ${groups}<p class="sub" style="font-size:12px;margin-top:8px">Bars show each component's push on the direction call. Gold = toward buying, grey = against.</p>
+    ${szs.length?`<div class="grp">Effect on position size</div><div class="kv">${szs.map(x=>`<span>${esc(x.f.name)}</span><span>${x.sz>0?"+":""}${Math.round(x.sz*100)}%</span>`).join("")}</div>`:""}
+    <div class="kv" style="margin-top:12px"><span>Position size</span><span>${Math.round((dc.size??t.size)*100)}% of portfolio</span><span>Expected trading costs</span><span>${pct(-(dc.cost_expected_pct??t.cost_pct),2)}</span>
+    <span>Backed by enough evidence?</span><span class="${dc.evidence_ok?"yes":"no"}">${dc.evidence_ok?"Yes":"No"}</span>${dc.model_version?`<span>Rules in use</span><span>${(c=>c?(c.kind==="start"?"starting rules":"from "+fmtD(c.date)):esc(dc.model_version))(D.checkpoints.find(c=>c.id===dc.model_version))}</span>`:""}</div>
+    ${dc.available_inputs&&dc.available_inputs.length?`<details class="inp"><summary>What MINT could see (${dc.available_inputs.length} inputs)</summary><div class="kv">${dc.available_inputs.map(([k,v])=>`<span>${esc(k)}</span><span>${fmtD(v)}</span>`).join("")}</div><p class="sub" style="font-size:12px">Each input's latest publication date. None is later than the decision.</p></details>`:""}</div>`;
+  const G=GRADE[t.grade]||["–",""],ev=t.evidence||{},O=I.outcome||{},cp=t.next_checkpoint&&D.checkpoints.find(c=>c.id===t.next_checkpoint);
+  if(!t._tx)html+=`<div class="sec"><h4>Result</h4>${lockHTML("This trade is still open at the end of the replay.")}</div>`;
+  else if(t._tx>now)html+=`<div class="sec"><h4>Result, lesson and rule changes</h4>${lockHTML("Unlock on <b>"+fmtD(t.exit_date)+"</b>, when the trade closes. The replay hasn't reached it yet, so neither MINT nor you can know the outcome.")}</div>`;
+  else{const nd=Math.round((t._tx-t._te)/DAY);
+    html+=`<div class="sec"><h4>Actual result · ${nd} day${nd===1?"":"s"} later</h4><div class="kv"><span>Exit price</span><span>${px(t.exit_price)}</span>${O.ret_pct!=null?`<span>Price move</span><span class="${O.ret_pct>=0?"up":"down"}">${pct(O.ret_pct,2)}</span>`:""}
+      <span>Result after costs</span><span class="${t.net_pct>=0?"up":"down"}">${pct(t.net_pct,2)} of portfolio</span><span>Actual trading costs</span><span>${pct(-(O.cost_actual_pct??t.cost_pct),2)}</span>
+      ${O.counterfactual_best?`<span>With hindsight, best choice</span><span>${esc(O.counterfactual_best)}</span>`:""}</div>${O.note?`<p>${esc(O.note)}</p>`:""}
+      <p style="margin-top:12px"><span class="grade g-${t.grade}">${G[0]}</span></p><p>${G[1]}</p></div>
+     <div class="sec"><h4>What the model learned</h4><p>${esc(I.learned||"")}</p><p>${esc(ev.label||"Trades like this")}: <b>${ev.n||0}</b> so far, ${ev.won||0} won, average <b>${pct(ev.avg_net_pct||0,2)}</b>.</p></div>
+     <div class="sec"><h4>Did its rules change afterwards?</h4>${cp?(cp._t<=now?`<p><span class="${cp.adopted?"yes":"no"}" style="color:${cp.adopted?"var(--up)":"var(--soft)"}">${cp.adopted?"Yes, at the next checkpoint.":"No, the rules were kept."}</span></p>`+cpChangeHTML(cp):lockHTML("The next learning checkpoint is on <b>"+fmtD(cp.date)+"</b>. Until then the rules stay as they are. One trade is never enough to change them.")):"<p>No later checkpoint in this replay.</p>"}</div>`;}
+  openDrawer(t.id+" · "+(t.side==="long"?"Long ":"Short ")+D.meta.asset+" · "+(D._prim?D._prim.name:""),t.side==="long"?"Bought "+D.meta.asset:"Sold "+D.meta.asset+" short",html);}
+function openAbst(x){S.sel={k:"abst",o:x};openDrawer("Chose to wait · "+fmtD(x.date),"Stayed out of the market",
+  `<div class="sec"><h4>Why it waited</h4><p><b>${esc(x.reason||"")}</b></p><div class="kv">${x.p_up!=null?`<span>Chance of a rise</span><span>${Math.round(x.p_up*100)}%</span>`:""}${x.e_net_pct!=null?`<span>Expected profit after costs</span><span class="${x.e_net_pct>0?"up":"down"}">${pct(x.e_net_pct,2)}</span>`:""}${x.cost_pct!=null?`<span>Trading costs it would pay</span><span>${pct(-x.cost_pct,2)}</span>`:""}</div></div>
+   <div class="sec"><h4>Why this matters</h4><p>Not trading is a decision too. The hybrid abstains when the expected profit does not cover costs, even if the trend says buy. Whether that was wise is judged over many such days, never by one.</p></div>`);}
 function cpChangeHTML(cp){const D=S.D;if(!cp.before)return "<p>Starting rules.</p>";
   const ch=D.factors.map(f=>({f,b:cp.before[f.id],p:cp.proposed[f.id]})).filter(x=>Math.abs(x.p-x.b)>=.005);
   return `<p><b>${fmtD(cp.date)}: ${cp.adopted?"rules changed":"rules kept"}.</b> ${esc(cp.summary||"")}</p>`+(cp.adopted&&ch.length?`<table class="wt"><tr><th>Evidence</th><th>Before</th><th>After</th></tr>${ch.map(x=>`<tr><td>${esc(x.f.name)}</td><td>${x.b.toFixed(2)}</td><td>${x.p.toFixed(2)}</td></tr>`).join("")}</table>`:"");}
@@ -554,12 +642,12 @@ function panels(){
   const p=row[6];$("#hPos").innerHTML=`<span class="chip ${p>0?"long":p<0?"short":"flat"}">${p>0?"Long":p<0?"Short":"Out of market"}${p?" · "+Math.round(Math.abs(p)*100)+"%":""}</span>`;
   $("#hPosS").textContent="";
   setWeights(now);
-  if(S.sel){const o=S.sel.o,born=S.sel.k==="trade"?o._te:S.sel.k==="cp"?o._t:o._r;
+  if(S.sel){const o=S.sel.o,born=S.sel.k==="trade"?o._te:S.sel.k==="cp"||S.sel.k==="abst"?o._t:o._r;
     if(born>now)closeDrawer();
     else if(S.sel.k==="trade"){const st=tradeState(o,now);if(S._selst!==st){const sc2=$("#dBody").scrollTop;openTrade(o);$("#dBody").scrollTop=sc2;}}}
   const closed=D.trades.filter(t=>t._tx&&t._tx<=now),n=closed.length,won=closed.filter(t=>t.net_pct>0).length,avg=n?closed.reduce((a,t)=>a+t.net_pct,0)/n:0;
-  for(const j of [2,3,4])$("#ss"+j).textContent=pct((row[j]/cap-1)*100)+" · worst drop "+pct(maxDD(j,i));
-  $("#caution").innerHTML=`<span>ⓘ</span><span>${n} trade${n===1?"":"s"} closed${n?`, ${won} won (${Math.round(won/n*100)}%), average ${pct(avg,2)} each`:""}. ${n<30?"Too few trades to judge yet: early results are mostly luck.":"Judge learning by the gap between the gold and dark lines over many trades, not by any single trade."}</span>`;
+  if(D.models)cmpPanel();else for(const j of [2,3,4])$("#ss"+j).textContent=pct((row[j]/cap-1)*100)+" · worst drop "+pct(maxDD(j,i));
+  $("#caution").innerHTML=`<span>ⓘ</span><span>${D.models?esc(D._prim.name)+": ":""}${n} trade${n===1?"":"s"} closed${n?`, ${won} won (${Math.round(won/n*100)}%), average ${pct(avg,2)} each`:""}. ${n<30?"Too few trades to judge yet: early results are mostly luck.":(D.models?"Judge the hybrid by many trades: its gap to Quant-only shows what the economic intelligence adds, and its gap to the frozen copy shows what learning adds.":"Judge learning by the gap between the gold and dark lines over many trades, not by any single trade.")}</span>`;
   const cps=D.checkpoints.filter(c=>c._t<=now),ck=cps.length+"|"+S.a;
   if($("#cps").dataset.k!==ck){$("#cps").dataset.k=ck;$("#cps").innerHTML=cps.length?cps.slice(-8).reverse().map(c=>`<button class="cp ${c.adopted?"ok":""}" data-cp="${c.id}"><span class="d"></span>${fmtD(c.date).replace(/^\d+ /,"")} · ${c.kind==="start"?"start":c.adopted?"changed":"kept"}</button>`).join("")+(cps.length>8?`<span class="sub" style="align-self:center">+${cps.length-8} earlier</span>`:""):'<span class="empty">None yet.</span>';
     $("#cps").querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>openCp(D.checkpoints.find(c=>c.id===b.dataset.cp)));}
