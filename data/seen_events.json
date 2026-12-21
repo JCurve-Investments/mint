@@ -116875,7 +116875,7 @@
           "verdict": "flat"
         },
         "checks": {
-          "done": 1,
+          "done": 2,
           "right": 0,
           "wrong": 0,
           "total": 9
@@ -116911,6 +116911,12 @@
           "price": 3595.79,
           "move": -0.09,
           "time": "2026-12-21T19:38:47+00:00",
+          "verdict": "flat"
+        },
+        "h5": {
+          "price": 3600.04,
+          "move": 0.03,
+          "time": "2026-12-21T23:38:47+00:00",
           "verdict": "flat"
         }
       },
@@ -117319,6 +117325,455 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-21T22:16:37.740327+00:00"
       }
+    },
+    {
+      "id": "GOLD-20261221-11",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Gold Futures Settle Lower As Yields Rise",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Wall Street Journal",
+      "first_seen": "2026-12-21T23:50:53.951960+00:00",
+      "earliest_report": "2026-12-21T19:32:00+00:00",
+      "last_updated": "2026-12-21T23:50:53.951960+00:00",
+      "words": [
+        "futur",
+        "gold",
+        "lower",
+        "rise",
+        "settle",
+        "yield"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Wall Street Journal",
+          "kind": "news",
+          "site": "wsj.com",
+          "title": "Gold Futures Settle Lower As Yields Rise",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNSUQ5RHk3R0lvN0U2NXRwRzZiekRvV3BLNjB2RTJkc01NTW9FVHYxczBUcFA1b2NuWDlPQm1tVHY5RTFiNWhaZF9LSTlVMFItV2xiQTVpSWFaU01YUlFHNjQteGZOVDUzLVFaZXFPaFhUbWVLdWxDSTNnRTNVRElWRGNKNVZPdlI3aEplMDRsaW53V3JM?oc=5",
+          "published": "2026-12-21T19:32:00+00:00",
+          "found_at": "2026-12-21T23:50:53.951960+00:00",
+          "summary": "",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-21T23:50:53.951960+00:00",
+          "note": "new event, first report by Wall Street Journal"
+        },
+        {
+          "time": "2026-12-21T23:50:53.951960+00:00",
+          "note": "new -> confirmed: reliable source: Wall Street Journal - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-21T23:50:53.951960+00:00",
+          "note": "confirmed -> alerted: The report shows a new rise in yields, which historically hurts gold, so an alert is warranted."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-21",
+        "date_evidence": "Article published 2026-12-21 19:32 UTC",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Higher yields usually push gold lower",
+        "alert_title": "Yield Rise May Pressure Gold",
+        "alert_message": "U.S. yields rose, causing gold futures to settle lower; higher rates often pull gold down, so watch for possible price drop.",
+        "why_it_matters": [
+          "Higher yields raise the cost of holding gold",
+          "Gold historically falls when rates rise"
+        ],
+        "reason": "The report shows a new rise in yields, which historically hurts gold, so an alert is warranted.",
+        "time": "2026-12-21T23:50:53.951960+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nYield Rise May Pressure Gold\n\nU.S. yields rose, causing gold futures to settle lower; higher rates often pull gold down, so watch for possible price drop.\n\nMINT's prediction: Gold DOWN - When yields rose, gold fell about 0.3% in two past cases, but in three other cases it rose modestly (0.4\u20110.8%) or even 3.1% when extra factors like elections or Fed concerns were present.\n\nGold had already moved +0.0% since the first report.\nSources: Wall Street Journal\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 21 Dec 23:50 UTC",
+        "telegram_sent_at": "2026-12-21T23:50:53.951960+00:00"
+      },
+      "outcome": {
+        "start_price": 3598.55,
+        "start_time": "2026-12-21T20:00:00+00:00",
+        "moved_before_mint": 0.04,
+        "delay_hours": 4.3,
+        "h1": {
+          "price": 3594.21,
+          "move": -0.12,
+          "time": "2026-12-21T20:32:00+00:00",
+          "verdict": "right"
+        },
+        "now": {
+          "move": 0.04,
+          "time": "2026-12-21T22:59:40+00:00",
+          "hours": 3.5,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 1,
+          "right": 1,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 4 hours window (biggest move so far -0.0%)",
+        "impact": {
+          "peak": 0.04,
+          "peak_hours": 3.5,
+          "faded_hours": null,
+          "against": -0.12,
+          "against_hours": 1.5,
+          "until_hours": 3.5,
+          "text": "Small impact: Gold rose up to 0.0% (after 4 h). Still in the predicted direction after 4 h (+0.0%)."
+        },
+        "result": {
+          "start_price": 3600.04,
+          "start_time": "2026-12-21T23:50:53.951960+00:00",
+          "threshold": 0.6,
+          "window_hours": 4,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 4 hours window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "When yields rose, gold fell about 0.3% in two past cases, but in three other cases it rose modestly (0.4\u20110.8%) or even 3.1% when extra factors like elections or Fed concerns were present.",
+        "similar": [
+          {
+            "id": "GOLD-20261114-02",
+            "date": "2026-11-14",
+            "title": "Gold Futures Fall as Yields, Dollar Rise on U.S. CPI Data",
+            "d1": -0.32,
+            "d7": -7.48,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.87
+          },
+          {
+            "id": "GOLD-20261103-10",
+            "date": "2026-11-03",
+            "title": "Gold edges lower again as dollar, yields strengthen; US midterms in focus",
+            "d1": 3.13,
+            "d7": 2.1,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.68
+          },
+          {
+            "id": "GOLD-20261120-01",
+            "date": "2026-11-20",
+            "title": "Gold futures sink below $3,700 as 5% yields pull money out of bullion",
+            "d1": -0.3,
+            "d7": 1.8,
+            "peak_hours": 133.9,
+            "source": "MINT",
+            "score": 0.68
+          },
+          {
+            "id": "GOLD-20261216-05",
+            "date": "2026-12-16",
+            "title": "Gold dips to two-week low as dollar, yields rise; Fed hike concerns loom",
+            "d1": 0.85,
+            "d7": null,
+            "peak_hours": 40.2,
+            "source": "MINT",
+            "score": 0.58
+          },
+          {
+            "id": "GOLD-20261125-08",
+            "date": "2026-11-25",
+            "title": "Gold Futures Settle Off Day\u2019s Lows as Yields, U.S. Dollar Slip",
+            "d1": 0.4,
+            "d7": 3.08,
+            "peak_hours": 100.4,
+            "source": "MINT",
+            "score": 0.52
+          }
+        ],
+        "votes": {
+          "up": 2.3,
+          "down": 1.55
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-21T23:51:10.151636+00:00",
+          "low": -0.19,
+          "mid": -0.31,
+          "high": -0.43,
+          "window_hours": 4,
+          "probability": 0.56,
+          "agree": 2,
+          "similar": 5,
+          "basis": "2 of 5 similar past events moved this way (typical move 0.3%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.47,
+          "threshold": 0.6,
+          "floor": 0.6,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "volume": "quiet: 0.6x a normal day (moves are less reliable)",
+            "buy_sell": "24% of futures volume in rising hours (24 h); big speculators added 844 contracts of bets on a rise (week to 2026-12-16)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.43,
+            "volume": 0.5,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 2.3,
+            "down": 1.55
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold futures fell because bond yields went up, and higher yields make gold less attractive since it pays no interest.",
+        "what_past_events_show": "When yields rose, gold fell about 0.3% in two past cases, but in three other cases it rose modestly (0.4\u20110.8%) or even 3.1% when extra factors like elections or Fed concerns were present.",
+        "direction": "down",
+        "why": [
+          "Higher yields shift money from gold to interest\u2011bearing assets.",
+          "The headline shows no surprise \u2013 just a continuation of higher\u2011rate expectations."
+        ],
+        "watch_next": "If the Fed announces an unexpected rate cut or changes its guidance, the move could reverse or become larger.",
+        "confidence": "low",
+        "confidence_reason": "only 2 of 5 similar past events moved this way",
+        "time": "2026-12-21T23:50:53.951960+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-21T23:51:10.815814+00:00"
+      }
+    },
+    {
+      "id": "BTC-20261221-04",
+      "asset": "Bitcoin",
+      "factor": "B4",
+      "factor_name": "ETF flows",
+      "title": "Bitcoin On-Chain Losses Hit 15-Year High as Spot ETF Outflows Reach $8.4B",
+      "state": "context",
+      "state_reason": "ETF flows is a moderate factor - shown for context, never an alert (approved social media account: Whale Alert (Telegram) (from social media))",
+      "proof": "social",
+      "proof_reason": "approved social media account: Whale Alert (Telegram) (from social media)",
+      "first_seen": "2026-12-21T23:50:53.951960+00:00",
+      "earliest_report": "2026-12-21T23:49:03+00:00",
+      "last_updated": "2026-12-21T23:50:53.951960+00:00",
+      "words": [
+        "15-year",
+        "8.4b",
+        "bitcoin",
+        "etf",
+        "high",
+        "hit",
+        "loss",
+        "on-chain",
+        "outflows",
+        "reach",
+        "spot"
+      ],
+      "amounts": [
+        8400.0
+      ],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Whale Alert (Telegram)",
+          "kind": "social",
+          "site": "whale_alert_io",
+          "title": "Bitcoin On-Chain Losses Hit 15-Year High as Spot ETF Outflows Reach $8.4B",
+          "link": "https://t.me/whale_alert_io/106619",
+          "published": "2026-12-21T23:49:03+00:00",
+          "found_at": "2026-12-21T23:50:53.951960+00:00",
+          "summary": "Bitcoin On-Chain Losses Hit 15-Year High as Spot ETF Outflows Reach $8.4B",
+          "factor": "B4"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-21T23:50:53.951960+00:00",
+          "note": "new event, first report by Whale Alert (Telegram)"
+        },
+        {
+          "time": "2026-12-21T23:50:53.951960+00:00",
+          "note": "new -> context: ETF flows is a moderate factor - shown for context, never an alert (approved social media account: Whale Alert (Telegram) (from social media))"
+        }
+      ],
+      "decision": null,
+      "outcome": {
+        "start_price": 45055.14,
+        "start_time": "2026-12-21T23:00:30+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.0,
+        "now": {
+          "move": 0.0,
+          "time": "2026-12-21T23:00:30+00:00",
+          "hours": -0.8,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 22 hours window (biggest move so far -0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 45055.14,
+          "start_time": "2026-12-21T23:50:53.951960+00:00",
+          "threshold": 1.95,
+          "window_hours": 21.9,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 22 hours window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "In similar outflow events, price fell after a long streak (\u201111.5% and \u20112.9%), but single\u2011day outflows sometimes preceded a modest rise (+2.6% and +3.7%).",
+        "similar": [
+          {
+            "id": "BTC-20261202-04",
+            "date": "2026-12-02",
+            "title": "Spot bitcoin ETF outflow streak hits 10 days as price rebound fades",
+            "d1": -11.54,
+            "d7": -18.83,
+            "peak_hours": 73.2,
+            "source": "MINT",
+            "score": 0.83
+          },
+          {
+            "id": "BTC-20261218-08",
+            "date": "2026-12-18",
+            "title": "Bitcoin Falls 2% to $44,800 as Spot ETFs Log $89 Million in Outflows",
+            "d1": 2.59,
+            "d7": null,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.82
+          },
+          {
+            "id": "BTC-20261124-02",
+            "date": "2026-11-24",
+            "title": "Bitcoin drops as November spot ETF outflows increase to record $4.71 billion",
+            "d1": -2.92,
+            "d7": 1.41,
+            "peak_hours": 25.4,
+            "source": "MINT",
+            "score": 0.8
+          },
+          {
+            "id": "BTC-20261125-02",
+            "date": "2026-11-25",
+            "title": "Bitcoin holds up better than ether as stocks slide, ETF outflows hit sixth day",
+            "d1": 3.7,
+            "d7": 2.3,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.79
+          },
+          {
+            "id": "BTC-20261111-04",
+            "date": "2026-11-11",
+            "title": "Stablecoin Drain, ETF Outflows Leave Bitcoin 'Running on Empty'",
+            "d1": -3.9,
+            "d7": -16.17,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.77
+          }
+        ],
+        "votes": {
+          "up": 2.38,
+          "down": 3.9
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-21T23:51:07.137393+00:00",
+          "low": -2.34,
+          "mid": -3.9,
+          "high": -5.46,
+          "window_hours": 21.9,
+          "probability": 0.52,
+          "agree": 3,
+          "similar": 5,
+          "basis": "3 of 5 similar past events moved this way (typical move 3.9%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 4.08,
+          "threshold": 1.95,
+          "floor": 1.67,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 0
+          },
+          "lens_text": {
+            "volume": "quiet: 0.5x a normal day (moves are less reliable)",
+            "buy_sell": "buyers started 44% of trades (24 h); 73% of waiting orders near the price are buy orders"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "no signal: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.57,
+            "volume": 0.5,
+            "buy_sell": 0.5
+          },
+          "rule_votes": {
+            "up": 2.38,
+            "down": 3.9
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Bitcoin saw a huge outflow of $8.4\u202fbillion from spot ETFs, pushing on\u2011chain losses to a 15\u2011year high.",
+        "what_past_events_show": "In similar outflow events, price fell after a long streak (\u201111.5% and \u20112.9%), but single\u2011day outflows sometimes preceded a modest rise (+2.6% and +3.7%).",
+        "direction": "down",
+        "why": [
+          "Large ETF outflows usually signal selling pressure",
+          "Past big outflow streaks have led to noticeable price drops"
+        ],
+        "watch_next": "If the outflow continues for several days, the downward pressure will likely grow; a quick reversal of flows could limit the impact.",
+        "confidence": "medium",
+        "confidence_reason": "3 of 5 similar past events moved this way",
+        "time": "2026-12-21T23:50:53.951960+00:00"
+      },
+      "telegram": {
+        "first_sent_at": "2026-12-21T23:51:11.325915+00:00",
+        "sent_state": "context"
+      }
     }
   ],
   "counter": {
@@ -117409,27 +117864,27 @@
     "GOLD-20261219": 1,
     "BTC-20261219": 1,
     "BTC-20261220": 2,
-    "GOLD-20261221": 10,
-    "BTC-20261221": 3
+    "GOLD-20261221": 11,
+    "BTC-20261221": 4
   },
   "last_run": {
-    "run_time": "2026-12-21T23:45:55.143528+00:00",
+    "run_time": "2026-12-21T23:50:53.951960+00:00",
     "test_mode": false,
-    "stories": 51,
-    "off_topic": 23,
-    "repeats": 28,
-    "new_events": 0,
+    "stories": 42,
+    "off_topic": 19,
+    "repeats": 21,
+    "new_events": 2,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
-      "context": 0,
+      "confirmed": 1,
+      "context": 1,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -117448,7 +117903,8 @@
           "Alert: Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
           "Alert: Gold muted as markets await inflation data for Fed rate clues",
           "Alert: JUST IN: \ud83c\uddfa\ud83c\uddf8 85% chance the Fed hikes interest rates by 25 basis points again next month. @WatcherGuru",
-          "Alert: Gold will reach $4,500/oz, silver $54/oz by Q4 2027 as markets price in Fed easing \u2013 ING"
+          "Alert: Gold will reach $4,500/oz, silver $54/oz by Q4 2027 as markets price in Fed easing \u2013 ING",
+          "Being checked: Gold Futures Settle Lower As Yields Rise (reliable source: Wall Street Journal)"
         ]
       }
     }
@@ -117471,7 +117927,8 @@
         "Alert: Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
         "Alert: Gold muted as markets await inflation data for Fed rate clues",
         "Alert: JUST IN: \ud83c\uddfa\ud83c\uddf8 85% chance the Fed hikes interest rates by 25 basis points again next month. @WatcherGuru",
-        "Alert: Gold will reach $4,500/oz, silver $54/oz by Q4 2027 as markets price in Fed easing \u2013 ING"
+        "Alert: Gold will reach $4,500/oz, silver $54/oz by Q4 2027 as markets price in Fed easing \u2013 ING",
+        "Alert: Gold Futures Settle Lower As Yields Rise"
       ]
     }
   },
