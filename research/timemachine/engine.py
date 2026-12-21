@@ -420,7 +420,7 @@ if __name__ == "__main__":
         R = simulate(asset)
         rep = export(asset, R)
         with open(os.path.join(OUT, f"replay_{asset}.json"), "w") as f:
-            json.dump(rep, f, separators=(",", ":"))
+            json.dump(rep, f, separators=(",", ":"), default=lambda o: o.item() if hasattr(o, "item") else str(o))  # numpy scalars
         D = R["D"]
         i0 = R["start"]
         diff = R["res_l"]["net"][i0:] - R["res_f"]["net"][i0:]

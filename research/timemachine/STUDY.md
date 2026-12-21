@@ -57,46 +57,46 @@ Bandit average weights: {'Trend core (frozen)': 0.15, 'MA 50/200 long-flat': 0.2
 
 | Strategy | Total | Sharpe | Max DD | Exposure | Beta | Alpha %/yr [90% CI] |
 |---|---|---|---|---|---|---|
-| Buy and hold | +65% | 0.62 | -30% | 1.00 | 1.00 | +0.0 [-0.0, +0.0] |
-| Vol-targeted buy and hold | +41% | 0.57 | -23% | 0.76 | 0.71 | -0.5 [-2.5, +1.0] |
-| MA 50/200 long-flat | +74% | 0.74 | -20% | 0.74 | 0.79 | +2.9 [-1.7, +7.6] |
-| TSMOM 1m long-short, vol-targeted | -43% | -0.75 | -53% | 0.76 | 0.23 | -11.8 [-20.9, -4.1] |
-| TSMOM 1m long-flat, vol-targeted | -8% | -0.10 | -33% | 0.46 | 0.47 | -6.0 [-10.7, -1.8] |
-| TSMOM 3m long-short, vol-targeted | -11% | -0.11 | -38% | 0.76 | 0.35 | -5.1 [-12.8, +2.4] |
-| TSMOM 3m long-flat, vol-targeted | +14% | 0.28 | -27% | 0.51 | 0.53 | -2.6 [-6.8, +1.1] |
-| TSMOM 12m long-short, vol-targeted | +10% | 0.20 | -38% | 0.76 | 0.44 | -2.2 [-8.4, +3.6] |
-| TSMOM 12m long-flat, vol-targeted | +26% | 0.44 | -29% | 0.58 | 0.58 | -1.2 [-4.8, +2.0] |
-| TSMOM blend 1/3/12m, vol-targeted | -15% | -0.24 | -38% | 0.54 | 0.34 | -6.0 [-11.9, -0.4] |
-| Frozen twin (long-short) | +12% | 0.26 | -26% | 0.50 | 0.37 | -1.3 [-6.9, +4.0] |
-| Learning model (long-short) | +29% | 0.49 | -23% | 0.58 | 0.55 | -0.7 [-3.8, +2.2] |
-| Learning, drift factor removed | -0% | 0.03 | -15% | 0.23 | 0.13 | -1.2 [-5.3, +2.3] |
-| Frozen twin (long-flat) | +20% | 0.41 | -21% | 0.41 | 0.44 | -0.8 [-4.8, +3.0] |
-| Learning model (long-flat) | +29% | 0.50 | -23% | 0.58 | 0.55 | -0.7 [-4.0, +1.9] |
-| Learning long-flat, drift removed | +17% | 0.45 | -11% | 0.23 | 0.29 | +0.1 [-3.3, +3.2] |
-| RLS online learner (long-short) | +2% | 0.13 | -4% | 0.11 | 0.12 | -0.8 [-2.8, +1.4] |
-| RLS online learner (long-flat) | +2% | 0.10 | -4% | 0.09 | 0.13 | -1.0 [-2.5, +0.7] |
-| Bandit over sleeves | +27% | 0.48 | -21% | 0.51 | 0.53 | -0.8 [-3.9, +2.2] |
-| Equal-weight sleeves (no learning) | +39% | 0.59 | -20% | 0.60 | 0.61 | +0.1 [-3.0, +2.9] |
+| Buy and hold | +64% | 0.62 | -30% | 1.00 | 1.00 | +0.0 [-0.0, +0.0] |
+| Vol-targeted buy and hold | +40% | 0.56 | -23% | 0.76 | 0.71 | -0.5 [-2.4, +1.0] |
+| MA 50/200 long-flat | +74% | 0.75 | -20% | 0.73 | 0.79 | +3.0 [-1.4, +7.9] |
+| TSMOM 1m long-short, vol-targeted | -42% | -0.74 | -53% | 0.76 | 0.23 | -11.7 [-20.6, -3.9] |
+| TSMOM 1m long-flat, vol-targeted | -8% | -0.10 | -33% | 0.46 | 0.47 | -5.9 [-10.6, -1.8] |
+| TSMOM 3m long-short, vol-targeted | -5% | -0.01 | -37% | 0.76 | 0.35 | -3.7 [-11.0, +3.7] |
+| TSMOM 3m long-flat, vol-targeted | +18% | 0.33 | -26% | 0.50 | 0.53 | -2.0 [-6.0, +1.7] |
+| TSMOM 12m long-short, vol-targeted | +9% | 0.19 | -38% | 0.76 | 0.44 | -2.2 [-8.4, +3.6] |
+| TSMOM 12m long-flat, vol-targeted | +26% | 0.44 | -29% | 0.58 | 0.58 | -1.2 [-4.8, +2.1] |
+| TSMOM blend 1/3/12m, vol-targeted | -13% | -0.19 | -37% | 0.54 | 0.34 | -5.5 [-11.3, +0.1] |
+| Frozen twin (long-short) | +16% | 0.32 | -25% | 0.50 | 0.37 | -0.7 [-6.1, +4.5] |
+| Learning model (long-short) | +31% | 0.53 | -21% | 0.54 | 0.49 | +0.3 [-3.5, +4.0] |
+| Learning, drift factor removed | +0% | 0.03 | -12% | 0.22 | 0.13 | -1.1 [-5.3, +2.3] |
+| Frozen twin (long-flat) | +23% | 0.45 | -20% | 0.41 | 0.44 | -0.4 [-4.3, +3.4] |
+| Learning model (long-flat) | +32% | 0.56 | -20% | 0.51 | 0.51 | +0.2 [-3.5, +3.4] |
+| Learning long-flat, drift removed | +12% | 0.38 | -11% | 0.20 | 0.25 | -0.4 [-3.4, +2.3] |
+| RLS online learner (long-short) | +1% | 0.05 | -5% | 0.10 | 0.11 | -1.0 [-2.9, +1.2] |
+| RLS online learner (long-flat) | +1% | 0.07 | -4% | 0.09 | 0.12 | -1.1 [-2.6, +0.6] |
+| Bandit over sleeves | +27% | 0.49 | -21% | 0.51 | 0.53 | -0.7 [-3.8, +2.4] |
+| Equal-weight sleeves (no learning) | +40% | 0.60 | -19% | 0.60 | 0.61 | +0.3 [-3.0, +3.1] |
 
 **Learning vs no learning** (alpha of the difference, %/yr):
 
 | Comparison | Alpha [90% CI] | p | 2020 | 2021 | 2022 | 2023 | 2024 | 2025H1 |
 |---|---|---|---|---|---|---|---|---|
-| Learning − frozen (long-short) | +0.6 [-3.2, +4.3] | 0.78 | +0.0 | +0.0 | +1.4 | +8.2 | +3.6 | +1.0 |
-| Learning without drift − frozen | +0.1 [-5.2, +5.2] | 0.95 | +0.0 | +7.7 | +1.2 | +7.7 | -16.4 | -13.2 |
-| Learning − frozen (long-flat) | +0.2 [-2.1, +2.5] | 0.87 | +0.0 | -4.5 | +1.5 | +5.9 | +3.6 | +1.0 |
-| RLS − frozen (long-short) | +0.6 [-4.4, +6.0] | 0.80 | -3.4 | +12.1 | +0.9 | +6.7 | -15.8 | -12.0 |
-| Bandit − equal-weight sleeves | -0.9 [-1.6, -0.1] | 0.08 | -1.9 | +0.0 | -1.6 | -1.6 | -2.5 | -2.4 |
+| Learning − frozen (long-short) | +1.0 [-2.4, +4.1] | 0.63 | +0.0 | +1.5 | -0.0 | +7.4 | +3.6 | -0.1 |
+| Learning without drift − frozen | -0.5 [-6.0, +4.6] | 0.81 | +0.1 | +8.3 | +0.4 | +7.4 | -17.1 | -15.2 |
+| Learning − frozen (long-flat) | +0.7 [-1.0, +2.4] | 0.52 | +0.0 | -0.7 | -0.1 | +5.1 | +3.6 | -0.1 |
+| RLS − frozen (long-short) | -0.3 [-5.2, +5.1] | 0.95 | -5.3 | +10.6 | +1.4 | +5.9 | -16.8 | -12.0 |
+| Bandit − equal-weight sleeves | -1.0 [-1.7, -0.0] | 0.09 | -1.7 | -0.5 | -1.7 | -1.5 | -3.2 | -1.6 |
 
 **Factor admission** (pre-registered sign, +0.2 weight on the frozen trend core; Holm-adjusted p):
 
 | Factor | Sign | Alpha added [90% CI] | p | p Holm |
 |---|---|---|---|---|
-| calm | + | -1.2 [-3.1, +0.5] | 0.23 | 1.00 |
-| vix_calm | − | -1.6 [-3.8, +0.8] | 0.29 | 1.00 |
-| dollar_3m | − | -0.5 [-1.7, +0.8] | 0.57 | 1.00 |
-| real_yield_3m | − | -1.0 [-2.8, +0.9] | 0.40 | 1.00 |
-| cot_crowding | − | -1.5 [-4.1, +1.1] | 0.34 | 1.00 |
+| calm | + | -1.8 [-3.7, -0.1] | 0.08 | 0.37 |
+| vix_calm | − | -2.5 [-4.6, -0.2] | 0.07 | 0.37 |
+| dollar_3m | − | -0.7 [-2.0, +0.7] | 0.39 | 0.46 |
+| real_yield_3m | − | -1.6 [-3.4, +0.3] | 0.15 | 0.46 |
+| cot_crowding | − | -2.3 [-5.0, +0.3] | 0.15 | 0.46 |
 
-Bandit average weights: {'Trend core (frozen)': 0.18, 'MA 50/200 long-flat': 0.23, 'Vol-targeted hold': 0.21, 'TSMOM 12m long-flat': 0.19, 'Cash': 0.18}
+Bandit average weights: {'Trend core (frozen)': 0.19, 'MA 50/200 long-flat': 0.23, 'Vol-targeted hold': 0.21, 'TSMOM 12m long-flat': 0.19, 'Cash': 0.18}
 
