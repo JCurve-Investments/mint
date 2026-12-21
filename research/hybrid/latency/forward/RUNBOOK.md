@@ -3,7 +3,7 @@
 Repo JCurve-Investments/mint, branch `claude/project-thread-tjn2iv` only. Paper research, read-only on sources.
 Never touch main, live settings, portfolios or other branches. No paid services.
 
-## Collection window (every 3 hours)
+## Collection window (daily scheduled task 12:47 UTC, ~3 hours; this file shows the 5-pass form, the task runs 18 passes)
 ```
 git fetch origin claude/project-thread-tjn2iv && git checkout -B claude/project-thread-tjn2iv FETCH_HEAD
 cd research/hybrid/latency
