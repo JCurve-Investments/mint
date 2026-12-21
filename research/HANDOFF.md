@@ -257,3 +257,12 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
   MLL_btc (monthly refit, holdout/gap rows excluded). First decision 2026-12-22. Scheduled task trig_01JyCuLpCcfWHPpwGTLJbCkL
   (fresh session daily 05:13 UTC, after the reader's 03:17 run) appends log/decisions.csv on this branch; Mondays evaluate.
   Verdict at 52 weeks (2027-12-21). V2 Time Machine: merged to main by another session (6d00e9a01).
+
+## HANDOFF 29 (WS-B latency, branch claude/project-thread-tjn2iv, 21 Dec 2026)
+- LAT-1 (research/hybrid/latency, prereg b6646692f + A1): gold delay = once-a-day gold search until 17 Nov (fixed, 1,357 ->
+  71.5 min) plus a 7-day Google window and no fast gold feed. Direct feeds (Kitco digest incl. Reuters wire, Fed, Treasury,
+  WGC, ECB, mining.com) prototyped in collect.py. Value of speed on CPI/NFP/FOMC 2020-25 (Binance 1-min, PAXG for gold):
+  at 137 min only 20% of the first-4h excess variance is left (24 h: 67%); at ~10 min ~80%. L1/L2 4/4 pass; daily
+  done_frac component fails L3 (not for HYB-1). Forward: daily task trig_013PbhWqqNaAKgQpHMBjEoLr (12:47 UTC, 3 h) and BEA
+  capture trig_01Mit8GMJXcXaMM5HY9fLD56 (23 Dec 13:30 UTC). Proposed live changes (need AP): gold breaking search when:1d,
+  add direct gold feeds. No VM needed yet. Report: research/hybrid/latency/REPORT_LAT1.md.
