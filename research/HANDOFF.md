@@ -245,5 +245,8 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
   direction, volatility, magnitude and news-reader threads.
 - research/v3/unified/u3.py → out/u3.json: C (conventional base), U3 (passed components only), U3-ML (meta-label), Current
   MINT TM learner/frozen, all sim benchmarks, gates U1/U2/U3g, comparison-table metrics, trade diagnostics, costs ×2.
-- Historical results (RESULTS_INTERIM.md): direction DIR-1 failed → U3 = C. U3-ML fails U1 (BTC +2.7%/yr CI [−5.4, +10.6];
-  gold −2.3%/yr). Learning vs frozen fails. No holdout candidate yet. Volatility/magnitude results pending.
+- Components: DIR-1 fail (0/10); MAG-1 fail (BTC h1 only passes); V3-VOL fail, nominated BTC range-HAR (V2-P1 pass) used
+  for U3 BTC sizing, gold EWMA; reader R2 forward-only (shadow feed from 21 Dec). Inputs copied to research/v3/unified/inputs.
+- FINAL (research/v3/REPORT_PHASE3.md): U1 fails everywhere (U3 BTC −0.6%/yr; U3-ML BTC +2.7% [−5.4, +10.6], Holm 0.80;
+  gold U3 = C, U3-ML −2.3%). Learning vs frozen fails. Improved MINT beats current MINT (BTC +571% vs +243%) only through the
+  conventional trend rule. No holdout candidate; holdout not used. Proposed forward shadows: reader-filtered momentum, U3-ML BTC.

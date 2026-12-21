@@ -99,8 +99,31 @@ def read_forecasts(path, model, D):
     return cols
 
 
+def range_har_panel(D, frozen=False):
+    """V2-P1 range-based HAR (= V3-VOL B2_range_har) on the panel clock. frozen: OLS fitted once on outcomes known by
+    2019-12-31, never refitted."""
+    a = D.asset
+    if not frozen:
+        hmap, sess = phase2.v2_session_variance(a, ["V2"])
+        return phase2.panel_vol(D, a, hmap, sess)
+    days, r, pk = phase2.V.prices(a)
+    y = np.abs(r)
+    X = phase2.V.har_design(pk)
+    Z = np.c_[np.ones(len(y)), X]
+    cut = sim.DEV[0]
+    tr = [s for s in range(len(y) - 1) if days[s + 1] < cut and np.isfinite(Z[s]).all() and np.isfinite(y[s + 1])]
+    b = np.linalg.lstsq(Z[tr], y[np.array(tr) + 1], rcond=None)[0]
+    f = np.full(len(y), np.nan)
+    ok = np.isfinite(Z).all(1)
+    f[1:][ok[:-1]] = (Z[:-1][ok[:-1]] @ b)
+    hmap = {d: max(v, 1e-4) ** 2 * math.pi / 2 for d, v in zip(days, f) if np.isfinite(v)}
+    return phase2.panel_vol(D, a, hmap, days)
+
+
 def component(comp, asset, track, D, frozen=False):
     c = (comp.get(asset) or {}).get(track)
+    if c and c.get("internal") == "range_har":
+        return {"vol_1d": range_har_panel(D, frozen)}, c
     if not c or not c.get("file"):
         return None, c
     model = c["model"] + ("_frozen" if frozen else "")

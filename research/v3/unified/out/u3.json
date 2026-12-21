@@ -17,6 +17,12 @@
     "h": 5,
     "file": "research/v3/unified/inputs/magnitude_btc.csv",
     "source": "branch claude/project-thread-gfxqcj b00646538, prereg research/v3/magnitude/MAGNITUDE_PREREG.md (MAG-1 37e5da50c, MAG-1b 410cbd107): FAIL under its rule (needs h1 and h5); nominated B_ewma. M1 passes h1 only (+1.2% pinball, Holm 0.004); h5 Holm 1.0. Scored, not traded."
+   },
+   "volatility": {
+    "pass": true,
+    "model": "B2_range_har",
+    "internal": "range_har",
+    "source": "V3-VOL (branch claude/project-thread-oy4oqu, prereg research/v3vol/PREREG.md 7bbddc07b + 8ee28ca3e): no new model passes (FAIL both). Nominated by its pre-registered rule: BTC B2_range_har = V2-P1 range-HAR, which passed its own gate (V2-P1 Holm 0.008). Treated as passed under V3-U section 2 (a nominated model that passed its pre-registered gate). Forecasts recomputed here with the identical V2-P1 code (V3-VOL CSVs not pushed yet)."
    }
   },
   "gold": {
@@ -34,6 +40,11 @@
     "h": 5,
     "file": "research/v3/unified/inputs/magnitude_gold.csv",
     "source": "branch claude/project-thread-gfxqcj b00646538, prereg research/v3/magnitude/MAGNITUDE_PREREG.md (MAG-1 37e5da50c, MAG-1b 410cbd107): FAIL under its rule (needs h1 and h5); nominated B_ewma. Gold M1 h1 +0.4% / h5 +0.9%, Holm 0.71. Scored, not traded."
+   },
+   "volatility": {
+    "pass": false,
+    "model": "B0_ewma20",
+    "source": "V3-VOL (branch claude/project-thread-oy4oqu, prereg research/v3vol/PREREG.md 7bbddc07b + 8ee28ca3e): no new model passes (FAIL both). Nominated by its pre-registered rule: gold B0_ewma20 = current MINT; nothing to add."
    }
   },
   "news_reader": {
@@ -58,8 +69,10 @@
     "switches": 16,
     "note": "Funding = Binance 8h proxy (third-party mirror). Basis P&L from Kraken perp vs index closes. Exchange/counterparty risk not modelled."
    },
-   "components_used": {},
-   "u3_equals_C": true,
+   "components_used": {
+    "volatility": "B2_range_har"
+   },
+   "u3_equals_C": false,
    "metrics": {
     "C": {
      "label": "C: conventional base (EWMA sizing)",
@@ -76,9 +89,9 @@
      "turnover_yr": 21.6,
      "sortino": 2.16,
      "deflated_sharpe": {
-      "dsr": 0.8512,
+      "dsr": 0.8611,
       "sr_ann": 1.333,
-      "sr0_ann": 0.898,
+      "sr0_ann": 0.88,
       "n_trials": 600
      }
     },
@@ -86,20 +99,20 @@
      "label": "U3: unified (passed components)",
      "start": "2020-01-01",
      "end": "2025-06-29",
-     "total_pct": 573.4,
-     "cagr_pct": 41.5,
-     "vol_pct": 29.2,
-     "sharpe": 1.33,
-     "maxdd_pct": -37.4,
-     "cost_pct_yr": 2.98,
-     "funding_pct_yr": 4.12,
-     "exposure": 0.4,
-     "turnover_yr": 21.6,
-     "sortino": 2.16,
+     "total_pct": 571.4,
+     "cagr_pct": 41.4,
+     "vol_pct": 30.7,
+     "sharpe": 1.28,
+     "maxdd_pct": -42.4,
+     "cost_pct_yr": 3.96,
+     "funding_pct_yr": 4.31,
+     "exposure": 0.43,
+     "turnover_yr": 28.5,
+     "sortino": 2.07,
      "deflated_sharpe": {
-      "dsr": 0.8512,
-      "sr_ann": 1.333,
-      "sr0_ann": 0.898,
+      "dsr": 0.8319,
+      "sr_ann": 1.281,
+      "sr0_ann": 0.88,
       "n_trials": 600
      }
     },
@@ -107,16 +120,16 @@
      "label": "U3 frozen components",
      "start": "2020-01-01",
      "end": "2025-06-29",
-     "total_pct": 573.4,
-     "cagr_pct": 41.5,
-     "vol_pct": 29.2,
-     "sharpe": 1.33,
-     "maxdd_pct": -37.4,
-     "cost_pct_yr": 2.98,
-     "funding_pct_yr": 4.12,
-     "exposure": 0.4,
-     "turnover_yr": 21.6,
-     "sortino": 2.16
+     "total_pct": 554.3,
+     "cagr_pct": 40.7,
+     "vol_pct": 30.5,
+     "sharpe": 1.27,
+     "maxdd_pct": -43.4,
+     "cost_pct_yr": 4.03,
+     "funding_pct_yr": 4.26,
+     "exposure": 0.42,
+     "turnover_yr": 29.1,
+     "sortino": 2.05
     },
     "U3ML": {
      "label": "U3-ML: meta-label on base (learning)",
@@ -133,9 +146,9 @@
      "turnover_yr": 21.5,
      "sortino": 2.36,
      "deflated_sharpe": {
-      "dsr": 0.9001,
+      "dsr": 0.9076,
       "sr_ann": 1.429,
-      "sr0_ann": 0.898,
+      "sr0_ann": 0.88,
       "n_trials": 600
      }
     },
@@ -169,9 +182,9 @@
      "turnover_yr": 5.3,
      "sortino": 1.29,
      "deflated_sharpe": {
-      "dsr": 0.4638,
+      "dsr": 0.4807,
       "sr_ann": 0.859,
-      "sr0_ann": 0.898,
+      "sr0_ann": 0.88,
       "n_trials": 600
      }
     },
@@ -359,14 +372,14 @@
      "label": "Exposure-matched hold (U3)",
      "start": "2020-01-01",
      "end": "2025-06-29",
-     "total_pct": 223.2,
-     "cagr_pct": 23.8,
-     "vol_pct": 25.3,
+     "total_pct": 244.2,
+     "cagr_pct": 25.2,
+     "vol_pct": 26.9,
      "sharpe": 0.97,
-     "maxdd_pct": -42.6,
+     "maxdd_pct": -44.7,
      "cost_pct_yr": 0.0,
-     "funding_pct_yr": 3.41,
-     "exposure": 0.4,
+     "funding_pct_yr": 3.63,
+     "exposure": 0.43,
      "turnover_yr": 0.0
     },
     "X_U3ML": {
@@ -386,7 +399,16 @@
    },
    "gates": {
     "U1": {
-     "U3": null,
+     "U3": {
+      "alpha_pct": -0.63,
+      "ci90": [
+       -5.0,
+       4.64
+      ],
+      "p_one_sided": 0.608,
+      "p_holm": 1.0,
+      "pass": false
+     },
      "U3ML": {
       "alpha_pct": 2.67,
       "ci90": [
@@ -394,16 +416,16 @@
        10.59
       ],
       "p_one_sided": 0.2665,
-      "p_holm": 0.533,
+      "p_holm": 0.7995000000000001,
       "pass": false
      }
     },
     "U2": {
      "U3": {
-      "sharpe": 1.33,
+      "sharpe": 1.28,
       "sharpe_C": 1.33,
       "sharpe_exp_hold": 0.97,
-      "maxdd": -37.4,
+      "maxdd": -42.4,
       "maxdd_C": -37.4,
       "pass": false
      },
@@ -417,7 +439,15 @@
      }
     },
     "U3g": {
-     "U3": null,
+     "U3": {
+      "alpha_pct": 0.36,
+      "ci90": [
+       -0.47,
+       1.26
+      ],
+      "p_one_sided": 0.2485,
+      "pass": false
+     },
      "U3ML": {
       "alpha_pct": 1.45,
       "ci90": [
@@ -747,6 +777,20 @@
        ],
        "p_one_sided": 0.0185
       }
+     },
+     "component": {
+      "model": "B2_range_har",
+      "n": 2007,
+      "qlike": -5.930410941925901,
+      "gain_vs_current": 0.046371225589213694,
+      "diff": {
+       "mean": 0.04637122558921391,
+       "ci90": [
+        0.010131994398012979,
+        0.08185441063192182
+       ],
+       "p_one_sided": 0.02
+      }
      }
     }
    },
@@ -771,23 +815,23 @@
      "worst_episode_pct": -19.28
     },
     "U3": {
-     "gross_pct_yr": 46.03,
-     "cost_pct_yr": 2.98,
-     "funding_pct_yr": 4.12,
-     "net_pct_yr": 38.93,
-     "cost_share_of_gross_pct": 6.5,
-     "delay1_value_pct_yr": -0.91,
-     "delay2_value_pct_yr": 2.45,
-     "sizing_value_pct_yr": 16.15,
-     "exit_value_vs_fixed21_pct_yr": 23.81,
+     "gross_pct_yr": 47.59,
+     "cost_pct_yr": 3.96,
+     "funding_pct_yr": 4.31,
+     "net_pct_yr": 39.32,
+     "cost_share_of_gross_pct": 8.3,
+     "delay1_value_pct_yr": 0.4,
+     "delay2_value_pct_yr": 4.41,
+     "sizing_value_pct_yr": 15.07,
+     "exit_value_vs_fixed21_pct_yr": 21.88,
      "missed_big_up_days": 160,
      "flat_days": 853,
-     "oracle_capture_pct": 44.4,
+     "oracle_capture_pct": 45.9,
      "episodes": 80,
      "win_rate_pct": 43.8,
-     "avg_win_pct": 10.4,
-     "avg_loss_pct": -3.33,
-     "worst_episode_pct": -19.28
+     "avg_win_pct": 10.63,
+     "avg_loss_pct": -3.46,
+     "worst_episode_pct": -15.38
     },
     "U3ML": {
      "gross_pct_yr": 46.38,
@@ -857,12 +901,12 @@
      "2025": -3.9
     },
     "U3": {
-     "2020": 169.1,
-     "2021": 42.7,
-     "2022": -32.3,
-     "2023": 119.7,
-     "2024": 22.7,
-     "2025": -3.9
+     "2020": 194.7,
+     "2021": 44.3,
+     "2022": -37.4,
+     "2023": 106.6,
+     "2024": 22.2,
+     "2025": -0.2
     },
     "U3ML": {
      "2020": 144.5,
@@ -988,9 +1032,9 @@
      "turnover_yr": 21.6,
      "sortino": 1.98,
      "deflated_sharpe": {
-      "dsr": 0.8242,
+      "dsr": 0.8385,
       "sr_ann": 1.231,
-      "sr0_ann": 0.841,
+      "sr0_ann": 0.817,
       "n_trials": 600
      }
     },
@@ -998,20 +1042,20 @@
      "label": "U3: unified (passed components)",
      "start": "2020-01-01",
      "end": "2025-06-29",
-     "total_pct": 471.7,
-     "cagr_pct": 37.3,
-     "vol_pct": 29.2,
-     "sharpe": 1.23,
-     "maxdd_pct": -40.2,
-     "cost_pct_yr": 5.96,
-     "funding_pct_yr": 4.12,
-     "exposure": 0.4,
-     "turnover_yr": 21.6,
-     "sortino": 1.98,
+     "total_pct": 440.1,
+     "cagr_pct": 35.9,
+     "vol_pct": 30.7,
+     "sharpe": 1.15,
+     "maxdd_pct": -45.1,
+     "cost_pct_yr": 7.92,
+     "funding_pct_yr": 4.31,
+     "exposure": 0.43,
+     "turnover_yr": 28.5,
+     "sortino": 1.85,
      "deflated_sharpe": {
-      "dsr": 0.8242,
-      "sr_ann": 1.231,
-      "sr0_ann": 0.841,
+      "dsr": 0.7883,
+      "sr_ann": 1.152,
+      "sr0_ann": 0.817,
       "n_trials": 600
      }
     },
@@ -1030,9 +1074,9 @@
      "turnover_yr": 21.5,
      "sortino": 2.11,
      "deflated_sharpe": {
-      "dsr": 0.8592,
+      "dsr": 0.8716,
       "sr_ann": 1.288,
-      "sr0_ann": 0.841,
+      "sr0_ann": 0.817,
       "n_trials": 600
      }
     },
@@ -1051,15 +1095,22 @@
      "turnover_yr": 5.3,
      "sortino": 1.26,
      "deflated_sharpe": {
-      "dsr": 0.495,
+      "dsr": 0.5173,
       "sr_ann": 0.836,
-      "sr0_ann": 0.841,
+      "sr0_ann": 0.817,
       "n_trials": 600
      }
     }
    },
    "cost_x2_U1": {
-    "U3": null,
+    "U3": {
+     "alpha_pct": -1.61,
+     "ci90": [
+      -6.02,
+      3.7
+     ],
+     "p_one_sided": 0.7185
+    },
     "U3ML": {
      "alpha_pct": 1.76,
      "ci90": [
@@ -1408,7 +1459,7 @@
        2.3
       ],
       "p_one_sided": 0.775,
-      "p_holm": 0.775,
+      "p_holm": 1.0,
       "pass": false
      }
     },

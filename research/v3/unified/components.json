@@ -15,6 +15,12 @@
    "h": 5,
    "file": "research/v3/unified/inputs/magnitude_btc.csv",
    "source": "branch claude/project-thread-gfxqcj b00646538, prereg research/v3/magnitude/MAGNITUDE_PREREG.md (MAG-1 37e5da50c, MAG-1b 410cbd107): FAIL under its rule (needs h1 and h5); nominated B_ewma. M1 passes h1 only (+1.2% pinball, Holm 0.004); h5 Holm 1.0. Scored, not traded."
+  },
+  "volatility": {
+   "pass": true,
+   "model": "B2_range_har",
+   "internal": "range_har",
+   "source": "V3-VOL (branch claude/project-thread-oy4oqu, prereg research/v3vol/PREREG.md 7bbddc07b + 8ee28ca3e): no new model passes (FAIL both). Nominated by its pre-registered rule: BTC B2_range_har = V2-P1 range-HAR, which passed its own gate (V2-P1 Holm 0.008). Treated as passed under V3-U section 2 (a nominated model that passed its pre-registered gate). Forecasts recomputed here with the identical V2-P1 code (V3-VOL CSVs not pushed yet)."
   }
  },
  "gold": {
@@ -32,6 +38,11 @@
    "h": 5,
    "file": "research/v3/unified/inputs/magnitude_gold.csv",
    "source": "branch claude/project-thread-gfxqcj b00646538, prereg research/v3/magnitude/MAGNITUDE_PREREG.md (MAG-1 37e5da50c, MAG-1b 410cbd107): FAIL under its rule (needs h1 and h5); nominated B_ewma. Gold M1 h1 +0.4% / h5 +0.9%, Holm 0.71. Scored, not traded."
+  },
+  "volatility": {
+   "pass": false,
+   "model": "B0_ewma20",
+   "source": "V3-VOL (branch claude/project-thread-oy4oqu, prereg research/v3vol/PREREG.md 7bbddc07b + 8ee28ca3e): no new model passes (FAIL both). Nominated by its pre-registered rule: gold B0_ewma20 = current MINT; nothing to add."
   }
  },
  "news_reader": {
