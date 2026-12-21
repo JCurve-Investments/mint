@@ -15,11 +15,14 @@ YEARS = [(f"{y}0101000000", f"{y}1231235959" if y < 2025 else "20250630235959") 
 def call(q, mode, a, b):
     url = "https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode(
         {"query": q + " sourcelang:english", "mode": mode, "format": "json", "startdatetime": a, "enddatetime": b})
-    for k in range(6):
-        time.sleep(30 if k == 0 else 600)
+    wait = 30
+    for k in range(8):
+        time.sleep(wait)
         r = subprocess.run(["curl", "-s", "-m", "120", url], capture_output=True, text=True)
         t = r.stdout.strip()
         print(time.strftime("%H:%M:%S"), k, q[:30], a[:4], "ok" if t.startswith("{") else t[:60], flush=True)
+        # soft limit ("one every 5 seconds", shared egress) -> short backoff; empty/reset -> long backoff
+        wait = 90 if "limit requests" in t else 180
         if t.startswith("{"):
             try:
                 d = json.loads(t); tl = d.get("timeline") or []
@@ -38,7 +41,8 @@ def main():
             continue
         q, fb = Q[key]
         rows = []
-        whole = call(q, mode, "20170101000000", "20250630235959")
+        # theme queries time out over the whole span: go year by year for them (same data, same query)
+        whole = None if q.startswith("theme:") else call(q, mode, "20170101000000", "20250630235959")
         if isinstance(whole, list) and whole:
             rows = [(r["date"][:8], r["value"]) for r in whole]
         else:

@@ -519,7 +519,7 @@ def main():
     print(json.dumps({k: (v.get("gain"), v.get("p"), v.get("p_holm_worst_case"), v.get("pass")) for k, v in res.items()}, indent=0))
 
 
-EXPORT_MODELS = ["B0_ewma20", "B1_har_abs", "B2_range_har", "B3_garch", "C1", "C1_frozen", "C7", "C7_frozen",
+EXPORT_MODELS = ["B0_ewma20", "B1_har_abs", "B2_range_har", "B2_range_har_frozen", "B3_garch", "C1", "C1_frozen", "C7", "C7_frozen",
                  "C7+N", "C7+N_frozen"]
 
 
@@ -529,7 +529,7 @@ def export():
     import sim
     dest = os.path.join(ROOT, "research", "v3", "vol", "out")
     os.makedirs(dest, exist_ok=True)
-    nominated = json.load(open(os.path.join(OUT, "results.json"))).get("nominated") or {}
+    _r = json.load(open(os.path.join(OUT, "results.json"))); nominated = _r.get("nominated") or _r.get("nominated_if_pending_fail") or {}
     for a in ("btc", "gold"):
         A = Asset(a).build_terms()
         days = np.array(A.days)
@@ -540,6 +540,7 @@ def export():
             f[("B0_ewma20", h)] = ewma(r)
             X1 = har_level(np.abs(r)); f[("B1_har_abs", h)] = walk_level(X1, np.abs(r), r2, okp & np.isfinite(X1).all(1), h=h)
             X2 = har_level(np.sqrt(A.pk_raw)); f[("B2_range_har", h)] = walk_level(X2, np.abs(r), r2, okp & np.isfinite(X2).all(1), h=h)
+            f[("B2_range_har_frozen", h)] = walk_level(X2, np.abs(r), r2, okp & np.isfinite(X2).all(1), h=h, freeze_at=fz)
             f[("B3_garch", h)] = garch_walk(r, fz - 400, False, hs=(h,))[h]
             for k in ("C1", "C7", "C7+N"):
                 if k == "C7+N" and A.terms.get("N") is None:
