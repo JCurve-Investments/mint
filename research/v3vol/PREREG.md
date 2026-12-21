@@ -127,3 +127,10 @@ gold 2009-07-01..2012-12-31 (GVZ starts 2008-06), BTC 2018-06-01..2019-12-31 (5-
 | S4 | Equal-weight average of the B2 and C3 (C1 + log GVZ) variance forecasts vs B2 | gold |
 Same loss, bootstrap and gate as section 3; **Holm across these 4 only** (a separate, exploratory family). A stage-2 pass
 is a lead that needs forward confirmation; it does not change the stage-1 nomination rule (section 6).
+
+## Addendum C (21 Dec 2026, ~09:55 UTC, before any news-test outcome)
+GDELT's theme queries (theme:ARMEDCONFLICT, theme:ECON_CENTRALBANK, theme:ECON_INFLATION) time out: about 10 minutes
+per calendar year with rate-limit retries, i.e. several hours. The gold theme attention terms therefore use the
+**fallback keyword queries already pre-specified in Stage 6** (`research/intel/stage6/gdelt_fetch.py`):
+`(war OR invasion OR airstrike OR missile)`, `"central bank"`, `inflation`. Everything else in the N group is unchanged.
+No news test had been run when this was written.

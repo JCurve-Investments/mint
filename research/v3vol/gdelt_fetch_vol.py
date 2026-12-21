@@ -40,6 +40,8 @@ def main():
         if os.path.exists(fn):
             continue
         q, fb = Q[key]
+        if q.startswith("theme:") and fb:
+            q = fb  # PREREG addendum C: theme queries time out; use the pre-specified keyword fallback
         rows = []
         # theme queries time out over the whole span: go year by year for them (same data, same query)
         whole = None if q.startswith("theme:") else call(q, mode, "20170101000000", "20250630235959")
