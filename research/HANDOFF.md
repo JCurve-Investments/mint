@@ -192,3 +192,11 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - CONFIRMED BUG: pit.py dates y_gold_fut*/y_dxy* one day early in US DST (Sundays present, Fridays missing). Fixed only inside
   stage6 (dst_fix). research/gold + Time Machine gold uncorrected. Fix needs user approval (changes published TM gold results).
 - Awaiting user decision on Phase 0/1 and allowlist (Deribit, Binance funding, ALFRED, GPR, WGC).
+
+## 30. First-principles breakthrough BRK-1 (21 Dec 2026) — branch claude/project-thread-c02dwl, research only
+- Prereg research/breakthrough/PREREG_BRK1.md (7488a7997, before data). Report REPORT_BRK1.md.
+- Track S calendar/forced-flow (Binance 1h BTC 2017-09.., PAXG 2020-09.., GC=F 2000-2019): 0/6, Holm 1.00. BTC turn-of-month
+  flipped sign after 2021; gold session/ToM none; weekend none. Lead only: BTC TSMOM rebalanced 17:00 UTC vs 00:00 +4.8%/yr p 0.23.
+- Track P power: 1-year forward cannot detect < ~25%/yr for BTC overlays (FWD-HYB, SH-2 undecidable in 1 yr); one-book (1.2-4.6 yrs)
+  and carry K1 (2.5-10 yrs) are decidable. Vol learnable in 4-17 months; alpha needs 15-310 years. => learn risk, freeze alpha;
+  judge components by forecast scores + anytime-valid monitors. Proposals P-A..P-D need AP approval. Holdout untouched.
