@@ -213,3 +213,8 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - Phase 2 (research/v2/p2/out/phase2.json): V2 fails G1 for both assets; BTC G3 passes via momentum base rule; G4 fails. Replays exported; branch claude/timemachine-v2 (from main) shows them at ?model=v2 only. Needs "Merge claude/timemachine-v2" if wanted.
 - Consolidated report: research/v2/report/REPORT_2026-12-21.md. Reader thread: claude/project-thread-gk1a1j (gate narrowly failed). Causal pilot: claude/project-thread-kbd9og (not confirmed).
 - Pending: Stage 6 H6/H7 + V6 when GDELT unblocks (data thread retries).
+
+## 29. Hybrid Time Machine viewer, workstream E (21 Dec 2026, thread "Build Time Machine model comparison")
+- Branch `claude/timemachine-hybrid` (from main, not merged): `?model=hybrid` view comparing Original MINT, Quant-only, Hybrid, Hybrid frozen, buy-and-hold (toggle lines, live stats to the replay date, return by market type) and a hybrid trade inspector (economic situation, expectations and scenarios, quant signals, component contributions to direction and size, inputs available, result, lesson, rule change; each unlocks only at its date). "Chose to wait" markers for abstentions.
+- Format: schema 2 in docs/timemachine/SCHEMA.md; validator research/timemachine/check_replay.py. Mock data from research/timemachine/make_hybrid_mock.py (labelled sample; genuine prices/Original MINT/buy-and-hold, placeholder hybrid). Default and ?model=v2 views unchanged.
+- Day 3: the lead's exporter writes schema-2 replays and points manifest.json "hybrid" at them; no viewer change needed. Merge only on AP's "Merge claude/timemachine-hybrid".
