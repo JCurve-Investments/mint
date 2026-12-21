@@ -101276,7 +101276,7 @@
           "verdict": "flat"
         },
         "checks": {
-          "done": 7,
+          "done": 8,
           "right": 2,
           "wrong": 2,
           "total": 9
@@ -101349,6 +101349,12 @@
           "price": 3633.7,
           "move": -0.24,
           "time": "2026-12-20T00:40:20+00:00",
+          "verdict": "flat"
+        },
+        "d5": {
+          "price": 3615.61,
+          "move": -0.74,
+          "time": "2026-12-21T12:40:20+00:00",
           "verdict": "flat"
         }
       },
@@ -115109,6 +115115,240 @@
         "first_sent_at": "2026-12-21T12:11:35.017434+00:00",
         "sent_state": "rejected"
       }
+    },
+    {
+      "id": "BTC-20261221-01",
+      "asset": "Bitcoin",
+      "factor": "B2",
+      "factor_name": "Exchange collapses and hacks",
+      "title": "Kaspersky reports iPhone exploit campaign stealing crypto wallet data and compromising Instagram and Telegram accounts",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "social",
+      "proof_reason": "approved social media account: Whale Alert (Telegram) (from social media)",
+      "first_seen": "2026-12-21T12:51:10.478351+00:00",
+      "earliest_report": "2026-12-21T12:48:08+00:00",
+      "last_updated": "2026-12-21T12:51:10.478351+00:00",
+      "words": [
+        "account",
+        "campaign",
+        "compromis",
+        "crypto",
+        "data",
+        "hack",
+        "instagram",
+        "iphone",
+        "kaspersky",
+        "report",
+        "steal",
+        "telegram",
+        "wallet"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Whale Alert (Telegram)",
+          "kind": "social",
+          "site": "whale_alert_io",
+          "title": "Kaspersky reports iPhone exploit campaign stealing crypto wallet data and compromising Instagram and Telegram accounts",
+          "link": "https://t.me/whale_alert_io/106609",
+          "published": "2026-12-21T12:48:08+00:00",
+          "found_at": "2026-12-21T12:51:10.478351+00:00",
+          "summary": "Kaspersky reports iPhone exploit campaign stealing crypto wallet data and compromising Instagram and Telegram accounts",
+          "factor": "B2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-21T12:51:10.478351+00:00",
+          "note": "new event, first report by Whale Alert (Telegram)"
+        },
+        {
+          "time": "2026-12-21T12:51:10.478351+00:00",
+          "note": "new -> confirmed: approved social media account: Whale Alert (Telegram) (from social media) - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-21T12:51:10.478351+00:00",
+          "note": "confirmed -> alerted: The report describes a fresh security exploit that could affect many Bitcoin users, fitting the hack factor that usually leads to price drops."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-21",
+        "date_evidence": "Report published on 2026-12-21 12:48 UTC",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Hacks have historically pushed Bitcoin price lower",
+        "alert_title": "iPhone exploit threatens crypto wallets",
+        "alert_message": "Kaspersky reports a new iPhone exploit stealing crypto wallet data and compromising Instagram and Telegram accounts, raising security concerns for Bitcoin holders.",
+        "why_it_matters": [
+          "Security breach could scare investors",
+          "Potential loss of private keys may reduce demand"
+        ],
+        "reason": "The report describes a fresh security exploit that could affect many Bitcoin users, fitting the hack factor that usually leads to price drops.",
+        "time": "2026-12-21T12:51:10.478351+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Bitcoin\niPhone exploit threatens crypto wallets\n\nKaspersky reports a new iPhone exploit stealing crypto wallet data and compromising Instagram and Telegram accounts, raising security concerns for Bitcoin holders.\n\nMINT's prediction: Bitcoin DOWN - Similar security breaches have produced mixed results: three past events saw Bitcoin rise 1.4%\u20112.2% the next day, while two hacks led to drops of 2.2%\u20113.0%.\n\nBitcoin had already moved +0.0% since the first report.\nSources: Whale Alert (Telegram)\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 21 Dec 12:51 UTC",
+        "telegram_sent_at": "2026-12-21T12:51:10.478351+00:00"
+      },
+      "outcome": {
+        "start_price": 45003.78,
+        "start_time": "2026-12-21T12:29:50+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.1,
+        "now": {
+          "move": 0.0,
+          "time": "2026-12-21T12:29:50+00:00",
+          "hours": -0.3,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 10 hours window (biggest move so far -0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 45003.78,
+          "start_time": "2026-12-21T12:51:10.478351+00:00",
+          "threshold": 1.67,
+          "window_hours": 9.8,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 10 hours window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "Similar security breaches have produced mixed results: three past events saw Bitcoin rise 1.4%\u20112.2% the next day, while two hacks led to drops of 2.2%\u20113.0%.",
+        "similar": [
+          {
+            "id": "START-20190507-B",
+            "date": "2019-05-07",
+            "title": "Binance hacked, 7,000 bitcoin stolen",
+            "d1": 1.44,
+            "d7": 39.11,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.88
+          },
+          {
+            "id": "BTC-20261126-03",
+            "date": "2026-11-26",
+            "title": "StanChart\u2019s Crypto Custody Unit Suffers Data Breach",
+            "d1": 1.39,
+            "d7": -15.38,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.82
+          },
+          {
+            "id": "BTC-20261208-03",
+            "date": "2026-12-08",
+            "title": "Jack Dorsey-Backed Bitcoin Wallet Bitkey Hit by Shipping Partner Data Breach",
+            "d1": 2.2,
+            "d7": -4.76,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.77
+          },
+          {
+            "id": "START-20250221-B",
+            "date": "2025-02-21",
+            "title": "Crypto exchange Bybit hacked for $1.5bn",
+            "d1": -2.25,
+            "d7": -14.2,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.75
+          },
+          {
+            "id": "BTC-20261124-04",
+            "date": "2026-11-24",
+            "title": "Crypto trader Ansem says his wallet was hacked as $2 million in memecoins were sold",
+            "d1": -2.97,
+            "d7": 1.23,
+            "peak_hours": 25.2,
+            "source": "MINT",
+            "score": 0.75
+          }
+        ],
+        "votes": {
+          "up": 2.47,
+          "down": 3.7
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-21T12:51:24.567735+00:00",
+          "low": -1.57,
+          "mid": -2.61,
+          "high": -3.65,
+          "window_hours": 9.8,
+          "probability": 0.56,
+          "agree": 2,
+          "similar": 5,
+          "basis": "2 of 5 similar past events moved this way (typical move 2.6%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 4.09,
+          "threshold": 1.67,
+          "floor": 1.67,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "volume": "quiet: 0.5x a normal day (moves are less reliable)",
+            "buy_sell": "buyers started 44% of trades (24 h); 52% of waiting orders near the price are buy orders"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.43,
+            "volume": 0.5,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 2.47,
+            "down": 3.7
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Kaspersky says a new iPhone exploit is stealing crypto wallet data and compromising Instagram and Telegram accounts, which could shake confidence in crypto security.",
+        "what_past_events_show": "Similar security breaches have produced mixed results: three past events saw Bitcoin rise 1.4%\u20112.2% the next day, while two hacks led to drops of 2.2%\u20113.0%.",
+        "direction": "down",
+        "why": [
+          "Fear of theft may trigger users to sell or move funds quickly.",
+          "Past hacks (e.g., Bybit) have caused short\u2011term price drops."
+        ],
+        "watch_next": "If major exchanges quickly reassure users that funds are safe, the impact could be smaller; further exploit reports would make it bigger.",
+        "confidence": "low",
+        "confidence_reason": "only 2 of 5 similar past events moved this way",
+        "time": "2026-12-21T12:51:10.478351+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-21T12:51:28.198109+00:00"
+      }
     }
   ],
   "counter": {
@@ -115199,31 +115439,33 @@
     "GOLD-20261219": 1,
     "BTC-20261219": 1,
     "BTC-20261220": 2,
-    "GOLD-20261221": 3
+    "GOLD-20261221": 3,
+    "BTC-20261221": 1
   },
   "last_run": {
-    "run_time": "2026-12-21T12:46:16.061700+00:00",
+    "run_time": "2026-12-21T12:51:10.478351+00:00",
     "test_mode": false,
-    "stories": 15,
-    "off_topic": 7,
+    "stories": 19,
+    "off_topic": 10,
     "repeats": 8,
-    "new_events": 0,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
         "reasons": [
-          "Alert: Chainalysis Says North Korea-Linked Hackers Now Move Stolen Crypto in Minutes, Using Bridges, Mixers and Meme Coins"
+          "Alert: Chainalysis Says North Korea-Linked Hackers Now Move Stolen Crypto in Minutes, Using Bridges, Mixers and Meme Coins",
+          "Being checked: Kaspersky reports iPhone exploit campaign stealing crypto wallet data and compromising Instagram and Telegram accounts (approved social media account: Whale Alert (Telegram) (from social media))"
         ]
       },
       "Gold": {
@@ -115245,7 +115487,8 @@
     "Bitcoin": {
       "state": "Alert",
       "reasons": [
-        "Alert: Chainalysis Says North Korea-Linked Hackers Now Move Stolen Crypto in Minutes, Using Bridges, Mixers and Meme Coins"
+        "Alert: Chainalysis Says North Korea-Linked Hackers Now Move Stolen Crypto in Minutes, Using Bridges, Mixers and Meme Coins",
+        "Alert: Kaspersky reports iPhone exploit campaign stealing crypto wallet data and compromising Instagram and Telegram accounts"
       ]
     },
     "Gold": {
