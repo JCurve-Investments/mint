@@ -257,3 +257,9 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
   MLL_btc (monthly refit, holdout/gap rows excluded). First decision 2026-12-22. Scheduled task trig_01JyCuLpCcfWHPpwGTLJbCkL
   (fresh session daily 05:13 UTC, after the reader's 03:17 run) appends log/decisions.csv on this branch; Mondays evaluate.
   Verdict at 52 weeks (2027-12-21). V2 Time Machine: merged to main by another session (6d00e9a01).
+- **FWD-HYB launched 21 Dec 11:43 UTC** (research/hybrid/forward, 30171c4c2; prereg FWD_HYB_PREREG.md a63fed432 + §8 amendment and
+  holdout dry-run disclosure): HYB/HYBF/QNT/BH per asset, $10,000 virtual. Nominations from HYB-1 G2: BTC HYBF (frozen), gold
+  REGIME (quarterly vol-regime refits on dev + forward rows only). Launch params fitted on dev rows (≤ 2025-06-30) from fresh
+  data; skill gate uses the out-of-sample walk journals. Anticipation/latency features have no forward rows → 0 contribution
+  (FWD-HYB-2 if forward generators appear). Scheduled task trig_01P911YLpve5dwfCP8ZedKNU daily 05:37 UTC; rules hash
+  a9e77620a6338f36 covers fwd_hybrid.py, hybrid.py, shadow.py, u3.py, sim.py: never change them on this branch.
