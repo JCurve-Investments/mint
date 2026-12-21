@@ -166,3 +166,20 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - 114/114 paper tests pass. Waiting for the user's explicit merge approval.
 - Live signals at 20 Dec 14:41 UTC: 7-day funding 2.9%/yr (below 5% → carry waits); 30-day momentum −21% (→ flat).
 - Next: gold research on chal (longer GC=F history, pre-registered MA/regime variants, PAXG carry forward-only).
+
+## 22. Gold long-history study (21 Dec 2026) — branch chal, research only
+- **Pre-registration** `research/gold/GOLD_PREREG.md` (GOLD-PREREG-1), committed and pushed before any test (803371597).
+  - 13 tests: G1 momentum 1/3/12m long-short and long-flat; G2 MA 50/200 and 10-month SMA; G3 real yields (−); G4 dollar (−); G5 COT contrarian; G6 calm-vol; G7 equal-weight signs.
+  - Samples: A = 2003-07..2019-12 (new); B = 2020-01..2025-06 (dev, seen before). The holdout stays locked.
+- **New PIT series** `*_lh` (GC=F from 2000-08, DXY, VIX, IRX, DFII10 from 2003, legacy COT from 1986). All are truncated at 2025-06-30.
+- **Code:** `research/gold/study_gold.py` (GoldLH has no holdout switch), `test_gold.py` (7 leakage/holdout tests).
+- **engine.simulate** gained an optional `start_date` argument (the default is unchanged).
+- **Result: nothing passed.** All Holm p₁ = 1.00.
+  - 1-month momentum is significantly *negative* in both samples.
+  - MA 50/200 is the only test with positive alpha in both samples (A +1.0 [−2.3, +4.6], B +2.9 [−1.8, +7.5]). It cuts drawdowns but fails the Sharpe condition in A.
+  - Learner − frozen over 2003–2025: −0.82%/yr [−3.49, +1.58].
+- **Next:**
+  - a PAXG carry forward test;
+  - a T-bill-linked gold financing assumption (the flat 5% dominates long-run results);
+  - gold as a vol-targeted, MA-filtered diversifier (a portfolio test, not alpha).
+- **Report:** `research/gold/GOLD_STUDY.md` and `gold_results.json`.

@@ -161,8 +161,9 @@ def calibrate(s_hist, yraw, rows):
     return a0, b, resid
 
 
-def simulate(asset, allow_short=True, drop=(), learn=True, D=None):
-    """Walk-forward learner + frozen twin. Variants: allow_short=False (long-flat), drop=factor ids, learn=False (frozen only)."""
+def simulate(asset, allow_short=True, drop=(), learn=True, D=None, start_date=None):
+    """Walk-forward learner + frozen twin. Variants: allow_short=False (long-flat), drop=factor ids, learn=False (frozen only).
+    start_date (default sim.DEV[0]): first day of the replay; used by the gold long-history study (research/gold)."""
     D = D or sim.Data(asset)  # dev period only; raises if the holdout is touched
     ids, spec, Fm, vol = factor_matrix(D)
     keep = [j for j, i in enumerate(ids) if i not in drop]
@@ -172,7 +173,7 @@ def simulate(asset, allow_short=True, drop=(), learn=True, D=None):
     prior = np.array([s[3] for s in spec], float)
     y, yraw, known = labels(D, vol)
     idx = np.flatnonzero(D.decide)
-    start = next(i for i in idx if D.days[i] >= sim.DEV[0])
+    start = next(i for i in idx if D.days[i] >= (start_date or sim.DEV[0]))
     fit_from = next(i for i in idx if not np.isnan(Fm[i, ids.index("trend_12m")]) and not np.isnan(Fm[i, ids.index("ma_cross")]))
     # quarterly checkpoints: first decision day of each quarter after the start
     cps, seen = [], set()

@@ -35,3 +35,23 @@ y_vix              3264  2014-01-02  2026-12-18  Yahoo Finance chart API
 - **Yahoo adjclose** is back-adjusted with later dividends: signals use `close` only.
 - **Coin Metrics on-chain CSV** (ends 2026-05-23, revisable) deliberately not included yet; add only if T4 pre-registers an on-chain factor.
 - **PAXG-USD** (Yahoo, 2019-09) and GC=F differ by basis and token liquidity; the gold model trades PAXG perp on Kraken, so its history before 2023-08 is proxied by GC=F returns with a liquidity penalty (T2).
+
+## Gold long-history series (added 2026-12-21, `research/gold/data_gold.py`)
+These are holdout-truncated: every row dated 2025-07-01 or later is dropped before saving. The existing series are untouched.
+
+```
+series                 rows  first       last        source
+y_gold_fut_lh          6231  2000-08-29  2025-06-30  Yahoo GC=F (identical to y_gold_fut on the overlap)
+y_dxy_lh               6441  2000-01-03  2025-06-30  Yahoo DX-Y.NYB
+y_vix_lh               6411  2000-01-03  2025-06-30  Yahoo ^VIX
+y_irx_lh               6405  2000-01-03  2025-06-30  Yahoo ^IRX
+f_dfii10_lh            5627  2003-01-02  2025-06-30  FRED DFII10
+c_gold_cot_legacy_lh   1870  1986-01-15  2025-06-24  CFTC legacy futures-only (non-commercial)
+```
+
+Gaps:
+- No free daily gold futures before 2000-08.
+- No DFII10 before 2003.
+- COT before 2001 is given D+14 availability (conservative).
+
+Tests: `python3 -m pytest research/gold -q` (7 pass).
