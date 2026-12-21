@@ -215,3 +215,20 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - Pending: Stage 6 H6/H7 + V6 when GDELT unblocks (data thread retries).
 - **Phase 1 ingestion (da9dba3ef):** nine new PIT series with fetchers (`pit.py fetch-phase1`), meta files and leakage tests (17 pass): y_spx_lh, f_dgs2_lh, e_cpi_release, e_nfp_release, e_fomc_release, d_btc_dvol_1d, b_btc_funding_8h_v, b_btc_oi_1d, g_gpr_1d. Verified in `research/phase1_data/DATA_NOTES.md` (all Kalshi CPI/payroll/FOMC dates match; Binance funding identical to the old mirror; S&P vs SPY 0.997). GPR available D+14 (observed lag 7 d). ALFRED quirk: >12 vintages per request are silently dropped (fetcher reads 10 and asserts).
 - **GDELT alternatives (if the block persists):** (a) GPR daily (stored, peer-reviewed) as the gold geopolitical-attention input; (b) GDELT GKG theme counts from the Hugging Face mirror Nomercy24189/gdelt-gkg-themes-index (third-party, ~0.7 GB/month, its files are served from us.aws.cdn.hf.co, which is not on the allowlist); (c) no clean free substitute for BTC keyword tone. Any switch needs a written Stage 6 amendment before outcomes are seen.
+## 25. AI news reader V2-R1 (21 Dec 2026) — branch claude/project-thread-gk1a1j (from claude/project-thread-1d7oe9), research only, NOT merged
+- **Pre-registered** `research/v2/reader/READER_PREREG.md` (dcaef63dd) before any label or output; label and prompt hashes
+  frozen in `FREEZE.md` (8c76e3c04) before the reader saw a test headline. 200 headlines = 100 gold + 100 BTC drawn
+  (seed 20261221) from MINT's `seen_events.json` at main 5c33b9d16, 16 Nov–21 Dec 2026 (after the model's cut-off).
+- **Engine** `reader.py` + `prompt.md`: deterministic source tier, numbers, TF-IDF novelty candidates (7 days), move since
+  publication; one fixed prompt returns event type (14 classes), novelty, channel, sign, scheduled, surprise. Backends: groq
+  (production model, not reachable here), anthropic, replay. Evaluated with a fresh Claude instance; answers saved in
+  `data/reader_outputs_claude.jsonl`; `score.py` reproduces everything.
+- **Gate FAILED narrowly:** event type 94.0% (pass), novelty 88.5% (needs 90%). Adjudicated 97%/91% (secondary, cannot pass).
+- **vs current MINT (McNemar, Holm):** mechanism correct 84% vs 35%; channel 88% vs 56%; sign 97% vs 80%; event type 94% vs 32%;
+  novelty 88.5% vs 69%; non-event detection 100% vs 0% (57% of MINT's events are price reports, opinion or junk). All p < 0.001.
+- **Recurring errors:** novelty retrieval misses same-session reports (10/23 novelty misses); "new session" assumed despite
+  same-day report (5); repeated alerts with new numbers called new (4, prompt rule ambiguity); stolen-fund transfers as
+  market structure (4); peripheral crypto items as other (4). Details `REPORT.md`, `misses.csv`.
+- **Nothing passes to Phase 2** (gate failed; reader cannot be replayed on history anyway). Proposed V2-R2 fixes (24-h same-asset
+  candidates, detection gap, running-total rule, taxonomy) to be pre-registered and tested on 136 dev-pool + fresh forward headlines.
+- Limits: labeller and reader are both Claude (AP audit sheet `audit_for_AP.csv`, 25 headlines); production Groq model untested.
