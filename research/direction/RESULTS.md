@@ -64,7 +64,7 @@ Not testable historically (training-window hindsight; reader cannot run here; po
 holdout). Forward protocol in `PREREG.md` §6. Until it reports, the reader's direction value is unknown.
 
 ## Implications
-- Direction remains the one capability MINT cannot demonstrate, after 25 tested approaches across 7 studies.
+- Direction remains the one capability MINT cannot demonstrate, after the 15 earlier approaches (DO_NOT_REPEAT D1–D15) and this 10-test round.
 - The realistic route to profit stays: momentum (BM), carry (BC) and volatility/risk control, with direction calls
   abstaining by default.
 - Further direction rounds on the same free daily data are unlikely to succeed; the honest next tests need either
