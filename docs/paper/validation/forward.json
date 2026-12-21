@@ -1,0 +1,118 @@
+{
+ "daily": [],
+ "events": [],
+ "generated": "2026-12-21T03:28:16.207435+00:00",
+ "hold": {
+  "entry": 45696.11,
+  "equity": 9955.18
+ },
+ "launched": "2026-12-21T03:28:16.207435+00:00",
+ "limits": [
+  "Spot prices are ESTIMATES: Kraken spot index plus or minus 0.05%, not fills on a real spot order book.",
+  "Not modelled: exchange or counterparty failure (Kraken insolvency, hacks, funds frozen on the exchange), auto-deleveraging, changes to Kraken's margin or funding rules, and tax.",
+  "Wallet transfers between spot and futures are assumed to take 60 minutes; Kraken does not guarantee a time.",
+  "Funding for each period is valued at the mark price of the run that settles it (runs are about 5 minutes apart)."
+ ],
+ "metrics": {
+  "days": 0,
+  "note": "statistics appear after 30 daily observations"
+ },
+ "paper_only": true,
+ "points": [
+  {
+   "BC": 10000.0,
+   "BM": 10000.0,
+   "BV": 10000.0,
+   "hold": 9955.18,
+   "t": "2026-12-21T03:28:16.207435+00:00"
+  }
+ ],
+ "portfolios": {
+  "BC": {
+   "equity": 10000.0,
+   "fees": 0.0,
+   "funding": 0.0,
+   "halted": null,
+   "in_trade": false,
+   "margin_breaches": 0,
+   "perp_qty": 0.0,
+   "rebalances": 0,
+   "slippage": 0.0,
+   "spot_qty": 0.0,
+   "trades": 0,
+   "wallets": {
+    "futures": 2500.0,
+    "in_transfer": 0,
+    "spot_btc_value": 0.0,
+    "spot_cash": 7500.0
+   },
+   "weight": 0.0
+  },
+  "BM": {
+   "equity": 10000.0,
+   "fees": 0.0,
+   "funding": 0.0,
+   "halted": null,
+   "in_trade": false,
+   "margin_breaches": 0,
+   "perp_qty": 0.0,
+   "rebalances": 0,
+   "slippage": 0.0,
+   "spot_qty": 0.0,
+   "trades": 0,
+   "weight": 0.0
+  },
+  "BV": {
+   "equity": 10000.0,
+   "fees": 0.0,
+   "funding": 0.0,
+   "halted": null,
+   "in_trade": false,
+   "margin_breaches": 0,
+   "perp_qty": 0.0,
+   "rebalances": 0,
+   "slippage": 0.0,
+   "spot_qty": 0.0,
+   "trades": 0,
+   "weight": 0.0
+  }
+ },
+ "rules": {
+  "carry": {
+   "collateral_fraction": 0.25,
+   "enter_above": 0.05,
+   "liquidation_penalty": 0.005,
+   "maintenance_margin": 0.01,
+   "margin_response": "below 20%: close part of both legs at once so the futures wallet alone covers 1/3 of the short; above 50%: transfer the excess to the spot wallet (arrives after the delay); daily: resize both legs toward 75% of equity using money already in each wallet, then start transfers toward a futures wallet of 1/3 of the target short",
+   "min_coverage": 0.8,
+   "min_transfer": 25.0,
+   "rebalance_above": 0.5,
+   "rebalance_below": 0.2,
+   "resize_band": 0.1,
+   "signal": "mean Kraken PF_XBTUSD relative funding over the last 7 days of completed periods, annualised",
+   "spot_fraction": 0.75,
+   "spot_price": "ESTIMATE: Kraken spot index +/- slippage; no real spot order book is used",
+   "spot_slippage": 0.0005,
+   "spot_taker_fee": 0.004,
+   "stay_above": 0.0,
+   "transfer_delay_minutes": 60,
+   "wallets": "separate spot and futures wallets; margin counts the futures wallet only, never unrealised spot gains"
+  },
+  "decision_clock": "first engine run after 00:00 UTC, using only days completed before it",
+  "funding": "accrued continuously from Kraken's published hourly rates; longs pay positive funding, shorts receive it",
+  "momentum": {
+   "band": 0.1,
+   "cap": 1.0,
+   "history_days": 200,
+   "lookback_days": 30,
+   "periods_per_year": 365,
+   "price": "Kraken PF_XBTUSD spot index daily close",
+   "vol_halflife_days": 20,
+   "vol_target": 0.4
+  },
+  "perp_costs": "order-book walk + taker fee + extra slippage + execution delay from paper/config.json",
+  "symbol": "PF_XBTUSD",
+  "version": "BTC-FWD-1"
+ },
+ "rules_hash": "35fb0e0b429748bb"
+}
