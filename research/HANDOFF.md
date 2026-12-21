@@ -183,3 +183,12 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
   - a T-bill-linked gold financing assumption (the flat 5% dominates long-run results);
   - gold as a vol-targeted, MA-filtered diversifier (a portfolio test, not alpha).
 - **Report:** `research/gold/GOLD_STUDY.md` and `gold_results.json`.
+
+## 23. Intelligence investigation (21 Dec 2026) — branch chal, research only
+- research/intel: AUDIT.md (319 forecasts: 54.6% vs always-down 54.3%, p 0.29; AUC 0.456; 11 ranked defects), LITERATURE.md,
+  DATA_SOURCES.md, stage6/ (pre-registered slow-reaction study: 0/16 pass, Holm 1.00; H6/H7 gold untested, GDELT 429s),
+  INTELLIGENCE_V2.md (final report: redesign to event-risk/state intelligence; AI reads, statistics forecast; abstention;
+  Phase 0-4 roadmap). Commits 804fc3ed4, 4e59abdec + this.
+- CONFIRMED BUG: pit.py dates y_gold_fut*/y_dxy* one day early in US DST (Sundays present, Fridays missing). Fixed only inside
+  stage6 (dst_fix). research/gold + Time Machine gold uncorrected. Fix needs user approval (changes published TM gold results).
+- Awaiting user decision on Phase 0/1 and allowlist (Deribit, Binance funding, ALFRED, GPR, WGC).
