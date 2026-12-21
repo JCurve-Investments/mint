@@ -75,6 +75,8 @@ td.n{text-align:right}th.n{text-align:right}
   <div class="card tbl" style="--i:5"><table id="crit"></table></div>
   <h2>Trades</h2>
   <div class="card tbl" style="--i:6" id="events"></div>
+  <h2>What this test does not show</h2>
+  <div class="card tbl" style="--i:7"><ul id="limits" style="margin:10px 0;padding-left:20px;color:var(--soft);font-size:14px;line-height:1.7"></ul></div>
   <p class="foot" id="foot"></p>
 </main>
 <script>
@@ -125,11 +127,12 @@ function render() {
     const extra = p ? `Fees ${fmt(p.fees)} · funding <span style="white-space:nowrap">${p.funding >= 0 ? "+" : "−"}${fmt(Math.abs(p.funding))}</span>` : `Bought at ${fmt(D.hold && D.hold.entry)} per BTC`;
     return `<div class="card" style="--i:${i}"><div class="k"><span class="sw" style="background:${s.hex}"></span>${s.name}${status(s.id)}</div>
       <div class="v">${fmt(e)}</div><div class="d ${ch == null ? "fl" : ch > 0 ? "up" : ch < 0 ? "dn" : "fl"}">${pct(ch)}</div>
-      <div class="s">${s.desc}</div><div class="s">${extra}</div></div>`;
+      <div class="s">${s.desc}</div><div class="s">${extra}</div>${s.id === "BC" && p && p.wallets ? `<div class="s">Futures wallet ${fmt(p.wallets.futures)}${p.margin_ratio != null ? ` · margin ${Math.round(p.margin_ratio * 100)}%` : ""}${p.wallets.in_transfer ? ` · ${fmt(p.wallets.in_transfer)} in transfer` : ""}. Spot prices are estimates.</div>` : ""}</div>`;
   }).join("");
   drawChart();
   crit();
   events();
+  document.getElementById("limits").innerHTML = (D.limits || []).map(x => `<li>${x}</li>`).join("");
   const m = D.metrics || {};
   document.getElementById("foot").innerHTML = `Started ${dt(D.launched)} · updated ${dt(D.generated)} · rules ${D.rules.version} (fingerprint ${D.rules_hash}). ` +
     (m.note ? m.note + ". " : "") + `Daily decisions at 00:00 UTC. Pre-registration: paper/FORWARD_BTC_PREREG.md in the MINT repository.`;
@@ -198,10 +201,10 @@ function events() {
   const ev = (D.events || []).slice().reverse();
   const name = {BC: "Carry", BM: "Momentum", BV: "Steady holder"};
   const what = r => {
-    if (r.type === "rebalance") return `Moved money between the two legs to keep the futures safe (margin ${Math.round(r.margin_ratio_before * 100)}% → ${Math.round(r.margin_ratio_after * 100)}%).`;
+    if (r.type === "rebalance") return (r.transfer ? `Futures wallet had more than it needs: sent ${fmt(r.transfer.amount)} to the spot wallet (arrives in 60 minutes).` : `Futures margin fell to ${Math.round(r.margin_ratio_before * 100)}%: cut both sides of the trade so the futures wallet alone is safe again (now ${Math.round(r.margin_ratio_after * 100)}%). Spot price estimated.`);
     if (r.type === "liquidation") return `Futures short would have been closed by the exchange. Carry stopped.`;
     const cost = (r.fills || []).reduce((a, f) => a + f.fee + Math.max(0, f.slippage), 0);
-    if (r.pf === "BC") return r.in_trade_after ? `Started the carry trade: funding averaged ${(r.funding_7d_annual * 100).toFixed(1)}% a year over 7 days. Costs ${fmt(cost)}.` : `Closed the carry trade: funding fell to ${(r.funding_7d_annual * 100).toFixed(1)}% a year. Costs ${fmt(cost)}.`;
+    if (r.pf === "BC") return (r.in_trade_after && !r.in_trade_before ? `Started the carry trade: funding averaged ${(r.funding_7d_annual * 100).toFixed(1)}% a year over 7 days.` : !r.in_trade_after && r.in_trade_before ? `Closed the carry trade: funding fell to ${(r.funding_7d_annual * 100).toFixed(1)}% a year.` : `Resized both sides of the carry trade to 75% of the portfolio.`) + ` Costs ${fmt(cost)}. Spot price estimated.`;
     return `${r.weight_after > r.weight_before ? "Bought" : "Sold"}: now ${Math.round(r.weight_after * 100)}% invested. 30-day change ${(r.momentum_30d * 100).toFixed(1)}%, swings ${(r.vol_annual * 100).toFixed(0)}% a year. Costs ${fmt(cost)}.`;
   };
   document.getElementById("events").innerHTML = ev.length ? ev.slice(0, 40).map(r => `<div class="ev"><span class="t">${dt(r.t)}</span><b>${name[r.pf] || r.pf}</b><span class="w">${what(r)}</span></div>`).join("")
