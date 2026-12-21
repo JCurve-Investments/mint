@@ -1,5 +1,7 @@
 # MINT R&D Phase 3: comparison report, 21 Dec 2026
 
+Claude Doc: https://claude.ai/artifact/38ofWCnmhexTNm6nygXzfg
+
 Research only, paper only, free data only. Nothing is merged and nothing live has changed. The holdout (1 Jul 2025 onward)
 **was not used**. Every test was pre-registered before its result was computed:
 - unified strategy and report: research/v3/UNIFIED_PREREG.md (af168b1fa);
@@ -35,7 +37,7 @@ Research only, paper only, free data only. Nothing is merged and nothing live ha
 | Volatility accuracy (QLIKE score; lower is better) | −5.884 (EWMA 20 days) | −5.930 (range-based HAR) | **+0.046, 90% CI [+0.011, +0.083]**. This is the V2 result, not a new one |
 | Net return | +243% total, 25.1%/yr | +571%, 41.4%/yr | +16.3 points per year. **This comes from the trend rule**: the version with no MINT intelligence makes +573% |
 | Risk-adjusted return (Sharpe) | 0.86 | 1.28 (the version with no MINT intelligence: 1.33) | +0.42, from the trend rule |
-| Maximum drawdown | −34.2% | −42.4% | **4 points deeper.** The volatility-sized version is worse than the plain rule's −37.4% |
+| Maximum drawdown | −34.2% | −42.4% | **8.2 points deeper.** The volatility-sized version is worse than the plain rule's −37.4% |
 
 ### Gold
 | Metric | Current MINT | Improved MINT | Improvement |
