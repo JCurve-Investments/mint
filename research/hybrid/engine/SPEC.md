@@ -80,3 +80,6 @@ All use the amendment-4 decision rule and are compared with HYBF (frozen):
 WS-B latency files (research/hybrid/latency, branch claude/project-thread-tjn2iv at e1ea7fdfa; their own gate L3 failed)
 enter by the generic rule: done_frac and hours_since_release from model lat_er (lat_er_frozen for HYBF). The bookkeeping
 column `insample` is never a feature. WS-C files enter the same way if delivered by 14:00 UTC.
+
+## Amendment 8 (21 Dec 2026, 11:40 UTC, before the final HYB-1 run)
+WS-B reported that gold `lat_er_frozen` rows flagged `insample=1` (up to 2022-08-31) use a curve fitted on events through 2022-08, which is future information for those dates. Every component row with `insample=1` is now treated as missing (NaN) for all its columns, in every variant. No results were inspected after this change was decided.

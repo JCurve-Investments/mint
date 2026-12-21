@@ -106,7 +106,12 @@ def features(D, frozen_components=False):
         for m in models:
             mm = m + "_frozen" if frozen_components and any(r["model"] == m + "_frozen" for r in rows) else m
             f = u3.read_forecasts(os.path.relpath(path, ROOT), mm, D)
+            # amendment 8: rows flagged insample=1 were fitted on later data (look-ahead): treat as missing
+            ins = (f or {}).get("insample")
+            mask = np.nan_to_num(ins) >= 0.5 if ins is not None else None
             for k, v in (f or {}).items():
+                if mask is not None:
+                    v = np.where(mask, np.nan, v)
                 if "realised" in k or "NOT_A_FEATURE" in k or k == "insample":
                     continue
                 grp = "econ" if comp in ("anticipation", "latency") or k.startswith(("ant_", "surprise_")) else "quant"
