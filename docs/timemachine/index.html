@@ -230,7 +230,8 @@ let MANIFEST;
 async function loadAsset(a){
   if(window.TM_EMBED&&window.TM_EMBED[a])return window.TM_EMBED[a];
   if(MANIFEST===undefined){try{MANIFEST=await getJSON("manifest.json");}catch(e){MANIFEST=null;}}
-  const real=MANIFEST?(MANIFEST.real||{})[a]:FILES[a].real;
+  const V2=new URLSearchParams(location.search).get("model")==="v2";
+  const real=MANIFEST?((V2&&MANIFEST.v2&&MANIFEST.v2[a])||(MANIFEST.real||{})[a]):FILES[a].real;
   if(real){try{const j=await getJSON(real);if(valid(j)&&j.meta.kind==="simulation")return j;}catch(e){}}
   const j=await getJSON(FILES[a].sample);if(!valid(j))throw new Error("Replay file is incomplete.");return j;
 }
