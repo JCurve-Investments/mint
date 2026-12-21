@@ -257,3 +257,13 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
   MLL_btc (monthly refit, holdout/gap rows excluded). First decision 2026-12-22. Scheduled task trig_01JyCuLpCcfWHPpwGTLJbCkL
   (fresh session daily 05:13 UTC, after the reader's 03:17 run) appends log/decisions.csv on this branch; Mondays evaluate.
   Verdict at 52 weeks (2027-12-21). V2 Time Machine: merged to main by another session (6d00e9a01).
+
+## HYB-2 options positioning (21 Dec 2026, branch claude/project-thread-x4xtlq, research/hybrid/options)
+- Prereg PREREG_HYB2_OPT.md (e6d801bef) before any result. Data: Deribit option trades from history.deribit.com (free,
+  rolling ~2 years: earliest 2024-11-21), Binance Vision BTCUSDT 1m. Dealer gamma from signed taker flow (assumption A1).
+- Result: 0/4 (T1 vol daily, T2 direction daily, T3 expiry fade conditioned on gamma, T4 expiry-hour vol), Holm 1.00;
+  same at 14/56-day windows. RESULTS.md. forecasts_btc.csv delivered for the hybrid lead's route-A integration.
+- Forward shadow FORWARD_PREREG_OPT.md with true OI: task trig_01K3vBofcLTEuevDFLijKerc (06:53 UTC daily) commits
+  06:55 snapshots to this branch; 00:07 snapshots from the anticipation collector. Verdict 2027-12-21.
+- Raw trades (dev and holdout-period archive, unopened) kept outside the repo in the project files folder hyb2_raw/.
+- Tardis free samples: blocked (shared account data-transfer limit, code 277). Deribit Insights 2024 parquet link not found on the page.
