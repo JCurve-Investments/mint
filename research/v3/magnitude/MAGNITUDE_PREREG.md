@@ -134,3 +134,23 @@ Ramchander 2012 (gold reacts within minutes, payrolls largest), Lyócsa et al. 2
 realised variance). Implied vol: Hoang & Baur 2020 (Deribit IV loses to HAR at 1 day, helps at 7–15 days; combination
 best). Priors: A_iv likely helps BTC at h = 5; A_event likely helps gold more than BTC; A_post expected to fail
 (reaction absorbed within minutes).
+
+---
+## Addendum MAG-1b (written 21 Dec 2026 after the MAG-1 results, before running anything below)
+**Why.** A data-alignment defect found while reading the MAG-1 descriptive output: Yahoo's GC=F daily close is the
+13:30 ET COMEX settlement, which comes **before** the 14:00 ET FOMC statement. Evidence (2014-09..2025-06): median
+|GC=F return| on FOMC dates is 0.34% vs 1.06% on the next session, while GLD (16:00 ET close) moves 0.70% on the FOMC date
+itself; the gold FOMC-date |u| ratio to non-event days is 0.69 at offset 0 and 2.17 at offset 1. CPI and payrolls
+(08:30 ET) are unaffected. So in MAG-1 (and in any earlier study that dated gold FOMC reactions by the NY date with
+GC=F closes) the gold FOMC reaction sits one session later. MAG-1 results stand as registered (T7 gold failed with the
+misaligned calendar).
+**What I have seen.** The offset-0/1 ratios above on 2014-09..2025-06, so that period is spent for this idea.
+**Test T14 (only test of MAG-1b):** gold, M1 + A_event vs M1, h = 1, pre-event rows, with the **corrected** gold
+calendar (FOMC mapped to the next New York trading session; CPI and payrolls unchanged). Scored on a **fresh sample**,
+2003-07-01 .. 2013-12-31, on `y_gold_fut_lh` (GC=F from 2000-08, repaired store) with the same clock rule as sim.py
+gold (decision the day after the close is known, fill at the next close), data loaded only up to 2014-01-31. Everything
+else as in sections 3–5 (M1 spec, k² rule, block 10, 5,000 resamples, seed, coverage band 87–93%, placebo built from the
+corrected calendar). Pass: p < 0.05 after Holm with T14 counted as a 14th member of family MAG-1 (i.e. Holm over the
+13 MAG-1 p-values plus T14), coverage and placebo conditions met.
+Descriptive with it: the corrected gold done_frac and event-day size ratios on the same fresh sample.
+A pass does **not** change the MAG-1 nominations (section 6 is fixed); it is reported as a lead for a forward check.
