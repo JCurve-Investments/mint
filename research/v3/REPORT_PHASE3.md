@@ -14,7 +14,7 @@ Research only, paper only, free data only. Nothing is merged and nothing live ha
 - **No new MINT intelligence passed its pre-registered gate** in this round, for either asset.
   - Direction: 0 of 10 tests passed.
   - Magnitude: failed. One part passed: Bitcoin at 1 day only.
-  - Volatility: no new model beat the previous best.
+  - Volatility: no new model beat the previous best (0/16, including 4 GDELT news-attention and news-tone tests).
   - Unified strategy: neither version beat the plain conventional strategy (gate U1).
 - **"Improved MINT" makes more money than current MINT, but not because of intelligence.** It makes more because it uses the plain 1-month trend rule for Bitcoin (and the MA 50/200 rule for gold) instead of current MINT's learning model. A version with no MINT intelligence at all does just as well.
 - **The one real improvement is in forecasting Bitcoin volatility.** The range-based volatility model from the previous phase forecasts better than current MINT's method. That better forecast did not raise profits.
