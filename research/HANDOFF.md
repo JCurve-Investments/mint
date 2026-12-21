@@ -225,3 +225,7 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - **Result: 0/10 pass, Holm 1.00 for all; no model nominated for either asset.** Best leads: BTC trend EH +1.3 pp (p 0.13), gold flight-to-safety +0.9 pp (p 0.17), both positive in both segments but too small to confirm. Brier skill negative for all. RESULTS.md.
 - Forecast files out/forecasts_{btc,gold}.csv in research/v3/INTERFACE.md format (sent to the unified-strategy thread).
 - News reader direction: forward-only protocol (PREREG §6); not testable historically.
+
+## 28. Direction research DIR-2 (21 Dec 2026) — branch claude/project-thread-ft6fta, research only, NOT merged
+- AP (10:41 UTC) asked to keep investigating direction without repeats. PREREG_DIR2.md (commit 8814e970d, before data): DIR-1's frozen trend (H1) and flight-to-safety (H8) rules applied to 22 other markets / 4 havens (Yahoo daily, research/direction/data/), pooled excess hit rate, common-date circular shift, Holm over 12.
+- **Both fail (Holm 1.00).** Trend pooled +0.2 pp on 56,882 calls, negative since 2020; safe havens −0.9 pp, all four negative in both segments. Daily trend and safe-haven direction calls for BTC/gold closed as a research line (pre-registered consequence). RESULTS_DIR2.md, out/dir2.json.
