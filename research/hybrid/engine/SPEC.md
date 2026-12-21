@@ -59,3 +59,27 @@ reflects demonstrated value"), the override is now **admitted day by day only wh
 predictions show skill**: rank correlation of predicted vs realised z over the last 250 known predictions, one-sided
 p < 0.05. Otherwise the position is the quant base. v2 = this gated rule; v0/v1 still reported. No further changes to
 the HYB-1 decision rule will be made after this amendment; new ideas go to HYB-2.
+
+## Amendment 5 (21 Dec 2026, before any run with WS-D components)
+WS-D (research/hybrid/quant, branch claude/project-thread-m0xnfl at 6eb94c26f; 0/11 passed their own gates) enters the
+stack as features only, by the unchanged amendment-4 rule: H1_crowd p_crash_10d (logit), H2_flow p_up_1 (logit) and
+flow_imb_z_24h (BTC), H3_premium event_premium, H4_eventvar log(event_mult), H6_regime size_mult. Frozen variant uses
+the *_frozen models. Outcome columns (y_realised_*) are never read. No crash_mult or event_mult size overlay is added
+(the decision rule is frozen); those overlays are HYB-2 candidates.
+
+## Amendment 6 (21 Dec 2026, before the final run): learning variants for gate G2
+All use the amendment-4 decision rule and are compared with HYBF (frozen):
+- ADAPT: monthly refit, training rows weighted by 0.5^(age/730 days).
+- REGIME: quarterly refit; separate stacks for high/low volatility (EWMA-20 above/below its trailing 365-day median,
+  known at t), each ridge-shrunk toward the pooled stack's weights; >= 250 rows per regime, else pooled.
+- CC: champion = HYBF positions, challenger = HYB positions; at each month start switch to the other if its net-return
+  advantage over the last 250 days has a 90% block-bootstrap (block 20) lower bound > 0.
+- HYB (quarterly) as before. Nomination: the G2-passing variant with the highest point estimate, else HYBF.
+
+## Amendment 7 (21 Dec 2026, 11:45 UTC, before the final run)
+WS-B latency files (research/hybrid/latency, branch claude/project-thread-tjn2iv at e1ea7fdfa; their own gate L3 failed)
+enter by the generic rule: done_frac and hours_since_release from model lat_er (lat_er_frozen for HYBF). The bookkeeping
+column `insample` is never a feature. WS-C files enter the same way if delivered by 14:00 UTC.
+
+## Amendment 8 (21 Dec 2026, 11:40 UTC, before the final HYB-1 run)
+WS-B reported that gold `lat_er_frozen` rows flagged `insample=1` (up to 2022-08-31) use a curve fitted on events through 2022-08, which is future information for those dates. Every component row with `insample=1` is now treated as missing (NaN) for all its columns, in every variant. No results were inspected after this change was decided.

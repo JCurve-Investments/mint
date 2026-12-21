@@ -2,8 +2,7 @@
 
 Sources:
 - **Claude:** "MINT forward-prediction gap analysis and roadmap" (Claude Doc https://claude.ai/artifact/BxYPcJAmzr9JCmaKx2p3ed, 21 Dec 2026).
-- **ChatGPT:** `MINT_Predictive_Intelligence_Gap_Analysis.md` (AP's upload). **Not yet received in this project.** Its
-  numbers below are as AP quoted them on 21 Dec 11:03 UTC. Section 4 is filled in when the file arrives.
+- **ChatGPT:** "MINT Predictive Intelligence Gap Analysis and Roadmap" (pasted by AP, 21 Dec 11:28 UTC; audit of main at 0d23f435).
 
 ## 1. Agreement
 Both reports find that MINT explains moves after the fact and does not anticipate them; that news acquisition, not AI
@@ -32,6 +31,12 @@ The two agree on the shape: Bitcoin is fast, gold is slow, processing is negligi
    publication. This is an infrastructure choice, fixable without new cost: read the outlets' own RSS feeds and primary
    sources (BLS, Fed, Treasury, WGC, CME notices) directly.
 
+**Time profile (gold, by week of first_seen):** week 45 (launch, 50 events) median 1,866 min; weeks 46-50 median
+60-105 min. The launch week carried a backlog plus the old once-a-day gold search (`gold_news_every_hours` = 24, since
+set to 0 in decision.py:105, "once a day made gold ~1 day late"). So ChatGPT's suspicion about the gold interval is
+right for November; since mid-November gold's remaining gap (about 1-1.5 h vs BTC's 9 min) is the Google News
+`site:` search and the lack of fast gold feeds.
+
 **How much would lower latency help?** Evidence so far: Stage 5 found that even 1-minute entry after scheduled surprises
 loses 15-22 bp net, and Stage 2 found 13% of the 24-hour move done at the median detection. So lower latency is expected
 to help **risk flags and the "already priced" measure**, not direction profits. Workstream WS-B measures this directly
@@ -50,6 +55,19 @@ Kept as genuinely new: crowding -> crash probability (H1), taker-flow imbalance 
 release-hour variance (H4, intraday), regime-conditioned sizing (H6), independent nowcast vs market expectations (A-tests),
 forward option-surface and Kalshi collectors.
 
-## 4. ChatGPT-only items (to fill when the file arrives)
-- Independent economic anticipation engine: adopted as workstream WS-C (see ARCHITECTURE.md).
-- Other recommendations: pending the file.
+## 4. ChatGPT report: reconciliation
+| ChatGPT point | Status in the hybrid plan |
+|---|---|
+| Key new question: predict the **distribution of the surprise before release** and beat the market's expectation; the Kalshi study (Stage 5) only tested trading after publication | **Agreed, not previously tested.** No branch has a pre-release surprise forecast test. WS-C pilot: CPI first, frozen distributions at T-24 h and T-30 min, scored by log score / CRPS on fixed bins vs the frozen Kalshi distribution and a simple nowcast baseline; second stage maps the surprise distribution to BTC/gold returns by integrating over scenarios |
+| Second question: residual moves after fresh asset-specific primary announcements (SEC, ETF decisions, exchange notices, gold-specific releases) | Added to WS-B as a forward shadow (matched time-of-day/volatility controls); not back-testable for LLM-read text |
+| Timestamp ledger (published, first observable, received, parsed, forecast frozen, sim eligibility, quote times; record gaps) | Adopted as the WS-B log schema |
+| Never use GitHub Actions as a sub-minute event clock; local machine or a $5-15/month VM | Agreed on the clock. A VM is a cost and needs AP's approval; not requested until WS-B shows what primary sources can actually deliver |
+| Gold scout 24 h interval as a cause of gold delay | Confirmed for launch week only (section 2) |
+| decision.py forces up/down; library includes MINT's own events; market.py already uses volume, trade pressure, order book, COT | Agreed; same as Intelligence V2 audit. Hybrid retires forced direction from its own decision path (original engine untouched) |
+| Execution realism: quote-based fills, spreads, latency | Daily hybrid uses the existing sim costs; intraday quote fills are WS-B/forward only |
+| Priority labels are research priority, not predictive value; three separate prediction moments | Same framing as Claude section 3; kept |
+| ~32 scheduled releases a year; forward proof takes years | Same power conclusion |
+| Do not unlock holdout, change production, buy data or enable orders | Same rules (see PREREG_HYB1 disclosure of the FWD-HYB dry run) |
+
+No ChatGPT item duplicates a completed experiment except the generic "positioning" and "regime" rows, which WS-D has now
+tested as H1/H6 (0/11 Holm, research/hybrid/quant on claude/project-thread-m0xnfl).
