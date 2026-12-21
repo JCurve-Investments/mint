@@ -206,12 +206,14 @@ def search_news(asset, search_words, max_age_hours, now, test_file=None):
     return kept, rejected
 
 
-def read_official_feed(asset, feed_name, feed_url, max_age_hours, now, test_file=None):
+def read_official_feed(asset, feed_name, feed_url, max_age_hours, now, test_file=None, topic_free=False):
     """
     Read an OFFICIAL feed directly (for example the SEC's own news feed) - no Google in between.
     Returns (kept, rejected) in the same shape as search_news. A story is kept only if it is
     about the asset and newer than max_age_hours. The website must be on the approved list.
     test_file: in test mode, read this saved sample instead of the internet.
+    topic_free: skip the "mentions the asset" check, for feeds that are about the asset's drivers by definition
+                (e.g. the Fed's monetary-policy press releases for gold). The Supervisor's factor check still applies.
     """
     domain = get_domain(feed_url)
     sources = [s for s in load_json("sources.json")["sources"] if asset in s["assets"]]
@@ -231,7 +233,7 @@ def read_official_feed(asset, feed_name, feed_url, max_age_hours, now, test_file
                  "summary": clean_text(entry.get("summary", ""))[:600]}
         # Does the title or the short description mention the asset?
         words = (story["title"] + " " + entry.get("summary", "")).lower()
-        if not any(w in words for w in TOPIC_WORDS[asset]):
+        if not topic_free and not any(w in words for w in TOPIC_WORDS[asset]):
             story["reason"] = f"not about {asset}"
             rejected.append(story)
             continue
@@ -248,6 +250,67 @@ def read_official_feed(asset, feed_name, feed_url, max_age_hours, now, test_file
             rejected.append(story)
             continue
         kept.append(story)
+    return kept, rejected
+
+
+KITCO_DIGEST_URL = "https://www.kitco.com/news/digest"
+
+
+def read_kitco_digest(asset, max_age_hours, now, test_file=None):
+    """
+    Read Kitco's news digest page directly - no Google in between (Kitco has no RSS feed).
+    The page carries its story lists as JSON (Kitco News articles and the 'off the wire' list, which
+    includes Reuters stories). A wire story counts for its own organisation only if that organisation is on
+    the approved list (e.g. Reuters); otherwise it is rejected. Same (kept, rejected) shape as search_news.
+    """
+    import re
+    text = Path(test_file).read_text(encoding="utf-8") if test_file else fetch_page(KITCO_DIGEST_URL)
+    m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', text, re.S)
+    if not m:
+        raise RuntimeError("could not find the story list on the Kitco page (the page layout may have changed)")
+    sources = [s for s in load_json("sources.json")["sources"] if asset in s["assets"]]
+    approved = {s["organisation"].lower(): s["organisation"] for s in sources}
+    kept, rejected, seen = [], [], set()
+    for q in json.loads(m.group(1))["props"]["pageProps"]["dehydratedState"]["queries"]:
+        key = (q.get("queryKey") or [""])[0]
+        if key not in ("newsByCategoryGeneric", "newsOTWList", "digestLatestNews"):
+            continue                                  # 'street talk' links to other websites: not read here
+        for v in q["state"]["data"].values():
+            for it in (v.get("items") or []) if isinstance(v, dict) else []:
+                link = "https://www.kitco.com" + it.get("urlAlias", "")
+                if link in seen:
+                    continue
+                seen.add(link)
+                src = it.get("source")
+                src = (src.get("name") if isinstance(src, dict) else src) or "Kitco News"
+                org = "Kitco News" if src.lower().startswith("kitco") else approved.get(src.lower())
+                story = {"title": it.get("title") or "(no title)", "link": link, "source_site": "kitco.com",
+                         "organisation": org or src, "feed": "Kitco digest",
+                         "summary": clean_text(it.get("teaserSnippet") or "")[:600]}
+                if org is None:
+                    story["reason"] = f"{src} is not on the approved list"
+                    rejected.append(story)
+                    continue
+                words = (story["title"] + " " + story["summary"]).lower()
+                if not any(w in words for w in TOPIC_WORDS[asset]):
+                    story["reason"] = f"not about {asset}"
+                    rejected.append(story)
+                    continue
+                try:
+                    published = datetime.fromisoformat(re.sub(r"([+-]\d\d)(\d\d)$", r"\1:\2", it["createdAt"]))
+                except (KeyError, TypeError, ValueError):
+                    story["reason"] = "no publish date"
+                    rejected.append(story)
+                    continue
+                published = published.astimezone(timezone.utc)
+                age = (now - published).total_seconds() / 3600
+                story["published"] = published.isoformat()
+                story["age_hours"] = round(age, 1)
+                if age > max_age_hours:
+                    story["reason"] = f"too old ({age:.0f} hours)"
+                    rejected.append(story)
+                    continue
+                kept.append(story)
     return kept, rejected
 
 

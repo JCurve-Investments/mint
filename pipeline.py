@@ -134,7 +134,9 @@ def run_cycle(test_mode=False, reason="manual"):
         last_weekly = parse_time(state.get("last_gold_weekly"))
         weekly = test_mode or not last_weekly or \
             hours_between(now, last_weekly) >= settings.get("gold_news_every_hours", 24)
-        gold_report, ok_gold = run_agent("Gold Scout", gold_scout.run, test_mode, weekly)
+        every = settings.get("gold_news_every_hours", 24)
+        max_age = gold_scout.NEWS_MAX_AGE_HOURS if every < 24 else max(every, gold_scout.WEEKLY_MAX_AGE_HOURS)
+        gold_report, ok_gold = run_agent("Gold Scout", gold_scout.run, test_mode, weekly, max_age)
         if ok_gold and weekly:
             state["last_gold_weekly"] = now.isoformat()
         social_report, _ = run_agent("Social Watcher", social_watcher.run, test_mode, now)
