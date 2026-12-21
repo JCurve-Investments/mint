@@ -192,3 +192,11 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - CONFIRMED BUG: pit.py dates y_gold_fut*/y_dxy* one day early in US DST (Sundays present, Fridays missing). Fixed only inside
   stage6 (dst_fix). research/gold + Time Machine gold uncorrected. Fix needs user approval (changes published TM gold results).
 - Awaiting user decision on Phase 0/1 and allowlist (Deribit, Binance funding, ALFRED, GPR, WGC).
+
+## 31. FG-1: crypto order flow, regional gold premiums, cross-venue funding (21 Dec 2026), branch claude/project-thread-wxv1nr
+- AP request of 21 Dec 13:46 (ChatGPT's independent findings). Prereg research/flowgold/PREREG_FG1.md (14e5278, before scoring).
+- **0/12 pass.** BTC 0/5: paper reproduction T1 works 2018-22 (weekly IC +0.03, t 2.5) but not 2023-25H1 (IC +0.006, net negative);
+  multi-currency BTC flow, alt flow/breadth/dispersion/RS, boosted trees add no significant information beyond price-only
+  (best M4 +0.065 corr, Holm 0.25; overlay +2%/yr n.s.). Gold 0/6: WGC China/India premiums, signs hold OOS but small
+  (overlay +1.9%/yr, p 0.15) and vanish with a 14-day lag. X1 Binance-Deribit funding spread: -0.7%/yr vs T-bill 4.9% (2023-25H1).
+- Nothing for Phase D (hybrid). Report research/flowgold/REPORT_FG1.md. WGC file not committed (licence); copy in project files flowgold_raw/.
