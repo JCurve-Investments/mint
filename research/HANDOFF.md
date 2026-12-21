@@ -237,3 +237,13 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - Replication matches the pilot's event counts (47/36) and conclusions; hourly BTC rows match almost exactly. No test passes its gate after Holm.
 - Gold 5-session candidate NOT confirmed: fails 2008–2014 out-of-sample (Holm p 0.83), only works at 4–5 session exits, flips under the pit.py DST date bug, placebo 16%.
 - Potential: low as a direction signal (~125 events needed to confirm); possible use as an event-risk/volatility input (untested). Report: research/causal_pilot/REPORT.md.
+
+## 28. R&D Phase 3 lead: unified strategy + comparison report (21 Dec 2026) — branch claude/project-thread-evowtm, research only, NOT merged
+- Branch = claude/project-thread-1d7oe9 + merges of 2sv2g7, gk1a1j, kbd9og (HANDOFF union-merged).
+- research/v3/DO_NOT_REPEAT.md (failed approaches D1-D15, vol/magnitude/trading status, spent data), INTERFACE.md (component
+  forecast CSV contract, frozen variants), UNIFIED_PREREG.md (V3-U, af168b1fa, pushed before any run). Shared with the
+  direction, volatility, magnitude and news-reader threads.
+- research/v3/unified/u3.py → out/u3.json: C (conventional base), U3 (passed components only), U3-ML (meta-label), Current
+  MINT TM learner/frozen, all sim benchmarks, gates U1/U2/U3g, comparison-table metrics, trade diagnostics, costs ×2.
+- Historical results (RESULTS_INTERIM.md): direction DIR-1 failed → U3 = C. U3-ML fails U1 (BTC +2.7%/yr CI [−5.4, +10.6];
+  gold −2.3%/yr). Learning vs frozen fails. No holdout candidate yet. Volatility/magnitude results pending.
