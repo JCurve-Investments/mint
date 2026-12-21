@@ -219,3 +219,14 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - **Nothing passes to Phase 2** (gate failed; reader cannot be replayed on history anyway). Proposed V2-R2 fixes (24-h same-asset
   candidates, detection gap, running-total rule, taxonomy) to be pre-registered and tested on 136 dev-pool + fresh forward headlines.
 - Limits: labeller and reader are both Claude (AP audit sheet `audit_for_AP.csv`, 25 headlines); production Groq model untested.
+
+## 26. AI news reader V2-R2 (21 Dec 2026, branch claude/project-thread-gk1a1j, research/v2/reader/r2/)
+- Pre-registered (R2_PREREG.md) fixes for V2-R1's seven error types; new files only (reader_r2.py, prompt_r2.md,
+  guide_r2.md, r2/). Labels from two blind auditor instances with full 7-day context, third on disagreements, frozen first.
+- Gate, interim on 121 of 200 fresh headlines: event type 98.3%, novelty 97.5% (V2-R1 94.0% / 88.5%). Final at 200.
+- PR-1 (does better reading give better calls/profit than MINT): NOT shown. 79 reader calls, 24 h hit 58.2% vs MINT 55.7%
+  on the same headlines (p 0.79); +0.85% net per paper trade but Holm p 0.13 and explained by the falling market
+  (always-down 67%). 72 h MINT ahead.
+- Shadow mode: daily scheduled task (03:17 UTC) runs r2/shadow/run_shadow.py; commits to this branch only.
+- Reader feed for other threads: r2/data/reader_feed.csv and r2/shadow/reader_feed.csv (published, asset, fields, call).
+- Report: r2/R2_REPORT.md. Not merged.
