@@ -192,3 +192,12 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - CONFIRMED BUG: pit.py dates y_gold_fut*/y_dxy* one day early in US DST (Sundays present, Fridays missing). Fixed only inside
   stage6 (dst_fix). research/gold + Time Machine gold uncorrected. Fix needs user approval (changes published TM gold results).
 - Awaiting user decision on Phase 0/1 and allowlist (Deribit, Binance funding, ALFRED, GPR, WGC).
+
+## 24. Phase 0 (21 Dec 2026) — branch claude/project-thread-1d7oe9 (from chal), research only, NOT merged
+- **Date bug fixed** in `research/timemachine/data/pit.py` (`yahoo_trade_date`, DST-aware exchange time zone; same in `research/gold/data_gold.py`). Stored files repaired with `pit.py repair-dates` (originals in `store_legacy_dstbug/`). Verified against a fresh Yahoo download in a parallel thread: exact match over the development period. 3 July half-day bars (stamped 09:30) handled.
+- **Audit:** only GC=F and DX-Y.NYB were misdated; the `_lh` files had picked up the 1 Jul 2025 bar (never read; dropped); COT non-Tuesday dates now D+8. All other series, Stage 6 events, Stages 1–5 and live/paper engines checked: correct clocks.
+- **Re-runs:** BTC results identical (no BTC model uses gold/DXY). Gold TM learner +28.7%→+30.6%, frozen +12.0%→+15.6%; learner vs frozen still CI incl. 0; gold study 0/13; Stage 6 0/16. Earlier claim that the leak "could only flatter" was wrong; no verdict changed. Details: `research/phase0/PHASE0_REPORT.md`, `COMPARISON.md` (from `compare.py`), pre-fix outputs in `research/phase0/pre_fix/`.
+- `research/timemachine/engine.py` export now serialises numpy scalars (it crashed on the corrected gold run).
+- **Time Machine update ready:** branch `claude/timemachine-datefix` (from main, one file `docs/timemachine/replay_gold.json`). Needs "Merge claude/timemachine-datefix".
+- **Roadmap:** `research/phase0/ROADMAP_V2.md` — three independent tracks (direction, magnitude, volatility), awaiting approval.
+- **Pending:** Stage 6 H6/H7 gold + remaining BTC GDELT queries (GDELT 429; parallel thread "Run GDELT tests and check free data" retrying). Free-source reachability probe in the same thread. New cloud environment "mint-research" (personal) allows Yahoo, FRED, ALFRED, CFTC, Kraken Futures, GDELT, Kalshi, Hugging Face, Deribit, Binance, Bybit, GPR, WGC.
