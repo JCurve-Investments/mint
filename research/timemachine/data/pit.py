@@ -309,6 +309,10 @@ def repair_dates():
             # would have been written as 2 July). Found by re-downloading with the fixed fetcher (21 Dec 2026).
             if (d0.month, d0.day) == (7, 3) and d0.weekday() < 5 and d0 - dt.timedelta(days=1) not in old_days:
                 d, kept = d0, kept + 1
+            # Verified exception (fresh download, 21 Dec 2026): the old file's only bar near 4 July 2025 was the
+            # 4 July bar mislabelled 3 July; its 3 July bar was missing. Holdout period: cannot affect development results.
+            if name == "y_gold_fut" and d0 == dt.date(2025, 7, 3):
+                d = dt.date(2025, 7, 4)
             r = dict(r, t=d.isoformat() + "T00:00:00Z",
                      available_at=iso(dt.datetime.combine(d + dt.timedelta(days=1), dt.time(0, 0), UTC)))
             assert d not in out, (name, d)
