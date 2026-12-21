@@ -38,13 +38,12 @@ def fetch_yahoo_lh(name, ticker, desc):
     r = j["chart"]["result"][0]
     ts, qd = r.get("timestamp") or [], r["indicators"]["quote"][0]
     adj = (r["indicators"].get("adjclose") or [{}])[0].get("adjclose") or [None] * len(ts)
-    off = r["meta"].get("gmtoffset", 0)
     rows = {}
     for i, t in enumerate(ts):
         c = qd["close"][i]
         if c is None:
             continue
-        d = dt.datetime.fromtimestamp(t + off, pit.UTC).date()
+        d = pit.yahoo_trade_date(t, r["meta"])  # DST-aware exchange date (Phase 0 fix, 21 Dec 2026)
         if d >= CUTOFF:
             continue
         avail = dt.datetime.combine(d + dt.timedelta(days=1), dt.time(0, 0), pit.UTC)
@@ -97,10 +96,7 @@ HOL = holidays()
 
 
 def cot_available(d):
-    if d < dt.date(2001, 1, 1):
-        return dt.datetime.combine(d + dt.timedelta(days=14), dt.time(0, 0), pit.UTC)
-    late = any(h in HOL for h in (d + dt.timedelta(days=k) for k in range(-1, 4)))
-    return dt.datetime.combine(d + dt.timedelta(days=7 if late else 4), dt.time(0, 0), pit.UTC)
+    return pit.cot_available(d)  # one rule for both COT series (Phase 0, 21 Dec 2026)
 
 
 def fetch_cot_legacy_lh():

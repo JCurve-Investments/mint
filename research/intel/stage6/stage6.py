@@ -25,7 +25,10 @@ def dst_fix(d):
     return n if dt.datetime(n.year, n.month, n.day, tzinfo=NYZ).utcoffset() == dt.timedelta(hours=-4) else d
 
 def prices(name, start):
-    fx = dst_fix if name.startswith(("y_gold_fut", "y_dxy")) else (lambda d: d)
+    # The PIT store was repaired on 21 Dec 2026 (Phase 0); apply dst_fix only to an unrepaired (legacy) file,
+    # recognised by its Sunday bars, so results are identical on either store and the fix is never applied twice.
+    legacy = name.startswith(("y_gold_fut", "y_dxy")) and any(D(r["t"]).weekday() == 6 for r in pit.series(name))
+    fx = dst_fix if legacy else (lambda d: d)
     rows = [(fx(D(r["t"])), r["close"]) for r in pit.series(name) if r["close"] and r["close"] > 0]
     rows = sorted((d, c) for d, c in rows if start <= d < HOLD)
     d = [x for x, _ in rows]; p = np.array([c for _, c in rows], float)

@@ -61,3 +61,48 @@ def test_meta_files_exist():
     for n in NAMES:
         m = json.load(open(os.path.join(pit.STORE, n + ".meta.json")))
         assert m["rows"] == len(pit.series(n)) and m["rule"]
+
+
+# ---- Phase 0 (21 Dec 2026): date-bug regression tests
+EXCHANGE_SERIES = [n for n in NAMES if n.startswith("y_") and not n.startswith(("y_btc", "y_paxg"))]
+
+
+def test_no_weekend_bars_in_exchange_series():
+    for n in EXCHANGE_SERIES:
+        bad = [r["t"][:10] for r in pit.series(n) if pit.parse(r["t"]).weekday() >= 5]
+        assert not bad, (n, bad[:5])
+
+
+def test_gold_futures_track_gld_daily():
+    """Same-day returns of COMEX gold and GLD must agree once both are dated by New York trading day."""
+    import math
+    g = {r["t"][:10]: r["close"] for r in pit.series("y_gold_fut") if r["close"]}
+    e = {r["t"][:10]: r["close"] for r in pit.series("y_gld") if r["close"]}
+    days = sorted(d for d in g if d in e and "2014-01-01" <= d < "2025-07-01")
+    x = [math.log(g[b] / g[a]) for a, b in zip(days, days[1:])]
+    y = [math.log(e[b] / e[a]) for a, b in zip(days, days[1:])]
+    mx, my = sum(x) / len(x), sum(y) / len(y)
+    c = sum((a - mx) * (b - my) for a, b in zip(x, y)) / math.sqrt(sum((a - mx) ** 2 for a in x) * sum((b - my) ** 2 for b in y))
+    assert c >= 0.85, c
+
+
+def test_yahoo_trade_date_is_dst_aware():
+    meta = {"exchangeTimezoneName": "America/New_York", "gmtoffset": -18000}
+    summer = int(dt.datetime(2024, 7, 12, 4, 0, tzinfo=pit.UTC).timestamp())   # Fri 00:00 EDT
+    winter = int(dt.datetime(2024, 1, 12, 5, 0, tzinfo=pit.UTC).timestamp())   # Fri 00:00 EST
+    equity = int(dt.datetime(2024, 7, 12, 13, 30, tzinfo=pit.UTC).timestamp())  # Fri 09:30 EDT
+    assert pit.yahoo_trade_date(summer, meta) == dt.date(2024, 7, 12)
+    assert pit.yahoo_trade_date(winter, meta) == dt.date(2024, 1, 12)
+    assert pit.yahoo_trade_date(equity, meta) == dt.date(2024, 7, 12)
+    assert pit.yahoo_trade_date(summer, {"exchangeTimezoneName": "UTC", "gmtoffset": 0}) == dt.date(2024, 7, 12)
+
+
+def test_cot_non_tuesday_dates_are_delayed():
+    r = [r for r in pit.series("c_gold_cot") if r["t"].startswith("2020-12-21")]
+    assert r and r[0]["available_at"] >= "2020-12-29", r  # Christmas week: released Mon 28 Dec 15:30 ET
+
+
+def test_long_history_files_stop_before_holdout():
+    for n in NAMES:
+        if n.endswith("_lh"):
+            assert pit.series(n)[-1]["t"] < "2025-07-01", n

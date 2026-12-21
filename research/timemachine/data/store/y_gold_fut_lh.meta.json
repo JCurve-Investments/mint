@@ -5,8 +5,10 @@
  "rule": "daily bar for date D available D+1 00:00 UTC; rows on/after 2025-07-01 dropped (holdout)",
  "caveat": "use close for signals; GC=F is an unadjusted continuous front-month series (roll jumps included)",
  "name": "y_gold_fut_lh",
- "rows": 6231,
- "first": "2000-08-29T00:00:00Z",
+ "rows": 6230,
+ "first": "2000-08-30T00:00:00Z",
  "last": "2025-06-30T00:00:00Z",
- "fetched_at": "2026-12-21T03:27:13Z"
+ "fetched_at": "2026-12-21T03:27:13Z",
+ "date_fix": "2026-12-21: re-dated to New York trading date (DST bug); originals in store_legacy_dstbug/",
+ "holdout_drop": "2026-12-21: the 2025-07-01 bar (mislabelled 2025-06-30 by the DST bug) dropped"
 }

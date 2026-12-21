@@ -21,10 +21,12 @@ rules (conservative by design):
 Usage:
   python3 research/timemachine/data/pit.py fetch      # (re)download everything
   python3 research/timemachine/data/pit.py coverage   # print the coverage table
+  python3 research/timemachine/data/pit.py repair-dates  # one-off DST/COT date repair of stored files (21 Dec 2026)
 Store: research/timemachine/data/store/<name>.csv.gz
 """
 import csv, gzip, io, json, os, sys, time, urllib.request, datetime as dt
 from urllib.parse import urlencode
+from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STORE = os.path.join(HERE, "store")
@@ -54,6 +56,19 @@ def iso(t):
 
 def parse(s):
     return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+
+
+def yahoo_trade_date(ts, meta):
+    """Exchange-local trading date of a Yahoo daily bar.
+
+    Yahoo stamps futures/index daily bars (GC=F, DX-Y.NYB) at 00:00 exchange time. The old code added the
+    fetch-time `gmtoffset` (EST, -5 h) to every bar, so during US daylight saving time (EDT, -4 h) each bar
+    was dated ONE DAY EARLY (Sunday bars, no Friday bars): a look-ahead leak. Fixed 21 Dec 2026 (Phase 0):
+    use the exchange's own time zone, DST-aware, for every timestamp."""
+    tz = meta.get("exchangeTimezoneName")
+    if tz:
+        return dt.datetime.fromtimestamp(ts, ZoneInfo(tz)).date()
+    return dt.datetime.fromtimestamp(ts + meta.get("gmtoffset", 0), UTC).date()  # no zone given: old behaviour
 
 
 def get(url, tries=4, ua=True):
@@ -89,13 +104,12 @@ def fetch_yahoo(name, ticker, desc):
     r = j["chart"]["result"][0]
     ts, qd = r.get("timestamp") or [], r["indicators"]["quote"][0]
     adj = (r["indicators"].get("adjclose") or [{}])[0].get("adjclose") or [None] * len(ts)
-    off = r["meta"].get("gmtoffset", 0)
     rows, today = {}, dt.datetime.now(UTC).date()
     for i, t in enumerate(ts):
         c = qd["close"][i]
         if c is None:
             continue
-        d = (dt.datetime.fromtimestamp(t + off, UTC)).date()  # exchange-local trading date
+        d = yahoo_trade_date(t, r["meta"])  # exchange-local trading date (DST-aware)
         if d >= today:  # today's bar is still forming: not a finished daily close
             continue
         avail = dt.datetime.combine(d + dt.timedelta(days=1), dt.time(0, 0), UTC)
@@ -185,10 +199,7 @@ def fetch_cot_gold():
     rows = []
     for x in data:
         d = dt.date.fromisoformat(x["report_date_as_yyyy_mm_dd"][:10])
-        # Normal release Friday (D+3) 15:30 ET. Weeks with a US federal holiday Mon-Fri release later:
-        # use D+7 for any week containing a holiday from the small fixed list below, else D+4 00:00 UTC.
-        late = any(h in US_HOLIDAYS for h in (d + dt.timedelta(days=k) for k in range(-1, 4)))
-        avail = dt.datetime.combine(d + dt.timedelta(days=7 if late else 4), dt.time(0, 0), UTC)
+        avail = cot_available(d)
         g = lambda k: float(x.get(k) or 0)
         rows.append({"t": d.isoformat() + "T00:00:00Z", "available_at": iso(avail),
                      "open_interest": g("open_interest_all"),
@@ -218,7 +229,7 @@ def fetch_binance_funding_hf():
 
 def _holidays():
     out = set()
-    for y in range(2005, 2028):
+    for y in range(1986, 2031):
         out |= {dt.date(y, 1, 1), dt.date(y, 7, 4), dt.date(y, 12, 25), dt.date(y, 11, 11)}
         # Monday holidays: MLK (3rd Mon Jan), Presidents (3rd Mon Feb), Memorial (last Mon May), Labor (1st Mon Sep), Columbus (2nd Mon Oct)
         def nth(month, n, wd=0):
@@ -234,6 +245,81 @@ def _holidays():
 
 
 US_HOLIDAYS = _holidays()
+
+
+def cot_available(d):
+    """When a COT report with position date D could first be used (00:00 UTC on the returned day).
+    Normal: Tuesday position, released Friday 15:30 ET -> D+4 (Saturday 00:00 UTC).
+    Weeks with a US federal holiday release later -> D+7.
+    Non-Tuesday position dates (holiday schedules, e.g. Mon 2020-12-21 released Mon 28 Dec) -> D+8,
+    conservative; the old rule let a few of these through up to 3 days early (Phase 0 audit, 21 Dec 2026).
+    Position dates before 2001 -> D+14 (the 1990s release schedule was not always the Friday one)."""
+    if d < dt.date(2001, 1, 1):
+        k = 14
+    elif d.weekday() != 1:
+        k = 8
+    else:
+        k = 7 if any(h in US_HOLIDAYS for h in (d + dt.timedelta(days=j) for j in range(-1, 4))) else 4
+    return dt.datetime.combine(d + dt.timedelta(days=k), dt.time(0, 0), UTC)
+
+
+def dst_shift(d):
+    """Map a date written by the OLD Yahoo fetcher (fixed EST offset) to the true New York trading date:
+    +1 day whenever New York is on EDT at 00:00 of that next day. Used only by repair_dates()."""
+    n = d + dt.timedelta(days=1)
+    return n if dt.datetime(n.year, n.month, n.day, tzinfo=ZoneInfo("America/New_York")).utcoffset() == dt.timedelta(hours=-4) else d
+
+
+# Series written by the old fetcher with bars stamped 00:00 New York time (checked: weekday counts by DST state).
+DST_BUGGED = ("y_gold_fut", "y_dxy", "y_gold_fut_lh", "y_dxy_lh")
+COT_SERIES = ("c_gold_cot", "c_gold_cot_legacy_lh")
+
+
+def _write_raw(name, rows, meta_update):
+    fields = list(rows[0].keys())
+    rows = sorted(rows, key=lambda r: (r["t"], r["available_at"]))
+    with gzip.open(os.path.join(STORE, name + ".csv.gz"), "wt", newline="") as f:
+        w = csv.DictWriter(f, fields)
+        w.writeheader()
+        w.writerows(rows)
+    mp = os.path.join(STORE, name + ".meta.json")
+    meta = json.load(open(mp))
+    meta.update(meta_update, rows=len(rows), first=rows[0]["t"], last=rows[-1]["t"])
+    json.dump(meta, open(mp, "w"), indent=1)
+
+
+def repair_dates():
+    """One-off, idempotent repair of the stored files (no network needed). Originals are kept in store_legacy_dstbug/.
+    * DST_BUGGED Yahoo series: re-date each bar to its New York trading date; available_at = date + 1 day.
+    * COT series: recompute available_at with cot_available()."""
+    for name in DST_BUGGED:
+        with gzip.open(os.path.join(STORE, name + ".csv.gz"), "rt") as f:
+            rows = list(csv.DictReader(f))
+        if not any(dt.date.fromisoformat(r["t"][:10]).weekday() == 6 for r in rows):
+            print(f"{name}: no Sunday bars, already repaired")
+            continue
+        out = {}
+        for r in rows:
+            d = dst_shift(dt.date.fromisoformat(r["t"][:10]))
+            r = dict(r, t=d.isoformat() + "T00:00:00Z",
+                     available_at=iso(dt.datetime.combine(d + dt.timedelta(days=1), dt.time(0, 0), UTC)))
+            assert d not in out, (name, d)
+            if name.endswith("_lh") and d >= dt.date(2025, 7, 1):
+                continue  # long-history files stop before the holdout; the bug had let the 2025-07-01 bar in as "2025-06-30"
+            out[d] = r
+        _write_raw(name, list(out.values()), {"date_fix": "2026-12-21: re-dated to New York trading date (DST bug); originals in store_legacy_dstbug/"})
+        print(f"{name}: {len(out)} bars re-dated")
+    for name in COT_SERIES:
+        with gzip.open(os.path.join(STORE, name + ".csv.gz"), "rt") as f:
+            rows = list(csv.DictReader(f))
+        n = 0
+        for r in rows:
+            a = iso(cot_available(dt.date.fromisoformat(r["t"][:10])))
+            n += a != r["available_at"]
+            r["available_at"] = a
+        _write_raw(name, rows, {"date_fix": "2026-12-21: non-Tuesday position dates available D+8 (was D+4/D+7)"})
+        print(f"{name}: {n} availability times changed")
+    _CACHE.clear()
 
 
 def fetch_all():
@@ -310,6 +396,9 @@ def coverage():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "coverage"
+    if cmd == "repair-dates":
+        repair_dates()
+        sys.exit(0)
     if cmd == "fetch":
         bad = fetch_all()
         sys.exit(1 if bad else 0)
