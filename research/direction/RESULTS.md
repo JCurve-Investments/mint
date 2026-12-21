@@ -63,6 +63,13 @@ Trading columns are descriptive (0.18% round trip, no funding, same evaluation d
 Not testable historically (training-window hindsight; reader cannot run here; post-cutoff archive is in the
 holdout). Forward protocol in `PREREG.md` §6. Until it reports, the reader's direction value is unknown.
 
+Early forward evidence from the reader thread (branch claude/project-thread-gk1a1j, research/v2/reader/r2/R2_REPORT.md,
+received 21 Dec): V2-R2 reads far better (event type 98.3%, novelty 97.5%, mechanism 95% on 121 fresh headlines) but
+its pre-registered direction test does not beat MINT: 79 calls 9 Nov–21 Dec, 24 h hit 58.2% vs MINT 55.7% on the same
+headlines (McNemar p 0.79); at 72 h MINT is ahead (62.8% vs 57.7%); always-down on the same events hit 67%. Better
+understanding of the mechanism did not become better direction, matching DIAGNOSIS §2.1–2.2. 79 calls is far below
+the 600 needed for a verdict, so this is consistent with, not proof of, no direction value.
+
 ## Implications
 - Direction remains the one capability MINT cannot demonstrate, after the 15 earlier approaches (DO_NOT_REPEAT D1–D15) and this 10-test round.
 - The realistic route to profit stays: momentum (BM), carry (BC) and volatility/risk control, with direction calls
