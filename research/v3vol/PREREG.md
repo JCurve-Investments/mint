@@ -106,3 +106,24 @@ Panel day d uses the forecast made at the close `sim.Data.close_date[d]`.
 
 No threshold, term, window or rule above may change after outcomes are seen; any change needs a new name and the old
 result stays in the record.
+
+---
+## Addendum A (21 Dec 2026, ~09:20 UTC): scoring bug found and fixed before any result was reported
+The first run of `study.py` scored each forecast (stored at the row of the close where it is made) against r² of the
+**same** row instead of the next session. That leaks the day's own move into the score. It was caught by the
+robustness script (whose horizon tables were aligned correctly and disagreed). `score()` now uses r²_{t+1}. Nothing in
+sections 1–8 changed. The misaligned output is kept in `out/bugged_first_run/` for the record and must not be quoted.
+
+## Addendum B: stage 2 (written after the corrected stage-1 results, before any stage-2 outcome)
+Stage 1 (corrected) found: log-HAR (C1) is worse than the previous-best range HAR (B2) for both assets; the only clear
+gain is gold implied vol (GVZ) added to C1. Stage 2 asks two follow-up questions **suggested by those outcomes**, so it is
+scored only on windows that no earlier V2/V3 test scored (fits may use earlier data, as always walk-forward):
+gold 2009-07-01..2012-12-31 (GVZ starts 2008-06), BTC 2018-06-01..2019-12-31 (5-minute RV starts 2017-08).
+| # | Comparison | Asset |
+|---|---|---|
+| S1 | B2 + GVZ term vs B2. GVZ enters the linear |r|-unit HAR as GVZ/100/√252 (same units as the regressors) | gold |
+| S2 | B2 + GVZ vs B0 EWMA20 (current MINT) | gold |
+| S3 | Equal-weight average of the B2 and C1 variance forecasts vs B2 | BTC |
+| S4 | Equal-weight average of the B2 and C3 (C1 + log GVZ) variance forecasts vs B2 | gold |
+Same loss, bootstrap and gate as section 3; **Holm across these 4 only** (a separate, exploratory family). A stage-2 pass
+is a lead that needs forward confirmation; it does not change the stage-1 nomination rule (section 6).
