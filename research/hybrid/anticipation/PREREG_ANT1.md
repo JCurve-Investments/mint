@@ -33,8 +33,8 @@ This is reported with every result.
 
 ## 2. Decision times
 - tau_pre = 00:00 UTC on the calendar day **before** the release day (works for both assets: a gold position decided then
-  is filled at the close before the release and earns the release-day close-to-close move; BTC likewise earns the
-  calendar day before release plus... see A2 for the exact window).
+  is filled at the close before the release and earns the release-day close-to-close move; for BTC the information
+  known at tau_pre is used for the position held over the release day, see r_rel in section 4).
 - A1 and A3 use tau_pre for both assets. Kalshi at tau_pre is about 32.5 hours before the 08:30 ET release.
 
 ## 3. Independent nowcasts (fixed specifications)
