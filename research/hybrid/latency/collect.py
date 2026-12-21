@@ -137,9 +137,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--loop", type=int, default=0, help="seconds between polls (0 = one pass)")
     ap.add_argument("--minutes", type=float, default=50)
+    ap.add_argument("--run", default="", help="write to forward/runs/<run>/ (scheduled windows; fresh state)")
     a = ap.parse_args()
-    HERE.mkdir(exist_ok=True)
-    items_f, polls_f, state_f = HERE / "items.jsonl", HERE / "polls.jsonl", HERE / "state.json"
+    d = HERE / "runs" / a.run if a.run else HERE
+    d.mkdir(parents=True, exist_ok=True)
+    items_f, polls_f, state_f = d / "items.jsonl", d / "polls.jsonl", d / "state.json"
     st = json.loads(state_f.read_text()) if state_f.exists() else {"seen": [], "ok_sources": []}
     seen, ok_before = set(st["seen"]), set(st["ok_sources"])
     end = time.time() + a.minutes * 60
