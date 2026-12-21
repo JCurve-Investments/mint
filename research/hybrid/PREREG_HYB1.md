@@ -48,3 +48,6 @@ walk predictions (journal_<asset>_HYB.csv), never predictions from params fitted
 ## Amendment (21 Dec 2026, 11:35 UTC, before any run with workstream components)
 AP asked to finish today. Component cutoff moved from 23 Dec 23:59 UTC to **21 Dec 14:00 UTC**. Components delivered
 later go to HYB-2. Nothing else changes.
+
+## Note (21 Dec 2026, 11:50 UTC): all components delivered before the cutoff
+WS-B latency (e1ea7fdfa), WS-C anticipation (6ca86c6, features copied to research/hybrid/anticipation/out/forecasts_<asset>.csv) and WS-D quant/risk (6eb94c26f) were all delivered by 11:38 UTC, before the 14:00 UTC cutoff. The final HYB-1 run therefore starts now with every delivered component; nothing later enters HYB-1. Final evaluation code: research/hybrid/engine/final_eval.py (gates G1-G5 exactly as above; G3 ablation by the component groups in export_replay.GROUPS; G4 slope CI by 21-day block bootstrap).
