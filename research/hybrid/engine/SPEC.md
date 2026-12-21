@@ -35,3 +35,27 @@ mu_r = mu_z x sigma5. c = round-trip cost (2 x (fee + slip)). Long-flat:
 ## Comparison variants (same simulator, sim.run, same costs)
 QNT = conventional base C (trend x vol sizing, research/v3/unified/u3.py); INT = stack with economic features only (no
 quant features); HYB; HYBF; Original MINT = published TM learner; buy-and-hold.
+
+## Amendment 2 (21 Dec 2026, after the first BTC run; numerical defects, not tuning)
+The first run showed an impossible frozen-hybrid Brier score (0.45) and overflow warnings. Cause: features that are
+nearly constant before 2020 (e.g. BTC funding, where only the assumed rate exists early) get a tiny training s.d., so later
+values standardise to huge numbers. Fixes: standardised features are clipped to [-5, 5]; in the frozen variant a DIR-1
+model without a frozen twin is left out instead of using its learning version (that leaked learning into "frozen").
+The first run's numbers are kept in out/first_run_btc.json for the record.
+
+## Amendment 3 (21 Dec 2026, after the v0 run; design change, counted as a new configuration)
+v0 (stack decides alone) lost to quant-only on both assets: BTC -8.2%/yr [90% CI -23.4, +4.5], gold -7.3%/yr [-12.8, -1.6].
+Diagnosis: ridge shrinkage pulls the stack toward "no position", so it discards the trend rule's payoff asymmetry. The
+principle "no component gets an arbitrary weight" means shrinking toward the **proven baseline**, not toward zero.
+v1 (now the primary HYB/HYBF/INT rule): the quant base rule is the default position; the stack overrides it only when
+its expected 5-session return clears the round-trip cost c (veto a base long after 2 consecutive days with mu_r < -c;
+enter when the base is flat and mu_r > c; exit that entry as in v0). Sizing and drawdown brake unchanged. v0 results are
+still reported (suffix _v0). Gates are judged on v1; the configuration count rises by 3.
+
+## Amendment 4 (21 Dec 2026, after the v1 run; admission rule, counted as a new configuration)
+v1 was worse than v0 for BTC (-12.1%/yr vs quant-only) and gold (-7.4%/yr): the stack's 5-session forecasts have no
+skill (Brier skill about 0), so cost-hurdle overrides are noise that cuts trend rides. Following the brief ("contribution
+reflects demonstrated value"), the override is now **admitted day by day only when the stack's own past out-of-sample
+predictions show skill**: rank correlation of predicted vs realised z over the last 250 known predictions, one-sided
+p < 0.05. Otherwise the position is the quant base. v2 = this gated rule; v0/v1 still reported. No further changes to
+the HYB-1 decision rule will be made after this amendment; new ideas go to HYB-2.
