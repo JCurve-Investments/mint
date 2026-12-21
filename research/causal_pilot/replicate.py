@@ -1,7 +1,6 @@
 """Independent re-implementation of the 'MINT Causal Intelligence' FOMC pilot protocol.
-import warnings; warnings.filterwarnings("ignore")
 Written from the protocol text only; no MINT engine code is used. Holdout (>= 2025-07-01) is never read."""
-import json, os, sys
+import json, os, sys, warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
