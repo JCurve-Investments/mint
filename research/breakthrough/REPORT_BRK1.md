@@ -67,3 +67,8 @@ Verdict: no pass. **Lead:** exchange net flow (F3) has the predicted sign in bot
 adjustment, but the pre-registered way to use it (halve exposure when unfavourable) costs more beta than it saves.
 Any retest needs a forward-only design (e.g. a crash-risk/magnitude use rather than exposure cuts), never a re-fit
 on this sample. Stablecoin growth and the Coinbase premium add nothing to trend.
+
+## Dashboard
+"MINT gap to desired" https://claude.ai/artifact/EgTbVcz72kcLfduMMxVBAU (data files and page copied in dashboard/).
+Added after BRK-2: proposal FWD-RANGE (forward range calibration): MAG-1's coverage gap vs current MINT (~17pp)
+needs only about 80-120 days of forward data per asset for a verdict, the fastest decidable improvement on record.

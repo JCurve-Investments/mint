@@ -1,0 +1,240 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.mg{display:grid;gap:var(--cds-gap-xl);font-variant-numeric:tabular-nums}
+.mg h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0}
+.mg h2{font-size:var(--cds-font-size-heading);margin:0 0 var(--cds-gap-sm)}
+.mg p{margin:0;max-width:72ch}
+.mg .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.mg .goal{border-left:3px solid var(--color-ok);padding-left:var(--cds-pad-md)}
+.mg .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.mg .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.mg .big{font-family:var(--font-anthropic-serif);font-size:38px;line-height:1}
+.mg .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--cds-gap-md)}
+.mg .bar{height:10px;background:var(--cds-chart-grid);border-radius:5px;overflow:hidden;margin:4px 0 8px}
+.mg .bar i{display:block;height:100%;border-radius:5px}
+.mg .lbl{display:flex;justify-content:space-between;gap:8px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.mg dl{margin:var(--cds-gap-sm) 0 0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 10px;font-size:14px}
+.mg dt{color:var(--color-fg-muted)}
+.mg dd{margin:0}
+.mg .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid var(--color-border-line);color:var(--color-fg-muted)}
+.mg .crit{color:var(--color-bad);border-color:var(--color-bad)}
+.mg .rows{display:grid;gap:6px}
+.mg .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
+.mg .track{position:relative;height:18px;background:var(--cds-chart-grid);border-radius:3px}
+.mg .track i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.mg .track b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--cds-chart-reference)}
+.mg .scroll{overflow-x:auto}
+.mg table{border-collapse:collapse;width:100%;font-size:14px}
+.mg th,.mg td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.mg th{color:var(--color-fg-muted);font-weight:500}
+.mg .sol summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.mg .sol summary strong{font-size:16px}
+.mg .score{font-size:12px;color:var(--color-fg-muted)}
+.mg ul{margin:0;padding-left:1.2em}
+.mg .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--cds-gap-md)}
+@media(max-width:560px){.mg .row{grid-template-columns:minmax(0,1fr) 6.5em}.mg .row .track{grid-column:1/-1;order:3}}
+</style>
+<div class="mg">
+  <header id="top">
+    <h1>MINT's gap is information, not engineering</h1>
+    <p style="margin-top:12px">Every tested source of profit that MINT has today is a known premium (trend, carry) or cost and risk control. Of the experiments summarised here, <b data-draw="passed" data-source="k_tests">—</b> of <b data-draw="tests" data-source="k_tests">—</b> tests passed, all of them in carry and latency. Intelligence still adds no measurable profit, and most live forward tests cannot reach a verdict within a year.</p>
+  </header>
+
+  <section id="desired" class="card goal">
+    <h2>Our desired MINT</h2>
+    <p>One paper book per asset (Bitcoin, gold) that harvests proven premia, sizes risk from calibrated ranges, uses intelligence only where it measurably cuts risk or cost, learns only what can be learned, and proves every claim on unseen data.</p>
+  </section>
+
+  <section id="kpis" class="kpis">
+    <div class="card" id="kpi-eng" data-embeddable><div class="muted">Engineering progress (gates met)</div><div class="big"><span data-draw="eng" data-source="k_eng">—</span>%</div><div class="muted">Diagnosed, passed in history, running forward: average over six problems</div></div>
+    <div class="card" id="kpi-fwd" data-embeddable><div class="muted">Forward validation progress</div><div class="big"><span data-draw="fwd" data-source="k_fwd">—</span>%</div><div class="muted">First forward decisions are on 22 Dec 2026</div></div>
+    <div class="card" id="kpi-sharpe" data-embeddable><div class="muted">Best BTC book, Sharpe (historical)</div><div class="big" data-source="profit" data-field="sharpe" data-where="book=One-book" data-draw="sharpe">—</div><div class="muted">One-book; quant only is shown below</div></div>
+    <div class="card" id="kpi-intel" data-embeddable><div class="muted">Intelligence contribution</div><div style="font-size:20px;line-height:1.3;margin-top:6px" data-draw="intel" data-source="caps" data-field="current" data-where="problem=Intelligence%20contributing%20to%20profit">—</div><div class="muted">Both assets, HYB-1 ablation</div></div>
+  </section>
+
+  <section id="problems">
+    <h2>The six problems: where each one stands</h2>
+    <p class="muted" style="margin-bottom:12px">Engineering bar: three gates (root cause found, a fix passes a pre-registered historical test, the fix runs forward). Forward bar: days logged against the days needed for an 80% chance of a verdict.</p>
+    <div class="grid2" data-draw="caps" data-source="caps"></div>
+  </section>
+
+  <section id="profit" class="card" data-embeddable>
+    <h2>Net profitability by book, 2020 to mid-2025 (historical, not proof)</h2>
+    <p class="muted" style="margin-bottom:12px">Bars show Sharpe ratio; compound annual return and worst drawdown are printed. The gain over quant-only comes from carry and risk control, not intelligence.</p>
+    <div class="rows" data-draw="profit" data-source="profit" role="img" aria-label="Sharpe ratio by book for Bitcoin and gold"></div>
+  </section>
+
+  <section id="power" class="card" data-embeddable>
+    <h2>Only big effects can be confirmed forward within a few years</h2>
+    <p class="muted" style="margin-bottom:12px">Years of live data needed for an 80% chance of a verdict if the historical effect is real (bar), log scale. The marker is 1 year, the length of today's forward tests.</p>
+    <div class="rows" data-draw="power" data-source="fwd" role="img" aria-label="Years of forward data needed per test, log scale"></div>
+  </section>
+
+  <section id="solutions">
+    <h2>Proposed solutions, ranked by impact, feasibility and evidence</h2>
+    <div class="rows" data-draw="sols" data-source="sols"></div>
+  </section>
+
+  <section id="accel" class="two">
+    <div class="card"><h2>Can be accelerated now</h2><ul>
+      <li>Historical tests on free data: done in hours, not weeks.</li>
+      <li>Power checks before launching any forward test.</li>
+      <li>Range calibration: a verdict in months, because every day is scored.</li>
+      <li>Early stopping with anytime-valid tests, without extra false alarms.</li>
+    </ul></div>
+    <div class="card"><h2>Genuinely needs new market time</h2><ul>
+      <li>Anything judged on P&amp;L: even the largest effect (one-book) needs more than a year.</li>
+      <li>News reader and options open interest: no usable history exists.</li>
+      <li>The locked holdout: used once, only for a candidate that passes every gate.</li>
+    </ul></div>
+  </section>
+
+  <section id="experiments" class="card">
+    <h2>Experiment log</h2>
+    <div class="scroll"><table data-source="exps" data-row-key="id">
+      <thead><tr><th data-field="id">Study</th><th data-field="idea">Idea</th><th data-field="tests">Tests</th><th data-field="passed">Passed</th><th data-field="best_result">Best result</th><th data-field="verdict">Verdict</th></tr></thead>
+      <tbody data-draw="exps"></tbody>
+    </table></div>
+  </section>
+
+  <section id="deleted" class="card">
+    <h2>Deleted: no measurable value</h2>
+    <div class="scroll"><table data-source="deleted" data-row-key="component">
+      <thead><tr><th data-field="component">Component</th><th data-field="evidence">Evidence</th><th data-field="decision">Decision</th></tr></thead>
+      <tbody data-draw="deleted"></tbody>
+    </table></div>
+  </section>
+
+  <p class="muted">All results use 2020 to June 2025 (and older) data. The holdout from 1 July 2025 stays locked. Everything is paper only.</p>
+</div>
+<script>
+{
+  const ok = (id) => dash.data(id).status === 'ok';
+  const rows = (id) => (ok(id) ? dash.data(id).data : []);
+  const num = (v) => +v;
+  dash.calc('k_tests', {inputs: ['exps'], title: 'Tests run and passed', description: 'Sum of tests and passes over the experiment log',
+    fn: (exps) => [{tests: d3.sum(exps, (r) => +r.tests), passed: d3.sum(exps, (r) => +r.passed)}]});
+  dash.calc('k_eng', {inputs: ['caps'], title: 'Average engineering progress', description: 'Mean of eng_pct over the six problems',
+    fn: (caps) => Math.round(d3.mean(caps, (r) => +r.eng_pct))});
+  dash.calc('k_fwd', {inputs: ['caps'], title: 'Average forward progress', description: 'Mean of fwd_pct over the six problems',
+    fn: (caps) => Math.round(d3.mean(caps, (r) => +r.fwd_pct))});
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const mark = (e, src, field, where) => { e.dataset.source = src; e.dataset.field = field; if (where) e.dataset.where = where; return e; };
+  const enc = (s) => encodeURIComponent(s);
+
+  dash.draw('tests', (e) => { const d = dash.data('k_tests'); e.textContent = d.status === 'ok' && d.data ? d.data[0].tests : '—'; });
+  dash.draw('passed', (e) => { const d = dash.data('k_tests'); e.textContent = d.status === 'ok' && d.data ? d.data[0].passed : '—'; });
+  dash.draw('eng', (e) => { const d = dash.data('k_eng'); e.textContent = d.status === 'ok' && d.data != null ? d.data : '—'; });
+  dash.draw('fwd', (e) => { const d = dash.data('k_fwd'); e.textContent = d.status === 'ok' && d.data != null ? d.data : '—'; });
+  dash.draw('intel', (e) => { const r = rows('caps').find((x) => x.problem === 'Intelligence contributing to profit'); e.textContent = r ? r.current : '—'; });
+  dash.draw('sharpe', (e) => { const r = rows('profit').find((x) => x.book === 'One-book'); e.textContent = r ? (+r.sharpe).toFixed(2) : '—'; });
+
+  dash.draw('caps', (box) => {
+    box.replaceChildren();
+    const d = dash.data('caps');
+    if (d.status === 'error') { box.textContent = 'The problem list failed to load.'; return; }
+    if (d.status !== 'ok') { box.textContent = '—'; return; }
+    for (const r of d.data) {
+      const w = 'problem=' + enc(r.problem);
+      const c = el('article', 'card');
+      const h = el('div'); h.style.cssText = 'display:flex;justify-content:space-between;gap:8px;align-items:baseline';
+      h.append(mark(el('strong', null, r.problem), 'caps', 'problem', w), mark(el('span', 'tag' + (r.importance === 'Critical' ? ' crit' : ''), r.importance), 'caps', 'importance', w));
+      c.append(h);
+      const bar = (label, field, pct, color, note) => {
+        const l = el('div', 'lbl'); l.append(el('span', null, label));
+        const v = mark(el('span', null, pct + '%'), 'caps', field, w); l.append(v);
+        const b = el('div', 'bar'); const i = el('i'); i.style.width = Math.max(pct, 1) + '%'; i.style.background = color; b.append(i);
+        c.append(l, b);
+        if (note) c.append(note);
+      };
+      bar('Engineering', 'eng_pct', +r.eng_pct, dash.colors[0]);
+      const need = +r.fwd_days_needed;
+      const n = el('div', 'muted'); n.style.marginTop = '-4px';
+      n.append(document.createTextNode(need ? ('Needs about ' + d3.format(',')(need) + ' days on ') : 'No forward test yet: '));
+      n.append(mark(el('span', null, r.forward_test), 'caps', 'forward_test', w));
+      bar('Forward validation', 'fwd_pct', +r.fwd_pct, dash.colors[1], n);
+      const dl = el('dl');
+      for (const [k, f] of [['Now', 'current'], ['Desired', 'desired'], ['Root cause', 'root_cause'], ['Wrong assumption', 'wrong_assumption'], ['Limit', 'limit'], ['Next step', 'next_step']]) {
+        dl.append(el('dt', null, k), mark(el('dd', null, r[f]), 'caps', f, w));
+      }
+      c.append(dl);
+      box.append(c);
+    }
+  });
+
+  dash.draw('profit', (box) => {
+    box.replaceChildren();
+    const d = dash.data('profit');
+    if (d.status === 'error') { box.textContent = 'Profit figures failed to load.'; return; }
+    if (d.status !== 'ok') { box.textContent = '—'; return; }
+    const max = d3.max(d.data, (r) => +r.sharpe);
+    let last = '';
+    for (const r of d.data) {
+      if (r.asset !== last) { const g = el('div', null, r.asset === 'BTC' ? 'Bitcoin' : 'Gold'); g.style.cssText = 'font-weight:600;margin-top:6px'; box.append(g); last = r.asset; }
+      const w = 'asset=' + enc(r.asset) + '&book=' + enc(r.book);
+      const row = el('div', 'row');
+      row.append(mark(el('span', null, r.book), 'profit', 'book', w));
+      const t = el('div', 'track'); const i = el('i'); i.style.width = Math.max(0, +r.sharpe / max * 100) + '%';
+      i.style.background = /One-book|Hybrid/.test(r.book) ? dash.colors[0] : 'var(--cds-chart-muted)';
+      t.append(i); row.append(t);
+      const v = el('span'); v.append(mark(el('b', null, (+r.sharpe).toFixed(2)), 'profit', 'sharpe', w));
+      const s = el('span', 'muted'); s.append(document.createTextNode(' '), mark(el('span', null, (+r.cagr).toFixed(1)), 'profit', 'cagr', w), document.createTextNode('%/yr, DD '), mark(el('span', null, (+r.maxdd).toFixed(0)), 'profit', 'maxdd', w), document.createTextNode('%'));
+      v.append(el('br'), s); row.append(v);
+      box.append(row);
+    }
+  });
+
+  dash.draw('power', (box) => {
+    box.replaceChildren();
+    const d = dash.data('fwd');
+    if (d.status === 'error') { box.textContent = 'Forward test figures failed to load.'; return; }
+    if (d.status !== 'ok') { box.textContent = '—'; return; }
+    const lo = Math.log10(0.1), hi = Math.log10(500);
+    const pos = (y) => Math.min(100, Math.max(1, (Math.log10(y) - lo) / (hi - lo) * 100));
+    for (const r of d.data) {
+      const w = 'test=' + enc(r.test);
+      const row = el('div', 'row');
+      const name = el('span'); name.append(mark(el('span', null, r.test), 'fwd', 'test', w)); name.append(el('br'), mark(el('span', 'muted', r.effect), 'fwd', 'effect', w));
+      row.append(name);
+      const t = el('div', 'track'); const i = el('i'); i.style.width = pos(+r.years_80) + '%';
+      i.style.background = +r.years_80 <= 3 ? 'var(--color-ok)' : +r.years_80 <= 10 ? dash.colors[0] : 'var(--cds-chart-status-critical)';
+      const m = el('b'); m.style.left = pos(1) + '%'; t.append(i, m); row.append(t);
+      const v = el('span'); v.append(mark(el('b', null, (+r.years_80 < 1 ? (+r.years_80 * 12).toFixed(0) + ' months' : (+r.years_80).toFixed(1) + ' yrs')), 'fwd', 'years_80', w));
+      row.append(v);
+      box.append(row);
+    }
+  });
+
+  dash.draw('sols', (box) => {
+    box.replaceChildren();
+    const d = dash.data('sols');
+    if (d.status === 'error') { box.textContent = 'Solutions failed to load.'; return; }
+    if (d.status !== 'ok') { box.textContent = '—'; return; }
+    for (const r of d.data) {
+      const w = 'rank=' + enc(r.rank);
+      const det = el('details', 'card sol'); if (+r.rank <= 3) det.open = true;
+      const s = el('summary');
+      s.append(mark(el('strong', null, r.rank + '. ' + r.solution), 'sols', 'solution', w), mark(el('span', 'tag', r.status), 'sols', 'status', w),
+        el('span', 'score', 'Impact ' + r.impact + '/5 · feasibility ' + r.feasibility + '/5 · evidence ' + r.evidence_strength + '/5'));
+      det.append(s);
+      const dl = el('dl');
+      for (const [k, f] of [['Why', 'reasoning'], ['Evidence', 'evidence'], ['Profit effect', 'contribution'], ['Data needed', 'data_infra'], ['Time and cost', null], ['Experiment', 'experiment'], ['Success', 'success'], ['Failure', 'failure']]) {
+        const dd = f ? mark(el('dd', null, r[f]), 'sols', f, w) : el('dd', null, r.time + ', ' + r.cost.toLowerCase());
+        dl.append(el('dt', null, k), dd);
+      }
+      det.append(dl); box.append(det);
+    }
+  });
+
+  const table = (name, id, cols) => dash.draw(name, (tb) => {
+    tb.replaceChildren();
+    const d = dash.data(id);
+    if (d.status !== 'ok') { const tr = el('tr'); const td = el('td', null, d.status === 'error' ? 'Failed to load.' : '—'); td.colSpan = cols.length; tr.append(td); tb.append(tr); return; }
+    for (const r of d.data) { const tr = el('tr'); for (const c of cols) tr.append(el('td', null, r[c])); tb.append(tr); }
+  });
+  table('exps', 'exps', ['id', 'idea', 'tests', 'passed', 'best_result', 'verdict']);
+  table('deleted', 'deleted', ['component', 'evidence', 'decision']);
+}
+</script>
