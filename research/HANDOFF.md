@@ -192,3 +192,9 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - CONFIRMED BUG: pit.py dates y_gold_fut*/y_dxy* one day early in US DST (Sundays present, Fridays missing). Fixed only inside
   stage6 (dst_fix). research/gold + Time Machine gold uncorrected. Fix needs user approval (changes published TM gold results).
 - Awaiting user decision on Phase 0/1 and allowlist (Deribit, Binance funding, ALFRED, GPR, WGC).
+
+## 31. Reverse-engineering profitability REV-1/REV-2 (21 Dec 2026) — branch claude/project-thread-8jrmvn, research only
+- Prereg REV-1 c67855ddf (BTC/gold, discover 2020-22, confirm 2023-25H1), REV-2 e81af5630 (27 Yahoo markets, 2000-09 vs 2010-19). Both before data.
+- Code research/reverse (rev.py, study_rev1.py, study_rev2.py, fetch.py; raw data in $RDATA outside the repo). Report REPORT_REV.md; dashboard https://claude.ai/artifact/T7BoVV17qfbeDQnjexfPPS (copy in dashboard/).
+- Result: 0/12 and 0/4 pass (Holm). BTC: 12 swings >= 2 thresholds in 5.5 yrs; best 5 of 80 base trades = 104% of profit; shuffled-return null wins 37% with payoff 3.1; profit 56% exposure / 44% timing (timing = mostly 2022). Gold: all exposure. Power: 12-16 independent trend trades per asset per segment -> min detectable IC 0.6-0.7.
+- Biggest measured MINT loss: published TM learner stays long into identifiable declines (BTC -0.68 log vs base -0.08). No TM replay made (nothing passed).

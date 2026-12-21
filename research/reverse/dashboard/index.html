@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MINT reverse-engineering profitability</title>
+<meta name="claude:search" content="Research dashboard that reverse-engineers where Bitcoin and gold trading profits came from in 2020-2025. Shows profit decomposition, the few large moves that made the money, a ranked list of what the trading system missed, pre-registered test results and progress bars that separate engineering progress from proven trading performance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1d1e21);--ink:light-dark(#111214,#ececee);--mute:light-dark(#5b5e66,#9a9da5);--line:light-dark(#cfd1d6,#2e3035);--acc:#ff4f00;--ok:light-dark(#2f6f4f,#6fbf94);--bad:light-dark(#9b2c1f,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+main{max-width:1240px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;font-weight:600;margin:8px 0 14px;max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-weight:600;margin:48px 0 12px}
+h3{font-size:17px;margin:0 0 8px}
+p{max-width:72ch}.mute{color:var(--mute)}small{font-size:13px}
+nav{display:flex;gap:16px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+nav a{color:var(--ink);white-space:nowrap;flex:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0}
+.figs div{background:var(--card);padding:14px}.figs b{display:block;font-size:30px;font-weight:600;line-height:1.1}.figs b.a{color:var(--acc)}
+.panel{background:var(--card);border:1px solid var(--line);padding:18px}
+.swing{display:grid;grid-template-columns:10.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.bar{height:16px;background:var(--line);position:relative}.bar i{position:absolute;top:0;bottom:0}
+.up{background:var(--ink)}.dn{background:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--bad);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.pb{margin:12px 0}.pb .t{display:flex;justify-content:space-between;gap:10px;font-size:15px}.pb .bar{height:12px;margin-top:5px}.pb .bar i{left:0}
+.eng i{background:var(--ink)}.prf i{background:var(--acc)}
+ol li{margin:0 0 10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<main>
+<nav><a href="#answer">Answer</a><a href="#decomp">Decomposition</a><a href="#missing">What MINT missed</a><a href="#tests">Tests</a><a href="#predict">What to predict</a><a href="#compare">Comparison</a><a href="#progress">Progress</a></nav>
+<section class="hero" id="answer">
+<div>
+<p class="mute">REV-1 and REV-2 · 21 Dec 2026 · historical data 2000 to June 2025, holdout locked</p>
+<h1>The profit came from a few big moves, and nothing we can see in advance tells them apart</h1>
+<p>Bitcoin had only 12 large swings in five and a half years. The best 5 of 80 trend trades made all the profit. A trend rule wins 37% of trades even on shuffled, unpredictable prices, which is why a 44% win rate can be profitable. Of 16 pre-registered tests of conditions that might pick the big winners in advance, none passed, on Bitcoin, gold, or 27 other markets.</p>
+<div class="figs">
+<div><b class="a">104%</b><small>of BTC trend profit from the best 5 of 80 trades</small></div>
+<div><b>37%</b><small>win rate of the same rule on shuffled prices (BTC actual 42.5%)</small></div>
+<div><b>56 / 44</b><small>BTC profit split: market exposure / timing</small></div>
+<div><b class="a">0 / 16</b><small>pre-registered tests passed (Holm)</small></div>
+</div>
+</div>
+<div class="panel">
+<h3>Bitcoin's 12 big swings, 2020 to June 2025</h3>
+<p class="mute" style="margin:0 0 10px"><small>Moves of at least two thresholds (threshold = 5 days of typical volatility, about 17%). Dark = up, orange = down. Bar length = size of move (log scale).</small></p>
+<div id="swings"></div>
+</div>
+</section>
+
+<h2 id="decomp">Where the money came from</h2>
+<p>Hindsight levers (perfect entry, perfect exit, skip every loser) show what a crystal ball would be worth. They are diagnostic benchmarks, not strategies. Units: log profit over 2020 to June 2025, at the strategy's actual position sizes.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Measure</th><th>BTC quant base</th><th>BTC current MINT</th><th>Gold quant base</th><th>Gold current MINT</th></tr></thead><tbody id="dec"></tbody></table></div>
+<div class="two" style="margin-top:20px">
+<div class="panel"><h3>What genuinely contributes</h3><ul>
+<li><b>Holding a rising asset</b> (drift). Largest source for both. Real, not a prediction.</li>
+<li><b>Cutting losers, keeping winners.</b> Creates the 3 to 1 payoff. Already in the simple trend rule.</li>
+<li><b>Stepping aside in long declines.</b> All of Bitcoin's timing profit, mostly 2022.</li>
+<li><b>Volatility sizing.</b> Cuts drawdown (-47% to -39%), not an extra return source.</li>
+</ul></div>
+<div class="panel"><h3>What only correlated, or did not matter</h3><ul>
+<li><b>Direction accuracy:</b> 30 to 50% across every lookback; best Sharpe had 46% wins.</li>
+<li><b>Execution delay:</b> one extra day costs nothing at daily scale.</li>
+<li><b>Vol regime, macro, VIX, dollar, yields, funding, COT:</b> looked strong in 2020-22, reversed in 2023-25.</li>
+<li><b>Costs:</b> about 3% a year on Bitcoin; real but small.</li>
+</ul></div></div>
+
+<h2 id="missing">What MINT was missing, ranked</h2>
+<p>Current MINT = the published Time Machine learner. Each large swing was classified from MINT's daily positions.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Rank</th><th>Cause</th><th>Bitcoin</th><th>Gold</th><th>Fix and its evidence</th></tr></thead><tbody id="miss"></tbody></table></div>
+
+<h2 id="tests">Pre-registered tests: discover on one period, confirm on the next</h2>
+<p>Conditions were picked on 2020-22 and checked on 2023-25H1 (REV-1), or picked on 2000-09 and checked on 2010-19 across 27 markets (REV-2). The diagnosis is precise: one asset gives only 12 to 16 independent trend trades per 2.5 to 3 years, so an effect must have an information coefficient of 0.6 to 0.7 to be detectable. Every discovery effect was smaller and flipped sign. With 27 markets the power exists and the effects are near zero.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Test</th><th>Discovery</th><th>Confirmation</th><th>Holm p</th><th>Result</th></tr></thead><tbody id="tst"></tbody></table></div>
+
+<h2 id="predict">What MINT should predict instead</h2>
+<div class="two">
+<div class="panel"><h3>Stop optimising direction accuracy</h3><p>A trend system that works is wrong 55 to 65% of the time. Accuracy is a by-product of the exit rule, not a goal. Our Bitcoin momentum strategy was profitable at 44% because its average win was 3.3 times its average loss.</p></div>
+<div class="panel"><h3>Predict, in order of how fast we can prove it</h3><ol>
+<li><b>The return distribution</b> (ranges, crash odds). Provable in about 3 to 4 months forward.</li>
+<li><b>Hold or cash</b>: expected drift after costs and drawdown risk.</li>
+<li><b>Will a decline continue?</b> The only timing that paid. Needs many declines, so pooled or forward evidence.</li>
+</ol><p class="mute"><small>"Will this trend become a big one" is not predictable with the information tested, on 29 markets.</small></p></div>
+</div>
+
+<h2 id="compare">Current MINT vs the proposed unified model</h2>
+<p>Proposed model, per asset: hold the asset when the trend is up, step aside when it breaks, size by volatility, trade at low cost, plus Bitcoin carry in one book. Intelligence adds only forward-logged risk forecasts, scored by accuracy, until it proves itself. This is the quant base and HYBF already in forward tests. Figures from the published Time Machine simulator (same costs for all), historical.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>BTC 2020-25 CAGR / Sharpe / worst drop</th><th>BTC 2023-25 only</th><th>Gold 2020-25</th><th>Gold 2023-25 only</th></tr></thead><tbody id="cmp"></tbody></table></div>
+<p class="mute"><small>No REV rule passed, so no new Time Machine replay was made: a replay of a failed rule would mislead. Existing views ?model=v2 and ?model=hybrid stay the reference.</small></p>
+
+<h2 id="progress">Progress: engineering vs proven trading performance</h2>
+<div class="two">
+<div><h3>Engineering (built and working)</h3><div id="eng"></div></div>
+<div><h3>Proven trading performance</h3><div id="prf"></div></div>
+</div>
+<p class="mute"><small>Engineering bars are judgments of completeness. Proven bars count only evidence that passed a pre-registered gate; forward bars are days logged out of days needed for a verdict (first forward decision 22 Dec 2026).</small></p>
+
+<h2>Next steps proposed (none started without AP)</h2>
+<ol>
+<li>Launch FWD-RANGE: forward calibrated ranges vs current MINT, the fastest decidable improvement (about 90 to 120 days).</li>
+<li>A pooled "decline continuation" study: does anything predict whether a break in trend becomes a long decline, across many markets? Pre-registered, same breadth design.</li>
+<li>Replace the published learner as "current MINT" in all comparisons with the quant base, since the learner's long tilt is the biggest measured loss.</li>
+</ol>
+<p class="mute"><small>Code and data: branch claude/project-thread-8jrmvn, research/reverse (REPORT_REV.md, out/rev1_results.json, out/rev2_results.json). Paper only, free data, holdout never loaded.</small></p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const sw=[["2020-03 → 2021-11",1306.8,1],["2024-08 → 2025-01",96.5,1],["2023-09 → 2024-01",86.6,1],["2024-01 → 2024-03",84.7,1],["2021-11 → 2022-06",-71.9,-1],["2022-11 → 2023-02",57.4,1],["2020-02 → 2020-03",-53.6,-1],["2023-03 → 2023-04",51.2,1],["2022-08 → 2022-11",-35.4,-1],["2025-01 → 2025-04",-28.1,-1],["2024-07 → 2024-08",-20.9,-1],["2023-07 → 2023-09",-20.0,-1]];
+const mx=Math.log(1+1306.8/100);
+$("swings").innerHTML=sw.map(([d,a,s])=>{const l=s>0?Math.log(1+a/100):-Math.log(1+a/100);return `<div class="swing"><span>${d}</span><div class="bar"><i class="${s>0?'up':'dn'}" style="left:0;width:${(l/mx*100).toFixed(1)}%"></i></div><span style="text-align:right">${a>0?'+':''}${a}%</span></div>`}).join('');
+const dec=[["CAGR / Sharpe / worst drop","44.5% / 1.36 / -39%","30.9% / 0.99 / -34%","6.4% / 0.65 / -24%","7.6% / 0.78 / -19%"],
+["Buy and hold","63.4% / 1.10 / -77%","","15.1% / 0.92 / -21%",""],
+["Trades, win rate, payoff","80, 42.5%, 3.3","21, 33%, 11.0","6, 50%, 3.5","17, 53%, 4.2"],
+["Total log profit","2.03","1.48","0.34","0.40"],
+["… from market exposure","1.14","1.30","0.43","0.41"],
+["… from timing","+0.88","+0.18","-0.08","-0.01"],
+["Best 5 trades' share of profit","104%","122%","118%","126%"],
+["Crystal ball: skip every loser","+1.58","+0.40","+0.15","+0.12"],
+["Crystal ball: perfect entry","+3.17","+1.07","+0.33","+0.20"],
+["Crystal ball: perfect exit","+2.92","+1.70","+0.42","+0.41"],
+["Costs paid","0.18","0.04","0.03","0.05"],
+["One extra day of delay","+0.07","","+0.05",""],
+["Same rule on shuffled prices","win 37%, CAGR 21%; real beats 94%","","CAGR 8%; real beats 29%",""]];
+$("dec").innerHTML=dec.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td class="n">${c}</td>`).join('')}</tr>`).join('');
+const miss=[["1","Stayed long after a decline was already visible (learner's long tilt)","-0.68 log over 9 declines; simple trend rule -0.08","-0.15 over 11; trend rule -0.25","Use the trend rule's exit (already in HYBF). Historical only."],
+["2","Learner timing subtracted value","timing +0.18 vs +0.88; 2023-25 -0.41","about equal","Freeze alpha, learn only risk (BRK-1)."],
+["3","No visible signal for which trends become big","0 of 12 tests","0 of 12 tests","None found; 0 of 4 on 27 markets too."],
+["4","Left part of the big up-moves on the table","-0.96 log over 6 captured swings","-0.14","Hindsight exits only; trailing stops lost money out of sample."],
+["5","Short side unused","2.55 log in hindsight","0.56","Correct to skip: shorts lost out of sample (-0.44 and -0.57 thresholds)."],
+["–","Execution delay","not a cause","not a cause","One extra day costs nothing."],
+["–","Missing information","none of the tested classes adds","same","Order flow, options, regional premiums tested in other threads."]];
+$("miss").innerHTML=miss.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const T=[["BTC: trend days give better trades than other days","+0.39","-0.09","1.00"],["Gold: same","+0.20","-0.09","1.00"],
+["BTC: volatility regime","IC +0.37","-0.19","1.00"],["BTC: dollar 60-day change","IC -0.29","-0.01","1.00"],["BTC: 10y yield change","IC -0.25","-0.01","1.00"],
+["Gold: distance from 1-year high","IC +0.41","-0.08","1.00"],["Gold: 10y yield change","IC -0.40","-0.10","1.00"],["Gold: COT crowding","IC +0.30","+0.19","1.00"],
+["BTC: size by expected profit","+10.6%/yr","-9.7%/yr","1.00"],["BTC: trailing-stop exit","-2.4%/yr","-4.5%/yr","1.00"],["Gold: size by expected profit","-0.2%/yr","-4.3%/yr","1.00"],["Gold: trailing-stop exit","+1.5%/yr","-12.8%/yr","1.00"],
+["27 markets: trend side vs counter-trend","-0.002","-0.037","1.00"],["27 markets: 200-day alignment","IC +0.065","-0.031","1.00"],["27 markets: volatility compression","IC +0.036","+0.026","0.13"],["27 markets: sizing rule","+0.3%/yr","-0.6%/yr","1.00"]];
+$("tst").innerHTML=T.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="fail">Fail</td></tr>`).join('');
+const C=[["Current MINT (published learner)","25.1% / 0.86 / -34%","32.6% / 0.99 / -26%","5.2% / 0.55 / -21%","14.6% / 1.29 / -7%"],
+["Quant base (trend + vol sizing)","41.5% / 1.33 / -37%","46.5% / 1.39 / -32%","7.1% / 0.70 / -16%","14.7% / 1.25 / -7%"],
+["Proposed unified = HYBF (BTC) / hybrid (gold), plus carry in forward test","40.8% / 1.37 / -28%","32.4% / 1.20 / -22%","7.5% / 0.74 / -16%","16.2% / 1.37 / -7%"],
+["Buy and hold","50.4% / 0.97 / -78%","94.1% / 1.61 / -29%","9.8% / 0.64 / -30%","21.0% / 1.28 / -13%"]];
+$("cmp").innerHTML=C.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td class="n">${c}</td>`).join('')}</tr>`).join('');
+const pb=(id,cls,a)=>$(id).innerHTML=a.map(([t,v,n])=>`<div class="pb ${cls}"><div class="t"><span>${t}</span><b>${v}%</b></div><div class="bar"><i style="width:${v}%"></i></div><small class="mute">${n}</small></div>`).join('');
+pb("eng","eng",[["Data pipelines (free sources, holdout lock)",90,"BTC, gold, macro, funding, COT, options, 27 markets"],["Research harness (pre-registration, Holm, power)",90,"power check now standard"],["Forward shadow tests running",85,"FWD-HYB, SH-1/2, carry, one-book, options"],["Unified model per asset",75,"quant + carry + risk built; intelligence only as logged inputs"],["Calibrated range engine",50,"MAG-1 done; FWD-RANGE not launched"],["Time Machine comparison views",85,"v2 and hybrid views live"]]);
+pb("prf","prf",[["Beats buy-and-hold risk-adjusted, BTC (historical)",60,"Sharpe 1.33-1.37 vs 0.97; mostly one decline (2022)"],["Beats buy-and-hold risk-adjusted, gold (historical)",10,"timing value no better than shuffled prices"],["Intelligence adds measurable value",0,"0 passes in REV (0/16) and HYB-1 (n.s.)"],["Forward evidence logged (one-book, 1.2 yrs needed)",0,"first decision 22 Dec 2026"],["Locked holdout confirmation",0,"no candidate yet"]]);
+}
+</script>
+</body></html>
