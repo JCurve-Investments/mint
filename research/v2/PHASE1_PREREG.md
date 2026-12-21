@@ -79,7 +79,7 @@ Baseline: HAR on daily absolute returns, as in Stage 6 H5 (expanding OLS refit d
 | V4 | Funding rate level and 7-day change (Binance, from 2020-01) | BTC |
 | V5 | GPR daily index, abnormal level | gold |
 | V6 | GDELT attention (Stage 6 H6; runs when GDELT data arrives) | gold, BTC |
-**10 tests.** Gate: QLIKE lower than the baseline, Diebold–Mariano-type paired test (block bootstrap, block 20) one-sided
+**9 tests** (first written as 10, a counting error corrected before any outcome; Holm uses 9). Gate: QLIKE lower than the baseline, Diebold–Mariano-type paired test (block bootstrap, block 20) one-sided
 p < 0.05 after Holm. Calibration (slope of realised on forecast variance between 0.8 and 1.2) reported for every model.
 Terms that pass are combined only in Phase 2, where the combination is tested again.
 
@@ -98,7 +98,7 @@ Terms that pass are combined only in Phase 2, where the combination is tested ag
   L2 logistic with sklearn's convention (C·Σ log-loss + ½‖w‖², intercept unpenalised), C = 0.1. Base rate = training
   share of up moves.
 - **Bootstrap.** Events in calendar order, moving blocks of 10 events, 5,000 resamples, seed 20261221. One-sided
-  p = share of resampled mean differences (or mean net returns) ≤ 0. Holm within each family (D: 9, M: 4, V: 10).
+  p = share of resampled mean differences (or mean net returns) ≤ 0. Holm within each family (D: 9, M: 4, V: 9).
 - **Hit rate vs drift (D1, D2, D4).** Hit = sign × 5-session return > 0 on traded events. Drift benchmark = share of the
   same traded events whose 5-session return was up. Abstentions are counted and reported, not scored.
 - **M targets.** σ5 = √(5·h), h = Track V baseline variance forecast for the day after entry. z = |R5| / σ5.
