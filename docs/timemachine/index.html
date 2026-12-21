@@ -10,7 +10,7 @@
 <style>
 :root{--bg:#F7F5F0;--surface:#FFFFFF;--ink:#17191C;--soft:#4A4F57;--muted:#6B7079;--faint:#9A9DA4;--line:#E7E2D8;--line2:#EFEBE3;--track:#F1EEE7;
 --gold:#C9A227;--goldtext:#9A7714;--up:#13795B;--upbg:#EAF5F0;--down:#B6430F;--downbg:#FBEDE6;--amber:#8A5A00;--amberbg:#FBF3E2;
---blue:#3E6E9E;--ease:cubic-bezier(.22,.8,.22,1);--r:22px;--panel:380px;
+--blue:#3E6E9E;--teal:#2E8C83;--ease:cubic-bezier(.22,.8,.22,1);--r:22px;--panel:380px;
 --sh:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(23,25,28,.04),0 14px 34px -20px rgba(23,25,28,.22);
 --shh:0 1px 0 rgba(255,255,255,.9) inset,0 2px 4px rgba(23,25,28,.05),0 24px 44px -22px rgba(23,25,28,.32)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -307,7 +307,7 @@ function prepare(){
   D.checkpoints.forEach(c=>ev.push({t:c._t,k:"cp",o:c}));(D.missed||[]).forEach(m=>ev.push({t:m._r,k:"miss",o:m}));
   D._ev=ev.sort((a,b)=>a.t-b.t);
   (D.abstentions||[]).forEach(x=>x._t=toT(x.date));
-  if(D.models){const st={primary:[COL.gold,2.4,[]],frozen:[COL.goldtext,1.6,[5,4]]},bench={original:[C("--blue"),1.6,[]],quant:[COL.ink,1.6,[]],buyhold:[COL.faint,1.4,[4,3]]},spare=[[COL.soft,1.5,[]],[COL.up,1.5,[2,3]],[COL.down,1.5,[2,3]]];let si=0;
+  if(D.models){const st={primary:[COL.gold,2.4,[]],frozen:[COL.goldtext,1.6,[5,4]]},bench={original:[C("--blue"),1.6,[]],quant:[COL.ink,1.6,[]],buyhold:[COL.faint,1.4,[4,3]],intelligence:[C("--teal"),1.6,[6,3]]},spare=[[COL.soft,1.5,[]],[COL.up,1.5,[2,3]],[COL.down,1.5,[2,3]]];let si=0;
     D.models.forEach(m=>{m._st=m.role==="primary"||m.role==="frozen"?st[m.role]:bench[m.id]||spare[si++%spare.length];if(S.mvis[m.id]==null)S.mvis[m.id]=true;});
     D._prim=D.models.find(m=>m.role==="primary")||D.models[0];
     const gap=(D._t[D._t.length-1]-D._t[0])/DAY/(D._t.length-1);D._ann=gap<1.2?365:252;}
