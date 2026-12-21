@@ -75,3 +75,8 @@ All use the amendment-4 decision rule and are compared with HYBF (frozen):
 - CC: champion = HYBF positions, challenger = HYB positions; at each month start switch to the other if its net-return
   advantage over the last 250 days has a 90% block-bootstrap (block 20) lower bound > 0.
 - HYB (quarterly) as before. Nomination: the G2-passing variant with the highest point estimate, else HYBF.
+
+## Amendment 7 (21 Dec 2026, 11:45 UTC, before the final run)
+WS-B latency files (research/hybrid/latency, branch claude/project-thread-tjn2iv at e1ea7fdfa; their own gate L3 failed)
+enter by the generic rule: done_frac and hours_since_release from model lat_er (lat_er_frozen for HYBF). The bookkeeping
+column `insample` is never a feature. WS-C files enter the same way if delivered by 14:00 UTC.

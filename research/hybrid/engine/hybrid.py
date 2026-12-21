@@ -17,6 +17,7 @@ import sim, engine, phase2, u3  # noqa: E402
 import common as C  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
+CTX = {}  # per-asset run context for export_replay.py
 H = 5
 LAMS = (1.0, 10.0, 100.0, 1000.0)
 MIN_ROWS = 500
@@ -106,7 +107,7 @@ def features(D, frozen_components=False):
             mm = m + "_frozen" if frozen_components and any(r["model"] == m + "_frozen" for r in rows) else m
             f = u3.read_forecasts(os.path.relpath(path, ROOT), mm, D)
             for k, v in (f or {}).items():
-                if "realised" in k or "NOT_A_FEATURE" in k:
+                if "realised" in k or "NOT_A_FEATURE" in k or k == "insample":
                     continue
                 grp = "econ" if comp in ("anticipation", "latency") or k.startswith(("ant_", "surprise_")) else "quant"
                 F[f"{grp[0]}_{comp}_{m}_{k}"] = (grp, v)
@@ -388,6 +389,7 @@ def run_asset(asset):
         d = (res[a_]["net"] - res[b_]["net"])[i0:i1] * 365
         out.setdefault("gates", {})[g] = u3.paired_boot(d, 20261221)
     out["features"] = {k: F[k][0] for k in allk}
+    CTX[asset] = dict(D=D, F=F, S=S, W=W, res=res, hvol=hvol, reg=reg)
     return out
 
 
