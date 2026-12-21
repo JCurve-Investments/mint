@@ -44,3 +44,7 @@ day-1 params (a899d50). The skill gate was closed on every day (positions = base
 was 21.7% BTC (n 46) and 28.6% gold (n 28). Outputs were deleted and nothing was tuned on them (FWD_HYB_PREREG.md s8).
 HYB-1's decision rule was already frozen by amendment 4 before this run. The skill gate must always be fed out-of-sample
 walk predictions (journal_<asset>_HYB.csv), never predictions from params fitted on the same rows.
+
+## Amendment (21 Dec 2026, 11:35 UTC, before any run with workstream components)
+AP asked to finish today. Component cutoff moved from 23 Dec 23:59 UTC to **21 Dec 14:00 UTC**. Components delivered
+later go to HYB-2. Nothing else changes.
