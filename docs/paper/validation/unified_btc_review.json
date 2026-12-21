@@ -1,22 +1,22 @@
 {
  "asset": "Bitcoin",
  "challengers": {
-  "episodes": 2,
-  "forecasts": 2,
+  "episodes": 3,
+  "forecasts": 3,
   "policies": {
    "R0-every-forecast": {
-    "cumulative_pct": 3.157,
+    "cumulative_pct": 2.857,
     "diff_vs_live_ci95": null,
     "downside": {
      "p5_pct": -0.5627,
-     "share_losing": 0.5,
+     "share_losing": 0.667,
      "worst_pct": -0.5627
     },
-    "forecasts": 2,
+    "forecasts": 3,
     "status": "collecting",
-    "traded": 2,
-    "traded_mean_pct": 1.5787,
-    "value_per_forecast_pct": 1.5787,
+    "traded": 3,
+    "traded_mean_pct": 0.9525,
+    "value_per_forecast_pct": 0.9525,
     "what": "Take every forecast in MINT's direction, standard target and stop (the plain baseline)."
    },
    "R1-reversal": {
@@ -27,43 +27,43 @@
      "share_losing": 0.0,
      "worst_pct": 3.72
     },
-    "forecasts": 2,
+    "forecasts": 3,
     "status": "collecting",
     "traded": 1,
     "traded_mean_pct": 3.72,
-    "value_per_forecast_pct": 1.86,
+    "value_per_forecast_pct": 1.24,
     "what": "Only forecasts that go against the last 24 hours' price trend (reversal calls)."
    },
    "R2-hold-to-end": {
-    "cumulative_pct": 2.93,
+    "cumulative_pct": 2.63,
     "diff_vs_live_ci95": null,
     "downside": {
      "p5_pct": -0.5627,
-     "share_losing": 0.5,
+     "share_losing": 0.667,
      "worst_against_while_held_p5_pct": -1.5611,
      "worst_against_while_held_pct": -1.5611,
      "worst_pct": -0.5627
     },
-    "forecasts": 2,
+    "forecasts": 3,
     "status": "collecting",
-    "traded": 2,
-    "traded_mean_pct": 1.4649,
-    "value_per_forecast_pct": 1.4649,
+    "traded": 3,
+    "traded_mean_pct": 0.8766,
+    "value_per_forecast_pct": 0.8766,
     "what": "EXPERIMENTAL, NOT TRADABLE as is: every forecast, no target or stop, held to the window end. Historical worst move against a Bitcoin position while held: -28% (5% of trades worse than -13%)."
    },
    "R3-fresh": {
-    "cumulative_pct": 3.157,
+    "cumulative_pct": 2.857,
     "diff_vs_live_ci95": null,
     "downside": {
      "p5_pct": -0.5627,
-     "share_losing": 0.5,
+     "share_losing": 0.667,
      "worst_pct": -0.5627
     },
-    "forecasts": 2,
+    "forecasts": 3,
     "status": "collecting",
-    "traded": 2,
-    "traded_mean_pct": 1.5787,
-    "value_per_forecast_pct": 1.5787,
+    "traded": 3,
+    "traded_mean_pct": 0.9525,
+    "value_per_forecast_pct": 0.9525,
     "what": "Only forecasts whose news is at most 60 minutes old."
    },
    "R4-fresh-reversal-hold": {
@@ -76,31 +76,31 @@
      "worst_against_while_held_pct": -0.1879,
      "worst_pct": 3.4925
     },
-    "forecasts": 2,
+    "forecasts": 3,
     "status": "collecting",
     "traded": 1,
     "traded_mean_pct": 3.4925,
-    "value_per_forecast_pct": 1.7462,
+    "value_per_forecast_pct": 1.1642,
     "what": "Fresh (60 min) reversal calls, held to the end of the window."
    },
    "R5-stop-no-target": {
-    "cumulative_pct": 2.93,
+    "cumulative_pct": 2.63,
     "diff_vs_live_ci95": null,
     "downside": {
      "p5_pct": -0.5627,
-     "share_losing": 0.5,
+     "share_losing": 0.667,
      "worst_pct": -0.5627
     },
-    "forecasts": 2,
+    "forecasts": 3,
     "status": "collecting",
-    "traded": 2,
-    "traded_mean_pct": 1.4649,
-    "value_per_forecast_pct": 1.4649,
+    "traded": 3,
+    "traded_mean_pct": 0.8766,
+    "value_per_forecast_pct": 0.8766,
     "what": "The standard stop, but no profit target: exit at the stop or at the window end (lets winners run, cuts losers). Added 20 Dec; recorded for forecasts from then on."
    },
    "live model": {
     "cumulative_pct": 0.0,
-    "forecasts": 2,
+    "forecasts": 3,
     "traded": 0,
     "traded_mean_pct": null,
     "value_per_forecast_pct": 0.0,
@@ -118,8 +118,8 @@
     "traded_mean_pct": null
    },
    "price falling (24 h)": {
-    "n": 1,
-    "skipped_mean_pct": -0.5627,
+    "n": 2,
+    "skipped_mean_pct": -0.4313,
     "traded": 0,
     "traded_mean_pct": null
    },
@@ -130,8 +130,8 @@
     "traded_mean_pct": null
    },
    "volatile market": {
-    "n": 1,
-    "skipped_mean_pct": 3.72,
+    "n": 2,
+    "skipped_mean_pct": 1.7101,
     "traded": 0,
     "traded_mean_pct": null
    }
@@ -147,7 +147,7 @@
    "weight": 0.0
   },
   "done_fraction": {
-   "corr_with_outcome_unseen": null,
+   "corr_with_outcome_unseen": -0.055,
    "largest_in_trades": 0,
    "mean_abs_live_pct": null,
    "weight": -0.0102
@@ -183,7 +183,7 @@
    "weight": 0.0
   },
   "sources": {
-   "corr_with_outcome_unseen": null,
+   "corr_with_outcome_unseen": 0.0,
    "largest_in_trades": 0,
    "mean_abs_live_pct": null,
    "weight": 0.0742
@@ -204,25 +204,25 @@
    "win_rate": null
   },
   "unseen_forecasts": {
-   "corr_expected_actual": null,
-   "mean_actual_skipped_pct": 1.5787,
+   "corr_expected_actual": -0.055,
+   "mean_actual_skipped_pct": 0.9525,
    "mean_actual_traded_pct": null,
    "mean_expected_traded_pct": null,
-   "n": 2,
+   "n": 3,
    "status": "collecting",
    "traded": 0
   }
  },
- "generated": "2026-12-21T22:13:02.001622+00:00",
+ "generated": "2026-12-21T23:13:06.591270+00:00",
  "inception": "2026-12-20T05:03:24.259359+00:00",
  "interactions": {
   "pairs": {},
   "status": "collecting"
  },
  "missed": {
-  "considered": 2,
-  "passed_mean_pct": 1.5787,
-  "passed_n": 2,
+  "considered": 3,
+  "passed_mean_pct": 0.9525,
+  "passed_n": 3,
   "passed_would_have_won": 1,
   "taken_mean_pct": null,
   "taken_n": 0
@@ -246,14 +246,14 @@
   "strategies": {
    "A": {
     "max_drawdown_pct": 0.582,
-    "now": 9841.13,
-    "return_pct": 0.223,
+    "now": 9818.94,
+    "return_pct": -0.003,
     "start": 9819.22
    },
    "B": {
     "max_drawdown_pct": 0.275,
-    "now": 9801.87,
-    "return_pct": 0.204,
+    "now": 9800.25,
+    "return_pct": 0.187,
     "start": 9781.96
    },
    "C": {
@@ -264,26 +264,26 @@
    },
    "D": {
     "max_drawdown_pct": 0.272,
-    "now": 9974.95,
-    "return_pct": 0.201,
+    "now": 9973.3,
+    "return_pct": 0.184,
     "start": 9954.99
    },
    "E_median": {
-    "max_drawdown_pct": 0.326,
-    "now": 9832.97,
-    "return_pct": 0.029,
+    "max_drawdown_pct": 0.424,
+    "now": 9825.34,
+    "return_pct": -0.049,
     "start": 9830.13
    },
    "F_median": {
     "max_drawdown_pct": 0.503,
-    "now": 10018.94,
-    "return_pct": -0.451,
+    "now": 10033.91,
+    "return_pct": -0.302,
     "start": 10064.34
    },
    "G": {
     "max_drawdown_pct": 3.378,
-    "now": 9371.47,
-    "return_pct": -2.033,
+    "now": 9382.68,
+    "return_pct": -1.916,
     "start": 9565.99
    },
    "UB": {
@@ -293,7 +293,7 @@
     "start": 10000.0
    }
   },
-  "to": "2026-12-21T22:12:58.605119+00:00"
+  "to": "2026-12-21T23:13:03.911109+00:00"
  },
  "thresholds": {
   "min_episodes": 30,
@@ -308,8 +308,8 @@
   "unseen_unsure_n": 0
  },
  "unseen_forecasts": {
-  "episodes": 2,
-  "n": 2,
+  "episodes": 3,
+  "n": 3,
   "status": "collecting"
  }
 }
