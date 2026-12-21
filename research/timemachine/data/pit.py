@@ -299,8 +299,16 @@ def repair_dates():
             print(f"{name}: no Sunday bars, already repaired")
             continue
         out = {}
+        old_days = {dt.date.fromisoformat(r["t"][:10]) for r in rows}
+        kept = 0
         for r in rows:
-            d = dst_shift(dt.date.fromisoformat(r["t"][:10]))
+            d0 = dt.date.fromisoformat(r["t"][:10])
+            d = dst_shift(d0)
+            # 3 July half-day bars are stamped 09:30 New York, not 00:00, so the old fetcher dated them right.
+            # Signature in the old file: a weekday 3 July with no bar on 2 July (a midnight-stamped 3 July bar
+            # would have been written as 2 July). Found by re-downloading with the fixed fetcher (21 Dec 2026).
+            if (d0.month, d0.day) == (7, 3) and d0.weekday() < 5 and d0 - dt.timedelta(days=1) not in old_days:
+                d, kept = d0, kept + 1
             r = dict(r, t=d.isoformat() + "T00:00:00Z",
                      available_at=iso(dt.datetime.combine(d + dt.timedelta(days=1), dt.time(0, 0), UTC)))
             assert d not in out, (name, d)
@@ -308,7 +316,7 @@ def repair_dates():
                 continue  # long-history files stop before the holdout; the bug had let the 2025-07-01 bar in as "2025-06-30"
             out[d] = r
         _write_raw(name, list(out.values()), {"date_fix": "2026-12-21: re-dated to New York trading date (DST bug); originals in store_legacy_dstbug/"})
-        print(f"{name}: {len(out)} bars re-dated")
+        print(f"{name}: {len(out)} bars re-dated ({kept} half-day 3 July bars kept as stored)")
     for name in COT_SERIES:
         with gzip.open(os.path.join(STORE, name + ".csv.gz"), "rt") as f:
             rows = list(csv.DictReader(f))
