@@ -213,3 +213,8 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - Phase 2 (research/v2/p2/out/phase2.json): V2 fails G1 for both assets; BTC G3 passes via momentum base rule; G4 fails. Replays exported; branch claude/timemachine-v2 (from main) shows them at ?model=v2 only. Needs "Merge claude/timemachine-v2" if wanted.
 - Consolidated report: research/v2/report/REPORT_2026-12-21.md. Reader thread: claude/project-thread-gk1a1j (gate narrowly failed). Causal pilot: claude/project-thread-kbd9og (not confirmed).
 - Pending: Stage 6 H6/H7 + V6 when GDELT unblocks (data thread retries).
+## 24b. FOMC causal-intelligence pilot validation (21 Dec 2026) — branch claude/project-thread-kbd9og (from chal), research only
+- Independent re-implementation of AP's uploaded pilot (MINT_Causal_Intelligence_Pilot.md) in research/causal_pilot. Pre-registration FOMC-CAUSAL-VAL-1 (PREREG.md) pushed before sections B/C.
+- Replication matches the pilot's event counts (47/36) and conclusions; hourly BTC rows match almost exactly. No test passes its gate after Holm.
+- Gold 5-session candidate NOT confirmed: fails 2008–2014 out-of-sample (Holm p 0.83), only works at 4–5 session exits, flips under the pit.py DST date bug, placebo 16%.
+- Potential: low as a direction signal (~125 events needed to confirm); possible use as an event-risk/volatility input (untested). Report: research/causal_pilot/REPORT.md.
