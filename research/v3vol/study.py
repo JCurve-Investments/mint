@@ -178,7 +178,8 @@ class Asset:
         keys = ("btc", "btc_reg", "btc_hack") if a == "btc" else ("gold", "geo", "cb", "infl")
         own = keys[0]
         att = gdelt(own, "timelinevol"); tone = gdelt(own, "timelinetone")
-        themes = [gdelt(k, "timelinevol") for k in keys[1:]]
+        # PREREG addendum D: the Bitcoin theme queries never returned from GDELT -> own attention + tone only
+        themes = [gdelt(k, "timelinevol") for k in keys[1:]] if a == "gold" else []
         if att is None or tone is None or any(t is None for t in themes):
             self.terms["N"] = None
         else:

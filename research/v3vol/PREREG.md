@@ -134,3 +134,10 @@ per calendar year with rate-limit retries, i.e. several hours. The gold theme at
 **fallback keyword queries already pre-specified in Stage 6** (`research/intel/stage6/gdelt_fetch.py`):
 `(war OR invasion OR airstrike OR missile)`, `"central bank"`, `inflation`. Everything else in the N group is unchanged.
 No news test had been run when this was written.
+
+## Addendum D (21 Dec 2026, ~10:25 UTC, before any Bitcoin news-test outcome)
+The two Bitcoin theme queries (`(bitcoin OR cryptocurrency) (regulation OR SEC OR ban)` and `... (hack OR hacked OR
+exploit)`) time out at GDELT even one calendar year at a time (40+ minutes of retries without one answer; Stage 6 never
+obtained them either). For Bitcoin, N is therefore own-asset attention abnormal, tone, and tone deviation only (3 terms).
+The gold news tests (T12, T14) had already been run under addendum C and both failed; that outcome does not bear on this
+Bitcoin-only change, which is forced by data availability.
