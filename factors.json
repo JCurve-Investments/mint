@@ -128,6 +128,13 @@
       "effect": "Dollar up, gold down",
       "method": "weekly_summary",
       "search": "(\"US dollar\" OR \"dollar index\") gold",
+      "direct_feeds": [
+        {
+          "name": "Kitco news digest (incl. Reuters wire)",
+          "type": "kitco_digest",
+          "test_file": "sample_kitco_digest.html"
+        }
+      ],
       "strength": "strong",
       "expected_move": "either",
       "keywords": [
@@ -145,6 +152,14 @@
       "effect": "Rates up, gold down",
       "method": "calendar_and_weekly",
       "search": "(\"Federal Reserve\" OR Fed) (\"interest rates\" OR \"rate cut\" OR \"rate hike\") gold",
+      "direct_feeds": [
+        {
+          "name": "Federal Reserve monetary-policy press releases",
+          "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+          "topic_free": true,
+          "test_file": "sample_fed_monetary.xml"
+        }
+      ],
       "strength": "strong",
       "expected_move": "either",
       "keywords": [
@@ -218,6 +233,13 @@
       "effect": "Inflows up, outflows down",
       "method": "weekly_summary",
       "search": "gold ETF (inflows OR outflows OR holdings)",
+      "direct_feeds": [
+        {
+          "name": "World Gold Council",
+          "url": "https://www.gold.org/rss.xml",
+          "test_file": "sample_wgc.xml"
+        }
+      ],
       "strength": "moderate",
       "expected_move": "either",
       "keywords": [

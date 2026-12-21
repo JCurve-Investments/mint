@@ -18,10 +18,13 @@ import sys
 from datetime import datetime, date, timezone, timedelta
 from html import unescape
 
-from common import FOLDER, load_json, fetch_page, search_news, print_stories, print_news_summary, save_results
+from common import (FOLDER, load_json, fetch_page, search_news, read_official_feed, read_kitco_digest,
+                    print_stories, print_news_summary, save_results)
 
 LOOK_AHEAD_DAYS = 7
 WEEKLY_MAX_AGE_HOURS = 7 * 24
+NEWS_MAX_AGE_HOURS = 24      # when gold news is searched every run: a 1-day window, like Bitcoin. A 7-day window let
+                             # week-old pages crowd fresh stories out of Google's results (research/hybrid/latency)
 TEST_NOW = datetime(2026, 11, 1, 12, 0, tzinfo=timezone.utc)
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
@@ -140,7 +143,7 @@ def print_summary(report, weekly):
           f"{LOOK_AHEAD_DAYS} days, {stories} news stories to read, {errors} problem(s).")
 
 
-def run(test_mode=False, weekly=False):
+def run(test_mode=False, weekly=False, max_age_hours=WEEKLY_MAX_AGE_HOURS):
     now = TEST_NOW if test_mode else datetime.now(timezone.utc)
     today = now.date()
     report = {"scout": "gold", "run_time": now.isoformat(), "test_mode": test_mode,
@@ -175,11 +178,38 @@ def run(test_mode=False, weekly=False):
             result = {"id": f["id"], "name": f["name"], "kept": [], "rejected": [], "error": None}
             try:
                 test_file = FOLDER / "test_data" / f"sample_{f['id']}.xml" if test_mode else None
-                result["kept"], result["rejected"] = search_news("Gold", f["search"], WEEKLY_MAX_AGE_HOURS, now, test_file)
+                result["kept"], result["rejected"] = search_news("Gold", f["search"], max_age_hours, now, test_file)
                 print_stories(result["kept"], result["rejected"])
             except Exception as e:
                 result["error"] = str(e)
                 print(f"   ERROR: {e}")
+            report["weekly_news"].append(result)
+
+        # ---- Job 2b: direct feeds (read from the source itself, no Google in between) ----
+        for f in load_json("factors.json")["factors"]:
+            if f["asset"] != "Gold" or not f.get("direct_feeds"):
+                continue
+            print(f"\n== {f['id']} {f['name']} - direct feeds ==")
+            result = {"id": f["id"], "name": f"{f['name']} (direct feeds)", "kept": [], "rejected": [], "error": None}
+            errors = []
+            for feed in f["direct_feeds"]:
+                try:
+                    test_file = FOLDER / "test_data" / feed["test_file"] if test_mode else None
+                    if feed.get("type") == "kitco_digest":
+                        kept, rejected = read_kitco_digest("Gold", max_age_hours, now, test_file)
+                    else:
+                        kept, rejected = read_official_feed("Gold", feed["name"], feed["url"], max_age_hours, now,
+                                                            test_file, topic_free=feed.get("topic_free", False))
+                    result["kept"] += kept
+                    result["rejected"] += rejected
+                    print(f"   {feed['name']}: read OK, {len(kept)} kept, {len(rejected)} rejected")
+                except Exception as e:             # one failed feed must not stop the others
+                    errors.append(f"{feed['name']}: {e}")
+                    print(f"   ERROR in {feed['name']}: {e}")
+            # a failed extra feed is only reported; the group counts as failed only if every direct feed failed
+            result["feed_errors"] = errors
+            result["error"] = "; ".join(errors) if errors and len(errors) == len(f["direct_feeds"]) else None
+            print_stories(result["kept"], result["rejected"], show_rejected=False)
             report["weekly_news"].append(result)
 
     print_summary(report, weekly)
