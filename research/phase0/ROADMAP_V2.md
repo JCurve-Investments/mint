@@ -22,6 +22,9 @@ stronger, and none is adopted without passing its own test.
    - GPR geopolitical risk index: D and V for gold.
    - World Gold Council ETF flows: D for gold.
    - GDELT attention and tone (once the rate limit allows): M and V; D for H7.
+   - Reachability checked 21 Dec (research/phase0/network/FREE_SOURCES.md on claude/project-thread-2sv2g7): Deribit DVOL
+     from 2021-03-24; Binance via bulk files (funding from 2020-01, open interest and long/short from 2020-09; REST API
+     geo-blocked); Bybit geo-blocked (not needed); ALFRED vintages and GPR daily (1985+) work; WGC files need a free sign-in.
    - Bigger event calendar: Kalshi 2021+, FOMC, CPI, payrolls, plus crypto-specific events, to lift event counts.
 2. **The AI as a reader, not a forecaster.** Turns each headline into a structured record: event type, source tier, novelty,
    numbers, scheduled or surprise, surprise vs consensus, move already done since publication. Gate: ≥ 90% correct on
