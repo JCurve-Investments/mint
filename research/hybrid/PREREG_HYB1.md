@@ -37,3 +37,10 @@ transaction costs (% of gross); performance by evaluation regime (bull / bear / 
 ## Controls
 Placebo: shuffled event dates for every event-conditioned component. No LLM output on pre-cutoff headlines. Gold
 FOMC timing (Yahoo GC=F settles 13:30 ET) handled by lagging gold event features one session.
+
+## Disclosure (21 Dec 2026, 11:16 UTC)
+The forward-wrapper thread (FWD-HYB) ran a pipeline dry run on 1 Nov to 21 Dec 2026, inside the locked holdout, with the
+day-1 params (a899d50). The skill gate was closed on every day (positions = base rule); the stack's 5-session hit rate
+was 21.7% BTC (n 46) and 28.6% gold (n 28). Outputs were deleted and nothing was tuned on them (FWD_HYB_PREREG.md s8).
+HYB-1's decision rule was already frozen by amendment 4 before this run. The skill gate must always be fed out-of-sample
+walk predictions (journal_<asset>_HYB.csv), never predictions from params fitted on the same rows.
