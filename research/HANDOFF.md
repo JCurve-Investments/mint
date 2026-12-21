@@ -265,3 +265,6 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
   basis leg FAIL; K5 bundle FAIL (Sharpe); K6 inverse-vol split and K7 idle-capital overlay vs hybrid FAIL.
 - Exploratory (Amendment 1, post-hoc): one book (spot 75% + perp short 75% − w_hybrid) = hybrid +9%/yr, Sharpe 1.31 -> 1.68.
 - Nothing launched. BC, HYB-1, FWD-HYB untouched. Proposed forward shadow CARRY-2b (C1+C3+C4) + one-book hybrid needs AP.
+- 21 Dec 12:2x UTC: AP approved both forward shadows. FWD-CARRY launched: research/hybrid/carry/forward (FWD_CARRY_PREREG.md,
+  carry_fwd.py, launch.json rules hash e31d09ca41ed667b). B0K/C2B (CARRY-2b) and HYBK/ONEBOOK (one-book hybrid fed by FWD-HYB's
+  HYBF journal on evowtm). First decision 2026-12-22, verdict 2027-12-21. Daily scheduled run 06:23 UTC on this branch.
