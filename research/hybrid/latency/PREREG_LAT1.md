@@ -68,3 +68,20 @@ part of the measured delay, not excluded.
 ## What this cannot show
 Lower latency improving **direction** or P&L: earlier studies (D7-D9) found the sign priced inside the first minute. LAT-1
 only measures how much risk is still ahead and how fast MINT could know about an event.
+
+## Amendment A1 (21 Dec 2026 11:40 UTC, before any Part 2 or Part 4 result; adopts the lead's request from the ChatGPT gap analysis)
+1. **Event log.** Forward items are written append-only to `forward/items.jsonl` (raw) and summarised per event in
+   `forward/event_log.csv` with columns: event_id, source, url, raw_hash, expected_value, actual_value, published,
+   first_observable, received, parsed_at, forecast_frozen_at, sim_eligible_at, quote_time_btc, quote_time_gold.
+   A field that is not available is left blank and listed in a `gaps` column; nothing is filled in later.
+2. **No GitHub Actions clock.** GitHub's 5-minute schedule is never used as a sub-minute clock in this study. Scheduled
+   release capture runs in a dedicated poll window (1-second polling from 60 s before to 120 s after the release time).
+3. **Engineering target (FL-2), registered before measurement:** for supported scheduled releases (Fed statements and
+   press releases, Treasury, BEA, BLS where reachable), >= 95% captured within 5 s of the release time
+   (first_observable = scheduled time, verified against the source's own timestamp when it gives one). Reported:
+   p50, p95, coverage (captured / scheduled), failures by cause. Engineering target only, not an edge claim.
+4. **FL-3 forward shadow, asset-specific primary announcements** (Fed/Treasury/ECB/WGC releases for gold; SEC and
+   exchange notices for BTC when reachable): absolute 1-minute-to-60-minute return after first_observable vs matched
+   controls (same clock time on the 4 previous same weekdays, and a volatility-matched control: the 1-hour window with
+   the closest trailing 24 h realised volatility in the previous 7 days). Metric: ratio of mean absolute move,
+   event / control, with event-cluster bootstrap 90% CI. Descriptive until >= 30 events; no trading rule.
