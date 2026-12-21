@@ -443,9 +443,9 @@ def run_asset(asset, comp, stress=1.0):
         calls["direction_component"] = np.where((ab > 0) | ~np.isfinite(p), 0, np.sign(np.nan_to_num(p) - 0.5))
     table = dict(direction={k: directional(D, v, mask, sd + 20) for k, v in calls.items()})
     mag = {}
-    for h in (5,):
+    for h in (1, 5):
         lq, okq, mq = pinball(D, ewma_quantiles(D, h), h, mask)
-        mag["current_ewma_normal"] = mq
+        mag[f"current_ewma_normal_h{h}"] = mq
         fm, cm = component(comp, asset, "magnitude", D)
         if fm is not None and all(f"q{int(k * 100):02d}_{h}" in fm for k in QS):
             q = {k: fm[f"q{int(k * 100):02d}_{h}"] for k in QS}
@@ -455,8 +455,8 @@ def run_asset(asset, comp, stress=1.0):
             l2_b, _, _ = pinball(D, q, h, both)
             m2["vs_current_same_days"] = dict(pct_reduction=round(100 * (1 - l2_b.mean() / lq_b.mean()), 2),
                                               diff=paired_boot(lq_b - l2_b, sd + 30))
-            mag["component"] = m2
-    table["magnitude_h5"] = mag
+            mag[f"component_h{h}"] = m2
+    table["magnitude"] = mag
     vol = {}
     lq, okv = qlike_series(D, ewma_vol(D), mask)
     vol["current_ewma20"] = dict(n=int(okv.sum()), qlike=float(lq.mean()))

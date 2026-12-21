@@ -10,6 +10,13 @@
     "short_ok": false,
     "file": "research/v3/unified/inputs/direction_btc.csv",
     "source": "branch claude/project-thread-ft6fta d75a1273e, prereg research/direction/PREREG.md (57f1e8bfe), DIR-1: 0/10 pass, Holm 1.00; dir1_H1 = best candidate, shown for information"
+   },
+   "magnitude": {
+    "pass": false,
+    "model": "M1",
+    "h": 5,
+    "file": "research/v3/unified/inputs/magnitude_btc.csv",
+    "source": "branch claude/project-thread-gfxqcj b00646538, prereg research/v3/magnitude/MAGNITUDE_PREREG.md (MAG-1 37e5da50c, MAG-1b 410cbd107): FAIL under its rule (needs h1 and h5); nominated B_ewma. M1 passes h1 only (+1.2% pinball, Holm 0.004); h5 Holm 1.0. Scored, not traded."
    }
   },
   "gold": {
@@ -20,7 +27,21 @@
     "short_ok": false,
     "file": "research/v3/unified/inputs/direction_gold.csv",
     "source": "branch claude/project-thread-ft6fta d75a1273e, DIR-1: 0/10 pass, Holm 1.00; dir1_H8 = best gold candidate, shown for information"
+   },
+   "magnitude": {
+    "pass": false,
+    "model": "M1",
+    "h": 5,
+    "file": "research/v3/unified/inputs/magnitude_gold.csv",
+    "source": "branch claude/project-thread-gfxqcj b00646538, prereg research/v3/magnitude/MAGNITUDE_PREREG.md (MAG-1 37e5da50c, MAG-1b 410cbd107): FAIL under its rule (needs h1 and h5); nominated B_ewma. Gold M1 h1 +0.4% / h5 +0.9%, Holm 0.71. Scored, not traded."
    }
+  },
+  "news_reader": {
+   "status": "forward-only",
+   "gate": "interim (121/200 fresh headlines: event type 98.3%, novelty 97.5%); final at 200",
+   "freeze": "R2_PREREG.md f339b64f2, forward events first seen after 2026-12-21T07:58Z",
+   "retrospective_PR1": "24h hit 58.2% vs MINT 55.7% on same 79 calls, p 0.79; +0.85%/trade net, Holm 0.13 (falling market)",
+   "feed": "branch claude/project-thread-gk1a1j 0d69e0410: research/v2/reader/r2/shadow/reader_feed.csv (daily 03:17 UTC)"
   }
  },
  "results": {
@@ -665,11 +686,48 @@
       }
      }
     },
-    "magnitude_h5": {
-     "current_ewma_normal": {
+    "magnitude": {
+     "current_ewma_normal_h1": {
+      "n": 2007,
+      "pinball": 0.00751686063648048,
+      "cover90_pct": 90.3
+     },
+     "component_h1": {
+      "n": 2007,
+      "pinball": 0.007426334590656456,
+      "cover90_pct": 91.2,
+      "vs_current_same_days": {
+       "pct_reduction": 1.2,
+       "diff": {
+        "mean": 9.052604582402446e-05,
+        "ci90": [
+         4.2944098211401266e-05,
+         0.00013945382333131387
+        ],
+        "p_one_sided": 0.0
+       }
+      }
+     },
+     "current_ewma_normal_h5": {
       "n": 2003,
       "pinball": 0.01759331635075626,
       "cover90_pct": 88.9
+     },
+     "component_h5": {
+      "n": 2003,
+      "pinball": 0.017541964067962046,
+      "cover90_pct": 93.1,
+      "vs_current_same_days": {
+       "pct_reduction": 0.29,
+       "diff": {
+        "mean": 5.135228279421696e-05,
+        "ci90": [
+         -0.0002500301393283381,
+         0.0003767132502094585
+        ],
+        "p_one_sided": 0.421
+       }
+      }
      }
     },
     "volatility_1d": {
@@ -1642,11 +1700,48 @@
       }
      }
     },
-    "magnitude_h5": {
-     "current_ewma_normal": {
+    "magnitude": {
+     "current_ewma_normal_h1": {
+      "n": 1380,
+      "pinball": 0.0025375540765551837,
+      "cover90_pct": 89.0
+     },
+     "component_h1": {
+      "n": 1380,
+      "pinball": 0.0025256623584160327,
+      "cover90_pct": 87.5,
+      "vs_current_same_days": {
+       "pct_reduction": 0.47,
+       "diff": {
+        "mean": 1.189171813915103e-05,
+        "ci90": [
+         -3.5510531359068836e-06,
+         2.5072596846578138e-05
+        ],
+        "p_one_sided": 0.104
+       }
+      }
+     },
+     "current_ewma_normal_h5": {
       "n": 1376,
       "pinball": 0.005715077147910887,
       "cover90_pct": 89.0
+     },
+     "component_h5": {
+      "n": 1376,
+      "pinball": 0.005660592252273104,
+      "cover90_pct": 87.6,
+      "vs_current_same_days": {
+       "pct_reduction": 0.95,
+       "diff": {
+        "mean": 5.448489563778304e-05,
+        "ci90": [
+         -9.967550080571374e-06,
+         0.00011700121671540814
+        ],
+        "p_one_sided": 0.09
+       }
+      }
      }
     },
     "volatility_1d": {
