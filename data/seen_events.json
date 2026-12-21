@@ -114323,6 +114323,233 @@
         "first_sent_at": "2026-12-20T19:11:07.763089+00:00",
         "sent_state": "context"
       }
+    },
+    {
+      "id": "GOLD-20261221-01",
+      "asset": "Gold",
+      "factor": "G1",
+      "factor_name": "US dollar",
+      "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Bloomberg",
+      "first_seen": "2026-12-21T03:25:42.193150+00:00",
+      "earliest_report": "2026-12-21T02:20:00+00:00",
+      "last_updated": "2026-12-21T03:25:42.193150+00:00",
+      "words": [
+        "ahead",
+        "data",
+        "dollar",
+        "gold",
+        "higher",
+        "key",
+        "steadi",
+        "track",
+        "trader"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Bloomberg",
+          "kind": "news",
+          "site": "bloomberg.com",
+          "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUjc4REdsMTEtbTM5RWR0MENPRU9aWGhFM2hYdjhfWFdhOVFVNGFSSFNoSXhmQjBJb2dFWXdzU2lORDRIYUQzN1dIMjhuTlV1Ty12TWotVC1wOWxDUVJKWmlQVGgyZkthWjJPZFNlVUZrdlpQTXBibHZIQXd4cld6ZWc3T2s4R1h1Q1lqU2lYYlZ0Ri1Qa2lMWW5vNEgtMjhaNkE1ZEtjVDBlMmFLYTliZ1dEdw?oc=5",
+          "published": "2026-12-21T02:20:00+00:00",
+          "found_at": "2026-12-21T03:25:42.193150+00:00",
+          "summary": "",
+          "factor": "G1"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-21T03:25:42.193150+00:00",
+          "note": "new event, first report by Bloomberg"
+        },
+        {
+          "time": "2026-12-21T03:25:42.193150+00:00",
+          "note": "new -> confirmed: reliable source: Bloomberg - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-21T03:25:42.193150+00:00",
+          "note": "confirmed -> alerted: New dollar strength observed, gold already fell, so alert is needed."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-21",
+        "date_evidence": "Article published 2026-12-21 reports higher dollar",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of further drop",
+        "expected_direction": "down",
+        "direction_reason": "Higher dollar historically pushes gold lower",
+        "alert_title": "Dollar Rise May Pressure Gold",
+        "alert_message": "Traders see the US dollar climbing ahead of key data, and gold has already slipped 0.6%. A stronger dollar could keep gold under pressure.",
+        "why_it_matters": [
+          "Dollar strength typically hurts gold",
+          "Gold already fell after the report"
+        ],
+        "reason": "New dollar strength observed, gold already fell, so alert is needed.",
+        "time": "2026-12-21T03:25:42.193150+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nDollar Rise May Pressure Gold\n\nTraders see the US dollar climbing ahead of key data, and gold has already slipped 0.6%. A stronger dollar could keep gold under pressure.\n\nMINT's prediction: Gold DOWN - In four out of five similar cases, gold fell the next day after a stronger dollar; only one case saw gold rise.\n\nGold had already moved -0.6% since the first report.\nSources: Bloomberg\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 21 Dec 03:25 UTC",
+        "telegram_sent_at": "2026-12-21T03:25:42.193150+00:00"
+      },
+      "outcome": {
+        "start_price": 3646.64,
+        "start_time": "2026-12-21T02:00:00+00:00",
+        "moved_before_mint": -0.57,
+        "delay_hours": 1.1,
+        "now": {
+          "move": -0.57,
+          "time": "2026-12-21T02:50:10+00:00",
+          "hours": 0.5,
+          "verdict": "right"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 4 hours window (biggest move so far -0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 3625.76,
+          "start_time": "2026-12-21T03:25:42.193150+00:00",
+          "threshold": 0.6,
+          "window_hours": 4,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 4 hours window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "In four out of five similar cases, gold fell the next day after a stronger dollar; only one case saw gold rise.",
+        "similar": [
+          {
+            "id": "GOLD-20261204-03",
+            "date": "2026-12-04",
+            "title": "Gold eases as dollar firms ahead of US payrolls data",
+            "d1": 2.4,
+            "d7": -1.21,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.67
+          },
+          {
+            "id": "GOLD-20261217-02",
+            "date": "2026-12-17",
+            "title": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
+            "d1": -0.24,
+            "d7": null,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.62
+          },
+          {
+            "id": "GOLD-20261111-04",
+            "date": "2026-11-11",
+            "title": "Gold falls as hot inflation figures, higher dollar weigh",
+            "d1": -1.56,
+            "d7": -6.23,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.57
+          },
+          {
+            "id": "GOLD-20261118-01",
+            "date": "2026-11-18",
+            "title": "Gold Down 2.5% on Firmer Dollar, Rate-Hike Bets",
+            "d1": -0.95,
+            "d7": -6.22,
+            "peak_hours": 68.8,
+            "source": "MINT",
+            "score": 0.5
+          },
+          {
+            "id": "GOLD-20261116-03",
+            "date": "2026-11-16",
+            "title": "Weekly Markets Monitor - Waller the Dollar",
+            "d1": -0.11,
+            "d7": -6.51,
+            "peak_hours": 166.9,
+            "source": "MINT",
+            "score": 0.48
+          }
+        ],
+        "votes": {
+          "up": 0.67,
+          "down": 2.64
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-21T03:25:58.672608+00:00",
+          "low": -0.14,
+          "mid": -0.59,
+          "high": -1.41,
+          "window_hours": 4,
+          "probability": 0.73,
+          "agree": 4,
+          "similar": 5,
+          "basis": "4 of 5 similar past events moved this way (typical move 0.6%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.48,
+          "threshold": 0.6,
+          "floor": 0.6,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "buy_sell": "40% of futures volume in rising hours (24 h); big speculators added 844 contracts of bets on a rise (week to 2026-12-16)"
+          },
+          "lens_notes": [
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.71,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 0.67,
+            "down": 2.64
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold is holding steady while the US dollar rises ahead of important economic data, which could affect gold demand.",
+        "what_past_events_show": "In four out of five similar cases, gold fell the next day after a stronger dollar; only one case saw gold rise.",
+        "direction": "down",
+        "why": [
+          "A stronger dollar usually makes gold more expensive for non\u2011dollar buyers, hurting demand.",
+          "Most recent comparable events resulted in a drop in gold price the following day."
+        ],
+        "watch_next": "If the upcoming data moves the dollar even more, gold could fall further; a weaker\u2011than\u2011expected data release could limit the drop.",
+        "confidence": "high",
+        "confidence_reason": "4 of 5 similar past events moved this way",
+        "time": "2026-12-21T03:25:42.193150+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-21T03:26:01.891411+00:00"
+      }
     }
   ],
   "counter": {
@@ -114412,26 +114639,27 @@
     "GOLD-20261218": 11,
     "GOLD-20261219": 1,
     "BTC-20261219": 1,
-    "BTC-20261220": 2
+    "BTC-20261220": 2,
+    "GOLD-20261221": 1
   },
   "last_run": {
-    "run_time": "2026-12-21T03:20:53.899758+00:00",
+    "run_time": "2026-12-21T03:25:42.193150+00:00",
     "test_mode": false,
-    "stories": 99,
-    "off_topic": 41,
-    "repeats": 58,
-    "new_events": 0,
+    "stories": 149,
+    "off_topic": 58,
+    "repeats": 90,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -114448,7 +114676,8 @@
           "Alert: Goldman\u2019s Kaplan Says Fed Must Face Inflation Before AI Pays Off",
           "Alert: Goldman Sachs raises U.S. recession odds to 20% on Fed tightening, weaker hiring, AI financing risks and rising household debt",
           "Alert: Gold and silver rebound as U.S. dollar eases, Wall Street surges despite elevated Treasury yields \u2013 Kitco PM Report",
-          "Alert: Gold Gives Back Gains as Interest Rates Weigh"
+          "Alert: Gold Gives Back Gains as Interest Rates Weigh",
+          "Being checked: Gold Steadies as Traders Track Higher Dollar Ahead of Key Data (reliable source: Bloomberg)"
         ]
       }
     }
@@ -114469,7 +114698,8 @@
         "Alert: Goldman\u2019s Kaplan Says Fed Must Face Inflation Before AI Pays Off",
         "Alert: Goldman Sachs raises U.S. recession odds to 20% on Fed tightening, weaker hiring, AI financing risks and rising household debt",
         "Alert: Gold and silver rebound as U.S. dollar eases, Wall Street surges despite elevated Treasury yields \u2013 Kitco PM Report",
-        "Alert: Gold Gives Back Gains as Interest Rates Weigh"
+        "Alert: Gold Gives Back Gains as Interest Rates Weigh",
+        "Alert: Gold Steadies as Traders Track Higher Dollar Ahead of Key Data"
       ]
     }
   },
