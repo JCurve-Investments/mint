@@ -54,3 +54,16 @@ Consequences:
   metrics): the only untested information class whose digestion speed could be slower than the market's. Needs
   three free hosts (stablecoins.llama.fi, api.exchange.coinbase.com, community-api.coinmetrics.io).
 - P-D Execution-hour forward variant (S5 lead): zero cost, new shadow only.
+
+## BRK-2: slow demand-flow information for BTC (PREREG_BRK2.md, 6ae27b311): 0/3 pass
+| id | signal | trend-adjusted IC (signed) | p | Holm | halves | overlay vs TSMOM (19-21 / 22-25H1) |
+|---|---|---|---|---|---|---|
+| F1 | 28-day stablecoin supply growth -> 14d | +0.037 | 0.30 | 0.59 | +0.011 / -0.052 | -36 / -0.6 %/yr |
+| F2 | 7-day Coinbase premium -> 7d | -0.039 | 0.80 | 0.80 | -0.054 / -0.036 | -57 / +0.5 %/yr |
+| F3 | 7-day net exchange inflow (sign -) -> 7d | +0.072 | 0.040 | 0.12 | +0.080 / +0.059 | -38 / -2.5 %/yr |
+Reported only: F2 with the USDT peg removed (2021+) +0.075, p 0.08.
+
+Verdict: no pass. **Lead:** exchange net flow (F3) has the predicted sign in both halves and survives the trend
+adjustment, but the pre-registered way to use it (halve exposure when unfavourable) costs more beta than it saves.
+Any retest needs a forward-only design (e.g. a crash-risk/magnitude use rather than exposure cuts), never a re-fit
+on this sample. Stablecoin growth and the Coinbase premium add nothing to trend.

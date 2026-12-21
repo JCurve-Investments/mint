@@ -200,3 +200,6 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - Track P power: 1-year forward cannot detect < ~25%/yr for BTC overlays (FWD-HYB, SH-2 undecidable in 1 yr); one-book (1.2-4.6 yrs)
   and carry K1 (2.5-10 yrs) are decidable. Vol learnable in 4-17 months; alpha needs 15-310 years. => learn risk, freeze alpha;
   judge components by forecast scores + anytime-valid monitors. Proposals P-A..P-D need AP approval. Holdout untouched.
+- BRK-2 demand-flow (PREREG_BRK2.md 6ae27b311; hosts stablecoins.llama.fi, api.exchange.coinbase.com, community-api.coinmetrics.io
+  approved by AP): 0/3. Stablecoin growth, Coinbase premium add nothing to trend; exchange net inflow (sign -) IC +0.072 p 0.04
+  Holm 0.12, same sign both halves = lead only; exposure-halving overlay loses. Data fetch_flow.py (cut at 2025-06-30).
