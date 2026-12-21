@@ -8,9 +8,11 @@ gold p 0.036, BTC p 0.001, Holm not final). Nothing below depends on which tests
 ## 1. What goes into each asset's V2 model (decided by Phase 1, mechanically)
 - **Volatility forecast:** HAR baseline (Track V) plus every V term that PASSES for that asset, all in one walk-forward
   OLS (same fitting rule as Phase 1). If no term passes: the HAR baseline alone.
-- **Magnitude filter:** used only if M1 or M2 PASSES for that asset (if both pass, M2). On a day whose next day is a
-  scheduled event, position size is multiplied by clip(σ5 / predicted |move|, 0.5, 1.0), with σ5 and the prediction as
-  defined in the Phase 1 pre-registration. Otherwise no filter.
+- **Magnitude filter:** used only if M1 or M2 PASSES for that asset (if both pass, M2). (First draft: "on a day whose next day is a
+  scheduled event"; corrected before any M result: M2 uses the event-day reaction, which is not known the day before.
+  So the filter applies to the same window M predicts: for the 5 sessions after the Phase 1 entry close of each event,
+  position size is multiplied by clip(σ5 / predicted |move|, 0.5, 1.0) = clip(1 / ẑ, 0.5, 1.0), with σ5 and ẑ as defined
+  in the Phase 1 pre-registration. Otherwise no filter.
 - **Direction:** the base rule is fixed now from earlier evidence, not from Phase 1:
   BTC = 1-month time-series momentum, long or flat; gold = MA 50/200, long or flat (the best gold lead, never passed).
   Every D test that PASSES for the asset adds an event sleeve: from the Phase 1 entry close, exposure = rule sign ×
@@ -39,5 +41,7 @@ frozen twin, and the existing fixed benchmarks (sim.benchmarks). Costs ×1 prima
   (needs AP's approval) and then forward paper testing; a fail is reported plainly.
 
 ## 4. Time Machine
-Replays of V2 full (and the learner if G4 passes) are exported in the existing schema 1 with a clear "V2 research model,
-development period" label, on a branch from main. They are not merged without AP's approval. Existing replays stay.
+Schema 1 holds three equity lines (learning, frozen, buy-and-hold), so the replays are produced by the existing exporter
+from the Learning V2 / Frozen V2 run (the learner with the V2 volatility forecast), with a clear "V2 research model,
+development period" label; the V2 full model's results are written into the replay summary and the report.
+(Amended 21 Dec before any Phase 1 result except the partial V2 term noted above.) On a branch from main. They are not merged without AP's approval. Existing replays stay.

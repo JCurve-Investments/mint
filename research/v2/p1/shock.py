@@ -148,7 +148,8 @@ def d3(rows, asset):
                 hit_cross=float(np.mean((pb > 0.5) == (y_te > 0.5))))
 
 
-def magnitude(rows, asset, model):
+def magnitude(rows, asset, model, preds=None):
+    """preds: optional dict filled with {event date: (z_model, z_baseline)} for every event that has a prediction."""
     s0 = HALVES[asset][0]
     errs_b, errs_m, n_skip = [], [], 0
     usable = [e for e in rows if e["h"] is not None]
@@ -169,6 +170,8 @@ def magnitude(rows, asset, model):
                 zm = float(np.array([1, abs(e["own"]) / e["s20"], abs(e["dy2"])]) @ b)
             else:
                 zm = zb
+        if preds is not None:
+            preds[e["date"]] = (zm, zb)
         if e["date"] < s0:
             continue
         s5 = math.sqrt(5 * e["h"]); a = abs(e["R5"])
