@@ -1,25 +1,52 @@
 {
  "prereg": "research/v2/PHASE1_PREREG.md (V2-P1) section 4",
  "family_size": 9,
- "note": "Holm over the tests run so far is partial; it is final only when no test is pending, and until then 'pass' stays false.",
+ "note": "'pass' uses the worst-case Holm adjustment (pending tests counted with p = 0), so a pass or fail of a test already run cannot change when the pending tests finish.",
  "pending": [
-  "V1 gold",
-  "V1 btc",
-  "V3 btc",
-  "V4 btc",
-  "V5 gold",
   "V6 gold",
   "V6 btc"
  ],
  "results": {
   "V1 gold": {
-   "status": "pending data ingestion",
-   "p_holm_partial": NaN,
+   "status": "run",
+   "n": 3141,
+   "first": "2013-01-02",
+   "last": "2025-06-30",
+   "qlike_base": -8.282480189195931,
+   "qlike_aug": -8.282216809472049,
+   "gain": -0.00026337972388242,
+   "gain_ci90": [
+    -0.0009543153097892492,
+    0.0005846528755761241
+   ],
+   "p": 0.7002,
+   "calib_slope": {
+    "base": 0.8341720841548754,
+    "aug": 0.832614403258512
+   },
+   "p_holm_partial": 1.0,
+   "p_holm_worst_case": 1.0,
    "pass": false
   },
   "V1 btc": {
-   "status": "pending data ingestion",
-   "p_holm_partial": NaN,
+   "status": "run",
+   "n": 2008,
+   "first": "2020-01-01",
+   "last": "2025-06-30",
+   "qlike_base": -5.83925011066743,
+   "qlike_aug": -5.841416686049023,
+   "gain": 0.0021665753815926173,
+   "gain_ci90": [
+    -0.005769399403915168,
+    0.009888234906025825
+   ],
+   "p": 0.3488,
+   "calib_slope": {
+    "base": 0.6684140789619352,
+    "aug": 0.6759122782670469
+   },
+   "p_holm_partial": 1.0,
+   "p_holm_worst_case": 1.0,
    "pass": false
   },
   "V2 gold": {
@@ -39,7 +66,8 @@
     "base": 0.8263414041948,
     "aug": 0.8341521098402389
    },
-   "p_holm_partial": 0.0362,
+   "p_holm_partial": 0.2172,
+   "p_holm_worst_case": 0.2172,
    "pass": false
   },
   "V2 btc": {
@@ -59,32 +87,83 @@
     "base": 0.6684140789619352,
     "aug": 0.6994635865167013
    },
-   "p_holm_partial": 0.0024,
-   "pass": false
+   "p_holm_partial": 0.0084,
+   "p_holm_worst_case": 0.0084,
+   "pass": true
   },
   "V3 btc": {
-   "status": "pending data ingestion",
-   "p_holm_partial": NaN,
+   "status": "run",
+   "n": 1309,
+   "first": "2021-11-30",
+   "last": "2025-06-30",
+   "qlike_base": -6.1820560952666375,
+   "qlike_aug": -5.997102950092921,
+   "gain": -0.18495314517371644,
+   "gain_ci90": [
+    -0.31998998850597093,
+    -0.0724368540862066
+   ],
+   "p": 0.9968,
+   "calib_slope": {
+    "base": 0.6471256534123182,
+    "aug": 0.9382475433251595
+   },
+   "p_holm_partial": 1.0,
+   "p_holm_worst_case": 1.0,
    "pass": false
   },
   "V4 btc": {
-   "status": "pending data ingestion",
-   "p_holm_partial": NaN,
+   "status": "run",
+   "n": 1750,
+   "first": "2020-09-15",
+   "last": "2025-06-30",
+   "qlike_base": -6.000641675027072,
+   "qlike_aug": -5.99818313374815,
+   "gain": -0.002458541278922425,
+   "gain_ci90": [
+    -0.0145510865450887,
+    0.008759589483661538
+   ],
+   "p": 0.6422,
+   "calib_slope": {
+    "base": 0.9323094193362971,
+    "aug": 0.8191014069158223
+   },
+   "p_holm_partial": 1.0,
+   "p_holm_worst_case": 1.0,
    "pass": false
   },
   "V5 gold": {
-   "status": "pending data ingestion",
-   "p_holm_partial": NaN,
+   "status": "run",
+   "n": 3141,
+   "first": "2013-01-02",
+   "last": "2025-06-30",
+   "qlike_base": -8.282480189195931,
+   "qlike_aug": -8.280786519660367,
+   "gain": -0.001693669535564435,
+   "gain_ci90": [
+    -0.005096767761325866,
+    0.0005736413648219777
+   ],
+   "p": 0.843,
+   "calib_slope": {
+    "base": 0.8341720841548754,
+    "aug": 0.8320879652013122
+   },
+   "p_holm_partial": 1.0,
+   "p_holm_worst_case": 1.0,
    "pass": false
   },
   "V6 gold": {
    "status": "pending GDELT data (Stage 6 H6 runs it)",
    "p_holm_partial": NaN,
+   "p_holm_worst_case": NaN,
    "pass": false
   },
   "V6 btc": {
    "status": "pending GDELT data (Stage 6 H6 runs it)",
    "p_holm_partial": NaN,
+   "p_holm_worst_case": NaN,
    "pass": false
   }
  }

@@ -87,15 +87,20 @@ def term_series(asset, name, days):
     if name == "V5":
         if not C.have("g_gpr_1d"):
             return None
-        g = C.value_series("g_gpr_1d")
-        gd = sorted(g); gv = np.array([g[x] for x in gd]); idx = {x: i for i, x in enumerate(gd)}
-        out = []
+        # point-in-time: on day x use only GPR rows with available_at <= x 00:00 UTC (published with a lag)
+        rows = [(r["available_at"], C.D(r["t"]), r["gprd"]) for r in C.pit.series("g_gpr_1d") if r.get("gprd") is not None]
+        rows.sort(key=lambda z: z[1])
+        vals = np.array([z[2] for z in rows]); avail = [z[0] for z in rows]
+        out, j = [], -1
         for x in days:
-            i = idx.get(x)
-            if i is None or i < 90:
+            cut = x.isoformat() + "T00:00:00Z"
+            while j + 1 < len(rows) and avail[j + 1] <= cut:
+                j += 1
+            if j < 90:
                 out.append([np.nan]); continue
-            w = gv[i - 90:i]
-            out.append([(gv[i] - w.mean()) / w.std(ddof=1)] if w.std(ddof=1) > 0 else [np.nan])
+            w = vals[j - 90:j]
+            sd = w.std(ddof=1)
+            out.append([(vals[j] - w.mean()) / sd] if sd > 0 else [np.nan])
         return np.array(out)
     raise KeyError(name)
 
@@ -140,12 +145,15 @@ def main():
     res = {f"{n} {a}": run_test(n, a) for n, a in TESTS}
     adj = C.holm({k: v.get("p", float("nan")) for k, v in res.items()})
     pending = [k for k, v in res.items() if v["status"] != "run"]
+    # Worst case for the tests already run: every pending test gets p = 0 (most conservative Holm multiplier).
+    worst = C.holm({k: (v["p"] if v["status"] == "run" else 0.0) for k, v in res.items()})
     for k, v in res.items():
         v["p_holm_partial"] = adj[k]
-        v["pass"] = bool(v["status"] == "run" and adj[k] < 0.05 and not pending)
+        v["p_holm_worst_case"] = worst[k] if v["status"] == "run" else float("nan")
+        v["pass"] = bool(v["status"] == "run" and worst[k] < 0.05)  # final whatever the pending tests show
     out = dict(prereg="research/v2/PHASE1_PREREG.md (V2-P1) section 4", family_size=9,
-               note="Holm over the tests run so far is partial; it is final only when no test is pending, and until then"
-                    " 'pass' stays false.",
+               note="'pass' uses the worst-case Holm adjustment (pending tests counted with p = 0), so a pass or fail of a"
+                    " test already run cannot change when the pending tests finish.",
                pending=pending, results=res)
     os.makedirs(OUT, exist_ok=True)
     json.dump(out, open(os.path.join(OUT, "vol.json"), "w"), indent=1)
