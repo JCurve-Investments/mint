@@ -21,6 +21,7 @@ rules (conservative by design):
 Usage:
   python3 research/timemachine/data/pit.py fetch      # (re)download everything
   python3 research/timemachine/data/pit.py coverage   # print the coverage table
+  python3 research/timemachine/data/pit.py fetch-phase1 [jk.csv]  # Phase 1 free sources (21 Dec 2026)
   python3 research/timemachine/data/pit.py repair-dates  # one-off DST/COT date repair of stored files (21 Dec 2026)
 Store: research/timemachine/data/store/<name>.csv.gz
 """
@@ -349,6 +350,236 @@ def fetch_all():
     return failed
 
 
+# ---------------------------------------------------------------- Phase 1 ingestion (V2-P1 prereg section 0, 21 Dec 2026)
+# Free sources only, no keys. Long-history files (suffix _lh) drop every row dated in the locked holdout (>= 2025-07-01).
+HOLDOUT = dt.date(2025, 7, 1)
+NY = ZoneInfo("America/New_York")
+EVENT_START = dt.date(2000, 8, 1)  # release-date files cover 2000-08 .. 2025-06 (prereg section 0)
+
+
+def fetch_yahoo_lh(name, ticker, desc, start=dt.date(2000, 1, 1)):
+    """Yahoo daily bars from `start` to 2025-06-30, dated by exchange-local trading date; available D+1 00:00 UTC."""
+    q = urlencode({"period1": int(dt.datetime.combine(start, dt.time(0), UTC).timestamp()),
+                   "period2": int(dt.datetime(2025, 7, 2, tzinfo=UTC).timestamp()), "interval": "1d"})
+    j = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(ticker)}?{q}"))
+    r = j["chart"]["result"][0]
+    ts, qd = r.get("timestamp") or [], r["indicators"]["quote"][0]
+    rows = {}
+    for i, t in enumerate(ts):
+        c = qd["close"][i]
+        if c is None:
+            continue
+        d = yahoo_trade_date(t, r["meta"])
+        if d >= HOLDOUT:
+            continue
+        rows[d] = {"t": d.isoformat() + "T00:00:00Z", "available_at": iso(dt.datetime.combine(d + dt.timedelta(days=1), dt.time(0), UTC)),
+                   "open": qd["open"][i], "high": qd["high"][i], "low": qd["low"][i], "close": c, "volume": qd["volume"][i]}
+    save(name, ["open", "high", "low", "close", "volume"], rows.values(),
+         {"source": "Yahoo Finance chart API", "ticker": ticker, "desc": desc,
+          "rule": "daily bar for New York trading date D available D+1 00:00 UTC; rows on/after 2025-07-01 dropped (holdout)"})
+
+
+def fetch_fred_lh(name, sid):
+    """FRED daily series to 2025-06-30; value for D available next business day 22:00 UTC (same rule as f_dfii10_lh)."""
+    txt = get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", ua=False).decode()
+    rows = []
+    for rec in csv.DictReader(io.StringIO(txt)):
+        k = [c for c in rec if c not in ("observation_date", "DATE")][0]
+        if rec[k] in (".", ""):
+            continue
+        d = dt.date.fromisoformat(rec.get("observation_date") or rec.get("DATE"))
+        if d >= HOLDOUT:
+            continue
+        rows.append({"t": d.isoformat() + "T00:00:00Z", "available_at": iso(dt.datetime.combine(next_bday(d), dt.time(22, 0), UTC)),
+                     "value": float(rec[k])})
+    save(name, ["value"], rows, {"source": "FRED fredgraph.csv", "series": sid,
+                                 "rule": "value for D available next business day 22:00 UTC; rows on/after 2025-07-01 dropped",
+                                 "caveat": "latest vintage (Treasury market yields are not revised)"})
+
+
+def alfred_release_dates(sid):
+    """{observation month (date, day 1): first ALFRED vintage date containing it}. The first vintage of a month's value is the
+    day it was published (BLS release day). Vintages are read in batches of 10 from alfredgraph.csv (every column checked)."""
+    import re
+    page = get(f"https://alfred.stlouisfed.org/series/downloaddata?seid={sid}", ua=False).decode("utf-8", "replace")
+    vint = sorted({dt.date.fromisoformat(v) for v in re.findall(r'value="(\d{4}-\d\d-\d\d)">\1<', page)})
+    vint = [v for v in vint if dt.date(2000, 7, 1) <= v <= dt.date(2025, 7, 31)]
+    first = {}
+    for k in range(0, len(vint), 10):  # the server silently drops columns past about 12 vintages per request
+        chunk = vint[k:k + 10]
+        url = (f"https://alfred.stlouisfed.org/graph/alfredgraph.csv?id={','.join([sid] * len(chunk))}"
+               f"&vintage_date={','.join(v.isoformat() for v in chunk)}&cosd={','.join(['1999-01-01'] * len(chunk))}")
+        recs = list(csv.reader(io.StringIO(get(url, ua=False).decode())))
+        print(f"  {sid} vintages {chunk[0]}..{chunk[-1]}", flush=True)
+        head = recs[0]
+        assert len(head) == len(chunk) + 1, (sid, chunk[0], len(head))
+        for row in recs[1:]:
+            m = dt.date.fromisoformat(row[0])
+            for c, val in enumerate(row[1:], 1):
+                if val not in ("", "."):
+                    v = dt.datetime.strptime(head[c].rsplit("_", 1)[1], "%Y%m%d").date()
+                    if m not in first or v < first[m]:
+                        first[m] = v
+        time.sleep(1)
+    return first, vint
+
+
+def fetch_release_dates(name, sid, what):
+    first, vint = alfred_release_dates(sid)
+    rows = []
+    for m, v in sorted(first.items()):
+        if not (EVENT_START <= v < HOLDOUT) or m < dt.date(2000, 7, 1):
+            continue
+        t = dt.datetime.combine(v, dt.time(8, 30), NY)
+        rows.append({"t": iso(t), "available_at": iso(t), "ref_month": m.year * 100 + m.month})
+    save(name, ["ref_month"], rows,
+         {"source": "ALFRED (alfred.stlouisfed.org) vintage dates of " + sid, "series": sid, "desc": what,
+          "rule": "release date = first ALFRED vintage containing the reference month; t = 08:30 New York time on that date; "
+                  "available_at = t (the BLS release calendar is published in advance)",
+          "fields": "ref_month = reference month as YYYYMM (numeric, the loader reads every field as a number)",
+          "vintages_read": len(vint), "caveat": "08:30 ET assumed for every release (BLS standard time for CPI and the Employment Situation)"})
+
+
+def fetch_fomc_dates(src_csv):
+    """Scheduled FOMC decisions 2000-08 .. 2025-06 from the Jarocinski-Karadi surprise file (times in New York time).
+    The 3 Mar 2020 emergency cut is excluded (prereg)."""
+    rows = []
+    with open(src_csv, newline="") as f:
+        for rec in csv.DictReader(f):
+            if rec["Event"].strip() != "FOMC Rate Decision (Scheduled)":
+                continue
+            loc = dt.datetime.strptime(rec["start"], "%Y-%m-%d %H:%M:%S")
+            if not (EVENT_START <= loc.date() < HOLDOUT) or loc.date() == dt.date(2020, 3, 3):
+                continue
+            t = loc.replace(tzinfo=NY)
+            rows.append({"t": iso(t), "available_at": iso(t), "hhmm_ny": loc.hour * 100 + loc.minute})
+    save("e_fomc_release", ["hhmm_ny"], rows,
+         {"source": "Jarocinski-Karadi fomc_surprises_jk.csv (github.com/marekjarocinski/jkshocks_update_fed), copy in "
+                    "research/causal_pilot/data on branch claude/project-thread-kbd9og",
+          "rule": "scheduled FOMC announcement time (New York) converted to UTC; available_at = t (meeting calendar is public in advance); "
+                  "2020-03-03 emergency cut and unscheduled events excluded"})
+
+
+def fetch_deribit_dvol(name="d_btc_dvol_1d", ccy="BTC"):
+    """Deribit DVOL (30-day implied volatility index), daily candles; candle opening at t (00:00 UTC) available t+1d."""
+    start, now, out = 1609459200000, dt.datetime.now(UTC), {}
+    end = int(now.timestamp() * 1000)
+    while True:
+        j = json.loads(get(f"https://www.deribit.com/api/v2/public/get_volatility_index_data?currency={ccy}"
+                           f"&start_timestamp={start}&end_timestamp={end}&resolution=1D"))["result"]
+        for ms, o, h, l, c in j["data"]:
+            t = dt.datetime.fromtimestamp(ms / 1000, UTC)
+            if t + dt.timedelta(days=1) <= now:
+                out[t] = {"t": iso(t), "available_at": iso(t + dt.timedelta(days=1)), "open": o, "high": h, "low": l, "close": c}
+        if not j.get("continuation"):
+            break
+        end = j["continuation"]
+        time.sleep(0.5)
+    save(name, ["open", "high", "low", "close"], out.values(),
+         {"source": "Deribit public get_volatility_index_data", "currency": ccy, "resolution": "1D",
+          "rule": "daily candle opening at t (00:00 UTC) available t+1d", "caveat": "index starts 2021-03-24"})
+
+
+BV = "https://data.binance.vision/data/futures/um"
+
+
+def _bv_csv(url):
+    import zipfile
+    z = zipfile.ZipFile(io.BytesIO(get(url, ua=False)))
+    return list(csv.reader(io.StringIO(z.read(z.namelist()[0]).decode())))
+
+
+def _bv_keys(prefix):
+    import re
+    keys, marker = [], ""
+    while True:
+        x = get(f"https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?prefix={prefix}&marker={marker}", ua=False).decode()
+        ks = re.findall(r"<Key>([^<]+\.zip)</Key>", x)
+        keys += ks
+        if "<IsTruncated>true</IsTruncated>" not in x or not ks:
+            return keys
+        marker = re.findall(r"<Key>([^<]+)</Key>", x)[-1]
+
+
+def fetch_binance_vision_funding(name="b_btc_funding_8h_v", sym="BTCUSDT"):
+    """Binance USDT-M perp funding from the official bulk files (monthly), from 2020-01. Rate settled at t available at t."""
+    rows = {}
+    for k in _bv_keys(f"data/futures/um/monthly/fundingRate/{sym}/"):
+        for r in _bv_csv("https://data.binance.vision/" + k):
+            if not r or not r[0].isdigit():
+                continue
+            t = dt.datetime.fromtimestamp(int(r[0]) / 1000, UTC).replace(microsecond=0)
+            rows[t] = {"t": iso(t), "available_at": iso(t), "funding_rate_8h": float(r[2]), "interval_h": float(r[1])}
+        time.sleep(0.2)
+    save(name, ["funding_rate_8h", "interval_h"], rows.values(),
+         {"source": "Binance Vision bulk files data/futures/um/monthly/fundingRate/" + sym, "symbol": sym,
+          "rule": "rate settled at t (calc_time) available at t",
+          "caveat": "monthly files only: the current month appears when Binance publishes it"})
+
+
+def fetch_binance_vision_oi(name="b_btc_oi_1d", sym="BTCUSDT"):
+    """Daily open interest from Binance Vision 5-minute `metrics` files (from 2020-09-01): the LAST 5-minute record of UTC day D
+    (about 23:55) is the day's value, available D+1 00:00 UTC. Also stores the top-trader / global long-short ratios and taker
+    buy/sell ratio at that record."""
+    rows, now = {}, dt.datetime.now(UTC)
+    for k in _bv_keys(f"data/futures/um/daily/metrics/{sym}/"):
+        d = dt.date.fromisoformat(k[-14:-4])
+        if dt.datetime.combine(d + dt.timedelta(days=1), dt.time(0), UTC) > now:
+            continue
+        recs = [r for r in _bv_csv("https://data.binance.vision/" + k)[1:] if r and r[0][:10] == d.isoformat()]
+        if not recs:
+            continue
+        r = max(recs, key=lambda x: x[0])
+        f = lambda v: float(v) if v not in ("", None) and float(v) != 0 else None  # a few records carry 0 = missing
+        rows[d] = {"t": d.isoformat() + "T00:00:00Z", "available_at": iso(dt.datetime.combine(d + dt.timedelta(days=1), dt.time(0), UTC)),
+                   "last_record_min": int(r[0][11:13]) * 60 + int(r[0][14:16]), "open_interest": f(r[2]), "open_interest_usd": f(r[3]),
+                   "top_ls_count_ratio": f(r[4]), "top_ls_position_ratio": f(r[5]), "global_ls_ratio": f(r[6]), "taker_buy_sell_ratio": f(r[7])}
+    save(name, ["last_record_min", "open_interest", "open_interest_usd", "top_ls_count_ratio", "top_ls_position_ratio",
+                "global_ls_ratio", "taker_buy_sell_ratio"], rows.values(),
+         {"source": "Binance Vision bulk files data/futures/um/daily/metrics/" + sym, "symbol": sym,
+          "rule": "last 5-minute record of UTC day D (about 23:55) available D+1 00:00 UTC",
+          "caveat": "open_interest in BTC, open_interest_usd in USDT; last_record_min = minutes after 00:00 UTC of the record used"})
+
+
+GPR_LAG_DAYS = 14
+
+
+def fetch_gpr_daily(name="g_gpr_1d"):
+    """Caldara-Iacoviello daily geopolitical risk index (needs xlrd). Updated weekly; on 21 Dec 2026 the file ended on 14 Dec
+    (7-day lag), so a day's value is treated as available D + 14 days 00:00 UTC (twice the observed lag)."""
+    import pandas as pd
+    x = pd.read_excel(io.BytesIO(get("https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls")), engine="xlrd")
+    rows = []
+    for _, r in x.iterrows():
+        if pd.isna(r["DAY"]) or pd.isna(r["GPRD"]):
+            continue
+        d = dt.datetime.strptime(str(int(r["DAY"])), "%Y%m%d").date()
+        g = lambda k: float(r[k]) if k in r and not pd.isna(r[k]) else None
+        rows.append({"t": d.isoformat() + "T00:00:00Z", "available_at": iso(dt.datetime.combine(d + dt.timedelta(days=GPR_LAG_DAYS), dt.time(0), UTC)),
+                     "gprd": g("GPRD"), "gprd_act": g("GPRD_ACT"), "gprd_threat": g("GPRD_THREAT"), "n10d": g("N10D")})
+    save(name, ["gprd", "gprd_act", "gprd_threat", "n10d"], rows,
+         {"source": "matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls (Caldara and Iacoviello, AER 2022)",
+          "rule": f"value for day D available D+{GPR_LAG_DAYS}d 00:00 UTC (weekly updates; observed lag 7 days on 2026-12-21)",
+          "caveat": "latest-vintage file; GPRD is a newspaper-count index normalised to its 1985-2019 mean, so small revisions are possible"})
+
+
+def fetch_phase1(jk_csv=None):
+    jobs = [(fetch_yahoo_lh, ("y_spx_lh", "^GSPC", "S&P 500 index, long history")), (fetch_fred_lh, ("f_dgs2_lh", "DGS2")),
+            (fetch_release_dates, ("e_cpi_release", "CPIAUCSL", "CPI release dates")),
+            (fetch_release_dates, ("e_nfp_release", "PAYEMS", "Employment Situation (payrolls) release dates")),
+            (fetch_deribit_dvol, ()), (fetch_binance_vision_funding, ()), (fetch_binance_vision_oi, ()), (fetch_gpr_daily, ())]
+    if jk_csv:
+        jobs.append((fetch_fomc_dates, (jk_csv,)))
+    failed = []
+    for fn, args in jobs:
+        try:
+            fn(*args)
+        except Exception as e:
+            failed.append(f"{fn.__name__}{args[:1]}: {e}")
+            print("FAILED", failed[-1])
+    return failed
+
+
 # ---------------------------------------------------------------- loader
 _CACHE = {}
 
@@ -411,6 +642,9 @@ if __name__ == "__main__":
     if cmd == "repair-dates":
         repair_dates()
         sys.exit(0)
+    if cmd == "fetch-phase1":  # python3 pit.py fetch-phase1 [path/to/fomc_surprises_jk.csv]
+        bad = fetch_phase1(sys.argv[2] if len(sys.argv) > 2 else None)
+        sys.exit(1 if bad else 0)
     if cmd == "fetch":
         bad = fetch_all()
         sys.exit(1 if bad else 0)

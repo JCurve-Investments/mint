@@ -106,3 +106,54 @@ def test_long_history_files_stop_before_holdout():
     for n in NAMES:
         if n.endswith("_lh"):
             assert pit.series(n)[-1]["t"] < "2025-07-01", n
+
+
+# ---------------------------------------------------------------- Phase 1 ingestion (21 Dec 2026)
+P1 = ["y_spx_lh", "f_dgs2_lh", "e_cpi_release", "e_nfp_release", "e_fomc_release", "d_btc_dvol_1d", "b_btc_funding_8h_v",
+      "b_btc_oi_1d", "g_gpr_1d"]
+
+
+def test_phase1_series_present_with_meta():
+    for n in P1:
+        assert n in NAMES and os.path.exists(os.path.join(pit.STORE, n + ".meta.json")), n
+
+
+def test_phase1_availability_rules():
+    gap = lambda r: pit.parse(r["available_at"]) - pit.parse(r["t"])
+    for r in pit.series("y_spx_lh") + pit.series("d_btc_dvol_1d") + pit.series("b_btc_oi_1d"):
+        assert gap(r) == dt.timedelta(days=1), r            # daily bars: only after the day has finished
+    for r in pit.series("f_dgs2_lh"):
+        assert gap(r) >= dt.timedelta(days=1, hours=22), r   # FRED: next business day 22:00 UTC
+    for r in pit.series("g_gpr_1d"):
+        assert gap(r) >= dt.timedelta(days=pit.GPR_LAG_DAYS), r
+    for n in ("e_cpi_release", "e_nfp_release", "e_fomc_release", "b_btc_funding_8h_v"):
+        for r in pit.series(n):
+            assert r["available_at"] == r["t"], (n, r)       # scheduled in advance / settled at t
+
+
+def test_phase1_event_dates_are_weekday_us_morning_or_afternoon():
+    from zoneinfo import ZoneInfo
+    ny = ZoneInfo("America/New_York")
+    for n, hhmm in (("e_cpi_release", {(8, 30)}), ("e_nfp_release", {(8, 30)})):
+        rows = pit.series(n)
+        assert len(rows) == 299, (n, len(rows))             # one per reference month 2000-07 .. 2025-05
+        for r in rows:
+            loc = pit.parse(r["t"]).astimezone(ny)
+            assert loc.weekday() < 5 and (loc.hour, loc.minute) in hhmm, (n, r)
+    f = pit.series("e_fomc_release")
+    assert not any(r["t"].startswith("2020-03-03") for r in f)
+    assert all(pit.parse(r["t"]).astimezone(ny).hour in (12, 14) for r in f)
+
+
+def test_phase1_long_history_and_event_files_stop_before_holdout():
+    for n in ("y_spx_lh", "f_dgs2_lh", "e_cpi_release", "e_nfp_release", "e_fomc_release"):
+        assert pit.series(n)[-1]["t"] < "2025-07-01", n
+
+
+def test_phase1_load_respects_as_of():
+    for n in P1:
+        rows = pit.series(n)
+        r = rows[len(rows) // 2]
+        cut = pit.parse(r["available_at"]) - dt.timedelta(seconds=1)
+        assert all(x["available_at"] <= pit.iso(cut) for x in pit.load(n, cut))
+        assert r not in pit.load(n, cut)
