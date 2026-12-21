@@ -7,7 +7,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
 HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(HERE, "data")
-COST = 0.0018; C = 0.1; NBOOT = 5000; RNG = np.random.default_rng(20261221)
+COST = 0.0018; CFG = {"C": 0.1}; NBOOT = 5000; RNG = np.random.default_rng(20261221)
 HOLDOUT = pd.Timestamp("2025-07-01", tz="UTC")
 
 # ---------- events ----------
@@ -32,7 +32,7 @@ FEATS = {
     "split": ["mom5", "mom20", "vol20", "mp", "cbi", "sp"],
 }
 
-def daily_rows(e, px, h):
+def daily_rows(e, px, h, before=False):
     px = px.sort_values("date").reset_index(drop=True); dates = list(px.date); c = px.close.values
     dn = pd.to_datetime(px.date).values.astype("datetime64[D]")
     lr = np.diff(np.log(c), prepend=np.nan)
@@ -40,6 +40,7 @@ def daily_rows(e, px, h):
     for _, r in e.iterrows():
         k = int(np.searchsorted(dn, np.datetime64(r.date, "D"), side="right"))  # first dated session strictly after
         f = k - 1                                                     # last session dated on/before announcement day
+        if before and f >= 0 and dn[f] == np.datetime64(r.date, "D"): f -= 1   # variant: strictly before
         if f < 21 or k + h >= len(c): continue
         ret = c[k + h] / c[k] - 1
         out.append(dict(date=r.date, rate=r.rate, sp=r.sp, mp=r.mp, cbi=r.cbi,
@@ -69,7 +70,7 @@ def hourly_rows(e, k, h):
 
 def fit_predict(tr, te, cols):
     if cols is None: return np.full(len(te), tr.y.mean())
-    sc = StandardScaler().fit(tr[cols]); m = LogisticRegression(C=C).fit(sc.transform(tr[cols]), tr.y)
+    sc = StandardScaler().fit(tr[cols]); m = LogisticRegression(C=CFG["C"]).fit(sc.transform(tr[cols]), tr.y)
     return m.predict_proba(sc.transform(te[cols]))[:, 1]
 
 def evaluate(rows, split_date):
