@@ -82,3 +82,9 @@ per-year returns, top-5-episode share, B0 vs the TM study's carry figure.
 Binance proxy for Kraken; coin-margined quarterlies treated as linear USD contracts; no exchange default, ADL or tax; one-day
 fill model for maker orders is an assumption; T-bill access off-exchange is assumed costless beyond the 0.25%/yr haircut.
 Forward: any pass goes to a paper forward shadow beside BC (needs AP approval), never to replace BC.
+
+## Amendment 1 (21 Dec 2026, written AFTER K1-K7 results; exploratory, outside the Holm family, cannot pass anything)
+K7 lost most of the carry to resize costs: every change in the hybrid's exposure forced spot trades in the sleeve. A single
+book avoids that: hold spot BTC worth 75% of equity and a perp short of (75% − w_hybrid). The hybrid's view only resizes the
+perp hedge (perp trades are already costed inside the hybrid), and the carry keeps its full notional. Return = hybrid + sleeve.
+Reported as `exploratory_K8_one_book` for CX, for CX without C2 (`X_C1C3C4`) and for B0. Any use needs a forward shadow.

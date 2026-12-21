@@ -257,3 +257,11 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
   MLL_btc (monthly refit, holdout/gap rows excluded). First decision 2026-12-22. Scheduled task trig_01JyCuLpCcfWHPpwGTLJbCkL
   (fresh session daily 05:13 UTC, after the reader's 03:17 run) appends log/decisions.csv on this branch; Mondays evaluate.
   Verdict at 52 weeks (2027-12-21). V2 Time Machine: merged to main by another session (6d00e9a01).
+
+## 30. HYB-2 CARRY-2: Bitcoin market-neutral carry challenger (21 Dec 2026, branch claude/project-thread-ee9zkn)
+- Prereg research/hybrid/carry/PREREG_CARRY2.md (8bb78bb, before scoring); results RESULTS_CARRY2.md; code carry2.py,
+  fetch_basis.py (Binance Vision spot / USDT perp / coin-m quarterlies, dev months only), export_hybf.py; out/results_btc.json.
+- K1 cost-aware switching +1.6%/yr PASS, K3 T-bill on idle cash +0.4% PASS, K4 maker execution +1.4% PASS; K2 quarterly
+  basis leg FAIL; K5 bundle FAIL (Sharpe); K6 inverse-vol split and K7 idle-capital overlay vs hybrid FAIL.
+- Exploratory (Amendment 1, post-hoc): one book (spot 75% + perp short 75% − w_hybrid) = hybrid +9%/yr, Sharpe 1.31 -> 1.68.
+- Nothing launched. BC, HYB-1, FWD-HYB untouched. Proposed forward shadow CARRY-2b (C1+C3+C4) + one-book hybrid needs AP.
