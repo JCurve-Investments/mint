@@ -250,3 +250,10 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - FINAL (research/v3/REPORT_PHASE3.md): U1 fails everywhere (U3 BTC −0.6%/yr; U3-ML BTC +2.7% [−5.4, +10.6], Holm 0.80;
   gold U3 = C, U3-ML −2.3%). Learning vs frozen fails. Improved MINT beats current MINT (BTC +571% vs +243%) only through the
   conventional trend rule. No holdout candidate; holdout not used. Proposed forward shadows: reader-filtered momentum, U3-ML BTC.
+- **Forward shadows SH-1/SH-2 (AP approved 21 Dec 10:41 UTC):** prereg research/v3/shadow/FORWARD_SHADOW_PREREG.md (060284b41,
+  before any forward decision); code shadow.py + frozen_model.json (7a181530b, rules hash 380a4a0f73517720; U3-ML fit on 2,098
+  dev rows known by 2025-06-30; fresh-data features match the research store exactly on 2020-2025). Strategies logged daily:
+  C_btc/C_gold (conventional), R_* (reader veto: flat after a reader −1 call detected in the prior 24 h), ML_btc (frozen),
+  MLL_btc (monthly refit, holdout/gap rows excluded). First decision 2026-12-22. Scheduled task trig_01JyCuLpCcfWHPpwGTLJbCkL
+  (fresh session daily 05:13 UTC, after the reader's 03:17 run) appends log/decisions.csv on this branch; Mondays evaluate.
+  Verdict at 52 weeks (2027-12-21). V2 Time Machine: merged to main by another session (6d00e9a01).
