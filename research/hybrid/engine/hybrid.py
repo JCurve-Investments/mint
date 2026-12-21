@@ -22,6 +22,14 @@ LAMS = (1.0, 10.0, 100.0, 1000.0)
 MIN_ROWS = 500
 CLIP = 5.0  # amendment 2: standardised features clipped to [-5, 5]
 TARGET = u3.TARGET
+_lg = lambda v: np.log(np.clip(v, 1e-6, None))
+# amendment 5: WS-D columns admitted as stack features (file stem, model, column, transform)
+D_COMPONENTS = [("h1_crash", "H1_crowd", "p_crash_10d", lambda v: _logit(v)),
+                ("h2_flow", "H2_flow", "p_up_1", lambda v: _logit(v)),
+                ("h2_flow", "H2_flow", "flow_imb_z_24h", lambda v: v),
+                ("h3_event", "H3_premium", "event_premium", lambda v: v),
+                ("h4_eventvar", "H4_eventvar", "event_mult", _lg),
+                ("h6_regime", "H6_regime", "size_mult", lambda v: v)]
 START = u3.START
 
 
@@ -74,15 +82,32 @@ def features(D, frozen_components=False):
             f = u3.read_forecasts(os.path.relpath(path, ROOT), mm, D)  # amendment 2: no frozen twin -> no feature
             if f and f"p_up_{H}" in f:
                 F[f"q_{m}"] = ("quant", _logit(f[f"p_up_{H}"]))
+    # WS-D components (amendment 5): fixed model/column list, outcome columns never read
+    for fname, model, col, tf in D_COMPONENTS:
+        path = os.path.join(ROOT, f"research/hybrid/quant/out/{fname}_{a}.csv")
+        if not os.path.exists(path):
+            continue
+        mm = model + "_frozen" if frozen_components else model
+        ix = {d.isoformat(): i for i, d in enumerate(D.days)}
+        v = np.full(n, np.nan)
+        for r in csv.DictReader(open(path)):
+            if r["model"] == mm and r["date"] in ix and r.get(col) not in ("", None):
+                v[ix[r["date"]]] = float(r[col])
+        if np.isfinite(v).any():
+            F[f"q_{model}_{col}"] = ("quant", tf(v))
     # delivered hybrid components (WS-B/C/D): any numeric column in research/hybrid/*/out/forecasts_<asset>.csv
     for path in sorted(glob.glob(os.path.join(ROOT, f"research/hybrid/*/out/forecasts_{a}.csv"))):
         comp = path.split(os.sep)[-3]
+        if comp in ("quant", "engine"):
+            continue
         rows = list(csv.DictReader(open(path)))
         models = sorted({r["model"] for r in rows if not r["model"].endswith("_frozen")})
         for m in models:
             mm = m + "_frozen" if frozen_components and any(r["model"] == m + "_frozen" for r in rows) else m
             f = u3.read_forecasts(os.path.relpath(path, ROOT), mm, D)
             for k, v in (f or {}).items():
+                if "realised" in k or "NOT_A_FEATURE" in k:
+                    continue
                 grp = "econ" if comp in ("anticipation", "latency") or k.startswith(("ant_", "surprise_")) else "quant"
                 F[f"{grp[0]}_{comp}_{m}_{k}"] = (grp, v)
     # pre-registered interactions
@@ -108,13 +133,16 @@ def targets(D):
 
 
 # ---------------------------------------------------------------- fitting
-def ridge(X, y, lam):
+def ridge(X, y, lam, wt=None, prior=None):
+    """Weighted ridge; shrinks toward `prior` (default 0) instead of zero when given."""
     Z = np.c_[np.ones(len(X)), X]
+    wt = np.ones(len(y)) if wt is None else wt
     R = lam * np.eye(Z.shape[1]); R[0, 0] = 0
-    return np.linalg.solve(Z.T @ Z + R, Z.T @ y)
+    pr = np.zeros(Z.shape[1]) if prior is None else prior
+    return np.linalg.solve((Z * wt[:, None]).T @ Z + R, (Z * wt[:, None]).T @ y + R @ pr)
 
 
-def fit_stack(X, z, up, rows):
+def fit_stack(X, z, up, rows, wt=None, prior=None):
     """Standardise on rows; choose lambda on the last 20% (time order); refit on all rows."""
     mu, sd = np.nanmean(X[rows], 0), np.nanstd(X[rows], 0)
     sd[~np.isfinite(sd) | (sd == 0)] = 1.0
@@ -122,8 +150,9 @@ def fit_stack(X, z, up, rows):
     Xs = np.clip(np.nan_to_num((X - mu) / sd), -CLIP, CLIP)
     k = int(len(rows) * 0.8)
     tr, va = rows[:k], rows[k:]
-    best = min(LAMS, key=lambda l: float(np.mean((z[va] - np.c_[np.ones(len(va)), Xs[va]] @ ridge(Xs[tr], z[tr], l)) ** 2)))
-    w = ridge(Xs[rows], z[rows], best)
+    W = None if wt is None else wt[rows]
+    best = min(LAMS, key=lambda l: float(np.mean((z[va] - np.c_[np.ones(len(va)), Xs[va]] @ ridge(Xs[tr], z[tr], l, None if W is None else W[:k], prior)) ** 2)))
+    w = ridge(Xs[rows], z[rows], best, W, prior)
     wl = C.logistic_fit(Xs[rows], up[rows], C=1.0 / best)
     return dict(mu=mu, sd=sd, w=w, wl=wl, lam=best, n=int(len(rows)))
 
@@ -143,23 +172,39 @@ def walk(D, F, names, mode):
     up = (f > 0).astype(float)
     okrow = D.decide & np.isfinite(z)
     cut = next(i for i, d in enumerate(D.days) if d >= sim.DEV[0])
+    ev = u3.ewma_vol(D)
+    med = np.array([np.nanmedian(ev[max(0, j - 365):j + 1]) for j in range(n)])
+    hi_vol = (ev > med).astype(int)  # known at i
     mu_z, p_up = np.full(n, np.nan), np.full(n, np.nan)
     contrib = np.zeros((n, len(names)))
     P, fits, last = None, [], None
     for i in np.flatnonzero(D.decide):
         if i < cut:
             continue
-        key = (D.days[i].year, (D.days[i].month - 1) // 3)
-        if P is None or (mode == "quarterly" and key != last):
+        key = (D.days[i].year, (D.days[i].month - 1) // 3) if mode != "adaptive" else (D.days[i].year, D.days[i].month)
+        if P is None or (mode in ("quarterly", "adaptive", "regime") and key != last):
             last = key
             rows = np.flatnonzero(okrow & (known <= i))
             if len(rows) >= MIN_ROWS:
-                P = fit_stack(X, z, up, rows)
+                if mode == "adaptive":  # amendment 6: time-decayed rows, half-life 730 days, monthly refit
+                    age = np.array([(D.days[i] - D.days[r]).days for r in range(n)], float)
+                    P = fit_stack(X, z, up, rows, wt=0.5 ** (age / 730.0))
+                elif mode == "regime":  # amendment 6: per-volatility-regime stacks shrunk toward the pooled stack
+                    P = fit_stack(X, z, up, rows)
+                    P["reg"] = {}
+                    for g in (0, 1):
+                        rr = rows[hi_vol[rows] == g]
+                        if len(rr) >= 250:
+                            Q = fit_stack(X, z, up, rr, prior=np.r_[P["w"][0], P["w"][1:] * P["sd"] / P["sd"]])
+                            P["reg"][g] = Q
+                else:
+                    P = fit_stack(X, z, up, rows)
                 fits.append(dict(date=str(D.days[i]), n=P["n"], lam=P["lam"],
                                  w={k: round(float(v), 4) for k, v in zip(names, P["w"][1:])}))
         if P is None:
             continue
-        mu_z[i], p_up[i], contrib[i] = predict(P, X[i])
+        PP = P.get("reg", {}).get(int(hi_vol[i]), P) if mode == "regime" else P
+        mu_z[i], p_up[i], contrib[i] = predict(PP, X[i])
     return dict(mu_z=mu_z, p_up=p_up, contrib=contrib, fits=fits, P=P, names=names, sig=sig)
 
 
@@ -224,6 +269,26 @@ def positions(D, S, hvol, anchored=True, gate=None):
     return w, mu_r
 
 
+def champion_challenger(D, w_champ, w_chal, win=250, seed=20261221):
+    """Amendment 6: start with the frozen champion; each month switch to the other series if, over the last `win`
+    decision days whose returns are known, its net-return advantage has a 90% block-bootstrap lower bound > 0."""
+    rc, rh = sim.run(D, w_champ, band=0.1)["net"], sim.run(D, w_chal, band=0.1)["net"]
+    n = len(D.days)
+    out, cur, last, switches = np.array(w_champ, float), 0, None, []
+    rng = np.random.default_rng(seed)
+    for i in range(n):
+        key = (D.days[i].year, D.days[i].month)
+        if D.decide[i] and key != last and i > win + 30:
+            last = key
+            d = (rh - rc)[i - win:i - 1] * (1 if cur == 0 else -1)
+            b = np.array([np.mean(np.concatenate([d[s:s + 20] for s in rng.integers(0, len(d) - 20, len(d) // 20)])) for _ in range(500)])
+            if np.quantile(b, 0.05) > 0:
+                cur = 1 - cur
+                switches.append(str(D.days[i]))
+        out[i] = (w_chal if cur else w_champ)[i]
+    return out, switches
+
+
 def journal(D, S, w, mu_r, path):
     names = S["names"]
     with open(path, "w", newline="") as fh:
@@ -282,8 +347,10 @@ def run_asset(asset):
     allk = list(F)
     econ = [k for k in allk if F[k][0] == "econ"]
     out, W = {}, {}
-    S = {"HYB": walk(D, F, allk, "quarterly"), "HYBF": walk(D, Ff, list(Ff), "frozen"), "INT": walk(D, F, econ, "quarterly")}
-    labels = {"HYB": "Hybrid (quarterly learning)", "HYBF": "Hybrid frozen", "INT": "Intelligence only"}
+    S = {"HYB": walk(D, F, allk, "quarterly"), "HYBF": walk(D, Ff, list(Ff), "frozen"), "INT": walk(D, F, econ, "quarterly"),
+         "ADAPT": walk(D, F, allk, "adaptive"), "REGIME": walk(D, F, allk, "regime")}
+    labels = {"HYB": "Hybrid (quarterly learning)", "HYBF": "Hybrid frozen", "INT": "Intelligence only",
+              "ADAPT": "Hybrid, adaptive weights", "REGIME": "Hybrid, regime weights"}
     for v, s in list(S.items()):
         w0, _ = positions(D, s, hvol, anchored=False)
         W[v + "_v0"] = (w0, labels[v] + ", v0 stack alone")
@@ -297,6 +364,9 @@ def run_asset(asset):
         save_params(s, asset, v)
         out.setdefault("direction", {})[v] = direction_stats(D, s["p_up"], mask)
         out.setdefault("fits", {})[v] = s["fits"][-1] if s["fits"] else None
+    wcc, sw = champion_challenger(D, W["HYBF"][0], W["HYB"][0])
+    W["CC"] = (wcc, "Hybrid, champion-challenger")
+    out["cc_switches"] = sw
     W["QNT"] = (u3.base_signal(D) * np.nan_to_num(sim.vol_scale(D, TARGET[asset])), "Quant only (conventional base)")
     D0 = D if START[asset] == "2014-09-18" else sim.Data(asset)
     R = engine.simulate(asset, D=D0)
@@ -313,6 +383,7 @@ def run_asset(asset):
         out.setdefault("metrics", {})[k] = m
     # gates G1 (HYB vs QNT) and G2 (HYB vs HYBF): annualised excess, paired block bootstrap
     for g, (a_, b_) in {"G1_HYB_vs_QNT": ("HYB", "QNT"), "G2_HYB_vs_HYBF": ("HYB", "HYBF"), "INT_vs_QNT": ("INT", "QNT"),
+                        "G2_ADAPT_vs_HYBF": ("ADAPT", "HYBF"), "G2_REGIME_vs_HYBF": ("REGIME", "HYBF"), "G2_CC_vs_HYBF": ("CC", "HYBF"),
                         "v0_HYB_vs_QNT": ("HYB_v0", "QNT"), "v1_HYB_vs_QNT": ("HYB_v1", "QNT"), "HYBF_vs_QNT": ("HYBF", "QNT")}.items():
         d = (res[a_]["net"] - res[b_]["net"])[i0:i1] * 365
         out.setdefault("gates", {})[g] = u3.paired_boot(d, 20261221)
