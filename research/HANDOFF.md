@@ -201,3 +201,21 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - **Time Machine update ready:** branch `claude/timemachine-datefix` (from main, one file `docs/timemachine/replay_gold.json`). Needs "Merge claude/timemachine-datefix".
 - **Roadmap:** `research/phase0/ROADMAP_V2.md` — three independent tracks (direction, magnitude, volatility), awaiting approval.
 - **Pending:** Stage 6 H6/H7 gold + remaining BTC GDELT queries (GDELT 429; parallel thread "Run GDELT tests and check free data" retrying). Free-source reachability probe in the same thread. New cloud environment "mint-research" (personal) allows Yahoo, FRED, ALFRED, CFTC, Kraken Futures, GDELT, Kalshi, Hugging Face, Deribit, Binance, Bybit, GPR, WGC.
+
+## 25. AI news reader V2-R1 (21 Dec 2026) — branch claude/project-thread-gk1a1j (from claude/project-thread-1d7oe9), research only, NOT merged
+- **Pre-registered** `research/v2/reader/READER_PREREG.md` (dcaef63dd) before any label or output; label and prompt hashes
+  frozen in `FREEZE.md` (8c76e3c04) before the reader saw a test headline. 200 headlines = 100 gold + 100 BTC drawn
+  (seed 20261221) from MINT's `seen_events.json` at main 5c33b9d16, 16 Nov–21 Dec 2026 (after the model's cut-off).
+- **Engine** `reader.py` + `prompt.md`: deterministic source tier, numbers, TF-IDF novelty candidates (7 days), move since
+  publication; one fixed prompt returns event type (14 classes), novelty, channel, sign, scheduled, surprise. Backends: groq
+  (production model, not reachable here), anthropic, replay. Evaluated with a fresh Claude instance; answers saved in
+  `data/reader_outputs_claude.jsonl`; `score.py` reproduces everything.
+- **Gate FAILED narrowly:** event type 94.0% (pass), novelty 88.5% (needs 90%). Adjudicated 97%/91% (secondary, cannot pass).
+- **vs current MINT (McNemar, Holm):** mechanism correct 84% vs 35%; channel 88% vs 56%; sign 97% vs 80%; event type 94% vs 32%;
+  novelty 88.5% vs 69%; non-event detection 100% vs 0% (57% of MINT's events are price reports, opinion or junk). All p < 0.001.
+- **Recurring errors:** novelty retrieval misses same-session reports (10/23 novelty misses); "new session" assumed despite
+  same-day report (5); repeated alerts with new numbers called new (4, prompt rule ambiguity); stolen-fund transfers as
+  market structure (4); peripheral crypto items as other (4). Details `REPORT.md`, `misses.csv`.
+- **Nothing passes to Phase 2** (gate failed; reader cannot be replayed on history anyway). Proposed V2-R2 fixes (24-h same-asset
+  candidates, detection gap, running-total rule, taxonomy) to be pre-registered and tested on 136 dev-pool + fresh forward headlines.
+- Limits: labeller and reader are both Claude (AP audit sheet `audit_for_AP.csv`, 25 headlines); production Groq model untested.
