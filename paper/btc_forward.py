@@ -34,6 +34,13 @@ RULES = {
         "rebalance_below": 0.20, "rebalance_above": 0.50, "maintenance_margin": 0.01,
         "liquidation_penalty": 0.005,
         "spot_taker_fee": 0.0040, "spot_slippage": 0.0005,
+        "spot_price": "ESTIMATE: Kraken spot index +/- slippage; no real spot order book is used",
+        "wallets": "separate spot and futures wallets; margin counts the futures wallet only, never unrealised spot gains",
+        "transfer_delay_minutes": 60, "min_transfer": 25.0, "resize_band": 0.10,
+        "margin_response": "below 20%: close part of both legs at once so the futures wallet alone covers 1/3 of the "
+                           "short; above 50%: transfer the excess to the spot wallet (arrives after the delay); "
+                           "daily: resize both legs toward 75% of equity using money already in each wallet, then "
+                           "start transfers toward a futures wallet of 1/3 of the target short",
     },
     "momentum": {
         "lookback_days": 30, "vol_halflife_days": 20, "vol_target": 0.40, "cap": 1.0, "band": 0.10,
@@ -42,6 +49,15 @@ RULES = {
     "perp_costs": "order-book walk + taker fee + extra slippage + execution delay from paper/config.json",
     "funding": "accrued continuously from Kraken's published hourly rates; longs pay positive funding, shorts receive it",
 }
+
+
+LIMITS = [
+    "Spot prices are ESTIMATES: Kraken spot index plus or minus 0.05%, not fills on a real spot order book.",
+    "Not modelled: exchange or counterparty failure (Kraken insolvency, hacks, funds frozen on the exchange), "
+    "auto-deleveraging, changes to Kraken's margin or funding rules, and tax.",
+    "Wallet transfers between spot and futures are assumed to take 60 minutes; Kraken does not guarantee a time.",
+    "Funding for each period is valued at the mark price of the run that settles it (runs are about 5 minutes apart).",
+]
 
 
 def rules_hash():
@@ -94,9 +110,11 @@ def momentum_weight(closes, use_filter=True):
 
 # ---------------------------------------------------------------------------------------------- accounting -----
 def new_pf(kind, now):
-    return {"kind": kind, "cash": START, "spot_qty": 0.0, "perp_qty": 0.0, "perp_ref": None, "weight": 0.0,
-            "in_trade": False, "funding": 0.0, "fees": 0.0, "slippage": 0.0, "funding_to": iso(now),
-            "trades": 0, "margin_breaches": 0, "rebalances": 0, "halted": None}
+    """'cash' is the futures wallet (collateral). BC also has a spot wallet, pre-funded 75/25 at launch."""
+    fut = START * RULES["carry"]["collateral_fraction"] if kind == "BC" else START
+    return {"kind": kind, "cash": fut, "spot_cash": START - fut, "transfers": [], "spot_qty": 0.0, "perp_qty": 0.0,
+            "perp_ref": None, "weight": 0.0, "in_trade": False, "funding": 0.0, "fees": 0.0, "slippage": 0.0,
+            "funding_to": iso(now), "trades": 0, "margin_breaches": 0, "rebalances": 0, "halted": None}
 
 
 def mtm(pf, mark):
@@ -108,7 +126,33 @@ def mtm(pf, mark):
 
 def equity(pf, mark, index):
     unreal = pf["perp_qty"] * (mark - pf["perp_ref"]) if pf["perp_qty"] and pf["perp_ref"] else 0.0
-    return pf["cash"] + pf["spot_qty"] * index + unreal
+    pending = sum(t["amount"] for t in pf.get("transfers", []))
+    return pf["cash"] + pf.get("spot_cash", 0.0) + pending + pf["spot_qty"] * index + unreal
+
+
+def margin_ratio(pf, mark):
+    """Futures wallet only (after marking to market) / short notional. Spot holdings and transfers in flight do not count."""
+    return pf["cash"] / (-pf["perp_qty"] * mark) if pf["perp_qty"] < 0 else None
+
+
+def start_transfer(pf, amount, to, now):
+    src = "spot_cash" if to == "futures" else "cash"
+    amount = round(min(amount, pf[src]), 2)
+    if amount < RULES["carry"]["min_transfer"]:
+        return None
+    pf[src] -= amount
+    t = {"amount": amount, "to": to, "start": iso(now),
+         "arrive": iso(now + timedelta(minutes=RULES["carry"]["transfer_delay_minutes"]))}
+    pf["transfers"].append(t)
+    return t
+
+
+def settle_transfers(pf, now):
+    done = [t for t in pf.get("transfers", []) if parse_time(t["arrive"]) <= now]
+    for t in done:
+        pf["cash" if t["to"] == "futures" else "spot_cash"] += t["amount"]
+        pf["transfers"].remove(t)
+    return done
 
 
 def accrue(pf, rates, interval_h, now, mark, current_rel):
@@ -151,16 +195,25 @@ def trade_perp(pf, dq, book, mark, cfg):
     return {"leg": "perp", "qty": round(dq, 6), "price": round(price, 2), "fee": round(fee, 4), "slippage": round(slip, 4)}
 
 
+def spot_unit_cost(index):
+    c = RULES["carry"]
+    return index * (1 + c["spot_slippage"]) * (1 + c["spot_taker_fee"])
+
+
 def trade_spot(pf, dq, index):
+    """Spot leg, paid from / into the spot wallet. Price is an ESTIMATE (index +/- slippage), not a real fill."""
     c = RULES["carry"]
     price = index * (1 + (c["spot_slippage"] if dq > 0 else -c["spot_slippage"]))
     fee = abs(dq) * price * c["spot_taker_fee"]
     slip = dq * (price - index)
-    pf["cash"] -= dq * price + fee
+    if dq > 0 and dq * price + fee > pf["spot_cash"] + 1e-6:
+        raise DataError("spot buy larger than the spot wallet")
+    pf["spot_cash"] -= dq * price + fee
     pf["spot_qty"] += dq
     pf["fees"] += fee
     pf["slippage"] += slip
-    return {"leg": "spot", "qty": round(dq, 6), "price": round(price, 2), "fee": round(fee, 4), "slippage": round(slip, 4)}
+    return {"leg": "spot", "qty": round(dq, 6), "price": round(price, 2), "fee": round(fee, 4), "slippage": round(slip, 4),
+            "price_estimated": True}
 
 
 def rnd(q):
@@ -204,6 +257,8 @@ class Forward:
         rates, ih = self.venue.funding_history(SYM)
         for pf in st["pf"].values():
             if not pf["halted"]:
+                for t in settle_transfers(pf, now):
+                    self.log({"t": iso(now), "pf": pf["kind"], "type": "transfer_arrived", **t})
                 accrue(pf, rates, ih, now, mark, tk["funding_rel_current"])
                 self.check_margin(pf, st, now, mark, index)
                 mtm(pf, mark)
@@ -232,31 +287,65 @@ class Forward:
                 hi = max(hi, cdl[2])
         except Exception:
             pass
-        cash_at_hi = pf["cash"] + pf["perp_qty"] * (hi - pf["perp_ref"])
-        if cash_at_hi <= c["maintenance_margin"] * q * hi:
-            # liquidated: perp closed at the worst price with a penalty, spot sold at the index
-            pen = q * hi * c["liquidation_penalty"]
-            pf["cash"] = cash_at_hi - pen - q * hi * self.cfg["fees"]["taker"]
-            pf["fees"] += pen + q * hi * self.cfg["fees"]["taker"]
+        fut_at_hi = pf["cash"] + pf["perp_qty"] * (hi - pf["perp_ref"])     # futures wallet only
+        if fut_at_hi <= c["maintenance_margin"] * q * hi:
+            # liquidated by the exchange: short closed at the worst price with a penalty. A deficit beyond the futures
+            # wallet is kept as owed (no insurance-fund bailout assumed). Spot is then sold (estimated price).
+            pen = q * hi * (c["liquidation_penalty"] + self.cfg["fees"]["taker"])
+            pf["cash"] = fut_at_hi - pen
+            pf["fees"] += pen
             pf["perp_qty"], pf["perp_ref"] = 0.0, mark
             fill = trade_spot(pf, -pf["spot_qty"], index)
             pf["in_trade"], pf["margin_breaches"] = False, pf["margin_breaches"] + 1
             pf["halted"] = "margin breach (liquidation): kill criterion met, portfolio stopped"
-            self.log({"t": iso(now), "pf": "BC", "type": "liquidation", "price": hi, "spot": fill})
+            self.log({"t": iso(now), "pf": "BC", "type": "liquidation", "price": hi, "futures_wallet_at_worst": round(fut_at_hi, 2),
+                      "spot": fill})
             return
         mtm(pf, mark)
-        ratio = pf["cash"] / (q * mark)
-        if c["rebalance_below"] <= ratio <= c["rebalance_above"]:
-            return
+        ratio = margin_ratio(pf, mark)
+        if ratio < c["rebalance_below"]:
+            # emergency: the futures wallet alone must cover 1/3 of the remaining short, so cut both legs now
+            keep = rnd(min(q, 3 * pf["cash"] / mark))
+            dq = round(q - keep, 4)
+            if dq >= 1e-4:
+                fills = [trade_perp(pf, dq, self.book(), mark, self.cfg), trade_spot(pf, -min(dq, pf["spot_qty"]), index)]
+                pf["rebalances"] += 1
+                self.log({"t": iso(now), "pf": "BC", "type": "rebalance", "why": "margin below 20%: both legs reduced",
+                          "margin_ratio_before": round(ratio, 4), "margin_ratio_after": margin_ratio(pf, mark), "fills": fills})
+        elif ratio > c["rebalance_above"] and not pf["transfers"]:
+            t = start_transfer(pf, pf["cash"] - q * mark / 3, "spot", now)
+            if t:
+                pf["rebalances"] += 1
+                self.log({"t": iso(now), "pf": "BC", "type": "rebalance", "why": "margin above 50%: excess sent to the spot wallet",
+                          "margin_ratio_before": round(ratio, 4), "margin_ratio_after": margin_ratio(pf, mark), "transfer": t})
+
+    def wallets(self, pf, now, mark, index, rec):
+        """Daily, BC only: resize both legs toward 75% of equity with money already in each wallet, then start
+        transfers so the futures wallet holds 1/3 of the target short (1/4 of equity when out of the trade)."""
+        c = RULES["carry"]
         eq = equity(pf, mark, index)
-        target = rnd(eq * c["spot_fraction"] / index)
-        dq = target - pf["spot_qty"]
-        if abs(dq) < 1e-4:
-            return
-        fills = [trade_spot(pf, dq, index), trade_perp(pf, -dq, self.book(), mark, self.cfg)]
-        pf["rebalances"] += 1
-        self.log({"t": iso(now), "pf": "BC", "type": "rebalance", "margin_ratio_before": round(ratio, 4),
-                  "margin_ratio_after": round(pf["cash"] / (-pf["perp_qty"] * mark), 4), "fills": fills})
+        q = -pf["perp_qty"]
+        target = eq * c["spot_fraction"] / spot_unit_cost(index) if pf["in_trade"] else 0.0
+        if pf["in_trade"] and q > 0 and abs(target - q) > c["resize_band"] * target:
+            if target > q:
+                dq = rnd(min(target - q, pf["spot_cash"] / spot_unit_cost(index), 3 * pf["cash"] / mark - q))
+                if dq >= 1e-4:
+                    rec.setdefault("fills", []).extend([trade_spot(pf, dq, index), trade_perp(pf, -dq, self.book(), mark, self.cfg)])
+            else:
+                dq = rnd(q - target)
+                if dq >= 1e-4:
+                    rec.setdefault("fills", []).extend([trade_perp(pf, dq, self.book(), mark, self.cfg), trade_spot(pf, -dq, index)])
+            rec["resized"] = True
+        q = -pf["perp_qty"]
+        want_fut = max(target, q) * mark / 3 if pf["in_trade"] else eq * c["collateral_fraction"]
+        diff = want_fut - pf["cash"] - sum(t["amount"] if t["to"] == "futures" else -t["amount"] for t in pf["transfers"])
+        t = None
+        if diff > 0:
+            t = start_transfer(pf, diff, "futures", now)
+        elif diff < 0:
+            t = start_transfer(pf, min(-diff, pf["cash"] - q * mark / 3), "spot", now)
+        if t:
+            rec.setdefault("transfers", []).append(t)
 
     # -- once a day ------------------------------------------------------------------------------------------
     def daily(self, st, now, today, rates, ih, mark, index):
@@ -275,13 +364,15 @@ class Forward:
                 rec["note"] = "not enough funding history: position unchanged"
             if want and not bc["in_trade"]:
                 eq = equity(bc, mark, index)
-                q = rnd(eq * c["spot_fraction"] / (index * (1 + c["spot_slippage"]) * (1 + c["spot_taker_fee"])))
+                q = rnd(min(eq * c["spot_fraction"], bc["spot_cash"]) / spot_unit_cost(index))
+                q = rnd(min(q, 3 * bc["cash"] / mark))          # the futures wallet must cover 1/3 of the short
                 rec["fills"] = [trade_spot(bc, q, index), trade_perp(bc, -q, self.book(), mark, self.cfg)]
                 bc["in_trade"], bc["trades"] = True, bc["trades"] + 1
             elif not want and bc["in_trade"]:
                 rec["fills"] = [trade_perp(bc, -bc["perp_qty"], self.book(), mark, self.cfg),
                                 trade_spot(bc, -bc["spot_qty"], index)]
                 bc["in_trade"], bc["trades"] = False, bc["trades"] + 1
+            self.wallets(bc, now, mark, index, rec)
             self.log(rec)
         # momentum and its benchmark
         closes = index_daily(self.venue, now, RULES["momentum"]["history_days"])
@@ -320,7 +411,7 @@ class Forward:
     # -- page data ---------------------------------------------------------------------------------------------
     def write_page(self, st, mark, index, now):
         out = {"generated": iso(now), "launched": st["launched"], "rules": RULES, "rules_hash": st["rules_hash"],
-               "paper_only": True, "points": st["points"], "daily": st["daily"][-800:],
+               "paper_only": True, "limits": LIMITS, "points": st["points"], "daily": st["daily"][-800:],
                "metrics": metrics(st["daily"]), "portfolios": {}}
         for k, pf in st["pf"].items():
             o = {x: pf[x] for x in ("in_trade", "weight", "trades", "rebalances", "margin_breaches", "halted")}
@@ -329,7 +420,11 @@ class Forward:
                 o["equity"] = round(equity(pf, mark, index), 2)
                 o["perp_qty"], o["spot_qty"] = round(pf["perp_qty"], 6), round(pf["spot_qty"], 6)
                 if pf["perp_qty"] < 0:
-                    o["margin_ratio"] = round(pf["cash"] / (-pf["perp_qty"] * mark), 4)
+                    o["margin_ratio"] = round(margin_ratio(pf, mark), 4)
+                if k == "BC":
+                    o["wallets"] = {"futures": round(pf["cash"], 2), "spot_cash": round(pf["spot_cash"], 2),
+                                    "spot_btc_value": round(pf["spot_qty"] * index, 2),
+                                    "in_transfer": round(sum(t["amount"] for t in pf["transfers"]), 2)}
             out["portfolios"][k] = o
         if mark:
             out["hold"] = {"equity": round(st["hold"]["qty"] * index, 2), "entry": st["hold"]["entry"]}
