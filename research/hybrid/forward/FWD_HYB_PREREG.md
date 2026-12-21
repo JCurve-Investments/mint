@@ -63,3 +63,14 @@ table needs well over a year of daily data for effects of a few % a year).
 Launch date and first decision day; commit hash of the hybrid code; SHA-256 of the fitted parameter files for HYB, HYBF,
 QNT; which learning variant G2 nominated (or "frozen"); the component list that entered HYB-1 (assembly rule 1); the
 verdict date (first decision + 364 days).
+
+## 8. Amendments and disclosures (dated)
+- 21 Dec 2026, before launch: the skill gate in the forward wrapper uses the stack's **out-of-sample** development record
+  (hybrid quarterly walk, `journal_<asset>_HYB.csv`, dates ≤ 2025-06-30) plus forward predictions; never the launch
+  parameters' in-sample development predictions, never holdout/gap rows. The drawdown brake's equity starts at the first
+  forward decision.
+- **Disclosure (holdout exposure):** while testing the wrapper on 21 Dec, two dry runs were scored on 1 Nov – 21 Dec 2026,
+  which lies inside the locked holdout: (a) day-1 hybrid params: skill gate closed on every day, so positions equalled
+  the quant base (flat); stack p_up hit rate on 5-session moves 21.7% (BTC, n 46) and 28.6% (gold, n 28); (b) SH dry run
+  (research/v3/shadow, 1 Jan – 21 Dec 2026): C_gold −0.6%, R_* and ML_btc identical to C (no vetoes, ML always took the
+  trade). Outputs were deleted and nothing was tuned on them. Future dry runs use development dates only.

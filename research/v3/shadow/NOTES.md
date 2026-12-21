@@ -1,0 +1,1 @@
+- SH dry-run disclosure: see research/hybrid/forward/FWD_HYB_PREREG.md §8 (kept out of the SH prereg because that file is inside SH's rules hash).
