@@ -8,8 +8,8 @@ Holm over 12 tests (DIR-1's 10 + T1 + T2). Window 2004-01 .. 2025-06 (ETH from 2
 **Both fail. The two DIR-1 leads are not general effects.**
 - **Trend (T1):** pooled excess hit rate +0.2 pp over 56,882 calls (p 0.23, Holm 1.00), *negative* since 2020
   (−0.5 pp) and negative at 5- and 21-session horizons. 68% of markets are positive, mostly equity indices and
-  metals, but the effect is tiny and has faded. BTC's +1.3 pp sits at the top of the panel's range, which is what
-  luck in one market looks like.
+  metals, but the effect is tiny and has faded. BTC's +1.3 pp is in the upper part of the panel's spread (−2.6 to
+  +1.7 pp across markets), which is what chance variation between single markets looks like.
 - **Flight to safety (T2):** pooled −0.9 pp; all four havens (10-y and 30-y Treasuries, yen, franc) are *negative*
   in both segments. After stock-market stress, havens are slightly more likely to fall next session than a same-mix
   caller predicts, the opposite of the hypothesis. Gold's +0.9 pp was noise.
