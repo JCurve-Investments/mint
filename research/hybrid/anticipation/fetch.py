@@ -64,15 +64,20 @@ def alfred_first_prints(sid, start="2000-01-01"):
         recs = list(csv.reader(io.StringIO(get(url, ua=False).decode())))
         head = recs[0]
         assert len(head) == len(chunk) + 1, (sid, chunk[0], len(head))
+        prev = [None] * len(head)
         for row in recs[1:]:
             for c, val in enumerate(row[1:], 1):
                 if val not in ("", "."):
                     v = dt.datetime.strptime(head[c].rsplit("_", 1)[1], "%Y%m%d").date().isoformat()
                     if row[0] not in first or v < first[row[0]][0]:
-                        first[row[0]] = (v, float(val))
-        time.sleep(0.5)
+                        first[row[0]] = (v, float(val), prev[c])  # prev = previous observation in the SAME vintage
+                    prev[c] = float(val)
+                else:
+                    prev[c] = None
+        print("  ", sid, chunk[0], flush=True)
+        time.sleep(0.3)
     print(" ", sid, len(vint), "vintages", flush=True)
-    return {m: {"vintage": v, "value": x} for m, (v, x) in sorted(first.items())}
+    return {m: {"vintage": v, "value": x, "prev_same_vintage": pv} for m, (v, x, pv) in sorted(first.items())}
 
 
 def alfred_latest(sid):

@@ -99,3 +99,44 @@ Rows on or after 2025-07-01 are not produced.
 - Kalshi snapshot of the next CPI, core CPI, payroll and Fed markets: full ladder, bid/ask, volume, OI.
 - Cleveland Fed nowcast snapshot (proves real-time values going forward and checks the archive caveat above).
 Forward results are reported separately and labelled unseen.
+
+## Amendment 1 (21 Dec 2026 ~11:45 UTC, before any ANT-1 statistic was computed)
+Reason: the lead thread adopted ChatGPT's independent design for the anticipation pilot (research/hybrid/RECONCILIATION.md
+section 4, commit ee7e3cf). Nothing in sections 1-6 has been run yet. Changes:
+
+**A1 becomes distributional and CPI-first (new primary family P).**
+- Releases: headline CPI m/m and core CPI m/m (one release day = one event cluster). Payrolls follow the identical
+  specification as a secondary family (P-NFP, own Holm, labelled exploratory). FOMC is not forecast (A4 only).
+- Prediction times: **T-24h** (primary) and **T-30min** (secondary) before the 08:30 ET release. Kalshi state = last hourly
+  candle ending <= T. A strike whose last usable candle ended more than 24 h before T is stale and dropped; the event is
+  dropped if fewer than 2 fresh strikes remain. Mid price if spread <= 0.20, else last trade; ladder forced monotone.
+- Bins: the event's own Kalshi strike partition, exhaustive: (-inf, k1], (k1, k2], ..., (kn, +inf). Strikes and the
+  official value are both on the 0.1 grid (payrolls: thousands), so rounding is handled by "Above k" = reported value > k.
+  The Kalshi median is **not** treated as consensus; the full bin distribution is the market forecast.
+- Forecasters, all frozen at T: **K** = Kalshi bin probabilities. **NB** = nowcast baseline, Normal(N, sigma_N) integrated
+  over the bins, sigma_N = RMSE of the nowcast against first prints over all earlier releases since 2014 (CF) or since
+  2022-09 (MP), known at T. **M** = log-linear pool p_M proportional to p_K^(1-w) * p_NB^w, w chosen on a grid
+  {0, 0.1, ..., 1} to maximise the mean log score over earlier dev events only (w = 0 until 12 earlier events).
+  Every bin probability is floored at 0.005 and renormalised, identically for all forecasters.
+- Nowcasts only from archived point-in-time sources: Cleveland Fed archived daily nowcasts (value dated D used from D+1)
+  and ALFRED first-vintage data. No latest-vintage revised value enters a forecast (GASREGW and ICSA are latest vintage
+  but are not revised in substance; disclosed). Disclosure found in the Cleveland FAQ before any result: the Cleveland
+  **core** CPI nowcast is a 12-month moving average of core CPI, so P-CORE is effectively "naive trailing mean vs market".
+- **Primary statistic:** mean log-score difference M minus K at T-24h, per release; event-cluster bootstrap (resample
+  release days, 10,000) one-sided p. Holm over {CPI, CORE}. **Pass:** Holm p < 0.05 and 90% bootstrap CI lower bound > 0.
+  Also reported, not gated: NB minus K, ranked probability score (CRPS on bins), T-30min, the original section-4 A1
+  correlation and MAE statistics.
+- Power (stated before results): about 40 CPI days. A log-score gain needs to be roughly 0.1 nats per event to be detected.
+
+**A2 is replaced by scenario integration (stage 2), CPI events.**
+- Reaction map: beta_a = OLS slope of r_rel on z_fin (official minus final pre-release Kalshi median, divided by sd_hist)
+  over earlier CPI events only (min 8, else no trade). Scenario z for each bin = (bin centre - Kalshi mean)/sd_hist (tail
+  bins: strike -/+ half the median strike spacing).
+- Expected release return under a forecaster F: E_F[r] = sum over bins p_F(bin) * beta_a * z(bin).
+  Signal = E_M[r] - E_K[r] at T-24h. **Abstain** when w = 0 or abs(mean_M - mean_K) < 0.25 sd_hist (nowcast
+  indistinguishable from the market). Otherwise hold sign(signal) over the release session (BTC: UTC release day;
+  gold: close before the release to release-day close), cost 0.18% round trip.
+- The same strategy without the nowcast is "never trade the event" (E_K - E_K = 0), so the test is the mean net return per
+  traded event > 0: event-cluster bootstrap 90% CI lower bound > 0, Holm over {BTC, gold}. Excess hit rate reported.
+- A3 and A4 unchanged. Features (section 6) gain `ant_cpi_logpool_w`, `ant_cpi_exp_ret_gap` (signal) and the bin
+  probabilities' mean and sd under M.
