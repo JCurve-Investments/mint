@@ -1,7 +1,7 @@
 # V3-VOL: can MINT forecast Bitcoin and gold volatility better? (21 Dec 2026)
 
 Pre-registration: `research/v3vol/PREREG.md` (V3-VOL). The main text was committed in 7bbddc07b, before any result.
-Addenda A and B are in 8ee28ca3e and addendum C in the following commit. Branch: `claude/project-thread-oy4oqu`.
+Addenda A and B are in 8ee28ca3e, C and D in the next two commits (all before the outcomes they cover). Branch: `claude/project-thread-oy4oqu`.
 Everything here uses development data only, up to 2025-06-30. The holdout was never read. It is research only, and
 nothing was merged.
 
@@ -21,19 +21,22 @@ nothing was merged.
   - The formal pass relies on a GVZ close that comes after the gold settlement price.
   - Used one day later, as it would have to be in practice, the gain halves (+0.025, p 0.014) and fails the Holm correction.
   - On a separate window that no earlier test had scored (2009–2012), adding GVZ to the range-HAR also falls short (p 0.08).
-- **News flow:** see section 4.
+- **News flow does not help.** GDELT attention and tone add nothing for Bitcoin and make gold forecasts worse, both on
+  top of the simple model and on top of the full model (0/4 tests). MINT's own AI reader cannot be back-tested; its
+  forward check found no link to bigger moves either.
 
-## 1. What was tried (18 model configurations, 16 + 4 pre-registered tests)
+## 1. What was tried (18 model configurations, 16 + 4 pre-registered tests; Holm 1.00 for every test except T6)
 | Test | Comparison | Asset | QLIKE gain (+ = better) | raw p | Verdict |
 |---|---|---|---|---|---|
 | T1 | log-HAR (5-min RV) vs previous best (range-HAR) | BTC | −0.051 | 0.97 | fail |
 | T2 | log-HAR (Parkinson) vs previous best | gold | −0.041 | 0.91 | fail |
 | T3/T4 | + leverage (down moves) | BTC / gold | −0.007 / −0.003 | 0.77 / 0.96 | fail |
 | T5 | + log DVOL | BTC | −0.012 | 0.83 | fail |
-| T6 | + log GVZ | gold | +0.035 (lagged one day: +0.025, p 0.014) | 0.000 | formal pass, but timing-contaminated: see above |
+| T6 | + log GVZ | gold | +0.035 (lagged one day: +0.025, p 0.014, Holm 0.22) | <0.001 | formal pass (Holm <0.01), but timing-contaminated: see above |
 | T7/T8 | + funding, OI, volume / gold volume | BTC / gold | +0.005 / −0.031 | 0.20 / 1.00 | fail |
 | T9/T10 | + VIX, event day (+ GPR for gold) | BTC / gold | −0.015 / +0.004 | 0.96 / 0.13 | fail |
-| T11–T14 | news (GDELT) | both | see section 4 | | |
+| T11/T12 | + news (GDELT attention, tone) | BTC / gold | +0.001 / −0.022 | 0.51 / 0.96 | fail |
+| T13/T14 | news on top of full model C7 | BTC / gold | +0.004 / −0.023 | 0.29 / 0.94 | fail |
 | T15/T16 | full model C7 vs best baseline | BTC / gold | −0.030 / −0.025 | 0.83 / 0.87 | fail |
 | S1–S4 | stage 2, never-scored windows | | S1 +0.027 (p 0.08), S2 +0.046 (p 0.03), S3 −0.17, S4 +0.003 | | 0/4 after Holm |
 
@@ -67,6 +70,8 @@ These are 1-session forecasts over 2020-01 to 2025-06 on the same rows, against 
 | gold | QLIKE | −8.123 | −8.123 (EWMA20, unchanged) | 0 |
 
 The Bitcoin improvement is the V2-P1 finding, re-scored. In V2-P2, using it for sizing did not beat EWMA sizing in P&L.
+For gold the range-HAR also scores better than EWMA over 2020–2025 (−8.142 vs −8.123), but it failed its own test in V2-P1
+(Holm 0.22), so the rule keeps EWMA.
 
 ## 4. Does MINT's news intelligence improve volatility forecasts?
 - **MINT's own AI reader (V2-R2) cannot be back-tested.**
@@ -75,7 +80,12 @@ The Bitcoin improvement is the V2-P1 finding, re-scored. In V2-P2, using it for 
   - The reader thread's pre-registered check P4 found that its "new real event" headlines were **not** followed by
     bigger 24-hour moves (median 0.88 against 0.91 volatility units, p 0.95).
 - **GDELT news flow** (attention and tone for the asset, plus theme attention) was tested historically as a generic
-  proxy. RESULT: PENDING.
+  proxy (2017-01 to 2025-06-14; GDELT returns nothing later in one call).
+  - Bitcoin: own attention, tone, tone change. The regulation/hack theme queries never returned (addendum D).
+  - Gold: own attention, tone, tone change, plus war, central-bank and inflation attention (keyword versions, addendum
+    C), lagged one day because GDELT days end after the gold close.
+  - Result: Bitcoin +0.001 alone (p 0.51) and +0.004 on top of the full model (p 0.29); gold −0.022 and −0.023 (worse).
+    News flow carries no next-day volatility information beyond prices here.
 - **Forward-only test (proposal).** Freeze the nominated model. Each day, add the reader's count of new, unscheduled,
   high-relevance events for the asset as one extra term. Compare out-of-sample QLIKE after at least 250 forward days.
   The bar is the same as here.

@@ -213,3 +213,10 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - Phase 2 (research/v2/p2/out/phase2.json): V2 fails G1 for both assets; BTC G3 passes via momentum base rule; G4 fails. Replays exported; branch claude/timemachine-v2 (from main) shows them at ?model=v2 only. Needs "Merge claude/timemachine-v2" if wanted.
 - Consolidated report: research/v2/report/REPORT_2026-12-21.md. Reader thread: claude/project-thread-gk1a1j (gate narrowly failed). Causal pilot: claude/project-thread-kbd9og (not confirmed).
 - Pending: Stage 6 H6/H7 + V6 when GDELT unblocks (data thread retries).
+
+## 28. Volatility V3-VOL (21 Dec 2026) — branch claude/project-thread-oy4oqu (from claude/project-thread-1d7oe9), research only, NOT merged
+- Pre-registration research/v3vol/PREREG.md (7bbddc07b, before any result) + addenda A (own scoring-alignment bug found and fixed before reporting; bad run kept in out/bugged_first_run), B (stage 2 on never-scored windows), C/D (GDELT query availability, before the outcomes they cover).
+- New free data: BTC 5-minute realised measures from Binance Vision spot klines (data/btc_rv_daily.csv, 2017-08..2025-06), ^GVZ from Yahoo (2008-06..), GDELT attention/tone for gold, BTC, war, central bank, inflation (2017-01..2025-06-14).
+- Result: 0/16 clean passes. Log-HAR (RV / Parkinson) loses to the V2 range-HAR; leverage, log-DVOL, funding/OI/volume, VIX/events, GDELT news, full model all fail. Gold log-GVZ T6 passes formally but same-day GVZ (16:15 ET) postdates the 13:30 ET GC=F settlement; lagged one day +0.025 p 0.014 (fails Holm). Stage 2: 0/4.
+- Nominated (rule): BTC B2_range_har (V2-P1), gold B0_ewma20. Panel forecasts for the unified thread: research/v3/vol/out/forecasts_<asset>.csv (INTERFACE.md format, incl. _frozen twins). Report research/v3vol/REPORT.md; metrics out/metrics.json.
+- Leads (not proven): gold GVZ lagged at 5–21 days (forward check); gold C7 best at 21 sessions (descriptive); forward-only test of the V2-R2 reader as a volatility term.
