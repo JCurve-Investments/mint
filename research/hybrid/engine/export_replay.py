@@ -218,9 +218,12 @@ def build(asset, variant):
 
 
 def main():
-    variant = sys.argv[1] if len(sys.argv) > 1 else "HYB"
+    # learning variant shown as "Hybrid MINT": the G2-nominated one, or quarterly HYB when the frozen twin was nominated
+    nom = json.load(open(os.path.join(Hy.OUT, "nomination.json"))) if os.path.exists(os.path.join(Hy.OUT, "nomination.json")) else {}
     for a in ("btc", "gold"):
+        variant = sys.argv[1] if len(sys.argv) > 1 else (nom.get(a) if nom.get(a) not in (None, "HYBF", "CC") else "HYB")
         r = build(a, variant)
+        r["meta"]["nominated"] = nom.get(a)
         p = os.path.join(DOCS, f"replay_hybrid_{a}.json")
         json.dump(r, open(p, "w"), separators=(",", ":"))
         print(a, p, len(r["trades"]), "trades", len(r["abstentions"]), "abstentions")
