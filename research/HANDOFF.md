@@ -192,3 +192,9 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 - CONFIRMED BUG: pit.py dates y_gold_fut*/y_dxy* one day early in US DST (Sundays present, Fridays missing). Fixed only inside
   stage6 (dst_fix). research/gold + Time Machine gold uncorrected. Fix needs user approval (changes published TM gold results).
 - Awaiting user decision on Phase 0/1 and allowlist (Deribit, Binance funding, ALFRED, GPR, WGC).
+
+## 32. VOLOPT-1: monetising volatility forecasts with options (22 Dec 2026, claude/project-thread-mqm673)
+0/10 (Holm 1.00). Real Deribit prints 2024-11-21..2025-06-30: MINT-gated 1-day straddle -23.0% per trade (n 66), hedged -26.3%, 7-day -34.3%.
+Option prices forecast realised vol better than MINT (rank corr 0.75 vs 0.42 at the same time). Gold: index level only, no free option prices.
+Leads: 1-day ATM implied vol as a vol-model input; 30-day covered vol selling with MINT as a veto. Report research/volopt/REPORT_VOLOPT1.md.
+Holdout option archive unopened. Do not re-specify straddle gates on these dates.
