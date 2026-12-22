@@ -60,7 +60,14 @@ Pre-registered candidates, each a separate test:
 3. **Positioning and flow extremes:** funding/open-interest crowding (BTC), COT and ETF flows (gold), as contrarian or
    confirming signals, multi-day horizons.
 4. **Surprise direction at slower horizons with bigger samples:** H1–H4/H7 re-run with the enlarged event calendar.
-5. **Fresh gold factor signs:** Phase 0 showed the pre-registered signs for "calm" and "VIX calm" losing money with intervals
+5. **Causal shock classification (added 21 Dec at your request).** The independent Causal Intelligence pilot found gold
+   5-session accuracy 61.1% (+0.384% per trade) after FOMC days split into policy vs information shocks. An independent
+   re-test (research/causal_pilot, branch claude/project-thread-kbd9og) reproduced it (63.9%) but it failed 2008–2014
+   (50%, −0.57%), only worked at 4–5 day exits, and reversed with a one-day date shift. Kept as an unproven lead with a
+   forward check on new FOMC events. The idea is widened with 10× more events: Fed, CPI and payroll days 2000–2025,
+   classified by the joint reaction of stocks and 2-year yields, scored with fixed economic signs per asset
+   (gold: real yields, dollar, safe haven; BTC: liquidity, risk appetite). Pre-registered in research/v2/PHASE1_PREREG.md.
+6. **Fresh gold factor signs:** Phase 0 showed the pre-registered signs for "calm" and "VIX calm" losing money with intervals
    below zero. The opposite signs cannot be adopted after the fact; they become new pre-registered hypotheses, tested on
    the 2000–2019 sample first and then on dev.
 - Gate per candidate: Brier skill > 0 vs drift and alpha CI > 0 after costs, Holm-corrected within the track.
