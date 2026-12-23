@@ -210,7 +210,9 @@ def predict(m, x):
 def eligible(D, X, base, y, known, by_idx):
     ok = np.isfinite(X).all(1) & D.decide & (base > 0) & np.isfinite(y) & (known <= by_idx)
     gap = np.array([GAP[0] <= d <= GAP[1] for d in D.days])
-    return np.flatnonzero(ok & ~gap)
+    i_dev = max(i for i, d in enumerate(D.days) if d <= DEV_END)
+    late = np.array([d <= DEV_END for d in D.days]) & (known > i_dev)  # amendment 23 Dec 2026: outcome falls in the holdout
+    return np.flatnonzero(ok & ~gap & ~late)
 
 
 def prepare(end):

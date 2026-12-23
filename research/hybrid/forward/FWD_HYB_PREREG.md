@@ -80,3 +80,14 @@ verdict date (first decision + 364 days).
   decision and verdict date. At the time of the fix the journal held 8 gold rows (22 and 23 Dec) and no Bitcoin rows; they
   are left untouched. The Bitcoin 22 Dec decision is backfilled after the fact and carries `backfilled=1`. The rules hash
   changes as a result; old and new values are in LAUNCH.md.
+- **23 Dec 2026, after launch (timing fix, approved by AP the same day, "Yes, fix and note it"):** two faults raised by an
+  outside audit. (a) Development decisions of late June 2025 whose 5-session outcome is known only after 2025-06-30 (5 for
+  Bitcoin, 6 for gold) were read by the skill gate, and the gold learner would have trained on them at its first refit in
+  January 2027. They are now excluded from both. The launch parameters never used them. (b) The drawdown brake counted
+  gold's return one session before its closing price was known; it now waits for that close (`hybrid.positions`). The
+  brake has not triggered since launch, and on 2020-2025H1 the change alters no position. Nothing else changed: same
+  parameters, signals, sizing, costs, first decision and verdict date. Rerunning 22 and 23 Dec with the new code gives the
+  same positions and gate state for all 14 logged rows, which are left untouched.
+- **Disclosure, 23 Dec 2026:** the forward data store has no Bitcoin funding series, at launch or since. The feature
+  `q_funding7` is therefore the assumed constant 8% a year in both the launch fit and every forward day, and adds nothing to
+  the Bitcoin model. The audit's same-day funding fault affects the historical HYB-1 replay only (6 days change).

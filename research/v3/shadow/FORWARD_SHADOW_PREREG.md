@@ -46,3 +46,11 @@ weeks are descriptive only (no early stop for success; a stop for a broken data 
 - Anything that passes becomes a candidate for a forward **paper portfolio**, which needs AP's separate approval.
 - Both shadows are small-sample by nature (BTC momentum trades ~13 times a year; vetoes need a −1 call while long). A
   fail at 52 weeks with a CI that includes large gains will be reported as "inconclusive", not as proof of no effect.
+
+## 6. Amendment after launch, 23 Dec 2026 (approved by AP, "Yes, fix and note it")
+The learning twin MLL_btc excluded rows *decided* from 2025-07-01, but not late-June 2025 rows whose 21-session outcome
+falls in July 2025, inside the locked holdout (at most 10 rows with the trend rule long). They are now excluded from every
+refit. This departs from section 4 (a rule change ends the shadow): AP approved continuing because the test was two days
+old and no decision changes. The Bitcoin trend rule was flat on 22 and 23 Dec, so MLL_btc held nothing either way; rerunning
+both days gives identical rows. C, R and ML (frozen) are untouched, as are logged rows, dates and verdict rules. The rules
+hash changes from `380a4a0f73517720`; the new value is in `frozen_model.json`. Older rows keep the old hash.

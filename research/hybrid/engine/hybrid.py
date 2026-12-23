@@ -244,10 +244,15 @@ def positions(D, S, hvol, anchored=True, gate=None):
     size = np.nan_to_num(np.clip(TARGET[a] / np.where(hvol > 0, hvol, np.nan), 0, 1))
     w, state, bad = np.zeros(n), 0, 0
     eq, peak = 1.0, 1.0
+    done = np.flatnonzero(D.decide)  # brake clock: a decision's return counts once its closing price is known (gold: one session later)
+    m = -1
     for i in range(n):
-        if i:
-            eq *= 1 + w[i - 1] * np.nan_to_num(D.ret_exec[i - 1])
-            peak = max(peak, eq)
+        if D.decide[i]:
+            m += 1
+            j = m - 1 - D.cfg["lag"]
+            if j >= 0:
+                eq *= 1 + w[done[j]] * np.nan_to_num(D.ret_exec[done[j]])
+                peak = max(peak, eq)
         if not D.decide[i] or not np.isfinite(mu_r[i]):
             w[i] = w[i - 1] if i else 0.0
             continue

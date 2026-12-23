@@ -126,7 +126,7 @@ def series(D, F, names, P0, mode, gap_end, first, learn):
     X = design(D, F, names)
     z, f, sig, known = HY.targets(D)
     up = (f > 0).astype(float)
-    ok = D.decide & np.isfinite(z) & ~excluded(D, gap_end)
+    ok = D.decide & np.isfinite(z) & ~excluded(D, gap_end) & ~matures_in_holdout(D, known)
     hi = hi_vol_flags(D)
     P = to_np(P0)
     mu_z, p_up, con = np.full(n, np.nan), np.full(n, np.nan), np.zeros((n, len(names)))
@@ -152,6 +152,12 @@ def excluded(D, gap_end):
     return np.array([g0 <= d <= g1 for d in D.days])
 
 
+def matures_in_holdout(D, known):
+    """Development decisions whose outcome is only known after DEV_END (amendment 23 Dec 2026): never used."""
+    i_dev = max(i for i, d in enumerate(D.days) if d <= DEV_END)
+    return np.array([d <= DEV_END for d in D.days]) & (known > i_dev)
+
+
 def dev_oos(D, asset, variant):
     """The variant's out-of-sample development record (hybrid walk journal_<asset>_<variant>.csv): mu_z per day.
     Launch parameters are fitted on all development rows, so their own dev predictions are in-sample and must not
@@ -174,6 +180,7 @@ def decide_all(D, F, hvol, mu_z, p_up, gap_end, first, variant):
     dev = np.array([d <= DEV_END for d in D.days])
     hist = dev_oos(D, D.asset, variant)
     gate_mu = np.where(dev, hist, np.where(excluded(D, gap_end), np.nan, mu_z))  # never holdout/gap, never in-sample dev
+    gate_mu = np.where(matures_in_holdout(D, known), np.nan, gate_mu)
     S = dict(mu_z=gate_mu, sig=sig)
     gate = HY.skill_gate(D, S)
     S = dict(mu_z=mu_z, sig=sig)
