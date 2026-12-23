@@ -13,3 +13,8 @@ Registered 23 Dec 2026 before any result. AP asked for the best possible attempt
 - M3: right direction in ≥2/3 of years with ≥20 buys and both kinds present.
 - M4, at home: on MINT's own daily rule (Bitcoin for coins, gold for the others) the direction is right and skipping keeps ≥90% of the total result.
 A sign is used in version 1 only if all four hold. Upper 95% bound < 10 points = a firm no on M1. No other settings will be tried.
+## Outcome (23 Dec 2026, scored once): 0 of 4 pass
+Coins 2,508 buys, 125 markets; others 757 buys, 41 markets. Gap = extra fading without the sign, points (95% range), Holm p.
+S1 coins 4.9 (-1.7 to 11.5) 0.25; S2 coins -1.2 (-9.3 to 6.9) 0.61; S1 others 3.9 (-4.5 to 12.4) 0.36; S2 others 6.5 (-1.8 to 14.7) 0.25.
+M2 fails in all four: buys without the sign still made money on average (+0.04 to +0.10), so skipping them loses profit. Only S2 on coins is a firm no (upper bound < 10). Lead only: S2 on others, right in 16 of 21 years.
+Limit: Yahoo futures are unadjusted front contracts; roll gaps distort some commodity trades.

@@ -28,3 +28,12 @@ Reader B again with cut-offs 0, 6 and 12 hours before the buy (Bitcoin), 24-hour
 Gold gives far more cards than Claude can read carefully in one sitting. Reader A reads every Bitcoin card and the first 400 gold cards of the shuffled list; Reader B covers all. Each reader is judged on the cards it covered.
 ## Amendment 2 (23 Dec 2026, before any Bitcoin result)
 From Bitcoin card 66 on, Reader A sees the first 380 characters of each card (the top stories, which are ordered by number of outlets). All 670 Bitcoin cards are still read. 128 Bitcoin moments had fewer than 3 stories and have no card. Null titles in the archive are skipped.
+## Outcome (23 Dec 2026, scored once): 0 of 4 pass
+| Asset, reader | Buys | Real cause | Fade: real / other | Gap (95% range) | Verdict |
+|---|---|---|---|---|---|
+| Bitcoin, Claude | 768 | 16% | 59.7 / 59.2 | -0.5 (-10.1 to 9.0) | NO |
+| Bitcoin, word list | 768 | 44% | 58.4 / 59.9 | 1.5 (-5.2 to 8.3) | NO |
+| Gold, Claude (400 cards) | 464 | 21% | 63.5 / 63.6 | 0.0 (-12.7 to 12.8) | NOT ENOUGH DATA |
+| Gold, word list | 1,273 | 22% | 68.0 / 65.5 | -2.4 (-10.3 to 5.4) | NO |
+Skipping buys without a real cause would keep only 8-31% of the total result. Lateness, Bitcoin word list: gap 1.7 / 1.5 / 4.6 / -2.1 points at 0 / 2 / 6 / 12 hours: headlines with no delay did not help either. MINT's own daily rule: 58 Bitcoin buys, gap -18.8 (-47.9 to 10.2); gold 2 buys only.
+Limits: titles only, one human-style reader (Claude), whose recognition of famous events is flagged by itself; gold headlines are day-stamped and end in February 2019.
