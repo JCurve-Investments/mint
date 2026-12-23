@@ -4,10 +4,12 @@ Everything is **HISTORICAL** (development 2020-01..2025-06, walk-forward; holdou
 were pushed at 06:47 UTC (2dcbca53) before any outcome. `results.json` = registered run, `learning.json` = later diagnostics
 (all exploratory), `journal_example.csv.gz` = one row per decision. Reproduce: `python3 decide.py priors; evaluate.py; learn.py`.
 
+**After review (../review/REVIEW.md).** Answers 1 and 2 were reworded. C was chosen on this same period, which flatters it against every challenger.
+
 ## Answer
-1. **No. Complexity does not beat C.** The full distributional layer D-L loses to C on both assets after costs: 0 of 4
+1. **The distributional layer was not shown to beat C,** under any prior or funding assumption we tried. The full distributional layer D-L loses to C on both assets after costs: 0 of 4
    confirmatory tests pass, smallest raw p 0.76.
-2. **Learning did not beat its frozen twin.** Its forecasts were slightly *worse*; its extra BTC profit came mostly from a
+2. **Learning volatility weights and outcome shapes did not improve forecasts;** other kinds of learning were not tested. Its forecasts were slightly *worse*; its extra BTC profit came mostly from a
    somewhat larger position.
 3. **C is already the log-growth answer.** With a constant Sharpe ratio S, the growth-optimal exposure is S / volatility.
    C is therefore a Kelly rule with a net premium of 0.40 Sharpe (BTC) or 0.12 (gold) when the trend is on and none when

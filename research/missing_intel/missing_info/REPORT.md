@@ -3,8 +3,13 @@
 Pre-registration `PREREG.md` (commit e8433cc, pushed before any outcome). Code `fetch.py`, `fetch_yahoo.py`, `calib_spread.py`, `shortvol.py`, `study.py`, `robust.py`.
 Numbers `results.json`, unregistered checks `robust.json`. All results are HISTORICAL. Nothing after 2025-06-30 was requested or opened. Paper only.
 
+**After review (../review/REVIEW.md).** Answer 1 was reworded. `study.py` was not in the pre-registration commit and was saved again about 2.5 minutes after its first
+results appeared; what changed was not recorded. The reviewer's separate code reproduces D3 and D4; D1 and D2 were only recomputed from the published cycles.
+With same-evening price variance in the baseline, D3 is +0.0204 [0.0138, 0.0279].
+
 ## Answer
-1. **The one piece of information MINT is clearly missing is the price of a one-day Bitcoin option.** Added to MINT's own volatility inputs and a weekend
+1. **The one-day Bitcoin option price improves next-day volatility forecasts (campaign Holm p 0.005).** About a third of the gain is fresh evening price data MINT
+   could compute itself; about 0.02 QLIKE is new information. No profit has been shown, and why it works is unknown. Added to MINT's own volatility inputs and a weekend
    calendar, it improves next-day volatility forecasts on 1,384 days that the earlier lead never touched (D3, p < 0.001). It improves risk forecasts, **not returns**: sizing the
    trend rule with it did 4.6% a year worse than today's sizing [-9.9, +0.1].
 2. **No new premium was found that makes money robustly.** Selling Bitcoin volatility paid in 2018-20 and has paid nothing since March 2021. Trend across 24 markets earned nothing after costs.

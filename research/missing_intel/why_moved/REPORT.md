@@ -2,8 +2,12 @@
 23 Dec 2026. Paper research, free data, HISTORICAL (2020-01 to 2025-06 is already seen by the project). Holdout not touched. `PREREG.md` was pushed
 (commit 83bf42d) before any post-move return was computed. Numbers: `results.json`, `out/results.json`, `out/attack.json`.
 
+**After review (../review/REVIEW.md).** The answer was reworded. 58 of 78 Bitcoin information moves rest only on Binance EURUSDT, which also carries the USDT premium.
+The forced and thin labels were retested on other coins in ../why_moved_panel (0 of 2 pass).
+
 ## Answer
-**No, not with the causes that free data can label. 0 of 7 tests pass.**
+**Not shown.** With the labels free data allows, 0 of 7 tests pass. The Bitcoin information label is partly a stablecoin signal, and effects below about half
+a normal swing could not be seen. This does not show that causes are irrelevant.
 - **Information did not continue.** Moves with an identified information cause continued no more than others: Bitcoin -0.30 [-0.67, +0.05], gold -0.04 [-0.29, +0.18].
 - **Forced moves did not reverse.** Bitcoin moves with collapsing open interest behaved like the rest: -0.05 [-0.26, +0.17], n = 160.
 - **Low-volume Bitcoin moves did lean towards reversal** (-0.33 [-0.59, -0.07], raw p 0.021, placebo p 0.034, both halves). It fails correction (0.15 across this

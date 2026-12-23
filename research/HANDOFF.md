@@ -257,3 +257,14 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
   MLL_btc (monthly refit, holdout/gap rows excluded). First decision 2026-12-22. Scheduled task trig_01JyCuLpCcfWHPpwGTLJbCkL
   (fresh session daily 05:13 UTC, after the reader's 03:17 run) appends log/decisions.csv on this branch; Mondays evaluate.
   Verdict at 52 weeks (2027-12-21). V2 Time Machine: merged to main by another session (6d00e9a01).
+
+## 33. MI-1 "Finding the missing intelligence" (23 Dec 2026), branch claude/project-thread-2s4rjn (cut from ll06yn), research only, NOT merged
+- Folder research/missing_intel/: CAMPAIGN.md (rules), math/, pipeline/, why_moved/, why_moved_panel/, missing_info/, decision/, review/ (Devil's Advocate), holm_final.json.
+- 23 confirmatory tests, 1 passes the campaign Holm: D3, the one-day at-the-money BTC option price improves next-day volatility forecasts (Holm 0.0046; about a third of the gain is
+  same-evening price variance). Forecast only: sizing with it did 4.6%/yr worse than EWMA sizing [-9.9, +0.1].
+- Maths: (2p-1)E|r| omits 2p(1-p)(W-L). Not used in live decisions in that form; its relative p >= 0.5 decides trades in u3.py:270 and the hash-locked SH-2. Corrected rule 0/4; it equals C when p is the past win rate.
+- Live pipeline (17 Nov - 23 Dec, already seen): no direction skill over a coin flip (+0.14% per trade [-0.06, +0.34]); A-D -$750.91 on 38 trades (16 episodes). Bugs: learner trains on later facts
+  (gates.py:208, supervisor.py:422), 125 of 471 forecasts deleted (supervisor.py:332-378), validation cannot approve "stop trading" (unified_learn.py:314). None fixed; needs AP.
+- Cause of a move: 0/7 on BTC and gold, 0/2 on 156 other coins. Thin volume closed at 3 sigma. Forced selling not settled. Do not reuse the EURUSDT information label (carries the USDT premium).
+- Decision: full-distribution layer 0/4 against C and the frozen twin. C stays champion; learn risk and costs only.
+- Holdout: Track B scored the frozen BTC trend rule and buy-and-hold on 17 Nov - 23 Dec 2026; treat those weeks as seen.

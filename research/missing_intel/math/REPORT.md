@@ -4,12 +4,16 @@
 pushed before any outcome (PREREG.md, commit 0dc2343). Numbers: results.json, out/*.json. Rerun: ev_rule.py, checks.py,
 check_hybrid.py, intraday_check.py (the last needs 1h Binance Vision zips in /tmp/mi1/math/bv).
 
+**After review (../review/REVIEW.md).** Answer 3 was reworded. The analysis code `ev_rule.py` was not in the pre-registration commit and was saved again seconds
+after its first output appeared; what changed was not recorded. The reviewer's separate code reproduces A1-A4. Base rule C was chosen on this same period, which flatters it.
+
 ## Answer
 1. **The formula is wrong.** (2p-1)·E|r| leaves out 2p(1-p)(W-L). At 21 sessions it gives +2.0% for a Bitcoin trend trade when
    the true average is +5.8%; for gold, +0.6% against +1.5%.
 2. **It has never moved money in the exact written form.** It ran in one reporting line and in a branch of u3.py that is switched
    off. Its relative, "keep the trade if p >= 0.5", did decide trades in U3-ML and does decide them in the SH-2 shadow.
-3. **Fixing it does not pay.** 0 of 4 tests pass and all four point estimates are negative.
+3. **Fixing it did not help.** The corrected formula does not help because its probability is worse than the past win rate. With the past win rate it
+   simply reproduces the base rule. 0 of 4 tests pass and all four point estimates are negative.
 4. **Bitcoin: the corrected rule collapses to the plain trend rule** (keeps 96.2% of its days). It adds no intelligence.
 5. **The deeper fault is p itself.** It predicts worse than simply using the past win rate. No payoff formula can rescue it.
 

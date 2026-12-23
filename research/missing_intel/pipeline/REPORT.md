@@ -4,8 +4,13 @@
 and tunes no strategy, and nothing here is evidence for a new one. Ranges are 90%, resampling whole news episodes
 (one asset, forecasts within 2 hours). Reproduce: `python3 forensics.py` (20 s). Numbers: `results.json`. Rows: `table.csv`.
 
+**After review (../review/REVIEW.md).** Answers 1 and 6 were reworded. **Holdout note:** the campaign exception covers MINT's own Nov-Dec 2026 record. This track also
+scored the frozen Bitcoin trend rule and buy-and-hold over 17 Nov - 23 Dec 2026, and its file of MINT's own prices starts 10 Oct. The rule was flat (0.0%), but those
+weeks must now be treated as seen. `gates.py:217` uses the right formula with a probability that describes a different event; no decision reads it.
+
 ## 1. Answer
-1. **The value is lost at the direction call.** Of the $71.23 per $10,000 forecast that perfect foresight could have made, the direction
+1. **Against perfect foresight, most of the gap is direction** (-$35 to -$51 of $71 depending on order). A coin flip would lose $66 at the same
+   step, so this shows no direction skill; it does not locate a repairable fault. In the order used here, of the $71.23 per $10,000 forecast that perfect foresight could have made, the direction
    step loses $47.23, exits $14.02, costs $7.02 and detection delay $5.66. What is left is -$2.71 [-7.83, +2.61].
 2. **MINT's direction is not distinguishable from a coin flip or from "always down".** Same timing and exits: +0.14% per trade over a
    coin flip [-0.06, +0.34]; -0.01% against always down [-0.11, +0.09].
@@ -13,7 +18,8 @@ and tunes no strategy, and nothing here is evidence for a new one. Ranges are 90
    On the same events they did 0.74% per trade worse than random entries [-1.47, -0.17] and the same as random selectors (-0.01%, [-0.27, +0.30]).
 4. **Learning has changed no decision.** UB and UG have scored 26 forecasts and traded none.
 5. **UB's only weight that could trigger a trade was learned from later information** (bug 1). With the facts known at the time it vanishes.
-6. **MINT deleted 125 of its 471 live forecasts (27%)** as duplicates after making them; 109 had been alerted and 4 traded.
+6. **MINT deleted 125 of its 471 live forecasts (27%)** when it merged headlines. Half (63) pointed the opposite way to the forecast that was kept, and
+   74 were made more than a day apart from it. They were separate forecasts and should have been kept; 109 had been alerted and 4 traded.
 
 ## 2. Sample
 | | Bitcoin | Gold | All |
