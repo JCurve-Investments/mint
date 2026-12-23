@@ -29,3 +29,10 @@ Baseline = version 1 with the four-part Bitcoin split (`best()` in research/thre
 Hypothesis (not tested or only practice) < historical evidence (passes the exam) < proven forward (passes on days after the rule was frozen). Nothing here can reach the third level today.
 ## Amendments
 Dated and committed before the run they cover.
+### Amendment 1 (23 Dec 2026, after the literature review and the detector checks, before any pattern outcome was calculated)
+- Detector checks (counts only): shapes drawn into noise are found 78-100% of the time (first drawings of two shapes were too flat to be clear examples and were redrawn; the symmetrical triangle's tolerance was widened from .20 to .15); 0 of 13,217 shapes changed when later bars were removed.
+- Added for comparison: "plain breakout" = first 20-day high or low in 10 sessions, with no shape needed.
+- Shown beside each result: average by group and day first (many markets break out together), 1 session, mirror image read together, one day later. Descriptive.
+- The picture reader (B4) is compared with a model holding 5-day reversal, volatility and liquidity, and judged after costs too.
+- Family C is finished (0 of 8, quant/REPORT_QUANT.md), so the quantitative and adaptive versions in family E show failed parts only.
+- An outside report on the same brief, sent by AP at 16:28 UTC, found too few pattern events on Bitcoin and GLD alone (13 and 14 confirmed days). This study answers that with 800 markets. Its result that chart features worsen probability forecasts is checked independently in family B.
