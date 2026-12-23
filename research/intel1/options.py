@@ -24,12 +24,13 @@ def days(A, wing):
         k = min(ks, key=lambda q: abs(q / S - 1))
         if abs(k / S - 1) > .025: continue
         pc, pp = c.p[k], p.p[k]; pay = lambda q, w: max((Z - q) if w == "C" else (q - Z), 0) / S; r = pc + pp - leg(pc) - leg(pp) - pay(k, "C") - pay(k, "P"); prem = pc + pp; ok = True; mx = np.nan
+        fee = leg(pc) + leg(pp)
         if wing:
             cu, pl = [q for q in c.index if q > k * (1 + wing / 2)], [q for q in p.index if q < k * (1 - wing / 2)]
             if not cu or not pl: continue
-            u, l = min(cu, key=lambda q: abs(q / S - 1 - wing)), min(pl, key=lambda q: abs(1 - q / S - wing)); r += pay(u, "C") + pay(l, "P") - c.p[u] - p.p[l] - leg(c.p[u]) - leg(p.p[l]); prem -= c.p[u] + p.p[l]; mx = max(u - k, k - l) / S - prem
-        O.append((d, r, pc + pp, (c.v[k] + p.v[k]) / 2, abs(Z / S - 1), mx))
-    return pd.DataFrame(O, columns="d r prem iv move max_loss".split()).set_index("d")
+            u, l = min(cu, key=lambda q: abs(q / S - 1 - wing)), min(pl, key=lambda q: abs(1 - q / S - wing)); r += pay(u, "C") + pay(l, "P") - c.p[u] - p.p[l] - leg(c.p[u]) - leg(p.p[l]); prem -= c.p[u] + p.p[l]; fee += leg(c.p[u]) + leg(p.p[l]); mx = max(u - k, k - l) / S - prem
+        O.append((d, r, pc + pp, (c.v[k] + p.v[k]) / 2, abs(Z / S - 1), mx, fee))
+    return pd.DataFrame(O, columns="d r prem iv move max_loss fee".split()).set_index("d")
 def fore(A):
     """Forecast of the next 32 hours' volatility from past prices alone (yearly refits)."""
     m = pd.read_parquet(f"{RAW}/v2/m1_{A}.parquet", columns=["t", "c"]); c = pd.Series(m.c.values, pd.to_datetime(m.t.values.astype("int64") * 60, unit="s")); r = np.log(c[::5]).diff(); v = (r ** 2).resample("h", closed="right", label="right").sum(); H_ = pd.DataFrame({n: v.rolling(n).mean() for n in (6, 24, 120, 480)}); H_["y"] = v.rolling(32).mean().shift(-32); H_ = np.log(H_[H_.index.hour == 0] + 1e-9); o = pd.Series(np.nan, H_.index)
@@ -42,7 +43,7 @@ def rule(A, w, f, e, cache={}):
     if A not in cache: cache[A] = fore(A)
     x = cache[A, w].copy(); q = cache[A].reindex(x.index); x["take"] = (x.iv / q > f) & (True if e == "every day" else x.index.dayofweek < 5); return x
 def summ(x, a, b):
-    x = x[a:b]; r = (x.r * x["take"]).reindex(pd.date_range(x.index[0], x.index[-1])).fillna(0); return r, dict(days=len(x), trades=int(x["take"].sum()), per_year_pct_of_notional=36500 * r.mean(), sharpe=sh(r, 365), worst_day=100 * r.min(), before_costs=36500 / len(r) * float(((x.prem - x.move) * x["take"]).sum()), by_year={y: round(36500 * float(g.mean()), 1) for y, g in r.groupby(r.index.year)})
+    x = x[a:b]; r = (x.r * x["take"]).reindex(pd.date_range(x.index[0], x.index[-1])).fillna(0); return r, dict(days=len(x), trades=int(x["take"].sum()), per_year_pct_of_notional=36500 * r.mean(), sharpe=sh(r, 365), worst_day=100 * r.min(), before_costs=36500 / len(r) * float(((x.r + x.fee) * x["take"]).sum()), at_half_costs=36500 / len(r) * float(((x.r + x.fee / 2) * x["take"]).sum()), cost_a_trade_pct=100 * float(x.fee[x["take"]].mean()), by_year={y: round(36500 * float(g.mean()), 1) for y, g in r.groupby(r.index.year)})
 def choose():
     O = {}
     for q in CL: _, O[str(q)] = summ(rule("BTC", *q), "2020-06-01", "2022-12-31")
