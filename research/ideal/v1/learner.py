@@ -29,10 +29,10 @@ def nw(x, y, L=20):
 def rank(x):
     o = np.argsort(np.argsort(x)); return np.sqrt(12) * ((o + .5) / len(x) - .5)
 
-def walk(days, X, y, known, ret, vol, start, refit, ranked=False, min_rows=500, big=False):
+def walk(days, X, y, known, ret, vol, start, refit, ranked=False, min_rows=500, big=False, alpha=.05):
     """X: {name: values known at the decision}; y: next executed move in daily volatilities; known[i]: day index on which y[i] is known."""
     sh = big_move(ret, vol) if big else shock_sign(ret, vol); Z = {k: v for k, v in X.items()} | {k + " x shock": v * sh for k, v in X.items()}
-    names = list(Z); M = np.column_stack([Z[k] for k in names]); z = NormalDist().inv_cdf(1 - .025 / len(names)); n = len(days)
+    names = list(Z); M = np.column_stack([Z[k] for k in names]); z = NormalDist().inv_cdf(1 - alpha / 2 / len(names)); n = len(days)
     act = np.zeros((n, len(names)), bool); f = np.zeros(n); cur = []; last = None
     for i in range(n):
         if days[i] < start: continue

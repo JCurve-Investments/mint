@@ -39,3 +39,8 @@ ignored); A8h the same at half size; A9 stand aside while prices zigzag: varianc
   "normal years" half of the mark with the highest mean of medians, and Fix A is reported as FAILED.
 - Fix C round 1: D1 87.5%, any clue acting with nothing planted 5.0%, D3b 40.0% -> fails on D3b. Round 2: C2 as registered (ranks, seeds 500+). Round 3: C2b = first-round learner, but the
   "latest shock" is simply the largest move of the last 10 days in daily volatilities (no 2-volatility cut-off), seeds 700+.
+## Amendment 3 (23 Dec 2026)
+- Fix A round 3: A10/A10h cut the flat-year loss to -5.5% but cost about 3 points in normal years. Fix A FAILS its mark on all 11 candidates. Version 1 takes A5 (rule from amendment 2).
+- Fix C: C2 (ranks) finds D1 99.5% and D3b 85.0% but something acts in 8.0% of runs with nothing planted (mark 5%; "irrelevant" counts every clue in D0) -> fails narrowly. C2b fails (D3b 36%).
+  Round 4: C2 with the overall error level set to 2.5% instead of 5%, 400 fresh runs per case (seeds 1100+) for precision. Same marks.
+- Version 1 is now fixed: A5 + B1 + B2 + B3 + B4 + 0.9 cap. Test worlds are opened once, next.
