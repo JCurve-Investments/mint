@@ -15,12 +15,18 @@ def adv(Q, k, th, base): u = util(Po.run(Q, th)) - base; return np.array([u[k ==
 def allround(A): return float((A + np.minimum(A, 0)).mean())
 
 
-def search(a, score, start):
+def part(Q, k, j): m = k == j; return {q: (v[m] if isinstance(v, np.ndarray) and len(v) == len(k) and q not in 'ac' else v) for q, v in Q.items()}
+
+
+def search(a, score, start, only=None):
     rng = np.random.default_rng([11, start]); u0 = (Po.OLD - Po.LO) / (Po.HI - Po.LO); mu, sd = u0.copy(), np.full(len(u0), .3)
     for g in range(GENS):
-        Q, k = B[(start, g)][a]; base = util(Po.run(Q, Po.OLD))
+        Q, k = B[(start, g)][a]
+        if only is not None: Q, k = part(Q, k, only), k[k == only]
+        base = util(Po.run(Q, Po.OLD))
         X = np.clip(mu + sd * rng.standard_normal((POP, len(mu))), 0, 1); X[0], X[1] = u0, np.clip(mu, 0, 1)
-        s = np.array([score(adv(Q, k, Po.LO + x * (Po.HI - Po.LO), base)) for x in X]); el = X[np.argsort(-s)[:16]]
+        f = (lambda th: float((util(Po.run(Q, th)) - base).mean())) if only is not None else (lambda th: score(adv(Q, k, th, base)))
+        s = np.array([f(Po.LO + x * (Po.HI - Po.LO)) for x in X]); el = X[np.argsort(-s)[:16]]
         mu = .3 * mu + .7 * el.mean(0); sd = np.maximum(.3 * sd + .7 * el.std(0), .02)
     return Po.LO + np.clip(mu, 0, 1) * (Po.HI - Po.LO)
 
@@ -29,8 +35,8 @@ R = {}; t0 = time.time(); V = batch(8000, 900001); cand = {a: {} for a in ("btc"
 for st in range(STARTS):
     B = {(st, g): batch(4 * PER, 1000 * (st + 1) + g) for g in range(GENS)}; print("futures ready", round(time.time() - t0), flush=True)
     for a in ("btc", "gold"):
-        for nm, sc in [(f"only {k}", (lambda A, j=j: A[j])) for j, k in enumerate(Wd.KINDS)] + [("all at once", allround)]:
-            cand[a].setdefault(nm, []).append((search(a, sc, st), sc))
+        for nm, sc, j in [(f"only {k}", (lambda A, j=j: A[j]), j) for j, k in enumerate(Wd.KINDS)] + [("all at once", allround, None)]:
+            cand[a].setdefault(nm, []).append((search(a, sc, st, j), sc))
         print(st, a, round(time.time() - t0), flush=True)
 for a in ("btc", "gold"):
     Q, k = V[a]; base = util(Po.run(Q, Po.OLD)); R[a] = {}
