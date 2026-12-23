@@ -52,13 +52,13 @@ def yearfall(x, yr): return np.array([1 - np.exp((lambda c: (c - np.maximum(np.m
 def exam():
     C = json.load(open(f"{S.HERE}/out/clones.json")); rng = np.random.default_rng(77); O, pool, fall, diff_b, z = {}, {}, {}, [], []
     for a in ("btc", "gold"):
-        B = setup(a); Q, era, K, sb, vb = B; m = era >= 0; old, new, new2, H = (np.zeros(len(era)) for _ in range(4)); old2 = S.go(Q, S.sizes(Q, S.OLD), cm=2)[1]; Ho, no = S.go(Q, S.sizes(Q, S.OLD))
+        B = setup(a); Q, era, K, sb, vb = B; m = era >= 0; old, new, new2, H = (np.zeros(len(era)) for _ in range(4)); old2, Ho, no = np.zeros(len(era)), np.zeros(len(era)), np.zeros(len(era)); exact = S.go(Q, S.sizes(Q, S.OLD))[1]
         for h in range(K):
-            tr = np.arange(K) != h; T = np.array(C[a][str(h)]["clones"]); i = era == h; hh, n = team(B, T, tr); new[i], H[i] = n[i], hh[i]; new2[i] = team(B, T, tr, 2.0)[1][i]
+            tr = np.arange(K) != h; T = np.array(C[a][str(h)]["clones"]); i = era == h; hh, n = team(B, T, tr); t = [S.OLD]; h0, n0 = team(B, t, tr); no[i], Ho[i], old2[i] = n0[i], h0[i], team(B, t, tr, 2.0)[1][i]; new[i], H[i] = n[i], hh[i]; new2[i] = team(B, T, tr, 2.0)[1][i]
         o, n = no[m], new[m]; v = o.std() * ann; g = lambda x, y: 100 * (sharpe(y) - sharpe(x)) * x.std() * ann
         eg = [round(g(no[era == e], new[era == e]), 2) for e in range(K)]; q = n * o.std() / n.std(); yr = np.array([d.year for d in Q["days"][m]]); fo, fn = yearfall(o, yr), yearfall(q, yr)
         dd = lambda x: 100 * float(-S.F.maxdd(x[None])[0]); cagr = lambda x: 100 * float(np.prod(1 + x) ** (365 / len(x)) - 1)
-        O[a] = dict(gain=round(g(o, n), 2), era_gain=eg, sharpe=[round(float(sharpe(o)), 2), round(float(sharpe(n)), 2)], excess_return=[round(cagr(o), 2), round(cagr(n), 2)], excess_return_equal_risk=round(cagr(q), 2), worst_fall=[round(dd(o), 1), round(dd(n), 1)],
+        O[a] = dict(gain=round(g(o, n), 2), gain_vs_exact_today=round(g(exact[m], n), 2), era_gain=eg, sharpe=[round(float(sharpe(o)), 2), round(float(sharpe(n)), 2)], excess_return=[round(cagr(o), 2), round(cagr(n), 2)], excess_return_equal_risk=round(cagr(q), 2), worst_fall=[round(dd(o), 1), round(dd(n), 1)],
                     worst_fall_equal_risk=round(dd(q), 1), year_fall=[round(100 * float(fo.mean()), 2), round(100 * float(fn.mean()), 2)], vol=[round(100 * v, 1), round(100 * float(n.std() * ann), 1)], avg_held=[round(float(Ho[m].mean()), 3), round(float(H[m].mean()), 3)],
                     gain_double_costs=round(g(old2[m], new2[m]), 2), corr=round(float(np.corrcoef(o, n)[0, 1]), 3))
         L = 91; N = len(o); nb = N // L + 1; st = rng.integers(0, N - L, (10000, nb)); ix = lambda s: (s[:, None] + np.arange(L)).ravel()[:N]

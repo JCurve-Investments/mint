@@ -23,3 +23,6 @@ sizes. The hidden eras are joined into one unseen record per asset. Later eras h
 - **Steady (needed with either):** gain positive in at least 5 of 7 Bitcoin eras or 5 of 8 gold eras, and neither asset worse than -0.5 points a year.
 Bet size joins the merge if Steady and at least one of Profit or Safety pass. If neither passes, today's sizing stays in the merge.
 Reported without a mark: raw return and worst fall; the smallest gain this test could reliably see; doubled costs; what the clones changed in most eras; SIM-1's economies (years within the 20% limit).
+## Amendment 1 (before any training or result)
+A plumbing check showed that merely passing today's sizing through the team machinery (trade band applied once to the average, brake inside each clone) lifts its Sharpe slightly
+(Bitcoin 1.49 -> 1.53, gold 0.58 -> 0.60). That is not a clone's skill. All marks therefore compare with today's sizing run through the same machinery; the comparison with today's exact rule is reported too.
