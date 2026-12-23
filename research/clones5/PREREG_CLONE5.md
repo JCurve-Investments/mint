@@ -5,7 +5,7 @@ Bitcoin and gold history is used up for these questions (about 150 tests). So:
 - **Simulated worlds answer:** would this clone find a real signal of a given size, and does it stay quiet when there is none? They can't show that a signal exists.
 - **Real exam answers:** is it there? Judged on markets, news and option series no earlier study of the idea used: 25 more share funds (dips); news tone for Ethereum, oil, silver, copper, natural gas, shares and the euro (news, combined); option-implied volatility of oil, Nasdaq, Russell 2000 and emerging markets (volatility). For speed no unused market exists at one-minute detail, so the exam there is Bitcoin with one new split (moves with and without a headline), stated as reused history.
 - Bitcoin and gold results are shown, marked "reused", and decide nothing.
-## Simulated worlds (sim.py)
+## Simulated worlds (worlds5.py)
 Six years of days per world: three market moods (rise, fall, sideways, about four months each), volatility that clusters, fat tails, sudden crashes. Years 1-2 are practice, years 3-6 are scored. Checked against Bitcoin's volatility, tails, clustering and trend-rule result.
 | World | Truth inside |
 |---|---|
@@ -34,3 +34,7 @@ Gain against the benchmark at equal risk, points a year (dips: against cash, rew
 - **Real pass:** equal-weight average over the exam markets, gain above 0, one-sided block-bootstrap p < 0.05 after Holm over the five families, both halves positive.
 - Rescued = both passes. Promising = real raw p < 0.05 only. Otherwise not rescued. Only rescued parts are tried inside MINT.
 Shown for every finalist: results in rising, falling, sideways, crash, calm, wild, false-breakout, announcement and thin-trading periods.
+
+## Round 1 lessons and round 2 (written before round 2 ran)
+Round 1 found one fault in the mathematics: the "significant record" test (N2, N6, N7, C3, C6) treated overlapping 5-day results too harshly, its t values spread 0.43 instead of 1, so gates almost never opened. Corrected clones and their reasons are in round2.json (13 clones; the most is 3 a family).
+Dips gain a little even in the nothing world, because they are held in rising markets. Dips are therefore also shown against the nothing world.

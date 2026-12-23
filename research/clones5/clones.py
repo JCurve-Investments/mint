@@ -54,6 +54,9 @@ def surprise(x, r, v):
     a = np.clip(r / (v + 1e-9), -4, 4); b = np.clip(past_ret(r, 7) / (v * 7 ** .5 + 1e-9), -4, 4); o = x.copy()
     for q in (a, b): c = np.nan_to_num(ew(o * q, .99) / (ew(q * q, .99) + 1e-9)); c = np.c_[np.zeros((len(c), 1)), c[:, :-1]]; o = o - c * q
     return o
+def trust(x, r, v, life=365):
+    """Round 2. Round 1's significance test used overlapping 5-day outcomes and was more than twice too strict, so the gates almost never opened. This one uses next-day outcomes and grows smoothly: 0 with no record, 1 (or -1) at t = 3."""
+    return np.clip(record(x, r, v, H=1, life=life)[1] / 3, -1, 1)
 def drawstop(r, on, size, m, days=90):
     """1 while the tilt's own last `days` days did not lose money."""
     e = (m - 1) * on * size; g = np.zeros_like(r); g[:, 1:] = e[:, :-1] * r[:, 1:]; c = np.cumsum(g, 1); d = c.copy(); d[:, days:] = c[:, days:] - c[:, :-days]; return d >= 0
@@ -62,10 +65,12 @@ def news(name, r, X, on, size):
     v = vol(r); a = z(X.mean(1)); k = lambda s, t: np.where(np.abs(t) > 2, np.sign(t), 0.) * s
     if name == "N0": return step(a)
     if name == "N1": return step(z(surprise(X.mean(1), r, v)))
-    if name == "N2" or name.startswith("N8"):
+    if name in ("N2", "N8"):
         Z = np.stack([z(X[:, j]) for j in range(X.shape[1])], 1); w = np.stack([np.maximum(record(Z[:, j], r, v)[1], 0) for j in range(Z.shape[1])], 1); s = (w * Z).sum(1) / (np.sqrt((w ** 2).sum(1)) + 1e-9)
         if name == "N2": return step(s)
-        t = record(s, r, v)[1]; return tilt(np.where(t > 2, s, 0.))
+        w = np.stack([np.maximum(trust(Z[:, j], r, v), 0) for j in range(Z.shape[1])], 1); s = (w * Z).sum(1) / (np.sqrt((w ** 2).sum(1)) + .3); return tilt(s * np.maximum(trust(s, r, v), 0))
+    if name == "N9": return tilt(1.5 * a * trust(a, r, v))
+    if name == "N10": Z = np.stack([z(X[:, j]) for j in range(X.shape[1])], 1); q = Z.mean(1) / (Z.std(1) + .3); return tilt(1.5 * q * trust(q, r, v))
     if name == "N3": return step(z(ew(X.mean(1), .9)))
     if name == "N4": l = np.c_[np.zeros((len(a), 1)), a[:, :-1]]; return step(np.where(np.sign(r) == np.sign(l), l, 0.))
     if name == "N5": Z = np.stack([z(X[:, j]) for j in range(X.shape[1])], 1); return tilt(Z.mean(1) / (Z.std(1) + .3))
@@ -92,10 +97,12 @@ def combined(name, r, X, on, size):
     if name == "C2": f, _ = ridge(Z, y, every, 730, 1., 1.); return tilt(z(f), .25)
     T_ = np.stack([record(Z[:, j], r, v, life=730)[1] for j in range(J)], 1)
     if name in ("C3", "C6"): s = (np.where(np.abs(T_) > 2, np.sign(T_), 0.) * Z).sum(1) / J ** .5; m = tilt(s); return np.minimum(m, 1.) if name == "C6" else m
-    if name == "C4" or name.startswith("C7"):
+    if name == "C4":
         f, s = ridge(Z, y, every, 730, .2, 0.); m = tilt(np.where(np.abs(f) > s, f / s - np.sign(f), 0.), .25)
-        if name == "C4": return m
-        t = record(f, r, v, life=730)[1]; return tilt(np.where(t > 2, z(f), 0.))
+        return m
+    if name in ("C8", "C9"):
+        q = np.stack([trust(Z[:, j], r, v, 730) for j in range(J)], 1); s = (q * Z).sum(1) / np.sqrt(J)
+        return tilt(1.5 * s) if name == "C8" else tilt(1.5 * z((q * Z).sum(1)) * np.maximum(trust((q * Z).sum(1), r, v, 730), 0))
     if name == "C5":
         e = np.stack([.25 * np.clip(Z[:, j], -2, 2) * q for j in range(J) for q in (1, -1)], 1); g = np.zeros_like(e); g[:, :, 1:] = e[:, :, :-1] * (r / (v + 1e-9))[:, None, 1:]; c = np.cumsum(g, 2); w = np.exp(np.clip(.15 * c, -30, 30)); return np.clip(1 + np.round((w * e).sum(1) / (w.sum(1) + 2 * J) * 10) / 10, .5, 1.5)
 def volsize(name, r, iv, on, target=.4):
@@ -106,8 +113,9 @@ def volsize(name, r, iv, on, target=.4):
     if name == "V3": return s(v) * np.where(f > 1.5 * v, .5, 1.)
     if name == "V4": return s(np.sqrt((v ** 2 + f ** 2) / 2))
     if name == "V5": q = np.abs(past_ret(r, 30)) / (f * 30 ** .5 + 1e-9); return s(f) * np.clip(q / 1.0, .5, 1.5)
+    if name == "V8": q = np.abs(past_ret(r, 30)) / (v * 30 ** .5 + 1e-9); return s(v) * np.clip(q, .5, 1.5)                    # V5 without the option forecast: which half does the work?
     if name == "V6": h = np.clip(ew(f ** 2, .98) ** .5 / (ew(v ** 2, .98) ** .5 + 1e-9), .5, 2); return s(np.sqrt((v ** 2 + (f / h) ** 2) / 2))         # forecast freed of its usual premium
-    if name == "V7": h = np.clip(ew(f ** 2, .98) ** .5 / (ew(v ** 2, .98) ** .5 + 1e-9), .5, 2); return s(ew(np.maximum(v, f / h), .7))
+    if name == "V9": h = np.clip(ew(f ** 2, .98) ** .5 / (ew(v ** 2, .98) ** .5 + 1e-9), .5, 2); g = np.sqrt((v ** 2 + (f / h) ** 2) / 2); return s(g) * np.clip(np.abs(past_ret(r, 30)) / (g * 30 ** .5 + 1e-9), .5, 1.5)
 @njit(cache=True)
 def dipbook(r, ro, rs, name, cost, tb):
     """r: close-to-close; ro: overnight part, rs: session part (r = both). Signal at the close, traded at the next open. Returns daily result above T-bills, position."""
@@ -119,7 +127,7 @@ def dipbook(r, ro, rs, name, cost, tb):
             a = max(0, t - 59); k = t + 1 - a
             if t < 205: continue
             d = lp[a + 1:t + 2] - lp[a:t + 1]; s = d.std() * (k / (k - 1)) ** .5; f = (lp[t + 1] - lp[t - 4]) / (s * 5 ** .5 + 1e-12); up = lp[t + 1] > np.log(np.exp(lp[t + 1 - 199:t + 2] - lp[t + 1]).mean()) + lp[t + 1]; g = up and f < -1
-            if name == 6: g = g and d[-10:].std() > 1.2 * s
+            if name == 6 or name == 9: g = g and d[-10:].std() > 1.2 * s
             if name == 1 or name == 8:
                 if g: wait = 5
                 g = wait > 0 and d[-1] > 0; wait -= 1
@@ -130,7 +138,7 @@ def dipbook(r, ro, rs, name, cost, tb):
             elif left <= 0 and inn: paid[np_ % 4000] = tr; np_ += 1; inn = False
             ok = left > 0; amt = 1.
             if name == 2 and ok and lp[t + 1] > lp[t - 3:t + 2].mean() and not g: ok = False; left = 0
-            if name == 3 and ok and lp[t + 1] < low - s * 5 ** .5: ok = False; left = 0
+            if (name == 3 or name == 9) and ok and lp[t + 1] < low - s * 5 ** .5: ok = False; left = 0
             if name == 4: amt = min(max(-f, 1.), 2.) / 1.5 if g else (want if want > 0 else 1.)
             if name == 5 and np_ >= 20 and paid[max(0, np_ - 20):np_].mean() <= 0: amt = 0.
             if name == 7 or name == 8:                                           # round 2: gate on significance over a longer record, and size by it

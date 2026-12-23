@@ -6,12 +6,12 @@ KINDS = {"news": ["news real", "news misleading", "news priced in", "relation va
 @njit(cache=True)
 def _prices(e, u, jump, switch, state0, k, pred, dipk, end, end_sign, seed_v):
     """Returns r and true daily volatility. pred[i, t]: known at the close of t, moves days t+1. dipk: extra drift in volatility units on the 5 days after a dip sign."""
-    n, T = e.shape; r = np.zeros((n, T)); s = np.zeros((n, T)); mu = np.array([.0032, -.0030, .0]); dur = 1 / 120.
+    n, T = e.shape; r = np.zeros((n, T)); s = np.zeros((n, T)); mu = np.array([.0075, -.0045, .0005]); dur = 1 / 130.
     for i in range(n):
         st = state0[i]; lv = 0.; lp = np.zeros(T + 1); left = 0
         for t in range(T):
             if u[i, t] < dur: st = (st + (1 if switch[i, t] < .5 else 2)) % 3
-            lv = .96 * lv + .11 * seed_v[i, t]; v = .030 * np.exp(lv) * (1.25 if st == 1 else 1.); on = 1. if t < end[i] else end_sign[i]
+            lv = .97 * lv + .12 * seed_v[i, t]; v = .026 * np.exp(lv) * (1.25 if st == 1 else 1.); on = 1. if t < end[i] else end_sign[i]
             x = mu[st] + v * e[i, t]
             if jump[i, t] < .0025: x -= 3.5 * v
             if t > 0: x += on * k[i] * pred[i, t - 1] * v
