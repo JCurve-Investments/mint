@@ -2,7 +2,7 @@
 from v2 import *
 from volsize import MK
 SPLIT = pd.Timestamp("2013-01-01"); COST = .0004
-CL = "m1 m3 m12 w1 level change hedgers volchg dollar vix season".split(); TB = dict(m1=1, m3=1, m12=1, w1=-1, level=1, change=-1, season=1)
+CL = "m1 m3 m12 w1 level change hedgers volchg dollar vix".split(); TB = dict(m1=1, m3=1, m12=1, w1=-1, level=1, change=-1)
 def panel():
     px = pd.DataFrame({s: yh(s).close for s in MK}); px = px.where(px > 0)["1999-01-01":]; ok = px.notna().sum(axis=1) > 10; px = px[ok].ffill(limit=5); lr = np.log(px).diff().clip(-.25, .25); v = lr.ewm(halflife=40, min_periods=60).std(); wk = [g.index[0] for _, g in px.groupby(px.index.to_period("W"))]; s = lr.fillna(0).cumsum(); n = lambda k: (s - s.shift(k)) / (v * k ** .5)
     dx = yh("DX-Y.NYB").close.reindex(px.index).ffill(); vx = np.log(yh("VIX").close.reindex(px.index).ffill()); C = {"m1": n(21), "m3": n(63), "m12": n(252), "w1": n(5), "volchg": np.log(lr.rolling(10).std() / v)}; same = lambda a: pd.DataFrame(np.repeat(np.nan_to_num(a.values)[:, None], len(MK), 1), px.index, MK); C["dollar"] = same((np.log(dx / dx.shift(21)) / .025).clip(-3, 3)); C["vix"] = same(((vx - vx.rolling(252).mean()) / vx.rolling(252).std()).clip(-3, 3))

@@ -29,3 +29,8 @@ Holm over E1-E12. **Rescued** = its trading test passes; **partially improved** 
 ## Amendment 1 (before any exam was opened)
 - Volatility: in realistic practice worlds the best clone of all four teams became today's sizing itself (no clone beat it). The exam would then compare a rule with itself, so the exam uses the best clone that actually uses the option forecast: half forecast, half past volatility. It counts as E2.
 - News: the archive's site shows new pages only as an error and its download host is blocked here, so 2024 is not available and the news exam is 2023 alone.
+## Amendment 2 (before the signals exam, and before the two follow-up tests)
+- Signals: the "same time of year" clue looked strongest in practice (link 0.06), but these futures prices jump when one contract replaces the next, at the same weeks each year. The clue can read that jump, which nobody can earn. It is removed, practice is rerun, and the finalist chosen again.
+- Fast, follow-up E13 (from the "shown only" Fed table, where Bitcoin rose 1.2% and shares 0.27% before 44 meetings since Nov 2019): the same trade on meetings not looked at. Shares: close before the decision day to that day's open, 2000 to Oct 2019, cost 0.06%. Bitcoin: from 24 hours to 5 minutes (hourly data: 1 hour) before, 2015 to Oct 2019, cost 0.12%. Mark: pooled as two p-values, both counted (E13a, E13b).
+- Fast, follow-up E14 (month-end flows were good in practice and weaker in the exam): the same rule on 1970 to mid-2002, with bond returns worked out from the 10-year yield (duration 8 years, plus yield earned). Older years, so support only.
+- Holm now runs over E1-E14.

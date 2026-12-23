@@ -48,7 +48,7 @@ def orders(stage):
         for k in K_:
             i, g = ix[k], np.sign(dl[k]); q = c[i]; lo, hi = l[i + 1:i + 31], h[i + 1:i + 31]; f = (lo.min() < q * (1 - THRU)) if g > 0 else (hi.max() > q * (1 + THRU)); fl += f; cost = MAKE if f else g * (c[i + 30] / q - 1) + TAKE; L.append((i, TAKE - cost)); tot += abs(dl[k]) * (TAKE - cost)
         O[s] = dict(tt(L), filled=fl / len(K_), saved_per_year_pct=100 * tot / (N1 / 525600)); P_ += [(i, v) for i, v in L]
-        g = np.random.default_rng(1); a = np.arange(1440, N1 - 40, 360); si = g.choice([-1, 1], len(a)); lo = np.array([l[i + 1:i + 31].min() for i in a]); hi = np.array([h[i + 1:i + 31].max() for i in a]); f = np.where(si > 0, lo < c[a] * (1 - THRU), hi > c[a] * (1 + THRU)); co = np.where(f, MAKE, si * (c[a + 30] / c[a] - 1) + TAKE); O[s]["any_moment"] = dict(filled=float(f.mean()), saving_pct=100 * float(TAKE - co.mean()), after_fill_30m_pct=100 * float((si * (c[a + 30] / c[a] - 1))[f].mean()))
+        g = np.random.default_rng(1); a = np.arange(1440, N1 - 40, 360); a = a[np.isfinite(c[a - 1])]; si = g.choice([-1, 1], len(a)); lo = np.array([l[i + 1:i + 31].min() for i in a]); hi = np.array([h[i + 1:i + 31].max() for i in a]); f = np.where(si > 0, lo < c[a] * (1 - THRU), hi > c[a] * (1 + THRU)); co = np.where(f, MAKE, si * (c[a + 30] / c[a] - 1) + TAKE); O[s]["any_moment"] = dict(filled=float(f.mean()), saving_pct=100 * float(TAKE - co.mean()), after_fill_30m_pct=100 * float((si * (c[a + 30] / c[a] - 1))[f].mean()))
     O["pooled"] = tt(P_); save(f"fast_orders_{stage}", O)
 def risk(stage):
     """After a sudden move (15 min, 5 usual sizes) against a held position: half size for 24 h, 5 minutes later. Compared with the same average size held evenly."""
@@ -76,6 +76,36 @@ def monthend(stage):
 def fed(stage):
     ev = [t for t in store("e_fomc_release", "hhmm_ny").index if E0 + 2 * D < t < E1]; O = {}
     for s in ("BTC", "ETH", "SOL"):
-        c = m1(s)[3]; i = np.array([int((t - E0).total_seconds() // 60) for t in ev]); i = i[c[i - 1445] != c[i - 5]] if s == "SOL" else i; x = c[i - 5] / c[i - 1445] - 1; O[s] = dict(meetings=len(x), mean_pct=100 * x.mean(), se=100 * x.std() / len(x) ** .5, all_days_pct=100 * float(np.nanmean(c[1440::1440] / c[:-1440:1440][:len(c[1440::1440])] - 1)))
+        c = m1(s)[3]; i = np.array([int((t - E0).total_seconds() // 60) for t in ev]); i = i[np.isfinite(c[i - 1445])]; x = c[i - 5] / c[i - 1445] - 1; O[s] = dict(meetings=len(x), mean_pct=100 * x.mean(), se=100 * x.std() / len(x) ** .5, all_days_pct=100 * float(np.nanmean(c[1440::1440] / c[:-1440:1440][:len(c[1440::1440])] - 1)))
     sp = ybar("v2/y_SPY"); o = [sp.index.get_indexer([t.normalize()])[0] for t in ev]; x = np.array([sp.open.iloc[k] / sp.close.iloc[k - 1] - 1 for k in o if k > 0]); O["shares, night before"] = dict(meetings=len(x), mean_pct=100 * x.mean(), se=100 * x.std() / len(x) ** .5); save("fast_fed", O)
+def meetings():
+    """Scheduled decision days 2000-2019 from the Fed's own yearly pages (last day of each meeting; calls and unscheduled meetings left out)."""
+    import re, urllib.request
+    f = f"{RAW}/v2/fomc_old.json"
+    if os.path.exists(f): return pd.DatetimeIndex(json.load(open(f)))
+    L = []
+    for y in range(2000, 2020):
+        t = urllib.request.urlopen(urllib.request.Request(f"https://www.federalreserve.gov/monetarypolicy/fomchistorical{y}.htm", headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read().decode("utf8", "ignore")
+        for h in re.findall(r"<h5[^>]*>([^<]*)</h5>", t):
+            if "Meeting" not in h or "unscheduled" in h.lower(): continue
+            q = re.match(r"\s*([A-Z][a-z]+)(?:/([A-Z][a-z]+))?\s+(\d+)(?:\s*-\s*(?:([A-Z][a-z]+)\s+)?(\d+))?", h); mo = q[4] or q[2] or q[1]; L.append(str(pd.Timestamp(f"{mo} {q[5] or q[3]} {y}").date()))
+    json.dump(L, open(f, "w")); return pd.DatetimeIndex(L)
+def fedold(stage):
+    import urllib.request; M = meetings(); M = M[M < "2019-11-01"]; sp = ybar("v2/y_SPY"); L = {t: sp.open.iloc[sp.index.get_loc(t)] / sp.close.iloc[sp.index.get_loc(t) - 1] - 1 for t in M if t in sp.index}; x = pd.Series(L); al = (sp.open / sp.close.shift(1) - 1)["2000":"2019-10"]; T_ = lambda x, c: dict(meetings=len(x), mean_pct=100 * x.mean(), after_cost=100 * (x.mean() - c), se=100 * x.std() / len(x) ** .5, p=float(st.ttest_1samp(x, c, alternative="greater").pvalue), halves=[100 * x[:len(x) // 2].mean(), 100 * x[len(x) // 2:].mean()]); O = dict(per_year=len(M) / 19.83, E13a_shares=T_(x, .0006), all_nights_pct=100 * al.mean()); b = {}
+    for t in M[M >= "2015-02-01"]:
+        e = pd.Timestamp(f"{t.date()} 14:00", tz="America/New_York").tz_convert("UTC"); u = f"https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start={(e - 26 * pd.Timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M:%SZ')}&end={e.strftime('%Y-%m-%dT%H:%M:%SZ')}"; r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read()); q = {k[0]: k[3] for k in r}; s = int(e.timestamp()); a, z = q.get(s - 86400), q.get(s - 3600)
+        if a and z: b[t] = z / a - 1
+    O["E13b_bitcoin"] = T_(pd.Series(b), .0012); save("fast_fed_old", O)
+def monthold(stage):
+    import urllib.request; q = {}
+    for s in ("GSPC", "TNX"):
+        f = f"{RAW}/v2/old_{s}.json"
+        if not os.path.exists(f): open(f, "wb").write(urllib.request.urlopen(urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/%5E{s}?period1=0&period2=1027900800&interval=1d", headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read())
+        q[s] = ybar(f"v2/old_{s}").close
+    d = pd.DataFrame(q).dropna(); rb = -8 * d.TNX.diff() / 100 + d.TNX.shift(1) / 25200; d["b"] = (1 + rb.fillna(0)).cumprod(); L = []
+    for m, g in d.groupby(d.index.to_period("M")):
+        j, e = d.index.get_loc(g.index[0]), d.index.get_loc(g.index[-1])
+        if len(g) < 15 or j == 0: continue
+        z = e - 4; gap = d.GSPC.iloc[z] / d.GSPC.iloc[j - 1] - d.b.iloc[z] / d.b.iloc[j - 1]; L.append((g.index[-1], np.sign(gap) * (d.b.iloc[e] / d.b.iloc[z] - d.GSPC.iloc[e] / d.GSPC.iloc[z]) - .0012))
+    x = pd.Series(dict(L)); save("fast_monthend_old", dict(months=len(x), first=str(x.index[0].date()), mean_pct=100 * x.mean(), se=100 * x.std() / len(x) ** .5, p=float(st.ttest_1samp(x, 0, alternative="greater").pvalue), halves=[100 * x[:len(x) // 2].mean(), 100 * x[len(x) // 2:].mean()]))
 if __name__ == "__main__": globals()[sys.argv[1]](sys.argv[2])
