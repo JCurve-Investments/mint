@@ -55,6 +55,6 @@ def study_no_btc(e): return {"tests": {t: S.test(pick(e, t), F[t], pick(e, t).y,
 def show(R, ind=0):
     for k, v in R.items():
         if isinstance(v, dict) and any(isinstance(x, dict) for x in v.values()): print(" " * ind + str(k)); show(v, ind + 2)
-        elif isinstance(v, dict): print(" " * ind + str(k), {a: (round(b, 5) if isinstance(b, float) else [round(x, 5) for x in b] if isinstance(b, list) else b) for a, b in v.items()})
+        elif isinstance(v, dict): print(" " * ind + str(k), {a: (round(b, 5) if isinstance(b, float) else [round(x, 5) if isinstance(x, float) else x for x in b] if isinstance(b, list) else b) for a, b in v.items()})
         else: print(" " * ind + str(k), v)
 if __name__ == "__main__": main()

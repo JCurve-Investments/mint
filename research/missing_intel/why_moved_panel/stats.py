@@ -9,7 +9,7 @@ def mat(e, F, ctrl=None):
 def codes(g): return pd.factorize(g, sort=True)[0]
 def weights(e, how): return np.ones(len(e)) if how == "move" else (1 / e.groupby("day").coin.transform("size").values ** (1 if how == "day" else .5))
 def fwl(X, y, w):
-    sw = np.sqrt(w); Z = X[:, 1:] * sw[:, None]; f, yy = X[:, 0] * sw, y * sw; Q, _ = np.linalg.qr(Z[:, Z.std(0) > 0] if False else Z); fr, yr = f - Q @ (Q.T @ f), yy - Q @ (Q.T @ yy); return fr, yr
+    sw = np.sqrt(w); Z = X[:, 1:] * sw[:, None]; f, yy = X[:, 0] * sw, y * sw; Q, _ = np.linalg.qr(Z); fr, yr = f - Q @ (Q.T @ f), yy - Q @ (Q.T @ yy); return fr, yr
 def crse(fr, yr, g):
     """coefficient, cluster-robust SE, effective clusters (Kish on each cluster's share of the label's information)"""
     c = fr @ yr / (fr @ fr); G = g.max() + 1; u = np.bincount(g, fr * (yr - c * fr), G); k = np.bincount(g, fr ** 2, G); return c, np.sqrt((u ** 2).sum() * G / (G - 1)) / (fr @ fr), k.sum() ** 2 / (k ** 2).sum()
