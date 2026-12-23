@@ -57,3 +57,10 @@ ignored); A8h the same at half size; A9 stand aside while prices zigzag: varianc
 - Retrial: features(D) of the HYB-1 engine as built (WS-D and WS-C columns included), both assets in one family: overall two-sided error 2.5% split over all clues and shock interactions of both
   assets; ranks; expanding data from the start of each series; decision rows only; each outcome used only once its execution close is known; quarterly refit; judged 2020-01-01..2025-06-30.
   A clue is a lead if it acts on at least 50% of days from 2023-07-01, the same definition as in the made-up test. Run once.
+## Stage 2 outcome, 23 Dec 2026 (version 1 = try 3; independent review done)
+- Try 3, low funding: V-1 PASS but marginal (flat year 95.2%; 16 fresh seeds 94.6-95.9%; worst shock -19.2%); V-2 FAIL (70.2%); V-3 FAIL for Bitcoin; V-4 median 10/10 PASS, flat year 18% smaller FAIL,
+  costs PASS except full-history "costs x2" (50.3%, just missed; try 2 likewise 51.5%, not stated in amendment 5); V-5 holds, descriptive. Version 1 does NOT pass Stage 2 and does not go to the holdout exam.
+- Review: no look-ahead or accounting error. Much of the edge over "today" is the assumed constant 5% gold funding and no idle interest for today; with equal interest and gold funding 1.8% the typical-year edge is
+  +0.6 to +0.9 points, and real 2020-25 reverses (25.6% vs 24.3%). The 0.85 cap also applies to gold (0.1 points; the text says Bitcoin only). Try 1's 28% flat-year figure is the recent worlds; full history 22%.
+- Not covered by the shock test: Bitcoin up about 33% overnight while the hedge is full (margin), and exchange failure (about 50% of the account).
+- Real clue retrial: 0 of 232 tests. Only 114 had enough data for at least half the judged window; 80% power needs a daily rank correlation of about 0.08 (Bitcoin) or 0.10 (gold). Weak clues are not rejected.
