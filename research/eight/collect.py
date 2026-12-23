@@ -1,4 +1,4 @@
-"""EIGHT-1 forward collector (written and tested, NOT scheduled: starts only when AP agrees). Collection only, nothing is scored.
+"""EIGHT-1 forward collector (running daily since 23 Dec 2026, approved by AP on a decision card). Collection only, nothing is scored.
 usage: collect.py <output folder> | collect.py test   (test: endpoints answer and development dates parse; no value is printed or kept)
 Saves one JSON line per run with the time it was fetched, so later tests know what was visible when. Only things that cannot be downloaded honestly later:
  - exchange_flows: Coin Metrics relabels exchange addresses, so past values change; we keep the last 10 days as seen today
