@@ -6,6 +6,13 @@
    "BV": 9995.52,
    "d": "2026-12-22",
    "hold": 9795.76
+  },
+  {
+   "BC": 9962.44,
+   "BM": 10000.0,
+   "BV": 10378.05,
+   "d": "2026-12-23",
+   "hold": 10458.77
   }
  ],
  "events": [
@@ -30,12 +37,39 @@
    "vol_annual": 0.7037,
    "weight_after": 0.5684460268048558,
    "weight_before": 0.0
+  },
+  {
+   "fills": [
+    {
+     "fee": 29.8608,
+     "leg": "spot",
+     "price": 48007.65,
+     "price_estimated": true,
+     "qty": 0.1555,
+     "slippage": 3.7307
+    },
+    {
+     "fee": 3.7312,
+     "leg": "perp",
+     "price": 47990.32,
+     "qty": -0.1555,
+     "slippage": 2.6722
+    }
+   ],
+   "funding_7d_annual": 0.07319915410267856,
+   "in_trade_after": true,
+   "in_trade_before": false,
+   "late_min": 3,
+   "periods": 168,
+   "pf": "BC",
+   "t": "2026-12-23T00:03:24.417754+00:00",
+   "type": "decision"
   }
  ],
- "generated": "2026-12-22T23:58:06.129043+00:00",
+ "generated": "2026-12-23T00:03:24.417754+00:00",
  "hold": {
   "entry": 45696.11,
-  "equity": 10459.57
+  "equity": 10458.77
  },
  "launched": "2026-12-21T03:28:16.207435+00:00",
  "limits": [
@@ -45,7 +79,7 @@
   "Funding for each period is valued at the mark price of the run that settles it (runs are about 5 minutes apart)."
  ],
  "metrics": {
-  "days": 0,
+  "days": 1,
   "note": "statistics appear after 30 daily observations"
  },
  "paper_only": true,
@@ -364,26 +398,34 @@
    "BV": 10444.08,
    "hold": 10572.14,
    "t": "2026-12-22T23:03:49.639278+00:00"
+  },
+  {
+   "BC": 9962.44,
+   "BM": 10000.0,
+   "BV": 10378.05,
+   "hold": 10458.77,
+   "t": "2026-12-23T00:03:24.417754+00:00"
   }
  ],
  "portfolios": {
   "BC": {
-   "equity": 10000.0,
-   "fees": 0.0,
+   "equity": 9962.44,
+   "fees": 33.59,
    "funding": 0.0,
    "halted": null,
-   "in_trade": false,
+   "in_trade": true,
    "margin_breaches": 0,
-   "perp_qty": 0.0,
+   "margin_ratio": 0.3345,
+   "perp_qty": -0.1555,
    "rebalances": 0,
-   "slippage": 0.0,
-   "spot_qty": 0.0,
-   "trades": 0,
+   "slippage": 6.4,
+   "spot_qty": 0.1555,
+   "trades": 1,
    "wallets": {
-    "futures": 2500.0,
+    "futures": 2496.03,
     "in_transfer": 0,
-    "spot_btc_value": 0.0,
-    "spot_cash": 7500.0
+    "spot_btc_value": 7461.46,
+    "spot_cash": 4.95
    },
    "weight": 0.0
   },
@@ -402,9 +444,9 @@
    "weight": 0.0
   },
   "BV": {
-   "equity": 10378.63,
+   "equity": 10378.05,
    "fees": 2.84,
-   "funding": -2.38,
+   "funding": -2.4,
    "halted": null,
    "in_trade": false,
    "margin_breaches": 0,
