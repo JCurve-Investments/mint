@@ -26,3 +26,5 @@ A yes makes it a candidate that must still be proven on news published after Cla
 Reader B again with cut-offs 0, 6 and 12 hours before the buy (Bitcoin), 24-hour windows limited to the pages fetched.
 ## Amendment 1 (23 Dec 2026, before any label or result)
 Gold gives far more cards than Claude can read carefully in one sitting. Reader A reads every Bitcoin card and the first 400 gold cards of the shuffled list; Reader B covers all. Each reader is judged on the cards it covered.
+## Amendment 2 (23 Dec 2026, before any Bitcoin result)
+From Bitcoin card 66 on, Reader A sees the first 380 characters of each card (the top stories, which are ordered by number of outlets). All 670 Bitcoin cards are still read. 128 Bitcoin moments had fewer than 3 stories and have no card. Null titles in the archive are skipped.

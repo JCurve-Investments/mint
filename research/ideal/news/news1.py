@@ -14,7 +14,7 @@ def heads(a):
         R = set()
         for f in glob.glob(f"{HERE}/data/cd/*.json"):
             for t, x, s in json.load(open(f)):
-                if t and x: R.add((dt.datetime.fromisoformat(t).replace(tzinfo=U).timestamp(), x.strip(), s))
+                if t and isinstance(x, str) and x: R.add((dt.datetime.fromisoformat(t).replace(tzinfo=U).timestamp(), x.strip(), s))
         return sorted(R)
     O = json.load(open(f"{HERE}/data/gold.json")); R = set()
     for d, x in O:
