@@ -1,0 +1,25 @@
+# CLONE-2S: bet-size clones (fixed before any training, 23 Dec 2026)
+AP: "start." Bitcoin and gold only, paper only, no price after 2025-06-30. The locked period is NOT used; AP sees the comparison first.
+One half of the merged plan: final bet = trend signal x news choice (full/half/skip, only if the news test passes) x bet size. This file covers bet size.
+**What failed before and what changes.** CLONE-1 learned entries and exits in remade futures of a few weeks' prices, and its gain vanished on other weeks. Here the trend signal is
+left untouched, clones practise on real history only (Bitcoin 2015-2025H1, gold 2001-07 to 2025-06), and every score comes from a period the clone never saw.
+V2-P2 found a better volatility forecast alone did not raise profit; here clones may also change how strongly size reacts, and how it grows as a trend ages.
+All this history has been looked at by earlier studies, so a pass is a hint that earns a place in the merge, not proof.
+
+## Set-up
+- Signal: today's (Bitcoin 30-day momentum; gold 50/200-day average). Today's size: target / 20-day EWMA volatility, at most 1, halved when 15% below the peak.
+- Same costs for both sides (version 1's: gold bought outright, trade band 0.2, cap 0.85; Bitcoin funding scaled to 3% a year on average). Returns are in excess of T-bills, without the
+  carry book, so holding less is neither rewarded nor punished by itself.
+- Clone settings (10): volatility half-life 5-60 days; weight on 120-day volatility 0-1; weight on high-low range volatility 0-1; how strongly size reacts to volatility, power 0-2; cut on a
+  volatility spike (trigger 1.2-3, share kept 0-1); size on day one of a trend 0.2-1 and days to reach full size 2-40; brake level 4-30% and share kept 0-1. Today's sizing is inside the family.
+- Every clone is levelled to today's volatility on its training periods, so it cannot win by betting more or less.
+## Training
+Eras: Bitcoin 7 of 18 months; gold 8 of 3 years. For each era, a team of 5 clones (independent cross-entropy searches, 96 copies x 30 rounds) trains on the other eras. Score = average over training eras of the
+equal-risk gain, (Sharpe of clone - Sharpe of today) x today's volatility, with losing eras counted twice, minus 1 point x mean squared distance from today's settings (each scaled 0-1). The team's size is the average of its five
+sizes. The hidden eras are joined into one unseen record per asset. Later eras help judge earlier ones, so this tests whether lessons hold across periods; it is not a replay of what MINT would have known.
+## Marks (looked at once; two chances, so 2.5% each)
+- **Profit:** equal-risk gain on the unseen record, average of the two assets, above zero with one-sided p < 0.025 (3-month block bootstrap).
+- **Safety:** at equal volatility, the average worst fall within calendar years is at least 10% smaller (relative), better in at least 97.5% of year-resamples, and the equal-risk gain is not negative.
+- **Steady (needed with either):** gain positive in at least 5 of 7 Bitcoin eras or 5 of 8 gold eras, and neither asset worse than -0.5 points a year.
+Bet size joins the merge if Steady and at least one of Profit or Safety pass. If neither passes, today's sizing stays in the merge.
+Reported without a mark: raw return and worst fall; the smallest gain this test could reliably see; doubled costs; what the clones changed in most eras; SIM-1's economies (years within the 20% limit).
