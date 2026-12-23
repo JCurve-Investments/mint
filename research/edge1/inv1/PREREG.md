@@ -30,3 +30,7 @@ Rank link of the clue with the next-5-day return over volatility (days sampled d
 If few or none reach the exam, that is the answer; pass marks do not move.
 ## Known weakness
 A 4.5-year Bitcoin exam has an error of about .055 on the 5-day link: it sees about .14 and up. A failure says "not visible", not "zero". mvrv and iss contain the price itself, so small-sample bias favours their sign in practice.
+
+## Amendment 1 (23 Dec 2026, after practice, before any exam number)
+Practice: hash (+.088, p .0002), adr (+.046, p .12) and iss (+.030, p .16) go to the exam alone and as the equal-weight combination; oi20 goes (oi on gold +.002, barely above zero, as the rule allows). liqB, mvrv, usdt, gbtc, liqG, oi and cur stop here, with no exam number.
+gbtc came out clearly the wrong way round (-.131, all neighbours alike). Forced buying is rejected. New hypothesis for the sixth and last exam place: gbtcR, the fund premium as a measure of small investors' enthusiasm (closed-end-fund premium as sentiment, Lee, Shleifer and Thaler 1991). Holders could not redeem and lenders had few shares, so the premium shows enthusiasm that the coin price only partly shows; a high premium is followed by lower returns. Formula: minus the gbtc clue. The theory also covers discounts, so the exam is 2019-01-01 to 2024-01-10 (the day before the conversion). The sign was learned on practice only; 2019 and later was not looked at. Same pass marks.

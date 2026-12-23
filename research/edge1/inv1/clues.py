@@ -53,3 +53,4 @@ CLUE = {  # asset, practice from, exam from, exam to, main, neighbours
  "liqG": ("gold", "2004-01-01", "2014-01-01", "2025-06-30", F_(liq, lag=2), {f"{w} weeks": F_(liq, lag=2, wk=w) for w in (4, 8, 26, 52)}),
  "oi": ("gold", "2001-01-01", "2014-01-01", "2025-06-30", G_(), {"open interest": G_(part=0), "traders": G_(part=1), "concentration": G_(part=2), "26 weeks": G_(wk=26)}),
  "cur": ("gold", "2004-01-01", "2014-01-01", "2025-06-30", F_(cur, lag=1), {**{f"{n} days": F_(cur, lag=1, n=n) for n in (5, 10, 63)}, "euro kept": F_(cur, lag=1, euro=False)})}
+CLUE["gbtcR"] = ("btc", "2015-06-01", "2019-01-01", "2024-01-10", lambda ix, e: -gbtc(ix, e), {"1 day": lambda ix, e: -gbtc(ix, e, n=1), "21 days": lambda ix, e: -gbtc(ix, e, n=21), "20-day change": lambda ix, e: -gbtc(ix, e, ch=20)})  # amendment 1
