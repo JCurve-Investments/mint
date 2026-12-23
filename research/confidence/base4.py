@@ -6,8 +6,12 @@ from base3 import *
 HERE = os.path.dirname(os.path.abspath(__file__)); C1 = f"{RAW}/c1"; LAG2 = pd.Timedelta(hours=2)
 def save(n, r): json.dump(r, open(f"{HERE}/out/{n}.json", "w"), indent=1, default=lambda o: round(float(o), 5)); print("##", n, json.dumps(r, default=lambda o: round(float(o), 4)), flush=True)
 def zz(s, n=90, m=45): b = s.shift(1).rolling(n, min_periods=m); return ((s - b.mean()) / b.std()).clip(-3, 3)
+def zt(s, days=90, m=30):
+    """Like zz, but the past is counted in days, not rows."""
+    b = s.shift(1).rolling(f"{days}D", min_periods=m); return ((s - b.mean()) / b.std()).clip(-3, 3)
+COMMON = frozenset("bitcoin crypto cryptocurrency price prices market markets blockchain ethereum token tokens digital after with from this that will says over into more than have what amid here their about your coin coins week today first million billion trading exchange could would news".split())
 def gd(name):
-    r = json.load(open(f"{C1}/g_{name}.json"))["rows"]; s = pd.Series({pd.Timestamp(a): float(b) for a, b in r}); return s[~s.index.duplicated()].asfreq("D")[:"2025-06-14"].interpolate(limit=3)
+    r = json.load(open(f"{C1}/g_{name}.json"))["rows"]; s = pd.Series({pd.Timestamp(a): float(b) for a, b in r}); return s[~s.index.duplicated()].asfreq("D")[:"2025-06-14"].ffill(limit=3)
 def gdelt(asset):
     """Index = UTC day the news belongs to. tone: 3-day mean against its past 90 days; vol: log volume the same way."""
     f = lambda n: zz(np.log1p(gd(n).rolling(3).mean())); return pd.DataFrame(dict(tone=zz(gd(f"{asset}_timelinetone").rolling(3).mean()), news=f(f"{asset}_timelinevol"), cb=f("cb_timelinevol"), war=f("geo_timelinevol"), infl=f("infl_timelinevol")))
@@ -23,7 +27,7 @@ def heads():
     for f in glob.glob(f"{RAW}/news/cd/*.json"):
         r = json.load(open(f)); x = pd.DataFrame(r, columns=["t", "title", "source"]); x["t"] = [pd.to_datetime(v, utc=True) if not str(v).replace(".", "").isdigit() else pd.to_datetime(float(v), unit="s", utc=True) for v in x.t]; x["t"] = pd.to_datetime(x.t, utc=True).dt.tz_localize(None); L.append(x.assign(page=int(os.path.basename(f)[:-5])))
     a = pd.concat(L).dropna(subset=["t", "title"]).drop_duplicates(["t", "title", "source"]).sort_values("t"); g = a.groupby("page").t.agg(["min", "max"]).sort_index(); p = g.index.values; run = np.r_[0, np.cumsum(np.diff(p) > 1)]; C = [(g["min"].values[run == k].min(), g["max"].values[run == k].max()) for k in range(run[-1] + 1)]; return a.reset_index(drop=True), C, len(p)
-W4 = lambda s: frozenset(w for w in re.findall(r"[a-z]{4,}", s.lower()))
+W4 = lambda s: frozenset(w for w in re.findall(r"[a-z]{4,}", s.lower()) if w not in COMMON)
 # ---------------------------------------------------------- tests
 def clean_rank(y, X):
     """Ranks of y with the part explained by ranks of X (and squares) removed."""

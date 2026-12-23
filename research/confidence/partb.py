@@ -20,7 +20,7 @@ def model(X, on, y, v, lead=0, cost=.001, start=2018, strength=.25, C=None):
     """Yearly refits of a heavily shrunk linear model on invested days only; multiplier in steps of 0.25."""
     m = np.ones(len(X)); pred = np.full(len(X), np.nan); yr = X.index.year; ok = (on > 0) & np.isfinite(y.values); cols = X.columns
     for t in range(start, 2026):
-        tr = ok & (X.index < pd.Timestamp(f"{t}-01-01") - (6 + lead) * D); te = yr == t
+        tr = ok & (X.index < pd.Timestamp(f"{t}-01-01") - (6 + 5 * lead + (lead > 0)) * D); te = yr == t
         if tr.sum() < 150: continue
         mu, sd = X[tr].mean(), X[tr].std() + 1e-9; Z = ((X - mu) / sd).clip(-3, 3).fillna(0).values; Y = y.values[tr].clip(-4, 4); n = tr.sum() / 5; A = Z[tr].T @ Z[tr] + 5 * len(cols) * 5 * np.eye(len(cols)); b = np.linalg.solve(A, Z[tr].T @ (Y - Y.mean())); pt = Y.mean() + Z[tr] @ b; p = Y.mean() + Z[te] @ b; pred[te] = p; bad = p * v.values[te] * 5 ** .5 < cost; bad = bad & np.r_[False, bad[:-1]]; m[te] = np.where(bad, 0., np.clip(np.round((1 + (p - pt.mean()) / (pt.std() + 1e-9) * strength) * 4) / 4, .5, 1.5))
     return m, pred

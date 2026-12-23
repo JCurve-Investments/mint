@@ -13,11 +13,12 @@ FEEDS = {  # name: (address, seconds between looks)
     "kitco": ("https://www.kitco.com/news/digest", 15), "google_btc": (G % "bitcoin+when:1h", 30), "google_gold": (G % "gold+price+when:1h", 30), "google_fed": (G % "federal+reserve+OR+inflation+when:1h", 30)}
 BTC = re.compile(r"\b(bitcoin|btc|crypto\w*|stablecoins?|etfs?|binance|coinbase|tether)\b", re.I); GOLD = re.compile(r"\b(gold|bullion|xau|precious metals?|central banks?)\b", re.I); MACRO = re.compile(r"\b(fed|fomc|powell|inflation|cpi|payrolls?|jobs report|rate (?:cut|hike)s?|tariffs?|treasury|sanctions?)\b", re.I)
 RISK = re.compile(r"\b(hack\w*|exploit\w*|halt\w*|bankrupt\w*|default|emergency|war|attack\w*|missile|invasion|crash\w*|plung\w+|sanctions?|ban(?:s|ned)?|outage|liquidat\w+)\b", re.I); TALK = re.compile(r"\b(price analysis|prediction|predicts?|forecast\w*|could|may|might|why|how to|top \d+|here.?s|technical|resistance|support|outlook|opinion)\b", re.I)
+LISTS = re.compile(r"\b(?:gold|silver) (?:rate|price)s? (?:today|this|now)|\b(?:22|24)\s?k?\s?(?:&|carat|k)\b", re.I)     # daily shop-price lists, found in the first live run: no news
 words = lambda s: frozenset(w for w in re.findall(r"[a-z]{4,}", s.lower())); log = open(f"{OUT}/events.jsonl", "a"); seen, recent = set(), deque(maxlen=3000); px = deque(maxlen=400000); stat = dict(ticks=0, tick_delay_ms=[], sort_us=[], polls={}, errors={}, alarms=0, stories=0); pending = []
 def put(**k): log.write(json.dumps(dict(t=round(time.time(), 3), **k)) + "\n"); log.flush()
 def sort(title):
     """asset, risk, talk, repeat: fixed rules only."""
-    a = time.perf_counter(); w = words(title); rep = any(len(w & r) >= .6 * max(1, min(len(w), len(r))) for r in recent if len(w) > 2); r = dict(asset=[n for n, p in (("Bitcoin", BTC), ("Gold", GOLD), ("Macro", MACRO)) if p.search(title)], risk=bool(RISK.search(title)), talk=bool(TALK.search(title)), repeat=rep); recent.append(w); stat["sort_us"].append((time.perf_counter() - a) * 1e6); return r
+    a = time.perf_counter(); w = words(title); rep = any(len(w & r) >= .6 * max(1, min(len(w), len(r))) for r in recent if len(w) > 2); r = dict(asset=[n for n, p in (("Bitcoin", BTC), ("Gold", GOLD), ("Macro", MACRO)) if p.search(title)], risk=bool(RISK.search(title)), talk=bool(TALK.search(title) or LISTS.search(title)), repeat=rep); recent.append(w); stat["sort_us"].append((time.perf_counter() - a) * 1e6); return r
 def price(t):
     """Last price at or before t."""
     for s, p in reversed(px):

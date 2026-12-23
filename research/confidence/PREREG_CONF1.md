@@ -40,3 +40,11 @@ A small paper-only watcher: exchange stream plus all direct feeds read at once, 
 Start from the best system (version 1 + SPLIT-1). Add only parts that pass; then, marked as not validated, the best-looking failed parts, to show what a hopeful version would have done. Costs doubled, 6-hour delay, and each year shown.
 ## Counting
 Tests with a p-value: A1-A8, B2, B4, B5 on Bitcoin and gold, B4 with H, C2 twice, C3, D1a, D1b, D2, D4, D5 = 24. Holm over all 24.
+
+## Amendment 1 (23 Dec 2026, 11:35 UTC, after an independent review of parts A-D, before any headline result was seen)
+- Headline z-scores use a time window (90 days, at least 30 days of data), not the last 90 covered rows, which could span over a year.
+- Two titles tell the same story when they share at least 4 words and 60% of the shorter title's words. Very common words are left out by a fixed list. "Old" = an earlier title of the same story 24 hours to 7 days before.
+- A4 is also reported on the decisions where its value is not zero, with their number.
+- The planted check used raw p < 0.05 and 12 series a level, so it flatters the test's power.
+- D1b is not unseen data as part D says: six of its 11 funds follow markets already used in THREE-1. The final rule is Holm over the full list, which has 23 entries by count, not 24; both are reported.
+- Corrected in the results: fund-dip profit is marked to the day it happened; "dips without the trend condition" is really tested (the first run used a condition that is never true); random up-trend holds are shifted together; GDELT gaps are filled forward only; the gold model leaves 12 days between training and test years.
