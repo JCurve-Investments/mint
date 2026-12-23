@@ -24,3 +24,5 @@ YES = all marks for a reader and asset. NO = the upper 95% bound of the differen
 A yes makes it a candidate that must still be proven on news published after Claude's training ended.
 ## How much late news costs (shown, not a test)
 Reader B again with cut-offs 0, 6 and 12 hours before the buy (Bitcoin), 24-hour windows limited to the pages fetched.
+## Amendment 1 (23 Dec 2026, before any label or result)
+Gold gives far more cards than Claude can read carefully in one sitting. Reader A reads every Bitcoin card and the first 400 gold cards of the shuffled list; Reader B covers all. Each reader is judged on the cards it covered.

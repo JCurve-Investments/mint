@@ -49,16 +49,16 @@ TALK = re.compile(r"\b(price analysis|prediction|predicts?|forecast\w*|could|may
 def rule(S): return sum(n * (bool(GOOD.search(x)) and not BAD.search(x) and not TALK.search(x)) for n, _, x in S[:6]) > sum(n * bool(BAD.search(x)) for n, _, x in S[:6])
 
 def cards():
-    rng = np.random.default_rng(20261223); K = {}
-    for a in ("btc", "gold"):
+    kf = f"{HERE}/data/key.json"; K = json.load(open(kf)) if os.path.exists(kf) else {}
+    for a in sys.argv[2:]:
         h = heads(a); ts = np.array([x[0] for x in h]); o = []
         for g, b in groups(a).items():
             n, S = pick(a, h, ts, b[0]["t0"], 2 * H); o.append((g, len(b), n, S))
         ok = [x for x in o if len(x[3]) >= (2 if a == "gold" else 3)]; print(a, "headlines", len(h), "buy moments", len(o), "with enough headlines", len(ok), "buys covered", sum(x[1] for x in ok))
-        rng.shuffle(ok := np.array(ok, dtype=object)); K[a] = [int(x[0]) for x in ok]
+        ok = [ok[i] for i in np.random.default_rng(20261223).permutation(len(ok))]; K[a] = [int(x[0]) for x in ok]
         with open(f"{HERE}/data/cards_{a}.txt", "w") as f:
             for i, x in enumerate(ok): f.write(f"{i}| " + " / ".join((f"[{n}] " if n > 1 else "") + mask(t) for n, _, t in x[3][:6]) + "\n")
-    json.dump(K, open(f"{HERE}/data/key.json", "w"))
+    json.dump(K, open(kf, "w"))
 
 def wordlist():
     """Reader B's labels, for every delay. No results are read."""
@@ -78,17 +78,17 @@ def score():
         for l in open(f"{HERE}/out/reader_a_{a}.txt"):
             for z in l.split():
                 i, v = re.match(r"(\d+)([RBP]K?)$", z).groups(); A[str(K[a][int(i)])] = v[0] == "R"; kn[str(K[a][int(i)])] = v.endswith("K")
-        assert len(A) == len(K[a]); G = groups(a); L = [(str(g), q[(s["r"], round(s["t0"]))]) for g in K[a] for s in G[g]]; fd = np.array([not s["good"] for _, s in L], float); res = np.array([s["res"] for _, s in L])
-        mo = np.array([dt.datetime.fromtimestamp(s["t0"], U).strftime("%Y%m") for _, s in L]); pe = np.array([PER[a](int(m[:4])) for m in mo]); nk = np.array([not kn[g] for g, _ in L])
+        G = groups(a); L = [(str(g), q[(s["r"], round(s["t0"]))]) for g in K[a] for s in G[g]]; fd = np.array([not s["good"] for _, s in L], float); res = np.array([s["res"] for _, s in L])
+        mo = np.array([dt.datetime.fromtimestamp(s["t0"], U).strftime("%Y%m") for _, s in L]); pe = np.array([PER[a](int(m[:4])) for m in mo]); rd = np.array([g in A for g, _ in L]); nk = rd & np.array([not kn.get(g, False) for g, _ in L]); print(a, "cards read by A", len(A), "of", len(K[a]))
         def one(m, sel=None):
             sel = np.ones(len(m), bool) if sel is None else sel; d, s, t = f.diff(fd[sel], ~m[sel], mo[sel]); return dict(n=int(sel.sum()), real_cause_pct=round(100 * m[sel].mean(), 1), fade_real=round(100 * fd[sel & m].mean(), 1), fade_other=round(100 * fd[sel & ~m].mean(), 1), diff=round(100 * d, 1), lo=round(100 * (d - 1.96 * s), 1), hi=round(100 * (d + 1.96 * s), 1), p=float(st.norm.sf(t)))
         for nm, lab in (("A Claude", A), ("B words", B[f"{a}_2"])):
-            m = np.array([lab[g] for g, _ in L]); r = dict(asset=a, reader=nm) | one(m); top = res >= np.quantile(res, .9)
-            r |= dict(result_kept_pct=round(100 * res[m].sum() / res.sum(), 1), total_result=round(res.sum(), 1), avg_real=round(res[m].mean(), 3), avg_other=round(res[~m].mean(), 3), big_winners_with_real_cause_pct=round(100 * m[top].mean(), 1),
-                      by_period={p: (round(100 * (fd[(pe == p) & ~m].mean() - fd[(pe == p) & m].mean()), 1) if ((pe == p) & m).any() and ((pe == p) & ~m).any() else None, int((pe == p).sum()), int(((pe == p) & m).sum())) for p in np.unique(pe)})
+            m = np.array([lab.get(g, False) for g, _ in L]); al = rd if nm[0] == "A" else np.ones(len(L), bool); r = dict(asset=a, reader=nm) | one(m, al); top = al & (res >= np.quantile(res[al], .9))
+            r |= dict(result_kept_pct=round(100 * res[m & al].sum() / res[al].sum(), 1), total_result=round(res[al].sum(), 1), avg_real=round(res[m & al].mean(), 3), avg_other=round(res[~m & al].mean(), 3), big_winners_with_real_cause_pct=round(100 * m[top].mean(), 1),
+                      by_period={p: (round(100 * (fd[al & (pe == p) & ~m].mean() - fd[al & (pe == p) & m].mean()), 1) if (al & (pe == p) & m).any() and (al & (pe == p) & ~m).any() else None, int((al & (pe == p)).sum()), int((al & (pe == p) & m).sum())) for p in np.unique(pe)})
             if nm[0] == "A": r["without_recognised"] = one(m, nk)
             R["tests"].append(r)
-        own = np.array([s["rule"] + s["tf"] == ("mom301d" if a == "btc" else "sma1d") for _, s in L]); R[f"own_{a}"] = one(np.array([A[g] for g, _ in L]), own) if own.sum() > 20 else int(own.sum())
+        own = rd & np.array([s["rule"] + s["tf"] == ("mom301d" if a == "btc" else "sma1d") for _, s in L]); R[f"own_{a}"] = one(np.array([A.get(g, False) for g, _ in L]), own) if own.sum() > 20 else int(own.sum())
         if a == "btc":
             for lag in (0, 2, 6, 12): R["late"].append(dict(hours_late=lag) | one(np.array([B[f"btc_{lag}"][g] for g, _ in L])))
     m = 0
