@@ -142,7 +142,7 @@ def core(C): return (C > 0).mean(0)
 def unit(d): return np.minimum(.10 / (d["v"] * 260 ** .5), 4.) / len(d["v"]) ** .5
 def run(name, d, p, start, every=4):
     """B (clue weights), f (direction forecast), g (risk forecast)."""
-    p = np.array(p + [0.] * 4, float); rnd = np.random.default_rng(int(abs(d["y"][0, start]) * 1e6) % 2 ** 31).random(d["y"].shape[1]); z = np.zeros_like(d["y"])
+    p = np.array(p + [0.] * 4, float); rnd = np.random.default_rng(int(abs(np.nan_to_num(d["y"][0, start])) * 1e6) % 2 ** 31).random(d["y"].shape[1]); z = np.zeros_like(d["y"])
     if name == "tree": f, B = trees(d["X"], d["C"], d["y"], start, [int(p[0]), p[1], p[2]]); return B, f, z
     if name == "risk": B = learn(d["X"], np.abs(d["C"]), np.clip(d["yv"], -2, 2), start, 4, p - np.array([0, 9, 0, 0, 0.] + [0.] * (len(p) - 5)), every, rnd); return B, z, np.einsum("jw,jiw->iw", B, d["X"])
     B = learn(d["X"], d["C"], d["y"], start, CODE[name], p, every, rnd); return B, np.einsum("jw,jiw->iw", B, d["X"]), z
