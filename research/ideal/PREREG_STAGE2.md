@@ -44,3 +44,9 @@ ignored); A8h the same at half size; A9 stand aside while prices zigzag: varianc
 - Fix C: C2 (ranks) finds D1 99.5% and D3b 85.0% but something acts in 8.0% of runs with nothing planted (mark 5%; "irrelevant" counts every clue in D0) -> fails narrowly. C2b fails (D3b 36%).
   Round 4: C2 with the overall error level set to 2.5% instead of 5%, 400 fresh runs per case (seeds 1100+) for precision. Same marks.
 - Version 1 is now fixed: A5 + B1 + B2 + B3 + B4 + 0.9 cap. Test worlds are opened once, next.
+## Amendment 4 (23 Dec 2026): version 1 try 2, written after try 1's results and before try 2's test worlds
+- Try 1 (A5 + B + cap) on the test worlds, low funding: V-1 passes (closest shock -19.9%); V-2 fails (best three trades 81% of profit, mark 66%); V-3 fails (both assets earned more than T-bills on
+  days out of the market); V-4 fails narrowly on the flat year (loss 28% smaller like for like, mark 33%), its other parts pass; V-5 fails (2015-19 growth 27.8% vs 31.5% a year, worst fall -18.0 vs -17.1).
+- Ablation on design worlds and real history (ablate.py): the 3-day wait (A5) is what hurts real history; the cost fixes help everywhere. Try 2 = today's signal (A0) + B1 + B2 + B3 + B4 + 0.9 cap.
+- Fresh test worlds, opened once: seeds 9101 (recent), 9102 (full), 9103 (shocks). Marks unchanged. Real-history marks V-2, V-3 and V-5 are NOT independent for try 2, because the ablation had
+  already shown its growth and worst fall on both periods; a pass there is descriptive only.
