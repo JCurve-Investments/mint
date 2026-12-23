@@ -37,5 +37,5 @@ Computed in filter1.py for a 10- and a 20-point difference.
 ## Outcome (23 Dec 2026)
 - FILTER-1 FAILS: 0 of 8 (2 tries x 2 filters x 2 assets), all Holm 1.00. Upper 95% bounds on blocked minus allowed fake rate are 3.4 to 8.0 points, so a 10-point filter from these clues is ruled out on the pooled signals.
 - Control: the made-up clues came out stronger than registered (about 16 and 24 points, not 10 and 15); the test saw them in 95-100% of runs. It was not checked at 10 points.
-- Try 2 trees on MINT's own Bitcoin signals: +0.3 points a year, but it blocked 36% of the big winners in the pooled exam and fails M1, M2 and M3. The other filters lowered it.
+- Try 2 trees on MINT's own Bitcoin signals: +0.3 points a year, but it blocked 36% of the big winners in the pooled exam and fails M1 and M2. The other Bitcoin filters lowered it; no gold signal of MINT was blocked. M3 alone is met by three filters (Bitcoin try 2 F1 and F2, gold try 2 F2).
 - Most signals come from 2h-8h charts. MINT's own daily rule has 139 Bitcoin and 14 gold signals, too few to judge alone. The exam years are now spent for this question.
