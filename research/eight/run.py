@@ -105,6 +105,26 @@ def souls_gold():
     d = np.array(d); se = F1.cl_se((d - d.mean()) / len(d), m); o = np.argsort(t); h = len(d) // 2; save("D2", dict(n=len(d), immediate_avg=np.mean(imm), gain=d.mean(), se=se, p=float(norm.sf(d.mean() / se)), smallest_visible=2.49 * se, halves=[d[o[:h]].mean(), d[o[h:]].mean()], skipped=int(sk)))
 
 
+def souls_gold_check():
+    """After D2: is it the entry or only unpaid costs? Before costs, by chart, and on MINT's own gold rule in money."""
+    import filter1 as F1
+    q, t, y, m = sigs("gold", "2000-01-01"); R = []
+    for s in q:
+        T, pr, _, _ = s["S"]["gold"][s["tf"]]; l = np.log(pr); i, j = np.searchsorted(T, s["t0"]), np.searchsorted(T, s["t1"]); u = np.diff(l)[i - 60:i].std() * 30 ** .5; k = i + 1
+        while k < j and not l[k] >= l[i]: k += 1
+        R.append((s["rule"] + s["tf"], np.clip((l[j] - l[i]) / u, -10, 10), 0. if k >= j else np.clip((l[j] - l[k]) / u, -10, 10), .0064 / u, k >= j))
+    R = pd.DataFrame(R, columns=["rule", "now", "wait", "cost", "skip"]); d = (R.wait - R.now).values; se = F1.cl_se((d - d.mean()) / len(d), m); o = dict(before_costs_gain=d.mean(), se=se, avg_cost=R.cost.mean(), net_now=(R.now - R.cost).mean(), net_wait=(R.wait - R.cost * ~R.skip).mean()); o["by_rule_before_costs"] = {k: [len(v), (v.wait - v.now).mean(), (v.now - v.cost).mean(), (v.wait - v.cost * ~v.skip).mean()] for k, v in R.groupby("rule")}
+    g, days, q = gold_long(); on = pd.Series(BASE("A0", "gold", q.values[None])[0] > 0, q.index); e = np.zeros(len(q)); st_ = 0
+    for i in range(len(q)):
+        if not on.iloc[i]: st_ = 0
+        elif st_ == 0: st_, p0 = 1, q.iloc[i]
+        elif st_ == 1 and q.iloc[i] >= p0: st_ = 2
+        e[i] = st_ == 2
+    f = pd.Series(e, q.index).reindex(days).ffill().values; a, b, a2, b2 = (g(x, c)["2002-01-01":] for c in (1, 2) for x in (None, f)); o["mint_own_gold_rule"] = gain_stats(a, b, a.index, (a2, b2)); save("D2_check", o)
+def liq_check():
+    k = liqs(); k = k.groupby((k.index - pd.Timedelta(seconds=1)).normalize() + D).sum(); b = pd.read_csv(f"{RAW}/cm_liquidationSnapshot.csv", index_col=0, parse_dates=True).sum(axis=1); j = pd.concat([k, b], axis=1).dropna(); save("liquidation_sources_agree", dict(days=len(j), rank_correlation=float(j.corr("spearman").iloc[0, 1])))
+
+
 def plan_policy(px, lag, x, per, first, cap_cost=.001, gam=4.):
     """Planner on one price series (one row per decision). Returns the share of full size to hold."""
     l = np.log(px); r = np.r_[0, np.diff(l)]; s = pd.Series(r); v = np.sqrt((s ** 2).ewm(halflife=20, adjust=False).mean()).values; z = np.zeros(len(r)); z[1:] = np.clip(r[1:] / np.maximum(v[:-1], 1e-6), -5, 5); s60 = s.rolling(60).std().values
@@ -132,12 +152,19 @@ def shika():
     p = px6(); f0 = pd.Timestamp("2017-01-01"); K = {}
     def f(h, q): o = plan_policy(q.values, 0, .0209, q.index, f0); K[h] = np.nanmean(o); b = on_signal(q).astype(float); return np.where(np.isnan(o), b, o)
     r, _, _ = money(p, f, "2017-01-01"); r["average_share"] = np.mean(list(K.values())); r["base_share"] = float(np.mean([on_signal(p[p.index.hour == h])[600:].mean() for h in HOURS])); save("S1", r); save("S1_fixed_exits_report", money(p, lambda h, q: exits(q), "2017-01-01")[0])
-    P, days = gold_world(); dec = P["dg"][0]; px = 100 * np.cumprod(1 + P["rg"][0]); q = pd.Series(px[dec], days[dec]); f0 = pd.Timestamp("2005-01-01"); o = plan_policy(q.values, 1, .00756, q.index, f0); full = pd.Series(o, q.index).reindex(days).ffill().values
+    g, days, q = gold_long(); o = plan_policy(q.values, 1, .00756, q.index, pd.Timestamp("2005-01-01")); full = pd.Series(o, q.index).reindex(days).ffill().values
+    a, b, a2, b2 = (g(x, c)["2005-01-01":] for c in (1, 2) for x in (None, full)); r = gain_stats(a, b, a.index, (a2, b2)); r["average_share"] = np.nanmean(full); save("S2", r)
+def gold_long():
+    """Version 1's gold rule on MINT's own futures series from 2000, calendar days."""
+    import filter1 as F1, pit
+    T, c, _, _ = F1.load(f"{RAW}/spot")["gold"]["1d"]; q = pd.Series(c, pd.to_datetime(T, unit="s") - D); q = q[~q.index.duplicated()]; days = pd.date_range(q.index[0], q.index[-1]); x = q.reindex(days); dec = x.notna().values[None]; x = x.ffill().values[None]
+    L = [(r["t"][:10], float(r["close"])) for r in pit.series("y_irx") if r["close"] not in (None, "")]; ir = pd.Series(dict(L)); ir.index = pd.to_datetime(ir.index); ir = np.maximum(ir[~ir.index.duplicated()].sort_index().reindex(days, method="ffill").shift(1).fillna(0).values / 100 - .0025, 0) / 365
     def g(sig, cm):
-        V.signal = (lambda rule, a, x: BASE(rule, a, x) if sig is None or a == "btc" else np.where(np.isnan(sig), BASE(rule, a, x)[0], sig)[None])
-        try: return pd.Series(V.account(P, "A0", cm, Z.LOW, **Z.NEW)["g"][0], days)["2005-01-01":]
+        V.signal = lambda rule, a, y: BASE(rule, a, y) if sig is None else np.where(np.isnan(sig), BASE(rule, a, y)[0], sig)[None]
+        try: n = V.leg("gold", x, dec, np.zeros_like(x), ir[None], "A0", cm, **Z.NEW)[1]
         finally: V.signal = BASE
-    a, b, a2, b2 = g(None, 1), g(full, 1), g(None, 2), g(full, 2); r = gain_stats(a, b, a.index, (a2, b2)); r["average_share"] = np.nanmean(full); r["note"] = f"gold history starts {days[0].date()}"; save("S2", r)
+        return pd.Series(F.realised("gold", n, dec)[0], days)
+    return g, days, q
 
 
 def pokemon():
@@ -157,6 +184,24 @@ def pokemon():
         return np.array(o), sw / (len(X) / 365)
     a, _ = run("frozen"); r = {}
     for k, n in (("types", "K1"), ("trailing", "K1_trailing_report")): y, s = run(k); r = gain_stats(a, y, X.index, (a, run(k, .002)[0])); r["moved_per_year"] = s; save(n, r)
+
+
+def pokemon_early():
+    p = px6(); b = books(p); g, days, gq = gold_long(); X = pd.DataFrame(dict(btc=b, gold=g(None, 1))).dropna()["2015-10-01":"2020-06-30"]; q = p[p.index.hour == 0]; on = pd.Series(on_signal(q), q.index); gs = pd.Series(BASE("A0", "gold", gq.values[None])[0] > 0, gq.index).reindex(days).ffill()
+    def run(cost):
+        w = np.array([.5, .5]); o = []
+        for d in X.index:
+            t = 0.
+            if d.weekday() == 0: n = np.array([1. if on[d] else .5, 1. if gs[d - D] else .5]); n = n / n.sum(); t = np.abs(n - w).sum(); w = n
+            o.append(w @ X.loc[d].values - cost * t)
+        return np.array(o)
+    a = X.values.mean(1); save("K2", gain_stats(a, run(.001), X.index, (a, run(.002))))
+def pokemon_check():
+    """After K1 (written after its result): which part of the rule did it?"""
+    import re as R; src = open(__file__).read(); src = src[src.index("def pokemon():"):src.index("def pokemon_check")]; o = {}
+    for nm, a in (("only trend on/off", ("1.5 if on_ and v <= 1 else .5 if not on_ else 1.", "1. if on_ else .5")), ("only carry by funding", ("1.5 if on_ and v <= 1 else .5 if not on_ else 1.", "1.")), ("no carry change", ("1.5 if f7[d] > tb[y] + .03 else .5 if f7[d] < tb[y] else 1.", "1."))):
+        g = dict(globals()); g["save"] = lambda n, r, nm=nm: o.__setitem__(nm, {k: r[k] for k in ("gain", "se", "p", "years_better", "per_year", "worst_fall")}) if n == "K1" else None; exec(src.replace(*a), g); g["pokemon"]()
+    save("K1_check", o)
 
 
 def subaru(a, name, first):
@@ -203,4 +248,4 @@ def planted(worlds=400, ic=.10):
 
 
 if __name__ == "__main__":
-    {"poker": poker, "byakugan": byakugan, "poker_gold": poker_gold, "forced": forced, "depth": depth, "haki": haki, "souls": souls, "souls_gold": souls_gold, "shika": shika, "pokemon": pokemon, "subaru_btc": lambda: subaru("btc", "U1", "2019-01-01"), "subaru_gold": lambda: subaru("gold", "U2", "2011-01-01"), "planted": planted}[sys.argv[1]]()
+    {"poker": poker, "byakugan": byakugan, "poker_gold": poker_gold, "forced": forced, "depth": depth, "haki": haki, "souls": souls, "souls_gold": souls_gold, "shika": shika, "pokemon": pokemon, "subaru_btc": lambda: subaru("btc", "U1", "2019-01-01"), "subaru_gold": lambda: subaru("gold", "U2", "2011-01-01"), "planted": planted, "souls_gold_check": souls_gold_check, "liq_check": liq_check, "pokemon_check": pokemon_check, "pokemon_early": pokemon_early}[sys.argv[1]]()

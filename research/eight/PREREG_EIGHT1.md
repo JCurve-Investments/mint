@@ -57,3 +57,8 @@ Order-book depth, liquidations, option skew and exchange flows: a collector is w
 - Option forwards come from put-call parity at the near-the-money strikes (same day, else the median of the last 5 days), so that futures premium is not mistaken for skew.
 - All paired p-values, forecasts included, use the 91-day block bootstrap; FILTER-1's month-clustered errors for the pooled signals, with standard errors clustered by month for D2.
 - D1 keeps each book's own size once it enters; the brake is not recomputed for the few hours of waiting.
+## Amendment 2 (23 Dec 2026, after 12 of the 17 results, before the runs it describes)
+- Seen so far: K1 missed narrowly (gain +1.5, p 0.104). Taking its rule apart afterwards, the part "an asset whose trend is off lends capital to the others" gave +1.9 (p 0.03) on the same data. That is a guess found by looking, so it gets one fresh check:
+- **K2** Bitcoin base and gold base, frozen 50/50, 1 Oct 2015 to 30 Jun 2020, a period not used by K1. Weekly, an asset whose trend is off gets x0.5, then rescaled to sum 1; 0.1% per unit moved. Gain at equal risk > 0. The Holm family becomes 18.
+- S2 was first run on an engine history starting in 2014; the registered start is 2005, so it was rerun on MINT's gold series from 2000 (first run -> +0.1, rerun -> -0.3; both fail).
+- D2 and U2 meet the letter of the pass rule. Checks written after the result (`D2_check`, `U2`'s constant forecast) decide whether they are useful; a check can only lower a verdict, never raise it.
