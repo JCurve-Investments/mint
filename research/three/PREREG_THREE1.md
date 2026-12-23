@@ -34,3 +34,9 @@ Judged by: average excess return, Sharpe, 91-day block bootstrap p, Holm over th
 Best system = version 1 + SPLIT-1 (25.6%/yr in-sample). Add each stream alone, then the engine, at 20% of total risk; equal-risk gain, block bootstrap. Any passing speed or winner part is added in the same way. Everything that fails is still shown, as a failed part.
 ## 5. Counting
 Tests with a p-value: S2, S3, W1, W2, W3, W4 (Bitcoin, gold, coins), W5, O1-O8, E1, combined = 19. Holm is applied over all 19 as well as over the eight streams.
+
+## Amendment 1 (23 Dec 2026, after W1, W3, W5, S1-S3 and O1-O8 were seen; before W4, the engine and the combination)
+- **W1's measure was faulty.** With no planted effect it still scored 0.52-0.54, because it compared trades from different years. It is replaced by the AUC inside each year and kind. The first output is kept as w1_first.json and w_planted_first.json. Added: average result of the top third minus the bottom third, resampled by month, because a higher chance of a big win is worth nothing if the average result is the same.
+- **D1 dip check** (for O1, O2, O4, descriptive): is the profit from the dip, or from simply being invested in an up-trend? The rule is compared with holding on *all* up-trend days, per day invested, and with 2,000 random sets of the same number of 5-day holds inside up-trends.
+- **D2 funding check** (for O5): against Bitcoin-only funding with the same costs and T-bill charge; and since January 2022, because AP's mark for steady income is 2 points a year over T-bills in each recent year.
+Tests with a p-value stay at 19.
