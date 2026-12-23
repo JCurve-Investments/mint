@@ -11,10 +11,10 @@ import csv, datetime as dt, hashlib, json, math, os, sys, tempfile
 import numpy as np
 
 GENESIS = "0" * 16
-DECISION = ["decision_utc", "logged_utc", "model", "book", "rules_hash", "newest_input_utc", "inputs_hash", "signal", "step", "price", "implied_vol", "entry_price", "add_1", "add_2", "stop", "target_weight", "held_weight", "action", "reason", "news_published_utc", "news_seen_utc", "quote", "fill_price", "fees", "note", "prev", "hash"]
-DAILY = ["day", "champion", "candidate", "cash", "cost_modelled", "cost_actual", "trades", "forecast_sd", "btc_move", "void", "note", "prev", "hash"]
+DECISION = ["decision_utc", "logged_utc", "model", "book", "rules_hash", "newest_input_utc", "inputs_hash", "signal", "step", "price", "implied_vol", "entry_price", "add_1", "add_2", "stop", "target_weight", "held_weight", "volatility", "book_equity", "book_peak", "cost_modelled", "cost_actual", "action", "reason", "news_published_utc", "news_seen_utc", "quote", "fill_price", "fees", "note", "prev", "hash"]
+DAILY = ["day", "champion", "candidate", "cash", "cost_modelled", "cost_actual", "trades", "forecast_sd", "btc_move", "positions_differ", "carry_and_interest_gap", "void", "note", "prev", "hash"]
 LATE_MIN, MIN_DAYS, MIN_DIFF, MAX_VOID = 60, 60, 20, .05
-DEFAULT = dict(candidate="", champion="", rules_hash="", start="", max_days=365, alpha=.05, candidates=1, champion_share=1.0, stop_fall=.20, review_fall=.15, cost_limit=1.5)
+DEFAULT = dict(candidate="", champion="", rules_hash="", start="", max_days=365, alpha=.05, candidates=1, champion_share=1.0, stop_fall=.20, review_fall=.15, cost_limit=1.5, first_slot="", slots_per_day=1)
 
 
 def digest(row, cols): return hashlib.sha256(json.dumps([str(row.get(c, "")) for c in cols if c != "hash"]).encode()).hexdigest()[:16]
@@ -94,17 +94,17 @@ def confidence(x, alpha, n_star=365):
 def fall(x): e = np.r_[1, np.cumprod(1 + np.asarray(x, float))]; return float((1 - e / np.maximum.accumulate(e)).max())
 
 
-def judge(champion, candidate, cash, c, missing=0):
-    """Status from the clean days so far. missing = days void or absent since the start."""
+def judge(champion, candidate, cash, c, missing=0, differ=None):
+    """Status from the days so far. missing = days void, absent or with a decision missed since the start. differ = days on which the two held different positions."""
     a, b, i = (np.asarray(v, float) for v in (champion, candidate, cash)); n = len(b); x = b - c["champion_share"] * a - (1 - c["champion_share"]) * i; dd = fall(b) if n else 0.; R = dict(days=n, missing=missing, candidate_fall=round(100 * dd, 1))
     if dd >= c["stop_fall"]: return R | dict(status="STOP: loss limit reached")
-    if missing > max(3, MAX_VOID * (n + missing)): return R | dict(status="INVALID: too many missing days")
-    if n < MIN_DAYS or (np.abs(x) > 1e-12).sum() < MIN_DIFF: return R | dict(status="OPEN: too early to judge")
+    if missing > max(3, MAX_VOID * n): return R | dict(status="INVALID: too many missing days")
+    if n < MIN_DAYS or ((np.abs(x) > 1e-12).sum() if differ is None else differ) < MIN_DIFF: return R | dict(status="OPEN: too early to judge")
     lo, hi = confidence(x, c["alpha"] / c["candidates"]); top = np.sort(x)[::-1]
     R |= dict(gain_per_year=round(36500 * float(x.mean()), 1), low=round(36500 * lo, 1), high=round(36500 * hi, 1), gain_without_best_3_days=round(36500 * float(top[3:].mean()), 1), review=dd >= c["review_fall"])
     if lo > 0: s = "PASS" if R["gain_without_best_3_days"] > 0 else "OPEN: gain rests on three days"
     elif hi < 0: s = "STOP: worse than the champion"
-    else: s = "NOT PROVEN: time is up" if n + missing >= c["max_days"] else "OPEN"
+    else: s = "NOT PROVEN: time is up" if n >= c["max_days"] else "OPEN"
     return R | dict(status=s)
 
 
@@ -117,8 +117,15 @@ def ranges(sd, move, p=.90):
 def evaluate(d):
     P = verify(d); c = config(d); D = read(f"{d}/daily.csv")
     if P: return dict(status="INVALID: records don't check out", problems=P)
-    good = [r for r in D if r["void"] not in ("1", "True", "true")]; span = (dt.date.fromisoformat(D[-1]["day"]) - dt.date.fromisoformat(c["start"])).days + 1 if D else 0
-    col = lambda k: [float(r[k]) for r in good]; R = judge(col("champion"), col("candidate"), col("cash"), c, span - len(good)); f = [r for r in good if r["forecast_sd"] and r["btc_move"]]
+    if not D: return dict(status="OPEN: no finished day yet", decisions=len(read(f"{d}/decisions.csv")))
+    start, last = dt.date.fromisoformat(D[0]["day"]), dt.date.fromisoformat(D[-1]["day"]); first = when(c["first_slot"]) if c["first_slot"] else None; seen = {}
+    for r in read(f"{d}/decisions.csv"): t = when(r["decision_utc"]); seen.setdefault(t.date(), set()).add(t)
+    def whole(x):
+        slots = [dt.datetime(x.year, x.month, x.day, tzinfo=dt.timezone.utc) + dt.timedelta(hours=24 * i / c["slots_per_day"]) for i in range(c["slots_per_day"])]; return all(t in seen.get(x, ()) for t in slots if first is None or t >= first)
+    void = {r["day"] for r in D if r["void"] in ("1", "True", "true")}; days = {r["day"] for r in D}; span = [start + dt.timedelta(days=i) for i in range((last - start).days + 1)]; missing = [str(x) for x in span if str(x) not in days or str(x) in void or (first and not whole(x))]
+    # a bad day still counts in the profit and the fall: dropping it could hide a loss
+    good = D; col = lambda k: [float(r[k]) for r in good]; R = judge(col("champion"), col("candidate"), col("cash"), c, len(missing), sum(r["positions_differ"] == "1" for r in D) if any(r["positions_differ"] for r in D) else None); R["missing_days"] = missing; R["total_pct"] = {k: round(100 * float(np.prod(1 + np.array(col(k))) - 1), 2) for k in ("candidate", "champion", "cash")}
+    f = [r for r in good if r["forecast_sd"] and r["btc_move"]]
     if len(f) >= 60: R["ranges"] = ranges([r["forecast_sd"] for r in f], [r["btc_move"] for r in f])
     k = [r for r in good if r["cost_actual"] and float(r["trades"] or 0)]; m = sum(float(r["cost_modelled"]) for r in k)
     if sum(float(r["trades"]) for r in k) >= 30 and m > 0: q = sum(float(r["cost_actual"]) for r in k) / m; R["cost_ratio"] = round(q, 2); R["cost_ok"] = q <= c["cost_limit"]
