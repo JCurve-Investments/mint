@@ -74,3 +74,9 @@ verdict date (first decision + 364 days).
   the quant base (flat); stack p_up hit rate on 5-session moves 21.7% (BTC, n 46) and 28.6% (gold, n 28); (b) SH dry run
   (research/v3/shadow, 1 Jan – 21 Dec 2026): C_gold −0.6%, R_* and ML_btc identical to C (no vetoes, ML always took the
   trade). Outputs were deleted and nothing was tuned on them. Future dry runs use development dates only.
+- **23 Dec 2026, after launch (logging bug fix, approved by AP the same day):** the daily run checked "already logged" by
+  date and model but not asset, so once gold was logged for a date, Bitcoin rows for that date were skipped for good. The
+  check now uses date, asset and model. Nothing else changed: same signals, parameters, sizing, gates, costs, first
+  decision and verdict date. At the time of the fix the journal held 8 gold rows (22 and 23 Dec) and no Bitcoin rows; they
+  are left untouched. The Bitcoin 22 Dec decision is backfilled after the fact and carries `backfilled=1`. The rules hash
+  changes as a result; old and new values are in LAUNCH.md.

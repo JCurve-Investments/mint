@@ -237,7 +237,7 @@ def cmd_run():
     if rh != L["rules_hash"]:
         print(f"RULES CHANGED: hash {rh} != launch {L['rules_hash']}. FWD-HYB halted (prereg section 6)."); sys.exit(2)
     first = dt.date.fromisoformat(L["first_decision"])
-    done = {(r["date"], r["model"]) for r in csv.DictReader(open(LOG))} if os.path.exists(LOG) else set()
+    done = {(r["date"], r["asset"], r["model"]) for r in csv.DictReader(open(LOG))} if os.path.exists(LOG) else set()
     import u3, sim
     new = []
     for asset in ("btc", "gold"):
@@ -264,7 +264,7 @@ def cmd_run():
                 continue
             bf = int(d < today)
             for m, (w, mr, g, p, con, ver) in models.items():
-                if (d.isoformat(), m) in done:
+                if (d.isoformat(), asset, m) in done:
                     continue
                 top = sorted(zip(P["names"], con[i]), key=lambda t: -abs(t[1]))[:5]
                 reason = ("stack override allowed (skill gate open)" if g[i] else "skill gate closed: quant base rule") + \
@@ -279,7 +279,7 @@ def cmd_run():
                                 rule_change=int(bool(ver) and ver.get(i) != prev), backfilled=bf,
                                 run_at=now.isoformat(timespec="seconds"), rules_hash=rh))
             for m, w in (("QNT", qnt), ("BH", np.ones(len(D.days)))):
-                if (d.isoformat(), m) not in done:
+                if (d.isoformat(), asset, m) not in done:
                     new.append(dict(date=d.isoformat(), model=m, asset=asset, position=round(float(w[i]), 6), base=int(base[i] > 0),
                                     p_up="", mu_r="", e_net="", abstain=int(w[i] == 0), gate_open="", reason="benchmark", contrib="",
                                     available_inputs="", params_version="", rule_change=0, backfilled=bf,
