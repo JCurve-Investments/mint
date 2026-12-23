@@ -1049,7 +1049,7 @@ function settings(){
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" ${S.running?"disabled":""} onclick="runNow(true)">Test run</button>
       ${S.test_mode?`<button class="btn small light" onclick="showReal()">Show real data</button>`:`<button class="btn small light" onclick="post('/api/view',{test:true}).then(()=>{UI.lastJson='';load()})">Show test data</button>`}
       <button class="btn small light" onclick="post('/api/reset-test').then(load)">Clear test data</button></div></div>
-    <div class="setting"><div class="txt"><b>Test the Supervisor</b><div>Runs 27 situations it must handle (planted fake websites, sources that disagree, the same event from 2 organisations, old event with a new article, off-topic headlines, first run, a social post alone, predictions from past events, the same story told twice...).</div></div>
+    <div class="setting"><div class="txt"><b>Test the Supervisor</b><div>Runs 28 situations it must handle (planted fake websites, sources that disagree, the same event from 2 organisations, old event with a new article, off-topic headlines, first run, a social post alone, predictions from past events, the same story told twice...).</div></div>
       <button class="btn small" onclick="runTests('supervisor')">Run the tests</button></div>
     <div class="setting"><div class="txt"><b>Test the Telegram bot</b><div>Runs 28 checks with a pretend Telegram server (nothing is really sent): sign-ups, choices, alerts, watches, watch updates, heads-ups, the weekly summary, never twice, never in test runs.</div></div>
       <button class="btn small" onclick="runTests('telegram')">Run the tests</button></div>
