@@ -1,6 +1,6 @@
 # EDGE-1 inv4, cheaper execution: report (23 Dec 2026)
 **Resting orders save about 1 hundredth of a percent (hp) an order on Deribit, about 0.12 points a year for the system. It is all fee: waiting loses 0.8-1.2 hp of the 1.9 hp fee saving. No method beat the frozen test's simple patient order, so no new live test was written. No exam test passed. Cheaper trading rescues no known signal.**
-Paper only. Binance ticks, 168 days, 2023-05-17 to 2024-03-30; 596 decisions with the day's move (H), 602 random (R). 0.1 Bitcoin, Deribit fees 1.5/3.5 hp. Errors by day. Rules and 2 amendments: PREREG.md. Numbers: out/.
+Paper only. Binance ticks, 168 days read (162 usable), 2023-05-17 to 2024-03-30; 596 decisions with the day's move (H), 301 random times, both sides (R). 0.1 Bitcoin, Deribit fees 1.5/3.5 hp. Errors by day. Rules and 2 amendments: PREREG.md. Numbers: out/.
 | Exam half, H (76 days) | Filled resting | Saving (error) | Fee / price part | Worst 5% cost | Points a year | R saving | Exam p (Holm) |
 |---|---|---|---|---|---|---|---|
 | 1 immediate | 0 | 0 (cost 3.55) | - | 6 | 0 | 0 | - |
@@ -15,7 +15,7 @@ Paper only. Binance ticks, 168 days, 2023-05-17 to 2024-03-30; 596 decisions wit
 - By hour (H, patient): 00 +1.3, 06 +0.3, 12 +2.0, 18 +0.9; errors .2-1.0. No case for another hour.
 - **Longer check, trades only, 126 days 2020-25, H: patient -0.08 (.81); 2020, 2021 and 2025 negative.** Follow +0.59 (.20), worst 5% 19 against 57; added after the result, no verdict.
 - Lead only: following halves the bad tail at the same average saving. Difference in average +0.03 (.28).
-- For FWD-ORDERS: with a true saving near 1.2, its pass mark of 1.0 is close to a coin toss.
+- For FWD-ORDERS: with a true saving near 1.2, its pass mark is roughly a coin toss (one decision varies by about 8 hp, so 120 runs carry an error near .7).
 ## Map
 Link needed for Bitcoin direction (own position in the simple book) to break even / +1 / +3 points: at 10 hp a side (today's assumption) .051 / .070 / .103; Deribit immediate 3.5: .043 / .059 / .083; Deribit patient 2.4: .039 / .057 / .080; Kraken patient 2.9: .041 / .058 / .082; free: .034 / .053 / .074. Going from immediate to patient lowers the bar by .002-.007; the simple book's assumed 10 hp is too high by 5-6.5 hp for these venues (accounting, not a gain).
 21 futures, formula: link .014 breaks even at 3.3 hp; .017 at 4.0. Futures costs were not measured here.
