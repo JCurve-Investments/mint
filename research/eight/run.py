@@ -55,11 +55,11 @@ def depth():
     B = wf_ols(d[["h1", "h5", "h22"]].values, d.y.values, 200, 1, 0); N = wf_ols(d[["h1", "h5", "h22", "dep"]].values, d.y.values, 200, 1, 0); k = np.isfinite(B); r = loss_stats(QL(d.y.values[k], B[k]), QL(d.y.values[k], N[k])); r["corr_depth_next_logrv"] = d.dep.corr(np.log(d.y)); save("B4", r)
 
 
-def haki():
+def haki(final=False):
     from sklearn.linear_model import LogisticRegression
     d = daily_btc(); s = skew().reindex(d.index); i1 = iv1d().reindex(d.index); rr = s.rr.ffill(limit=3); atm = s.atm.ffill(limit=3); rv20 = np.sqrt(d.rv.rolling(20).mean() * 365); d["k1"], d["k2"], d["k3"], d["k4"] = rr, rr - rr.shift(5), np.log(atm / rv20), np.log(i1.ffill(limit=3) / atm); K = ["k1", "k2", "k3", "k4"]
     sd = np.sqrt(d.rv.rolling(20).mean()); d["mom"] = (d.l - d.l.shift(30)) / (sd * 30 ** .5); d["r5"] = (d.l - d.l.shift(5)) / (sd * 5 ** .5); d["vr"] = .5 * (d.h5 - np.log(d.rv.rolling(60).mean())); d["on"] = d.l > d.l.shift(30)
-    d["up5"] = (d.l.shift(-5) > d.l).astype(float).where(d.l.shift(-5).notna()); d["rv5"] = d.rv.rolling(5).mean().shift(-5); d["up10"] = (d.l.shift(-10) > d.l).astype(float).where(d.l.shift(-10).notna()); mn = pd.concat([d.l.shift(-j) for j in range(1, 6)], axis=1).min(axis=1, skipna=False); d["crash"] = ((mn - d.l) < -1.5 * sd * 5 ** .5).astype(float).where(mn.notna())
+    d["up5"] = (d.l.shift(-5) > d.l).astype(float).where(d.l.shift(-5).notna()); d["rv5"] = d.rv.rolling(5).mean().shift(-5); d["up10"] = (d.l.shift(-10) > d.l).astype(float).where(d.l.shift(-10).notna()); mn = pd.concat([d.l.shift(-j) for j in range(1, 6)], axis=1).min(axis=1, skipna=False); mx = pd.concat([d.l.shift(-j) for j in range(1, 6)], axis=1).max(axis=1, skipna=False); d["crash"] = ((mn - d.l) < -1.5 * sd * 5 ** .5).astype(float).where(mn.notna())
     d = d["2019-06-01":]; d = d[d[K].notna().all(axis=1)]; print("days with options", len(d), "first", d.index[0])
     def logit(base, y, h, name, mask=None):
         q = d[d[y].notna()] if mask is None else d[d[y].notna() & d[mask]]; Y = q[y].values; T = q.index; L = {}; cal = (T - d.index[0]).days.values; pr = {}
@@ -70,11 +70,38 @@ def haki():
                 if cal[i] - last >= 30: last = cal[i]; tr = cal <= cal[i] - h; mu, sg = M[tr].mean(0), M[tr].std(0) + 1e-9; m = LogisticRegression(C=1.).fit(np.clip((M[tr] - mu) / sg, -4, 4), Y[tr])
                 P[i] = m.predict_proba(np.clip((M[i:i + 1] - mu) / sg, -4, 4))[0, 1]
             pr[nm] = P
+        if final: return pd.Series(pr["new"], T), pd.Series(pr["base"], T), q
         k = np.isfinite(pr["base"]); Yk = Y[k]; ll = lambda P: -(Yk * np.log(P) + (1 - Yk) * np.log(1 - P)); r = loss_stats(ll(pr["base"][k]), ll(pr["new"][k])); auc = lambda P: float(st.mannwhitneyu(P[Yk == 1], P[Yk == 0]).statistic / (Yk.sum() * (1 - Yk).sum())); r |= dict(event_rate=Yk.mean(), auc=[auc(pr["base"][k]), auc(pr["new"][k])]); save(name, r)
+    if final: d["jump"] = ((mx.reindex(d.index) - d.l) > 1.5 * sd.reindex(d.index) * 5 ** .5).astype(float).where(mx.reindex(d.index).notna()); q = d[d.rv5.notna()]; f = lambda k, w=0: pd.Series(wf_ols(q[["h1", "h5", "h22"] + k].values, q.rv5.values, 500, 5, 0), q.index); return d, K, logit, f, q
     logit(["mom", "r5"], "up5", 5, "H1"); logit(["mom", "vr"], "up10", 10, "H3", "on"); logit(["mom", "vr"], "crash", 5, "H4")
     q = d[d.rv5.notna()]; B = wf_ols(q[["h1", "h5", "h22"]].values, q.rv5.values, 500, 5, 0); N = wf_ols(q[["h1", "h5", "h22"] + K].values, q.rv5.values, 500, 5, 0); k = np.isfinite(B); save("H2", loss_stats(QL(q.rv5.values[k], B[k]), QL(q.rv5.values[k], N[k])))
 
 
+def haki_money():
+    d, K, logit, f, q = haki(True); pn, pb, qq = logit(["mom", "vr"], "crash", 5, "x"); jn, jb, _ = logit(["mom", "vr"], "jump", 5, "x"); vf = f(K); p = px6()
+    auc = lambda P, Y: (lambda k: float(st.mannwhitneyu(P[k & (Y == 1)], P[k & (Y == 0)]).statistic / ((k & (Y == 1)).sum() * (k & (Y == 0)).sum())))(P.notna()); Yc, Yj = d.crash.reindex(pn.index), d.jump.reindex(jn.index); k = jb.notna(); ll = lambda P, Y: -(Y * np.log(P) + (1 - Y) * np.log(1 - P))
+    o = dict(fall_auc_base_new=[auc(pb, Yc), auc(pn, Yc)], rise_auc_base_new=[auc(jb, Yj), auc(jn, Yj)], fall_model_ranking_rises=auc(pn, Yj.reindex(pn.index).fillna(0)), rise_logloss=loss_stats(ll(jb[k], Yj[k]), ll(jn[k], Yj[k])))
+    c = kl("spot").c; r2 = np.log(c).diff() ** 2; e6 = np.log(r2.rolling(6).sum()).reindex(q.index); q2 = q.assign(e6=e6); B = pd.Series(wf_ols(q2[["h1", "h5", "h22", "e6"]].values, q.rv5.values, 500, 5, 0), q.index); N = pd.Series(wf_ols(q2[["h1", "h5", "h22", "e6"] + K].values, q.rv5.values, 500, 5, 0), q.index); k = B.notna(); o["size_gain_over_stronger_base"] = loss_stats(QL(q.rv5[k].values, B[k].values), QL(q.rv5[k].values, N[k].values))
+    for a in K: o["size_gain_" + {"k1": "skew", "k2": "skew change", "k3": "implied over realised", "k4": "1-day over 25-day"}[a] + "_alone"] = loss_stats(QL(q.rv5[k].values, f([])[k].values), QL(q.rv5[k].values, f([a])[k].values))["gain"]
+    w = np.exp(-np.log(2) / 20); ew = q.rv.ewm(halflife=20, adjust=False).mean(); o["size_gain_model_over_20day_average"] = loss_stats(QL(q.rv5[k].values, ew[k].values), QL(q.rv5[k].values, vf[k].values)); save("haki_checks", o)
+    start = vf.first_valid_index(); T = .40
+    def size(h, Q):
+        on = on_signal(Q).astype(float); r = pd.Series(np.r_[np.nan, Q.values[1:] / Q.values[:-1] - 1], Q.index); e = np.sqrt((r ** 2).ewm(halflife=20, adjust=False).mean() * 365); n = np.sqrt(vf.reindex(Q.index.normalize()).values * 365); o_ = np.clip(T / e.values, 0, 1); m = np.where(np.isfinite(n), np.clip(T / n, 0, 1) / o_, 1.); return on * np.nan_to_num(m, nan=1.)
+    th = pn.expanding(100).quantile(.8).shift(1); hi = (pn > th).where(pn.notna())
+    def crash(h, Q): return on_signal(Q) * np.where(hi.reindex(Q.index.normalize()).fillna(False).values.astype(bool), .5, 1.)
+    global books; bk = books
+    def money2(fn, change):
+        z = lambda s: s[start:END - D]; old = V.leg
+        def b(sig, cm):
+            if sig is None or change: return z(bk(p, sig, cm))
+            O = {}
+            for h in HOURS:
+                Q = p[p.index.hour == h]; g = np.asarray(sig(h, Q), float); V.signal = lambda rule, a, px, g=g: g[None]; V.leg = lambda *a, **k: old(*a, cost_mult=cm, **k)
+                try: O[h] = day(P1.book(p, h)[0])
+                finally: V.leg, V.signal = old, BASE
+            return z(pd.DataFrame(O).mean(axis=1))
+        a, n = b(None, 1.), b(fn, 1.); return gain_stats(a, n, a.index, (b(None, 2.), b(fn, 2.)))
+    save("C1", money2(size, False)); r = money2(crash, True); r["days_at_half_pct"] = 100 * float(hi.dropna().astype(float).mean()); save("C2", r)
 def souls():
     p = px6(); Q = {}; idx = p.index; pv = p.values
     def wait(steps, cost=1.):
@@ -247,5 +274,16 @@ def planted(worlds=400, ic=.10):
     O["marks"] = [O["found_pct"] >= 80, O["found_when_nothing_planted_pct"] <= 5, O["dead_clue_dropped_within_a_year_pct"] >= 80, O["live_clue_wrongly_dropped_pct_a_year"] <= 10]; save("U3", O)
 
 
+def combined():
+    """Section 4: version 1 + SPLIT-1 (no EIGHT-1 part qualified) against its parts and the existing hybrid. 2020-01 to 2025-06."""
+    sys.path.insert(0, f"{HERE}/../ideal"); s = P1.T0; p = px6(); P, days = gold_world(); S = lambda x: pd.Series(np.asarray(x), days); lo = Z.LOW; O = {}
+    v1 = Z.run(P, "v1_low", lo); td = Z.run(P, "today_low", lo); act = Z.run(P, "today", lo); sp = books(p); one = day(P1.book(p, 0)[0]); carry = S(.75 * P["fb"][0] * lo - .01 / 365); noc = V.account(P, "A0", 1., lo, **(Z.NEW | {"cash": False})); a, z = "2020-01-01", "2025-06-30"
+    g1, g0, gn = S(v1["g"][0]), S(td["g"][0]), S(noc["g"][0]); h = pd.read_csv(f"{HERE}/../ideal/data/hybf_btc.csv", index_col=0, parse_dates=True).net; h = h.shift(1)   # label = decision day; move to the day after, as in the account
+    M = {"Combined system": .5 * sp + .5 * carry + .5 * g1, "Existing hybrid (published costs)": .5 * h + .5 * S(act["g"][0]), "Existing rules, same cheap venue": .5 * S(td["b"][0]) + .5 * g0, "Bitcoin trend only": sp, "Gold trend only": g1, "Bitcoin carry only": carry, "Combined without the four-part split": .5 * one + .5 * carry + .5 * g1, "Combined without carry": .5 * sp + .5 * g1, "Combined without interest on cash": .5 * sp + .5 * carry + .5 * gn, "Combined without gold": .5 * sp + .5 * carry, "Combined without Bitcoin trend": .5 * carry + .5 * g1}
+    X = pd.DataFrame(M)[a:z]; print("missing", X.isna().sum().sum()); X = X.fillna(0); c = X["Combined system"]
+    for k in X: r = gain_stats(X[k], c, X.index); O[k] = dict(per_year=r["per_year"][0], worst_fall=r["worst_fall"][0], sharpe=r["sharpe"][0], volatility=100 * X[k].std() * ann, combined_minus_this_equal_risk=r["gain"], se=r["se"], p=r["p"], years_combined_better=r["years_better"])
+    f = lambda x: x * (.10 / (x.std() * ann)); O["at_10pct_volatility"] = {k: [100 * (np.prod(1 + f(X[k])) ** (365 / len(X)) - 1), P1.dd(f(X[k]).values)] for k in X}; O["by_year"] = {k: {int(y): 100 * (np.prod(1 + v) - 1) for y, v in X[k].groupby(X.index.year)} for k in ("Combined system", "Existing hybrid (published costs)", "Existing rules, same cheap venue")}; save("combined", O)
+
+
 if __name__ == "__main__":
-    {"poker": poker, "byakugan": byakugan, "poker_gold": poker_gold, "forced": forced, "depth": depth, "haki": haki, "souls": souls, "souls_gold": souls_gold, "shika": shika, "pokemon": pokemon, "subaru_btc": lambda: subaru("btc", "U1", "2019-01-01"), "subaru_gold": lambda: subaru("gold", "U2", "2011-01-01"), "planted": planted, "souls_gold_check": souls_gold_check, "liq_check": liq_check, "pokemon_check": pokemon_check, "pokemon_early": pokemon_early}[sys.argv[1]]()
+    {"poker": poker, "byakugan": byakugan, "poker_gold": poker_gold, "forced": forced, "depth": depth, "haki": haki, "souls": souls, "souls_gold": souls_gold, "shika": shika, "pokemon": pokemon, "subaru_btc": lambda: subaru("btc", "U1", "2019-01-01"), "subaru_gold": lambda: subaru("gold", "U2", "2011-01-01"), "planted": planted, "souls_gold_check": souls_gold_check, "liq_check": liq_check, "pokemon_check": pokemon_check, "pokemon_early": pokemon_early, "haki_money": haki_money, "combined": combined}[sys.argv[1]]()
