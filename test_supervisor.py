@@ -1,5 +1,5 @@
 """
-Tests for the Supervisor: 27 situations it must handle correctly.
+Tests for the Supervisor: 28 situations it must handle correctly.
 Every test uses made-up stories and a separate memory folder (data/selftest), so real data is never touched.
 
 Run:  py test_supervisor.py      (or press "Test the Supervisor" in the MINT app)
@@ -267,6 +267,31 @@ e = events()
 check("27. Reuters reports a Bybit hack, CoinDesk says Bybit denies it -> Watch (sources disagree), no alert",
       len(e) >= 1 and not any(x["state"] in ("confirmed", "alerted") for x in e) and any("disagree" in x["state_reason"] for x in e),
       "; ".join(f"{x['state']}: {x['state_reason'][:60]}" for x in e))
+
+# 28. Two events with forecasts turn out to be the same story -> one event left, but the joined one's forecast is kept
+#     (with the reports as they were when it was made) for scoring; a second run does not add it again.
+import json
+fresh_memory()
+old_memory = supervisor.load_memory(True)
+for i, title in enumerate(["Gold Demand Trends: Q3 2026", "Gold demand trends show record Q3 demand"]):
+    found = (T0 - timedelta(hours=20 - i)).isoformat()
+    old_memory["events"].append({
+        "id": f"GOLD-TWIN-{i}", "asset": "Gold", "factor": "G4", "factor_name": "Central banks", "title": title,
+        "state": "alerted", "state_reason": "", "proof": "", "proof_reason": "", "first_seen": found,
+        "earliest_report": (T0 - timedelta(hours=30 - i)).isoformat(), "last_updated": T0.isoformat(),
+        "words": sorted(supervisor.key_words(title)), "amounts": [], "old_clues": [], "history": [],
+        "sources": [{"organisation": "World Gold Council", "kind": "data", "site": "gold.org", "title": title,
+                     "link": f"https://gold.org/{i}", "published": None, "found_at": found, "summary": "", "factor": "G4"}],
+        "prediction": {"direction": "up", "by": "AI", "forecast": {"made": found, "mid": 0.5 + i, "window_hours": 4}},
+        "decision": None, "outcome": {}})
+supervisor.save_memory(old_memory, True)
+quiet_run([], T0)
+quiet_run([], T0 + timedelta(minutes=5))
+kept = json.loads((supervisor.data_folder(True) / supervisor.ARCHIVE_FILE).read_text(encoding="utf-8"))["events"]
+check("28. Same-story events joined -> the removed event's forecast is archived once, unchanged",
+      [e["id"] for e in events()] == ["GOLD-TWIN-0"] and [e["id"] for e in kept] == ["GOLD-TWIN-1"]
+      and kept[0]["prediction"]["forecast"]["mid"] == 1.5
+      and kept[0]["sources"][0]["found_at"] == (T0 - timedelta(hours=19)).isoformat(), str(kept)[:200])
 
 passed = sum(ok for _, ok in results)
 print(f"\nRESULT: {passed} of {len(results)} tests passed.")

@@ -17,7 +17,8 @@ on forecasts made before the checkpoint only. It is then scored, side by side wi
 AFTER the checkpoint (data it has never seen). Policy value per forecast = the standard trade's net % if the model would
 trade it, else 0. The candidate is VALIDATED only if, after at least MIN_VALID forecasts from MIN_VALID_EPISODES
 independent episodes, its value beats the model in use with a 95% episode-bootstrap range above zero, and its own value
-is positive. Otherwise it is REJECTED at that point; a rejected candidate is never re-tested on the same data.
+is positive, or it took no trades at all ("stop trading": worth exactly 0, which beats a model in use that loses money).
+Otherwise it is REJECTED at that point; a rejected candidate is never re-tested on the same data.
 A validated candidate is adopted only if its id is listed under "approved" in paper/unified_model.json (your call),
 unless "auto_adopt" there is set to true.
 """
@@ -300,6 +301,7 @@ def validate(cand, active, rows, seed=13):
         out["status"] = f"validating ({n}/{MIN_VALID} forecasts, {ne}/{MIN_VALID_EPISODES} episodes)"
         return out
     vc, va = policy_value(cand, rows), policy_value(active, rows)
+    trades = sum(decide(cand, vector(from_journal(r)))[0] for r in rows)
     groups = {}
     for i, r in enumerate(rows):
         groups.setdefault(ep[r["id"]], []).append(i)
@@ -310,8 +312,8 @@ def validate(cand, active, rows, seed=13):
     d.sort()
     lo, hi = d[25], d[974]
     out.update({"candidate_value_pct": round(statistics.mean(vc), 4), "active_value_pct": round(statistics.mean(va), 4),
-                "diff_ci95": [round(lo, 4), round(hi, 4)]})
-    out["status"] = "validated" if lo > 0 and statistics.mean(vc) > 0 else "rejected"
+                "diff_ci95": [round(lo, 4), round(hi, 4)], "candidate_trades": trades})
+    out["status"] = "validated" if lo > 0 and (statistics.mean(vc) > 0 or trades == 0) else "rejected"
     return out
 
 
