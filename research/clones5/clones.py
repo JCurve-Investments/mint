@@ -27,6 +27,17 @@ def book(r, on, size, m, cap, cost, carry):
             if abs(w - h) > .2 or on[i, t] != was or (on[i, t] > 0 and abs(m[i, t] - pm) >= .1): o[i, t] -= cost * abs(w - h); h = w; pm = m[i, t]
             was = on[i, t]; W[i, t] = h
     return o, W
+@njit(cache=True)
+def twin(r, on, size, m, cap, cost, carry):
+    """Clue-free twin of book: trades on the same days as the clone with multiplier m, but at the plain size."""
+    n, T = r.shape; o = np.zeros((n, T))
+    for i in range(n):
+        h = 0.; q = 0.; pm = 1.; was = 0.
+        for t in range(T):
+            o[i, t] += q * (r[i, t] - carry); w = min(on[i, t] * size[i, t] * m[i, t], cap); u = min(on[i, t] * size[i, t], cap)
+            if abs(w - h) > .2 or on[i, t] != was or (on[i, t] > 0 and abs(m[i, t] - pm) >= .1): o[i, t] -= cost * abs(u - q); q = u; h = w; pm = m[i, t]
+            was = on[i, t]
+    return o
 def bench(r, m=None, size=None, on=None, target=.4, cost=.001, carry=.03 / 365, cap=.85):
     on = trend(r) if on is None else on; size = np.minimum(target / (vol(r) * A + 1e-9), 1.) if size is None else size; m = np.ones_like(r) if m is None else m; return book(r, on.astype(float), np.nan_to_num(size), m.astype(float), cap, cost, carry)
 def z(x, lam=.98):

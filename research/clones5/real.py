@@ -1,10 +1,10 @@
 """CLONE-5 exam on real markets. usage: real.py news|combined|vol|dips|speed. Prices end 30 June 2025."""
 import sys, os, json, re, numpy as np, pandas as pd
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "..", "confidence")]
+HERE_ = HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "..", "confidence")]
 import clones as K
 from base4 import *
 import partb, partd
-HERE_OUT = os.path.join(HERE, "out"); K5 = f"{RAW}/k5"
+HERE_OUT = os.path.join(HERE_, "out"); K5 = f"{RAW}/k5"
 def out(n, o): json.dump(o, open(f"{HERE_OUT}/real_{n}.json", "w"), indent=1, default=lambda v: round(float(v), 5)); print(n, json.dumps(o, default=lambda v: round(float(v), 3)))
 def y5(s):
     r = json.load(open(f"{K5}/y_{s}.json"))["chart"]["result"][0]; q = r["indicators"]["quote"][0]; ix = pd.to_datetime(r["timestamp"], unit="s", utc=True).tz_convert(r["meta"]["exchangeTimezoneName"]).tz_localize(None).normalize(); a = pd.DataFrame(dict(open=q["open"], close=q["close"], adj=r["indicators"].get("adjclose", [{}])[0].get("adjclose") or q["close"], volume=q["volume"]), ix); a = a[(a.close > 0)].dropna(subset=["close"]); a = a[~a.index.duplicated()]; assert a.index.max() < END; return a
@@ -29,28 +29,42 @@ def judge(M, name, info=None):
     for m, (b, c, R) in M.items():
         k = b.std() / c.std() if c.std() > 0 else 1.; ppy = len(b) / ((b.index[-1] - b.index[0]).days / 365.25); D_[m] = c * k - b; B[m] = b; Cc[m] = c * k; g[m] = [100 * ppy * D_[m].mean(), b.mean() / b.std() * ppy ** .5, c.mean() / c.std() * ppy ** .5]
         for q in R: x = D_[m][R[q].reindex(b.index).fillna(False).astype(bool)]; reg.setdefault(q, []).append((x.sum(), len(x), ppy))
-    d = pd.DataFrame(D_); d = d.reindex(pd.date_range(d.index[0], d.index[-1])); d = d.mean(axis=1).fillna(0); h = len(d) // 2; b = pd.DataFrame(B).mean(axis=1).fillna(0); c = pd.DataFrame(Cc).mean(axis=1).fillna(0); f = lambda x: 100 * float(F.maxdd(x.values[None])[0])
+    d = pd.DataFrame(D_); d = d.reindex(pd.date_range(d.index[0], d.index[-1])); d = (d.mean(axis=1) * d.notna().sum(axis=1) / d.notna().sum(axis=1).rolling(7, min_periods=1).max()).fillna(0); h = len(d) // 2; b = pd.DataFrame(B).mean(axis=1).fillna(0); c = pd.DataFrame(Cc).mean(axis=1).fillna(0); f = lambda x: 100 * float(F.maxdd(x.values[None])[0])
     out(name, dict(start=str(d.index[0])[:10], end=str(d.index[-1])[:10], gain_per_year=36525 * d.mean(), **{k: v for k, v in meanboot(d).items() if k in ("se", "p")}, halves=[36525 * d[:h].mean(), 36525 * d[h:].mean()], worst_fall=[f(b), f(c)], markets_better=f"{sum(v[0] > 0 for v in g.values())}/{len(g)}", by_market={k: [round(float(x), 2) for x in v] for k, v in g.items()}, gain_per_year_by_regime={q: [round(100 * sum(a for a, _, _ in v) / max(sum(n for _, n, _ in v), 1) * np.mean([p for *_, p in v]), 2), int(sum(n for _, n, _ in v))] for q, v in reg.items()}, **(info or {}))); return d
 def setup(c, crypto):
     r = np.nan_to_num(c.pct_change().values)[None]; A_ = 365 if crypto else 252
     if crypto: on = K.trend(r)
     else: on = (c.rolling(50).mean() > c.rolling(200).mean()).values.astype(float)[None]
     size = np.nan_to_num(np.minimum((.4 if crypto else .15) / (K.vol(r) * A_ ** .5 + 1e-9), 1.)); return r, on, size, (.001 if crypto else .0005), .03 / A_
+def twin(r, on, size, m, cost, carry): return K.twin(r, on, np.nan_to_num(size), m.astype(float), .85, cost, carry)[0]
 def run(r, on, size, m, cost, carry): return K.book(r, on, np.nan_to_num(size), m.astype(float), .85, cost, carry)[0][0]
 def news():
-    T = tones(); M, Mo = {}, {}
+    T = tones(); M, Mo, Tw = {}, {}, {}
     for s in COINS:
         a = coin(s); c = a.close; r, on, size, k, ca = setup(c, True); x = T[s].reindex(c.index).ffill(limit=3); ok = x.notna().values; X = np.nan_to_num(x.values)[None, None]; W = slice("2020-11-03", "2023-12-31"); b = pd.Series(run(r, on, size, np.ones_like(r), k, ca), c.index); reg = regimes(c, a.volume, pd.Series(on[0], c.index)); i = np.flatnonzero(ok)[0]
-        for nm, S in (("N9", M), ("N0", Mo)): m = np.ones_like(r); m[:, i:] = K.news(nm, r[:, i:], X[:, :, i:], on[:, i:], size[:, i:]); y = pd.Series(run(r, on, size, m, k, ca), c.index); S[s] = (b[W], y[W], reg[W])
-    judge(Mo, "news_original"); judge(M, "news")
+        for nm, S in (("N0", Mo), ("N9", M)): m = np.ones_like(r); m[:, i:] = K.news(nm, r[:, i:], X[:, :, i:], on[:, i:], size[:, i:]); y = pd.Series(run(r, on, size, m, k, ca), c.index); S[s] = (b[W], y[W], reg[W]); Tw[s] = (pd.Series(twin(r, on, size, m, k, ca), c.index)[W], y[W], reg[W])
+    judge(Mo, "news_original"); judge(M, "news"); judge(Tw, "news_against_twin")
 MK = dict(OIL="CLF", SILVER="SIF", COPPER="HGF", GAS="NGF", PLATINUM="PLF", CORN="ZCF")
 def fut(s): a = y5(s); return a[a.close > 1]
+def news2():
+    """The news exam as first registered: broad news tone, other markets."""
+    M, Tw = {}, {}
+    for s, p in dict(OIL="CLF", SILVER="SIF", COPPER="HGF", NATGAS="NGF", STOCKS="IWM", EURO="EURUSDX").items():
+        if not os.path.exists(f"{K5}/g_{s}.json"): print("no tone yet", s); continue
+        q = json.load(open(f"{K5}/g_{s}.json"))["rows"]; x = pd.Series({pd.Timestamp(a): float(b) for a, b in q}).asfreq("D").ffill(limit=3).rolling(3).mean(); a = y5(p); c = (a.adj if p == "IWM" else a.close); r, on, size, k, ca = setup(c, False); X = np.nan_to_num(x.shift(1).reindex(c.index).values)[None, None]; i = c.index.searchsorted(pd.Timestamp("2017-01-10")); m = np.ones_like(r); m[:, i:] = K.news("N9", r[:, i:], X[:, :, i:], on[:, i:], size[:, i:]); W = slice("2018-01-01", "2025-06-14"); reg = regimes(c, None, pd.Series(on[0], c.index)); y = pd.Series(run(r, on, size, m, k, ca), c.index)
+        M[s] = (pd.Series(run(r, on, size, np.ones_like(r), k, ca), c.index)[W], y[W], reg[W]); Tw[s] = (pd.Series(twin(r, on, size, m, k, ca), c.index)[W], y[W], reg[W])
+    R = {}
+    for s, c, cr in (("BITCOIN", partd.T.btcdays()["2016-01-01":], True), ("GOLD", yh("GLD").adj, False)):
+        q = json.load(open(f"{RAW}/c1/g_{'btc' if cr else 'gold'}_timelinetone.json"))["rows"]; x = pd.Series({pd.Timestamp(a): float(b) for a, b in q}).asfreq("D").ffill(limit=3).rolling(3).mean(); r, on, size, k, ca = setup(c, cr); X = np.nan_to_num(x.shift(1).reindex(c.index).values)[None, None]; i = c.index.searchsorted(pd.Timestamp("2017-01-10")); m = np.ones_like(r); m[:, i:] = K.news("N9", r[:, i:], X[:, :, i:], on[:, i:], size[:, i:]); W = slice("2018-01-01", "2025-06-14"); R[s] = (pd.Series(run(r, on, size, np.ones_like(r), k, ca), c.index)[W], pd.Series(run(r, on, size, m, k, ca), c.index)[W], regimes(c, None, pd.Series(on[0], c.index)))
+    judge(R, "news_reused_btc_gold"); 
+    if not M: return
+    judge(M, "news_other_markets"); judge(Tw, "news_other_markets_against_twin")
 def combined():
-    T = tones(); vix = np.log(yh("VIX").close).diff(5); usd = np.log(yh("DX-Y.NYB").close).diff(20); M, Mo = {}, {}
+    T = tones(); vix = np.log(yh("VIX").close).diff(5); usd = np.log(yh("DX-Y.NYB").close).diff(20); M, Mo, Tw = {}, {}, {}
     for s in list(COINS) + list(MK):
         cr = s in COINS; a = coin(s) if cr else fut(MK[s]); c = a.close; r, on, size, k, ca = setup(c, cr); v = K.vol(r); L = lambda q: q.reindex(c.index, method="ffill", tolerance=7 * D).shift(1 if cr else 0).values; X = [K.past_ret(r, 7)[0] / (v[0] + 1e-9), K.past_ret(r, 90)[0] / (v[0] + 1e-9), np.log(v[0] + 1e-9) - pd.Series(np.log(v[0] + 1e-9)).rolling(60, min_periods=20).mean().values, L(vix), L(usd)] + ([T[s].reindex(c.index).values] if cr else []); X = np.nan_to_num(np.stack(X))[None]; W = slice("2019-08-01" if cr else "2004-01-01", None); b = pd.Series(run(r, on, size, np.ones_like(r), k, ca), c.index); reg = regimes(c, a.volume, pd.Series(on[0], c.index))
-        for nm, S in (("C5", M), ("C0", Mo)): y = pd.Series(run(r, on, size, K.combined(nm, r, X, on, size), k, ca), c.index); W2 = slice(max(c.index[0] + 500 * D, pd.Timestamp(W.start)), None); S[s] = (b[W2], y[W2], reg[W2])
-    judge(Mo, "combined_original"); judge(M, "combined"); judge({k: v for k, v in M.items() if k in COINS}, "combined_coins"); judge({k: v for k, v in M.items() if k in MK}, "combined_commodities")
+        for nm, S in (("C0", Mo), ("C5", M)): mm = K.combined(nm, r, X, on, size); y = pd.Series(run(r, on, size, mm, k, ca), c.index); W2 = slice(max(c.index[0] + 500 * D, pd.Timestamp(W.start)), None); S[s] = (b[W2], y[W2], reg[W2]); Tw[s] = (pd.Series(twin(r, on, size, mm, k, ca), c.index)[W2], y[W2], reg[W2])
+    judge(Mo, "combined_original"); judge(M, "combined"); judge(Tw, "combined_against_twin"); judge({k: v for k, v in M.items() if k in COINS}, "combined_coins"); judge({k: v for k, v in M.items() if k in MK}, "combined_commodities")
 def volatility():
     M, S = {}, {}
     for s, p, i in (("OIL", "CLF", "OVX"), ("NASDAQ", "QQQ", "VXN"), ("GOLD (reused)", "GLD", "GVZ")):
@@ -87,4 +101,4 @@ def speed():
     i = E.i.values + 5; mv = -100 * (l[i + 240] - l[i]) * E.side.values - .1; use = ~E.news.values; got = []; seen = []
     for k in np.flatnonzero(use): s = np.array(seen); got.append(mv[k] if len(s) >= 20 and s.mean() / (s.std() / len(s) ** .5) > 1.64 else np.nan); seen.append(mv[k])
     g = np.array(got); O["S6 (fade only once its record is good), 5 min late"] = dict(trades=int(np.isfinite(g).sum()), **(res(g[np.isfinite(g)]) if np.isfinite(g).sum() > 2 else {})); out("speed", O)
-if __name__ == "__main__": dict(news=news, combined=combined, vol=volatility, dips=dips, speed=speed)[sys.argv[1]]()
+if __name__ == "__main__": dict(news=news, news2=news2, combined=combined, vol=volatility, dips=dips, speed=speed)[sys.argv[1]]()
