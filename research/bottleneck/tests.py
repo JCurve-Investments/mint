@@ -42,7 +42,7 @@ def n6():
 def warn(name, px, on, X, start):
     from sklearn.linear_model import LogisticRegression
     l = np.log(px); r = l.diff(); v = np.sqrt((r ** 2).ewm(halflife=20, min_periods=40).mean()); y = ((l.shift(-10) - l) < -v * 10 ** .5).astype(float).where(l.shift(-10).notna()); base = pd.DataFrame(dict(v=np.log(v), m=(l - l.shift(5)) / (v * 5 ** .5), d=(l - l.rolling(60).max()) / (v * 60 ** .5)))
-    x = X.reindex(px.index, method="ffill", limit=4); c = x.rolling(5).sum(); z = ((c - c.shift(5).rolling(250, min_periods=60).mean()) / c.shift(5).rolling(250, min_periods=60).std()).clip(-4, 4); ok = on.reindex(px.index).fillna(False) & y.notna() & base.notna().all(axis=1); full = pd.concat([base, z.fillna(0)], axis=1); P = {}
+    x = X.ffill(limit=4).reindex(px.index, method="ffill", limit=4); c = x.rolling(5).sum(); z = ((c - c.shift(5).rolling(250, min_periods=60).mean()) / c.shift(5).rolling(250, min_periods=60).std()).clip(-4, 4); ok = on.reindex(px.index).fillna(False) & y.notna() & base.notna().all(axis=1); full = pd.concat([base, z.fillna(0)], axis=1); P = {}
     for n, F_ in (("base", base), ("full", full)):
         p = pd.Series(np.nan, px.index); A, Y, ix = F_.values, y.values, px.index
         for a in pd.date_range(start, END, freq="365D"):
@@ -51,7 +51,7 @@ def warn(name, px, on, X, start):
         P[n] = p
     k = P["full"].notna(); yy = y[k]; ll = lambda p: -(yy * np.log(p) + (1 - yy) * np.log(1 - p)).values; auc = lambda p: float(st.mannwhitneyu(p[yy == 1], p[yy == 0]).statistic / ((yy == 1).sum() * (yy == 0).sum())); s = loss_stats(ll(P["base"][k]), ll(P["full"][k])); s.update(events_pct=100 * yy.mean(), auc=[auc(P["base"][k]), auc(P["full"][k])], first=str(yy.index[0])[:10]); a = z[k].abs() > 2; s["count_of_alarms_auc"] = auc(a.sum(axis=1)); save(name, s)
 def clues(asset): return pd.DataFrame({k: v[~v.index.duplicated(keep="last")] for k, v in G.clue_series()[asset == "gold"].items()})
-def n7():
+def n7():      # N7 and N8 were first run with a fault (clues with weekend gaps were left blank); out/N7_first.json, N8_first.json
     p = yh("GLD").adj; warn("N7", p, p.rolling(35).mean() > p.rolling(138).mean(), clues("gold"), "2010-01-01")
 def n8(): p = btc_day(); warn("N8", p, p > p.shift(30), clues("btc"), "2021-07-01")
 
