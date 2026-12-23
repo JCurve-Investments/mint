@@ -163,3 +163,50 @@ def test_records_downside_and_stop_without_target():
     s = rec(event(direction="down", mid=1.0), price=up)["trade"]
     assert abs(s["stop_no_target_net_pct"] - (-s["stop_pct"] - gates.ROUND_TRIP_COST_PCT)) < 1e-6        # R5 is stopped like the standard trade
     assert s["worst_against_to_end_pct"] <= -1.5                        # about -2% from an entry near 100
+
+
+def _late_report_event():
+    """Forecast made at T0 from one report 20 minutes old. Two hours later MINT finds an older report by another outlet."""
+    ev = event(news=T0 - timedelta(hours=5))
+    ev["sources"] = [{"organisation": "Reuters", "published": (T0 - timedelta(minutes=20)).isoformat(), "found_at": (T0 - timedelta(minutes=5)).isoformat()},
+                     {"organisation": "CNBC", "published": (T0 - timedelta(hours=5)).isoformat(), "found_at": (T0 + timedelta(hours=2)).isoformat()}]
+    ev["first_seen"] = (T0 - timedelta(minutes=5)).isoformat()
+    return ev
+
+
+def test_facts_found_after_the_forecast_are_left_out():
+    from paper import signals
+    ev = _late_report_event()
+    r = rec(ev)
+    assert r["sources"] == 1 == signals.to_signal(ev, T0 + timedelta(days=2))["sources"]        # same count as the live strategies
+    assert r["features"]["news_age_min"] == 20 and r["gates"]["fresh"] is True
+    ev["sources"][0]["found_at"] = (T0 + timedelta(hours=1)).isoformat()                         # nothing known: MINT's own first sight
+    assert rec(ev)["features"]["news_age_min"] == 5 and rec(ev)["sources"] == 1
+
+
+def test_old_records_are_corrected_openly_and_only_once(tmp_path):
+    _setup(tmp_path, [_late_report_event()])
+    _run(tmp_path, T0 + timedelta(days=2))
+    path = tmp_path / "journal" / "opportunities.json"
+    J = json.loads(path.read_text())
+    good = json.loads(json.dumps(J["items"]["BTC-1"]))
+    r = J["items"]["BTC-1"]                                                                       # as the old code wrote it
+    r["sources"], r["features"]["news_age_min"], r["gates"]["fresh"], r["passes_all"] = 2, 300.0, False, False
+    del r["facts"]
+    path.write_text(json.dumps(J))
+    _run(tmp_path, T0 + timedelta(days=3))
+    new = json.loads(path.read_text())["items"]["BTC-1"]
+    first = new.pop("first_recorded")
+    assert first["sources"] == 2 and first["news_age_min"] == 300.0 and first["fresh"] is False
+    assert new == good
+    before = path.read_bytes()
+    _run(tmp_path, T0 + timedelta(days=4))
+    assert path.read_bytes() == before
+
+
+def test_archived_forecasts_are_scored_once(tmp_path):
+    _setup(tmp_path, [event("BTC-1")])
+    (tmp_path / "forecast_archive.json").write_text(json.dumps({"events": [event("BTC-2", direction="down"), event("BTC-1", direction="down")]}))
+    _run(tmp_path, T0 + timedelta(days=2))
+    J = json.loads((tmp_path / "journal" / "opportunities.json").read_text())
+    assert set(J["items"]) == {"BTC-1", "BTC-2"} and J["items"]["BTC-1"]["direction"] == "up"     # the live copy wins

@@ -38,6 +38,7 @@ Run on its own:  py supervisor.py          (uses the newest real Scout results)
                  py supervisor.py --test   (uses the newest TEST Scout results)
 """
 
+import copy
 import json
 import re
 import sys
@@ -329,14 +330,52 @@ def not_news_title(title, social=False):
     return (not social and len(title.split()) < 4) or bool(NOT_NEWS.search(title.strip()))
 
 
+ARCHIVE_FILE = "forecast_archive.json"
+
+
+def archive_entry(ev, now, reason):
+    """The parts of a removed event that the gate journal (paper/gates.py) needs to score its forecast later,
+    or None if no forecast was made. Must be taken BEFORE the event's sources are joined into another event."""
+    p = ev.get("prediction") or {}
+    if not p.get("forecast"):
+        return None
+    return {**{k: ev.get(k) for k in ("id", "asset", "factor", "title", "state", "first_seen", "earliest_report")},
+            "market_triggered": bool(ev.get("market_triggered")),
+            "sources": [{k: s.get(k) for k in ("organisation", "kind", "published", "found_at")} for s in ev["sources"]],
+            "prediction": {"direction": p.get("direction"), "forecast": copy.deepcopy(p["forecast"])},
+            "archived_at": now.isoformat(), "archived_because": reason}
+
+
+def save_archive(entries, test_mode):
+    """Add removed events' forecasts to data/forecast_archive.json. Only the gate journal reads this file, so an
+    archived forecast is still scored but is never alerted, shown as an event or traded again."""
+    if not entries:
+        return
+    path = data_folder(test_mode) / ARCHIVE_FILE
+    kept = json.loads(path.read_text(encoding="utf-8"))["events"] if path.exists() else []
+    known = {e["id"] for e in kept}
+    kept += [e for e in entries if e["id"] not in known]
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"events": kept}, indent=1), encoding="utf-8")
+    tmp.replace(path)
+
+
 def tidy_memory(memory, now, say):
-    """Clean up events saved by older versions of MINT:
+    """Returns the archive entries of the removed events that had a forecast (see save_archive).
+    Clean up events saved by older versions of MINT:
     1. remove 'events' that are really website sections (they were never news), and
     2. join events that are the same story (same factor, same day, shared key words) into the first one,
        so one story is never counted as several predictions."""
-    removed = memory.setdefault("removed", [])
+    removed, archived = memory.setdefault("removed", []), []
+
+    def archive(ev, reason):
+        entry = archive_entry(ev, now, reason)
+        if entry:
+            archived.append(entry)
+
     for ev in list(memory["events"]):
         if not_news_title(ev["title"], social=any(src["kind"] == "social" for src in ev["sources"])):
+            archive(ev, "not a news headline")
             memory["events"].remove(ev)
             removed.append({"id": ev["id"], "title": ev["title"], "removed_at": now.isoformat(),
                             "reason": "not a news headline (a website section, fund page or warning)"})
@@ -354,6 +393,7 @@ def tidy_memory(memory, now, say):
         full = max([social_watcher.tidy_post(src.get("summary") or src["title"]) for src in ev["sources"]] + [clean], key=len)
         m = social_watcher.match_post(full, factors)          # the whole post, not the shortened title
         if ev["state"] in ("watch", "expired") and (m is None or m[0] != ev["asset"]):
+            archive(ev, "re-checked: not about " + ev["asset"])
             memory["events"].remove(ev)
             removed.append({"id": ev["id"], "title": ev["title"], "removed_at": now.isoformat(),
                             "reason": "re-checked with the newer rules: not about " + ev["asset"]})
@@ -369,6 +409,7 @@ def tidy_memory(memory, now, say):
         ev, why = find_matching_event(probe, earlier, now)
         if ev is None:
             continue
+        archive(later, f"the same story as {ev['id']}")
         for src in later["sources"]:
             add_story(ev, {**src, "clean_title": src["title"], "source_site": src.get("site", ""),
                            "words": sorted(key_words(src["title"])), "amounts": sorted(amounts(src["title"])),
@@ -378,6 +419,7 @@ def tidy_memory(memory, now, say):
         removed.append({"id": later["id"], "title": later["title"], "removed_at": now.isoformat(),
                         "reason": f"the same story as {ev['id']} ({why})"})
         say(f"JOINED      [{later['id']}] into [{ev['id']}] - the same story ({why})")
+    return archived
 
 
 def proof_level(ev):
@@ -585,7 +627,7 @@ def run(reports=None, test_mode=False, now=None, learn_first_run=None):
             note(ev, now, "re-checked: first-run learning is switched off")
     learning = learn_first_run and not memory["events"] and not memory.get("learned_at")
     tidy_lines = []
-    tidy_memory(memory, now, tidy_lines.append)
+    save_archive(tidy_memory(memory, now, tidy_lines.append), test_mode)
 
     say(f"MINT SUPERVISOR  {now:%Y-%m-%d %H:%M} UTC{'  (TEST MODE)' if test_mode else ''}")
     stories = collect_stories(reports, sources)

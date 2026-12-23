@@ -2,7 +2,8 @@
 would have made, so we can measure on fresh data whether filtering helps.
 
 It never changes the forecasting engine, the trading engine, the ledger, any portfolio or the frozen trial.
-It reads data/seen_events.json, the ledger and public Kraken prices, and writes two files of its own:
+It reads data/seen_events.json, data/forecast_archive.json (forecasts of events that were later joined or removed, so
+none is lost), the ledger and public Kraken prices, and writes two files of its own:
   <journal dir>/opportunities.json   one record per forecast (the decision journal; append-only in spirit)
   <page folder>/gates.json           the evaluation shown to people
 
@@ -59,6 +60,7 @@ COST_MULTIPLE = 4.0
 CALENDAR_BEFORE_MIN = 30
 MAX_PER_RUN = 8                 # forecasts finalised per cycle, so one cycle never does much network work
 MIN_PASSED, MIN_EPISODES = 60, 30
+FACTS = "at forecast"          # marks records whose facts are only those known when the forecast was made
 GATES = ("fresh", "above_noise", "relevant", "calendar")
 SIGN = {"up": 1, "down": -1}
 NY = ZoneInfo("America/New_York")
@@ -153,13 +155,74 @@ def _forecasts(events):
         yield e, p, f, made
 
 
+def known_at(e, made):
+    """(news time, number of organisations) as MINT knew them when it made the forecast. Reports found later are left
+    out: they raise the source count and can move the first report back, which the live strategies could not have seen."""
+    src = e.get("sources") or []
+    known = [s for s in src if s.get("found_at") and parse_time(s["found_at"]) <= made]
+    first_seen = parse_time(e.get("first_seen")) or made
+    if known:
+        news = min(parse_time(s.get("published")) or parse_time(s["found_at"]) for s in known)
+    elif src and all(s.get("found_at") for s in src):
+        news = first_seen                                             # every report was found after the forecast
+    else:
+        news = parse_time(e.get("earliest_report")) or first_seen     # no reports (market signal) or no found times
+    return news, max(len({s["organisation"] for s in known if s.get("organisation")}), 1)
+
+
+def _all_events(events_path):
+    """Live events plus archived ones (the live copy wins if an id is in both)."""
+    live = json.load(open(events_path, encoding="utf-8")).get("events") or []
+    try:
+        old = json.load(open(Path(events_path).with_name("forecast_archive.json"), encoding="utf-8")).get("events") or []
+    except FileNotFoundError:
+        old = []
+    ids = {e["id"] for e in live}
+    return live + [e for e in old if e["id"] not in ids]
+
+
 # ------------------------------------------------------------------ one forecast
+def _done_before(c1, tn, t0, side):
+    """How far (%) the price had already moved in the forecast direction between the first report and the forecast."""
+    p_news, p0 = _price_before(c1, tn), _price_before(c1, t0)
+    return side * 100 * (p0 / p_news - 1) if p_news and p0 else 0.0
+
+
+def _is_fresh(age_min, done, mag):
+    return age_min <= FRESH_MAX_MIN and done < DONE_MAX_FRACTION * mag
+
+
+def correct_record(r, e, made, venue):
+    """Records written before FACTS = "at forecast" used the event as it stood after the forecast window. Put the
+    source count, news age and move-already-done back to what was known at the forecast; the first values are kept in
+    'first_recorded'. The hypothetical trade and its result do not change. Returns False if prices are missing."""
+    news, orgs = known_at(e, made)
+    t0, ft = made.timestamp(), r["features"]
+    age, done = round((t0 - news.timestamp()) / 60, 1), ft["done_before_pct"]
+    if abs(age - ft["news_age_min"]) > 0.1:
+        tn = min(news.timestamp(), t0)
+        c1 = _candles(venue, r["asset"], "1m", datetime.fromtimestamp(tn - 120, timezone.utc), datetime.fromtimestamp(t0, timezone.utc))
+        if _price_before(c1, t0) is None:
+            return False
+        done = round(_done_before(c1, tn, t0, SIGN[r["direction"]]), 4)
+    else:
+        age = ft["news_age_min"]
+    if (orgs, age, done) != (r["sources"], ft["news_age_min"], ft["done_before_pct"]):
+        r["first_recorded"] = {"sources": r["sources"], "news_age_min": ft["news_age_min"], "done_before_pct": ft["done_before_pct"],
+                               "fresh": r["gates"]["fresh"]}
+        r["sources"], ft["news_age_min"], ft["done_before_pct"] = orgs, age, done
+        r["gates"]["fresh"] = _is_fresh(age, done, r["forecast_pct"])
+        r["passes_all"] = all(r["gates"].values())
+    r["facts"] = FACTS
+    return True
+
+
 def build_record(e, p, f, made, venue, cal, now):
     """The full record for one forecast whose window has ended, or None if prices are not available yet."""
     asset, side = e["asset"], SIGN[p["direction"]]
     t0, win = made.timestamp(), float(f.get("window_hours") or 4)
     t_end = t0 + win * 3600
-    news = parse_time(e.get("earliest_report")) or parse_time(e.get("first_seen")) or made
+    news, orgs = known_at(e, made)
     tn = min(news.timestamp(), t0)
     h1 = _candles(venue, asset, "1h", datetime.fromtimestamp(t0 - 8 * 86400, timezone.utc), datetime.fromtimestamp(t0, timezone.utc))
     h1 = [c for c in h1 if c[0] + 3600 <= t0]                       # closed hourly candles only
@@ -171,12 +234,11 @@ def build_record(e, p, f, made, venue, cal, now):
     sig_win = sig_day * math.sqrt(max(win, 1) / 24)
     trend = 100 * (h1[-1][4] / h1[-25][4] - 1) if len(h1) >= 25 else 0.0
     mag = abs(float(f["mid"]))
-    p_news, p0 = _price_before(c1, tn), _price_before(c1, t0)
-    done = side * 100 * (p0 / p_news - 1) if p_news and p0 else 0.0
+    done = _done_before(c1, tn, t0, side)
     age_min = (t0 - news.timestamp()) / 60
     rel, rel_why = relevance(e.get("title"), e.get("factor"))
     before = [c for c in cal if 0 <= c - t0 <= CALENDAR_BEFORE_MIN * 60]
-    g = {"fresh": age_min <= FRESH_MAX_MIN and done < DONE_MAX_FRACTION * mag,
+    g = {"fresh": _is_fresh(age_min, done, mag),
          "above_noise": mag >= NOISE_MIN * sig_win and mag >= COST_MULTIPLE * ROUND_TRIP_COST_PCT,
          "relevant": rel, "calendar": not before}
     # the standard hypothetical trade
@@ -205,7 +267,7 @@ def build_record(e, p, f, made, venue, cal, now):
     return {
         "id": e["id"], "asset": asset, "direction": p["direction"], "made": iso(made), "window_h": win, "state": e.get("state"),
         "factor": e.get("factor"), "title": (e.get("title") or "")[:160], "probability": prob, "forecast_pct": round(mag, 4),
-        "sources": len({s.get("organisation") for s in e.get("sources") or [] if s.get("organisation")}),
+        "sources": orgs, "facts": FACTS,
         "features": {"news_age_min": round(age_min, 1), "done_before_pct": round(done, 4), "sigma_window_pct": round(sig_win, 4),
                      "sigma_daily_pct": round(sig_day, 4), "trend_24h_pct": round(trend, 4), "forecast_vs_noise": round(mag / sig_win, 3) if sig_win else None,
                      "relevance": rel_why},
@@ -340,8 +402,24 @@ def run(events_path, docs_dir, journal_dir, ledger_dir, venue, calendar_path, no
     except (OSError, ValueError):
         J = {"inception": iso(now), "rules": RULES_HASH, "rules_version": RULES_VERSION, "items": {}, "unavailable": {}}
     J.setdefault("unavailable", {})
-    events = json.load(open(events_path, encoding="utf-8")).get("events") or []
-    cal, done, changed = calendar_times(calendar_path), 0, False
+    events = _all_events(events_path)
+    cal, done, changed, corrected = calendar_times(calendar_path), 0, False, False
+    for e, p, f, made in _forecasts(events):                          # records written before the facts were fixed
+        r = J["items"].get(e["id"])
+        tries = J.setdefault("uncorrected", {})
+        if not r or r.get("facts") == FACTS or parse_time(r["made"]) != made or tries.get(e["id"], 0) >= 3 or done >= MAX_PER_RUN:
+            continue
+        try:
+            ok = correct_record(r, e, made, venue)
+        except Exception:                                             # a network or data error: retried on later cycles
+            ok = False
+        if ok:
+            corrected = True
+            tries.pop(e["id"], None)
+        else:                                                         # give up after 3 failed attempts, keep the old values
+            done, changed = done + 1, True
+            tries[e["id"]] = tries.get(e["id"], 0) + 1
+    changed |= corrected
     for e, p, f, made in sorted(_forecasts(events), key=lambda x: x[3]):
         if e["id"] in J["items"] or done >= MAX_PER_RUN:
             continue
@@ -381,7 +459,7 @@ def run(events_path, docs_dir, journal_dir, ledger_dir, venue, calendar_path, no
         prev = json.load(open(out_path, encoding="utf-8"))
     except (OSError, ValueError):
         prev = {}
-    same_hist = (prev.get("history") or {}).get("all", {}).get("n") == len(hist) and prev.get("rules") == J["rules"]
+    same_hist = not corrected and (prev.get("history") or {}).get("all", {}).get("n") == len(hist) and prev.get("rules") == J["rules"]
     res = {"generated": iso(now), "inception": J["inception"], "rules": J["rules"], "rules_version": J["rules_version"],
            "cost_pct": ROUND_TRIP_COST_PCT, "note": "Read-only study. Every MINT forecast gets the same hypothetical trade; gates only label it. "
            "Nothing here changes a live rule.", "fresh": evaluate(fresh),

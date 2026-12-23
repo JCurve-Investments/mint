@@ -200,3 +200,21 @@ def test_candidate_without_real_signal_is_rejected():
     _, st = L.step({"items": {r["id"]: r for r in train}}, mf, {}, inception, inception + timedelta(days=L.CHECKPOINT_DAYS, hours=2))
     active, st = L.step({"items": {r["id"]: r for r in train + later}}, mf, st, inception, inception + timedelta(days=L.CHECKPOINT_DAYS + 20))
     assert st["candidates"][0]["status"] == "rejected" and active["version"] == "test"   # even with auto_adopt on
+
+
+def test_stop_trading_can_beat_a_losing_model_but_losing_less_cannot():
+    rows = journal_rows(150, T0, 6)
+    for i, r in enumerate(rows):
+        r["trade"]["net_pct"] = -0.5 - 0.001 * (i % 7)                                      # every trade loses
+    trades_all, never = model(intercept=1.0), model(intercept=-0.18)
+    v = L.validate(never, trades_all, rows)
+    assert v["status"] == "validated" and v["candidate_value_pct"] == 0 and v["candidate_trades"] == 0
+    half = model({"alerted": 1.0}, intercept=0.0)
+    for i, r in enumerate(rows):
+        r["state"] = "alerted" if i % 2 else "context"
+    assert 0 < L.validate(half, trades_all, rows)["candidate_trades"] < 150
+    assert L.validate(half, trades_all, rows)["status"] == "rejected"                       # still loses money
+    assert L.validate(never, never, rows)["status"] == "rejected"                           # no better than the model in use
+    for r in rows:
+        r["trade"]["net_pct"] = 0.5
+    assert L.validate(never, trades_all, rows)["status"] == "rejected"                      # stopping would give up profit
