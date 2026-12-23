@@ -28,3 +28,9 @@ All four needed. A pass would be a candidate for version 2, still to be proven o
 Practice economies for the leave-one-out fits: Bitcoin 2014-16, 2017, 2018, 2019, 2020, 2021; gold 2000-07, 2008-09, 2010-11, 2012-15.
 ## How many signals are needed (80% power, two-sided 5%, 72% fakes, blocked third vs allowed two thirds)
 Computed in filter1.py for a 10- and a 20-point difference.
+## Try 1 result and try 2 (written 23 Dec 2026, after try 1, before try 2 ran)
+- Try 1: 0 of 4 filters pass. Blocked minus allowed fake rate in the exam: Bitcoin +0.8 and -1.6 points, gold -1.1 and -3.1. Two clues passed in practice (gold "since last exit", Bitcoin "signals in 120") and did not hold in the exam.
+- Try 2: the same signals, split, filters and marks, with clues from OUTSIDE the price at the buy, each taken as last published: dollar 5- and 60-day change, 10-year yield 5- and 60-day change, real yield 60-day change,
+  S&P 500 5- and 60-day change, VIX vs its last year, geopolitical risk index vs its last year, 7-day Bitcoin funding (Bitcoin, from 2020), futures traders' net position vs its last 3 years (gold), gold's 20-day change (Bitcoin).
+  Trained on the outside clues plus try 1's 13. The exam period is used a second time, so M1 is judged with Holm over all 8 filter tests of both tries.
+- Control, for both tries: a made-up clue that separates fake rates by about 10 or 15 points is added to the real signals (60 runs each, F1 only). It shows whether this test would see a filter that works.
