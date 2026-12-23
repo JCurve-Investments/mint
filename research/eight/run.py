@@ -152,7 +152,7 @@ def liq_check():
     k = liqs(); k = k.groupby((k.index - pd.Timedelta(seconds=1)).normalize() + D).sum(); b = pd.read_csv(f"{RAW}/cm_liquidationSnapshot.csv", index_col=0, parse_dates=True).sum(axis=1); j = pd.concat([k, b], axis=1).dropna(); save("liquidation_sources_agree", dict(days=len(j), rank_correlation=float(j.corr("spearman").iloc[0, 1])))
 
 
-def plan_policy(px, lag, x, per, first, cap_cost=.001, gam=4.):
+def plan_policy(px, lag, x, per, first, cap_cost=.001, gam=4., prior=None, cash=0.):
     """Planner on one price series (one row per decision). Returns the share of full size to hold."""
     l = np.log(px); r = np.r_[0, np.diff(l)]; s = pd.Series(r); v = np.sqrt((s ** 2).ewm(halflife=20, adjust=False).mean()).values; z = np.zeros(len(r)); z[1:] = np.clip(r[1:] / np.maximum(v[:-1], 1e-6), -5, 5); s60 = s.rolling(60).std().values
     mom = np.r_[np.full(30, np.nan), (l[30:] - l[:-30])] / (v * 30 ** .5); b = np.digitize(np.nan_to_num(mom), [-1, -.3, 0, .3, 1]) * 2 + (v > 1.0 * np.nan_to_num(s60, nan=9)).astype(int); A = np.array([0, 1 / 3, 2 / 3, 1.]); out = np.full(len(px), np.nan); yr = per.year; cur = None; a = 0; w0 = 120
@@ -160,8 +160,8 @@ def plan_policy(px, lag, x, per, first, cap_cost=.001, gam=4.):
         if per[i] < first: continue
         if yr[i] != cur:
             cur = yr[i]; k = np.arange(w0, i - 1 - lag); mu0 = z[k + 1 + lag].mean(); mu = np.zeros(12); T = np.zeros((12, 12)); fr = np.bincount(b[k], minlength=12) / len(k)
-            for q in range(12): j = k[b[k] == q]; n = len(j); mu[q] = (z[j + 1 + lag].sum() + 250 * mu0) / (n + 250); T[q] = (np.bincount(b[j + 1], minlength=12) + 5 * fr) / (n + 5)
-            rew = A[None] * x * mu[:, None] - gam / 2 * (A[None] * x) ** 2; W = np.zeros((12, 4))                       # value by state and position held
+            for q in range(12): j = k[b[k] == q]; n = len(j); mu[q] = (z[j + 1 + lag].sum() + 250 * (mu0 if prior is None else prior)) / (n + 250); T[q] = (np.bincount(b[j + 1], minlength=12) + 5 * fr) / (n + 5)
+            rew = A[None] * x * mu[:, None] - gam / 2 * (A[None] * x) ** 2 - cash * A[None]; W = np.zeros((12, 4))                       # value by state and position held
             for _ in range(600): U = rew + .98 * (T @ W); W = (U[:, None, :] - cap_cost * np.abs(A[None, :, None] - A[None, None, :])).max(2)
             U = rew + .98 * (T @ W)
         a = int(np.argmax(U[b[i]] - cap_cost * np.abs(A - A[a]))); out[i] = A[a]

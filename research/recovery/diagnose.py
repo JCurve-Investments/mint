@@ -3,6 +3,7 @@ import sys, os, warnings; warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "eight"))
 import lib, run as R
 from lib import *
+HERE = os.path.dirname(os.path.abspath(__file__))
 def save(n, r): json.dump(r, open(f"{HERE}/out/{n}.json", "w"), indent=1, default=lambda o: round(float(o), 4)); print("##", n, json.dumps(r, default=lambda o: round(float(o), 3)), flush=True)
 R.save = lib.save = save
 
