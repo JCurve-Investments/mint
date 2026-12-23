@@ -52,3 +52,8 @@ AP's request of 23 Dec 2026. Bitcoin and gold, paper only, free data, nothing on
 Built only from PROVEN parts, on top of version 1 + SPLIT-1, and compared with each part alone and with the existing hybrid (HYBF Bitcoin, gold rule) at the same capital and risk. PROMISING parts go into a separate, clearly labelled what-if. No part is added because it looks good in the combination.
 ## 5. Forward collection
 Order-book depth, liquidations, option skew and exchange flows: a collector is written and tested on development dates only; it starts when AP agrees.
+## Amendment 1 (23 Dec 2026, before any outcome was computed)
+- Kraken's liquidation record is one hourly total, without sides. So B1 uses log 24 h liquidations against their 30-day mean (-), and B3 uses the same total instead of the losing side's.
+- Option forwards come from put-call parity at the near-the-money strikes (same day, else the median of the last 5 days), so that futures premium is not mistaken for skew.
+- All paired p-values, forecasts included, use the 91-day block bootstrap; FILTER-1's month-clustered errors for the pooled signals, with standard errors clustered by month for D2.
+- D1 keeps each book's own size once it enters; the brake is not recomputed for the few hours of waiting.
