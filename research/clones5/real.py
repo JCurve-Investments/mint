@@ -76,7 +76,7 @@ def dips():
     out("dips", O)
 def speed():
     d = pd.read_parquet(f"{T3}/btc1m.parquet"); t = d.t.values; ix = np.arange(t[0], t[-1] + 1); l = np.log(pd.Series(d.c.values, t).reindex(ix).ffill()).values; r15 = np.full(len(l), np.nan); r15[15:] = l[15:] - l[:-15]; q = pd.Series(r15[::15] ** 2); sd = np.repeat(np.sqrt(q.rolling(672, min_periods=300).mean().shift(1)).values, 15)[:len(l)]; sd = np.r_[sd, np.full(len(l) - len(sd), np.nan)]; H, C_, _ = heads(); H = H[(H.t < "2024-01-01") & H.title.str.contains(BT)]; hm = np.sort((H.t.values.astype("datetime64[s]").astype(np.int64) // 60)); strong = H[H.title.str.contains(GOOD) | H.title.str.contains(BAD)]; hs = np.sort((strong.t.values.astype("datetime64[s]").astype(np.int64) // 60)); a0 = int(pd.Timestamp("2019-11-03").value // 60e9); a1 = int(pd.Timestamp("2023-12-31").value // 60e9); Ev = []; last = -10 ** 9
-    cs = [(int(a.value // 60e9), int(b.value // 60e9)) for a, b in C_]
+    cs = [(int(pd.Timestamp(a).value // 60e9), int(pd.Timestamp(b).value // 60e9)) for a, b in C_]
     for i in np.flatnonzero((np.abs(r15) > np.maximum(5 * sd, .003))):
         if ix[i] - last < 240 or not a0 <= ix[i] < a1 - 300 or not any(a + 60 <= ix[i] <= b for a, b in cs): continue
         last = ix[i]; u = lambda h: np.searchsorted(h, ix[i] + 5, "right") - np.searchsorted(h, ix[i] - 30); Ev.append((i, np.sign(r15[i]), u(hm), u(hs), np.searchsorted(hm, ix[i] - 30) - np.searchsorted(hm, ix[i] - 1470)))
