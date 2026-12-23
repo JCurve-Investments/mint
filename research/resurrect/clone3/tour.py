@@ -37,7 +37,7 @@ def play(gens, seed, N, todo, P):
 if __name__ == "__main__":
     st, dr = sys.argv[1], int(sys.argv[2]); P = params(); t0 = time.time()
     if st == "dev":
-        todo = {f"{nm}:{json.dumps(p)}": (nm, p, (10.,) if nm in ("risk", "naive", "random") else K.KS) for nm in K.GRID for p in K.GRID[nm]}; R = play(PAIR[dr][0], SEEDS[st, dr], 300, todo, P); tab = {}; best = {}
+        todo = {f"{nm}:{json.dumps(p)}": (nm, p, (10.,) if nm in ("risk", "random") else K.KS) for nm in K.GRID for p in K.GRID[nm]}; R = play(PAIR[dr][0], SEEDS[st, dr], 300, todo, P); tab = {}; best = {}
         for (lb, k), v in R.items():
             m = merge([x for c in CL for x in v[c]]); tab[f"{lb}|{k}"] = m; nm = lb.split(":")[0]; ok = m["false_use"] <= .05; key = (ok, m["gain"] if ok else -m["false_use"])
             if nm not in best or key > best[nm][0]: best[nm] = (key, lb, k, m)

@@ -18,3 +18,5 @@ Used history: exploratory whatever the result. Clues (public before use): last w
 Power is computed from the bootstrap error and shown for +0.5 to +10 points.
 ## Eras (description only, best system, common.best)
 Fixed now. Bull: 200-day average of Bitcoin rising over 60 days and price above it; bear: falling and below; sideways: rest. Crash and recovery: Bitcoin 30% or more below its 365-day high until it has regained half. Tightening: Dec 2015-Jul 2019, Mar 2022-Aug 2024. Easing: Aug 2019-Feb 2022, Sep 2024 on. (Before Dec 2015: zero rates.) High inflation: Apr 2021-May 2023 (12-month CPI above 4%). Together or apart: 90-day correlation of daily Bitcoin and gold returns above +.15 or below -.05. Market states use the day before.
+## Amendment 1 (after development 1, before any exam)
+The naive control had one bet size (K 10) while clones had three; it now gets the same three, so the control is as strong as its rule allows.
