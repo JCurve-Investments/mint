@@ -22,6 +22,7 @@ def joined(which):
         o = np.full(len(P), np.nan)
         for g in P.kind.unique(): j = (P.kind == g).values; o[j] = P[y].values[j] - X[j] @ B[g, y]
         P[y[:-1] + "a"] = o
+        if which == "target": P[y[:-1] + "a"] -= P.groupby("m")[y[:-1] + "a"].transform("mean")          # Bitcoin and gold have no group: their own average is removed, for scoring only
     P["cost"] = P.kind.map(COST); return P
 def attach(P, E, stage):
     e = E[(E.keep1 == 1)] if stage == 1 else E[(E.keep2 == 1) & (E.t2 >= 0)]; e = e.assign(i=(e.t1 if stage == 1 else e.t2).astype(int)); return e.merge(P, on=["m", "seg", "i"], how="inner").query("liquid")
@@ -59,6 +60,7 @@ def table(which):
     print(O["all 16 together"], O["rise share, all days"])
 def practice(): table("practice")
 def exam(): table("exam")
+def target(): table("target")
 def _sh(a):
     seed, h, l, c = a; g = np.random.default_rng(seed); i = g.permutation(len(c) - 1) + 1; r = np.diff(c)[i - 1]; cc = np.r_[c[0], c[0] + np.cumsum(r)]; up, dn = np.r_[0, (h - c)[i]], np.r_[0, (c - l)[i]]; f = lambda D_: np.bincount(D_[(D_[:, -1] == 1) & (D_[:, 4] == 1), 0].astype(int), minlength=16); return f(detect(h, l, c)), f(detect(cc + up, cc - dn, cc))
 def chance():

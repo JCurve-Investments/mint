@@ -5,7 +5,7 @@ from base3 import *
 import base3
 sys.path.insert(0, "."); import study as S, clones as K
 from context import events
-Rr = S.R; X = best()["2016-01-01":END - D]; PX = pd.read_parquet(f"{Rr}/panel.parquet"); a, Xa = events("practice"); b, Xb = events("target"); sc, _ = K.train("combined", a, Xa); cut = np.quantile(sc(a, Xa), 2 / 3); b["s"] = sc(b, Xb); tb = tbill()
+Rr = S.R; X = best()["2016-01-01":END - D]; print("days without a value, set to 0:", X.isna().sum().to_dict(), [str(d)[:10] for d in X.index[X.best.isna()][:4]]); X[["btc", "carry", "gold"]] = X[["btc", "carry", "gold"]].fillna(0); X["best"] = .5 * X.btc + .5 * X.carry + .5 * X.gold; PX = pd.read_parquet(f"{Rr}/panel.parquet"); a, Xa = events("practice"); b, Xb = events("target"); sc, _ = K.train("combined", a, Xa); cut = np.quantile(sc(a, Xa), 2 / 3); b["s"] = sc(b, Xb); tb = tbill()
 def add(kind, H, like):
     p = PX[PX.m == ("BTCUSDT" if kind == "btc" else "GLD")].set_index("date").sort_index(); e = b[(b.kind == kind) & (b.s >= cut if like else True)]; w = pd.Series(0., p.index); idx = {d: i for i, d in enumerate(p.index)}
     for d, s in zip(e.date, e.dir): i = idx[d]; w.iloc[i:i + H] += s
