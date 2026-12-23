@@ -76,9 +76,9 @@ Inferred, not proven:
    contains real news that the archive did not show in time.
 
 ## What was not tested
-- **Regulatory and repeated news (Bitcoin).** In a 68-source headline archive, only 24 of 263 moves had the same story in two outlets by the end of the hour, most of them
+- **Regulatory and repeated news (Bitcoin).** In a 77-source headline archive, only 24 of 263 moves had the same story in two outlets by the end of the hour, most of them
   unrelated to the move. 10 were regulatory and 14 repeated, and the archive grows about tenfold from 2020 to 2024. The 10 regulatory moves
-  averaged +0.48, but nine dates sit in the 2023-25 ETF bull market and three (July and November 2024, January 2025) drive it. Not usable as evidence.
+  averaged +0.48, but all ten dates sit between December 2023 and January 2025, the ETF bull market, and three (July and November 2024, January 2025) drive it. Not usable as evidence.
   170 moves had incomplete page coverage; even full coverage would give roughly 40-60 stories.
 - **Gold forced flow and gold news:** no free daily open interest, liquidations or headlines.
 - **Equity and yield co-movement for Bitcoin within the hour:** no free intraday history back to 2020.
