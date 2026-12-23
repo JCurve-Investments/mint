@@ -24,3 +24,7 @@ Events: 5-day falls (1.5 usual sizes), 30-day breakouts, volatility jumps; annou
 Clones only for skills passing the rule above, with their own targets, new seeds 95xxxx for final worlds. Unified comparison only for parts that pass.
 ## Judging
 Holm over all exam p-values. Independent review before the report.
+## Amendment 1 (after the first run of part 1, before the corrected run)
+- Fault: the split into causes put one brake on all forces although their units differ, so shares, dollar, yields and (for coins) the market got almost no weight. Forces are now put on one scale. First results are kept here: C1 "by cause" minus unsplit p .72, C2 p .38, C3 p .057, C4 all lose after costs (C4 does not use the split).
+- Follow-up C5: 25 big Bitcoin days with a burst of headlines kept going (+4.5% in 5 days). The same rule on eight other coins with headlines naming the coin, 2020-2023, after 0.12% cost, one-sided.
+- Clones (part 5): the perfect-information study leaves one capability whose value already shows at today's quality: selling one-day Bitcoin options when they are dear. It earned more than it lost before realistic costs, so the clone target is: still positive after the full live bid-ask gap and fees, with bought protection. Practice: Bitcoin June 2020 to 2022. Exam P1: Ethereum June 2020 to June 2025 (never looked at); P2: Bitcoin 2023 to June 2025 (its naked yearly averages were seen above).

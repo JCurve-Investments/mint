@@ -4,7 +4,7 @@ usage: orders.py snap [minutes]   take live order-book snapshots, one a minute (
 Rules: PREREG_ORDERS.md."""
 import csv, datetime as dt, json, os, sys, time, urllib.parse, urllib.request
 H = os.path.dirname(os.path.abspath(__file__)); SN, RE = f"{H}/log/snapshots.csv", f"{H}/log/results.csv"; WAIT = 30; SIZE = .02
-FEES = {"deribit": (0.0, .0005), "kraken": (.0002, .0005)}                      # resting, immediate: published entry-level fees, checked 23 Dec 2026
+FEES = {"deribit": (.00015, .00035), "kraken": (.0002, .0005)}                      # resting, immediate: published entry-level fees as of 23 Dec 2026
 def get(u):
     for k in range(4):
         try: return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read())
