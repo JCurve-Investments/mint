@@ -40,3 +40,9 @@ Tests with a p-value: S2, S3, W1, W2, W3, W4 (Bitcoin, gold, coins), W5, O1-O8, 
 - **D1 dip check** (for O1, O2, O4, descriptive): is the profit from the dip, or from simply being invested in an up-trend? The rule is compared with holding on *all* up-trend days, per day invested, and with 2,000 random sets of the same number of 5-day holds inside up-trends.
 - **D2 funding check** (for O5): against Bitcoin-only funding with the same costs and T-bill charge; and since January 2022, because AP's mark for steady income is 2 points a year over T-bills in each recent year.
 Tests with a p-value stay at 19.
+
+## Amendment 2 (23 Dec 2026, after all of the above; written before the two tests below ran)
+Replacing the best system's Bitcoin funding book by O5 looked good (+4.5 points a year, raw p 0.017), but that comparison is not like for like: the best system cuts funding by a safety factor and never moves to T-bills, while O5 has no safety factor and waits in T-bills. Two tests separate the causes. Both use the same safety factor and costs, June 2020 to June 2025.
+- **C1 park in T-bills:** Bitcoin-only funding, held only while 0.75 x the last 7 days' funding (after the safety factor) beats T-bills, checked weekly; otherwise T-bills. Against always holding it, inside the best system at real size. Neighbours: needs to beat T-bills by 2 points; last 14 days.
+- **C2 many coins:** O5 with the same safety factor, against C1, inside the best system. Neighbours as in O5.
+Counted: 21 tests with a p-value.
