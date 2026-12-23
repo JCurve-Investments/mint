@@ -36,9 +36,11 @@ def extra():
         for k, z in (("own volatility rising", C[..., 3] > np.median(C[..., 3])), ("own volatility falling", C[..., 3] <= np.median(C[..., 3])), ("strong trend", tr > np.median(tr)), ("weak trend", tr <= np.median(tr)), ("market fear high", vix > 0), ("market fear low", vix <= 0)): q[k] = e(link(d, np.where(z, s, np.nan), w, new))
         y = d.y[np.ix_(w, new)]; k = np.isfinite(y); z = s / np.sqrt((s[k] ** 2).mean()); hi, lo = np.nanpercentile(y, [90, 10]); q["size of position on"] = dict(all=z[k].mean(), largest_rises=z[k & (y >= hi)].mean(), largest_falls=z[k & (y <= lo)].mean()); x = np.sign(z); q["share right"] = float((x[k] == np.sign(y[k])).mean()); q["share right, always long"] = float((y[k] > 0).mean())
     # independent bets
-    def neff(s, w, m): p = np.where(np.isfinite(d.y[np.ix_(w, m)]), s * d.y[np.ix_(w, m)], np.nan); c = pd.DataFrame(p).corr(min_periods=100).fillna(0).values; np.fill_diagonal(c, 1); N = len(m); return dict(markets=N, mean_corr=(c.sum() - N) / N / (N - 1), bets=N * N / c.sum(), spread=N * N / (c ** 2).sum())
+    def neff(s, w, m): p = np.where(np.isfinite(d.y[np.ix_(w, m)]), s * d.y[np.ix_(w, m)], np.nan); c = pd.DataFrame(p).corr(min_periods=100).fillna(0).values.copy(); np.fill_diagonal(c, 1); N = len(m); return dict(markets=N, mean_corr=(c.sum() - N) / N / (N - 1), bets=N * N / c.sum(), spread=N * N / (c ** 2).sum())
     fd = frozen(F["direction"], d); fo = frozen(F["other"], d); B = R["independent bets 2013-25"] = {}
     for nm, m in (("pool", pool), ("new", new), ("both", np.r_[pool, new])): B[nm] = {F["direction"]: neff(fd(w, m), w, m), F["other"]: neff(fo(w, m), w, m), "long": neff(np.ones((len(w), len(m))), w, m), **{c: neff(d.X[np.ix_(w, m)][..., k], w, m) for k, c in enumerate(CLUES) if c in ("oi_own", "oi_class", "link", "macro")}}
+    # after the exam, diagnosis: never-used markets 2005-12 when the years are unseen too (refit forward by year on the pool)
+    w5 = np.flatnonzero((d.yr >= 2005) & (d.yr <= 2012)); R['new markets 2005-12, years seen / unseen'] = {n: [e(link(d, frozen(n, d)(w5, new), w5, new)), e(link(d, adaptive_run(n, d, d.yr, 2005, pool, new)[w5], w5, new))] for n in NAMES if n[0] != 'A'}
     # learning curve
     g = np.random.default_rng(960004); L = R["learning curve"] = {}; w0 = np.flatnonzero((d.yr >= 2005) & (d.yr <= 2012))
     for n in ("D1", F["direction"], "W1"):
