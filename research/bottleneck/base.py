@@ -28,7 +28,7 @@ def miners():
     for s in ("MARA", "RIOT", "MSTR", "COIN"):
         a = yh(s); r = np.log(a.adj).diff(); u = (a.index + pd.Timedelta(hours=16)).tz_localize("America/New_York").tz_convert("UTC").tz_localize(None); b = pd.Series(c.reindex(u).values, a.index).diff(); r = r.where(r.index >= ("2020-09-01" if s == "MSTR" else "2017-12-01")); e = beta_resid(r, b); O[s] = e / e.rolling(250, min_periods=60).std().shift(1)
     return pd.DataFrame(O).clip(-4, 4)
-def trend_book(b):
+def trend_book(b, K=(21, 63, 126, 252)):
     """What trend funds would hold: mean of four trend signals (1, 3, 6, 12 months) over volatility. Returns today's holding and the holding in 5 days if the price stands still."""
-    l = np.log(b); r = l.diff(); v = np.sqrt((r ** 2).ewm(halflife=20, min_periods=60).mean()); m = lambda k, h: np.tanh((l - l.shift(k - h)) / (v * k ** .5)); K = (21, 63, 126, 252); dec = .5 ** (5 / 20)
-    a = sum(m(k, 0) for k in K) / 4 / v; z = sum(m(k, 5) for k in K) / 4 / v; return a * v.rolling(250, min_periods=120).median(), z * v.rolling(250, min_periods=120).median()
+    l = np.log(b); r = l.diff(); v = np.sqrt((r ** 2).ewm(halflife=20, min_periods=60).mean()); m = lambda k, h: np.tanh((l - l.shift(k - h)) / (v * k ** .5))
+    a = sum(m(k, 0) for k in K) / len(K) / v; z = sum(m(k, 5) for k in K) / len(K) / v; return a * v.rolling(250, min_periods=120).median(), z * v.rolling(250, min_periods=120).median()

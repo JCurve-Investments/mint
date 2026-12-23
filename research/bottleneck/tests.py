@@ -139,7 +139,7 @@ def m1():
     """Version 1's gold account, half size while the miners' clue is negative (known after the New York close, used at the next decision)."""
     x = x1(); g, days = R_gold(); f = x.reindex(days, method="ffill", limit=6).shift(1); w = np.where(BASE("A0", "gold", R_px()[None])[0] > 0, np.where(f < 0, .5, 1.), 0.); a, b, a2, b2 = g(None, 1), g(w, 1), g(None, 2), g(w, 2); k = slice("2008-01-01", None); save("M1", gain_stats(a[k], b[k], a[k].index, (a2[k], b2[k])))
 def n4x():
-    C, Q = coin_table(); C = C.drop(columns="BTCUSDT"); Q = Q[C.columns]; top = Q.rolling(30, min_periods=20).mean().rank(axis=1, ascending=False) <= 30; x = clue_of(C).reindex(columns=C.columns); l = np.log(C); y = (l.shift(-5) - l) / l.diff().ewm(halflife=20).std(); k = top & x.notna() & y.notna(); x, y = x.where(k), y.where(k); x = x.sub(x.mean(axis=1), axis=0)["2018-04-01":]; y = y.sub(y.mean(axis=1), axis=0)["2018-04-01":]; pooled("N4x", {s: (x[s], y[s], x.index) for s in x})
+    C, Q = coin_table(); top = Q.rolling(30, min_periods=20).mean().rank(axis=1, ascending=False) <= 30; x = clue_of(C).reindex(columns=C.columns); l = np.log(C); y = (l.shift(-5) - l) / l.diff().ewm(halflife=20).std(); k = top & x.notna() & y.notna(); x, y = x.where(k), y.where(k); x = x.sub(x.mean(axis=1), axis=0)["2018-04-01":]; y = y.sub(y.mean(axis=1), axis=0)["2018-04-01":]; pooled("N4x", {s: (x[s], y[s], x.index) for s in x})
 
 
 def shifts(part):
@@ -157,8 +157,23 @@ def checks():
     s = store("y_btc", "close"); s.index = s.index.normalize(); B = btc_day(); s = pd.concat([s[s.index < B.index[0]], B]); l = np.log(s); e = l.diff(); v = np.sqrt((e ** 2).ewm(halflife=20, min_periods=60).mean()); Y = (l.shift(-5) - l)["2017-09-01":]
     one = lambda k: (np.tanh((l - l.shift(k - 5)) / (v * k ** .5)) - np.tanh((l - l.shift(k)) / (v * k ** .5))).reindex(Y.index); r["one_look_back"] = {k: rho(one(k).values, Y.values)[0] for k in (10, 15, 21, 30, 42, 63, 90, 126, 180, 252, 330)}
     Z_ = pd.DataFrame(dict(m5=(l - l.shift(5)) / v, v=np.log(v), t=(l - l.shift(30)) / v, t2=(l - l.shift(120)) / v)).reindex(x.index); ok = Z_.notna().all(axis=1).values & np.isfinite(y); rk = lambda q: st.rankdata(q) - ok.sum() / 2; A = np.c_[np.ones(ok.sum()), np.apply_along_axis(rk, 0, Z_[ok].values)]; res = lambda q: rk(q) - A @ np.linalg.lstsq(A, rk(q), rcond=None)[0]; r["after_removing_recent_move_volatility_trend"] = block_rho(res(x.values[ok]), res(y[ok]), x.index[ok]); on2 = (l > l.shift(30)).reindex(x.index).values; r["trend_on"] = block_rho(x.values[on2], y[on2], x.index[on2]); r["trend_off"] = block_rho(x.values[~on2], y[~on2], x.index[~on2]); r["by_horizon_days"] = {h: rho(x.values, btc_from(x.index, 24 * h))[0] for h in (1, 2, 5, 10, 20)}; save("check_trendfunds", r)
+OLD = {"CLF": 1, "HOF": 0, "NGF": 1, "6EF": 1, "6JF": 1, "6BF": 1, "6AF": 1, "ZNF": 1, "ZBF": 1, "ESF": 1, "NQF": 1, "GSPC": 1, "N225": 1, "FTSE": 0, "GDAXI": 0, "HSI": 0, "AXJO": 0, "SIF": 0, "HGF": 0, "ZCF": 0, "ZSF": 0, "ZWF": 0, "KCF": 0, "SBF": 0, "CTF": 0, "LEF": 0}          # 1 = covered by the 22 funds from 2007
+def fresh(K):
+    P = {}
+    for s, covered in OLD.items():
+        c = yh(s).close; c = c[c > 0]; a, z = trend_book(c, K); l = np.log(c); y = ((l.shift(-6) - l.shift(-1)) / l.diff().ewm(halflife=20).std()); y = y.where(y.abs() < 15); k = c.index < "2007-01-01" if covered else c.index > "1900"; P[s] = ((z - a)[k], y[k], c.index[k])
+    return P
+def n4f(): pooled("N4f", fresh((21, 63, 126, 252)))
+def n4s():
+    A, B = fresh((21, 63, 126, 252)), fresh((30, 42, 90, 180)); X = []
+    for s in A:
+        x, y, t = (np.asarray(v) for v in A[s]); x = x.astype(float); w = np.asarray(B[s][0], float); y = y.astype(float); k = np.isfinite(x) & np.isfinite(y) & np.isfinite(w); r = lambda v: (st.rankdata(v[k]) / k.sum() - .5) * 12 ** .5; X.append(pd.DataFrame(dict(a=r(x) * r(y), b=r(w) * r(y), t=pd.DatetimeIndex(t)[k])))
+    X = pd.concat(X); m = X.groupby(X.t.dt.strftime("%Y%m"))[["a", "b"]].agg(["sum", "count"]); S = m.values; g = np.random.default_rng(98); i = g.integers(0, len(S), (5000, len(S))); q = S[i].sum(1); d = q[:, 0] / q[:, 1] - q[:, 2] / q[:, 3]; o = S.sum(0); ra, rb = o[0] / o[1], o[2] / o[3]; h = X.t < X.t.median(); hv = [float((X[c].a - X[c].b).mean()) for c in (h, ~h)]
+    save("N4s", dict(n=len(X), rho_trend_look_backs=ra, rho_other_look_backs=rb, difference=ra - rb, se=d.std(), p=float((d - d.mean() >= ra - rb).mean()), halves=hv))
+
+
 def holm():
-    for name, N in (("holm", [f"N{i}" for i in range(1, 11)] + ["N1r", "N4c", "N4e", "N10b", "N4x"]), ("holm_money", ["M1", "M3", "M4", "M4c", "M4e"])):
+    for name, N in (("holm", [f"N{i}" for i in range(1, 11)] + ["N1r", "N4c", "N4e", "N10b", "N4x", "N4f", "N4s"]), ("holm_money", ["M1", "M3", "M4", "M4c", "M4e"])):
         q = sorted((json.load(open(f"{HERE}/out/{n}.json"))["p"], n) for n in N); m = 0; r = {}
         for i, (p, n) in enumerate(q): m = max(m, min(1, p * (len(q) - i))); r[n] = dict(p=p, holm=m)
         save(name, r)
