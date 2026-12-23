@@ -50,4 +50,4 @@ Reproduction on development data only: `outside_audit_hybrid.py`. The unpatched 
 
 Also found while checking: my own sensitivity S3 (`math/ev_rule.py`) used the same-day funding. It had already failed, and the four registered maths tests don't use it.
 
-No locked outcome was computed or read for this audit.
+No price history from the locked period was loaded for section 4. Sections 2 and 3 use MINT's live forecast journal (Nov-Dec 2026), as the daily system does.
