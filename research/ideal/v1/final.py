@@ -7,8 +7,8 @@ import v1 as V, sim
 F, W0 = V.F, V.W0
 Db, Dg = F.history(); WK = {"recent": V.weeks(Db, Dg, sim.DEV[0]), "full": V.weeks(Db, Dg)}
 LOW = .03 / (WK["recent"]["fb"].mean() * 365)
-TRY = int(os.environ.get("TRY", 1)); RULE = {1: "A5", 2: "A0"}[TRY]; SEED = {1: (9001, 9002, 9003), 2: (9101, 9102, 9103)}[TRY]; OUT = {1: "final.json", 2: "final_try2.json"}[TRY]
-MODELS = {"today": ("A0", V.OLDC, 1.0), "v1": (RULE, V.NEWC, 1.0), "today_low": ("A0", V.OLDC, None), "v1_low": (RULE, V.NEWC, None)}
+TRY = int(os.environ.get("TRY", 1)); RULE = {1: "A5", 2: "A0", 3: "A0"}[TRY]; SEED = {1: (9001, 9002, 9003), 2: (9101, 9102, 9103), 3: (9201, 9202, 9203)}[TRY]; OUT = {1: "final.json", 2: "final_try2.json", 3: "final_try3.json"}[TRY]; NEW = V.NEWC | ({"cap": .85} if TRY == 3 else {})
+MODELS = {"today": ("A0", V.OLDC, 1.0), "v1": (RULE, NEW, 1.0), "today_low": ("A0", V.OLDC, None), "v1_low": (RULE, NEW, None)}
 
 def run(P, m, low, cm=1.0, **k):
     r, c, s = MODELS[m]; return V.account(P, r, cm, low if s is None else s, **c, **k)
