@@ -47,3 +47,5 @@ A separate reviewer reads code and results and tries to refute them. Fixes to bu
 - Part D now also reports how often a plain one-clue-at-a-time test finds the clue on the same data (two-sided 5%, corrected for the number of clues).
 - Worlds renamed: 1-week blocks = "no memory", 13-week blocks no longer called "long trends" (their trends are no stronger than history).
 - Known and kept: the gold drawdown brake sees one close ahead, as in the original engine (4.61% vs 4.64% a year).
+## Check, 23 Dec 2026: the gold brake's timing (raised by the outside audit AP shared; confirmed)
+`fast.simulate` lets the gold brake see the return to the next close. `v1.leg` doesn't have the fault, so version 1's results are unaffected. `check_brake.py` compares the two in four economies: typical years move by at most 0.14 points and the share of years within 20% by at most 0.1. (The comparison also differs in when trade costs enter the Bitcoin brake.) No SIM-1 verdict changes, so `fast.simulate` is left as it was scored. New work uses `v1.leg`.
