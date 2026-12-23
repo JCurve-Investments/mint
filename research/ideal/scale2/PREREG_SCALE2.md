@@ -1,0 +1,20 @@
+# SCALE-2: start small, add in steps set by the option-implied move
+Registered 23 Dec 2026 before any option price was turned into a volatility here and before any result. Asked for by AP's brief of 23 Dec (scale-in "explicitly incorporating our validated Bitcoin option-implied move size"). Past data to 30 Jun 2025, Bitcoin only, paper only.
+**What is known.** SCALE-1 (half, then full) did not pass: 0 of 4. On Bitcoin, July 2015 to June 2025, its best rule saved 7.6 points a year on losing trades and gave up 8.1 on winning ones (points of the Bitcoin half, before the hedge). The one-day option price forecasts how big the next day's move is, not its direction, and sizing with it did 4.6% a year worse (MI-1 D3).
+**What changes.** Three steps instead of two, a first add much sooner (half a normal 10-day move, so less of a winner is given up), a stop while the trade is unproven, and distances set by the option price instead of past volatility. The option price sets distances only, never the size.
+## Rule
+At each decision t of a book (version 1 with SPLIT-1: four books at 00, 06, 12 and 18 UTC), with close P:
+- Signal: 30-day momentum > 0, as today. Full size w = min(0.85, 0.40 / EWMA20 volatility), halved by the 15% brake, as today.
+- Move unit at entry: M = v x sqrt(10), v = implied volatility / sqrt(365) of options 1 to 3 days from expiry, last known at 00:00 UTC. M is fixed for the life of the trade.
+- Start: new signal, buy w/3 at P0. First add: ln(P/P0) >= 0.5 M, hold 2w/3. Second add: ln(P/P0) >= 1.0 M, hold w. Steps are never taken back while the trade is open; a jump past both levels goes straight to w.
+- Stop: ln(P/P0) <= -0.5 M before the second add; ln(P/P0) <= 0 after it. Checked at the book's daily close. Sell all.
+- After a stop, while the signal is still on: start again with a new P0 and M once a close is above the old P0.
+- Exit: signal off. There is no trailing stop on a full position; those lost money on both assets in REV-1.
+- Missing option price: last value up to 3 days old, then EWMA20 volatility.
+Implied volatility: hourly traded prices 18:00 to 24:00 UTC, first expiry at least 32 hours ahead, 3 nearest strikes, Black-76 with that hour's spot price, volume-weighted median (as MI-1 D3).
+## Test
+Base: version 1's Bitcoin half with SPLIT-1. Period: 1 Jun 2020 to 30 Jun 2025 (coverage of option prices is thin before). Gain at equal risk, 91-day block bootstrap, 10,000 draws. Control, no mark: the same rule with past 60-day volatility instead of option prices.
+**PROVEN** needs: gain > 0 with one-sided p < 0.05, and all of G1 to G4.
+**GO to a forward test** needs all four: G1 gain at least +1.0 point a year; G2 better in at least 60% of calendar years and above zero without the best year; G3 keeps at least 90% of the base's profit from its five best trades; G4 worst fall no deeper than the base.
+**NO-GO:** any of G1 to G4 fails. Then scale-in is closed on past data: no other fractions, distances or stops are tried.
+Expected before the run: five years of data can probably show only gains of about 5 points a year or more, so PROVEN is unlikely even if the rule is good. This is try number 23 of 23 December.
