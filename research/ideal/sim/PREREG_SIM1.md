@@ -30,3 +30,13 @@ Made-up Bitcoin-like prices on the real 2014-2025 calendar, 200 runs per case, 8
 PASS = found in >= 80% of D1 and D3 runs, and "found" in <= 5% of D0 runs. Fraction of days open under D0 is also reported (nominal 5%).
 ## Review
 A separate reviewer reads code and results and tries to refute them. Fixes to bugs are allowed and disclosed; pass marks do not move.
+## Amendment 1 (23 Dec 2026, after part A, before any B, C or D result)
+- First part-A run: A2 differed on the last two days only (funding on a weekend with no price yet; fixed in fast.py). A3 passed on CAGR,
+  volatility and worst fall but failed on volatility clustering (real 0.125, band 0.135-0.257): worlds built from 2014-2025 are MORE clustered
+  than the 2020-25 window they were compared with. Generator fix: worlds are now built from the same 2020-01..2025-06 window. The mark is
+  unchanged. Worlds from the full 2014-2025 history are kept as a sensitivity check for every economy.
+- Look-alike pairs, fixed now: bad news = Bitcoin -10%, gold -4% in a day, then 20 days of an extra -1.0%/-0.4% a day (continues) or
+  +1.0%/+0.4% (reverses); good news = the mirror image at +12%/+4%, injected when MINT is least invested. Other shocks: Bitcoin -40% in a
+  day; Bitcoin -30% with gold -10%; bad news that continues with orders blocked for 5 days; Bitcoin funding at 100% a year for 30 days.
+  Exchange failure is arithmetic, not simulated.
+- D3: 10-day follow-through set so the clue calls the direction of the next 10 days right 65% of the time.
