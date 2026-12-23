@@ -16,3 +16,12 @@ Gold's rule (50 over 200-day average) on the 22 BREADTH-1 funds, equal parts of 
 If both T and P pass for one asset, the one with the larger gain is taken. One look; no other sizes, waits or proof levels are tried.
 **Not independent:** these coins and funds were used today for other questions (MARKETS-1, COINS-1, BREADTH-1). This rule has not been scored on them, but MARKETS-1's finding that weak buys still paid on average is known. A 3-day full wait (A5) was tried before and hurt real history.
 Reported without a mark: worst falls, the smallest gain the test could reliably see (2.5 standard errors), marks 3 and 4 also for rules that fail mark 1.
+## Outcome (23 Dec 2026, scored once): 0 of 4 pass; version 1 unchanged
+| Test | Gain at equal risk (points a year) | Std error | p / Holm | Own market gain | Marks 1-4 |
+|---|---|---|---|---|---|
+| Bitcoin rule, T (coins) | +0.40 | 1.24 | 0.37 / 1.00 | +0.33 | fail, ok, ok, ok |
+| Bitcoin rule, P (coins) | +0.59 | 1.22 | 0.31 / 1.00 | +1.36 | fail, ok, ok, ok |
+| Gold rule, T (funds) | -0.02 | 0.09 | 0.61 / 1.00 | -0.11 | fail, fail, fail, ok |
+| Gold rule, P (funds) | +0.07 | 0.12 | 0.28 / 1.00 | -0.36 | fail, fail, fail, ok |
+Lead only, Bitcoin P: on Bitcoin and gold 2015-07 to 2025-06 the account made 28.0% a year against 28.1%, with a worst fall of -12.9% against -15.3%; flat simulated year -7.9% against -8.7% (recent worlds). But on other coins the worst fall was deeper (-19.1% against -14.6%), so the safety gain is not consistent.
+The coin test could reliably see only gains of about 3 points a year or more. A smaller true gain can be neither confirmed nor ruled out. Half sizes were forced to trade inside the band, so the rules traded slightly differently from version 1 at small sizes too.
