@@ -7,18 +7,19 @@ import v1 as V, sim
 F, W0 = V.F, V.W0
 Db, Dg = F.history(); WK = {"recent": V.weeks(Db, Dg, sim.DEV[0]), "full": V.weeks(Db, Dg)}
 LOW = .03 / (WK["recent"]["fb"].mean() * 365)
-MODELS = {"today": ("A0", V.OLDC, 1.0), "v1": ("A5", V.NEWC, 1.0), "today_low": ("A0", V.OLDC, None), "v1_low": ("A5", V.NEWC, None)}
+TRY = int(os.environ.get("TRY", 1)); RULE = {1: "A5", 2: "A0"}[TRY]; SEED = {1: (9001, 9002, 9003), 2: (9101, 9102, 9103)}[TRY]; OUT = {1: "final.json", 2: "final_try2.json"}[TRY]
+MODELS = {"today": ("A0", V.OLDC, 1.0), "v1": (RULE, V.NEWC, 1.0), "today_low": ("A0", V.OLDC, None), "v1_low": (RULE, V.NEWC, None)}
 
 def run(P, m, low, cm=1.0, **k):
     r, c, s = MODELS[m]; return V.account(P, r, cm, low if s is None else s, **c, **k)
 
 def job(a):
     src, nm = a; W = WK[src]; low = .03 / (W["fb"].mean() * 365)
-    P = V.world(W, nm, 4000, {"recent": 9001, "full": 9002}[src]); cm = 2.0 if nm == "costs x2" else 1.0
+    P = V.world(W, nm, 4000, {"recent": SEED[0], "full": SEED[1]}[src]); cm = 2.0 if nm == "costs x2" else 1.0
     return src, nm, {m: V.stats(run(P, m, low, cm)) for m in MODELS}
 
 def shocks():
-    n = 2000; P0 = V.world(WK["recent"], "as history", n, 9003); ar = np.arange(n); out = {}
+    n = 2000; P0 = V.world(WK["recent"], "as history", n, SEED[2]); ar = np.arange(n); out = {}
     for m in ("today", "v1_low"):
         A = run(P0, m, LOW); ex = .5 * A["Hb"] + .5 * np.c_[np.zeros(n), A["Hg"][:, :-1]]; ok = np.zeros_like(ex, bool); ok[:, W0 + 5:W0 + 300] = P0["dg"][:, W0 + 6:W0 + 301]
         s = np.where(ok, ex, -1).argmax(1) + 1; T = ex.shape[1]; t = np.arange(T)[None]; out[m] = {}
@@ -60,7 +61,7 @@ if __name__ == "__main__":
         s = p.apply_async(shocks); h = p.apply_async(real)
         for src, nm, v in p.imap_unordered(job, [(a, b) for a in ("recent", "full") for b in V.ECON]): R[src][nm] = v
         R["shocks"], R["real"] = s.get(), h.get()
-    json.dump(R, open(f"{HERE}/out/final.json", "w"), indent=1)
+    json.dump(R, open(f"{HERE}/out/{OUT}", "w"), indent=1)
     for src in ("recent", "full"):
         print(src, "median | within20 | drag:", list(MODELS))
         for nm in V.ECON: print(f"  {nm:26s}", *[f"{R[src][nm][m]['median']:6.1f}" for m in MODELS], "|", *[R[src][nm][m]["within20"] for m in MODELS], "|", *[R[src][nm][m]["drag"] for m in MODELS], "| cash%", *[R[src][nm][m]["beat_cash"] for m in MODELS])

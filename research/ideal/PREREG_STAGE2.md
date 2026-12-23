@@ -50,3 +50,10 @@ ignored); A8h the same at half size; A9 stand aside while prices zigzag: varianc
 - Ablation on design worlds and real history (ablate.py): the 3-day wait (A5) is what hurts real history; the cost fixes help everywhere. Try 2 = today's signal (A0) + B1 + B2 + B3 + B4 + 0.9 cap.
 - Fresh test worlds, opened once: seeds 9101 (recent), 9102 (full), 9103 (shocks). Marks unchanged. Real-history marks V-2, V-3 and V-5 are NOT independent for try 2, because the ablation had
   already shown its growth and worst fall on both periods; a pass there is descriptive only.
+## Amendment 5 (23 Dec 2026): try 2 result, try 3, and the real clue retrial's details (written before either ran)
+- Try 2 on fresh test worlds, low funding: V-1 fails by a hair (Bitcoin -40% overnight, worst 1 in 20: -20.2%; years within 20% pass everywhere, lowest 95.7%); V-2 fails (72%, mark 66%); V-3 fails for
+  Bitcoin, holds for gold; V-4 median higher in 10 of 10 and costs mark pass, flat-year loss only 18% smaller (fails); V-5 holds (descriptive).
+- Try 3 = try 2 with the Bitcoin cap at 0.85 of its half instead of 0.9. Seeds 9201/9202/9203. It targets V-1 only; V-2, V-3 and the flat-year mark are not expected to change.
+- Retrial: features(D) of the HYB-1 engine as built (WS-D and WS-C columns included), both assets in one family: overall two-sided error 2.5% split over all clues and shock interactions of both
+  assets; ranks; expanding data from the start of each series; decision rows only; each outcome used only once its execution close is known; quarterly refit; judged 2020-01-01..2025-06-30.
+  A clue is a lead if it acts on at least 50% of days from 2023-07-01, the same definition as in the made-up test. Run once.
