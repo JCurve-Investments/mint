@@ -1,5 +1,5 @@
 # BOTTLENECK-1 report (23 Dec 2026)
-Do the eight failures share one cause, and is there information MINT could get early enough? Rules: PREREG_BOTTLENECK1.md with 3 amendments, each committed before its tests ran. Code: step1.py (diagnosis), tests.py, check_review.py (own check of the review), review/ (reviewer's scripts). 17 forecasting and 5 money p-values, Holm inside each family. Paper only; downloads and reads cut before 2025-07-01.
+Do the eight failures share one cause, and is there information MINT could get early enough? Rules: PREREG_BOTTLENECK1.md with 3 amendments, each committed before its tests ran. Code: step1.py (diagnosis), tests.py, check_review.py (own check of the review), review/ (reviewer's scripts). 17 forecasting and 5 money p-values, Holm inside each family. Paper only; new downloads and reads are cut before 2025-07-01. M1, M3 and M4e also use the shared gold and T-bill loaders, which still read whole files and then cut them (see RECOVERY-1).
 
 **Nothing passed. No profit gain was found and MINT stays as it is.**
 ## Diagnosis (descriptive)
