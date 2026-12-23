@@ -8,19 +8,19 @@ def rep(name, main, nb, start, info=None):
 def daily(s): return s.reindex(pd.date_range(s.index[0], s.index[-1])).fillna(0)
 TB = tbill()
 # ---------------------------------------------------- dips
-def dip(o, c, cost, ma=200, k=5, hold=5, z=1.):
+def dip(o, c, cost, ma=200, k=5, hold=5, z=1., lag=1):
     """o, c: open and close by session. Buy at the next open after a close with trend up and a k-day fall beyond z normal k-day moves; sell at the open `hold` sessions later (extended if the sign shows again)."""
     l = np.log(c); r = l.diff(); s = r.rolling(60, min_periods=40).std(); sg = (c > c.rolling(ma).mean()) & (l - l.shift(k) < -z * s * k ** .5); w = np.zeros(len(c)); left = 0
     for i, g in enumerate(sg.values):
         if g: left = hold
         w[i] = 1. if left > 0 else 0.; left -= 1                       # w[i]: held from open i+1 to open i+2
-    w = pd.Series(w, c.index); ro = o.shift(-1) / o - 1; p = w.shift(1).fillna(0) * ro - w.shift(1).diff().abs().fillna(0) * cost; p.index = c.index; d = p.shift(1).fillna(0); tb = TB.reindex(pd.date_range(c.index[0], c.index[-1])).fillna(0); ww = w.shift(2).reindex(tb.index).ffill().fillna(0); return daily(d) - ww * tb, sg, w
+    w = pd.Series(w, c.index); ro = o.shift(-1) / o - 1; p = w.shift(1).fillna(0) * ro - w.shift(1).diff().abs().fillna(0) * cost; p.index = c.index; d = p.shift(lag).fillna(0); tb = TB.reindex(pd.date_range(c.index[0], c.index[-1])).fillna(0); ww = w.shift(1 + lag).reindex(tb.index).ffill().fillna(0); return daily(d) - ww * tb, sg, w
 def gold(): a = yh("GLD"); return a.open * a.adj / a.close, a.adj
 def o1():
     o, c = gold(); m, sg, w = dip(o, c, .0005); nb = {"fall over 3 days": dip(o, c, .0005, k=3)[0], "fall over 10 days": dip(o, c, .0005, k=10)[0], "100-day trend": dip(o, c, .0005, ma=100)[0]}; rep("o1", m, nb, "2006-01-01", dict(trades_per_year=float((w.diff() > 0).sum() / 19.5), share_of_days_invested=float(w.mean())))
 def btcdays(): p = px6(); q = p[p.index.hour == 0]; q.index = q.index - D; return q
 def o2():
-    c = btcdays(); o = c.shift(1); m, sg, w = dip(o, c, .0005); nb = {"fall over 3 days": dip(o, c, .0005, k=3)[0], "fall over 10 days": dip(o, c, .0005, k=10)[0], "100-day trend": dip(o, c, .0005, ma=100)[0]}; rep("o2", m, nb, "2016-01-01", dict(trades_per_year=float((w.diff() > 0).sum() / 10), share_of_days_invested=float(w.mean())))
+    c = btcdays(); o = c.shift(1); m, sg, w = dip(o, c, .0005, lag=0); nb = {"fall over 3 days": dip(o, c, .0005, lag=0, k=3)[0], "fall over 10 days": dip(o, c, .0005, lag=0, k=10)[0], "100-day trend": dip(o, c, .0005, lag=0, ma=100)[0]}; rep("o2", m, nb, "2016-01-01", dict(trades_per_year=float((w.diff() > 0).sum() / 10), share_of_days_invested=float(w.mean())))
 def o4():
     def allm(**k):
         L = []
@@ -67,17 +67,20 @@ def d1():
     o, c = gold(); k = c.index >= "2005-06-01"; O["O1 gold"] = one(o[k], c[k], dip(o, c, 0)[2][k]); c = btcdays(); o = c.shift(1); O["O2 Bitcoin"] = one(o, c, dip(o, c, 0)[2])
     for s in ("ESF", "NQF", "FTSE", "GDAXI", "N225", "HSI", "AXJO", "GSPC"): a = yh(s); a = a[a.close > 0].dropna(subset=["open", "close"]); o = a.open.where(a.open > 0, a.close); k = a.index >= "2001-06-01"; O["O4 " + s] = one(o[k], a.close[k], dip(o, a.close, 0)[2][k])
     save("d1_dips", O)
+def o5raw():
+    """O5 exactly as pre-registered, without the two same-asset filters (perpetual within 5% of spot, 30-day correlation above 0.9)."""
+    C, Q, Fu, S, SQ = panel(); a = (Fu.rolling(7, min_periods=7).sum() * 365 / 7).where((SQ.rolling(30, min_periods=20).median() > 2e7) & C.notna() & S.notna()); W = ((a.rank(axis=1, ascending=False, method="first") <= 10) & (a > .1)).astype(float).where(pd.Series(C.index.dayofweek == 6, C.index), np.nan); W.iloc[0] = 0; H = (W.ffill() * .075).where(C.notna() & S.notna(), 0).shift(1).fillna(0); x = ((H * (S.pct_change(fill_method=None) - C.pct_change(fill_method=None) + Fu).fillna(0)).sum(axis=1) - H.diff().abs().sum(axis=1).fillna(0) * .0015 - H.sum(axis=1) / .75 * TB.reindex(H.index).fillna(0))["2020-06-01":]; save("o5_as_written", dict(per_year=100 * 365 * x.mean(), **meanboot(x), by_year={int(y): round(100 * v.sum(), 1) for y, v in x.groupby(x.index.year)}))
 def d2():
     C, Q, Fu, S, SQ = panel(); a = pd.read_parquet(f"{T3}/st_o5.parquet").r; b = (.75 * (Fu.BTCUSDT + S.BTCUSDT.pct_change() - C.BTCUSDT.pct_change()) - TB.reindex(Fu.index) - .01 / 365)[a.index[0]:].fillna(0); y = lambda x: {int(k): round(100 * v.sum(), 1) for k, v in x.groupby(x.index.year)}; f = lambda s: dict(many=[100 * 365 * a[s:].mean(), a[s:].mean() / a[s:].std() * ann], bitcoin=[100 * 365 * b[s:].mean(), b[s:].mean() / b[s:].std() * ann], many_minus_bitcoin_per_year=100 * 365 * (a - b)[s:].mean(), **meanboot((a - b)[s:])); save("d2_funding", dict(many_by_year=y(a), bitcoin_only_by_year=y(b), all=f("2020-06-01"), since_2022=f("2022-01-01")))
 def c12():
-    C, Q, Fu, S, SQ = panel(); B = pd.read_parquet(f"{T3}/best.parquet").fillna(0)["2020-06-01":]; tb = TB.reindex(C.index).fillna(0); low = Z.LOW; core = .5 * B.btc + .5 * B.gold; basis = (S.BTCUSDT.pct_change() - C.BTCUSDT.pct_change()).fillna(0); fb = Fu.BTCUSDT.fillna(0) * low; sun = pd.Series(C.index.dayofweek == 6, C.index)
+    C, Q, Fu, S, SQ = panel(); B = pd.read_parquet(f"{T3}/best.parquet").fillna(0)["2020-06-01":]; tb = TB.reindex(C.index).fillna(0); low = float(os.environ.get("FUND", Z.LOW)); core = .5 * B.btc + .5 * B.gold; basis = (S.BTCUSDT.pct_change() - C.BTCUSDT.pct_change()).fillna(0); fb = Fu.BTCUSDT.fillna(0) * low; sun = pd.Series(C.index.dayofweek == 6, C.index)
     def btc(edge=0., look=7, always=False):
         on = (.75 * fb.rolling(look).mean() * 365 > tb * 365 + edge).astype(float).where(sun).ffill().fillna(0) if not always else pd.Series(1., C.index); h = on.shift(1).fillna(0); return h * (.75 * (fb + basis) - .01 / 365) + (1 - h) * tb - h.diff().abs().fillna(0) * .75 * .0015, h
     def many(n=10, thr=.10, look=7):
         G = Fu * low; two = C.notna() & S.notna(); ok = (SQ.rolling(30, min_periods=20).median() > 2e7) & two & ((C / S - 1).abs() < .05) & (C.pct_change(fill_method=None).rolling(30, min_periods=20).corr(S.pct_change(fill_method=None)) > .9); a = (G.rolling(look, min_periods=look).sum() * 365 / look).where(ok); W = ((a.rank(axis=1, ascending=False, method="first") <= n) & (a > thr)).astype(float).where(sun, np.nan); W.iloc[0] = 0; W = (W.ffill() * .75 / n).where(two, 0); H = W.shift(1).fillna(0); return (H * (S.pct_change(fill_method=None) - C.pct_change(fill_method=None)).fillna(0)).sum(axis=1) + (H * G.fillna(0)).sum(axis=1) - H.diff().abs().sum(axis=1).fillna(0) * .0015 + (1 - H.sum(axis=1) / .75) * tb - H.sum(axis=1) / .75 * .01 / 365
     x0, _ = btc(always=True); x1, h1 = btc(); f = lambda x: (core + .5 * x.reindex(core.index).fillna(0)); y = lambda x: {int(k): round(100 * v.sum(), 1) for k, v in (x - tb)["2020-06-01":].groupby(x["2020-06-01":].index.year)}; m = many(); O = dict(safety_factor=float(low), book_used_in_best_system=[100 * 365 * B.carry.mean(), 100 * 365 * x0["2020-06-01":].mean()], share_of_time_in_funding=float(h1["2020-06-01":].mean()), switches=float(h1.diff().abs().sum()), above_tbills_by_year=dict(always=y(x0), parked=y(x1), many=y(m)))
     O["C1 parked against always"] = eqgain(f(x0), f(x1)); O["C1 neighbours"] = {"beat T-bills by 2 points": eqgain(f(x0), f(btc(.02)[0])), "last 14 days": eqgain(f(x0), f(btc(0., 14)[0]))}; O["C2 many against parked Bitcoin"] = eqgain(f(x1), f(m)); O["C2 neighbours"] = {k: eqgain(f(x1), f(many(*v))) for k, v in {"5 coins": (5,), "20 coins": (20,), "above 20%": (10, .2), "above 5%": (10, .05)}.items()}
-    a = "2022-01-01"; O["since 2022"] = dict(C1=eqgain(f(x0)[a:], f(x1)[a:]), C2=eqgain(f(x1)[a:], f(m)[a:])); save("c12_funding", O)
+    a = "2022-01-01"; O["since 2022"] = dict(C1=eqgain(f(x0)[a:], f(x1)[a:]), C2=eqgain(f(x1)[a:], f(m)[a:])); save("c12_no_safety_factor" if low == 1 else "c12_funding", O)
 def engine():
     N = [f"o{i}" for i in range(1, 9)]; X = pd.DataFrame({n: pd.read_parquet(f"{T3}/st_{n}.parquet").r for n in N}); X = X["2006-01-01":]; B = pd.read_parquet(f"{T3}/best.parquet").best.fillna(0); vol = X.rolling(180, min_periods=90).std().shift(2).clip(lower=1e-5) * ann; Y = (X * (.1 / vol).clip(upper=5)).where(vol.notna()); O = {}; W = pd.DataFrame(0., Y.index, N); O["chosen_by_year"] = {}
     for y in range(2010, 2026):

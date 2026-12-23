@@ -142,7 +142,7 @@ def w5():
             d = a * d; P = a * a * P + W; F_[t] = m + d; k = np.isfinite(z[t]); S = P + R; e = np.where(k, z[t] - m - d, 0.); ll[t] = -.5 * (np.log(S) + e * e / S)[k].sum(); K = np.where(k, P / S, 0); d = d + K * e; P = P * (1 - K)
         return F_, ll
     M = [m for m in markets() if m[1] == "coin"]; ZC = pd.DataFrame({m[0]: z_of(m[2])[0].where(m[5]) for m in M}); keep = ZC.count().nlargest(120).index; ZC = ZC[keep]; q0 = px6(); q = q0[q0.index.hour == 0]; q.index = q.index - D; zb, vb = z_of(q); Z_ = ZC.join(zb.rename("BTC"), how="outer")[:END - D]; days = Z_.index; X = Z_.values; s2 = np.nanvar(X[:, :-1]); LL = {}
-    for (a, sg) in GR: LL[a, sg] = kal(X, a, sg, np.nanmean(X[days < "2020-01-01"]), 1.)[1]
+    for (a, sg) in GR: LL[a, sg] = kal(X, a, sg, np.nanmean(X[days < "2018-01-01"]), 1.)[1]
     P = {}
     for y in range(2018, 2026):
         k = days < f"{y}-01-01"; best_ = max(GR, key=lambda x: LL[x][k].sum()); P[y] = dict(a=best_[0], drift_share=best_[1], mean=float(np.nanmean(X[k])), var=float(np.nanvar(X[k])), better_than_no_drift=float(LL[best_][k].sum() - max(LL[a, .0005][k].sum() for a in A_grid)))
