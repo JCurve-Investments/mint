@@ -29,3 +29,7 @@ If it passes: one run on the real HYB-1 feature set, both assets, 2020-01..2025-
 - V-4 better: higher median than today in at least 8 of 10 economies; flat-year loss at least one third smaller; costs mark from B.
 - V-5 real history not used to choose rules: 2015-2019 growth and worst fall no worse than today's rules. (Earlier studies trained on these years; the resampled full-history worlds contain them.)
 - All judged with funding scaled to 3% a year as the headline, because carry income has shrunk; historical funding also shown.
+## Amendment 1 (23 Dec 2026): Fix A, second round
+Round 1 on design worlds: none of A1-A7 cut the flat-year loss by a third (today -11.3%; best A3 -9.7%, A5 -10.1%; A5 improves it without giving up normal years). Marks unchanged. Second round,
+all on top of A5 (3-day confirmation), window 120 days fixed in advance: A8 stand aside while the rule's own practice profit over the last 120 days is negative (practice continues on paper, costs
+ignored); A8h the same at half size; A9 stand aside while prices zigzag: variance ratio of 10-day to 1-day log returns over 120 days below 0.8.
