@@ -11,7 +11,7 @@ def book(rule, D, W, cm=1.0):
         Q = S.prep("btc", c, c, c, np.r_[False, np.ones(len(c) - 1, bool)], np.full(len(c), .03 / 365)); Q["c"][0] = .0015; N[s] = pd.Series(S.go(Q, S.sizes(Q, rule), cm=cm)[1], ix)
     N = pd.DataFrame(N).reindex(W.index).fillna(0); w = W.reindex(columns=N.columns).fillna(0); return (N * w).sum(axis=1), N
 if __name__ == "__main__":
-    A = pd.read_parquet(f"{sys.argv[1]}/coins.parquet"); assert A.date.max() <= pd.Timestamp("2025-06-30"); D = list(A.groupby("s"))
+    A = pd.read_parquet(f"{sys.argv[1]}/coins.parquet"); assert A.date.max() <= pd.Timestamp("2025-06-30"); A = A.sort_values(["s", "date"]); k = (A.groupby("s").date.diff().dt.days >= 3).groupby(A.s).cumsum(); A["s"] = A.s + k.map(lambda i: f"#{i}" if i else ""); D = list(A.groupby("s"))
     V = A.pivot(index="date", columns="s", values="qv"); med = V.rolling(90, min_periods=90).median(); age = V.notna().cumsum(); days = pd.date_range("2018-01-01", "2025-06-30"); W = pd.DataFrame(0.0, days, V.columns)
     for m in pd.date_range("2018-01-01", "2025-06-01", freq="MS"):      # picked with volume known the day before the month starts
         p = m - pd.Timedelta(days=1); v = med.loc[p].where((age.loc[p] >= 200) & V.loc[p].notna()).dropna().nlargest(30); W.loc[(days >= m) & (days < m + pd.offsets.MonthBegin(1)), v.index] = 1 / max(len(v), 1)

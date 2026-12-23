@@ -11,3 +11,6 @@ Costs both sides: 0.05% fee + 0.10% slippage (coins trade wider than Bitcoin) + 
 **Mark (one look):** equal-risk gain of the equal-weight book, 2018-01 to 2025-06, above zero with one-sided p < 0.05 (3-month block bootstrap); better in at least 5 of the 8 calendar years (2025 is a half year); and still
 above zero without its best year. All three are needed. PASS = the lesson becomes a candidate for MINT's Bitcoin sizing, still to face the locked exam. FAIL = the lesson is dropped, and no other trigger values are tried.
 Reported without a mark: worst falls, doubled costs, the share of coins that improve, and the smallest gain the test could reliably see.
+## Amendment (after a data check, before any result)
+Some tickers were relaunched with new units or a new token after a halt (LUNA, COCOS, DREP, QUICK, SUN...), which would book false jumps. Any gap of 3 days or more ends that coin at its last price; what trades afterwards counts as a new coin
+that must build up its own 200 days. Real crashes (LUNA May 2022) stay in. The archive is thin at first: the universe averages 3 coins in 2018, 19 in 2019 and 30 from 2020.
