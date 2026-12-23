@@ -92,7 +92,7 @@ OLDC = dict(gold_spot=False, book=False, band=.1, cash=False, cap=1.0)
 NEWC = dict(gold_spot=True, book=True, band=.2, cash=True, cap=.9)
 
 
-def leg(asset, px, dec, fund, ir, rule, cost_mult=1.0, freeze=None, override=None, gold_spot=False, book=False, band=.1, cash=False, cap=1.0):
+def leg(asset, px, dec, fund, ir, rule, cost_mult=1.0, freeze=None, override=None, gold_spot=False, book=False, band=.1, cash=False, cap=1.0, on_change=False):
     """Positions and net P&L by decision-day label. Brake uses P&L already known (no one-close look-ahead)."""
     c = F.CFG[asset]; N, T = px.shape; L = c["lag"]; fee, slip = c["fee"], c["slip"]
     if asset == "gold" and gold_spot: fee, fund = .0025, fund * 0
@@ -113,6 +113,7 @@ def leg(asset, px, dec, fund, ir, rule, cost_mult=1.0, freeze=None, override=Non
         size = np.nan_to_num(np.clip(c["target"] / np.where(ann > 0, ann, np.nan), 0, 1))
         w = np.minimum(S[:, i] * size * np.where(eq < .85 * pk, .5, 1.), cap)
         go = d & ((np.abs(w - held) > band) | ((w == 0) & (held > 0)))
+        if on_change: go |= d & (S[:, i] != (S[:, i - 1] if i else 0))
         if freeze is not None: go &= ~freeze[:, i]
         q1 = np.where(d, held, q1); new = np.where(go, w, held); dv = np.where(np.isnan(v), .03, np.sqrt(np.nan_to_num(v)))
         C[:, i] = np.abs(new - held) * (fee + slip + c["vs"] * dv) * cost_mult; held = new; H[:, i] = held
