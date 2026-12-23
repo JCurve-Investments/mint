@@ -52,4 +52,4 @@ def match():
     run("1 as before", old, BASE, False); run("2 same group", old, BASE, True); run("3 same group, more clues", old, MORE, True); run("5 same day, same group", old, BASE, True, True); f = E[E.g.str.startswith("fut")].reset_index(drop=True); c = E[(E.g == "coins")].reset_index(drop=True); run("futures, same class", f, BASE, True); run("futures, more clues", f, MORE, True); run("coins", c, BASE, True); run("coins, more clues", c, MORE, True); run("coins, same day", c, BASE, True, True)
     for kd in ("fall", "breakout", "wild"): X = old[old.kind == kd].reset_index(drop=True); run(f"2 same group, {kd}", X, BASE, True)
     out("partA_matching", O)
-globals()[sys.argv[1]]()
+if __name__ == "__main__": globals()[sys.argv[1]]()
