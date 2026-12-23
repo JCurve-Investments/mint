@@ -66,15 +66,16 @@ class Book:
         px = pd.read_parquet(f"{OUT}/px.parquet"); s.ix = px.index; bill = pd.read_csv(f"{RAW}/t3/dtb3.csv", index_col=0, parse_dates=True).iloc[:, 0]; bill = (pd.to_numeric(bill, errors="coerce").ffill() / 36500).reindex(px.index).ffill().fillna(0).values; N = {}; coins = [c for c in px if c in set(T.m[T.fam == "coin"])]; oth = [c for c in px if c in set(T.m[(T.kind == "other") & (T.fam != "gold")])]
         N["coin"] = px[coins].notna().sum(axis=1).values; N["other"] = px[oth].notna().sum(axis=1).values; r = px.pct_change(fill_method=None).values; col = {c: i for i, c in enumerate(px)}; a = s.ix.get_indexer(T.t0) + 2; b = s.ix.get_indexer(T.t1); L = b - a + 1; s.tr = np.repeat(np.arange(len(T)), L); s.k = np.arange(len(s.tr)) - np.repeat(np.cumsum(L) - L, L); s.d = np.repeat(a, L) + s.k; c = np.repeat([col[m] for m in T.m], L)
         s.r = np.nan_to_num(r[s.d, c]) - bill[s.d]; own_ = T.fam.isin(["btc", "gold"]).values[s.tr]; kd = T.kind.values[s.tr]; n = np.where(own_, 1, np.where(kd == "coin", N["coin"][s.d], N["other"][s.d])); s.w = 1 / T.u.values[s.tr] / np.maximum(n, 1); s.c = T.cost.values[s.tr]; s.g = np.where(own_, T.fam.values[s.tr], kd); s.first = s.k == 0; s.last = np.r_[s.first[1:], True]; s.nd = len(s.ix); s.T = T
-    def pnl(s, m, g, cm=1., start=None):
-        """m: size for each row, NaN = not in the exam."""
-        j = (s.g == g) & np.isfinite(m); w = s.w[j] * m[j]; prev = np.where(s.first[j], 0., np.r_[0., w[:-1]]); f = s.first[j]; prev[0] = 0; w0 = s.w[j]; dm = np.abs(np.where(f, w, w - np.r_[0., m[j][:-1]] * w0)); x = np.bincount(s.d[j], w * s.r[j] - cm * s.c[j] * (dm + np.where(s.last[j], w, 0.)), s.nd); a = np.datetime64(f"{Y0['coin' if g in ('coin', 'btc') else 'other']}-01-01"); return pd.Series(x, s.ix)[pd.Timestamp(a):END - D]
+    def pnl(s, m, g, cm=1., pay=None):
+        """m: size for each row, NaN = not in the exam. pay: sizes whose trading costs are charged instead of its own (used for the daily twin)."""
+        j = (s.g == g) & np.isfinite(m); w = s.w[j] * m[j]; f = s.first[j]; w0 = s.w[j]; dm = np.abs(np.where(f, w, w - np.r_[0., m[j][:-1]] * w0)); gross = w * s.r[j]
+        if pay is not None: q = pay[j]; w = w0 * q; dm = np.abs(np.where(f, w, w - np.r_[0., q[:-1]] * w0))
+        x = np.bincount(s.d[j], gross - cm * s.c[j] * (dm + np.where(s.last[j], w, 0.)), s.nd); a = np.datetime64(f"{Y0['coin' if g in ('coin', 'btc') else 'other']}-01-01"); return pd.Series(x, s.ix)[pd.Timestamp(a):END - D]
     def mean_twin(s, m):
         o = np.full(len(m), np.nan)
         for g in np.unique(s.g): j = (s.g == g) & np.isfinite(m); q = np.bincount(s.d[j], m[j] * s.w[j], s.nd) / np.maximum(np.bincount(s.d[j], s.w[j], s.nd), 1e-12); o[j] = q[s.d[j]]
         return o
-def both(bk, m, cm=1.):
-    a, b = bk.pnl(m, "other", cm), bk.pnl(m, "coin", cm); return a, b
+def both(bk, m, cm=1., pay=None): return bk.pnl(m, "other", cm, pay), bk.pnl(m, "coin", cm, pay)
 def rows(bk, R, o, late=0, rule="pct"):
     """The one rule: size = 0.5 + place of the forecast among the training forecasts (0.5 to 1.5). Wait: that share now, the rest three days later. Hold: re-read daily, moved only when it changes by 0.25."""
     m = np.full(len(bk.tr), np.nan); z = R.pct.values if o != "loss" else 1 - R.pct.values
@@ -88,11 +89,11 @@ def scale(x): return x * .10 / 365 ** .5 / x.std()
 def money(bk, m, o, nr=200, cm=1., seed=3, full=True):
     base = np.where(np.isfinite(m), 1., np.nan)
     if not full: q = {}
-    def comb(mm): a, b = both(bk, mm, cm); return (a / sa).add(b / sb, fill_value=0) * .10 / 365 ** .5 / tot
+    def comb(mm, pay=None): a, b = both(bk, mm, cm, pay); return (a / sa).add(b / sb, fill_value=0) * .10 / 365 ** .5 / tot
     a, b = both(bk, base, cm); sa, sb = a.std(), b.std(); tot = 1.; tot = ((a / sa).add(b / sb, fill_value=0)).std(); B_ = comb(base); N_ = comb(m); r = gain(B_, N_, B=4000); O = dict(gain=r["gain"], se=r["se"], range90=r["range90"], base_return=100 * 365 * B_.mean(), mean_size=float(np.nanmean(m)))
     if not full: return O
-    tw = comb(bk.mean_twin(m)); O["against_daily_twin"] = {k: v for k, v in gain(tw, N_, B=4000).items() if k in ("gain", "se")}; g = np.random.default_rng(seed); S = []; ey = lambda x, y: gain(x, y, B=2)["gain"]
-    yk = pd.factorize(pd.Series(bk.g[bk.first]).astype(str) + bk.T.t0.dt.year.astype(str).values)[0]; I = [np.flatnonzero(yk == i) for i in range(yk.max() + 1)]
+    tw = comb(bk.mean_twin(m), m); O["against_daily_twin"] = {k: v for k, v in gain(tw, N_, B=4000).items() if k in ("gain", "se")}; g = np.random.default_rng(seed); S = []; ey = lambda x, y: gain(x, y, B=2)["gain"]
+    yk = pd.factorize(np.where(bk.T.fam.isin(["btc", "gold"]), bk.T.fam, bk.T.kind).astype(str) + bk.T.t0.dt.year.astype(str).values)[0]; a0 = np.full(len(bk.T), np.nan); a0[bk.tr[bk.first]] = m[bk.first]; I = [np.flatnonzero(yk == i) for i in range(yk.max() + 1)]
     for _ in range(nr):
         if o == "hold":
             mm = m.copy()
@@ -100,7 +101,7 @@ def money(bk, m, o, nr=200, cm=1., seed=3, full=True):
         else:
             pm = np.arange(len(bk.T))
             for i in I: pm[i] = g.permutation(i)
-            a0 = m[bk.first]; mm = a0[pm][bk.tr]
+            mm = a0[pm][bk.tr]
             if o == "wait": mm = np.where((bk.k >= 3) & np.isfinite(mm), 1., mm)
         S.append(ey(B_, comb(mm)))
     O["beats_random_twins"] = float((r["gain"] > np.array(S)).mean()); O["random_twin_mean"] = float(np.mean(S)); yrs = {y: ey(B_[B_.index.year == y], N_[N_.index.year == y]) for y in sorted(set(B_.index.year))}; best_ = max(yrs, key=yrs.get); k = B_.index.year != best_; O["without_best_year"] = [int(best_), ey(B_[k], N_[k])]; O["years_better"] = f"{sum(v > 0 for v in yrs.values())}/{len(yrs)}"
@@ -145,4 +146,10 @@ def run():
                 if o == "hold": S["tr"] = H.tr.values[S.i.values]
                 r["neighbours_extra_and_gain"][nm] = [links(S[~S.fam.isin(["btc", "gold"])], 500)["extra"], money(bk, rows(bk, S, o), o, full=False)["gain"]]
         O[o] = r; save(HERE, f"pred_{o}", r)
+def extra():
+    """Amendment 1, descriptive: waiting without any clue, and the hold model trained without the family it is used on."""
+    T, H = frames(); bk = Book(T); R = walk(T, "wait"); m = rows(bk, R, "wait"); ok = np.isfinite(m); O = {f"share now {a}, no clue": {k: v for k, v in money(bk, np.where(ok, np.where(bk.k < 3, a, 1.), np.nan), "wait", full=False).items() if k in ("gain", "se", "range90")} for a in (0., .5)}; a = np.nanmean(m[ok & bk.first]); c = np.where(ok, np.where(bk.k < 3, a, 1.), np.nan)
+    O["average share now"] = a; f = lambda mm: (lambda x: x[0] / both(bk, np.where(ok, 1., np.nan))[0].std())(both(bk, mm)); g = lambda mm: (lambda x: x[1] / both(bk, np.where(ok, 1., np.nan))[1].std())(both(bk, mm)); z = lambda mm: f(mm).add(g(mm), fill_value=0) * .10 / 365 ** .5 / 2 ** .5; O["wait model against the same share without a clue"] = {k: v for k, v in gain(z(c), z(m)).items() if k in ("gain", "se", "range90")}
+    R = walk(H, "hold", famout=True); R["tr"] = H.tr.values[R.i.values]; O["hold, families left out, money"] = {k: v for k, v in money(bk, rows(bk, R, "hold"), "hold", full=False).items() if k in ("gain", "se", "range90")}; O["by family"] = {q: [links(x, 1000)[k] for k in ("extra", "extra_se")] for q, x in R.groupby("fam")}
+    o = T[T.kind == "other"]; O["share of fund and futures signals on a Friday, filled at that same close"] = float((o.t0.dt.dayofweek == 4).mean()); b = T[T.fam == "btc"]; x = bk.pnl(np.ones(len(bk.tr)), "btc"); O["check: Bitcoin book sum, trade sum since 2021"] = [float(x.sum()), float((np.expm1(b.res - 2 * b.cost) / b.u)[b.t0 >= "2021"].sum())]; save(HERE, "pred_extra", O)
 if __name__ == "__main__": globals()[sys.argv[1]]()

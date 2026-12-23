@@ -33,3 +33,5 @@ Planted signals inside real clues with re-dealt outcomes: never changes, dies, t
 | P4 learning minus frozen | .028 | planted .05 that turns round 54%, .10 100%; that drifts 17%, 38% |
 | Gate B gain | .47 hold, .31 wait, .51 ev points a year | +0.5: 28, 49, 25%; +1: 69, 94, 62%; +2: 99% or more |
 False alarms in 16 no-effect worlds: 2, 1, 0. The errors for gains are for the pooled book; for Bitcoin or gold alone they are many times larger and any failure there is inconclusive.
+## Amendment 1 (23 Dec 2026, after the first results)
+The daily twin was charged for moving its size every day, which flattered every rule against it (wait +1.7). The twin now pays the same trading costs as the rule it is compared with; the comparison gets harder. The money code also failed on four trades with no day in the market (crash before any number). Added, descriptive, no p-value: waiting without any clue; money of the hold model with families left out. No pass mark, statistic or p-value changed.
