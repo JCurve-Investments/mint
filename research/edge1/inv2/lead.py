@@ -20,7 +20,7 @@ def main():
     N = {s: [] for s in ("long", "short")}; Q = {s: [] for s in ("long", "short")}
     for m in NEW:
         f = f"{RAW}/e1/inv3/y_{m}F.json"
-        if m not in names or not os.path.exists(f): continue
+        if m not in names or not os.path.exists(f) or "timestamp" not in json.load(open(f))["chart"]["result"][0]: print("no prices or reports", m); continue
         for s, T in mk(m, ybar(f"e1/inv3/y_{m}F").close, C).items(): N[s].append(T)
     for m in OLD:
         C[m] = C[COTMAP[m]]
