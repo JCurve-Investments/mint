@@ -14,6 +14,7 @@ def book(v):
     """best bid, its size, best ask, its size (sizes in bitcoin)"""
     if v == "deribit": r = get("https://www.deribit.com/api/v2/public/get_order_book?instrument_name=BTC-PERPETUAL&depth=1")["result"]; return r["best_bid_price"], r["best_bid_amount"] / r["best_bid_price"], r["best_ask_price"], r["best_ask_amount"] / r["best_ask_price"]
     r = get("https://futures.kraken.com/derivatives/api/v3/orderbook?symbol=PF_XBTUSD")["orderBook"]; b, a = max(r["bids"], key=lambda x: x[0]), min(r["asks"], key=lambda x: x[0]); return b[0], b[1], a[0], a[1]
+def day_move(): return get("https://www.deribit.com/api/v2/public/ticker?instrument_name=BTC-PERPETUAL")["result"]["stats"]["price_change"]   # last 24 hours, %
 def trades(v, a, b):
     """(time ms, price, size in bitcoin, taker side) between a and b ms, oldest first"""
     O = {}
@@ -43,8 +44,10 @@ def snap(n):
     run = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
     for k in range(n):
         t0 = time.time()
+        try: mv = day_move()
+        except Exception as e: print("missed the day's move", e); mv = ""
         for v in FEES:
-            try: b, bs, a, as_ = book(v); add(SN, [dict(run=run, ms=int(time.time() * 1000), venue=v, bid=b, bid_size=round(bs, 5), ask=a, ask_size=round(as_, 5))])
+            try: b, bs, a, as_ = book(v); add(SN, [dict(run=run, ms=int(time.time() * 1000), venue=v, bid=b, bid_size=round(bs, 5), ask=a, ask_size=round(as_, 5), day_move=mv)])
             except Exception as e: print("missed", v, e)
         if k < n - 1: time.sleep(max(0, 60 - (time.time() - t0)))
     print("snapshots", n)
@@ -59,7 +62,7 @@ def judge(s, T, side):
         if p == px and d == ("sell" if g > 0 else "buy"):
             seen += q
             if seen >= ahead + SIZE: done = m; break                               # everyone in front was served first; nobody is assumed to cancel
-    cost = 1e4 * (g * (px / mid - 1) + mk) if done else 1e4 * (g * (last / mid - 1) + half / mid + tk); after = [p for m, p, _, _ in T if done and m <= done + 300000]; return dict(run=s["run"], ms=t0, venue=v, side=side, filled=int(bool(done)), minutes=round((done - t0) / 60000, 2) if done else WAIT, cost_now=round(now, 3), cost_resting=round(cost, 3), saving=round(now - cost, 3), move_5m_after_fill=round(1e4 * g * (after[-1] / px - 1), 3) if done and after else "")
+    cost = 1e4 * (g * (px / mid - 1) + mk) if done else 1e4 * (g * (last / mid - 1) + half / mid + tk); after = [p for m, p, _, _ in T if done and m <= done + 300000]; return dict(run=s["run"], ms=t0, venue=v, side=side, with_move="" if s["day_move"] == "" else int(g * float(s["day_move"]) > 0), filled=int(bool(done)), minutes=round((done - t0) / 60000, 2) if done else WAIT, cost_now=round(now, 3), cost_resting=round(cost, 3), saving=round(now - cost, 3), move_5m_after_fill=round(1e4 * g * (after[-1] / px - 1), 3) if done and after else "")
 def settle():
     have = {(r["venue"], r["ms"]) for r in rows(RE)}; S = [s for s in rows(SN) if (s["venue"], s["ms"]) not in have and int(s["ms"]) < (time.time() - 36 * 60) * 1000]; O = []; G = {}
     for s in S: G.setdefault((s["venue"], s["run"]), []).append(s)

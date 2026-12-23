@@ -33,3 +33,10 @@ Holm over all exam p-values. Independent review before the report.
 ## Amendment 3 (before running M3 and before the options exam)
 - Matched events: of 11 unmatched clues on funds and shares, two reached p < .10 before 2015: the one-year trend and how many markets fell together. After 2015 the one-year trend repeated (M1 p .025), the other did not (M2 p .94). The effect sits in falls: a fall in a market that rose over the past year recovers better. Shares are survivors, which can create exactly this. Exam M3 on markets without that problem and not used here: 5-day falls in 21 futures and in about 100 coins that include dead ones (allcoins); link between one-year trend and the next 10 days, months as units, one-sided, two p-values (M3a futures, M3b coins). Shown: funds alone.
 - Coins gave too few pairs (61 and 95) to find anything.
+## Notes after the independent review (23 Dec 2026)
+- Clone rule: by its letter, Bitcoin direction (own position) also qualified (.103 against twice .059). It got no clones because the .059 is the trend MINT already trades, not extra knowledge; the review measured the extra at -0.4 points a year. Option selling was chosen for its premium, not for skill. Both are departures from the letter.
+- "Break-even" values for skipping losers and for dips are withdrawn: the grid included "skip nothing". Gold's trade targets rest on 12 trades and are withdrawn.
+- M1 with months clustered on both events of a pair: p .049, not .025. Matching ignored the market group although registered. M3b compares months, not coins: within a month the link is negative.
+- Part 4 practice used 2006-2012, not 2004-2012. The small trees had no fixed seed: twelve reruns gave practice Sharpe .26 to .30, so the finalist was partly luck; the runner-up also fails (p .64).
+- C4's market hedge was multiplied by zero; corrected and rerun, both kept in out/causes_shares.json.
+- Comparison: additions are judged from 2023 on, since 2020-2022 were practice years.

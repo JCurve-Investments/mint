@@ -55,9 +55,9 @@ def shares():
     O = {}
     for nm, L in (("shares", Dp.SHARE), ("funds", Dp.USED + Dp.NEWF)):
         A_ = {p: ybar(p) for p in L if os.path.exists(f"{RAW}/{p}.json")}; C = pd.DataFrame({p: a.adj for p, a in A_.items()})["2000-01-01":]; V = pd.DataFrame({p: a.volume for p, a in A_.items()}).reindex(C.index); R = C.pct_change().clip(-.5, .5); mk = R.mean(axis=1); cv = R.rolling(120, min_periods=80).cov(mk); be = cv.div(mk.rolling(120, min_periods=80).var(), axis=0).shift(1); own = R - be.mul(mk, axis=0); s = own.rolling(60, min_periods=40).std(); o5 = own.rolling(5).sum() / (s * 5 ** .5); lv = np.log(V.where(V > 0)); hv = (lv.rolling(5).mean() - lv.rolling(60, min_periods=40).mean()); hv = hv.sub(hv.median(axis=1), axis=0); w = np.arange(len(C)) % 5 == 4
-        def ls(sc):
-            z = sc[w]; W = z.rank(axis=1, pct=True) - .5; W = W.div(W.abs().sum(axis=1), axis=0).fillna(0); f = (C.shift(-6) / C.shift(-1) - 1)[w]; b = be[w].fillna(1); g = (W * f).sum(axis=1) - (W * b).sum(axis=1) * (W * 0 + 0).sum(axis=1); co = .001 * (W - W.shift(1).fillna(0)).abs().sum(axis=1); return (g - co)[:-2], g[:-2]
-        for n2, sc in (("reverse thin own moves", -o5.where(hv < 0)), ("follow busy own moves", o5.where(hv > 0)), ("reverse all own moves", -o5)): a, b = ls(sc); O[f"{nm}, {n2}"] = dict(net=dict(per_year=5040 * a.mean(), sharpe=sh(a, 50.4), **test(a, 50.4)), before_costs=5040 * b.mean())
+        def ls(sc, hedge=True):
+            z = sc[w]; W = z.rank(axis=1, pct=True) - .5; W = W.div(W.abs().sum(axis=1), axis=0).fillna(0); f = (C.shift(-6) / C.shift(-1) - 1)[w]; b = be[w].fillna(1); g = (W * f).sum(axis=1) - (W * b).sum(axis=1) * (f.mean(axis=1) if hedge else 0); co = .001 * (W - W.shift(1).fillna(0)).abs().sum(axis=1); return (g - co)[:-2], g[:-2]
+        for n2, sc in (("reverse thin own moves", -o5.where(hv < 0)), ("follow busy own moves", o5.where(hv > 0)), ("reverse all own moves", -o5)): a, b = ls(sc); O[f"{nm}, {n2}"] = dict(net=dict(per_year=5040 * a.mean(), sharpe=sh(a, 50.4), **test(a, 50.4)), before_costs=5040 * b.mean(), without_market_hedge=5040 * ls(sc, False)[0].mean())
     save("causes_shares", O)
 def newsdrift():
     """Follow-up C5: on Bitcoin, big days with a burst of headlines kept going (25 days). Same question on eight other coins with headlines that name the coin."""

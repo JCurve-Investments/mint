@@ -20,7 +20,7 @@ def tree(P, Y, first=6):
     X = Sg.stack(P); y = Y.values; T, n, m = X.shape; o = np.full((T, n), np.nan)
     for yr in range(Y.index[0].year + first, 2026):
         i = Y.index.year == yr; tr = np.flatnonzero(Y.index < pd.Timestamp(f"{yr}-01-01"))[:-1]; A_ = X[tr].reshape(-1, m); b = y[tr].reshape(-1); k = np.isfinite(b)
-        if i.any(): o[i] = HG(max_iter=60, learning_rate=.03, max_leaf_nodes=4, min_samples_leaf=400, l2_regularization=50).fit(A_[k], np.clip(b[k], -3, 3)).predict(X[i].reshape(-1, m)).reshape(-1, n)
+        if i.any(): o[i] = HG(max_iter=60, learning_rate=.03, max_leaf_nodes=4, min_samples_leaf=400, l2_regularization=50, random_state=0).fit(A_[k], np.clip(b[k], -3, 3)).predict(X[i].reshape(-1, m)).reshape(-1, n)
     return o
 def slow(o, k): return pd.DataFrame(o).rolling(k, min_periods=1).mean().values                    # each week's view stays in the book k weeks, a k-th of the money each
 def book2(o, Y, V, a, b, skip=0., cost=Sg.COST):
