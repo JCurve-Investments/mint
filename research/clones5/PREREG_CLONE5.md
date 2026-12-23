@@ -1,0 +1,36 @@
+# CLONE-5 pre-registration: five families of shadow clones (23 Dec 2026, before any clone is run)
+AP's request of 23 Dec 2026, 11:56 UTC. Paper only; prices before 2025-07-01 only; no portfolio touched; MINT's trend rule with volatility sizing is the frozen benchmark.
+## What counts as evidence
+Bitcoin and gold history is used up for these questions (about 150 tests). So:
+- **Simulated worlds answer:** would this clone find a real signal of a given size, and does it stay quiet when there is none? They can't show that a signal exists.
+- **Real exam answers:** is it there? Judged on markets, news and option series no earlier study of the idea used: 25 more share funds (dips); news tone for Ethereum, oil, silver, copper, natural gas, shares and the euro (news, combined); option-implied volatility of oil, Nasdaq, Russell 2000 and emerging markets (volatility). For speed no unused market exists at one-minute detail, so the exam there is Bitcoin with one new split (moves with and without a headline), stated as reused history.
+- Bitcoin and gold results are shown, marked "reused", and decide nothing.
+## Simulated worlds (sim.py)
+Six years of days per world: three market moods (rise, fall, sideways, about four months each), volatility that clusters, fat tails, sudden crashes. Years 1-2 are practice, years 3-6 are scored. Checked against Bitcoin's volatility, tails, clustering and trend-rule result.
+| World | Truth inside |
+|---|---|
+| news real | five outlets of unequal quality carry a hidden signal that moves the next days (daily link 0.02 to 0.10) |
+| news misleading | same, opposite sign |
+| news priced in | news only repeats today's move |
+| signals reinforce / contradict | six weak signals, all helpful / half harmful |
+| volatility known | an option-like forecast sees tomorrow's volatility; direction random |
+| dips rebound / dips continue | after a large 5-day fall in a rising market, five better / worse days |
+| relation vanishes | the news or dip relation stops or flips at a random day in the scored years |
+| nothing | no relation at all |
+Speed worlds: events with a true jump, a share already done at detection, false alarms, and sources from 1 second to 137 minutes late.
+**Seeds:** development 510001-510099 (rounds 1 and 2). Final 990001-990099, opened once, after the finalists are frozen in finalists.json. 600 worlds per type in development, 2,000 in the final.
+## Clones, each with the weakness it targets
+- **News:** N0 original (25% steps); N1 surprise only (part explained by past moves removed); N2 outlets weighted by past record; N3 slow build-up over 10 days; N4 waits for the price to agree; N5 trusts agreement, shrinks on conflict; N6 acts only when the past record is significant; N7 the same plus a stop when its last 90 days lost.
+- **Combined:** C0 original ridge; C1 equal votes; C2 ridge pulled towards equal votes; C3 only signals with a significant record; C4 bet shrunk by the forecast's own uncertainty; C5 experts weighted by results; C6 may only cut.
+- **Volatility:** V0 today's; V1 size by the option forecast; V2 the same, smoothed; V3 cut only when the forecast is far above the past; V4 average of both; V5 trend strength per unit of forecast risk.
+- **Dips:** D0 original; D1 wait for the first up day; D2 leave on recovery; D3 leave after one more normal fall; D4 bigger for deeper falls; D5 trade only if its own last 20 dips paid; D6 only when volatility has jumped.
+- **Speed:** S0 follow a price jump; S1 follow only jumps with news; S2 fade jumps without news; S3 halve a held position for 24 h after a jump against it; S4 S0 with a gate on its own record.
+Round 2 may add at most three corrected clones per family, each naming the round-1 fault it fixes, tested on new development seeds.
+## Measures
+Gain against the benchmark at equal risk, points a year (dips: against cash, reward for risk). "Accepts" = t above 1.64 in a world's four scored years. Per clone: gain and acceptance in signal worlds, in the nothing world, and in the harmful worlds.
+## Choosing finalists and passing
+- One finalist per family: highest average gain over all its development worlds, minus twice the average loss in the harmful and nothing worlds.
+- **Simulation pass** (final seeds): gain above 0 in signal worlds with acceptance at least 50%, loss in the nothing world under 0.5 points, loss in harmful worlds under 1 point.
+- **Real pass:** equal-weight average over the exam markets, gain above 0, one-sided block-bootstrap p < 0.05 after Holm over the five families, both halves positive.
+- Rescued = both passes. Promising = real raw p < 0.05 only. Otherwise not rescued. Only rescued parts are tried inside MINT.
+Shown for every finalist: results in rising, falling, sideways, crash, calm, wild, false-breakout, announcement and thin-trading periods.
