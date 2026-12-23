@@ -34,3 +34,8 @@ Computed in filter1.py for a 10- and a 20-point difference.
   S&P 500 5- and 60-day change, VIX vs its last year, geopolitical risk index vs its last year, 7-day Bitcoin funding (Bitcoin, from 2020), futures traders' net position vs its last 3 years (gold), gold's 20-day change (Bitcoin).
   Trained on the outside clues plus try 1's 13. The exam period is used a second time, so M1 is judged with Holm over all 8 filter tests of both tries.
 - Control, for both tries: a made-up clue that separates fake rates by about 10 or 15 points is added to the real signals (60 runs each, F1 only). It shows whether this test would see a filter that works.
+## Outcome (23 Dec 2026)
+- FILTER-1 FAILS: 0 of 8 (2 tries x 2 filters x 2 assets), all Holm 1.00. Upper 95% bounds on blocked minus allowed fake rate are 3.4 to 8.0 points, so a 10-point filter from these clues is ruled out on the pooled signals.
+- Control: the made-up clues came out stronger than registered (about 16 and 24 points, not 10 and 15); the test saw them in 95-100% of runs. It was not checked at 10 points.
+- Try 2 trees on MINT's own Bitcoin signals: +0.3 points a year, but it blocked 36% of the big winners in the pooled exam and fails M1, M2 and M3. The other filters lowered it.
+- Most signals come from 2h-8h charts. MINT's own daily rule has 139 Bitcoin and 14 gold signals, too few to judge alone. The exam years are now spent for this question.

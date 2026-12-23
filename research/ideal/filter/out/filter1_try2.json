@@ -1,0 +1,798 @@
+{
+ "needed": {
+  "10 points": 649,
+  "10 points, 4 tests": 922,
+  "20 points": 141,
+  "20 points, 4 tests": 200
+ },
+ "btc": {
+  "all": {
+   "signals": 3500,
+   "not_overlapping": 2235,
+   "effective": 1891,
+   "faded_pct": 62.8
+  },
+  "practice": {
+   "signals": 2104,
+   "not_overlapping": 1367,
+   "effective": 1188,
+   "faded_pct": 60.5
+  },
+  "exam": {
+   "signals": 1396,
+   "not_overlapping": 868,
+   "effective": 820,
+   "faded_pct": 66.3
+  },
+  "by_rule": {
+   "mom201d": {
+    "signals": 168,
+    "not_overlapping": 168,
+    "effective": 205,
+    "faded_pct": 59.5,
+    "practice": 98
+   },
+   "mom301d": {
+    "signals": 139,
+    "not_overlapping": 139,
+    "effective": 102,
+    "faded_pct": 55.4,
+    "practice": 82
+   },
+   "mom302h": {
+    "signals": 1824,
+    "not_overlapping": 1824,
+    "effective": 1865,
+    "faded_pct": 64.5,
+    "practice": 1118
+   },
+   "mom304h": {
+    "signals": 852,
+    "not_overlapping": 852,
+    "effective": 971,
+    "faded_pct": 61.7,
+    "practice": 506
+   },
+   "mom308h": {
+    "signals": 418,
+    "not_overlapping": 418,
+    "effective": 467,
+    "faded_pct": 62.2,
+    "practice": 245
+   },
+   "mom451d": {
+    "signals": 99,
+    "not_overlapping": 99,
+    "effective": 113,
+    "faded_pct": 57.6,
+    "practice": 55
+   }
+  },
+  "control": {
+   "weak": {
+    "avg_difference": 15.8,
+    "seen_pct": 98
+   },
+   "medium": {
+    "avg_difference": 23.8,
+    "seen_pct": 100
+   }
+  }
+ },
+ "gold": {
+  "all": {
+   "signals": 2520,
+   "not_overlapping": 1427,
+   "effective": 1159,
+   "faded_pct": 63.7
+  },
+  "practice": {
+   "signals": 1297,
+   "not_overlapping": 745,
+   "effective": 651,
+   "faded_pct": 64.8
+  },
+  "exam": {
+   "signals": 1223,
+   "not_overlapping": 682,
+   "effective": 517,
+   "faded_pct": 62.6
+  },
+  "by_rule": {
+   "mom201d": {
+    "signals": 301,
+    "not_overlapping": 301,
+    "effective": 296,
+    "faded_pct": 65.1,
+    "practice": 163
+   },
+   "mom301d": {
+    "signals": 249,
+    "not_overlapping": 249,
+    "effective": 247,
+    "faded_pct": 67.5,
+    "practice": 139
+   },
+   "mom304h": {
+    "signals": 1059,
+    "not_overlapping": 1059,
+    "effective": 1015,
+    "faded_pct": 64.0,
+    "practice": 523
+   },
+   "mom308h": {
+    "signals": 571,
+    "not_overlapping": 571,
+    "effective": 568,
+    "faded_pct": 64.4,
+    "practice": 284
+   },
+   "mom451d": {
+    "signals": 182,
+    "not_overlapping": 182,
+    "effective": 205,
+    "faded_pct": 58.2,
+    "practice": 106
+   },
+   "sma1d": {
+    "signals": 14,
+    "not_overlapping": 14,
+    "effective": 13,
+    "faded_pct": 50.0,
+    "practice": 7
+   },
+   "sma4h": {
+    "signals": 95,
+    "not_overlapping": 95,
+    "effective": 97,
+    "faded_pct": 61.1,
+    "practice": 50
+   },
+   "sma8h": {
+    "signals": 49,
+    "not_overlapping": 49,
+    "effective": 48,
+    "faded_pct": 49.0,
+    "practice": 25
+   }
+  },
+  "control": {
+   "weak": {
+    "avg_difference": 16.0,
+    "seen_pct": 98
+   },
+   "medium": {
+    "avg_difference": 25.0,
+    "seen_pct": 100
+   }
+  }
+ },
+ "clues": [
+  {
+   "asset": "gold",
+   "clue": "since last exit",
+   "practice": -0.099,
+   "p": 0.00025,
+   "exam": -0.038,
+   "exam_t": -1.19,
+   "holm": 0.012
+  },
+  {
+   "asset": "btc",
+   "clue": "signals in 120",
+   "practice": 0.073,
+   "p": 0.0021,
+   "exam": -0.005,
+   "exam_t": -0.16,
+   "holm": 0.093
+  },
+  {
+   "asset": "gold",
+   "clue": "signals in 120",
+   "practice": 0.075,
+   "p": 0.0039,
+   "exam": -0.001,
+   "exam_t": -0.04,
+   "holm": 0.172
+  },
+  {
+   "asset": "btc",
+   "clue": "gold 20d",
+   "practice": -0.055,
+   "p": 0.072,
+   "exam": 0.043,
+   "exam_t": 1.5,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "vol 10/60",
+   "practice": -0.037,
+   "p": 0.096,
+   "exam": -0.021,
+   "exam_t": -0.63,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "speed 5 bars",
+   "practice": -0.052,
+   "p": 0.1,
+   "exam": -0.06,
+   "exam_t": -1.89,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "taker share",
+   "practice": -0.04,
+   "p": 0.16,
+   "exam": -0.07,
+   "exam_t": -2.68,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "GPR vs year",
+   "practice": 0.034,
+   "p": 0.17,
+   "exam": -0.023,
+   "exam_t": -0.78,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "straightness",
+   "practice": -0.034,
+   "p": 0.21,
+   "exam": -0.057,
+   "exam_t": -1.79,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "below 180-high",
+   "practice": -0.042,
+   "p": 0.24,
+   "exam": -0.021,
+   "exam_t": -0.63,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "dollar 5d",
+   "practice": 0.035,
+   "p": 0.24,
+   "exam": -0.075,
+   "exam_t": -2.24,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "largest bar share",
+   "practice": 0.028,
+   "p": 0.24,
+   "exam": 0.008,
+   "exam_t": 0.35,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "dollar 5d",
+   "practice": 0.042,
+   "p": 0.25,
+   "exam": 0.017,
+   "exam_t": 0.48,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "straightness",
+   "practice": -0.023,
+   "p": 0.25,
+   "exam": -0.121,
+   "exam_t": -3.67,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "funding 7d",
+   "practice": -0.026,
+   "p": 0.28,
+   "exam": 0.007,
+   "exam_t": 0.21,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "volume 10/60",
+   "practice": 0.026,
+   "p": 0.29,
+   "exam": -0.044,
+   "exam_t": -1.38,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "US release",
+   "practice": -0.02,
+   "p": 0.31,
+   "exam": -0.011,
+   "exam_t": -0.39,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "S&P 60d",
+   "practice": 0.029,
+   "p": 0.34,
+   "exam": -0.002,
+   "exam_t": -0.06,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "US release",
+   "practice": -0.024,
+   "p": 0.38,
+   "exam": -0.054,
+   "exam_t": -1.85,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "S&P 5d",
+   "practice": -0.029,
+   "p": 0.41,
+   "exam": 0.032,
+   "exam_t": 0.85,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "volume 10/60",
+   "practice": -0.024,
+   "p": 0.42,
+   "exam": -0.019,
+   "exam_t": -0.59,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "below 180-high",
+   "practice": -0.02,
+   "p": 0.43,
+   "exam": -0.005,
+   "exam_t": -0.2,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "S&P 5d",
+   "practice": 0.019,
+   "p": 0.48,
+   "exam": 0.027,
+   "exam_t": 0.88,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "VIX vs year",
+   "practice": -0.02,
+   "p": 0.48,
+   "exam": 0.003,
+   "exam_t": 0.1,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "vol 10/60",
+   "practice": -0.021,
+   "p": 0.49,
+   "exam": 0.019,
+   "exam_t": 0.62,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "last result",
+   "practice": -0.018,
+   "p": 0.5,
+   "exam": -0.052,
+   "exam_t": -1.7,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "futures traders",
+   "practice": 0.025,
+   "p": 0.52,
+   "exam": -0.046,
+   "exam_t": -0.89,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "10y 5d",
+   "practice": 0.021,
+   "p": 0.52,
+   "exam": -0.017,
+   "exam_t": -0.49,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "above 150-mean",
+   "practice": 0.013,
+   "p": 0.55,
+   "exam": -0.019,
+   "exam_t": -0.71,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "10y 60d",
+   "practice": -0.024,
+   "p": 0.55,
+   "exam": -0.022,
+   "exam_t": -0.52,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "dollar 60d",
+   "practice": 0.015,
+   "p": 0.63,
+   "exam": -0.069,
+   "exam_t": -1.65,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "GPR vs year",
+   "practice": 0.014,
+   "p": 0.68,
+   "exam": 0.042,
+   "exam_t": 1.18,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "speed 5 bars",
+   "practice": 0.011,
+   "p": 0.69,
+   "exam": -0.095,
+   "exam_t": -3.12,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "above 150-mean",
+   "practice": 0.01,
+   "p": 0.76,
+   "exam": 0.004,
+   "exam_t": 0.14,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "vol 60/250",
+   "practice": 0.009,
+   "p": 0.76,
+   "exam": 0.036,
+   "exam_t": 1.05,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "VIX vs year",
+   "practice": -0.009,
+   "p": 0.81,
+   "exam": 0.009,
+   "exam_t": 0.19,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "10y 5d",
+   "practice": -0.006,
+   "p": 0.83,
+   "exam": -0.018,
+   "exam_t": -0.46,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "largest bar share",
+   "practice": -0.006,
+   "p": 0.85,
+   "exam": 0.025,
+   "exam_t": 0.79,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "vol 60/250",
+   "practice": 0.004,
+   "p": 0.86,
+   "exam": 0.052,
+   "exam_t": 1.49,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "10y 60d",
+   "practice": 0.005,
+   "p": 0.86,
+   "exam": -0.036,
+   "exam_t": -0.91,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "S&P 60d",
+   "practice": 0.004,
+   "p": 0.93,
+   "exam": -0.029,
+   "exam_t": -0.62,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "real yield 60d",
+   "practice": 0.002,
+   "p": 0.94,
+   "exam": -0.032,
+   "exam_t": -0.83,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "real yield 60d",
+   "practice": 0.002,
+   "p": 0.96,
+   "exam": 0.01,
+   "exam_t": 0.22,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "since last exit",
+   "practice": -0.001,
+   "p": 0.96,
+   "exam": 0.009,
+   "exam_t": 0.3,
+   "holm": 1
+  },
+  {
+   "asset": "gold",
+   "clue": "dollar 60d",
+   "practice": -0.001,
+   "p": 0.99,
+   "exam": 0.051,
+   "exam_t": 1.09,
+   "holm": 1
+  },
+  {
+   "asset": "btc",
+   "clue": "last result",
+   "practice": -0.0,
+   "p": 0.99,
+   "exam": -0.004,
+   "exam_t": -0.15,
+   "holm": 1
+  }
+ ],
+ "filters": [
+  {
+   "asset": "btc",
+   "filter": "F1 logistic",
+   "blocked_pct": 31.16045845272206,
+   "practice_out_of_economy_diff": 0.6848987750927127,
+   "practice_t": 0.2502918341680857,
+   "fake_blocked": 66.20689655172414,
+   "fake_allowed": 66.28511966701353,
+   "diff": -0.07822311528938863,
+   "lo": -5.619298665840781,
+   "hi": 5.462852435262004,
+   "p": 0.5110370182686574,
+   "big_winners_blocked_pct": 22.857142857142858,
+   "avg_result_blocked": 0.04610626373006419,
+   "avg_result_allowed": 0.09447919492611837,
+   "by_economy": {
+    "2022 fall": [
+     73.0,
+     69.0,
+     118,
+     410
+    ],
+    "2023 recovery": [
+     66.0,
+     65.0,
+     102,
+     395
+    ],
+    "2024-25 rally": [
+     63.0,
+     65.0,
+     215,
+     591
+    ]
+   },
+   "auc": 0.5017272049119182,
+   "holm": 0.5110370182686574,
+   "holm_8": 1
+  },
+  {
+   "asset": "btc",
+   "filter": "F2 trees",
+   "blocked_pct": 39.183381088825215,
+   "practice_out_of_economy_diff": 6.247057711059345,
+   "practice_t": 2.9502994479811924,
+   "fake_blocked": 67.45886654478977,
+   "fake_allowed": 65.48881036513545,
+   "diff": 1.9700561796543115,
+   "lo": -4.095312562707695,
+   "hi": 8.035424922016318,
+   "p": 0.26218753659412297,
+   "big_winners_blocked_pct": 36.42857142857142,
+   "avg_result_blocked": 0.07807671437526914,
+   "avg_result_allowed": 0.08026238902627265,
+   "by_economy": {
+    "2022 fall": [
+     78.0,
+     66.0,
+     141,
+     410
+    ],
+    "2023 recovery": [
+     62.0,
+     67.0,
+     149,
+     395
+    ],
+    "2024-25 rally": [
+     65.0,
+     64.0,
+     257,
+     591
+    ]
+   },
+   "auc": 0.5070121076490504,
+   "holm": 1,
+   "holm_8": 1
+  },
+  {
+   "asset": "gold",
+   "filter": "F1 logistic",
+   "blocked_pct": 27.06459525756337,
+   "practice_out_of_economy_diff": -2.701776921430099,
+   "practice_t": -0.8410044826118364,
+   "fake_blocked": 63.44410876132931,
+   "fake_allowed": 62.21973094170403,
+   "diff": 1.2243778196252775,
+   "lo": -4.917860241253978,
+   "hi": 7.366615880504533,
+   "p": 0.34800901102242904,
+   "big_winners_blocked_pct": 26.01626016260163,
+   "avg_result_blocked": 0.1048721873309999,
+   "avg_result_allowed": 0.16205718660020357,
+   "by_economy": {
+    "2016-18": [
+     63.0,
+     64.0,
+     113,
+     360
+    ],
+    "2019-20": [
+     70.0,
+     56.0,
+     64,
+     278
+    ],
+    "2021-22": [
+     68.0,
+     62.0,
+     85,
+     281
+    ],
+    "2023-25": [
+     52.0,
+     66.0,
+     69,
+     304
+    ]
+   },
+   "auc": 0.5000799155178811,
+   "holm": 0.6960180220448581,
+   "holm_8": 1
+  },
+  {
+   "asset": "gold",
+   "filter": "F2 trees",
+   "blocked_pct": 24.693376941946035,
+   "practice_out_of_economy_diff": -7.2139263540997645,
+   "practice_t": -2.177375684465758,
+   "fake_blocked": 63.90728476821192,
+   "fake_allowed": 62.106406080347455,
+   "diff": 1.8008786878644711,
+   "lo": -3.843555510609716,
+   "hi": 7.445312886338659,
+   "p": 0.26587212086337275,
+   "big_winners_blocked_pct": 21.138211382113823,
+   "avg_result_blocked": 0.09225576487444925,
+   "avg_result_allowed": 0.1643935542474038,
+   "by_economy": {
+    "2016-18": [
+     66.0,
+     63.0,
+     109,
+     360
+    ],
+    "2019-20": [
+     63.0,
+     58.0,
+     51,
+     278
+    ],
+    "2021-22": [
+     68.0,
+     62.0,
+     84,
+     281
+    ],
+    "2023-25": [
+     55.0,
+     65.0,
+     58,
+     304
+    ]
+   },
+   "auc": 0.5059522790193224,
+   "holm": 0.7976163625901183,
+   "holm_8": 1
+  }
+ ],
+ "mint_own": {
+  "F1 logistic": {
+   "signals_blocked": {
+    "btc": [
+     58,
+     26
+    ],
+    "gold": [
+     12,
+     0
+    ]
+   },
+   "btc": {
+    "base": 8.8,
+    "filtered": 5.46
+   },
+   "gold": {
+    "base": 4.03,
+    "filtered": 4.03
+   }
+  },
+  "F2 trees": {
+   "signals_blocked": {
+    "btc": [
+     58,
+     29
+    ],
+    "gold": [
+     12,
+     0
+    ]
+   },
+   "btc": {
+    "base": 8.8,
+    "filtered": 9.06
+   },
+   "gold": {
+    "base": 4.03,
+    "filtered": 4.03
+   }
+  }
+ }
+}

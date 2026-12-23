@@ -8,6 +8,7 @@ from sklearn.ensemble import GradientBoostingClassifier
 HERE = os.path.dirname(os.path.abspath(__file__)); os.environ["TRY"] = "3"
 sys.path.insert(0, os.path.join(HERE, "..", "sim")); sys.path.insert(0, os.path.join(HERE, "..", "v1"))
 import fast as F, sim, pit
+T2 = "try2" in sys.argv
 UTC = dt.timezone.utc; END = dt.datetime(2025, 7, 1, tzinfo=UTC).timestamp(); D0 = lambda y, m=1, d=1: dt.datetime(y, m, d, tzinfo=UTC).timestamp(); H = 3600; DAY = 86400
 SPLIT = {"btc": D0(2022), "gold": D0(2016)}
 ECO = {"btc": [(D0(2014), "2014-16"), (D0(2017), "2017"), (D0(2018), "2018"), (D0(2019), "2019"), (D0(2020), "2020"), (D0(2021), "2021"), (D0(2022), "2022 fall"), (D0(2023), "2023 recovery"), (D0(2024), "2024-25 rally")],
@@ -81,10 +82,41 @@ def free(sig):  # largest set of signals that do not overlap in time
 def need(d, f=.72, share=1 / 3, al=.05, pw=.8):
     z = NormalDist().inv_cdf(1 - al / 2) + NormalDist().inv_cdf(pw); a, b = f + d * (1 - share), f - d * share; return math.ceil(z * z * (a * (1 - a) / share + b * (1 - b) / (1 - share)) / d ** 2)
 
+OUT = {"btc": ["dollar 5d", "dollar 60d", "10y 5d", "10y 60d", "real yield 60d", "S&P 5d", "S&P 60d", "VIX vs year", "GPR vs year", "funding 7d", "gold 20d"], "gold": ["dollar 5d", "dollar 60d", "10y 5d", "10y 60d", "real yield 60d", "S&P 5d", "S&P 60d", "VIX vs year", "GPR vs year", "futures traders"]}
+def outside(sig, a):
+    """Clues from other markets, last value published by the time of the buy."""
+    P = lambda s: dt.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp(); C = {}
+    def ser(n, f):
+        q = sorted((P(r["available_at"]), f(r)) for r in pit.series(n) if f(r) is not None); q = np.array(q, float); return q[q[:, 0] <= END]
+    fl = lambda k: lambda r: float(r[k]) if r[k] not in (None, "") else None
+    chg = lambda q, k, log: np.c_[q[k:, 0], (np.log(q[k:, 1] / q[:-k, 1]) if log else q[k:, 1] - q[:-k, 1])]
+    rel = lambda q, k: np.c_[q[k:, 0], [(q[i, 1] - q[i - k:i, 1].mean()) / (q[i - k:i, 1].std() + 1e-12) for i in range(k, len(q))]]
+    dx, ty, ry, sp, vx, gp = ser("y_dxy_lh", fl("close")), ser("f_dgs10", fl("value")), ser("f_dfii10_lh", fl("value")), ser("y_spx_lh", fl("close")), ser("y_vix_lh", fl("close")), ser("g_gpr_1d", fl("gprd"))
+    ty, gp = ty[ty[:, 0] > D0(1998)], gp[gp[:, 0] > D0(1998)]; vx[:, 1] = np.log(vx[:, 1])
+    L = [chg(dx, 5, 1), chg(dx, 60, 1), chg(ty, 5, 0), chg(ty, 60, 0), chg(ry, 60, 0), chg(sp, 5, 1), chg(sp, 60, 1), rel(vx, 250), rel(gp, 365)]
+    if a == "btc":
+        f = ser("b_btc_funding_8h_v", fl("funding_rate_8h")); L += [np.c_[f[20:, 0], np.convolve(f[:, 1], np.ones(21) / 21, "valid")], chg(ser("y_gold_fut_lh", fl("close")), 20, 1)]
+    else: L += [rel(ser("c_gold_cot_legacy_lh", lambda r: (float(r["nc_long"]) - float(r["nc_short"])) / float(r["open_interest"])), 156)]
+    t = np.array([s["t0"] for s in sig]); o = []
+    for q in L:
+        i = np.searchsorted(q[:, 0], t, "right") - 1; o.append(np.where((i >= 0) & (t - q[np.maximum(i, 0), 0] < 45 * DAY), q[np.maximum(i, 0), 1], np.nan))
+    return np.array(o).T
+
+def control(q, seed=1):
+    """Would the test see a working filter? A made-up clue tied to the outcome, added to the real clues."""
+    Z, tr, y, mo = q["Z"], q["tr"], q["y"], q["mo"]; ex = ~tr; O = {}
+    for lab, k in (("weak", .25), ("medium", .37)):
+        rng = np.random.default_rng(seed); d_, ps = [], 0
+        for _ in range(60):
+            c = rng.standard_normal(len(y)) + k * (y - y.mean()) / y.std(); X = np.c_[Z, c]; M = LogisticRegression(C=.1, max_iter=500).fit(X[tr], y[tr]); sc = M.predict_proba(X)[:, 1]; b = sc < np.quantile(sc[tr], 1 / 3)
+            d, s, t = diff((~y[ex]).astype(float), b[ex], mo[ex]); d_.append(100 * d); ps += d >= .10 and st.norm.sf(t) < .05 / 8
+        O[lab] = dict(avg_difference=round(float(np.mean(d_)), 1), seen_pct=round(100 * ps / 60))
+    return O
+
 def main():
     S = load(sys.argv[1]); R = {"needed": {"10 points": need(.10), "10 points, 4 tests": need(.10, al=.05 / 4), "20 points": need(.20), "20 points, 4 tests": need(.20, al=.05 / 4)}}; ST = {}; tests = []; ft = []
     for a in ("btc", "gold"):
-        sig = [s for r, tf in RULES[a] for s in signals(a, r, tf, S)]; sig = [s for s in sig if not (s["t0"] < SPLIT[a] < s["t1"])]; X = np.array([s["x"] for s in sig]); tr = np.array([s["t0"] < SPLIT[a] for s in sig])
+        sig = [s for r, tf in RULES[a] for s in signals(a, r, tf, S)]; sig = [s for s in sig if not (s["t0"] < SPLIT[a] < s["t1"])]; X = np.array([s["x"] for s in sig]); X = np.c_[X, outside(sig, a)] if T2 else X; tr = np.array([s["t0"] < SPLIT[a] for s in sig])
         ru = np.array([s["rule"] + s["tf"] for s in sig]); y = np.array([s["good"] for s in sig]); res = np.array([s["res"] for s in sig]); mo = np.array([dt.datetime.fromtimestamp(s["t0"], UTC).strftime("%Y%m") for s in sig])
         ec = np.array([max(e for e in ECO[a] if e[0] <= s["t0"])[1] for s in sig]); Z = np.zeros_like(X)
         for q in np.unique(ru):
@@ -95,7 +127,8 @@ def main():
         eff = lambda m: (y[m].std() ** 2) / cl_se((y[m] - y[m].mean()) / m.sum(), mo[m]) ** 2
         cnt = lambda m: dict(signals=int(m.sum()), not_overlapping=free([s for s, k in zip(sig, m) if k]), effective=round(eff(m)), faded_pct=round(100 * (1 - y[m].mean()), 1))
         R[a] = dict(all=cnt(tr | True), practice=cnt(tr), exam=cnt(~tr), by_rule={q: cnt(ru == q) | dict(practice=int((tr & (ru == q)).sum())) for q in np.unique(ru)})
-        for j, nm in enumerate(NAMES):
+        R[a]["control"] = control(dict(Z=Z, tr=tr, y=y, mo=mo))
+        for j, nm in enumerate(NAMES + (OUT[a] if T2 else [])):
             if Z[tr, j].std() == 0: continue
             r, t = rho(Z[tr, j], res[tr], mo[tr]); r2, t2 = rho(Z[~tr, j], res[~tr], mo[~tr]) if Z[~tr, j].std() > 0 else (np.nan, np.nan); tests.append(dict(asset=a, clue=nm, practice=round(r, 3), p=2 * st.norm.sf(abs(t)), exam=round(r2, 3), exam_t=round(t2, 2)))
         ST[a] = dict(sig=sig, Z=Z, tr=tr, y=y, res=res, mo=mo, ec=ec, ru=ru)
@@ -111,8 +144,11 @@ def main():
     tests.sort(key=lambda q: q["p"]); m = 0
     for i, q in enumerate(tests): m = max(m, min(1, q["p"] * (len(tests) - i))); q["holm"] = round(m, 3); q["p"] = float(f"{q['p']:.2g}")
     for i, q in enumerate(sorted(ft, key=lambda q: q["p"])): q["holm"] = min(1, q["p"] * (4 - i))
+    if T2:
+        old = json.load(open(f"{HERE}/out/filter1.json"))["filters"]; al = sorted([q["p"] for q in ft + old])
+        for q in ft: q["holm_8"] = min(1, q["p"] * (8 - al.index(q["p"])))
     R["clues"], R["filters"] = tests, ft; R["mint_own"] = own(ST)
-    json.dump(R, open(f"{HERE}/out/filter1.json", "w"), indent=1, default=float); return R
+    json.dump(R, open(f"{HERE}/out/filter1{'_try2' if T2 else ''}.json", "w"), indent=1, default=float); return R
 
 def own(ST):
     """M4: version 1 with the filter on MINT's own daily signals, exam years, real prices, low funding."""
