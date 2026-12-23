@@ -55,7 +55,7 @@ def judge(s, T, side):
     """Cost of a pretend order against the middle price when it was placed, in hundredths of a percent."""
     g = 1 if side == "buy" else -1; v = s["venue"]; mk, tk = FEES[v]; t0 = int(s["ms"]); b, a = float(s["bid"]), float(s["ask"]); mid = (a + b) / 2; half = (a - b) / 2; px = b if g > 0 else a; ahead = float(s["bid_size"] if g > 0 else s["ask_size"]); now = 1e4 * (half / mid + tk); done = None; seen = 0.; last = mid
     for m, p, q, d in T:
-        if m <= t0: continue
+        if m <= t0 + 1000: continue                                                      # a real order needs up to a second to arrive
         if m > t0 + WAIT * 60000: break
         last = p
         if g * (px - p) > 0: done = m; break                                       # traded through our price
