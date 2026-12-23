@@ -25,3 +25,8 @@ Points a year = saving x 21.4 trades of the book x half / 100.
 aggTrades only, every 16th day from 2020-01-01 to 2025-06-30, same H decisions: best price = last trade on each side, resting order filled only by a trade through the price (lost: queue, sizes, imbalance). Methods 1 and 2 and the finalist if it can be run.
 ## Map
 profit.py's formula and perfect.py's Bitcoin book recomputed at the measured costs. Nearly-profitable signals: break-even cost a side = saved result before cost / turnover, from saved files only, nothing re-optimised.
+## Amendment 1 (23 Dec 2026, before any result was looked at)
+- The archive's files start at midnight, so 00:01 decisions have one minute of history instead of ten: the calm rule sees only that minute there. 2023-05-17's file starts at 08:46; its earlier cases are missing.
+- Fees: the exchanges' web pages cannot be opened from here. Deribit's and Kraken's fees were read from their public data feeds today (get_instrument: 0.00015 / 0.00035; feeschedules, first tier: 0.02 / 0.05%). Binance and Coinbase come from search results only.
+- Longer check also shows the orders against the day's move.
+- Before exam, day's own-trade dates outside the every-second-day list count only in sample B.
