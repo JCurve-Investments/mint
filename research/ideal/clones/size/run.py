@@ -24,6 +24,12 @@ def search(B, tr, seed):
     return S.LO + np.clip(mu, 0, 1) * span
 
 
+def spike(B, tr):
+    """Try 2: the best single spike rule on the training eras."""
+    X = np.array([np.r_[S.OLD[:4], k, m, S.OLD[6:]] for k in (1.2, 1.4, 1.6, 1.8, 2.0, 2.5) for m in (0, .25, .5, .75, 1)]); G = gains(B, X, tr)[:, tr]
+    return X[int(np.argmax((G + np.minimum(G, 0)).mean(1)))][None]
+
+
 def team(B, T, tr, cm=1.0):
     """The team's average holding, levelled on the training eras. Each clone runs its own brake; costs are charged on the team's actual trades."""
     Q, era, K, sb, vb = B; m = np.isin(era, np.flatnonzero(tr)); tv = np.sqrt((vb[tr] ** 2).mean()); W = np.zeros(len(era))
@@ -49,12 +55,12 @@ def train():
 def yearfall(x, yr): return np.array([1 - np.exp((lambda c: (c - np.maximum(np.maximum.accumulate(c), 0)).min())(np.log1p(x[yr == y]).cumsum())) for y in np.unique(yr)])
 
 
-def exam():
-    C = json.load(open(f"{S.HERE}/out/clones.json")); rng = np.random.default_rng(77); O, pool, fall, diff_b, z = {}, {}, {}, [], []
+def exam(two=False):
+    C = None if two else json.load(open(f"{S.HERE}/out/clones.json")); pick = {}; rng = np.random.default_rng(77); O, pool, fall, diff_b, z = {}, {}, {}, [], []
     for a in ("btc", "gold"):
         B = setup(a); Q, era, K, sb, vb = B; m = era >= 0; old, new, new2, H = (np.zeros(len(era)) for _ in range(4)); old2, Ho, no = np.zeros(len(era)), np.zeros(len(era)), np.zeros(len(era)); exact = S.go(Q, S.sizes(Q, S.OLD))[1]
         for h in range(K):
-            tr = np.arange(K) != h; T = np.array(C[a][str(h)]["clones"]); i = era == h; hh, n = team(B, T, tr); t = [S.OLD]; h0, n0 = team(B, t, tr); no[i], Ho[i], old2[i] = n0[i], h0[i], team(B, t, tr, 2.0)[1][i]; new[i], H[i] = n[i], hh[i]; new2[i] = team(B, T, tr, 2.0)[1][i]
+            tr = np.arange(K) != h; T = spike(B, tr) if two else np.array(C[a][str(h)]["clones"]); pick.setdefault(a, []).append(T[0, 4:6].tolist()); i = era == h; hh, n = team(B, T, tr); t = [S.OLD]; h0, n0 = team(B, t, tr); no[i], Ho[i], old2[i] = n0[i], h0[i], team(B, t, tr, 2.0)[1][i]; new[i], H[i] = n[i], hh[i]; new2[i] = team(B, T, tr, 2.0)[1][i]
         o, n = no[m], new[m]; v = o.std() * ann; g = lambda x, y: 100 * (sharpe(y) - sharpe(x)) * x.std() * ann
         eg = [round(g(no[era == e], new[era == e]), 2) for e in range(K)]; q = n * o.std() / n.std(); yr = np.array([d.year for d in Q["days"][m]]); fo, fn = yearfall(o, yr), yearfall(q, yr)
         dd = lambda x: 100 * float(-S.F.maxdd(x[None])[0]); cagr = lambda x: 100 * float(np.prod(1 + x) ** (365 / len(x)) - 1)
@@ -66,9 +72,10 @@ def exam():
     G = .5 * (O["btc"]["gain"] + O["gold"]["gain"]); b = .5 * (diff_b[0] + diff_b[1]); p = float((b - b.mean() >= G).mean())
     rel = 1 - .5 * sum(fall[a][1].mean() / fall[a][0].mean() for a in fall); rb = 1 - .5 * sum(fall[a][3] / fall[a][2] for a in fall)
     M = dict(gain=round(G, 2), se=round(float(b.std()), 2), smallest_reliable_gain=round(2.8 * float(b.std()), 2), p=round(p, 4), fall_reduction_pct=round(100 * float(rel), 1), fall_better_share=round(float((rb > 0).mean()), 4), positive_eras={a: f"{sum(x > 0 for x in O[a]['era_gain'])}/{len(O[a]['era_gain'])}" for a in O})
-    M["profit"] = bool(G > 0 and p < .025); M["safety"] = bool(rel >= .10 and (rb > 0).mean() >= .975 and G >= 0)
-    M["steady"] = bool((sum(x > 0 for x in O["btc"]["era_gain"]) >= 5 or sum(x > 0 for x in O["gold"]["era_gain"]) >= 5) and min(O["btc"]["gain"], O["gold"]["gain"]) >= -.5); M["joins_merge"] = M["steady"] and (M["profit"] or M["safety"])
-    json.dump(dict(marks=M, assets=O), open(f"{S.HERE}/out/exam.json", "w"), indent=1); print(json.dumps(dict(marks=M, assets=O), indent=1))
+    M["profit"] = bool(G > 0 and p < (.0125 if two else .025)); M["safety"] = bool(rel >= .10 and (rb > 0).mean() >= (.9875 if two else .975) and G >= 0)
+    M["steady"] = bool((sum(x > 0 for x in O["btc"]["era_gain"]) >= 5 or sum(x > 0 for x in O["gold"]["era_gain"]) >= 5) and min(O["btc"]["gain"], O["gold"]["gain"]) >= -.5); M["steady"] = M["steady"] and (not two or O["gold"]["gain"] > 0); M["joins_merge"] = M["steady"] and (M["profit"] or M["safety"])
+    if two: M["picked_k_m"] = pick | {f"{a}_all_eras": spike(setup(a), np.ones(setup(a)[2], bool))[0, 4:6].tolist() for a in O}
+    json.dump(dict(marks=M, assets=O), open(f"{S.HERE}/out/exam{'2' if two else ''}.json", "w"), indent=1); print(json.dumps(dict(marks=M, assets=O), indent=1))
 
 
-if __name__ == "__main__": {"train": train, "exam": exam}[sys.argv[1]]()
+if __name__ == "__main__": {"train": train, "exam": exam, "exam2": lambda: exam(True)}[sys.argv[1]]()

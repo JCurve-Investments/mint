@@ -26,3 +26,13 @@ Reported without a mark: raw return and worst fall; the smallest gain this test 
 ## Amendment 1 (before any training or result)
 A plumbing check showed that merely passing today's sizing through the team machinery (trade band applied once to the average, brake inside each clone) lifts its Sharpe slightly
 (Bitcoin 1.49 -> 1.53, gold 0.58 -> 0.60). That is not a clone's skill. All marks therefore compare with today's sizing run through the same machinery; the comparison with today's exact rule is reported too.
+## Outcome of try 1 (23 Dec 2026): FAILED
+Unseen-period gain -0.7 points a year (Bitcoin -1.5, gold +0.1), p 0.73; worst yearly fall 5% larger, not smaller. Bitcoin clones gained 5-14 points on eras they trained on and lost on hidden ones.
+Check after the exam (check.py): the accounting recounts exactly. But with a real sizing lesson planted in Bitcoin's prices, worth about 9 points to a rule told the lesson, the clones recovered only 0.2-1.3.
+So ten settings are too many for the number of real trends available: try 1 could not have found even a good lesson reliably.
+## Amendment 2: try 2, one lesson at a time (written before it is run)
+Clones may change ONE thing only: after a volatility spike (5-day volatility above k times 60-day), keep share m of the bet until it passes. k from 1.2, 1.4, 1.6, 1.8, 2.0, 2.5; m from 0, 0.25, 0.5, 0.75, 1 (1 = today).
+Everything else stays today's. For each hidden era the clones are scored on the other eras exactly as in try 1 (no distance penalty) and the best one is used.
+**Not a clean test, and stated as such:** the planted check also printed this family's best Bitcoin result on unaltered prices (+5.7 points, best of 6 settings, chosen with hindsight). That is why this family is tried, so
+Bitcoin's result is flattered. Gold has not been looked at for this family. Marks as before but halved error for the second try: p < 0.0125 and 98.75% of year-resamples; Steady additionally requires gold's gain
+to be positive, because gold is the part not yet seen. If it passes, it joins the merge as a candidate only.
