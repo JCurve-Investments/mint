@@ -20,3 +20,10 @@ Compare with INTEL-1 on its own book (Bitcoin only, 2018 on) with my code.
 - Statistics: mean and spread of z = normal score of 1-p; share below .05, above .95; Storey share of nulls on folded p (lambda .5), and one-sided. Error by resampling whole studies, and by simulating pure luck with correlation 0, .2, .5 inside studies.
 - Average true effect = mean z x the typical error of that kind of test, with a 90% range by studies.
 - Also: mean z without discrete/extreme p (z limited to 3), and by study.
+## Amendments (23 Dec 2026, made while running; none changes a pass mark, there are none)
+1. My first "random early exit" drew the exit as a share of the trade's final length, which uses the future: it showed +1.7 to +3.1 points for a useless rule. Replaced by exits at a constant random rate. The first many-tries table was contaminated by it and was rerun.
+2. My first planting check gave every draw exactly +3 and so tested nothing. Now the average is +3 and draws keep their own luck.
+3. Best-of-N: Holm uses normal p-values (2,000 resamples are too coarse). Skill curves: stronger bets and shading of size were added as choices, so ceilings are not too low.
+4. Map: 31 p-values of four studies that score MINT's live messages of late 2026 (Trade gates, Unified weights, Reader 1, Reader 2) are left out, because this audit may not use days after June 2025. **I had already seen some of these old summary figures while listing files; they are used nowhere.**
+5. Average gain by study leaves out EIGHT-1 D2 (fees only). The stored error of CLONES-V2 E2 is a daily figure and was converted.
+6. Added: the same error and best-of-N tables for January 2021 to May 2025, the window of the +2.6 result.
