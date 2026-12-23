@@ -8,5 +8,5 @@ for l, a in J:
         try:
             u = f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{l}.wikipedia/all-access/user/{urllib.parse.quote(a, safe='')}/daily/2015070100/2025063000"
             d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "research-script/1.0"}), timeout=60))["items"]; json.dump({x["timestamp"][:8]: x["views"] for x in d}, open(f + ".tmp", "w")); os.rename(f + ".tmp", f); print(l, a, len(d), d[0]["timestamp"], d[-1]["timestamp"], flush=True); break
-        except Exception as e: print(l, a, str(e)[:100], flush=True); time.sleep(8 * (k + 1))
+        except Exception as e: print(l, a, str(e)[:100], flush=True); time.sleep(20 * (k + 1))
     time.sleep(2)

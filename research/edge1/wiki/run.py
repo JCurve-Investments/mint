@@ -7,8 +7,8 @@ def views(*k):
     for n in k: s = pd.Series(json.load(open(f"/tmp/e8/raw/e1/wiki/{n}.json"))).astype(float); s.index = pd.to_datetime(s.index); S.append(s[s.index < "2025-07-01"].asfreq("D"))
     return pd.concat(S, axis=1).sum(axis=1, min_count=len(S))
 def clue(a, k, e=0, n=7, b=28): v = views(*k); return R.onto(np.log(v.rolling(n).mean() / v.shift(n).rolling(b).mean()), R.base(a)[0].index, 2 + e, 5)
-SIX = ["en_Bitcoin"] + [f"{l}_Bitcoin" for l in ("de", "es", "fr", "ru", "ja")]
-C = {"btc": (["en_Bitcoin"], "2015-09-01", "2021-01-01", dict(b91=dict(b=91), d3=dict(n=3), six=dict(k=SIX))), "gold": (["en_Gold_as_an_investment"], "2015-09-01", "2020-01-01", dict(b91=dict(b=91), d3=dict(n=3), gold=dict(k=["en_Gold"])))}
+SIX = ["en_Bitcoin"] + [f"{l}_Bitcoin" for l in ("de", "fr", "ru")]
+C = {"btc": (["en_Bitcoin"], "2015-09-01", "2021-01-01", dict(b91=dict(b=91), d3=dict(n=3), four=dict(k=SIX))), "gold": (["en_Gold_as_an_investment"], "2015-09-01", "2020-01-01", dict(b91=dict(b=91), d3=dict(n=3), gold=dict(k=["en_Gold"])))}
 O = {}
 for a, (k, s0, s1, nb) in C.items():
     e0 = str(pd.Timestamp(s1) - R.D)[:10]; e5 = str(pd.Timestamp(s1) - 32 * R.D)[:10]; x = clue(a, k); N = {m: clue(a, **{"k": k, **p}) for m, p in nb.items()}
