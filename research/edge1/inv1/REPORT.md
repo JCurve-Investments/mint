@@ -16,7 +16,7 @@ Stopped in practice, no exam: liqB dollar liquidity on Bitcoin +.028, p .23; liq
 ## The six questions, by source
 | Source | Not priced in because | Public | Known from past price | Free point-in-time history |
 |---|---|---|---|---|
-| Fed, Treasury account, reverse repo | dull weekly data | Thursday 16:30 New York | 15% (Bitcoin), 3% (gold) | yes, 2002; 5 old vintages checked, none revised |
+| Fed, Treasury account, reverse repo | dull weekly data | Thursday 16:30 New York | 15% (Bitcoin), 3% (gold) | yes, 2002; the 2014, 2018, 2020 and 2022 vintages show no revision (2009 returned nothing) |
 | Coin Metrics | slow holders and miners | next day | hash 9%, adr 20%, mvrv 57%, iss 68% | from 2010; only today's version |
 | USDT in lira and real | capital controls | same day | 36% | yes, 2019-20 |
 | GBTC premium | 6-month lock | same day | 38% | 2015 to Jan 2024, now gone |
