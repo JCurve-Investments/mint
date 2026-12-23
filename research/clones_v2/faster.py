@@ -108,4 +108,39 @@ def monthold(stage):
         if len(g) < 15 or j == 0: continue
         z = e - 4; gap = d.GSPC.iloc[z] / d.GSPC.iloc[j - 1] - d.b.iloc[z] / d.b.iloc[j - 1]; L.append((g.index[-1], np.sign(gap) * (d.b.iloc[e] / d.b.iloc[z] - d.GSPC.iloc[e] / d.GSPC.iloc[z]) - .0012))
     x = pd.Series(dict(L)); save("fast_monthend_old", dict(months=len(x), first=str(x.index[0].date()), mean_pct=100 * x.mean(), se=100 * x.std() / len(x) ** .5, p=float(st.ttest_1samp(x, 0, alternative="greater").pvalue), halves=[100 * x[:len(x) // 2].mean(), 100 * x[len(x) // 2:].mean()]))
+NEW = "ADA LTC LINK TRX ETC".split()
+def orders2(stage):
+    """Correction: missed orders gave the saving back, so how long to wait? Bitcoin practice picks the wait, five more coins judge it."""
+    F_ = os.path.join(H_, "out/fast_orders2_choice.json"); O = {}
+    def run(s, W):
+        o, h, l, c = m1(s); ix, p = trendpos(c); dl = np.diff(p, prepend=0); L = []; tot = 0.
+        for k in np.flatnonzero(dl):
+            i, g = ix[k], np.sign(dl[k])
+            if i + 70 >= N1: continue
+            q = c[i]; f = (l[i + 1:i + W + 1].min() < q * (1 - THRU)) if g > 0 else (h[i + 1:i + W + 1].max() > q * (1 + THRU)); cost = MAKE if f else g * (c[i + W] / q - 1) + TAKE; L.append((i, TAKE - cost)); tot += abs(dl[k]) * (TAKE - cost)
+        return L, 100 * tot / (N1 / 525600)
+    if stage == "practice":
+        for W in (2, 5, 15, 30, 60): L, y = run("BTC", W); O[W] = dict(tt(L), saved_per_year_pct=y)
+        b = max(O, key=lambda w: O[w]["mean_pct"]); json.dump(dict(wait=b), open(F_, "w")); O["chosen"] = b
+    else:
+        W = json.load(open(F_))["wait"]; P_ = []
+        for s in NEW: L, y = run(s, W); O[s] = dict(tt(L), saved_per_year_pct=y); P_ += L
+        O["pooled"] = tt(P_)
+    save(f"fast_orders2_{stage}", O)
+def risk2(stage):
+    """Correction: the 24-hour cut protected but gave up profit. Shorter cuts, or only when the 30-day trend is weak."""
+    F_ = os.path.join(H_, "out/fast_risk2_choice.json"); O = {}; ch = None if stage == "practice" else json.load(open(F_)); C_ = [(h, k) for h in (3, 6, 24) for k in ("always", "weak trend")] if stage == "practice" else [tuple(ch["choice"])]; es = lambda x: 100 * float(np.sort(x)[:max(1, len(x) // 50)].mean()); day = np.arange(N1) // 1440; D_ = lambda x: pd.Series(np.bincount(day, x), pd.date_range(E0, periods=day[-1] + 1)); tr = lambda w: np.abs(np.diff(w, prepend=0)) * TAKE; X, Yb = {c: {} for c in C_}, {c: {} for c in C_}
+    for s in (["BTC"] if stage == "practice" else NEW):
+        _, _, _, c = m1(s); ix, p = trendpos(c); pos = np.zeros(N1); pos[ix[0]:] = np.repeat(p, 360)[:N1 - ix[0]]; J, r, _ = jumps(c, 15); ret = np.r_[np.diff(c) / c[:-1], 0]
+        for H, kd in C_:
+            cut = np.ones(N1)
+            for i in J:
+                if pos[i] > 0 and r[i] < 0 and (kd == "always" or c[i] < 1.1 * c[i - 43200]): cut[i + 5:i + 5 + 60 * H] = .5
+            w = pos * cut; k = w.sum() / pos.sum(); X[H, kd][s], Yb[H, kd][s] = D_(pos * ret - tr(pos)) * k, D_(w * ret - tr(w))
+    for q in C_:
+        a, b = pd.DataFrame(X[q]).mean(axis=1), pd.DataFrame(Yb[q]).mean(axis=1); g = np.random.default_rng(4); n = len(a); df = []
+        for _ in range(2000): i = (g.integers(0, n - 91, n // 91)[:, None] + np.arange(91)).ravel(); df.append(es(b.values[i]) - es(a.values[i]))
+        df = np.array(df); m = es(b) - es(a); t = test(b - a, 365); O[f"{q[0]} h, {q[1]}"] = dict(worst_2pct_days=[es(a), es(b)], better_by=m, p=float((df - df.mean() >= m).mean()), cost_per_year=36500 * t["mean"], cost_se=36500 * t["se"], worst_fall=[100 * float(F.maxdd(x.values[None])[0]) for x in (a, b)], per_year=[36500 * a.mean(), 36500 * b.mean()])
+    if stage == "practice": k = max(range(len(C_)), key=lambda j: list(O.values())[j]["cost_per_year"] if list(O.values())[j]["better_by"] > .05 else -99); json.dump(dict(choice=C_[k]), open(F_, "w")); O["chosen"] = list(C_[k])
+    save(f"fast_risk2_{stage}", O)
 if __name__ == "__main__": globals()[sys.argv[1]](sys.argv[2])

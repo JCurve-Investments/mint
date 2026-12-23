@@ -28,7 +28,7 @@ def iv():
         except Exception as e: print("FAILED", s, e, flush=True)
 def minutes():
     M = [f"{y}-{m:02d}" for y in range(2019, 2026) for m in range(1, 13) if "2019-11" <= f"{y}-{m:02d}" <= "2025-06"]
-    for s in ("BTC", "ETH", "XRP", "SOL", "BNB", "DOGE"):
+    for s in (sys.argv[3:] or ("BTC", "ETH", "XRP", "SOL", "BNB", "DOGE")):
         def one(m):
             b = get(f"https://data.binance.vision/data/spot/monthly/klines/{s}USDT/1m/{s}USDT-1m-{m}.zip")
             if b is None: return None

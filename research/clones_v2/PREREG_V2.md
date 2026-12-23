@@ -34,3 +34,8 @@ Holm over E1-E12. **Rescued** = its trading test passes; **partially improved** 
 - Fast, follow-up E13 (from the "shown only" Fed table, where Bitcoin rose 1.2% and shares 0.27% before 44 meetings since Nov 2019): the same trade on meetings not looked at. Shares: close before the decision day to that day's open, 2000 to Oct 2019, cost 0.06%. Bitcoin: from 24 hours to 5 minutes (hourly data: 1 hour) before, 2015 to Oct 2019, cost 0.12%. Mark: pooled as two p-values, both counted (E13a, E13b).
 - Fast, follow-up E14 (month-end flows were good in practice and weaker in the exam): the same rule on 1970 to mid-2002, with bond returns worked out from the 10-year yield (duration 8 years, plus yield earned). Older years, so support only.
 - Holm now runs over E1-E14.
+## Amendment 3 (correction round, fixed before these exams)
+- News E10b: sorted headlines forecasting the next 24 hours (best correction on 2022), examined on 2023.
+- Cheaper orders E8b: missed resting orders gave the saving back. Bitcoin practice picks the waiting time; judged on five coins not used anywhere in this study (ADA, LTC, LINK, TRX, ETC).
+- Risk cut E9b: protected the worst days on the first five coins but cost return. Bitcoin practice picks a shorter or conditional cut; judged on the same five new coins.
+Holm over all 17 p-values.
