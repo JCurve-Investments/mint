@@ -198,3 +198,8 @@ pip-installed numpy/scikit-learn (container only). Data caches: scratchpad/stage
 Option prices forecast realised vol better than MINT (rank corr 0.75 vs 0.42 at the same time). Gold: index level only, no free option prices.
 Leads: 1-day ATM implied vol as a vol-model input; 30-day covered vol selling with MINT as a veto. Report research/volopt/REPORT_VOLOPT1.md.
 Holdout option archive unopened. Do not re-specify straddle gates on these dates.
+
+## 33. FWD-VOL: 1-day option price as input to the BTC volatility forecast (AP approved 23 Dec 2026)
+Forward log in research/volopt/fwdvol (claude/project-thread-mqm673), rules FWD_VOL_PREREG.md. First forecast 24 Dec 2026, one look at 120 scored
+days (about late April 2027). Reads the ANT-1 00:07 UTC snapshots from claude/project-thread-egg5ej: do not stop that collector. Do not edit
+fwdvol.py, params.json or the pre-registration (hash halts the log). The volatility-selling lead was not approved.
