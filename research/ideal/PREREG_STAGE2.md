@@ -33,3 +33,9 @@ If it passes: one run on the real HYB-1 feature set, both assets, 2020-01..2025-
 Round 1 on design worlds: none of A1-A7 cut the flat-year loss by a third (today -11.3%; best A3 -9.7%, A5 -10.1%; A5 improves it without giving up normal years). Marks unchanged. Second round,
 all on top of A5 (3-day confirmation), window 120 days fixed in advance: A8 stand aside while the rule's own practice profit over the last 120 days is negative (practice continues on paper, costs
 ignored); A8h the same at half size; A9 stand aside while prices zigzag: variance ratio of 10-day to 1-day log returns over 120 days below 0.8.
+## Amendment 2 (23 Dec 2026): third round for Fix A, second for Fix C
+- Fix A round 2: A8 -8.4%, A8h -9.2%, A9 -6.1% in flat years, but normal years lose 2-5 points; none qualifies. Round 3 (last on these worlds): A10 = A5, but while the A9 zigzag test is on, hold
+  only when the price is below its 20-day average (buy dips) instead of standing aside; A10h the same at half size. If neither qualifies, version 1 takes the candidate that passes the
+  "normal years" half of the mark with the highest mean of medians, and Fix A is reported as FAILED.
+- Fix C round 1: D1 87.5%, any clue acting with nothing planted 5.0%, D3b 40.0% -> fails on D3b. Round 2: C2 as registered (ranks, seeds 500+). Round 3: C2b = first-round learner, but the
+  "latest shock" is simply the largest move of the last 10 days in daily volatilities (no 2-volatility cut-off), seeds 700+.

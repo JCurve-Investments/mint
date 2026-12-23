@@ -74,15 +74,16 @@ def signal(rule, asset, px):
         o = old; s3 = lambda z: z & np.c_[np.zeros((len(z), 1), bool), z[:, :-1]] & np.c_[np.zeros((len(z), 2), bool), z[:, :-2]]
         return _state(s3(o), s3(~o))
     if rule == "A6": return old * np.where(_eff(px, k) > k ** -.5, 1.0, 0.5)
-    if rule in ("A8", "A8h", "A9"):
+    if rule in ("A8", "A8h", "A9", "A10", "A10h"):
         s = signal("A5", asset, px); r = np.diff(np.log(px), axis=1, prepend=np.log(px[:, :1])); W = 120
         roll = lambda z: np.c_[np.zeros((len(z), W)), (lambda c: c[:, W + 1:] - c[:, 1:-W])(np.cumsum(np.c_[np.zeros(len(z)), z], 1))]
-        if rule == "A9":
+        if rule in ("A9", "A10", "A10h"):
             r10 = np.log1p(_mom(px, 10)); v1 = roll(r * r); v10 = roll(r10 * r10) / 10
             ok = v10 > .8 * v1
         else:  # practice profit: yesterday's signal x today's known return
             ok = roll(np.c_[np.zeros((len(s), 1)), s[:, :-1]] * r) > 0
         ok[:, :W] = True
+        if rule[:3] == "A10": return np.where(ok, s, (px < _sma(px, 20)) * (.5 if rule == "A10h" else 1.0))
         return s * np.where(ok, 1.0, .5 if rule == "A8h" else 0.0)
     if "+" in rule: a, b = rule.split("+"); return .5 * (signal(a, asset, px) + signal(b, asset, px))
 
