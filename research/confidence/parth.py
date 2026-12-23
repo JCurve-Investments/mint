@@ -1,6 +1,7 @@
 """CONF-1: headline tests A3-A6, A8, A7 and B4 with headlines. usage: parth.py build | a | text | var | b4h"""
 from base4 import *
 import parta, partb
+LAST = "2025-01-20" if os.environ.get("CONFIRM") else "2023-12-31"     # amendment 2
 def build():
     """24-hour news state 2 hours before each 6-hour mark. Only windows fully inside downloaded page runs count."""
     H, C, n = heads(); print("pages", n, "titles", len(H), "runs", len(C)); H["w"] = [W4(x) for x in H.title]; H["b"] = H.title.str.contains(BT); H["good"] = H.title.str.contains(GOOD); H["bad"] = H.title.str.contains(BAD); H["talk"] = H.title.str.contains(TALK); H["un"] = H.title.str.contains(UNSURE); H = H[H.b & (H.w.str.len() > 2)].reset_index(drop=True); ts = H.t.values; W = H.w.values
@@ -13,17 +14,17 @@ def build():
             for j in list(L)[-300:]: cnt[j] = cnt.get(j, 0) + 1
             L.append(i)
         m = [j for j, c in cnt.items() if c >= 4 and c >= .6 * min(len(W[i]), len(W[j]))]; first[i] = first[max(m)] if m and ts[i] - ts[first[max(m)]] <= W7 else i; old[i] = bool(m) and ts[i] - ts[min(m)] > D1
-    H["first"] = first; H["old"] = old; L = np.log(px6().resample("h").ffill()); T6 = pd.date_range("2019-11-03", "2025-01-20", freq="6h"); O = []; cs = np.array([c[0] for c in C]); ce = np.array([c[1] for c in C]); vol = np.log(px6()).diff().ewm(halflife=80).std() * 2; p6 = np.log(px6())
+    H["first"] = first; H["old"] = old; L = np.log(px6().resample("h").ffill()); T6 = pd.date_range("2019-11-03", LAST, freq="6h"); O = []; cs = np.array([c[0] for c in C]); ce = np.array([c[1] for c in C]); vol = np.log(px6()).diff().ewm(halflife=80).std() * 2; p6 = np.log(px6())
     for t in T6:
         b = np.datetime64(t - LAG2); a = b - D1; k = np.searchsorted(cs, a, "right") - 1
         if k < 0 or ce[k] < b: continue
         i, j = np.searchsorted(ts, a), np.searchsorted(ts, b); x = H.iloc[i:j]
         if len(x) < 5: continue
         y = x[~x.talk]; bal = lambda z: (z.good & ~z.bad).sum() - z.bad.sum(); f = y[~y.old]; g = f.groupby("first").agg(n=("source", "nunique"), good=("good", "max"), bad=("bad", "max")); g = g[g.n >= 2]; fb = ((g.good & ~g.bad).sum() - g.bad.sum()) / max(3, len(g)); mv = p6.get(t, np.nan) - p6.get(t - D, np.nan); priced = np.sign(fb) * mv > .5 * vol.get(t, np.nan); s = y[y.old]; O.append(dict(t=t, n=len(x), balance=bal(y) / max(5, len(y)), fresh=0. if priced else fb, fresh_raw=fb, stale=bal(s) / max(5, len(s)), unsure=x.un.mean(), sources=x.source.nunique(), text=" | ".join(x.title.values[:400])))
-    o = pd.DataFrame(O).set_index("t"); o.to_parquet(f"{C1}/state.parquet"); save("h_coverage", dict(pages=n, titles_kept=len(H), decisions_covered=len(o), of=len(T6), by_year={int(y): round(float(len(g) / (1461 if y != 2019 and y != 2025 else {2019: 236, 2025: 80}[y])), 2) for y, g in o.groupby(o.index.year)}, repeated_share=float(H.old.mean())))
+    o = pd.DataFrame(O).set_index("t"); o.to_parquet(f"{C1}/state.parquet"); save("h_coverage", dict(pages=n, titles_kept=len(H), decisions_covered=len(o), of=len(T6), by_year={int(y): round(float(len(g) / (1461 if y != 2019 and y != 2025 else {2019: 236, 2023: 1457, 2025: 80}[y])), 2) for y, g in o.groupby(o.index.year)}, repeated_share=float(H.old.mean())))
 from collections import deque as deque_
 def fr():
-    d = parta.frame("btc")["2019-11-03":"2025-01-20"]; s = pd.read_parquet(f"{C1}/state.parquet"); s = s[s.index.hour == 6]; b = s[["balance", "fresh", "fresh_raw", "stale", "unsure", "n"]].copy()
+    d = parta.frame("btc")["2019-11-03":LAST]; s = pd.read_parquet(f"{C1}/state.parquet"); s = s[s.index.hour == 6]; b = s[["balance", "fresh", "fresh_raw", "stale", "unsure", "n"]].copy()
     for c in ("balance", "fresh", "fresh_raw", "stale"): b[c + "_z"] = zt(b[c])
     b["n_z"] = zt(np.log(b.n)); b["unsure_z"] = zt(b.unsure); return d.join(b), s
 def a():
@@ -55,7 +56,7 @@ def var():
         Y = np.exp(e.y.reindex(f["b"].index)); ql = lambda q: (Y / q - np.log(Y / q) - 1).values; O[nm] = loss_stats(ql(f["b"]), ql(f["n"]))
     save("a_variance", O)
 def b4h():
-    s = pd.read_parquet(f"{C1}/state.parquet"); p = px6(); O = {}; a0, b0 = "2020-02-01", pd.Timestamp("2025-01-20"); cut = lambda x: x[:b0]; base = cut(btc_books(p)[0])
+    s = pd.read_parquet(f"{C1}/state.parquet"); p = px6(); O = {}; a0, b0 = "2020-02-01", pd.Timestamp(LAST); cut = lambda x: x[:b0]; base = cut(btc_books(p)[0])
     def f(col, sg=1, th=.5, k=.25):
         def g(h, q): z = zt(s[s.index.hour == h][col]); return partb.lvl(sg * z.reindex(q.index).fillna(0).values, th, k)
         return g

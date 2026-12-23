@@ -14,6 +14,8 @@ c = T.btcdays()["2017-01-01":"2019-12-31"]; g = dips.signals(list(c.values)); R 
 T.TB = T.TB * 0; m = T.dip(c.shift(1), c, .0005, lag=0)[0]; x = pd.Series(a["r"], pd.to_datetime(a["days"]) - pd.Timedelta(days=1)); print("Bitcoin sum: judge", round(x.sum(), 5), "research", round(m.reindex(x.index).sum(), 5), "largest daily gap", float((x - m.reindex(x.index)).abs().max()))
 F = {s: partd.yj(s)["2009-06-01":"2012-12-31"] for s in partd.FUNDS}; F["SPY"] = F["IWM"]; P = {s: {i.date(): (o * k / cc, k) for i, o, cc, k in q.itertuples()} for s, q in F.items()}; R = []
 for s, q in F.items(): R += [row((i + pd.Timedelta(days=1)).date(), s, i.date(), v, z) for (i, v), z in zip(q.adj.items(), dips.signals(list(q.adj.values)))][250:]
-b = ev.funds(R, f0, P); w = [T.dip(q.open * q.adj / q.close, q.adj, .0003)[0] for q in F.values()]; k = pd.to_datetime(R[0]["last_close_day"]) + pd.Timedelta(days=4); print("funds sum: judge", round(sum(b["r"]), 4), "research", round(float(sum(v[k:].sum() for v in w) / 12), 4), "| missed", b["missed"]); print(ev.verdict(a, "A"), ev.verdict(b, "B"))
+b = ev.funds(R, f0, P); tot = 0
+for q in F.values(): w = T.dip(q.open * q.adj / q.close, q.adj, 0)[2]; w.iloc[:250] = 0; o = q.open * q.adj / q.close; tot += (w.shift(2) * (o / q.adj.shift(1) - 1) + w.shift(1) * (q.adj / o - 1) - .0003 * w.shift(1).diff().abs()).sum()
+print("funds sum: judge", round(sum(b["r"]), 6), "direct", round(float(tot / 12), 6)); print(ev.verdict(a, "A"), ev.verdict(b, "B"))
 g = np.random.default_rng(0); print("useless records that pass the t-test:", np.mean([ev.t_p(list(v)) < .025 for v in g.normal(size=(1500, 731))]))
 late = [dict(r) for r in R]; late[5]["late"] = "1"; print("one late row counted as missed:", round(ev.funds(late, f0, P)["missed"] * 12 * (len(b["w"][0])), 2))

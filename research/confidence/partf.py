@@ -18,7 +18,7 @@ def robust():
     g = np.random.default_rng(6); W, U, R = [], [], []     # random timing: all funds slide together, up-trend days only
     ix = yh("SPY").adj["2002-01-01":END - D].index
     for n in partd.FUNDS:
-        a = partd.yj(n)["2001-01-01":]; c = a.adj; o = a.open * c / a.close; ro = o.shift(-2) / o.shift(-1) - 1; W.append(T.dip(o, c, 0)[2].reindex(ix).fillna(0).values > 0); U.append((c > c.rolling(200).mean()).reindex(ix).fillna(False).values); R.append(ro.reindex(ix).values)
+        a = partd.yj(n)["2001-01-01":]; c = a.adj; o = a.open * c / a.close; ro = o.shift(-2) / o.shift(-1) - 1; W.append(T.dip(o, c, 0)[2].reindex(ix).fillna(0).values > 0); U.append((c > c.rolling(200).mean()).reindex(ix).fillna(0).values > 0); R.append(ro.reindex(ix).values)
     W, U, R = map(np.array, (W, U, R)); ok = np.isfinite(R); av = lambda w: R[w & ok].mean(); me = av(W); r = np.array([av(np.roll(W, int(k), axis=1) & U) for k in g.integers(10, len(ix) - 10, 2000)]); O["random joint timing"] = dict(dip_day_pct=100 * me, random_day_pct=100 * r.mean(), beats=float((r < me).mean())); save("f_robust", O)
 def combine():
     b = pd.read_parquet(f"{T3}/best.parquet").fillna(0); X = b.best["2014-10-01":END - D]; dips = fd().reindex(X.index).fillna(0); dips2 = fd(.0006).reindex(X.index).fillna(0); late = fd(entry="close").reindex(X.index).fillna(0); O = {}
