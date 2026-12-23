@@ -39,3 +39,9 @@ Holm over E1-E12. **Rescued** = its trading test passes; **partially improved** 
 - Cheaper orders E8b: missed resting orders gave the saving back. Bitcoin practice picks the waiting time; judged on five coins not used anywhere in this study (ADA, LTC, LINK, TRX, ETC).
 - Risk cut E9b: protected the worst days on the first five coins but cost return. Bitcoin practice picks a shorter or conditional cut; judged on the same five new coins.
 Holm over all 17 p-values.
+## Notes after the independent review
+- Bug fixed after the exam: the dip exam did not sort the practice dips by date, which scrambled the learner's week weights. E4 was rerun; the first result (funds +0.03 a year, shares +0.15) is replaced. The dip exit is "first close above the 5-day average or 10 sessions", not rule D0's.
+- Holm runs over 18 p-values, not 17 (E13 is two). E3 reports steadiness of risk instead of closeness to target; the reviewer computed the registered measure and it fails too (4 of 9 markets, p .59).
+- Laggards practised on Ethereum to 2021, not on Bitcoin. The seasonal clue was removed as a precaution; it is not proven to come from contract changes.
+- The first risk cut was rerun on the five new coins at the reviewer's suggestion (not counted as a new test).
+- CLONE-5's missed news-tone test was not run: the source still refused.

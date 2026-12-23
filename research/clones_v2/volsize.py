@@ -71,7 +71,7 @@ def choose():
     """Best of the four teams on fresh practice worlds, plus what each part does alone."""
     R = pool(); S = worlds(R, 200, 612000); C = {f"team {i}": json.load(open(f"{OUT}/vol_practice_{i}.json"))["best"][0][1] for i in range(4)}; C |= {"option forecast only": [1, 0, 9., 0, 0], "half forecast": [.5, 0, 9., 0, 0], "trend strength only": [0, .5, 9., 0, 0], "warning cut only": [0, 0, 1.4, 0, 0], "own-record gate only": [0, 0, 9., 0, .5]}; O = {}
     for n, th in C.items(): o = score(th, S); O[n] = dict(settings=th, score=total(o), worlds={k: [round(float(x), 2) for x in v] for k, v in o.items()})
-    b = max((n for n in C if n.startswith("team")), key=lambda n: O[n]["score"]); json.dump(dict(finalist=C[b], team=b), open("vol_finalist.json", "w")); real = R.fillna(0).values.T; O["realism"] = dict(real=stat(real), **{k: stat(S[k][0]) for k in KIND}); save("vol_choice", O)
+    b = max((n for n in C if n.startswith("team")), key=lambda n: O[n]["score"]); json.dump(dict(finalist=C[b], team=b), open("vol_finalist.json", "w")); real = R.fillna(0).values.T * .012; O["realism"] = dict(real=stat(real), **{k: stat(S[k][0]) for k in KIND}); save("vol_choice", O)
 def final(): R = pool(); S = worlds(R, 500, 990000); save("vol_final_worlds", {n: {k: [round(float(x), 3) for x in v] for k, v in score(th, S).items()} for n, th in {"half forecast": [.5, 0., 9., 0., 0.], "option forecast only": [1., 0., 9., 0., 0.]}.items()})
 EX = dict(EURO=("EVZCLS", "k5/y_EURUSDX"), SILVER=("VXSLVCLS", "k5/y_SLV"), MINERS=("VXGDXCLS", "b1/GDX"), ENERGY=("VXXLECLS", "k5/y_XLE"), EMERGING=("VXEEMCLS", "k5/y_EEM"), BRAZIL=("VXEWZCLS", "k5/y_EWZ"), CHINA=("VXFXICLS", "v2/y_FXI"), SMALL=("RVXCLS", "k5/y_IWM"), DOW=("VXDCLS", "v2/y_DIA"))
 def iv_(iv):

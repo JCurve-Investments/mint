@@ -35,7 +35,7 @@ def scores(name, P, Y, first=4):
         o[i] = Z[i] @ be
     return o
 def book(o, Y, V, a, b):
-    """Weekly result at about 10% yearly risk: each market gets risk by its score; costs on changes."""
+    """Weekly result at about 30% yearly risk (the scale does not affect the equal-risk test): each market gets risk by its score; costs on changes."""
     s = pd.DataFrame(o, Y.index, Y.columns); u = s.abs().stack().groupby(level=0).mean().expanding(26).mean().shift(1).reindex(s.index); w = (s.div(u, axis=0)).clip(-2, 2) * .1 / 52 ** .5 / 21 ** .5 * 1.6 / V; w = w.fillna(0); r = (w * Y * V).sum(axis=1) - COST * (w - w.shift(1).fillna(0)).abs().sum(axis=1); return r[a:b][:-1], s
 NAMES = ["trend votes", "all votes", "all learned", "overlap removed", "overlap removed, fading", "calm and wild apart", "fresh positions only"]
 def ic(s, Y, a, b): z = [st.spearmanr(x, y, nan_policy="omit")[0] for x, y in zip(s[a:b].values, Y[a:b].values) if np.isfinite(x).sum() > 10 and np.isfinite(y).sum() > 10 and np.nanstd(x) > 0]; z = np.array(z); return [float(np.nanmean(z)), float(np.nanstd(z) / len(z) ** .5)]
@@ -51,7 +51,7 @@ def strength():
     """Smallest link between a clue and the coming move (a) to pay its costs, (b) to be proved in 10 years (80% chance, one test at 5%). Checked by simulation."""
     g = np.random.default_rng(3); O = {}; need = (1.645 + .842) / 10 ** .5
     for nm, sd, c in (("Bitcoin", .033, .0006), ("Bitcoin, resting orders", .033, .0002), ("Gold", .0095, .0003), ("Shares or futures", .012, .0004)):
-        for H in (1, 5, 21): O[f"{nm}, held {H} days"] = dict(to_pay_costs=1.128 * c / (sd * H ** .5), **{f"to_prove_with_{N}": 1.128 * c / (sd * H ** .5) + need / (N / (1 + .05 * (N - 1)) * 252 / H) ** .5 for N in (1, 2, 21, 100)})
+        for H in (1, 5, 21): yr = 365 if "Bitcoin" in nm else 252; O[f"{nm}, held {H} days"] = dict(to_pay_costs=1.128 * c / (sd * H ** .5), **{f"to_prove_with_{N}": 1.128 * c / (sd * H ** .5) + need / (N / (1 + .05 * (N - 1)) * yr / H) ** .5 for N in ((1, 21, 100) if nm.startswith("Shares") else (1,))})
     r = O["Shares or futures, held 5 days"]["to_prove_with_21"]; W = 500; hit = 0
     for _ in range(400): cm = g.standard_normal((W, 1)); x = .5 ** .5 * g.standard_normal((W, 1)) + .5 ** .5 * g.standard_normal((W, 21)); e = .1 ** .5 * cm + .9 ** .5 * g.standard_normal((W, 21)); y = r * x + (1 - r * r) ** .5 * e; q = (x * y * .012 * 5 ** .5).mean(1) - .0004 * np.abs(np.diff(x, axis=0, prepend=0)).mean(1); hit += q.mean() / q.std() * W ** .5 > 1.645
     O["simulated_chance_at_that_strength"] = hit / 400; save("strength", O)

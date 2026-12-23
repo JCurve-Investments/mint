@@ -5,7 +5,7 @@ import re as _re; _s = open(os.path.join(H_, "fetch.py")).read(); _g = lambda k:
 NEWF, SHARE = [f"v2/y_{s}" for s in _g("FUNDS")], [f"v2/y_{s}" for s in _g("SHARES")]
 OWN = "depth speed voljump above vol prev".split(); MKT = "breadth vix vixterm credit bonds".split(); SETS = {"own price": OWN, "market": MKT, "volume": ["volume"], "all": OWN + MKT + ["volume"]}
 def one(p):
-    """All dips of one market: buy at the next open when price is 1 usual 5-day move below 5 days ago, above its 200-day average; leave after 10 sessions or at the first close above the 5-day-ago level (rule D0's exits)."""
+    """All dips of one market: buy at the next open when price is 1 usual 5-day move below 5 days ago, above its 200-day average; leave after the first close above the 5-day average, or after 10 sessions (not the same exit as CLONE-5's rule D0)."""
     a = ybar(p); a = a[a.open > 0]["1999-01-01":]; c = a.adj; o = (a.open * c / a.close); lr = np.log(c).diff(); s = lr.rolling(60).std(); ma = c.rolling(200).mean(); m5 = np.log(c / c.shift(5)); f = m5 / (s * 5 ** .5); sig = (f < -1) & (c > ma); lv = np.log(a.volume.where(a.volume > 0)); X = pd.DataFrame(dict(depth=f, speed=lr / s, voljump=lr.rolling(10).std() / s, above=np.log(c / ma) / (s * 200 ** .5), vol=np.log(s), volume=lv.rolling(5).mean() - lv.rolling(60).mean(), sig=sig), c.index); return a.index, c.values, o.values, sig.values, X, c.rolling(5).mean().values
 @njit(cache=True)
 def trades(c, o, sig, ma5):
@@ -51,7 +51,7 @@ def choose():
         for how in ("skip", "size"): R[f"{n}, {how}"] = judge(d, weight(P, how).where(P.notna()))
     b = max((k for k in R if ", " in k), key=lambda k: R[k]["gain_per_year"]); json.dump(dict(finalist=b), open("dips_finalist.json", "w")); R["finalist"] = b; save("dips_practice", R)
 def exam():
-    n, how = json.load(open("dips_finalist.json"))["finalist"].split(", "); O = full(); R = {}
+    n, how = json.load(open("dips_finalist.json"))["finalist"].split(", "); O = full(); O["used"] = O["used"].sort_values("d").reset_index(drop=True); R = {}
     for k in ("funds", "shares"): O[k] = O[k].sort_values("d").reset_index(drop=True); d = O[k]; P, _ = walk(O, k, SETS[n]); R[k] = judge(d, weight(P, how).where(P.notna())); R[k]["link_test"] = test(pd.Series((st.rankdata(P[P.notna()]) / P.notna().sum() - .5) * np.clip(d.y[P.notna()].values - d.y[P.notna()].mean(), -3, 3), d.d[P.notna()]).groupby(pd.Grouper(freq="W")).mean(), 52); y = d[P.notna()]; R[k]["dip_rule_itself"] = dict(per_dip=100 * y.res.mean(), since_2018=100 * y[y.d >= "2018"].res.mean())
     save("dips_exam", R)
 TYPE = {"healthy correction": (.10, [1, 0, 0, 0]), "forced selling": (.35, [0, 1, 0, 0]), "liquidity drop": (.20, [0, 1, 1, 0]), "long bear market": (-.20, [-1, 0, 1, 0]), "worsening economy": (-.35, [-1, 0, 1, 1]), "crash then rebound": (.40, [0, 1.5, 1, 0]), "false recovery": (-.30, [0, -.5, 0, 1])}

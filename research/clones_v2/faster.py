@@ -129,7 +129,7 @@ def orders2(stage):
     save(f"fast_orders2_{stage}", O)
 def risk2(stage):
     """Correction: the 24-hour cut protected but gave up profit. Shorter cuts, or only when the 30-day trend is weak."""
-    F_ = os.path.join(H_, "out/fast_risk2_choice.json"); O = {}; ch = None if stage == "practice" else json.load(open(F_)); C_ = [(h, k) for h in (3, 6, 24) for k in ("always", "weak trend")] if stage == "practice" else [tuple(ch["choice"])]; es = lambda x: 100 * float(np.sort(x)[:max(1, len(x) // 50)].mean()); day = np.arange(N1) // 1440; D_ = lambda x: pd.Series(np.bincount(day, x), pd.date_range(E0, periods=day[-1] + 1)); tr = lambda w: np.abs(np.diff(w, prepend=0)) * TAKE; X, Yb = {c: {} for c in C_}, {c: {} for c in C_}
+    F_ = os.path.join(H_, "out/fast_risk2_choice.json"); O = {}; ch = None if stage == "practice" else json.load(open(F_)); C_ = [(h, k) for h in (3, 6, 24) for k in ("always", "weak trend")] if stage == "practice" else [tuple(ch["choice"])] if stage == "exam" else [(24, "always")]
     for s in (["BTC"] if stage == "practice" else NEW):
         _, _, _, c = m1(s); ix, p = trendpos(c); pos = np.zeros(N1); pos[ix[0]:] = np.repeat(p, 360)[:N1 - ix[0]]; J, r, _ = jumps(c, 15); ret = np.r_[np.diff(c) / c[:-1], 0]
         for H, kd in C_:
