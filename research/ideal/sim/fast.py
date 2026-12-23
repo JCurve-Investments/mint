@@ -55,10 +55,16 @@ def simulate(asset, px, dec, fund, cost_mult=1.0, brake=True, freeze=None, overr
     return H, NET, rx0
 
 
-def realised(asset, net):
-    """Move P&L from the decision-day label to the day the price move is known (BTC +1 day, gold about +2)."""
-    k = 1 if asset == "btc" else 2
-    return np.c_[np.zeros((len(net), k)), net[:, :-k]]
+def realised(asset, net, dec):
+    """Move P&L from the decision-day label to the day its price move is known: the next new close for Bitcoin, the second-next
+    for gold (weekends and holidays included). P&L whose close falls after the last day is dropped."""
+    N, T = net.shape; out = np.zeros((N, T)); ar = np.arange(N)
+    t1 = np.full(N, T); t2 = np.full(N, T)
+    for i in range(T - 1, -1, -1):
+        tgt = t1 if asset == "btc" else t2; ok = tgt < T
+        out[ar[ok], tgt[ok]] += net[ok, i]
+        d = dec[:, i]; t2 = np.where(d, t1, t2); t1 = np.where(d, i, t1)
+    return out
 
 
 def maxdd(net):
@@ -101,5 +107,5 @@ def account(P, cost_mult=1.0, **kw):
     pb, pg = 100 * np.cumprod(1 + P["rb"], 1), 100 * np.cumprod(1 + P["rg"], 1)
     Hb, nb, _ = simulate("btc", pb, P["db"], P["fb"], cost_mult, freeze=kw.get("freeze"), override=kw.get("ov"))
     Hg, ng, _ = simulate("gold", pg, P["dg"], P["fg"], cost_mult, freeze=kw.get("freeze"), override=kw.get("ov"))
-    b, g = realised("btc", nb), realised("gold", ng)
+    b, g = realised("btc", nb, P["db"]), realised("gold", ng, P["dg"])
     return dict(b=b, g=g, acc=.5 * b + .5 * g, bh=.5 * P["rb"] + .5 * P["rg"], Hb=Hb, Hg=Hg)

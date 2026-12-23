@@ -8,7 +8,7 @@ WK = F.weekly(Db, Dg, None if full else sim.DEV[0]); N, SEED = 4000, 20261223; t
 mb, mg = WK["rb"].mean(), WK["rg"][WK["dg"]].mean(); sb, sg = WK["rb"].std(), WK["rg"][WK["dg"]].std()
 
 def world(name, n=N, seed=SEED):
-    P = F.resample(WK, n, W0 + Y, {"choppy": 1.0, "long trends": 13.0}.get(name, 4.0), seed)
+    P = F.resample(WK, n, W0 + Y, {"no memory (1-week blocks)": 1.0, "13-week blocks": 13.0}.get(name, 4.0), seed)
     k = {"half drift": .5, "no drift": 1.0, "reversed drift": 2.0}.get(name, 0.0)
     P["rb"] -= k * mb; P["rg"] -= k * mg * P["dg"]
     if name == "volatility x1.5":
@@ -28,7 +28,7 @@ def trades(H, net):
     o = []
     for h, x in zip(H, net):
         on = h > 1e-9; ch = np.flatnonzero(np.diff(np.r_[False, on, False].astype(int))); l = np.r_[0, np.cumsum(np.log1p(x))]
-        o += [np.expm1(l[min(e + 1, len(x))] - l[s]) for s, e in zip(ch[::2], ch[1::2])]
+        o += [np.expm1(l[min(e + 2, len(x))] - l[s + 1]) for s, e in zip(ch[::2], ch[1::2])]
     return np.array(o)
 
 def summary(P, cm=1.0):
@@ -44,7 +44,7 @@ def summary(P, cm=1.0):
                 btc_avg_win=round(100 * float(tb[tb > 0].mean()), 1), btc_avg_loss=round(100 * float(tb[tb <= 0].mean()), 1))
 
 R = {"economies": {}, "shocks": {}}
-for nm in ("as history", "half drift", "no drift", "reversed drift", "volatility x1.5", "choppy", "long trends", "flat mean-reverting year", "gold tied to Bitcoin", "costs x2"):
+for nm in ("as history", "half drift", "no drift", "reversed drift", "volatility x1.5", "no memory (1-week blocks)", "13-week blocks", "flat mean-reverting year", "gold tied to Bitcoin", "costs x2"):
     R["economies"][nm] = summary(world(nm), 2.0 if nm == "costs x2" else 1.0)
     print(nm, json.dumps(R["economies"][nm]), flush=True)
 

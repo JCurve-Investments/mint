@@ -40,3 +40,10 @@ A separate reviewer reads code and results and tries to refute them. Fixes to bu
   day; Bitcoin -30% with gold -10%; bad news that continues with orders blocked for 5 days; Bitcoin funding at 100% a year for 30 days.
   Exchange failure is arithmetic, not simulated.
 - D3: 10-day follow-through set so the clue calls the direction of the next 10 days right 65% of the time.
+## Amendment 2 (23 Dec 2026, after an independent review; pass marks unchanged)
+- fast.realised() booked gold P&L a flat 2 days after the decision; the true gap is the second-next gold close (4-5 days over weekends). Fixed; A-C rerun.
+- D3 as first run told the learner up or down. The registered clue says continue or reverse, which must be combined with the shock's direction. The faithful
+  case is added as D3b and is the one judged; D3 is still reported.
+- Part D now also reports how often a plain one-clue-at-a-time test finds the clue on the same data (two-sided 5%, corrected for the number of clues).
+- Worlds renamed: 1-week blocks = "no memory", 13-week blocks no longer called "long trends" (their trends are no stronger than history).
+- Known and kept: the gold drawdown brake sees one close ahead, as in the original engine (4.61% vs 4.64% a year).
