@@ -18,14 +18,14 @@ Chance of a top-tenth result 10.9 / 9.5 / 9.9%; bottom-tenth 10.1 / 10.1 / 9.9%;
 | Same group | .003 (.008) | -.002 (.008) | -.010 (.008) | -.004 (.007) |
 | Same group, eight more clues | .011 (.010) | .004 (.011) | -.012 (.012) | -.012 (.009) |
 | Same group, SAME DAY | .70 | .69 | .69 | .65 |
-Matching, horizon and the extra clues we had were not the cause. Lookalikes at different times end independently; two markets on the same day end alike, because later shared news decides. Size is slightly alike (.03). For these clues the highest possible link at 10 days is about .11 (95% bound, same group). A clue outside these sets is not ruled out.
+Repairing the groups, the horizon and adding eight clues changed nothing visible. Lookalikes at different times end independently; two markets on the same day end alike, which fits later shared moves deciding the ending. Size is slightly alike (.03). The highest link these clues could give at 10 days is about .10 (95% bound, same group; .15 with more clues), assuming lookalikes are truly close. That does NOT rule out the small links (.05-.10) that would already pay: a link of .07 makes endings only .005 alike, less than one error.
 ## What survived scrutiny, and what did not
 - Price-only model on the same trades: AUC .551 (.022), but it keeps only 87% of big-winner profit and gains -.03 (.14). It ranks losers better while cutting winners: the old trap again.
 - Early ownership had the expected sign in practice and exam (link +.02), then failed on new futures.
 - Clue signs flip in time: Fed liquidity .405 before 2015, .538 after; computing power .363 before 2022, .554 after.
 - A planted true link of .05 was found in 4 of 5 funds runs; on coins even .10 was found in only 3 of 5. The coin result is weak evidence of absence.
 ## Faults and disclosures
-- Tries: 6 exam p-values; 12 single clues; 32 variants; 6 lead tables; 6 ceiling runs on trades; 12 matching runs. Two further p-values were printed for the price-only model (.0095, .54) and are not exams.
+- Tries: 6 exam p-values; 12 single clues; 31 robustness rows; 6 lead tables; 6 ceiling runs on trades; 12 matching runs. Two further p-values were printed for the price-only model (.0095, .54) and are not exams.
 - Market-wide clues moved outside their practice range: 57% of fund trades fell in the top third, 84% of coin trades in the bottom third. Costs of futures rolls are not included.
 - Network data and Fed figures are the current or June 2025 vintage, not first prints. Own network data exists for 30% of coin trades. Carry is missing for grains, softs and cattle: eia.gov was refused.
 - The funds pool overlaps earlier studies; "unseen" means unseen by the model.
