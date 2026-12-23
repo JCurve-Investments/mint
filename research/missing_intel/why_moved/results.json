@@ -1,0 +1,133 @@
+{
+ "track": "C why_moved",
+ "label": "HISTORICAL",
+ "p_values": "raw one-sided, block bootstrap",
+ "units": "B1-B3, G1-G2: forward-SD units; B4, G3: fraction of notional",
+ "tests": {
+  "B1": {
+   "name": "BTC INFO continuation",
+   "predicted": "+",
+   "n": 422,
+   "n_class": 69,
+   "estimate": -0.29909996411878215,
+   "ci90": [
+    -0.6716967610757818,
+    0.05099386302169472
+   ],
+   "p_raw": 0.9232153569286142,
+   "placebo_p": 0.9298140371925615,
+   "half1": -0.3383532035783942,
+   "half2": -0.24040089200160217,
+   "passed": false
+  },
+  "B2": {
+   "name": "BTC FORCED reversal",
+   "predicted": "-",
+   "n": 422,
+   "n_class": 160,
+   "estimate": -0.04776190635646444,
+   "ci90": [
+    -0.261265816513643,
+    0.17143137494687122
+   ],
+   "p_raw": 0.36632673465306936,
+   "placebo_p": 0.3573285342931414,
+   "half1": -0.080329656480232,
+   "half2": 0.021589416997729417,
+   "passed": false
+  },
+  "B3": {
+   "name": "BTC THIN reversal",
+   "predicted": "-",
+   "n": 422,
+   "n_class": 73,
+   "estimate": -0.33147922599806356,
+   "ci90": [
+    -0.594555453304198,
+    -0.06707146871511879
+   ],
+   "p_raw": 0.020795840831833633,
+   "placebo_p": 0.03439312137572485,
+   "half1": -0.46420750699997343,
+   "half2": -0.20908519810339143,
+   "passed": false
+  },
+  "G1": {
+   "name": "Gold INFO continuation",
+   "predicted": "+",
+   "n": 369,
+   "n_class": 127,
+   "estimate": -0.03699695438233061,
+   "ci90": [
+    -0.28698279368442303,
+    0.1752965214567995
+   ],
+   "p_raw": 0.6642671465706859,
+   "placebo_p": 0.6618676264747051,
+   "half1": -0.1381952500105169,
+   "half2": 0.020109959053379037,
+   "passed": false
+  },
+  "G2": {
+   "name": "Gold FLOW reversal",
+   "predicted": "-",
+   "n": 369,
+   "n_class": 123,
+   "estimate": 0.13628333793297748,
+   "ci90": [
+    -0.1266987276890386,
+    0.3897790239327245
+   ],
+   "p_raw": 0.7786442711457708,
+   "placebo_p": 0.7676464707058588,
+   "half1": 0.16211447207797772,
+   "half2": 0.11150034887958277,
+   "passed": false
+  },
+  "B4": {
+   "name": "BTC rule net mean per trade",
+   "predicted": "+",
+   "n": 262,
+   "n_class": null,
+   "estimate": -0.00433591331105154,
+   "ci90": [
+    -0.00801205883024767,
+    -0.00013711325594869397
+   ],
+   "p_raw": 0.9550089982003599,
+   "placebo_p": 0.6596701649175413,
+   "half1": -0.005367064432563063,
+   "half2": -0.003423455843814724,
+   "passed": false
+  },
+  "G3": {
+   "name": "Gold rule net mean per trade",
+   "predicted": "+",
+   "n": 250,
+   "n_class": null,
+   "estimate": -0.004391937889625551,
+   "ci90": [
+    -0.007300532506247039,
+    -0.0011655551261772884
+   ],
+   "p_raw": 0.9856028794241152,
+   "placebo_p": 0.8310844577711144,
+   "half1": -0.005423739627725199,
+   "half2": -0.0035812365239758256,
+   "passed": false
+  }
+ },
+ "untested": [
+  "BTC regulatory",
+  "BTC repeated/priced-in news",
+  "BTC equity/yield co-movement intraday",
+  "gold forced flow",
+  "gold news"
+ ],
+ "detail": [
+  "out/results.json",
+  "out/attack.json",
+  "out/feasibility.json",
+  "out/forced_validation.json"
+ ]
+}
