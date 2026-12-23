@@ -51,7 +51,7 @@ So 0.5 was too strict, as suspected, but the win rate at this horizon is 58%, no
 | Gold U3-ML | 340 | 83 (40) | all re-entered | +3.2% | -1.5% (extra funding 5.4%, trading cost 2.9% lower) |
 | Gold base C | 233 | 40 (14) | all dropped | -26.6% | -30.0% |
 Percentages are sums over 5.5 years, not per year. The simulator holds a different position on more days than the target changes
-because of the 0.1 no-trade band. BTC: 6-8 Nov 2022 (FTX) alone cost 12.5 points of the re-entries, so A1 hangs on one event.
+because of the 0.1 no-trade band. BTC: 6-8 Nov 2022 (FTX) alone cost 12.5 points of the re-entries, so A1 hangs on one event: without it the re-entries sum to +1.7%.
 The BTC gap to C is one 43-day exit, 12 Apr-24 May 2020 (-11.0), plus one day in Jan 2023.
 
 ## Why the right formula does not help
@@ -87,8 +87,9 @@ Worktree paths under research/, main paths marked M (commit fc86bdc). "R" = repo
 | M paper/btc_forward.py:106, 360, 508-520 | size, selection, R | none | real fees | Correct. Carry's 5%/yr entry needs about 79 days to repay a 1.08% round trip |
 
 ## Other errors, ranked by money effect
+Items 7 and 10 were found by reading the code; every other item has a check in checks.py or check_hybrid.py.
 **Confirmed bugs or mistakes**
-1. *Meta-label p has no skill* and is used anyway (above). Money: up to 5.5%/yr on gold against C. First fits rest on 417
+1. *Meta-label p has no skill* and is used anyway (above). Money: gold U3-ML earned about 5.2%/yr less than C (simple average). First fits rest on 417
    overlapping rows, about 19 independent ones, and the ridge penalty treats them as 417.
 2. *Paper floors admit trades that lose even if MINT's p is right.* Stop >= target, so break-even is at least 0.5 + cost/(2 x target).
    At the 3x-cost hurdle that is 66.7%. The 0.55 floor there means -0.126% per trade; 0.65 means -0.018%. p = 0.55 needs a target of
@@ -132,7 +133,7 @@ lose at every horizon. No conclusion drawn from this line changes. Every changed
 
 ## SH-2
 **Affected.** It uses p >= 0.5 for both its frozen and learning versions, so it will skip Bitcoin trend trades with p between roughly 0.34 and
-0.50 that its own payoffs say are worth taking. In the development period that was 100 of 1,143 trend days (8.7%). I changed nothing: it
+0.50 that its own payoffs say are worth taking. In U3-ML's walk-forward history (a close relative, not SH-2's own frozen model) that was 100 of 1,143 trend days (8.7%). I changed nothing: it
 is hash-locked, and its log holds no decisions yet in this branch. The correction did not earn money historically, so there is no case
 for restarting it. SH-2 remains a fair test of the rule as written, not of expected value.
 
