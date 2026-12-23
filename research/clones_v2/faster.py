@@ -1,4 +1,4 @@
-"""V2 family 4, faster information. usage: fast.py <part> <practice|exam>, parts: laggards orders risk monthend fed"""
+"""V2 family 4, faster information. usage: faster.py <part> <practice|exam>, parts: laggards orders risk monthend fed"""
 from v2 import *
 EXAM = "ETH XRP SOL BNB DOGE".split(); TAKE, MAKE, THRU = .0006, .0002, .0001; E0, E1 = pd.Timestamp("2019-11-01"), END; N1 = int((E1 - E0).total_seconds() // 60); T0 = int(E0.value // 60e9)
 def m1(s):
