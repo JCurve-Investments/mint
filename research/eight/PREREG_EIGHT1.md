@@ -62,3 +62,9 @@ Order-book depth, liquidations, option skew and exchange flows: a collector is w
 - **K2** Bitcoin base and gold base, frozen 50/50, 1 Oct 2015 to 30 Jun 2020, a period not used by K1. Weekly, an asset whose trend is off gets x0.5, then rescaled to sum 1; 0.1% per unit moved. Gain at equal risk > 0. The Holm family becomes 18.
 - S2 was first run on an engine history starting in 2014; the registered start is 2005, so it was rerun on MINT's gold series from 2000 (first run -> +0.1, rerun -> -0.3; both fail).
 - D2 and U2 meet the letter of the pass rule. Checks written after the result (`D2_check`, `U2`'s constant forecast) decide whether they are useful; a check can only lower a verdict, never raise it.
+## Amendment 3 (23 Dec 2026, after all 18 results, before the runs it describes)
+H2 (size of the next 5 days) passed and H4 (sudden reversal) is promising. A better forecast is not profit, so both get one money test each, and the family becomes 20. MI-1 already found that sizing with a 1-day option price did 4.6% a year worse, so the prior is not friendly.
+- **C1** BTC base with the 5-day volatility forecast of H2 (new model) in place of the 20-day average when setting the size; same target, cap, trade band. From the first forecast to 30 Jun 2025. Gain > 0.
+- **C2** BTC base at half size on days when H4's reversal chance (new model) is above the 80% mark of its own earlier forecasts (at least 100). Same period. Gain > 0.
+- Check on H4, can only lower it: does the same model predict sudden RISES of the same size equally well? If so it is a size forecast, not a reversal forecast.
+- Check on H2: the gain over a stronger base that also has the last 6 hours' variance.
