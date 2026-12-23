@@ -1,8 +1,8 @@
 # EIGHT-1 results (23 Dec 2026)
-Rules: PREREG_EIGHT1.md with three dated amendments. Numbers: `out/*.json`, `out/holm.json`. Paper only; nothing on or after 2025-07-01 was requested by any test. 21 p-values (the prereg's "17" was a miscount of its own list of 18; amendments 2 and 3 added 3).
+Rules: PREREG_EIGHT1.md with three dated amendments. Numbers: `out/*.json`, `out/holm.json`. Paper only; no result uses a price on or after 2025-07-01 (see the correction at the end). 21 p-values (the prereg's "17" was a miscount of its own list of 18; amendments 2 and 3 added 3).
 | Idea | Main results | Verdict |
 |---|---|---|
-| Haki | H2 5-day size forecast +0.0175 QLIKE (7.4%), Holm 0.006, +0.0160 over a stronger base. H4 sudden falls AUC 0.58 -> 0.66, raw p 0.042, does not predict rises. H1, H3 fail. Money: C1 -0.1, C2 -2.9 %/yr | Forecast PROVEN, no profit shown |
+| Haki | H2 5-day size forecast +0.0175 QLIKE (7.4%), Holm 0.006, +0.0160 over a stronger base. H4 sudden falls AUC 0.58 -> 0.66, raw p 0.042, does not predict rises. H1, H3 fail. Money: C1 -0.1, C2 -2.9 %/yr | Forecast PROMISING, probably real (was PROVEN until the review), no profit shown |
 | Pokemon | K1 +1.5 %/yr p 0.104, 5/6 years; fresh older period K2 -0.3 | FAILED, lead only |
 | L | From SCALE-1/2/3: best +4.6 (se 4.7), 3 of 6 years | FAILED, closed |
 | Subaru | U3 finds 96.5%, false 4.3%, dead clue dropped within a year 63% (mark 80), live dropped 6.6%/yr. U1 fails. U2 beats its frozen twin (Holm 0.02) but a constant is better still and AUC is 0.49 | FAILED on real data |
@@ -21,3 +21,7 @@ Rules: PREREG_EIGHT1.md with three dated amendments. Numbers: `out/*.json`, `out
 No EIGHT-1 part improved profit, so the combined system is version 1 + SPLIT-1, both built earlier today. 2020-01 to 2025-06, in-sample: 25.6%/yr, worst fall -10.6%, Sharpe 1.73; existing hybrid as published 24.2%, -13.3%, 1.49; the same rules on the same cheap venue 23.9%, -13.1%, 1.54. At 10% volatility 18.2 / 15.5 / 16.0%.
 About 2.2 of the 2.8 points over the same-venue rules come from the four-part split, of which SPLIT-1 expects only about 0.5 to last. Expected lasting edge: about 1 point a year plus smaller falls. Version 1 has not passed its own marks.
 Reproduce: `fetch.py <raw> <part>`, then `run.py <part>` with ENGINE_ROOT, TRY=3, E8_RAW; `verdicts.py`.
+## Corrections, 23 Dec 2026 (after RECOVERY-1's independent review)
+- The first version said nothing on or after 2025-07-01 was requested. Shared loaders read whole files, some running past that date, into memory and then cut them. No locked price was found in any result; no number changes.
+- H2: "proven" was too strong. Without March 2020 in training the gain is +0.0118, p 0.024. It was registered as ridge but coded as least squares; ridge gives the same gain.
+- More: `../recovery/REPORT_RECOVERY1.md`.
