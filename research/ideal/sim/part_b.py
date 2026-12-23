@@ -8,7 +8,7 @@ R, net, held, bh = {}, {}, {}, {}
 for a, nom in (("btc", "HYBF"), ("gold", "REGIME")):
     m = Hy.run_asset(a)["metrics"]; R[a] = {k: {q: m[k][q] for q in ("total_pct", "cagr_pct", "sharpe", "maxdd_pct")} for k in (nom, "QNT", "BH")}
     C = Hy.CTX[a]; days = C["D"].days[-len(C["D"].days):]; s = next(i for i, d in enumerate(days) if d >= dt.date(2019, 12, 1))
-    net[a] = F.realised(a, np.nan_to_num(C["res"][nom]["net"])[None])[0][s:]; held[a] = C["res"][nom]["held"][s:]
+    net[a] = F.realised(a, np.nan_to_num(C["res"][nom]["net"])[None], C["D"].decide[None])[0][s:]; held[a] = C["res"][nom]["held"][s:]
     bh[a] = np.nan_to_num(C["D"].ret_known)[s:]; dd = days[s:]
 PER = [("COVID crash", "2020-02-15", "2020-03-31"), ("Bitcoin boom", "2020-10-01", "2021-04-14"), ("Bitcoin crash, May 2021", "2021-05-01", "2021-07-20"),
        ("Rate rises, 2022", "2022-01-01", "2022-12-31"), ("FTX collapse", "2022-11-05", "2022-11-30"), ("US bank failures", "2023-03-01", "2023-04-15"),

@@ -14,7 +14,7 @@ for a, D in (("btc", Db), ("gold", Dg)):
     core[a] = r["net"]
     R[a] = dict(max_diff_net=float(np.abs(net[0] - r["net"]).max()), max_diff_held=float(np.abs(H[0] - r["held"]).max()), core=sim.metrics(D, r))
 i0 = next(i for i, d in enumerate(Db.days) if d >= sim.DEV[0])
-b, g = F.realised("btc", core["btc"][None])[:, i0:], F.realised("gold", core["gold"][None])[:, i0:]
+b, g = F.realised("btc", core["btc"][None], Db.decide[None])[:, i0:], F.realised("gold", core["gold"][None], Dg.decide[None])[:, i0:]
 acc = .5 * b + .5 * g
 ac = lambda x: np.array([np.corrcoef(np.abs(q[1:]), np.abs(q[:-1]))[0, 1] for q in x])
 def st(x, rb): return dict(cagr=(np.prod(1 + x, 1) ** (365 / x.shape[1]) - 1) * 100, vol=x.std(1) * 365 ** .5 * 100, dd=F.maxdd(x) * 100, volcluster=ac(rb))
