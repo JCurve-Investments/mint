@@ -16,7 +16,7 @@ Exam = 98 markets no earlier MINT study used (funds, indexes, futures, currencie
 ## What we learned
 - **Rules do not persist.** Rank link between a rule's past result and its next year: .026 a year on average (t 1.1 over 11 years; .09 to .13 in 2015-18, about 0 since). The control kept nothing in 95% of market-years and **never kept a rule on gold**. On Bitcoin it kept nearly all rules in 2017-22: the 1,453 rules move together, so the choice is all or nothing.
 - **Q1's fault:** 97% of its panel profit is the dollar against the Turkish lira. Spot prices leave out interest, and the lira paid about 15% a year more than the dollar. Without that market: -2.0 (se 4.1), p .69 (seen after the event). Not re-run as a correction: it can only lower a result that already fails. The reference book has the same omission on all currency pairs.
-- **Slower trading on gold** (+1.0, raw p .02; neighbours p .04 and .04) is one of 16 uncounted Bitcoin and gold p-values above and does not hold on 98 markets. No claim.
+- **Slower trading on gold** (+1.0, raw p .02; neighbours p .04 and .04) is one of 69 uncounted Bitcoin and gold p-values (all versions) and does not hold on 98 markets. No claim.
 - **Value blended into trend** (Q3's transfer form) gave +1.9 on the panel, p .10; practice -1.0. Not counted.
 - **Power:** effects under about 1 point (Q4), 2.5 to 4 (Q2, Q5-Q7) or 12 (Q1), and Sharpe under .7 to .85 (Q3, Q8), cannot be ruled out. Bitcoin alone can only show 4 to 16 points.
 ## Checks and disclosures
