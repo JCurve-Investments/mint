@@ -7,16 +7,13 @@ def table(A):
     """One row a day: midnight price, settlement, and for each strike the price at midnight (last trade of the past 6 hours, moved to the midnight price at its own implied volatility)."""
     f = f"{RAW}/i1/optday_{A}.pkl"
     if os.path.exists(f): return pd.read_pickle(f)
-    m = pd.read_parquet(f"{RAW}/v2/m1_{A}.parquet", columns=["t", "c"]); px = pd.Series(m.c.values, m.t.values); R = []
+    m = pd.read_parquet(f"{RAW}/v2/m1_{A}.parquet", columns=["t", "c"]); lo = int(m.t.iloc[0]); px = np.full(int(m.t.iloc[-1]) - lo + 1, np.nan); px[m.t.values - lo] = m.c.values; R = []
     for g in ("2020-06-01", "2023-01-01"):
         for n, t, tr in json.load(open(f"{RAW}/i1/opt_{A}_{g}.json")):
             if not tr or tr == "failed": continue
-            _, e, k, cp = n.split("-"); t0 = t // 60000; k = float(k); S = px.get(t0, np.nan); q = [x for x in tr if t - 7 * 3600000 <= x[0] <= t - 3600000]
-            if not q or S != S: continue
-            x = q[-1]; Sx = px.get(x[0] // 60000 + 59, np.nan); T0, T1 = (32 * 60 + t0 - x[0] // 60000 - 59) / 525600, 32 * 60 / 525600; v = biv(np.array([x[1] * Sx]), np.array([Sx]), np.array([k]), np.array([T0]), np.array([cp]))[0]
-            if not np.isfinite(v): continue
-            Z = px.reindex(range(t0 + 32 * 60 - 30, t0 + 32 * 60)).mean(); R.append((pd.Timestamp(t, unit="ms"), cp, k, S, Z, bs(S, k, T1, v, cp) / S, v, sum(a[2] for a in q)))
-    d = pd.DataFrame(R, columns="d cp k S Z p v vol".split()); d.to_pickle(f); return d
+            _, e, k, cp = n.split("-"); t0 = t // 60000 - lo; q = [x for x in tr if t - 7 * 3600000 <= x[0] <= t - 3600000]
+            if q: x = q[-1]; h = x[0] // 60000 + 59 - lo; R.append((pd.Timestamp(t, unit="ms"), cp, float(k), px[t0], px[h], np.nanmean(px[t0 + 32 * 60 - 30:t0 + 32 * 60]), x[1], (32 * 60 + t0 - h) / 525600, sum(a[2] for a in q)))
+    d = pd.DataFrame(R, columns="d cp k S Sx Z px T0 vol".split()).dropna(); cp = d.cp.values; d["v"] = biv((d.px * d.Sx).values, d.Sx.values, d.k.values, d["T0"].values, cp); d = d.dropna().reset_index(drop=True); w = np.where(d.cp == "C", 1., -1.); s_ = d.v * np.sqrt(32 / 8760); q = np.log(d.S / d.k) / s_ + s_ / 2; d["p"] = w * (Nm.cdf(w * q) - d.k / d.S * Nm.cdf(w * (q - s_))); d.to_pickle(f); return d
 def leg(p): return np.maximum(.00025, .045 * p) + np.minimum(.0003, .125 * p)       # half the live bid-ask gap (seen 23 Dec 2026) plus the fee
 def days(A, wing):
     """Result per day of selling one at-the-money straddle and buying protection `wing` away (0 = none), as a share of the coin's price."""

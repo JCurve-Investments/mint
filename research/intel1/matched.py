@@ -36,4 +36,16 @@ def coins():
         for kd, f in dict(fall=m3 < -1.2, breakout=(c >= c.rolling(30).max()) & (lr > sd), wild=vj > 1.4).items():
             f = f.fillna(False); f = f & ~f.shift(1, fill_value=False); e = X[f].copy(); e["kind"] = kd; e["m"] = s; e["d"] = e.index; L.append(e)
     E = pd.concat(L).reset_index(drop=True); E = E[(E.d >= "2022-01-01") & (E.d < END - 10 * D) & E.y.notna()].reset_index(drop=True); run("coins", E, "move3 day vol voljump trend market3".split(), "open_interest_3d open_interest_30d crowd top_traders buying volume bitcoin_deposits shares_5d".split(), "2022-01-01", "2023-10-01", "2025-06-20")
+def falls():
+    """M3: after a 5-day fall, does the past year's trend tell recoveries from further falls?"""
+    from volsize import MK
+    A_ = pd.read_parquet(f"{RAW}/allcoins/coins.parquet"); A_["d"] = pd.to_datetime(A_.date); G = {"futures": {s: yh(s).close for s in MK}, "coins": {s: a.drop_duplicates("d").set_index("d").c.sort_index() for s, a in A_.groupby("s")}, "funds only": {p: ybar(p).adj for p in Dp.USED + Dp.NEWF if os.path.exists(f"{RAW}/{p}.json")}, "shares only": {p: ybar(p).adj for p in Dp.SHARE if os.path.exists(f"{RAW}/{p}.json")}}; O = {}
+    for nm, S in G.items():
+        L = []
+        for s, c in S.items():
+            c = c[(c > 0) & (c.index < END)]; yr = 365 if nm == "coins" else 250
+            if len(c) < yr + 60: continue
+            lr = np.log(c).diff().clip(-.6, .6); sd = lr.rolling(60, min_periods=40).std(); lc = lr.cumsum(); m5 = lc.diff(5) / (sd * 5 ** .5); f = (m5 < -1.5).fillna(False); f = f & ~f.shift(1, fill_value=False); y = ((lc.shift(-11) - lc.shift(-1)) / (sd * 10 ** .5)).clip(-4, 4); L.append(pd.DataFrame(dict(x=lc.diff(yr) / (sd * yr ** .5), y=y, pct=100 * (lc.shift(-11) - lc.shift(-1))), c.index)[f])
+        e = pd.concat(L).dropna().sort_index(); e = e if nm in ("futures", "coins") else e["2015":]; mo = e.index.to_period("M"); r = lambda q: q.rank(pct=True) - .5; e["q"] = r(e.x) * (e.y - e.y.mean()); m = e.q.groupby(mo).mean(); up, dn = e[e.x > 0], e[e.x <= 0]; w = lambda q: [float(q.pct.groupby(q.index.to_period("M")).mean().mean()), len(q)]; O[nm] = dict(falls=len(e), months=len(m), link=float(st.spearmanr(e.x, e.y)[0]), t=float(m.mean() / m.std() * len(m) ** .5), p=float(st.t.sf(m.mean() / m.std() * len(m) ** .5, len(m) - 1)), next_10_days_pct=dict(rose_past_year=w(up), fell_past_year=w(dn)))
+    save("matched_falls", O)
 if __name__ == "__main__": globals()[sys.argv[1]]()
