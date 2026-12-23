@@ -26,3 +26,8 @@ N1 (p 0.013) and N4 (p 0.014) are leads and fail Holm (0.13). N5 (p 0.024) chang
 - **N4e** The same on the 22 funds of BREADTH-1, next 5 sessions after a one-day delay. Pooled, whole months.
 - **N10b** N10 with days limited to 2.5 normal moves and each state lasting at least 20 days on average.
 A lead is CONFIRMED only if its replication has p < 0.05 and the right sign in both halves. Money tests for N1 and N4 as registered (half size while the clue is negative).
+## Amendment 2 (23 Dec 2026, after amendment 1's results, before anything below was run)
+Both leads repeated on markets not used before (N1r p 0.015, N4c 0.004, N4e 0.014). M1 (money, gold miners) lost 3.2 points a year. M4 (money, trend-fund clue on Bitcoin) gained 5.5 (se 3.0, p 0.032). Coins move with Bitcoin, so N4c is not independent of N4. To try to break the trend-fund clue:
+- **M4c** the same half-size rule on the 131 coins used for RECOVERY-1's R3, **M4e** on BREADTH-1's 22 funds, **M3** on version 1's gold with N3's clue. Equal-risk gain > 0. With M1 and M4 a money family of 5, Holm. These check a Bitcoin and gold sizing rule on other markets, as COINS-1 and R3 did. They are not income tests.
+- **N4x** coins again with the average of all coins removed each day from clue and outcome, so Bitcoin's own moves cancel. Added to the forecasting family (15).
+- Checks that can only lower a verdict: M4 with the clue shifted in time 300 times (is it the timing, or only trading smaller?); the clue known 1 to 5 days late; look-backs trend funds do not use; the clue after removing the last 5 days' move, volatility and trend; without 2020.
