@@ -40,4 +40,14 @@ def coins():
         return pd.DataFrame(dict(m=j[0], date=pd.to_datetime(t, unit="ms"), o=a[1].astype(float), h=a[2].astype(float), l=a[3].astype(float), c=a[4].astype(float), v=a[7].astype(float)))
     with ThreadPoolExecutor(64) as ex: L = [x for x in ex.map(one, [(s, m) for s in S for m in M]) if x is not None]
     d = pd.concat(L).drop_duplicates(["m", "date"]).sort_values(["m", "date"]); assert d.date.max() < pd.Timestamp("2025-07-01"); d.to_parquet(f"{O}/coins.parquet", index=False); print(len(d), d.m.nunique())
+def taker():
+    """Share of each coin's daily turnover that was bought at the asking price (buyers in a hurry), for months already held."""
+    c = pd.read_parquet(f"{O}/coins.parquet", columns=["m", "date"]); J = sorted(set(zip(c.m, c.date.dt.strftime("%Y-%m"))))
+    def one(j):
+        try: b = get(f"https://data.binance.vision/data/spot/monthly/klines/{urllib.parse.quote(j[0])}/1d/{urllib.parse.quote(j[0])}-1d-{j[1]}.zip")
+        except Exception: return None
+        if b is None: return None
+        z = zipfile.ZipFile(io.BytesIO(b)); a = pd.read_csv(z.open(z.namelist()[0]), header=None, dtype=str); a = a[a[0].str.isdigit()]; t = a[0].astype("int64"); t = t.where(t < 10 ** 14, t // 1000); return pd.DataFrame(dict(m=j[0], date=pd.to_datetime(t, unit="ms"), buy=a[10].astype(float) / a[7].astype(float).clip(lower=1e-9)))
+    with ThreadPoolExecutor(64) as ex: L = [x for x in ex.map(one, J) if x is not None]
+    d = pd.concat(L); d.to_parquet(f"{O}/taker.parquet", index=False); print(len(J), len(d))
 globals()[PART]()
