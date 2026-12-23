@@ -26,3 +26,6 @@ Hourly. Headlines are sorted by fixed rules and by a word model trained on 2019-
 Also run if the news source answers: CLONE-5's missed test (N9 on oil, metals, shares, euro).
 ## Judging
 Holm over E1-E12. **Rescued** = its trading test passes; **partially improved** = forecast or risk test passes; **inconclusive** = positive but not significant; **fundamentally limited** = zero or worse where the test could have seen a useful effect. 91-day blocks (weekly data 13 weeks; events by day). Only parts whose trading test passes are tried inside MINT. Independent review before the report.
+## Amendment 1 (before any exam was opened)
+- Volatility: in realistic practice worlds the best clone of all four teams became today's sizing itself (no clone beat it). The exam would then compare a rule with itself, so the exam uses the best clone that actually uses the option forecast: half forecast, half past volatility. It counts as E2.
+- News: the archive's site shows new pages only as an error and its download host is blocked here, so 2024 is not available and the news exam is 2023 alone.
