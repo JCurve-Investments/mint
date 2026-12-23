@@ -1,0 +1,31 @@
+# Stage 2: Ideal MINT version 1 (written before any Stage 2 result, 23 Dec 2026)
+AP asked for plans for the five problems and then Stage 2. Loss limit 20% (working default, AP can change it). Paper only; no data after 2025-06-30.
+"Never give up" = the next listed try runs when one fails; marks do not move. Every try is counted and reported.
+"Today" = CORE, 50/50 account (SIM-1). Design worlds: seed 11 (2020-25 weeks). Test worlds, opened once for the assembled version: seed 9001 (2020-25 weeks)
+and seed 9002 (2014-2025 weeks). 4,000 one-year paths per economy, the 10 SIM-1 economies.
+
+## Fix A, flat markets (problem 3)
+Trend signal candidates (Bitcoin / gold): A0 today; A1 mean of three speeds (30/91/182 days; SMA 50/200, 91, 250 days); A2 enter when the move exceeds 0.5 of its
+own noise (30 days; 100 days), leave below 0; A3 enter when 30/100-day path efficiency exceeds the random-walk value 1/sqrt(k), leave below 0 momentum;
+A4 50-day high in, 25-day low out; A5 today's signal after 3 identical days.
+Pick on design worlds only: flat-year median loss at least one third smaller, "as history" median at most 1.0 point lower; among those, highest mean of the 10 medians.
+Next tries, only if none qualifies: A6 half size when path efficiency is below random walk; A7 the best two candidates averaged.
+## Fix B, costs (problem 4)
+B1 gold bought outright (no funding; 0.25% fee + 0.07% slippage + volatility slippage per side); B2 Bitcoin one book: 75% of the Bitcoin half in spot, hedged by a perpetual whose size the
+trend sets, i.e. + 0.75 x funding - 1.0% a year for upkeep (CARRY-2 measured about 0.8%), funding on the trend's own position as today; B3 trade band 0.2 instead of 0.1;
+B4 T-bill rate minus 0.25% on the idle part of the gold half. Mark: costs + net funding at most half of today's, also with funding scaled to 3% a year.
+Bitcoin exposure cap 0.9 of its half (from the crash result). The gold brake uses only known prices.
+## Fix C, learning (problem 1)
+Each clue is tested alone, and alone x direction of the latest shock (a day beyond 2 daily volatilities within the last 10 days), against the next day's
+volatility-scaled return, on all past data, every quarter. Newey-West t (20 lags), two-sided 5%, Bonferroni over 2 x number of clues. A clue acts while it passes.
+Use: long if the acting clues' fitted next-day move is > +0.03 daily volatilities, flat if < -0.03, else the trend rule.
+Mark, SIM-1 part D worlds with fresh seeds (300+), 200 runs: found (acting on >= 50% of the last two years) >= 80% of D1 and of D3b; an irrelevant clue acting that long in <= 5% of D0 runs.
+Next tries if it fails: C2 the same with rank-transformed returns; C3 pooled over markets.
+If it passes: one run on the real HYB-1 feature set, both assets, 2020-01..2025-06, as one family. Any acting clue is a lead for version 2, not a pass, and is not added to version 1.
+## Version 1 marks, on the test worlds (V1 = chosen A + B + cap)
+- V-1 survive: >= 95% of years fall less than 20% in every economy; every SIM-1 shock costs <= 20% within 30 days, also in the worst 1 in 20.
+- V-2 win: real 2020-25 profit positive with its best three trades removed and with costs doubled; their share of profit below 66%.
+- V-3 cash: on real days fully out of a market, that market earned less than the T-bill rate (both assets, 2020-25).
+- V-4 better: higher median than today in at least 8 of 10 economies; flat-year loss at least one third smaller; costs mark from B.
+- V-5 real history not used to choose rules: 2015-2019 growth and worst fall no worse than today's rules. (Earlier studies trained on these years; the resampled full-history worlds contain them.)
+- All judged with funding scaled to 3% a year as the headline, because carry income has shrunk; historical funding also shown.
