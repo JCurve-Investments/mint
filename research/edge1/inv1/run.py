@@ -13,7 +13,7 @@ def link(x, a, s, e, H=5, B=4000):
     yr = d.index.year; best = max(set(yr), key=lambda t: (p * q)[yr == t].sum()); k = yr != best
     return dict(raw=float((X * Y).mean()), link=w, se=float(r.std()), p=float((r - r.mean() >= w).mean()), halves=[float((p * q)[:h].mean()), float((p * q)[h:].mean())], without_best_year=[int(best), float((p * q)[k].mean())], share_of_clue_known_from_price=1 - float(res(X).var() / X.var()), n=len(d), first=str(d.index[0])[:10], last=str(d.index[-1])[:10])
 def right(x, a, s, e, s0, e0, H):
-    l, v, _ = base(a); y = (l.shift(-H) - l); d = pd.concat([x, y, y / (v * H ** .5)], axis=1, keys="xyw").dropna(); t = d[s0:e0].iloc[:-H]; f = d[s:e]; b = np.polyfit(t.x, t.w, 1); up = f.y > 0; call = np.polyval(b, f.x) > 0; return dict(clue_sign=float(((f.x > 0) == up).mean()), practice_fit=float((call == up).mean()), always_up=float(up.mean()), says_up=float(call.mean()))
+    l, v, _ = base(a); y = (l.shift(-H) - l); d = pd.concat([x, y, y / (v * H ** .5)], axis=1, keys=list("xyw")).dropna(); t = d[s0:e0].iloc[:-H]; f = d[s:e]; b = np.polyfit(t.x, t.w, 1); up = f.y > 0; call = np.polyval(b, f.x) > 0; return dict(clue_sign=float(((f.x > 0) == up).mean()), practice_fit=float((call == up).mean()), always_up=float(up.mean()), says_up=float(call.mean()))
 _b = {}
 def money(z, a, s, e, g=.5):
     """Points a year at the simple book's risk, after costs: size change, added own position, own position alone."""
