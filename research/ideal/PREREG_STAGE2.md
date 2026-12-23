@@ -64,3 +64,5 @@ ignored); A8h the same at half size; A9 stand aside while prices zigzag: varianc
   +0.6 to +0.9 points, and real 2020-25 reverses (25.6% vs 24.3%). The 0.85 cap also applies to gold (0.1 points; the text says Bitcoin only). Try 1's 28% flat-year figure is the recent worlds; full history 22%.
 - Not covered by the shock test: Bitcoin up about 33% overnight while the hedge is full (margin), and exchange failure (about 50% of the account).
 - Real clue retrial: 0 of 232 tests. Only 114 had enough data for at least half the judged window; 80% power needs a daily rank correlation of about 0.08 (Bitcoin) or 0.10 (gold). Weak clues are not rejected.
+## Design change, 23 Dec 2026: try 4 = try 3 + Bitcoin traded in four equal parts at 00:00, 06:00, 12:00 and 18:00 UTC (SPLIT-1 passed, see split/PREREG_SPLIT1.md)
+Not judged on new test worlds: they are daily and cannot show it. V-2, V-3 and V-4 failures of try 3 stand. No locked-data exam.
