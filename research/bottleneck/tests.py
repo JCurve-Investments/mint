@@ -1,6 +1,6 @@
 """BOTTLENECK-1 registered tests (PREREG_BOTTLENECK1.md). usage: tests.py n1|...|n10|holm"""
 from base import *
-import diagnose as G
+import step1 as G
 NY = lambda ix, h: (pd.DatetimeIndex(ix) + pd.Timedelta(hours=h)).tz_localize("America/New_York").tz_convert("UTC").tz_localize(None)
 
 
@@ -50,32 +50,69 @@ def warn(name, px, on, X, start):
             if te.any(): mu, sg = A[tr].mean(0), A[tr].std(0) + 1e-9; m = LogisticRegression(C=.05, max_iter=2000).fit((A[tr] - mu) / sg, Y[tr]); p[te] = m.predict_proba((A[te] - mu) / sg)[:, 1]
         P[n] = p
     k = P["full"].notna(); yy = y[k]; ll = lambda p: -(yy * np.log(p) + (1 - yy) * np.log(1 - p)).values; auc = lambda p: float(st.mannwhitneyu(p[yy == 1], p[yy == 0]).statistic / ((yy == 1).sum() * (yy == 0).sum())); s = loss_stats(ll(P["base"][k]), ll(P["full"][k])); s.update(events_pct=100 * yy.mean(), auc=[auc(P["base"][k]), auc(P["full"][k])], first=str(yy.index[0])[:10]); a = z[k].abs() > 2; s["count_of_alarms_auc"] = auc(a.sum(axis=1)); save(name, s)
-def clues(asset):
-    cap = {}; old = G.save; G.save = lambda n, r: None; ot = np.isfinite                      # the same clue series as step 1
-    src = open(G.__file__).read(); body = src[src.index("    s, u = kl("):src.index('    save("d1_timeline"')]; ns = dict(globals()); exec("def f():\n" + body + "\n    return B, G", ns); B, g = ns["f"](); G.save = old; return pd.DataFrame({k: v[~v.index.duplicated(keep="last")] for k, v in (B if asset == "btc" else g).items()})
+def clues(asset): return pd.DataFrame({k: v[~v.index.duplicated(keep="last")] for k, v in G.clue_series()[asset == "gold"].items()})
 def n7():
     p = yh("GLD").adj; warn("N7", p, p.rolling(35).mean() > p.rolling(138).mean(), clues("gold"), "2010-01-01")
 def n8(): p = btc_day(); warn("N8", p, p > p.shift(30), clues("btc"), "2021-07-01")
 
 
-def n10():
+def n10(name="N10", lim=5., stay=0.):
     s = store("y_btc", "close"); s.index = s.index.normalize(); p = px6(); g = np.random.default_rng(8); fits = {}
     for y in range(2018, 2026):
-        q = s[s.index < f"{y}-01-01"]; r = np.log(q).diff().dropna(); v = np.sqrt((r ** 2).ewm(halflife=20).mean()).shift(1); z = (r / v).iloc[60:].clip(-5, 5).values; sd = z.std(); m, P = G.hmm(z / sd, 100)
+        q = s[s.index < f"{y}-01-01"]; r = np.log(q).diff().dropna(); v = np.sqrt((r ** 2).ewm(halflife=20).mean()).shift(1); z = (r / v).iloc[60:].clip(-lim, lim).values; sd = z.std(); m, P = G.hmm(z / sd, 100, stay)
         if m[0] < m[1]: m, P = m[::-1], P[::-1, ::-1]
         T, N = 1500, 400; x = np.zeros((T, N)); w = np.zeros((T, N)); c = g.random(N) < .5; pr = np.full(N, .5)
         for t in range(T): c = np.where(g.random(N) < np.where(c, P[0, 0], P[1, 1]), c, ~c); x[t] = np.where(c, m[0], m[1]) + g.normal(size=N); k = pr * P[0, 0] + (1 - pr) * P[1, 0]; lr = np.exp((m[0] - m[1]) * x[t] - (m[0] ** 2 - m[1] ** 2) / 2); pr = k * lr / (k * lr + 1 - k); w[t] = pr
         f = lambda c0: ((w[:-1] > c0) * x[1:]).mean() / (((w[:-1] > c0) * x[1:]).std() + 1e-9); cut = max(np.arange(.05, .95, .05), key=f); fits[y] = (m, P, sd, float(cut))
     held = []
     def sig(h, q):
-        l = np.log(q); r = l.diff(); v = np.sqrt((r ** 2).ewm(halflife=20).mean()).shift(1); z = (r / v).clip(-5, 5).values; pr, o = .5, np.zeros(len(q))
+        l = np.log(q); r = l.diff(); v = np.sqrt((r ** 2).ewm(halflife=20).mean()).shift(1); z = (r / v).clip(-lim, lim).values; pr, o = .5, np.zeros(len(q))
         for i, t in enumerate(q.index):
             if t.year < 2018: continue
             m, P, sd, cut = fits[t.year]; k = pr * P[0, 0] + (1 - pr) * P[1, 0]; e = z[i] / sd if np.isfinite(z[i]) else 0.; lr = np.exp((m[0] - m[1]) * e - (m[0] ** 2 - m[1] ** 2) / 2); pr = k * lr / (k * lr + 1 - k); o[i] = pr > cut
         held.append((o[q.index.year >= 2018].mean(), on_signal(q)[q.index.year >= 2018].mean(), np.abs(np.diff(o)).sum())); return o
-    r, _, _ = money(p, sig, "2018-01-01"); r["fits"] = {y: [*map(float, m), P[0, 0], P[1, 1], c] for y, (m, P, _, c) in fits.items()}; r["share_in_market_new_old_and_changes"] = np.mean(held, 0).tolist(); save("N10", r)
+    r, _, _ = money(p, sig, "2018-01-01"); r["fits"] = {y: [*map(float, m), P[0, 0], P[1, 1], c] for y, (m, P, _, c) in fits.items()}; r["share_in_market_new_old_and_changes"] = np.mean(held, 0).tolist(); save(name, r)
+def n10b(): n10("N10b", 2.5, .95)
+
+
+# ------------------------------------------------------------ amendment 1: the leads on markets not used before
+def pooled(name, parts):
+    """parts: {market: (x, y, dates)}; ranks inside each market, whole months resampled over all markets together."""
+    X, Y, T, E = [], [], [], {}
+    for m, (x, y, t) in parts.items():
+        x, y = np.asarray(x, float), np.asarray(y, float); k = np.isfinite(x) & np.isfinite(y)
+        if k.sum() < 60: continue
+        a, b = st.rankdata(x[k]) / k.sum() - .5, st.rankdata(y[k]) / k.sum() - .5; X.append(a); Y.append(b); T.append(np.asarray(t)[k]); E[m] = float(st.spearmanr(x[k], y[k])[0])
+    x, y, t = np.concatenate(X), np.concatenate(Y), pd.DatetimeIndex(np.concatenate(T)); o = np.argsort(t.values, kind="stable"); x, y, t = x[o], y[o], t[o]; r = block_rho(x, y, t, groups=t.strftime("%Y%m").values); r.pop("average_outcome_pct_low_high"); r["markets"] = len(E); r["markets_right_sign"] = sum(v > 0 for v in E.values())
+    if len(E) < 30: r["by_market"] = E
+    save(name, r)
+def n1r():
+    P = {}
+    for f, m in (("SIL", "SLV"), ("XOP", "USO"), ("COPX", "CPER"), ("HUI", "GCF")):
+        a = yh(m); q = np.log(a.adj).diff(); e = beta_resid(np.log(yh(f).adj).diff().reindex(q.index), q); x = (e / e.rolling(250, min_periods=60).std().shift(1)).clip(-4, 4).rolling(5).mean(); v = q.ewm(halflife=20).std(); o = np.log(a.open); l = np.log(a.adj); y = (l.shift(-6) - l.shift(-1) if m == "GCF" else o.shift(-6) - o.shift(-1)) / v; y = y.where(y.abs() < 15); k = x.index < "2007-01-01" if m == "GCF" else x.index > "1900"; P[m] = (x[k], y[k], x.index[k])
+    pooled("N1r", P)
+def n4c():
+    A = pd.read_parquet(f"{RAW}/allcoins/coins.parquet"); assert A.date.max() < END; A = A[A.s != "BTCUSDT"].sort_values(["s", "date"]); k = (A.groupby("s").date.diff().dt.days >= 3).groupby(A.s).cumsum(); A["s"] = A.s + k.map(lambda i: f"#{i}" if i else ""); C, V_ = A.pivot(index="date", columns="s", values="c"), A.pivot(index="date", columns="s", values="qv"); top = V_.rolling(30, min_periods=20).mean().rank(axis=1, ascending=False) <= 30; P = {}
+    for s in C:
+        c = C[s].dropna()
+        if len(c) < 400: continue
+        a, z = trend_book(c); l = np.log(c); v = l.diff().ewm(halflife=20).std(); x = (z - a).where(top[s].reindex(c.index)); P[s] = (x, (l.shift(-5) - l) / v, c.index)
+    pooled("N4c", P)
+def n4e():
+    Q = pd.read_csv(f"{RAW}/etf22.csv", index_col=0, parse_dates=True); assert Q.index.max() < END; P = {}
+    for s in Q:
+        c = Q[s].dropna(); a, z = trend_book(c); l = np.log(c); P[s] = (z - a, (l.shift(-6) - l.shift(-1)) / l.diff().ewm(halflife=20).std(), c.index)
+    pooled("N4e", P)
+def m1():
+    """Version 1's gold account, half size while the miners' clue is negative (decided after the New York close, traded at the next session's close as in version 1)."""
+    x = x1(); g, days = R_gold(); f = x.reindex(days, method="ffill", limit=6).shift(1); w = np.where(f < 0, .5, 1.); a, b, a2, b2 = g(None, 1), g(w, 1), g(None, 2), g(w, 2); k = slice("2008-01-01", None); r = gain_stats(a[k], b[k], a[k].index, (a2[k], b2[k])); save("M1", r)
+def R_gold():
+    import run as R; g, days, _ = R.gold_long(); return g, days
+def m4(): r, _, _ = money(px6(), lambda h, q: np.where(on_signal(q), np.where(x4().reindex(q.index, method="ffill", limit=2).values < 0, .5, 1.), 0.), "2018-01-01"); save("M4", r)
+
+
 def holm():
-    N = [f"N{i}" for i in range(1, 11)]; q = sorted((json.load(open(f"{HERE}/out/{n}.json"))["p"], n) for n in N); m = 0; r = {}
+    N = [f"N{i}" for i in range(1, 11)] + ["N1r", "N4c", "N4e", "N10b"]; q = sorted((json.load(open(f"{HERE}/out/{n}.json"))["p"], n) for n in N); m = 0; r = {}
     for i, (p, n) in enumerate(q): m = max(m, min(1, p * (len(q) - i))); r[n] = dict(p=p, holm=m)
     save("holm", r)
 if __name__ == "__main__": globals()[sys.argv[1]]()

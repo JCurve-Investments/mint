@@ -1,7 +1,14 @@
-"""BOTTLENECK-1 step 1, descriptive: do the eight failures share one cause? usage: diagnose.py timeline|value|speed|breadth|others"""
+"""BOTTLENECK-1 step 1, descriptive: do the eight failures share one cause? usage: step1.py timeline|value|speed|breadth|others"""
 from base import *
 
 
+def clue_series():
+    """The 22 clues, each indexed by the time it is known. Returns (Bitcoin, gold)."""
+    s, u = kl("spot"), kl("um"); at0 = lambda x: x[x.index.hour == 0].dropna(); us = lambda x: x.set_axis(x.index + D); d = lambda x: x.diff(); r = lambda x: x.rolling(24, min_periods=20).sum(); e = pd.read_csv(f"{RAW}/exflow.csv"); e.index = pd.to_datetime(e.time.str[:10]) + 2 * D; e = e.iloc[:, 1:].astype(float); oi = pd.read_csv(f"{RAW}/um_metrics.csv", index_col=0, parse_dates=True).oi; oi = np.log(oi[oi > 0]).resample("D").first(); sk = skew(); fu = store("b_btc_funding_8h_v", "funding_rate_8h").rolling(3).mean(); L = liqs(); L = np.log(L.rolling("24h").sum() + 1)
+    B = {"spot buying pressure": at0(r(s.b) / r(s.v)), "futures buying pressure": at0(r(u.b) / r(u.v)), "open interest change": d(oi), "funding change": d(fu[fu.index.hour == 0]), "liquidations change": d(at0(L)), "coins sent to exchanges": (e.FlowInExNtv - e.FlowOutExNtv) / e.SplyExNtv, "option skew change": d(sk.rr), "option volatility change": d(np.log(sk.atm)), "US shares": us(np.log(yh("SPY").adj).diff()), "dollar change": us(np.log(yh("DX-Y.NYB").close).diff()), "fear index change": us(np.log(yh("VIX").close).diff()), "Bitcoin stocks, own part": us(miners().mean(axis=1))}
+    g = yh("GLD").adj; q = np.log(g).diff(); ow = lambda s: beta_resid(np.log(yh(s).adj).diff(), q); cot = store("c_gold_cot", next(c for c in csv.DictReader(gzip.open(f"{STORE}/c_gold_cot.csv.gz", "rt")).fieldnames if "net" in c.lower() or "long" in c.lower()))
+    G = {"dollar change": np.log(yh("DX-Y.NYB").close).diff(), "10-year yield change": yh("TNX").close.diff(), "inflation bonds": np.log(yh("TIP").adj).diff(), "US shares": np.log(yh("SPY").adj).diff(), "fear index change": np.log(yh("VIX").close).diff(), "gold option volatility change": np.log(yh("GVZ").close).diff(), "gold miners, own part": ow("GDX"), "silver, own part": ow("SLV"), "gold fund volume": np.log(yh("GLD").volume / yh("GLD").volume.rolling(20).mean()), "speculator positions change": cot.diff()}
+    return B, G
 def timeline():
     """When does each clue line up with the price: before, at the same time, or after?"""
     def table(X, px):
@@ -10,11 +17,8 @@ def timeline():
             x = x.dropna(); x = x[~x.index.duplicated(keep="last")].reindex(l.index, method="ffill", limit=4); f = lambda a, b: rho(x.values, (l.shift(-b) - l.shift(-a)).values)[0]
             O[n] = {"5 days before": f(-6, -1), "same day": f(-1, 0), "next day": f(0, 1), "next 5 days": f(0, 5), "next 20 days": f(0, 20), "n": int(x.notna().sum()), "largest rho luck gives at 5 days": 2 / (x.notna().sum() / 5) ** .5}
         o = pd.DataFrame(O).T.abs(); return dict(clues=O, average_size={k: o[k].mean() for k in o.columns[:5]}, beyond_luck_at_5_days=[n for n in O if abs(O[n]["next 5 days"]) > O[n]["largest rho luck gives at 5 days"]])
-    s, u = kl("spot"), kl("um"); at0 = lambda x: x[x.index.hour == 0].dropna(); us = lambda x: x.set_axis(x.index + D); d = lambda x: x.diff(); r = lambda x: x.rolling(24, min_periods=20).sum(); e = pd.read_csv(f"{RAW}/exflow.csv"); e.index = pd.to_datetime(e.time.str[:10]) + 2 * D; e = e.iloc[:, 1:].astype(float); oi = pd.read_csv(f"{RAW}/um_metrics.csv", index_col=0, parse_dates=True).oi; oi = np.log(oi[oi > 0]).resample("D").first(); sk = skew(); fu = store("b_btc_funding_8h_v", "funding_rate_8h").rolling(3).mean(); L = liqs(); L = np.log(L.rolling("24h").sum() + 1)
-    B = {"spot buying pressure": at0(r(s.b) / r(s.v)), "futures buying pressure": at0(r(u.b) / r(u.v)), "open interest change": d(oi), "funding change": d(fu[fu.index.hour == 0]), "liquidations change": d(at0(L)), "coins sent to exchanges": (e.FlowInExNtv - e.FlowOutExNtv) / e.SplyExNtv, "option skew change": d(sk.rr), "option volatility change": d(np.log(sk.atm)), "US shares": us(np.log(yh("SPY").adj).diff()), "dollar change": us(np.log(yh("DX-Y.NYB").close).diff()), "fear index change": us(np.log(yh("VIX").close).diff()), "Bitcoin stocks, own part": us(miners().mean(axis=1))}
-    g = yh("GLD").adj; q = np.log(g).diff(); ow = lambda s: beta_resid(np.log(yh(s).adj).diff(), q); cot = store("c_gold_cot", next(c for c in csv.DictReader(gzip.open(f"{STORE}/c_gold_cot.csv.gz", "rt")).fieldnames if "net" in c.lower() or "long" in c.lower()))
-    G = {"dollar change": np.log(yh("DX-Y.NYB").close).diff(), "10-year yield change": yh("TNX").close.diff(), "inflation bonds": np.log(yh("TIP").adj).diff(), "US shares": np.log(yh("SPY").adj).diff(), "fear index change": np.log(yh("VIX").close).diff(), "gold option volatility change": np.log(yh("GVZ").close).diff(), "gold miners, own part": ow("GDX"), "silver, own part": ow("SLV"), "gold fund volume": np.log(yh("GLD").volume / yh("GLD").volume.rolling(20).mean()), "speculator positions change": cot.diff()}
-    save("d1_timeline", dict(bitcoin=table(B, btc_day()["2019-01-01":]), gold=table(G, g)))
+    B, G = clue_series()
+    save("d1_timeline", dict(bitcoin=table(B, btc_day()["2019-01-01":]), gold=table(G, yh("GLD").adj)))
 
 
 def value():
@@ -42,14 +46,14 @@ def value():
     save("d2_value", O)
 
 
-def hmm(r, it=300):
+def hmm(r, it=300, stay=0.):
     """Two hidden states with different average return, same volatility. r: returns in volatility units."""
     m = np.array([.12, -.05]); P = np.array([[.98, .02], [.02, .98]])
     for _ in range(it):
         f = np.exp(-.5 * (r[:, None] - m) ** 2); a = np.zeros((len(r), 2)); b = np.ones((len(r), 2)); a[0] = .5 * f[0]; a[0] /= a[0].sum()
         for t in range(1, len(r)): a[t] = (a[t - 1] @ P) * f[t]; a[t] /= a[t].sum()
         for t in range(len(r) - 2, -1, -1): b[t] = P @ (f[t + 1] * b[t + 1]); b[t] /= b[t].sum()
-        g = a * b; g /= g.sum(1, keepdims=True); X = a[:-1, :, None] * P * (f[1:] * b[1:])[:, None, :]; X /= X.sum((1, 2), keepdims=True); P = X.sum(0) / X.sum((0, 2))[:, None]; m = (g * r[:, None]).sum(0) / g.sum(0)
+        g = a * b; g /= g.sum(1, keepdims=True); X = a[:-1, :, None] * P * (f[1:] * b[1:])[:, None, :]; X /= X.sum((1, 2), keepdims=True); P = X.sum(0) / X.sum((0, 2))[:, None]; q = np.maximum(np.diag(P), stay); P = np.array([[q[0], 1 - q[0]], [1 - q[1], q[1]]]); m = (g * r[:, None]).sum(0) / g.sum(0)
     return m, P
 def speed():
     """How fast could ANY price-only rule notice a trend? Made-up market with the real market's trend strength; the best possible rule is known there."""

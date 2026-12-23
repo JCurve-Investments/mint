@@ -16,4 +16,4 @@ def go(s):
             d = dt.datetime.fromtimestamp(t, ZoneInfo(r["meta"]["exchangeTimezoneName"])).strftime("%Y-%m-%d")          # not meta.gmtoffset: it is today's offset and moves summer days back by one
             if c and d < "2025-07-01": f.write(f"{d},{o},{c},{a},{v}\n"); n += 1
     return f"{s} {n} {d}"
-with ThreadPoolExecutor(8) as ex: print("\n".join(ex.map(go, "GLD GDX SLV SPY ^VIX ^TNX DX-Y.NYB TIP ^GVZ MARA RIOT MSTR COIN BTC=F BITX BITU GBTC".split())))
+with ThreadPoolExecutor(8) as ex: print("\n".join(ex.map(go, "GLD GDX SLV SPY ^VIX ^TNX DX-Y.NYB TIP ^GVZ MARA RIOT MSTR COIN BTC=F BITX BITU GBTC SIL XOP USO COPX CPER ^HUI GC=F".split())))
