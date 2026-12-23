@@ -11,7 +11,7 @@ import csv, datetime as dt, hashlib, json, math, os, sys, tempfile
 import numpy as np
 
 GENESIS = "0" * 16
-DECISION = ["decision_utc", "logged_utc", "model", "book", "rules_hash", "newest_input_utc", "inputs_hash", "signal", "step", "price", "implied_vol", "entry_price", "add_1", "add_2", "stop", "target_weight", "held_weight", "note", "prev", "hash"]
+DECISION = ["decision_utc", "logged_utc", "model", "book", "rules_hash", "newest_input_utc", "inputs_hash", "signal", "step", "price", "implied_vol", "entry_price", "add_1", "add_2", "stop", "target_weight", "held_weight", "action", "reason", "news_published_utc", "news_seen_utc", "quote", "fill_price", "fees", "note", "prev", "hash"]
 DAILY = ["day", "champion", "candidate", "cash", "cost_modelled", "cost_actual", "trades", "forecast_sd", "btc_move", "void", "note", "prev", "hash"]
 LATE_MIN, MIN_DAYS, MIN_DIFF, MAX_VOID = 60, 60, 20, .05
 DEFAULT = dict(candidate="", champion="", rules_hash="", start="", max_days=365, alpha=.05, candidates=1, champion_share=1.0, stop_fall=.20, review_fall=.15, cost_limit=1.5)

@@ -1,7 +1,7 @@
 # How a MINT candidate is judged on new days
 Written 23 Dec 2026, before any candidate runs. Ready to use, not started: AP chose on 23 Dec not to paper trade version 1 yet. `tracker.py` enforces the rules; `template/` shows the two logs; `luck_check.py` measures how often luck fools them.
 ## Records
-- `decisions.csv`, one row per decision, written when it is made: decision and logging time, newest input time, rules hash, signal, step (0 to 3), price, implied volatility, entry price, both add levels, stop, target and held weight.
+- `decisions.csv`, one row per decision, written when it is made: decision and logging time, newest input time, rules hash, signal, step (0 to 3), price, implied volatility, entry price, both add levels, stop, target and held weight, action and reason, news publication and detection time, quote, fill price and fees. Decisions to do nothing are logged too, or skipped trades would vanish from the record.
 - `daily.csv`, one row per finished UTC day: returns of champion, candidate and cash after costs, modelled and actual cost, trades, forecast and actual Bitcoin move.
 - A decision is refused if its newest input is later than the decision, it is logged before the decision or more than 60 minutes after, or the rules changed. Refused decisions are missing days, never backfilled. Each row carries the hash of the row before it, so an edited, deleted or reordered row shows up. (Someone who rewrites the whole file can defeat this; the daily git push is the outside record.)
 ## Fixed at launch
