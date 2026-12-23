@@ -30,3 +30,5 @@ profit.py's formula and perfect.py's Bitcoin book recomputed at the measured cos
 - Fees: the exchanges' web pages cannot be opened from here. Deribit's and Kraken's fees were read from their public data feeds today (get_instrument: 0.00015 / 0.00035; feeschedules, first tier: 0.02 / 0.05%). Binance and Coinbase come from search results only.
 - Longer check also shows the orders against the day's move.
 - Before exam, day's own-trade dates outside the every-second-day list count only in sample B.
+## Amendment 2 (23 Dec 2026, after the exam and the longer check were seen; description only, no p-value, cannot change a verdict)
+The longer check showed the simple patient order saving nothing over 2020-25. The chosen follow setting is therefore also shown there, because its losses when left behind are capped. No live test is written whatever it shows: the rule for that (clearly better in the exam) was not met.
