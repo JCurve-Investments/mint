@@ -19,7 +19,7 @@ Paper research to 30 June 2025. Points are points a year for MINT at equal risk;
 - **FUNDING-PARK:** waiting in T-bills pays only if MINT receives less than about 65% of Binance's Bitcoin funding. At MINT's own 35.4% it earns +.44 (.23). On funding paid in full it costs .25 (.15). Deribit paid 62% of Binance's rate.
 - **ORDERS-PATIENT:** a resting order pays on Bitcoin only if its fee is lower by more than .014% (range .006 to .023); on coins .033%.
 - **TM-CARRY:** funding pays when the 7-day rate is at least 5 points a year above T-bills (+6.2% (1.9) a year over the next month). At 0 to 5 points it pays +.2% (.9), less than the trade costs.
-- **FG-XFUND:** the gap between exchanges paid 13% to 16% a year in 2020 and 2021 on new pairs, and -2.4% (.4) since 2023.
+- **FG-XFUND:** the gap between exchanges paid 16% and 13% in 2020 and 2021 on Ethereum (the only new pair then), and 46 pairs lost 2.4% (.4) a year since 2023.
 
 ## Best leads
 1. **CARRY-K1K4, class 2: +.30 (.04) points.** Resting orders for the funding trades give all of it; fewer switches give nothing on Bitcoin. It needs a proof of real fills and depends on the exchange's fees.
@@ -48,8 +48,7 @@ TM-CARRY p .009 (at doubled costs p .12). CARRY-K1K4 switching rule p .011. FG-X
 - **First principles:** found unequal treatment of T-bills and costs in the funding tests.
 - **Pokemon** (only in some states): found the 5-point funding condition; weekends and release days failed.
 - **Return by Death:** the ten worst purchases after falls were mostly lone falls, not shared crashes. The correction written in advance (skip shared falls) made the other trades worse: -.08% (.26) against +.35% (.25).
-- **Observation Haki:** price features and flows gave no usable forecast of direction.
-- **Shadow Clones:** no made-up markets were run; Project 226's were enough for these questions.
+- **Observation Haki:** no usable forecast of direction. **Shadow Clones:** rival versions ran on new coins only, no made-up markets.
 
 ## Failed, left out or replaced
 - MI1-LEAD-5SIGMA: only 15 new cases exist, so it cannot be tested. OPT-DIR: only the days needed were worked out (4 to 17 years for its real question). Solana and XRP options were not tried.
