@@ -38,12 +38,12 @@ No new market gave proof: 23 confirmatory tests were run and none stands after c
 ## Not done, stand-ins, weak points
 - No free gold price before 2000 was found; gold shares stand in from 1984. The page-view service limited us to about half of the planned companies. Only three unused mined coins exist.
 - Foreign shares are today's survivors (books are long and short, so most of the drift drops out). ANT-TRADE has new markets but the same 55 days. Metals share gold's dates.
-- One-day-late, doubled-cost, proof-gate and extremes versions are in the entries as secondary. The proof gate almost never opened: no clue ever proved itself on its own record.
+- One-day-late, doubled-cost, proof-gate and extremes versions are in the entries as secondary. The proof gate stayed shut for 16 of 18 ideas; it opened only for LIQUIDITY-BTC (6% of days, +0.28) and TRENDFUND-GOLD (21%, -0.04).
 - No second person has checked these numbers.
 ## What the methods showed
 - **Byakugan** (who must trade): the strongest forecast came from here, the trend funds' coming trades. Fund premiums and speculators gave nothing.
 - **Observation Haki** (does more information help?): no for gold losses; yes for the size of moves through option prices, but in general and not for releases.
 - **First principles** (holding time fits the clue): changed one conclusion, LIQUIDITY-BTC.
 - **Pokemon** (only while rising): rises with company went .045 (.050) of a usual move further. Not proved.
-- **Shikamaru** (three uses side by side): separate book best on average; acting only at extremes was no better.
+- **Shikamaru** (three uses side by side): separate book best on average; acting only at extremes was no better, except for BTC-STOCKS (+2.19 (1.32), a secondary look).
 - Return by Death and Shadow Clones were not run: there was no profitable book to repair.
