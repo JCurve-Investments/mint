@@ -4,7 +4,7 @@ Q = f"{RAW}/r153_quant/fred"; FQ = lambda s: cut(pd.to_numeric(pd.read_csv(f"{Q}
 def ret(p): r = p.pct_change(); return r.where(r.abs() < .25, 0.).fillna(0)
 def bond(s, yrs):  # daily return of a bond with constant maturity from its yield, above the short rate (futures-like)
     y = fr(s) / 100; k = yrs * 2; dur = (1 - (1 + y / 2) ** -k) / y; return (-dur.shift(1) * y.diff() + .5 * yrs * yrs * .7 * y.diff() ** 2).clip(-.1, .1).fillna(0)
-fx = {"mark": ("DEXGEUS", -1), "yen": ("DEXJPUS", -1), "pound": ("DEXUSUK", 1), "franc CH": ("DEXSZUS", -1), "Canada": ("DEXCAUS", -1), "Australia": ("DEXUSAL", 1), "France": ("DEXFRUS", -1), "Italy": ("DEXITUS", -1)}
+fx = {"mark": ("DEXDNUS", -1), "yen": ("DEXJPUS", -1), "pound": ("DEXUSUK", 1), "franc CH": ("DEXSZUS", -1), "Canada": ("DEXCAUS", -1), "Australia": ("DEXUSAL", 1)}
 P = {k: ret(FQ(s) ** e) for k, (s, e) in fx.items()} | {"S&P 500": ret(yy("^GSPC").c), "Nikkei": ret(yy("^N225").c), "FTSE": ret(yy("^FTSE").c), "DAX": ret(yy("^GDAXI").c), "10y": bond("DGS10", 10), "30y": bond("DGS30", 30), "oil": ret(FQ("DCOILWTICO"))}
 GRP = {k: "fx" if k in fx else "bonds" if k in ("10y", "30y") else "oil" if k == "oil" else "shares" for k in P}
 def basket(parts, hold, cost, a, e, late=1):
