@@ -184,7 +184,7 @@ def btc_half(hourly, c, start=START, label_shift=0, delay=None):
 
 def btc_daily(b, funding, c, account="steps"):
     """Daily return of the Bitcoin half (day d = 00:00 of d to 00:00 of d+1)."""
-    if funding == "fixed":
+    if isinstance(funding, str):
         F = pd.Series(0.03 / 365 / 4, index=b.index)
     else:   # real 8-hour payments, charged to the 6-hour step that ends at or contains the payment; 3% before the archive starts
         k = funding.copy(); k.index = (k.index - pd.Timedelta(seconds=1)).floor("6h")
