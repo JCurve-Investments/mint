@@ -29,3 +29,9 @@ Confirmed / lead / cannot tell / no, as in the standard. Holm over every confirm
 
 ## Amendment 1 (before any F1 number was seen; the first run stopped with an error)
 A flat 3% funding pair has almost no measured swing, so weights by risk would borrow without limit. In F1 the funding pair therefore stays inside MINT's Bitcoin part, and the income book is limited to 40% of the account's money. The oracle reader now makes one judgement per 10-day window for all four Bitcoin books (it made four separate ones, which flattered it).
+
+## Amendment 2 (after the independent review, 24 December)
+- Fault: contract prices of 49 coins are missing on 1 April 2022, and the book counted the coins' rise without the shorts' loss (+1.65%). Repair: when either price is missing, both legs are valued at their last common prices.
+- The cost of keeping amounts equal every day was left out. Remedy aimed at that cost, one setting: a pair is brought back to its amount only when it has drifted by more than a quarter, and each such trade is charged. The daily-reset version with its full cost is shown beside it.
+- Margin: a second line refills each coin's margin only at the daily close and closes a pair at a loss when its day's high uses the margin up.
+- P6 candidate, fixed now: 60% of the account in MINT with the 200-day rule (half size below the 200-day average), 40% in the repaired income book. Compared with MINT, MINT with the 200-day rule, 60% MINT + 40% T-bills, the plain Bitcoin trend rule with the plain gold rule at constant size, holding half Bitcoin and half gold, and T-bills. Descriptive: every part has been seen.
