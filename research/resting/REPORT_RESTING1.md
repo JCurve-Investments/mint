@@ -1,4 +1,29 @@
-# RESTING-1: are resting orders really cheaper for MINT? (24 Dec 2026)
+# RESTING-1: final result (24 Dec 2026, after the test on Kraken's own coin market)
+This part replaces the funding-pair numbers in the first report below, which used Coinbase as a stand-in. Points = extra return a year at MINT's risk, against MINT as recorded.
+
+**Answer.** Resting orders do not add profit to recorded MINT. At Kraken's entry-level fees they cut a loss that MINT's record does not show: from -0.55 to -0.21 points a year on the funding trade. The choice of exchange matters more.
+
+| Fees for coins, immediate / resting | Funding trade, immediate | Funding trade, coin order rests | Plus resting trend orders (Kraken futures) |
+|---|---|---|---|
+| **Kraken entry level, .80 / .40% (base case)** | -0.55 | -0.21 | -0.11 |
+| Kraken with $20,000 held, .38 / .22% | -0.07 | +0.01 | +0.11 |
+| MINT's assumption, .40 / .25% | -0.09 | -0.03 | +0.08 |
+| Coinbase Advanced entry, .60 / .40% | -0.32 | -0.20 | -0.10 |
+| Binance entry, .10 / .10% | +0.25 | +0.16 | +0.26 |
+| Deribit planned, .05 / .02% | +0.33 | +0.26 | +0.36 |
+
+- **Kraken coin trades** (344 day windows, order of 00:01 UTC): 93 to 95% filled within the hour, half within 36 seconds. Price lost to bad fills: .047% (.010) on the sample of 228 days, .109% (.041) on MINT's own 116 days, against .031% with Coinbase. Kraken's coin price follows the wider market with a delay, so resting orders there are hit when the price has already moved.
+- **The planned test** passed only just on the sample (61% of a .15% fee gap kept, lower limit 50.1%) and fails on MINT's own days (22%, lower limit below 0).
+- **A faster hedge helps but does not rescue it** (after looking; hedge priced with Binance seconds): .073% (.013) on MINT's own days when the hedge comes 2 seconds after the fill.
+- **Rule of thumb:** resting the coin order pays only where its fee is lower by more than about .05 to .08%. At Binance's or Deribit's entry fees, trading at once is cheaper, if fills there are as bad as at Kraken.
+- **The funding trade itself:** in MINT's record it adds 0.63 points. Traded at once at Kraken's entry fees, about 0.08 is left; with resting orders about 0.42.
+
+**Status.** CARRY-K1K4: rejected as extra profit, by the rule fixed before the test; keep it as the way to trade if the coins are bought at Kraken. ORDERS-PATIENT: supported on Kraken futures (+0.10). FUNDING-PARK: awaiting Kraken's real funding.
+**Fees.** .80 / .40% is on Kraken's own fee page according to a search extract; the page itself could not be opened. The other lists come from third parties. The Devil's Advocate reviewed the first report, not this addition.
+
+---
+
+# First report: before the Kraken coin test (funding-pair figures superseded)
 Paper research on data to 30 June 2025. MINT, its paper tests and FWD-ORDERS are unchanged. "Points" = extra return a year at MINT's risk. Error or 90% range in brackets.
 
 **Answer.** Resting orders are a small, real cost saving, not a new source of profit. At the fees MINT assumes they are worth about +0.29 points against trading at once, but only about +0.18 against MINT's recorded result, because the record already assumes cheaper trading than MINT would really get. Which exchange and fee level is used matters more than the order type.
