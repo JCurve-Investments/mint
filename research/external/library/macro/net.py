@@ -31,7 +31,7 @@ def get(url, pause=0.3, tries=7, ua=None, cache=True, timeout=90):
             if e.code in (400, 401, 403, 404):
                 raise Refused(f"{e.code} {url}")
             err = e
-            time.sleep(min(2 + k, 8) if e.code == 429 else 3 * (k + 1))
+            time.sleep((1 if k < 25 else 5) if e.code == 429 else 3 * (k + 1))
         except Exception as e:
             err = e
             time.sleep(3 * (k + 1))

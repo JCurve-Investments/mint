@@ -33,6 +33,8 @@ def run(s):
         ms = [m for m in ms if m["close_time"] < "2025-07-01"]
         rows = []
         for m in ms:
+            if not float(m.get("volume_fp") or 0):  # never traded: a price would be only a standing quote
+                continue
             c = int(pit.ts(m["close_time"]).timestamp())
             exp = min(c, int(pit.ts(m.get("expected_expiration_time") or m["close_time"]).timestamp()))
             try:

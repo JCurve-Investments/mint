@@ -57,7 +57,7 @@ def snaps_a():
 
 
 def snaps_b():
-    """US sheet; one snapshot per 3 hours is enough, plus the last one before 12:30/13:30 UTC release times comes from the hourly rate."""
+    """US sheet, every saved version. Its clock is fixed at UTC-5 all year (payrolls stand at 07:30 in summer)."""
     log = git("TradingEconomicsCalendar", "log", "--reverse", "--format=C %H %cI", "--raw", "--no-abbrev", "--diff-filter=AMR", "--until=2025-06-30T23:00:00Z", "--", "Input_data").decode().splitlines()
     ref, seen = [], set()
     for l in log:
@@ -67,8 +67,7 @@ def snaps_b():
             b = l.split()[3]
             if b not in seen:
                 seen.add(b); ref.append((b, t))
-    T = pd.to_datetime([t for _, t in ref], utc=True); hr = T.hour
-    keep = [i for i in range(len(ref)) if hr[i] in (0, 7, 11, 12, 13, 14)]
+    keep = list(range(len(ref)))
     print("blobs", len(ref), "read", len(keep), ref[0][1], ref[-1][1], flush=True)
     import openpyxl
     rows, state = [], {}

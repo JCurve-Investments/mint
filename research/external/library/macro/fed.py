@@ -2,7 +2,7 @@
 Text goes to <raw>/fedtext (outside the repo). The library keeps link, title, hash, word count; statements also get a word difference.
 Times: the Fed's own press list prints the minute for most releases since about 2007 (exact). Entries with a date only: day_only,
 usable from the end of the New York day; statements without a minute get the documented usual hour and the mark 'inferred'.
-Usage: fed.py"""
+Usage: fed.py [all]   (without 'all' speeches are skipped)"""
 import difflib, html, json, os, re, sys
 import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.dirname(HERE)]
@@ -18,7 +18,7 @@ def words(raw):
     i = t.find('id="article"')
     if i > 0:
         j = min([x for x in (t.find('id="lastUpdate"', i), t.find('class="panel panel-related', i), t.find("<!-- /article", i), len(t)) if x > 0]); t = t[i + 13:j]
-    t = html.unescape(re.sub(r"(?s)<[^>]+>", " ", t))
+    t = html.unescape(re.sub(r"(?s)<!--.*?-->|<[^>]+>|-->", " ", t))
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -69,8 +69,10 @@ def fomc(pr):
             l, day = m.group(1), m.group(2); day = f"{day[:4]}-{day[4:6]}-{day[6:]}"
             if ("press" in l) and l.endswith(("a.htm", "/", "default.htm")):
                 st.setdefault(day, l)
-        for m in re.finditer(r'href="([^"]*minutes[^"]*?(\d{8})[^"]*\.htm)"(?:(?!href=).)*?(?:href="[^"]*pdf"(?:(?!href=).)*?)?\(Released ([^)]+)\)', t, re.S):
-            mi.setdefault(m.group(2), (m.group(1), m.group(3)))
+        for m in re.finditer(r'href="([^"]*minutes/?(\d{8})\.htm)"', t):  # the release date stands just before or just after the link
+            q = re.findall(r"\(Released ([^)]+)\)", t[m.start() - 130:m.start()]) or re.findall(r"\(Released ([^)]+)\)", t[m.end():m.end() + 250])
+            if q:
+                mi.setdefault(m.group(2), (m.group(1), q[-1] if len(q) == 1 else q[0]))
     ex = {u.split("/")[-1]: r for u, r, q in zip(pr.source_url, pr.release_time_utc, pr.stamp_quality) if q == "exact"}
     rows = []; prev = ""
     for day, l in sorted(st.items()):
@@ -132,5 +134,7 @@ if __name__ == "__main__":
     p = pit.write(press(), f"{OUT}/fed_press.parquet"); print("press", len(p), p.stamp_quality.value_counts().to_dict(), flush=True)
     f = pit.write(fomc(p), f"{OUT}/fed_fomc.parquet"); print(f.groupby("series_id").agg(n=("value", "size"), first=("event_time", "min"), last=("event_time", "max"), words=("value", "median")), f.groupby(["series_id", "stamp_quality"]).size(), flush=True)
     s = f[f.series_id == "fed.fomc_statement"][["event_time", "release_time_utc", "stamp_quality", "value", "added", "removed", "changed_share", "sha256", "source_url"]]
-    s.assign(event_time=s.event_time.dt.date).round(4).to_csv(f"{HERE}/fomc_statement_changes.csv", index=False)
+    s.assign(event_time=s.event_time.dt.date, changed_share=s.changed_share.round(4)).to_csv(f"{HERE}/fomc_statement_changes.csv", index=False)
+    if sys.argv[1:] != ["all"]:
+        sys.exit()
     s = pit.write(speeches(), f"{OUT}/fed_speeches.parquet"); print(s.groupby(["series_id", "stamp_quality"]).agg(n=("value", "count"), first=("event_time", "min")), flush=True)
