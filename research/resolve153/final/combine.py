@@ -11,11 +11,12 @@ for c, r in V.items():
     d = (s - M.reindex(s.index)).dropna(); q = d.std() / M.reindex(d.index).std()
     if q < 1e-6: continue
     X[c] = (d * min(1., .2 / q)).reindex(ix); SRC[c] = src
+X["CARRY-K1K4"] = X["CARRY-K1K4"] * .17 / .30                                     # audit: gain against MINT as recorded
 C = list(X); A = pd.DataFrame(X); S = A.notna().values; Z = A.fillna(0).values; fam = np.array([V[c]["family"] for c in C]); print(len(C), "series,", sum(v == "this study" for v in SRC.values()), "from this study")
 def alpha(d, y):
     """Yearly gain of d beyond its link with MINT (points), its error (91-day blocks), spread beyond the link."""
     vx = y.var(); be = np.cov(d, y)[0, 1] / vx; e = d - be * y; n = len(e) // 91; k = e[:n * 91].reshape(n, 91).mean(1); return 36500 * e.mean(), 36500 * k.std(ddof=1) / n ** .5, e.std()
-def engine(Z, S, y, first=2019, cap=.3, prior=1., tmin=1.):
+def engine(Z, S, y, first=2019, cap=.3, prior=1., tmin=1., mindays=20):
     """Each January, earlier days only: per family the idea with the best shrunken gain whose own past t is above tmin; weights = half the growth-optimal size of the shrunken gains; added risk at most cap of MINT's."""
     out = np.zeros(len(y)); P = {}
     for Y in range(first, 2026):
@@ -23,6 +24,7 @@ def engine(Z, S, y, first=2019, cap=.3, prior=1., tmin=1.):
         for j in range(Z.shape[1]):
             i = past & S[:, j]
             if i.sum() < 730 or Z[i, j].std() < 1e-9: continue
+            if mindays and (np.abs(Z[i, j]) > 1e-9).sum() < mindays: continue                          # audit: an idea that traded on one day looked riskless
             a, se, sd = alpha(Z[i, j], y[i])
             if se <= 0 or a / se <= tmin: continue
             h = a / (1 + se * se / prior ** 2)
@@ -34,8 +36,8 @@ def engine(Z, S, y, first=2019, cap=.3, prior=1., tmin=1.):
     return out, P
 def rep(d, i, full=True):
     e = b.evaluate(pd.Series(m + d, ix)[i]); k = {q: e[q] for q in ("window", "raw_pp", "raw_se", "eq_pp", "se", "lo", "hi", "p", "sharpe_mint", "sharpe_new", "worst_fall_mint", "worst_fall_new", "by_year", "by_market", "kept_best_months", "without_best_year_pp", "chance_of_seeing")}; f = m[i].std() / (m + d)[i].std(); y = lambda x: 100 * float(np.prod(1 + x) ** (365 / len(x)) - 1); return k | dict(added_risk=float(d[i].std() / m[i].std()), return_mint=y(m[i]), return_new_equal_risk=y((m + d)[i] * f), fall_new_equal_risk=100 * b.drawdown((m + d)[i] * f))
-O = dict(series=len(C), source=SRC); t = yr >= 2019; d, P = engine(Z, S, m); O["honest"] = rep(d, t) | dict(picks={y: [C[j] for j in J] for y, J in P.items()}); base = O["honest"]["eq_pp"]; print("honest", {k: v for k, v in O["honest"].items() if k not in ("by_market", "chance_of_seeing")})
-hind = [c for c in C if V[c]["cls"] in (1, 2)]; pos = [c for c in C if V[c]["cls"] in (1, 2, 5) and V[c]["gain"] and V[c]["gain"] > 0 and V[c]["cost_ok"]]
+O = dict(series=len(C), source=SRC); t = yr >= 2019; O["as_first_written"] = {k: v for k, v in rep(engine(Z, S, m, mindays=0)[0], t).items() if k in ("eq_pp", "se", "lo", "hi", "added_risk")}; d, P = engine(Z, S, m); O["honest"] = rep(d, t) | dict(picks={y: [C[j] for j in J] for y, J in P.items()}); base = O["honest"]["eq_pp"]; print("honest", {k: v for k, v in O["honest"].items() if k not in ("by_market", "chance_of_seeing")})
+hind = [c for c in C if V[c]["cls"] in (1, 2)]; pos = [c for c in C if V[c]["cls"] in (1, 2, 5) and not V[c]["inside"] and V[c]["gain"] and V[c]["gain"] > 0 and V[c]["cost_ok"]]
 i0 = np.asarray(ix >= "2020-07-01")
 def mix(Z, codes_idx, y):
     dd = Z[:, codes_idx].sum(1); q = dd[i0].std() / y[i0].std(); return dd * min(1., .3 / q) if q > 0 else dd

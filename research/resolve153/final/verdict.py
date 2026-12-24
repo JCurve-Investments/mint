@@ -33,7 +33,7 @@ for r in T.itertuples():
     if c == 5 and ok2: w = f"Meets the numbers of class 2 (chance {100 * r.chance:.0f}%), looked at by hand."
     if r.code in OV.get("class", {}): c, w = OV["class"][r.code]["class"], OV["class"][r.code]["why"]
     cls.append(c); why.append(w)
-T["cls"], T["ruling"] = cls, why
+T["cls"], T["ruling"] = cls, why; T["note"] = [" ".join(filter(None, (OV.get("notes", {}).get(c), OV.get("own_why", {}).get(c)))) for c in T.code]
 f = T.confirm_p.notna(); q = T[f].copy(); q["confirm_p"] = pd.to_numeric(q.confirm_p, errors="coerce"); q = q.dropna(subset=["confirm_p"]).sort_values("confirm_p"); n = len(q); T.loc[q.index, "confirm_holm"] = np.minimum(1, np.maximum.accumulate(q.confirm_p.values * (n - np.arange(n))))
 O = dict(classes={str(i): int((T.cls == i).sum()) for i in range(1, 6)}, prior_sr=[float(mu), float(tau)], prior_gain=[float(f2[1]), float(f2[2])], confirmatory=n, rows=json.loads(T.to_json(orient="records")))
 json.dump(b.clean(O), open(f"{H}/../out/verdicts.json", "w"), indent=1); pd.set_option("display.width", 220); pd.set_option("display.max_rows", 200)
