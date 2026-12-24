@@ -36,3 +36,6 @@ Funds that follow the rule, against the plain fund of the same market, dividends
 - **Awaiting specific evidence**: anything else where a named, obtainable observation could settle it (state how long).
 - **Research exhausted**: anything else.
 A Devil's Advocate who built none of it checks the strongest findings before the report.
+## Amendments
+1. (After the first run of test 4.) A fault of ours: the daily book moved money from a country closed for a holiday into the open ones, which nobody can do. Sizes are now set once a month and a closed market earns nothing. First, faulty result: +0.98 (0.75), p .096 at base costs.
+2. (After looking.) In the alternatives, all versions are now compared on the same months; before, the choice to 2014 mixed different first dates. Before the repair the script chose "size cut when wild", after it "own strength"; neither beat the plain rule after 2014.
