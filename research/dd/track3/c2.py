@@ -45,5 +45,5 @@ if __name__ == "__main__":
         print(v); [print("  ", a, json.dumps(clean({"v": b}))[6:-1]) for a, b in o.items()]
     if len(O) == 2:
         for b in (.4, 1., 2.):
-            z = [O[v][f"bill {b} cost 0.0015"] for v in O]; w = np.array([1 / q["se"] ** 2 for q in z]); m = (w * [q["mean"] for q in z]).sum() / w.sum(); s = w.sum() ** -.5; O[f"pooled bill {b}"] = dict(mean=m, se=s, p=float(st.norm.sf(m / s))); print("pooled", b, O[f"pooled bill {b}"])
+            z = [O[v][f"bill {b} cost 0.0015"] for v in sys.argv[1:]]; w = np.array([1 / q["se"] ** 2 for q in z]); m = (w * [q["mean"] for q in z]).sum() / w.sum(); s = w.sum() ** -.5; O[f"pooled bill {b}"] = dict(mean=m, se=s, p=float(st.norm.sf(m / s))); print("pooled", b, O[f"pooled bill {b}"])
     json.dump(clean(O), open(f"{OUT}/c2.json", "w"), indent=1)
