@@ -24,6 +24,7 @@ def _binance(cache, kind, sym, freq):
     months = [str(m) for m in pd.period_range("2019-12" if kind == "spot" else "2020-01", "2025-06", freq="M")]
     def one(m):
         if kind == "spot": u = f"{BV}/spot/monthly/klines/{sym}/{freq}/{sym}-{freq}-{m}.zip"
+        elif kind == "mark": u = f"{BV}/futures/um/monthly/markPriceKlines/{sym}/{freq}/{sym}-{freq}-{m}.zip"
         elif kind == "perp": u = f"{BV}/futures/um/monthly/klines/{sym}/{freq}/{sym}-{freq}-{m}.zip"
         else: u = f"{BV}/futures/um/monthly/fundingRate/{sym}/{sym}-fundingRate-{m}.zip"
         raw = fetch(u, os.path.join(cache, f"{kind}_{u.split('/')[-1]}"))
@@ -76,7 +77,7 @@ BASE_C = dict(cost=0.0015, drift=0.25, open_=0.10, coinshare=0.75, bill_lag=1, m
               fund_day="calendar", cost_legs=1, drift_def="coin", entry_bill=True, rate_compound=False, lag=0, signal="rule")
 BASE_R = dict(cost=0.0015, roll=0.0005, coin_fee=0.0025, open_=0.10, coinshare=0.50, bill_lag=1, expiry_gap="skip",
               roll_pnl="converge", lag=1, resize_at_roll=True, resize_cost=True, warm=5, signal="rule", margin_floor=0.5, median=5,
-              coin_clock="16NY")
+              coin_clock="16NY", margin_yield=1.0, weekend_carry=False)
 
 def bills_daily(bill, days, lag):
     """T-bill yearly rate usable on each calendar day: last value dated at least `lag` days earlier."""
@@ -105,7 +106,7 @@ def crypto_pair(spot, perp, fund, bill, o, on=None):
     if on is None: on = np.ones(len(days), bool) if o["signal"] == "always" else hysteresis(rate.values, b, o["open_"], o["entry_bill"])
     s0 = spot.close.shift(1).reindex(days).values; s1 = spot.close.reindex(days).values
     p1 = perp.close.values; p0 = np.r_[perp.open.values[0], p1[:-1]]; f = fd.values
-    E, q, held = 1.0, 0.0, False; ret = np.zeros(len(days)); tr = np.zeros(len(days), int); c = o["cost"] * o["cost_legs"]; cs = o["coinshare"]; mshare = np.full(len(days), np.nan)
+    E, q, held = 1.0, 0.0, False; ret = np.zeros(len(days)); tr = np.zeros(len(days), int); c = o["cost"] * o["cost_legs"]; cs = o["coinshare"]; mshare = np.full(len(days), np.nan); wt = np.zeros(len(days))
     for i in range(len(days)):
         E0 = E
         if on[i] and not held: q = cs * E / s0[i]; E -= c * q * s0[i]; held = True; tr[i] = 1
@@ -114,12 +115,12 @@ def crypto_pair(spot, perp, fund, bill, o, on=None):
             w = q * s0[i] / E; x = abs(w / cs - 1) if o["drift_def"] == "coin" else abs((1 - w) / (1 - cs) - 1) if o["drift_def"] == "margin" else abs(w - cs)
             if x > o["drift"]: qn = cs * E / s0[i]; E -= c * abs(qn - q) * s0[i]; q = qn; tr[i] = 2
         if held:
-            m = max(E - q * s0[i], 0); mshare[i] = m / (q * p0[i])
+            m = max(E - q * s0[i], 0); mshare[i] = m / (q * p0[i]); wt[i] = q * s0[i] / E
             E += q * (s1[i] - s0[i]) - q * (p1[i] - p0[i]) + q * p0[i] * f[i]
             if o["margin_bills"]: E += m * b[i] / 365
         else: E *= 1 + b[i] / 365
         ret[i] = E / E0 - 1
-    return pd.DataFrame(dict(ret=ret, on=on, trade=tr, rate=rate.values, bill=b / 365, f=f, mshare=mshare), index=days)
+    return pd.DataFrame(dict(ret=ret, on=on, trade=tr, rate=rate.values, bill=b / 365, f=f, mshare=mshare, w=wt), index=days)
 
 def crypto(D, **kw):
     o = {**BASE_C, **kw}; P = {c: crypto_pair(D[c, "spot"], D[c, "perp"], D[c, "fund"], D["bill"], o) for c in ("BTCUSDT", "ETHUSDT")}
@@ -153,7 +154,7 @@ def regulated(D, on=None, **kw):
     sig = np.ones(n, bool) if o["signal"] == "always" else hysteresis(med.values, b, o["open_"])
     if on is None: on = np.r_[np.zeros(o["lag"], bool), sig[:n - o["lag"]]] if o["lag"] else sig      # held after the close of session t
     E, q, held = 1.0, 0.0, False; days = np.diff(d.index.values).astype("timedelta64[D]").astype(float)
-    ret = np.zeros(n); tr = np.zeros(n, int); c = o["cost"]; ms = np.full(n, np.nan); cs = o["coinshare"]
+    ret = np.zeros(n); tr = np.zeros(n, int); c = o["cost"]; ms = np.full(n, np.nan); wt = np.zeros(n); cs = o["coinshare"]
     for i in range(n - 1):
         E0 = E; new = i > 0 and last[i - 1]
         if on[i] and not held: q = cs * E / S[i]; E -= c * q * S[i]; held = True; tr[i] = 1
@@ -163,9 +164,9 @@ def regulated(D, on=None, **kw):
             if (new and o["resize_at_roll"]) or (E - q * S[i]) < o["margin_floor"] * q * F[i]:
                 qn = cs * E / S[i]; E -= c * abs(qn - q) * S[i] * o["resize_cost"]; q = qn; tr[i] = tr[i] or 2
         if held:
-            m = max(E - q * S[i], 0); ms[i] = m / (q * F[i])
+            m = max(E - q * S[i], 0); ms[i] = m / (q * F[i]); wt[i] = q * S[i] / E
             if o["roll_pnl"] == "converge":       # the last gap of a contract is collected at expiry; the next contract starts at its first seen gap
-                if last[i]: pnl = 0.0
+                if last[i]: pnl = q * (F[i + 1] - S[i + 1]) * days[i] / max(dte[i + 1], 1) if o["weekend_carry"] else 0.0
                 elif last[i + 1]: pnl = q * (F[i] - S[i])
                 else: pnl = q * ((S[i + 1] - S[i]) - (F[i + 1] - F[i]))
             elif o["roll_pnl"] == "raw":          # uses the printed expiry price against the 16:00 New York coin price
@@ -173,12 +174,12 @@ def regulated(D, on=None, **kw):
             elif o["roll_pnl"] == "raw_unhedged": # as raw, no future over the gap to the first session of the next contract
                 pnl = q * (S[i + 1] - S[i]) if last[i] else q * ((S[i + 1] - S[i]) - (F[i + 1] - F[i]))
             else: pnl = q * ((S[i + 1] - S[i]) - (F[i + 1] - F[i]))        # splice: chains different contracts
-            E += pnl + m * b[i] * days[i] / 365 - o["coin_fee"] * q * S[i] * days[i] / 365
+            E += pnl + o["margin_yield"] * m * b[i] * days[i] / 365 - o["coin_fee"] * q * S[i] * days[i] / 365
         else: E *= 1 + b[i] * days[i] / 365
         ret[i + 1] = E / E0 - 1
     onr = np.r_[False, on[:-1]]
     R = pd.DataFrame(dict(ret=ret, bill=np.r_[0, b[:-1] * days / 365], on=onr.astype(float), days=np.r_[0, days]), index=d.index)
-    return R, d.assign(gap=gap, med=med, trade=tr, mshare=ms, hold=on)
+    return R, d.assign(gap=gap, med=med, trade=tr, mshare=ms, w=wt, hold=on)
 
 # ---------------------------------------------------------------- statistics
 def rnd(x, n): return round(float(x), n)
@@ -215,7 +216,7 @@ VAR_C = {"bills of the same day (no publication delay)": dict(bill_lag=0), "bill
          "drift measured on the margin share": dict(drift_def="margin"), "drift of 25 points": dict(drift_def="points"), "compounded yearly rate": dict(rate_compound=True), "acted on one day later": dict(lag=1)}
 VAR_R = {"expiry-day gap uses 1 day": dict(expiry_gap="one"), "printed expiry price, next contract held over weekend": dict(roll_pnl="raw"), "printed expiry price, no future over weekend": dict(roll_pnl="raw_unhedged"),
          "contracts chained as printed": dict(roll_pnl="splice"), "acted on the same close": dict(lag=0), "acted on two sessions later": dict(lag=2), "no resize at contract change": dict(resize_at_roll=False),
-         "resize at contract change free": dict(resize_cost=False), "coin at 17:00 New York": dict(coin_clock="17NY"), "margin floor never used": dict(margin_floor=-9)}
+         "resize at contract change free": dict(resize_cost=False), "coin at 17:00 New York": dict(coin_clock="17NY"), "margin floor never used": dict(margin_floor=-9), "next contract sold at expiry, weekend carry counted": dict(weekend_carry=True)}
 
 def main(cache, out):
     D = load(cache); res = {}
