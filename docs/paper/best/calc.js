@@ -67,6 +67,16 @@ function build(decisions, daily, config, btc, gold) {
   return {series, parts, log, hold, last, bad, newest: newestT, results: {best: col("best"), old: col("old"), bills: col("bills"), half: col("half"), btc: col("btc")}};
 }
 
+function addOther(M, config, points, ids) {   // the site's other forward tests, rebased to $10,000 at this test's start
+  const at = (t, k) => { let v = null; for (const p of points) { if (Date.parse(p.t) > t) break; if (p[k] != null) v = p[k]; } return v; };
+  const first = Date.parse(config.first_slot), newest = points.length ? Date.parse(points[points.length - 1].t) : 0;
+  for (const k of ids) {
+    const base = at(first, k); if (!base) continue;
+    for (const p of M.series) p[k] = p.t <= newest + 72e5 ? START * at(p.t, k) / base : null;   // null: that test's record has not reached the day
+    M.results[k] = stats(M.series.map(p => p[k]).filter(v => v != null));
+  }
+}
+
 function why(r, before, after) {
   const gold = r.book === "gold", on = r.signal === "1", p = x => Math.round(100 * x) + "%", vol = p(+r.volatility * Math.sqrt(gold ? 252 : 365));
   if (r.reason === "no new session") return "The gold market has not closed since the last decision, so nothing changes.";
@@ -78,6 +88,6 @@ function why(r, before, after) {
   return trend + size + (before === 0 ? " MINT buys." : after > before ? ` It held ${p(before)}, so MINT buys more.` : ` It held ${p(before)}, so MINT sells some.`);
 }
 
-const api = {START, csv, stats, build, why};
+const api = {START, csv, stats, build, addOther, why};
 if (typeof module !== "undefined") module.exports = api; else root.BestCalc = api;
 })(this);
