@@ -14,7 +14,7 @@ Own code, raw data to June 2025. PLAN.md was committed before any run. Brackets 
 | S6-H3 class 4 | "MINT's number agrees" | links +.017 and -.032, 2.9 errors apart | holds, reason corrected | The links disagree; both books lose (joined -.56 (.14)) |
 | DIR-H8, NEWS-DIR class 4 | -1.60, -2.66 | reproduced exactly; held 5 days, upper ends +.22, +.11 | holds as tested | True for next-day use only |
 | Other class 4s resting on res.book with a 5-day hold | overstated costs feared | none found | holds | TM-RLS, HYB1-INTONLY and S6-H8 lose before costs. DIR-H10, BUSY-MOVES and S6-H3 use other books |
-| Seven of the news rules lose (all but FOLLOW-R2) | blind reading right 53% | still lose if the AI were right 65% | holds | Veto code matches MINT's on 100% of calls |
+| FOLLOW-0, R3, R5 and LIVE-A, B, D lose | blind reading right 53% | still lose if the AI were right 65% | holds | Veto code matches MINT's on 100% of calls. LIVE-C was not re-tested for accuracy |
 | FOLLOW-R2 loses | upper end below 0 | upper end +.16 at 65% right; without the veto -.25 [-2.1, +1.6] | holds, narrower | True with MINT's veto and a reading like ours |
 | "Order book never sets the direction" | true | true for headlines, false for market-triggered events | corrected | Those take their direction from volume and buy/sell pressure; not replayed |
 | needed_link | break-even | within 7% for 1-day clues, 18% for 5-day | holds | The registered book is harsher: 5-day clues at the "needed" link recover only 20 to 35% of costs |
