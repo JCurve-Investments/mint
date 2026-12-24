@@ -1,0 +1,6 @@
+"""Amendment 10: the repaired coin panel. A coin enters on the first day its past 90-day median volume passes $1m; nothing later decides."""
+from lib import *
+c = pd.read_parquet(f"{RAW}/income/coins.parquet"); c = c[c.date < END]; c["k"] = c.s.str[:-4]; bad = {k for k in c.k.unique() if k in STABLE or (k.endswith(("UP", "DOWN", "BULL", "BEAR")) and k not in ("JUP", "SYRUP"))}; c = c[~c.k.isin(bad)]
+ix = pd.date_range(c.date.min(), END - D); W = {k: c.pivot(index="date", columns="k", values=k).reindex(ix) for k in ("c", "h", "l", "qv")}; W["c"] = W["c"].ffill(limit=3); live = (W["qv"].rolling(90, min_periods=60).median() >= 1e6).cummax(); W = {k: v.where(live) for k, v in W.items()}; keep = live.sum() >= 60; W = {k: v.loc[:, keep] for k, v in W.items()}
+u = pd.read_parquet(f"{RAW}/income/funding.parquet"); u = u[u.t < END.timestamp()]; u["k"] = base(u.s); u["d"] = pd.to_datetime(u.t, unit="s").dt.floor("D"); W["f"] = u[u.k.isin(W["c"].columns)].drop_duplicates(["k", "t"]).groupby(["d", "k"]).f.sum().unstack().reindex(ix).reindex(columns=W["c"].columns)
+r = W["c"].pct_change(fill_method=None); W["r"] = r.where(r < 2, 0.).clip(lower=-.95); pd.to_pickle(W, f"{F}/coins_full.pkl"); print(W["c"].shape, [k in W["c"] for k in ("LUNA", "FTT", "DOGE", "LINK", "SHIB")])

@@ -1,6 +1,6 @@
 """Tests 11 CARRY-K6 and 12 CARRY-K7: funding income beside the 30-day trend on the 30 largest coins of each quarter, Bitcoin left out."""
 from lib import *
-W = coins(); A = "2020-07-01"; r, f, qv, c = W["r"], W["f"], W["qv"], W["c"]; pp = pd.read_parquet(f"{RAW}/income/perp.parquet", columns=["s", "date", "c"]); pp = pp[pp.date < END]; pp["k"] = pp.s.str[:-4]; pc = pp[pp.k.isin(c.columns)].pivot(index="date", columns="k", values="c").reindex(c.index).reindex(columns=c.columns); rp = pc.pct_change(fill_method=None).clip(-.95, 2)
+W = coins(); A = "2020-07-01"; r, f, qv, c = W["r"], W["f"], W["qv"], W["c"]; pp = pd.read_parquet(f"{RAW}/income/perp.parquet", columns=["s", "date", "c"]); pp = pp[pp.date < END]; pp["k"] = base(pp.s) if PANEL else pp.s.str[:-4]; pp = pp.drop_duplicates(["date", "k"]); pc = pp[pp.k.isin(c.columns)].pivot(index="date", columns="k", values="c").reindex(c.index).reindex(columns=c.columns); rp = pc.pct_change(fill_method=None).clip(-.95, 2)
 liq = qv.rolling(90, min_periods=60).median().where(f.notna() & pc.notna()); q = liq[liq.index.is_quarter_start]; U = (q.rank(axis=1, ascending=False) <= 30).reindex(c.index, method="ffill").fillna(False).astype(bool)
 tb = pd.read_csv(f"{RAW}/t3/dtb3.csv", index_col=0, parse_dates=True).iloc[:, 0]; tb = (pd.to_numeric(tb, errors="coerce").ffill() / 36500).reindex(c.index, method="ffill")
 N = 30; on = (np.log(c).diff(30) > 0) & U; w = (on * (.60 / 365 ** .5 / ewv(r)).clip(upper=1.)).where(U, 0.) / N         # trend: long or flat in spot, 60% yearly swing a coin, no borrowing

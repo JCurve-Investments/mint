@@ -36,7 +36,7 @@ if __name__ == "__main__":
             for s in range(30):
                 x, e = fake(1, 40, np.full(2200, rho), 2200, 25150 + s); y = (np.cumsum(np.vstack([e, np.zeros((5, 40))]), 0)[5:] - np.cumsum(e, 0))[:-5] / 5 ** .5; g = np.random.default_rng(s); Z = [x] + [fake(1, 40, np.zeros(2200), 2200, 90000 + 20 * s + k)[0] for k in range(16)]; T = [abs(nwt((z[:-5] * np.clip(y, -3, 3)).mean(1))[0]) > st.norm.isf(.025 / 2 / 17) for z in Z]; F_ += T[0]; H += any(T[1:])
             O["control " + nm] = dict(found=round(F_ / 30, 2), any_false_clue=round(H / 30, 2))
-        W = coins(); r = W["r"]; A = [c for c in r if half(c) == "A"]; B = [c for c in r if half(c) == "B"]; X = {k: x.astype(float) for k, x in facts(W).items()}; y = target(r).astype(float); pd.to_pickle((X, y), f"{F}/facts.pkl"); f, act, T_ = learner(X, y, A, B); P = trade(f, r[B], W["f"][B]); O["PRIMARY clues that passed on A, traded on B"] = sr(P[1]); O["gross"] = sr(P[0])["sr"]; O["doubled"] = sr(P[2])["sr"]; O["quarters each clue passed (of 22)"] = {k: len(v) for k, v in act.items()}; O["last t"] = T_; O["mint"] = mint(P[0], P[1], P[2]); O["forecast link on B"] = panel_link(f.where(f != 0)["2020":], y[B]["2020":]); O["by year"] = {int(q): round(100 * float(z.sum()), 1) for q, z in P[1].groupby(P[1].index.year)}; series("SIM1-LEARNER", P[1])
+        W = coins(); r = W["r"]; A = [c for c in r if half(c) == "A"]; B = [c for c in r if half(c) == "B"]; X = {k: x.astype(float) for k, x in facts(W).items()}; y = target(r).astype(float); pd.to_pickle((X, y), f"{F}/facts{PANEL}.pkl"); f, act, T_ = learner(X, y, A, B); P = trade(f, r[B], W["f"][B]); O["PRIMARY clues that passed on A, traded on B"] = sr(P[1]); O["gross"] = sr(P[0])["sr"]; O["doubled"] = sr(P[2])["sr"]; O["quarters each clue passed (of 22)"] = {k: len(v) for k, v in act.items()}; O["last t"] = T_; O["mint"] = mint(P[0], P[1], P[2]); O["forecast link on B"] = panel_link(f.where(f != 0)["2020":], y[B]["2020":]); O["by year"] = {int(q): round(100 * float(z.sum()), 1) for q, z in P[1].groupby(P[1].index.year)}; series("SIM1-LEARNER", P[1])
         tr_ = book((X["month"][B] > 0).astype(float).where(X["month"][B].notna())["2020":], r[B]["2020":], .0015, hold=lambda w: w)[0][1]; O["link with a plain coin trend book"] = round(float(tr_.corr(P[1])), 2); O["over the plain coin trend book"] = eqgain(tr_, P[1])
         f2, _, _ = learner(X, y, B, A); P2 = trade(f2, r[A], W["f"][A]); O["halves swapped"] = sr(P2[1])
     if which == "dead":
@@ -57,7 +57,7 @@ if __name__ == "__main__":
         hs = (4, 6, 8, 10, 12, 15, 20, 25, 30, 40)
         for nm, m, rho in (("one market, link .10 (the old test)", 1, .10), ("40 markets, link .10", 40, .10), ("40 markets, link .03", 40, .03), ("40 markets, link .02", 40, .02)):
             pr, _ = run(m, rho, range(252300, 252450), hs); ok = [h for h in hs if pr[h]["wrongly_dropped_a_year"] <= .08]; h = min(ok) if ok else max(hs); ex, fo = run(m, rho, range(253000, 253400), (h,)); O[nm] = dict(limit=h, found=fo, **ex[h])
-        W = coins(); r = W["r"]; A = [c for c in r if half(c) == "A"]; B = [c for c in r if half(c) == "B"]; X, y = pd.read_pickle(f"{F}/facts.pkl"); H_ = O["40 markets, link .03"]["limit"]
+        W = coins(); r = W["r"]; A = [c for c in r if half(c) == "A"]; B = [c for c in r if half(c) == "B"]; X, y = pd.read_pickle(f"{F}/facts{PANEL}.pkl"); H_ = O["40 markets, link .03"]["limit"]
         def drop(d, sg):
             q = d[::5] * sg; n = len(q); a = q[:-52]; mu, sd = a.mean(), a.std(); c = 0.
             for z in (mu / 2 - q[-104:]) / sd: c = max(0., c + z)
@@ -76,7 +76,7 @@ if __name__ == "__main__":
     if which == "mistakes":
         W = coins(); r = W["r"]; X = facts(W); lp = np.log1p(r.fillna(0)).cumsum().where(r.notna()); m = lp.diff(30); on = m > 0; buy = on & ~on.shift(1).fillna(False).astype(bool) & m.shift(1).notna(); FN = ["week", "quarter", "half year", "swings against usual", "volume jump", "below the high", "biggest day", "Bitcoin week", "Bitcoin month", "share of coins rising"]; R = []
         for c in r:
-            o_, l_ = on[c].values, lp[c].values
+            o_, l_ = on[c].values, lp[c].ffill().values
             for i in np.flatnonzero(buy[c].values):
                 j = i + 1
                 if j >= len(o_): continue
@@ -94,14 +94,14 @@ if __name__ == "__main__":
         def walk(T, a, b_):
             L = []
             for y in range(2020, 2026):
-                tr = T[(T.set == a) & (T.out < f"{y}-01-01")]; te = T[(T.set == b_) & (T.t.dt.year == y)].copy(); te["p0"] = tr.w.mean(); te["p1"] = predict(tr, te, 1.); te["p2"] = predict(tr, te, 2.); L.append(te)
+                tr = T[(T.set == a) & (T.out < f"{y}-01-01")]; te = T[(T.set == b_) & (T.t.dt.year == y)].copy(); te["p0"] = tr.w.mean(); te["p1"] = predict(tr, te, 1.); te["p2"] = predict(tr, te, 2.); te["cut"] = float(np.median(predict(tr, tr, 2.))); L.append(te)
             return pd.concat(L)
         ll = lambda y, p: -(y * np.log(p) + (1 - y) * np.log(1 - p))
         def comp(E, a, c): d = (ll(E.w, E[a]) - ll(E.w, E[c])); g = pd.DataFrame(dict(d=d, n=1.)).groupby(E.t).sum().reindex(r.index[r.index >= "2020-01-01"], fill_value=0); s = b._sums(g.values.T, 91, 2000, 5); v = d.mean(); e = float((s[0] / np.maximum(s[1], 1e-9)).std()); return dict(gain=round(1000 * float(v), 2), se=round(1000 * e, 2), p=round(float(st.norm.sf(v / e)), 4))
         def auc(y, p): o = pd.Series(p).rank().values; n1 = (y == 1).sum(); return round(float((o[np.asarray(y) == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * (len(y) - n1))), 3)
         g = np.random.default_rng(22); T2 = T.copy(); s_ = .5 * ((T["volume jump"] - T["volume jump"].mean()) / T["volume jump"].std()).clip(-3, 3) - .8; T2["w"] = (g.random(len(T)) < 1 / (1 + np.exp(-s_))) * 1.; E = walk(T2, "A", "B"); O["control, a real fact planted (thousandths of log loss over the plain win rate)"] = [comp(E, "p0", "p1"), auc(E.w, E.p1)]
         E = walk(T, "A", "B"); O["buy signals"] = [int((T.set == "A").sum()), len(E)]; O["win rate"] = round(float(E.w.mean()), 3); O["PRIMARY double weight on losses against single"] = comp(E, "p1", "p2"); O["single against the plain win rate"] = comp(E, "p0", "p1"); O["double against the plain win rate"] = comp(E, "p0", "p2"); O["ranking .5 is chance"] = [auc(E.w, E.p1), auc(E.w, E.p2)]; O["halves swapped"] = comp(walk(T, "B", "A"), "p1", "p2")
-        E["take"] = E.p2 >= E.groupby(E.t.dt.year).p2.transform("median"); q = E.groupby("take").ret.agg(["mean", "count", "std"]); O["average result a trade, % (upper half taken, lower half skipped)"] = {str(k): [round(100 * v["mean"], 2), int(v["count"])] for k, v in q.iterrows()}
+        E["take"] = E.p2 >= E["cut"]; q = E.groupby("take").ret.agg(["mean", "count", "std"]); O["average result a trade, % (upper half taken, lower half skipped)"] = {str(k): [round(100 * v["mean"], 2), int(v["count"])] for k, v in q.iterrows()}
         B = [c for c in r if half(c) == "B"]; tk = pd.DataFrame(np.nan, r.index, B)
         for c, t, o, k in zip(E.c, E.t, E.out, E["take"]): tk.loc[t:o - D, c] = 1. if k else 0.
         a = "2020-01-01"; full_ = on[B].astype(float).where(m[B].notna())[a:]; P0, _ = book(full_, r[B][a:], .0015, hold=lambda w: w); P, _ = book((full_ * tk[a:].fillna(1.)), r[B][a:], .0015, hold=lambda w: w); O["money, filtered against all buys, set B"] = eqgain(P0[1], P[1]); O["doubled"] = eqgain(P0[2], P[2])["gain"]; O["mint"] = mint(P[0], P[1], P[2]); series("MISTAKES", P[1])

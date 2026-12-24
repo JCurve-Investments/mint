@@ -7,11 +7,16 @@ from res import np, pd, b
 from scipy import stats as st
 RAW = b.RAW; F = f"{RAW}/f25"; END = b.END; D = b.D; OUT = "/home/user/mint/research/fault25/out"
 STABLE = {"BTC", "USDC", "BUSD", "TUSD", "PAX", "USDP", "USDS", "USDSB", "FDUSD", "DAI", "UST", "USTC", "SUSD", "AEUR", "EURI", "EUR", "GBP", "AUD", "PAXG", "WBTC", "BTCST", "XUSD", "USD1", "BETH", "WBETH", "BNSOL", "STBT"}
+PANEL = os.environ.get("F25_PANEL", "")          # "_full": the repaired panel (panel_full.py, amendment 10)
 def half(c): return "A" if int(hashlib.md5(c.encode()).hexdigest(), 16) % 2 == 0 else "B"
+def base(s): s = s.str[:-4]; return s.str.replace(r"^10+", "", regex=True).where(s.str.match(r"^1000+"), s)      # 1000SHIB is SHIB
 def coins():
     """Wide daily tables: close, dollar volume, funding per day (nan where no perpetual). Columns are coin names."""
-    f = f"{F}/coins.pkl"
-    if os.path.exists(f): return pd.read_pickle(f)
+    f = f"{F}/coins{PANEL}.pkl"
+    if os.path.exists(f):
+        W = pd.read_pickle(f)
+        if PANEL: W["r"] = W["r"].where(W["c"].notna() & W["c"].shift(1).notna())          # amendment 12: no return on days a coin did not trade
+        return W
     c = pd.read_parquet(f"{RAW}/income/coins.parquet"); c = c[c.date < END]; keep = []
     for s, g in c.groupby("s"):
         k = s[:-4]
@@ -46,5 +51,5 @@ def panel_link(x, y, L=28, B=1500, seed=3, min_n=5):
 def mint(gross, net, net2, share=.2):
     """The small separate book beside MINT."""
     j = res.judge(gross, net, net2, share=share); return {k: (round(v, 3) if isinstance(v, float) else v) for k, v in dict(points=j["eq_pp"], se=j["se"], lo=j["lo"], hi=j["hi"], p=j["p"], doubled=j["x2cost_pp"], before_costs=j["gross_pp"], own_sr=j["own"]["sr"], own_se=j["own"]["se"], link_with_mint=j["link_with_mint"], money_used=j["capital_share"], window=j["window"], fall_mint=j["worst_fall_mint"], fall_new=j["worst_fall_new"], by_year=j["by_year"]).items()}
-def save(name, o): os.makedirs(OUT, exist_ok=True); json.dump(b.clean(o), open(f"{OUT}/{name}.json", "w"), indent=1); print(json.dumps(b.clean(o), indent=None)[:3500])
-def series(code, s): os.makedirs(f"{F}/acc", exist_ok=True); s.to_frame("r").to_parquet(f"{F}/acc/{code}.parquet")
+def save(name, o): os.makedirs(OUT, exist_ok=True); json.dump(b.clean(o), open(f"{OUT}/{name}{PANEL}.json", "w"), indent=1); print(json.dumps(b.clean(o), indent=None)[:3500])
+def series(code, s): os.makedirs(f"{F}/acc", exist_ok=True); s.to_frame("r").to_parquet(f"{F}/acc/{code}{PANEL}.parquet")

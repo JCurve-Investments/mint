@@ -69,7 +69,7 @@ if __name__ == "__main__":
             s = z.index < f"{y}-01-01"; s &= z.index < pd.Timestamp(f"{y}-01-01") - 12 * D; Z, Y = z[A][s].stack(), fw[A][s].stack(); q = pd.concat([Z, Y], axis=1, keys=["z", "y"]).dropna(); q = q[q.z > 0]; p0 = float((q.y > 0).mean()); a0 = float(q.y[q.y > 0].mean()); l0 = float(q.y[q.y <= 0].mean()); T = {}
             for i in range(6):
                 g = q[(q.z > edges[i]) & (q.z <= edges[i + 1])].y; n = len(g) / 200.; k = 20.                                          # about 200 overlapping, linked coin-days make one independent case
-                T[i] = ((n * float((g > 0).mean() if len(g) else p0) + k * p0) / (n + k), (n * float(g[g > 0].mean() if len(g) else a0) + k * a0) / (n + k), (n * float(g[g <= 0].mean() if len(g) else l0) + k * l0) / (n + k))
+                T[i] = ((n * float((g > 0).mean() if len(g) else p0) + k * p0) / (n + k), (n * float(g[g > 0].mean() if (g > 0).any() else a0) + k * a0) / (n + k), (n * float(g[g <= 0].mean() if (g <= 0).any() else l0) + k * l0) / (n + k))
             tab[y] = {str(edges[i]): [round(x, 3) for x in T[i]] for i in T}; ev = np.array([T[i][0] * T[i][1] + (1 - T[i][0]) * T[i][2] for i in range(6)]); pr = np.array([T[i][0] for i in range(6)])
             for tgt, zz, vv, cost in ((F_, z, v, .0015), (hb, zb, vb, .001)):
                 m = zz.index.year == y; q = zz[m]; idx = np.clip(np.digitize(q.values, edges) - 1, 0, 5); tgt[m] = np.where(q.values > 0, (ev[idx] * vv[m].values * 10 ** .5 > 2 * cost) * 1., np.where(np.isfinite(q.values), 0., np.nan))
