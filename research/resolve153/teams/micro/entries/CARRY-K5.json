@@ -1,0 +1,97 @@
+{
+ "code": "CARRY-K5",
+ "team": "micro",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the testing method",
+ "methods": [
+  "First principles",
+  "Shikamaru"
+ ],
+ "diagnosis": "The bundle mixes one part that helps (cheaper orders) with one that does not (quarterly futures).",
+ "correction": "Each part was measured alone with equal treatment of T-bills.",
+ "test": "MINT with the full bundle against MINT always on; then the parts.",
+ "new_data": "Same new data as CARRY-K1K4 and CARRY-K2.",
+ "result": "The bundle earns +0.19 (0.13) points, less than resting orders alone (+0.30). Quarterly futures take back -0.23 (.11). On funding paid in full: +0.46 (0.39). On ten other coins quarterly futures also paid less.",
+ "missing_evidence": "None for the choice: the part that helps is CARRY-K1K4. In MINT's own history the smallest gain seen in 8 of 10 cases is 0.3 points a year; a true gain of 1 point needs about 0 years like these.",
+ "next_step": "Use CARRY-K1K4 instead of the bundle.",
+ "class_proposed": 5,
+ "class_reason": "Above 0 but not at doubled costs, and the smaller bundle CARRY-K1K4 is better. It should not be counted twice.",
+ "own": {
+  "window": [
+   "2020-07-01",
+   "2025-06-30"
+  ],
+  "days": 1826,
+  "raw_pp": -0.00283,
+  "raw_se": 0.1598,
+  "eq_pp": 0.18569,
+  "se": 0.12532,
+  "lo": -0.02206,
+  "hi": 0.39144,
+  "p": 0.073,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -10.42171,
+  "sharpe_mint": 1.75822,
+  "sharpe_new": 1.77155,
+  "by_year": {
+   "2020": -0.28,
+   "2021": -0.04,
+   "2022": 0.01,
+   "2023": 0.37,
+   "2024": 0.38,
+   "2025": 0.5
+  },
+  "without_best_year_pp": 0.09954,
+  "by_market": {
+   "bull": 0.06,
+   "bear": 0.52,
+   "sideways": 0.03,
+   "calm": 0.28,
+   "stormy": 0.13
+  },
+  "kept_best_months": 99.11031,
+  "turnover_per_year": null,
+  "capital_share": 0.375,
+  "chance_of_seeing": {
+   "+0.1": 0.199,
+   "+0.5": 0.99,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.435,
+  "x2cost_pp": -0.19455,
+  "gross_pp": 0.76016
+ },
+ "new_evidence": [
+  {
+   "what": "quarterly part on ten other coins",
+   "value": -1.52966,
+   "se": 1.08964,
+   "p": 0.91981,
+   "n": 168,
+   "unit": "% for 83 days",
+   "new": true,
+   "net": true
+  }
+ ],
+ "smallest_gain_seen": 0.31161,
+ "years_for_one_point": 0.48575,
+ "shares_test_with": "CARRY-K1K4, CARRY-K2",
+ "comparison": {
+  "gain": 0.18569,
+  "se": 0.12532,
+  "lo": -0.02206,
+  "hi": 0.39144,
+  "p": 0.073,
+  "x2": -0.19455,
+  "gross": 0.76016,
+  "in_trade": 0.99781
+ },
+ "btc": {
+  "gain": 0.18569,
+  "se": 0.12532
+ },
+ "gold": "not applicable: Bitcoin or coins only"
+}

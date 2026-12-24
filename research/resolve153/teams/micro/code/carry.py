@@ -94,7 +94,7 @@ def dated():
         a, z = ex - 90 * D, ex - 7 * D; q = q.reindex(pd.date_range(a, z)).ffill(limit=3); p = sp_[c].reindex(q.index); f = (FUND if c == "BTCUSDT" else allF[c]).reindex(q.index)
         if q.isna().iloc[0] or q.isna().iloc[-1] or f.isna().mean() > .1 or p.isna().any(): continue
         b0, b1 = q.iloc[0] / p.iloc[0] - 1, q.iloc[-1] / p.iloc[-1] - 1; k = .001 if c == "BTCUSDT" else .0015; f7 = (FUND if c == "BTCUSDT" else allF[c]).reindex(pd.date_range(a - 7 * D, a - D)).mean() * 365; R.append(dict(s=s, coin=c, ex=ex, dated=100 * (b0 - b1), fund=100 * f.iloc[1:].sum(), cost=200 * k, prem=100 * b0 * 365 / 90, f7=100 * f7))
-    T = pd.DataFrame(R); T["diff"] = T.dated - T.fund; T["net"] = T["diff"] - T.cost; q = T.ex.dt.to_period("Q"); new = T.coin != "BTCUSDT"; ch = T.prem - T.f7 > T.cost * 365 / 83; f = lambda k, c="net": tstat(T[c][k], q[k]); O = dict(contracts=len(T), coins=sorted(T.coin.unique()), unit="% for 83 days, dated minus funding", new_coins_gross=f(new, "diff"), new_coins_net=f(new), ethereum_net=f(T.coin == "ETHUSDT"), bitcoin_gross=f(~new, "diff"), bitcoin_net=f(~new), new_since_2022=f(new & (T.ex >= "2022-03-01")), chosen_only_when_dearer=f(new & ch), chosen_gross=f(new & ch, "diff"), by_year={int(k): round(float(v), 2) for k, v in T[new].groupby(T.ex.dt.year).net.mean().items()}, mean_dated=float(T.dated[new].mean()), mean_funding=float(T.fund[new].mean())); save("dated", O)
+    T = pd.DataFrame(R); T["diff"] = T.dated - T.fund; T["net"] = T["diff"] - T.cost; q = T.ex.dt.to_period("Q"); new = T.coin != "BTCUSDT"; ch = T.prem - T.f7 > T.cost * 365 / 83; f = lambda k, c="net": tstat(T[c][k], q[k]); O = dict(contracts=len(T), coins=sorted(T.coin.unique()), unit="% for 83 days, dated minus funding", new_coins_gross=f(new, "diff"), new_coins_net=f(new), ethereum_net=f(T.coin == "ETHUSDT"), bitcoin_gross=f(~new, "diff"), bitcoin_net=f(~new), all_contracts_net=f(T.net < 1e9), all_since_2022=f(T.ex >= "2022-03-01"), bitcoin_since_2022=f(~new & (T.ex >= "2022-03-01")), new_since_2022=f(new & (T.ex >= "2022-03-01")), chosen_only_when_dearer=f(new & ch), chosen_gross=f(new & ch, "diff"), by_year={int(k): round(float(v), 2) for k, v in T[new].groupby(T.ex.dt.year).net.mean().items()}, mean_dated=float(T.dated[new].mean()), mean_funding=float(T.fund[new].mean())); save("dated", O)
 def one():
     """One book (spot bought, trend trims the hedge) against trend bought as spot with idle money in T-bills. Money for both comes from the same account."""
     F, bas, ok = world(); O = {}
@@ -134,5 +134,17 @@ def xtrades():
             S[i] = s
         p = pd.Series(S, spr.index).shift(1).fillna(0); y = p * spr - (p != 0) * TB.reindex(p.index).ffill(); e = (p != p.shift()).cumsum(); g = y.groupby(e).agg(["sum", "size"]); k = p.groupby(e).first() != 0; t0 = pd.Series(p.index, p.index).groupby(e).first(); T.append(pd.DataFrame(dict(m=n, g=100 * g["sum"][k], d=g["size"][k], t=t0[k])))
     T = pd.concat(T); f = lambda k: tstat(T.g[k], T.t[k].dt.to_period("Q")); a = T.t > "1900"; n = T.t >= "2022"; save("xfund_trades", {"BTC before costs": f(T.m == "BTC"), "ETH before costs": f(T.m == "ETH"), "BTC since 2022": f((T.m == "BTC") & n), "ETH since 2022": f((T.m == "ETH") & n), "both since 2022": f(n), "cost_pct": dict(BTC=.4, ETH=.6)})
+def tm():
+    """The original rule as a separate book beside MINT, above T-bills, .10% a side on both legs; and one confirmatory number on places never used."""
+    F = FUND.to_frame("b"); ok = F.notna(); O = {}
+    for f in (LOW, 1.):
+        W = rules(F * f, BASIS.to_frame("b") * f, ok, .002); t = tb; X = {cm: (book(W["original"], F * f, BASIS.to_frame("b") * f, ok, .002, cm) - t)[S0:] for cm in (0., 1., 2.)}; o = J(X[0.], X[1.], X[2.], "TM-CARRY" if f == LOW else "x_tm_paid"); o["alone"] = dict(boot(X[1.]), x2=boot(X[2.])["value"], since_2022=boot(X[1.]["2022":]), by_year={int(k): round(100 * float(v), 2) for k, v in X[1.].groupby(X[1.].index.year).sum().items()}); O[f"share {round(f, 2)}"] = o
+    C, _ = cmf(); E = deri()[["ETH"]]; G = {}
+    for r_ in ("original", "switch_less"):
+        for cm in (1., 2.):
+            q = []
+            for A_, s0 in ((C, "2022-07-01"), (E, "2019-06-01")): k = A_.notna(); w = rules(A_, A_ * 0, k, .003); q.append((book(w[r_], A_, A_ * 0, k, .003, cm) - TB.reindex(A_.index).ffill())[s0:] if r_ == "original" else (book(w[r_], A_, A_ * 0, k, .003, cm) - book(w["always"], A_, A_ * 0, k, .003, cm))[s0:])
+            G[f"{r_} {'above T-bills' if r_ == 'original' else 'against always'}, costs x{int(cm)}"] = dict(boot(pd.concat(q, axis=1).mean(axis=1).dropna()), since_2022=boot(pd.concat(q, axis=1).mean(axis=1)["2022":].dropna()))
+    O["confirm_new_places"] = G; save("tm", O)
 if __name__ == "__main__":
     for a in sys.argv[1:]: globals()[a]()

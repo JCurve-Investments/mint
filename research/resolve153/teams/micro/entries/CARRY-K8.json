@@ -1,0 +1,242 @@
+{
+ "code": "CARRY-K8",
+ "team": "micro",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the testing method",
+ "methods": [
+  "First principles",
+  "Byakugan"
+ ],
+ "diagnosis": "It was judged by its bookkeeping. The real rival was never tested: hold the trend part as plain Bitcoin (no funding to pay) and put idle money in T-bills.",
+ "correction": "One book against that rival, with real funding, for Bitcoin and ten coins.",
+ "test": "One book (75% of the money in coins, hedge trimmed by the trend) minus trend held as coins with idle money in T-bills.",
+ "new_data": "Ethereum and nine more coins, never used for this question; the rival is new for Bitcoin as well.",
+ "result": "The two sources do not feed each other: funding is highest while Bitcoin is held, and then the trend part pays it. Against the simple rival the one book gives -0.71 (0.31) points with MINT's cut and +0.47 (0.67) on funding paid in full. Since 2022 it is behind in both cases: -1.41 (0.13) and -0.85 (0.16). Ethereum since 2022: -2.06 (0.54) % a year; ten coins -3.69 (1.22). One book saves no trades.",
+ "missing_evidence": "Whether funding returns to the level of 2020 and 2021. MINT's idle money earns nothing in its own record, so the rival also shows a possible gain from T-bills. In MINT's own history the smallest gain seen in 8 of 10 cases is 0.5 points a year; a true gain of 1 point needs about 1 years like these.",
+ "next_step": "Let the coordinator check the lead 'idle Bitcoin money in T-bills, trend held as coins' for the whole of MINT.",
+ "class_proposed": 5,
+ "class_reason": "The bookkeeping answer stays +0.05 (.21). Against the simple rival it loses since 2022 on every coin group, but over all five years the range on paid funding includes 0. It is already inside MINT.",
+ "own": {
+  "window": [
+   "2020-07-01",
+   "2025-06-30"
+  ],
+  "days": 1826,
+  "raw_pp": -0.58554,
+  "raw_se": 0.24082,
+  "eq_pp": 0.05,
+  "se": 0.21,
+  "lo": -0.32,
+  "hi": 0.37,
+  "p": 0.98575,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -10.59175,
+  "sharpe_mint": 1.75822,
+  "sharpe_new": 1.71754,
+  "by_year": {
+   "2020": -0.69,
+   "2021": -1.64,
+   "2022": 0.06,
+   "2023": -0.06,
+   "2024": -0.62,
+   "2025": 0.11
+  },
+  "without_best_year_pp": -0.65251,
+  "by_market": {
+   "bull": -1.0,
+   "bear": -0.17,
+   "sideways": -0.38,
+   "calm": -0.21,
+   "stormy": -0.93
+  },
+  "kept_best_months": 98.86331,
+  "turnover_per_year": null,
+  "capital_share": 0.375,
+  "chance_of_seeing": {
+   "+0.1": 0.112,
+   "+0.5": 0.693,
+   "+1": 0.996,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "neighbours": null,
+  "paid_funding": {
+   "gain": -2.54939,
+   "se": 0.70551,
+   "p": 0.999,
+   "lo": -3.6241,
+   "hi": -1.31817
+  },
+  "what_carry_adds_already": {
+   "safety_vs_idle_cash": {
+    "gain": 0.62885,
+    "se": 0.1525,
+    "p": 0.0,
+    "lo": 0.36947,
+    "hi": 0.86367
+   },
+   "safety_vs_tbills": {
+    "gain": -0.43932,
+    "se": 0.25082,
+    "p": 0.964,
+    "lo": -0.8685,
+    "hi": -0.0407
+   },
+   "paid_vs_tbills": {
+    "gain": 2.71756,
+    "se": 0.92488,
+    "p": 0.0045,
+    "lo": 1.09205,
+    "hi": 4.13341
+   },
+   "paid_vs_tbills_since_2022": {
+    "gain": 0.76241,
+    "se": 0.45451,
+    "p": 0.05475,
+    "lo": -0.02862,
+    "hi": 1.46392
+   }
+  },
+  "one_book_on_paid_funding_against_mint_as_reported": {
+   "gain": 0.61301,
+   "se": 0.26009,
+   "p": 0.01325,
+   "lo": 0.16992,
+   "hi": 1.02706
+  },
+  "x2cost_pp": null,
+  "source": "review of Project 226: one funding rate on both parts"
+ },
+ "new_evidence": [
+  {
+   "what": "Ethereum, one book against the rival, all years",
+   "value": 2.03525,
+   "se": 1.98486,
+   "p": 0.15259,
+   "n": 1826,
+   "unit": "% a year of the money in funding",
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "Ethereum since 2022",
+   "value": -2.06218,
+   "se": 0.53994,
+   "p": 0.99993,
+   "n": 1277,
+   "unit": "% a year of the money in funding",
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "ten coins since 2022",
+   "value": -3.69183,
+   "se": 1.21536,
+   "p": 0.99881,
+   "n": 1277,
+   "unit": "% a year of the money in funding",
+   "new": true,
+   "net": true
+  }
+ ],
+ "smallest_gain_seen": 0.52216,
+ "years_for_one_point": 1.364,
+ "secondary": [
+  {
+   "what": "Bitcoin",
+   "values": {
+    "ethereum_paid": {
+     "value": 2.03525,
+     "se": 1.98486,
+     "lo": -1.22985,
+     "hi": 5.30034,
+     "p": 0.15259,
+     "n": 1826,
+     "since_2022": {
+      "value": -2.06218,
+      "se": 0.53994,
+      "lo": -2.95038,
+      "hi": -1.17399,
+      "p": 0.99993,
+      "n": 1277
+     }
+    },
+    "ten_coins_paid": {
+     "value": 1.23267,
+     "se": 2.49952,
+     "lo": -2.87905,
+     "hi": 5.34438,
+     "p": 0.31095,
+     "n": 1826,
+     "since_2022": {
+      "value": -3.69183,
+      "se": 1.21536,
+      "lo": -5.6911,
+      "hi": -1.69255,
+      "p": 0.99881,
+      "n": 1277
+     },
+     "by_year": {
+      "2020": 1.78,
+      "2021": 17.31,
+      "2022": -6.8,
+      "2023": -3.37,
+      "2024": -0.97,
+      "2025": -1.77
+     }
+    },
+    "bitcoin, share 0.35: one book against trend in spot with T-bills": {
+     "gain": -0.70775,
+     "se": 0.31338,
+     "p": 0.99675,
+     "lo": -1.26542,
+     "hi": -0.22241,
+     "since_2022": {
+      "gain": -1.40573,
+      "se": 0.12693,
+      "p": 1.0,
+      "lo": -1.62658,
+      "hi": -1.20508
+     }
+    },
+    "bitcoin, share 0.35: trades saved by netting": 0.0,
+    "bitcoin, share 1.0: one book against trend in spot with T-bills": {
+     "gain": 0.47098,
+     "se": 0.669,
+     "p": 0.22825,
+     "lo": -0.72555,
+     "hi": 1.46382,
+     "since_2022": {
+      "gain": -0.84651,
+      "se": 0.16488,
+      "p": 1.0,
+      "lo": -1.13285,
+      "hi": -0.59565
+     }
+    },
+    "bitcoin, share 1.0: trades saved by netting": 0.0
+   }
+  }
+ ],
+ "comparison": {
+  "gain": 0.47098,
+  "se": 0.669,
+  "p": 0.22825,
+  "lo": -0.72555,
+  "hi": 1.46382,
+  "since_2022": {
+   "gain": -0.84651,
+   "se": 0.16488,
+   "p": 1.0,
+   "lo": -1.13285,
+   "hi": -0.59565
+  }
+ },
+ "btc": {
+  "gain": 0.05,
+  "se": 0.21
+ },
+ "gold": "not applicable: Bitcoin or coins only"
+}

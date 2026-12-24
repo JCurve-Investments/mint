@@ -1,0 +1,245 @@
+{
+ "code": "CARRY-K1K4",
+ "team": "micro",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the testing method",
+ "methods": [
+  "Shikamaru",
+  "First principles"
+ ],
+ "diagnosis": "Project 226 doubled the costs of the new version only, and gave T-bills on idle money to the new version only. Its -0.05 at doubled costs was a result of that.",
+ "correction": "Always on, original rule and fewer switches were run in one simulator with the same prices, the same T-bills and costs doubled on both sides.",
+ "test": "Fewer switches plus resting orders against funding that is always on and traded at the market price, inside MINT.",
+ "new_data": "The switching rule on other coins, coin-margined contracts and Deribit; the fills of 21,269 resting orders on 40 coins never used in minutes.",
+ "result": "All of the gain is cheaper trading. Resting orders save .61% a year and give +0.31 (0.04) points; fewer switches add nothing on Bitcoin (-0.01 (0.02)), since MINT is always on. Together +0.30 (0.04), and +0.60 when costs double on both sides. Real fills cost .014% (.005) an order on Bitcoin, against a saving of about .27% for both legs, so roughly nine tenths survive. On coins whose funding turns negative, fewer switches do beat always on: +1.35 (0.35) % a year on coin-margined contracts.",
+ "missing_evidence": "Proof of real fills on both legs at the exchange MINT uses, and its fee list: the gain exists only where resting orders are clearly cheaper. In MINT's own history the smallest gain seen in 8 of 10 cases is 0.1 points a year; a true gain of 1 point needs about 0 years like these.",
+ "next_step": "Paper log of resting orders with real book prices for three months. No change of rule is needed for it.",
+ "class_proposed": 2,
+ "class_reason": "Above 0 at normal and doubled costs with equal treatment, and new places agree with the switching rule. Filling of two legs together is not yet shown.",
+ "own": {
+  "window": [
+   "2020-07-01",
+   "2025-06-30"
+  ],
+  "days": 1826,
+  "raw_pp": 0.18141,
+  "raw_se": 0.04971,
+  "eq_pp": 0.30382,
+  "se": 0.04056,
+  "lo": 0.23357,
+  "hi": 0.36616,
+  "p": 0.0,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -10.51035,
+  "sharpe_mint": 1.75822,
+  "sharpe_new": 1.77797,
+  "by_year": {
+   "2020": 0.09,
+   "2021": 0.1,
+   "2022": 0.15,
+   "2023": 0.45,
+   "2024": 0.37,
+   "2025": 0.22
+  },
+  "without_best_year_pp": 0.23434,
+  "by_market": {
+   "bull": 0.35,
+   "bear": 0.26,
+   "sideways": 0.19,
+   "calm": 0.42,
+   "stormy": 0.18
+  },
+  "kept_best_months": 100.07419,
+  "turnover_per_year": null,
+  "capital_share": null,
+  "chance_of_seeing": {
+   "+0.1": 0.722,
+   "+0.5": 1.0,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 1.0,
+  "x2cost_pp": 0.60392
+ },
+ "new_evidence": [
+  {
+   "what": "fewer switches against always on, new places",
+   "value": 1.60753,
+   "se": 0.69755,
+   "p": 0.0106,
+   "n": 2222,
+   "unit": "% a year of the money in funding",
+   "new": true,
+   "net": true,
+   "x2": 0.56011
+  },
+  {
+   "what": "fewer switches against the original rule, 285 coins",
+   "value": 1.14271,
+   "se": 0.21102,
+   "p": 0.0,
+   "n": 1826,
+   "unit": "% a year of the money in funding",
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "cost of bad fills, resting orders on 40 coins",
+   "value": -0.03121,
+   "se": 0.00189,
+   "p": 1.0,
+   "n": 21269,
+   "unit": "% of an order before fees",
+   "new": true,
+   "net": false
+  }
+ ],
+ "smallest_gain_seen": 0.10085,
+ "years_for_one_point": 0.05088,
+ "comparison": {
+  "gain": 0.30382,
+  "se": 0.04056,
+  "lo": 0.23357,
+  "hi": 0.36616,
+  "p": 0.0,
+  "x2": 0.60392
+ },
+ "secondary": [
+  {
+   "what": "all like-for-like comparisons",
+   "values": {
+    "yearly_cost_pct": {
+     "always, market": 1.22724,
+     "always, resting": 0.61381,
+     "original, market": 2.95316,
+     "original, resting": 1.49012,
+     "fewer, market": 1.38974,
+     "fewer, resting": 0.75735
+    },
+    "share 0.35: fewer against always, market orders": {
+     "gain": -0.00919,
+     "se": 0.02139,
+     "lo": -0.02119,
+     "hi": 0.02734,
+     "p": 0.732,
+     "x2": -0.01739
+    },
+    "share 0.35: fewer against always, resting orders": {
+     "gain": -0.00137,
+     "se": 0.00376,
+     "lo": -0.00216,
+     "hi": -0.00081,
+     "p": 0.9665,
+     "x2": -0.01339
+    },
+    "share 0.35: original against always, market orders": {
+     "gain": 0.1563,
+     "se": 0.18797,
+     "lo": -0.15397,
+     "hi": 0.47016,
+     "p": 0.197,
+     "x2": 0.02396
+    },
+    "share 0.35: resting against market, always on": {
+     "gain": 0.3052,
+     "se": 0.04032,
+     "lo": 0.2353,
+     "hi": 0.36732,
+     "p": 0.0,
+     "x2": 0.61729
+    },
+    "share 0.35: fewer and resting against always at market": {
+     "gain": 0.30382,
+     "se": 0.04056,
+     "lo": 0.23357,
+     "hi": 0.36616,
+     "p": 0.0,
+     "x2": 0.60392
+    },
+    "share 0.35: fewer against original, market orders": {
+     "gain": -0.1657,
+     "se": 0.18421,
+     "lo": -0.46901,
+     "hi": 0.14082,
+     "p": 0.81975,
+     "x2": -0.04142
+    },
+    "share 1.0: fewer against always, market orders": {
+     "gain": -0.10934,
+     "se": 0.09494,
+     "lo": -0.22483,
+     "hi": 0.07694,
+     "p": 0.884,
+     "x2": -0.01677
+    },
+    "share 1.0: fewer against always, resting orders": {
+     "gain": -0.05897,
+     "se": 0.03927,
+     "lo": -0.11722,
+     "hi": 0.01168,
+     "p": 0.919,
+     "x2": -0.08988
+    },
+    "share 1.0: original against always, market orders": {
+     "gain": -0.77082,
+     "se": 0.23093,
+     "lo": -1.1408,
+     "hi": -0.3765,
+     "p": 0.9985,
+     "x2": -1.67758
+    },
+    "share 1.0: resting against market, always on": {
+     "gain": 0.29866,
+     "se": 0.03977,
+     "lo": 0.23122,
+     "hi": 0.3606,
+     "p": 0.0,
+     "x2": 0.60747
+    },
+    "share 1.0: fewer and resting against always at market": {
+     "gain": 0.23969,
+     "se": 0.04941,
+     "lo": 0.15779,
+     "hi": 0.32018,
+     "p": 0.0,
+     "x2": 0.51762
+    },
+    "share 1.0: fewer against original, market orders": {
+     "gain": 0.66203,
+     "se": 0.25229,
+     "lo": 0.23263,
+     "hi": 1.05985,
+     "p": 0.0075,
+     "x2": 1.66452
+    },
+    "deribit_pays_share_of_binance": {
+     "all": 0.62455,
+     "since_2022": 0.65204,
+     "since_2024": 0.88237,
+     "coin_margined_share": 0.91653
+    },
+    "park_on_deribit_funding_in_MINT": {
+     "gain": 0.28098,
+     "se": 0.31627,
+     "p": 0.1835,
+     "lo": -0.27753,
+     "hi": 0.75626,
+     "x2": -0.29398
+    }
+   }
+  }
+ ],
+ "confirm": {
+  "frozen_rule": "enter when 60 days of expected funding pay both round trips, leave when 30 days lose half of it",
+  "data": "coin-margined contracts and Deribit Ethereum, against always on",
+  "net": 1.60753,
+  "p": 0.0106
+ },
+ "btc": {
+  "gain": 0.30382,
+  "se": 0.04056
+ },
+ "gold": "not applicable: Bitcoin or coins only"
+}

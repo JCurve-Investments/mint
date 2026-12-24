@@ -25,3 +25,10 @@ def acct(n, s): s.to_frame("r").to_parquet(f"{OUT}/s_{n}.parquet")
 def J(g, n, n2, code, late=None):
     """Separate book beside MINT: full record, account saved."""
     r = res.judge(g, n, n2, late); acct(code, r.pop("account")); return r
+def honest(P, h=1, block=91, seed=1, B=3000):
+    """Link without using the whole sample's own average (which flatters persistent clues in short histories): clue against its past times return in past-volatility units, no centring. Also the same with every day's all-coin average return removed."""
+    Z = pd.DataFrame({m: z for m, (z, y) in P.items()}); Y = pd.DataFrame({m: y.rolling(h).sum().shift(-h + 1) / (y.shift(1).rolling(60, min_periods=30).std() * h ** .5) for m, (z, y) in P.items()}).reindex(Z.index).clip(-6, 6); Y = Y.replace([np.inf, -np.inf], np.nan); O = {}
+    for nm, (a, c) in dict(plain=(Z, Y), against_other_coins=(Z.sub(Z.mean(axis=1), axis=0), Y.sub(Y.mean(axis=1), axis=0))).items():
+        if nm != 'plain' and Z.shape[1] < 3: continue
+        k = a.notna() & c.notna(); s = (a * c).where(k); d = float(np.sqrt((a.where(k) ** 2).stack().mean() * (c.where(k) ** 2).stack().mean())); g = pd.DataFrame(dict(s=s.sum(axis=1), n=k.sum(axis=1))); g = g.groupby((g.index - pd.Timestamp("1970-01-01")).days // block).sum(); g = g[g.n > 0].values.astype(float); i = np.random.default_rng(seed).integers(0, len(g), (B, len(g))); q = g[i].sum(1); e = float((q[:, 0] / q[:, 1]).std()) / d; v = float(g[:, 0].sum() / g[:, 1].sum()) / d; O[nm] = dict(link=v, se=e, lo=v - 1.645 * e, hi=v + 1.645 * e, p=float(st.norm.sf(v / e)), n=int(k.values.sum()))
+    return O

@@ -1,0 +1,141 @@
+{
+ "code": "LAT-SPEED",
+ "team": "micro",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the idea",
+ "methods": [
+  "First principles",
+  "Byakugan"
+ ],
+ "diagnosis": "MINT decides on slow trends. Knowing a release a day sooner could only help if buys on such days did badly.",
+ "correction": "The first day after purchases on release days was measured on many coins, and all held release days were used as the larger sample of the same thing.",
+ "test": "First day after a trend purchase on a release day, against other purchases.",
+ "new_data": "6,509 purchases on coins, 555 of them on release days, 2017 to June 2025.",
+ "result": "Purchases on release days did no worse: +0.19% (0.51) on the first day against -0.32% for others. All held release days: +1.14% (0.35). Waiting a day has nothing to avoid. In MINT it gave -0.09 (.15).",
+ "missing_evidence": "None for MINT as it is. A MINT that trades within the day would raise a new question. In MINT's own history the smallest gain seen in 8 of 10 cases is 0.4 points a year; a true gain of 1 point needs about 1 years like these.",
+ "next_step": "Close.",
+ "class_proposed": 4,
+ "class_reason": "Waiting saves only if release days lose money for a holder. They earn money on Bitcoin and on coins, with ranges fully above 0. The best case in MINT's own history is +.15 points.",
+ "own": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -0.11433,
+  "raw_se": 0.15177,
+  "eq_pp": -0.08933,
+  "se": 0.14765,
+  "lo": -0.33882,
+  "hi": 0.14783,
+  "p": 0.728,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -15.7898,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.8749,
+  "by_year": {
+   "2015": -0.0,
+   "2016": -0.36,
+   "2017": -0.01,
+   "2018": 0.25,
+   "2019": 0.43,
+   "2020": -0.05,
+   "2021": -0.06,
+   "2022": -0.24,
+   "2023": -0.8,
+   "2024": -0.68,
+   "2025": 0.64
+  },
+  "without_best_year_pp": -0.15574,
+  "by_market": {
+   "bull": -0.07,
+   "bear": 0.21,
+   "sideways": -0.42,
+   "calm": -0.33,
+   "stormy": 0.15
+  },
+  "kept_best_months": 99.8664,
+  "turnover_per_year": 0.51446,
+  "capital_share": null,
+  "chance_of_seeing": {
+   "+0.1": 0.167,
+   "+0.5": 0.959,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -0.09729,
+  "x2cost_pp": -0.13992,
+  "over_twin": {
+   "gain": -0.09729,
+   "se": 0.14554,
+   "p": 0.749,
+   "lo": -0.3429,
+   "hi": 0.13572
+  },
+  "source": "Project 226, reused"
+ },
+ "new_evidence": [
+  {
+   "what": "coins, first day after release-day purchases minus others",
+   "value": 0.51444,
+   "se": 0.51722,
+   "p": 0.15996,
+   "n": 120,
+   "unit": "% (idea needs below 0)",
+   "new": true,
+   "net": false
+  }
+ ],
+ "smallest_gain_seen": 0.36713,
+ "years_for_one_point": 1.34192,
+ "equivalence": {
+  "edge": -0.79703,
+  "se": 0.31564,
+  "hi": -0.2778,
+  "needed": 0.0,
+  "below": true,
+  "p_below": 0.00578,
+  "power": 0.05
+ },
+ "shares_test_with": "S4-DERISK",
+ "after_looking": [
+  {
+   "what": "held days with a US release pay more than others, coins",
+   "values": {
+    "what": "return of a held day, % (all coins of the first 80 by turnover)",
+    "release_days": 234,
+    "other_days": 2501,
+    "release": 1.14373,
+    "release_se": 0.35461,
+    "other": 0.05242,
+    "difference": 1.09131,
+    "se": 0.37871,
+    "lo": 0.46834,
+    "hi": 1.71428
+   }
+  },
+  {
+   "what": "the same for Bitcoin",
+   "values": {
+    "what": "Bitcoin",
+    "release_days": 138,
+    "other_days": 1428,
+    "release": 0.79703,
+    "release_se": 0.31564,
+    "other": 0.25983,
+    "difference": 0.5372,
+    "se": 0.27647,
+    "lo": 0.0824,
+    "hi": 0.99199
+   }
+  }
+ ],
+ "btc": {
+  "gain": -0.08933,
+  "se": 0.14765
+ },
+ "gold": "not applicable: Bitcoin or coins only"
+}
