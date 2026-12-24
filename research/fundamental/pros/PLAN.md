@@ -1,0 +1,32 @@
+# PLAN, professional-research team (written 24 Dec 2026, before any outcome was computed)
+Seen before writing: reports of STRENGTH-1, RESOLVE-153, P226, TECH-1. From new files only names, dates and sizes were looked at. General knowledge: published figures say these effects worked before publication and less after; so all "new evidence" here is new to MINT, not to the world.
+Data end 30 June 2025, cut while reading. JKP = Global Factor Data (dead shares included; outside the US final losses partly assumed).
+## Not repeated
+Currency carry (Q8-CARRY), plain share strength (STRENGTH-1), five-year-price "value" (Q3-VALUE), single-rule trend on many markets (MI1-D5, BREADTH-1).
+## Costs
+Shares: STRENGTH-1 "base": .10% a side plus purchase tax, 1% a year lending, 15% tax on a 2.5% dividend, plus .5% a year financing. Trading in units a year (one bought plus one sold; buys and sells counted), ASSUMED except momentum (measured 10.2 in STRENGTH-1): value 3.5, quality 3.5, profitability 4, investment 4, low_leverage 3, size 3, debt_issuance 4, accruals 5, low_risk 5, momentum 10.2, profit_growth 12, seasonality 14, short_term_reversal 36. No credit for trades that cancel. Doubled = everything doubled. Bond futures .04% a side plus 4 rolls a year (2 sides each). Funds .05% a side, 1% a year on shorts. Index hedge .03% on changes.
+Countries (18, borrowable): usa gbr deu fra jpn aus can che swe dnk nor fin esp ita nld bel hkg sgp.
+## Confirmatory (one-sided p that net reward for risk is above 0; 6-month blocks)
+- **C1 four classic factors.** JKP themes value, momentum, quality, low_risk; each country-theme hedged with its own market (36-month past beta, one month old), risk-equalised with past 36-month spread, equal weight over themes and countries, monthly. Window **Jan 2005 to Jun 2025** (after most of the papers). New to MINT: value, quality and low risk with dead shares. Primary: net SR. Neighbours: unhedged; without momentum; US only; ex-US; 24- and 60-month risk window.
+- **C2 factor momentum.** All 13 themes x 18 countries, hedged as above; long a theme if its own last 12 months were positive, else short; flips pay 4 units of trading. Same window. Primary: net SR. The honest benchmark is the same book always long; the difference is reported and must be above 0 to call timing useful. Neighbours: 6, 24, 36 months; 1 month.
+- **C3 many weak signals by shrinkage.** All 153 JKP factors, US and average of the other 17 countries as two regions, hedged with the region's market. Each January, on all earlier months (at least 120): returns scaled to unit past risk, correlation matrix R, mean m cut towards 0 by its yearly cost, weights (R + z I)^-1 m, z = 1. Weights pay cost on |w|. Two regions at equal risk. Same window. Primary: net SR; benchmark: equal weight on all factors. Neighbours z = .3, 3, 10.
+- **C4 government bond carry.** Up to 22 countries, 10-year yields and 3-month rates (FRED/OECD monthly averages), par-bond returns above the local 3-month rate (currency hedged). Clue: 10-year minus 3-month, ranked across countries, weights centred ranks over past 36-month spread, one whole month skipped, monthly. New market set for MINT. Window: first month with 8 countries to Jun 2025. Primary: net SR. Neighbours: 12-month average clue; no spread scaling; two months skipped; trend (12-1 months) on the same bonds.
+Holm over these four here, and over all teams by the lead.
+**Beside MINT:** 20% of MINT's risk (`res.stream` logic; months for C3, C4; days for C1, C2 if the daily files agree), base and doubled costs, 91-day (3-month) blocks. SR by decade, 2015 on, before/after publication (2005-2014 against 2015 on, and before 2005), link with MINT.
+## Exploratory
+- **E1 fund-only trend programme**: 30-odd US funds (shares, bonds, raw materials, currencies; no gold or Bitcoin), long and short, vote of 21/63/126/252 days, weekly, equal risk over four classes, 120-day covariance to a 10% risk target; against single 252 days without class balance; from the first day with 15 funds.
+- **E2 live professional funds** (net of all real fees): trend group AQMIX AHLPX ABYIX ASFYX PQTIX RYMFX WTMF LOTIX CSAIX GMSSX EVOIX DBMF KMLM CTA; multi-factor and market-neutral group QSPIX QMNIX QLEIX BTAL ADAIX QAI. Those Yahoo still has. Each group at equal risk, above T-bills. Dead funds are missing: flattering.
+- **E3 long-only factor funds less index**: VLUE QUAL USMV MTUM (against SPY), beta-hedged, .5% financing. What $10,000 to $100,000 can hold.
+- **E4** C1 and C2 with size inversely proportional to last 6 months' variance (cap 2), against plain.
+- **E5** rebalancing premium: 17 country funds, equal weight renewed monthly less never renewed.
+- **E6** all of C1 to C4 and E1 at equal risk beside MINT.
+## Controls (before the real results are believed)
+C1, C4: the net book's test on demeaned returns resampled in blocks (none planted) and with a yearly reward for risk of .5 planted: share with p < .05. C2 and C3: engines run on made-up factor panels with the real covariance, means zero (none), and with planted persistent or fixed means. 200 worlds (C3: 60).
+## What would change MINT
+Nothing by itself: a confirmed or lead item goes to the lead for the combination.
+## Amendments
+1. C4, after its first run: the script's own check (a flat 5% bond must earn .41% a month) returned 0, so the monthly coupon had been left out. Added. The faulty run had shown net SR +.43 (.17) over all years, -.30 (.29) from 2015.
+2. After C1 and C2 were seen (net far below gross): a cost ladder is added, exploratory: 0, .25, .5, 1, 2 times base cost and a "large firm" case (.05% a side, no purchase tax, .3% lending, no dividend tax, no financing). It cannot change a verdict.
+3. After E2 was seen (AQR-heavy "multi" group +.70 (.47) since 2015): the group is small and picked by reputation, so a wider list, written down before its prices were fetched, is added as E2w, exploratory: VMNIX CVSIX MERFX ARBFX HSGFX BDMIX HDG FTLS CCOR MNA JHQAX GTAPX LBHIX TMSRX DIVO-type income funds excluded; same rule. Also E2 multi without each fund in turn and with the market hedged (past 252-day beta).
+4. C2's planned control showed that with base costs even a strong planted effect is not found; so its net result says "unpayable at these costs", not "no factor momentum".
+5. C3's control used 30 made-up histories instead of 60 (computing time), run after C3's real result had been seen. The controls of C1, C2 and C4 ran in the same or a later script than their results, not before, against the rule in PREREG.

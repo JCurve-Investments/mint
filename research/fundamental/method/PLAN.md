@@ -1,0 +1,32 @@
+# Method team: plan, written before any outcome was computed (24 Dec 2026)
+Question: do our methods cause the endless inconclusive or failed results?
+Seen before writing: the briefs, rules, old reports (including the honest-engine results -2.76 and -0.19 and all counts), field names and two sample entries. The per-idea accounts were only opened to count days.
+
+## M1 Instrument check (exploratory; planted truths, so it has its own controls)
+- Bases: (R) real best MINT, 20 Jul 2015 to 30 Jun 2025, fixed history, 500 random clues; (W) bench `worlds("wild")` with MINT's rule, 300 paths; (B) `worlds("blocks")`, 300 paths.
+- Clue = rho x standardised next 5-day Bitcoin return + sqrt(1-rho^2) x slow noise (half-life 5 days), known at the end of day t, acting on t+1. Shapes with bench's own formulas and costs: independent stream at 20% of MINT's risk (fat-tailed, changing volatility), sizing overlay `size`, `filter`.
+- rho (or the stream's mean) is solved so that the average equal-risk gain, net of costs, is 0, +.5, +1, +2, +4. A separate "no skill" case has rho = 0.
+- Tests compared: (a) bench.gain p < .05; (b) the same at .05/39 and .05/226 (first Holm step); (c) RESOLVE-153 class 2 by its own formula and stored prior; (d) burial: upper end of the 90% range at or below 0, and P226's strict rule (upper end below +1 with 50% power); (e) regression alpha of new minus MINT on MINT, its two trend legs and the two markets, 91-day block errors; (f) clue-level test on all days (link of the clue with volatility-scaled return); (g) the same pooled over 10 markets with return correlation .3, once with the same clue strength everywhere and once with half of it elsewhere.
+- Power is given at each method's own nominal level and with the critical value moved so that exactly 5% of true-zero cases pass ("same false alarms").
+- Decision check: 226 ideas with the real overlap matrix from M2; share useful 0, 5, 20%; policies: nothing, p<.05, Holm, class 2, shrunken weights (expected value). Measured: true points gained.
+
+## C1 Collective evidence (the only CONFIRMATORY test)
+All Project 226 accounts except the 7 already inside MINT and those that never traded. For each: alpha of (account minus MINT) with the controls of (e), before costs (one unit of cost = net minus doubled-cost result in the entry file). Primary number: how many have t above 1.645. Null: every alpha set to 0, MINT, controls and all differences redrawn together in 91-day blocks (2000 draws, keeps the overlap). One-sided p = share of null draws with at least as many. Sign: more than the null. It is used history, so a pass would be a statement about the pile, not a profit claim.
+Exploratory beside it: net of costs; mean and spread of t; largest t; effective number of independent ideas; share useful and size of the best (normal and spike-plus-normal mixtures, uncertainty from the redraws); the 153 studies' own-history and new-market reward for risk. Controls: the same machine on redrawn copies with 0, 5 and 20% of ideas given a true reward for risk of .5.
+
+## M3 Horizon and implementation (exploratory)
+- Structural: with planted links of .03, .07, .15 at 1, 5, 20 days, reward for risk of the clue used perfectly without costs, against what direction book, size, filter, derisk and boost keep.
+- Real: over all entries with a stored link: t of the forecast against gross and net t of the account; same for the 153 studies' translated books. Slope = share of forecast evidence that reaches the account.
+- Re-judging rule: every entry with a stored forecast p < .05 in its own direction and money not significant (possible false negatives), and every P226 zone 2 or 3 entry plus RESOLVE class 2 (possible false positives). Corrected method: gross and net alpha as in (e), false-discovery correction within the list at 10%, pooled with stored evidence of other markets where it is stored as a reward for risk. A conclusion "changes" if a non-pass becomes net alpha with corrected p < .10, or a positive label has shrunken chance below 80%.
+- Is best MINT a survivor? (i) a grid of variants on real data: Bitcoin trend 10 to 200 days x three risk targets, gold fast 20 to 100 x slow 100 to 300; best-in-half against the same rule in the other half, all halves of 10 blocks (combinatorial split); (ii) expected best of the same grid on returns with the order of days shuffled; (iii) the same Bitcoin rule on all stored coins and the gold rule on all non-share markets, 2015 to June 2025: where Bitcoin and gold stand and what shrinkage says of their true reward for risk. Selection share = 1.73 minus the estimate after (i), then after (iii).
+
+## M4 Learning objective (exploratory)
+Planted worlds: daily returns with fat tails and changing volatility; 10 features, one fast (half-life 1 day), one medium (5), one slow (30), seven useless; total daily link .05 and .10, and 0 as negative control. Cost .10% a side, daily volatility 3%. Same linear policy trained on direction (logistic), return, volatility-scaled return, return followed by cost-aware smoothing, and net profit after costs directly; ridge or stop chosen on the last quarter of training. Data 2, 5, 10, 20, 50 market-years. Measured: net reward for risk on 20 fresh years, against the true-coefficient optimum.
+
+## Amendments (all after first outcomes were seen)
+1. m1: Holm columns first used 600 bootstrap draws, too few for .05/226 (both Holm columns came out equal). Now the p comes from estimate over error. No other column changed.
+2. C1: a trial run with 20 redraws showed the observed count before the registered 2000 redraws; the test was not altered. After the full run, 805 of 430,000 redrawn t values (almost no active day, zero error) were removed. p .0405 before, .0400 after.
+3. C1 subsets (without carry and order ideas; five years or more) were added after seeing which ideas lead.
+4. m1e added after M1 and M3: a real clue inside a bad formula, half and quarter overlays, years needed, MINT after shrinking.
+5. The ten-market pooling was calculated on the t scale with a link of .15 between markets, not on simulated prices. RESOLVE-153's daily accounts are no longer on this machine, so only its stored numbers were used. Best-in-half used 10 blocks as planned.
+6. Re-judging: 24 possible false negatives and 31 possible positives, by the written rule. No idea was rebuilt from raw prices; the correction acts on the saved daily accounts.
