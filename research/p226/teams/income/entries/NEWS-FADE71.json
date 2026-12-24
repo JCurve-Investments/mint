@@ -1,0 +1,258 @@
+{
+ "code": "NEWS-FADE71",
+ "team": "income",
+ "aim": "Find out whether a news forecast is more often right when price has just moved the other way.",
+ "why_unresolved": "The 71% came from slicing 41 overlapping forecasts after the results were seen.",
+ "method_was_ok": "no: the split was made after looking and the calls overlapped",
+ "missing": "More separate episodes, and a reader that forecasts the next day better than a coin.",
+ "fixable": "partly",
+ "fix": "The cut was fixed before looking, and 448 episodes at least 6 hours apart were used instead of 41 calls.",
+ "alternative": "Log the live reader's calls and judge the same fixed cut after about 400 separate episodes.",
+ "methods": [
+  "L",
+  "Poker",
+  "Byakugan"
+ ],
+ "previous_estimate": "First study: 71% right on 41 forecasts",
+ "previous_uncertainty": "41 overlapping calls: error at least 7 points, more after clustering.",
+ "test_kind": "new test",
+ "shares_test_with": null,
+ "test": "Bitcoin headlines from November 2019 to June 2025, seen one hour late. The calls came from MINT's own keyword rules. This is a STAND-IN: in production an AI has the last word, and these rules call 'up' only 18% of the time. A call against a move of over a quarter of a normal day was followed for 24 hours.",
+ "corrected_result": "MINT's yearly return at equal risk changes by -3.93 points (error 1.69, 90% range -6.55 to -1.09; at doubled costs -5.11; one day late -6.05). Alone the stream's reward for risk is -1.00 (error 0.42), since 2018 -1.00; its monthly link with MINT is -0.28. In MINT's worst months it made -0.87% a month at 10% risk. The calls were right 49.1% of the time (error 2.3) on 448 episodes, so the 71% did not return. The same calls at other times were right 48.8%.",
+ "real": {
+  "window": [
+   "2020-01-05",
+   "2025-06-30"
+  ],
+  "days": 2004,
+  "raw_pp": -4.28668,
+  "raw_se": 1.66598,
+  "eq_pp": -3.93355,
+  "se": 1.69035,
+  "lo": -6.54906,
+  "hi": -1.09138,
+  "p": 0.9855,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -13.10232,
+  "sharpe_mint": 1.71466,
+  "sharpe_new": 1.42855,
+  "by_year": {
+   "2020": -4.25,
+   "2021": -12.76,
+   "2022": 1.15,
+   "2023": -3.77,
+   "2024": -3.16,
+   "2025": 1.19
+  },
+  "without_best_year_pp": -4.52778,
+  "by_market": {
+   "bull": -5.71,
+   "bear": -1.27,
+   "sideways": -4.35,
+   "calm": -1.26,
+   "stormy": -6.64
+  },
+  "kept_best_months": 88.34109,
+  "turnover_per_year": null,
+  "capital_share": 0.14022,
+  "chance_of_seeing": {
+   "+0.1": 0.056,
+   "+0.5": 0.089,
+   "+1": 0.146,
+   "+2": 0.322,
+   "+3": 0.552,
+   "+5": 0.905
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -5.11149,
+  "late_pp": -6.04926,
+  "neighbours": {
+   "no cut": {
+    "eq_pp": -3.47666,
+    "sharpe": -1.1839
+   },
+   "cut .5": {
+    "eq_pp": -1.00489,
+    "sharpe": -0.45569
+   },
+   "seen after 15 minutes": {
+    "eq_pp": -3.39088,
+    "sharpe": -1.56503
+   },
+   "going with the move": {
+    "eq_pp": -1.26235,
+    "sharpe": -0.84164
+   },
+   "before costs": {
+    "eq_pp": -2.73724,
+    "sharpe": -0.53341
+   }
+  },
+  "alone": {
+   "first": "2019-12-03",
+   "per_year_pct": -24.69224,
+   "risk_pct": 24.70629,
+   "sharpe": -0.99968,
+   "se": 0.41731,
+   "p": 0.9945,
+   "since_2018": {
+    "sharpe": -0.99968,
+    "se": 0.41731,
+    "p": 0.9945
+   },
+   "link_daily": -0.23222,
+   "link_monthly": -0.27685,
+   "pct_a_month_when_mint_worst_at_10pct_risk": -0.86834,
+   "pct_a_month_otherwise": -0.82301,
+   "worst_fall_pct": -84.24982,
+   "by_year": {
+    "2019": 3.13,
+    "2020": -11.56,
+    "2021": -59.85,
+    "2022": 14.67,
+    "2023": -57.17,
+    "2024": -37.48,
+    "2025": 10.45
+   },
+   "halves": [
+    -1.09321,
+    -0.95743
+   ]
+  },
+  "poker": {
+   "trades": 448,
+   "won": 0.44866,
+   "avg_win_pct": 2.1574,
+   "avg_loss_pct": -2.6792,
+   "ev_pct": -0.50921,
+   "ev_se_pct": 0.15751
+  }
+ },
+ "lab": {
+  "format": "direction",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 1,
+  "active_share": 0.2,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.7,
+    "se": 0.08,
+    "worlds_better": 0.25,
+    "found": 0.01,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": 0.35,
+    "se": 0.08,
+    "worlds_better": 0.66,
+    "found": 0.1,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 1.93,
+    "se": 0.08,
+    "worlds_better": 0.97,
+    "found": 0.63,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 4.76,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "as_measured": {
+    "gain": -1.37,
+    "se": 0.08,
+    "worlds_better": 0.05,
+    "found": 0.0,
+    "kept_best_months": 97.0
+   },
+   "misleading": {
+    "gain": -2.18,
+    "se": 0.08,
+    "worlds_better": 0.01,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.46,
+    "se": 0.07,
+    "worlds_better": 0.69,
+    "found": 0.1,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 1.44,
+    "se": 0.08,
+    "worlds_better": 0.91,
+    "found": 0.45,
+    "kept_best_months": 100.0
+   },
+   "strong_double_cost": {
+    "gain": 4.08,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.56,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "forecast": {
+  "link": -0.89286,
+  "se": 2.34281,
+  "p": 0.64844,
+  "n": 448,
+  "unit": "points above 50% right",
+  "right_pct": 49.10714,
+  "right_when_going_with_the_move_pct": 45.55556,
+  "n_with": 450,
+  "same_calls_at_other_times_pct": 48.83371,
+  "average_24h_result_pct": -0.30921,
+  "average_se": 0.17008,
+  "calls_up_share": 0.17857,
+  "periods": [
+   {
+    "name": "2019-21",
+    "value": -15.21739,
+    "se": 6.08889,
+    "n": 46
+   },
+   {
+    "name": "2022-23",
+    "value": 1.27119,
+    "se": 3.59542,
+    "n": 236
+   },
+   {
+    "name": "2024-25",
+    "value": 0.0,
+    "se": 3.01205,
+    "n": 166
+   }
+  ]
+ },
+ "best_use": "direction",
+ "uses_checked": {
+  "primary use": -3.93355
+ },
+ "evidence_needed": "About 620 episodes would show a true 55%, if calls are independent.",
+ "blocker": null,
+ "unblocks": null,
+ "goal": "find the clue",
+ "evidence_level": "none"
+}

@@ -38,3 +38,13 @@ Dip rule (frozen, THREE-1) = close above its 200-day average and a 5-day fall be
 | Q3-VALUE | Registered value and momentum stream on all markets of both halves (about 150), as far back as they go | lab_clue stream |
 | Q8-CARRY | Registered carry rule on Fed exchange rates and OECD short rates from 1990, without the Turkish lira | lab_clue stream |
 **Methods.** Poker: `expected_value` of all trade lists. Pokemon: fixed weights, equal risk between my mechanism groups (dips, relative, carry, reversal, calendar-free big-winner streams), no choosing; by market state from `evaluate`. Byakugan: forced flow, liquidations, large-trader positions. Return by Death and Shikamaru: worst 20 dip losses, one fixed change tested on the other losses; wait 1, 3 days, hold 3, 10 days, depth sizing. L: gross against net, and power, for each failure. Shadow Clone only through the bench.
+
+## Amendments (made after the plan was committed, with the reason)
+1. GOLD-SILVER: the sessions round a futures contract change are taken out of signal and profit. Reason: Yahoo joins contracts without adjusting, and as planned these jumps WERE the profit (+0.95 points; -1.74 without them). Both results are kept.
+2. CARRY-K2, K5: the premium of dated contracts is cut by the same .354 as funding, and price gaps of up to 5 days are filled. Reason: uncut, K2 showed a false +2.1, and a gap ended the window in 2023.
+3. CARRY-K8: no doubled-cost version exists (it changes a funding rate, not a trade). The other carry swaps have no separate one-day-late version, except FUNDING-PARK.
+4. Market counts that were guesses in the plan: 84 funds for dips and 78 for momentum (not about 65), 21 share indexes (not 24), 128 markets for value (not about 150).
+5. NEWS-FADE71: the B3 part of MINT's rules has no keywords, so only B1, B2 and B4 give calls.
+6. BIGWIN-HOME, REV1-SIZE: the pool is 529 markets (372 coins, 157 others) instead of the 42 funds and futures of the old study; clues about earlier trades and trading volume are left out, because MINT's own trades do not have them in the same form.
+7. BIGWIN-BTC: sizing starts in January 2020, not 2019: fewer than 150 coin trades had closed before that.
+8. After looking: the best-minus-worst-third measure for the two learned scores with its check on buyable markets, the split of dips by the number of funds falling together, and the combination without fast streams. A comparison of dips with ordinary weeks by period was added too. All are labelled as added later.

@@ -1,0 +1,258 @@
+{
+ "code": "LIQUIDATION",
+ "team": "income",
+ "aim": "Learn what price does after traders are forced out of their positions.",
+ "why_unresolved": "The old data had no side, so forced selling and forced buying were mixed.",
+ "method_was_ok": "no: without the side, the clue could not work as described",
+ "missing": "Liquidation records with sides for more than 16 months. The free archive stops in October 2024.",
+ "fixable": "partly",
+ "fix": "The free Binance coin-margined files do give the side. They were used for 20 coins.",
+ "alternative": "Collect the live liquidation feed, which has sides, for two years.",
+ "methods": [
+  "Byakugan",
+  "Poker",
+  "Shikamaru",
+  "L"
+ ],
+ "previous_estimate": "First study: Reversal: wrong sign (113 moves). Continuation on 10 coins +0.03 (error 0.08); following lost 0.89% a trade (error 0.54).",
+ "previous_uncertainty": "0.536 % a trade, following",
+ "test_kind": "new test",
+ "shares_test_with": null,
+ "test": "Added to MINT as an income stream at 20% of MINT's risk, above T-bills and after costs. June 2023 to October 2024: hours whose forced selling or buying was in the top 1% of the past 30 days were traded against for 24 hours. Only coin-margined contracts are covered, which is a small part of the market.",
+ "corrected_result": "MINT's yearly return at equal risk changes by -7.27 points (error 3.35, 90% range -13.10 to -2.08; at doubled costs -12.80; one day late -5.65). Alone the stream's reward for risk is -1.37 (error 1.14), since 2018 -1.37; its monthly link with MINT is +0.56. In MINT's worst months it made -3.08% a month at 10% risk. Before costs a trade earned .17% (error .18) and cost about .30%. After forced selling it was +.47% (.38), after forced buying -.16% (.19). The first half was positive and the second negative.",
+ "real": {
+  "window": [
+   "2023-09-15",
+   "2024-10-15"
+  ],
+  "days": 397,
+  "raw_pp": -5.37443,
+  "raw_se": 4.6042,
+  "eq_pp": -7.26934,
+  "se": 3.35276,
+  "lo": -13.09506,
+  "hi": -2.07959,
+  "p": 0.99675,
+  "worst_fall_mint": -10.57353,
+  "worst_fall_new": -15.39636,
+  "sharpe_mint": 2.25442,
+  "sharpe_new": 1.80885,
+  "by_year": {
+   "2023": -1.89,
+   "2024": -6.02
+  },
+  "without_best_year_pp": -7.72898,
+  "by_market": {
+   "bull": -2.77,
+   "bear": -8.32,
+   "sideways": -13.18,
+   "calm": -12.37,
+   "stormy": -2.41
+  },
+  "kept_best_months": 98.4234,
+  "turnover_per_year": null,
+  "capital_share": 0.36267,
+  "chance_of_seeing": {
+   "+0.1": 0.053,
+   "+0.5": 0.067,
+   "+1": 0.089,
+   "+2": 0.147,
+   "+3": 0.227,
+   "+5": 0.439
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -12.80466,
+  "late_pp": -5.64945,
+  "neighbours": {
+   "4 h": {
+    "eq_pp": -7.51503,
+    "sharpe": -2.90389
+   },
+   "72 h": {
+    "eq_pp": -3.18174,
+    "sharpe": -1.61003
+   },
+   "top 0.5%": {
+    "eq_pp": -2.5957,
+    "sharpe": -0.4636
+   },
+   "top 2%": {
+    "eq_pp": -6.27232,
+    "sharpe": -2.36271
+   },
+   "before costs": {
+    "eq_pp": -1.00126,
+    "sharpe": 0.49267
+   }
+  },
+  "alone": {
+   "first": "2023-07-16",
+   "per_year_pct": -41.50204,
+   "risk_pct": 30.38449,
+   "sharpe": -1.36739,
+   "se": 1.14364,
+   "p": 0.87425,
+   "since_2018": {
+    "sharpe": -1.36739,
+    "se": 1.14364,
+    "p": 0.87425
+   },
+   "link_daily": 0.20092,
+   "link_monthly": 0.56314,
+   "pct_a_month_when_mint_worst_at_10pct_risk": -3.0789,
+   "pct_a_month_otherwise": -0.40197,
+   "worst_fall_pct": -52.95986,
+   "by_year": {
+    "2023": -1.0,
+    "2024": -51.08
+   },
+   "halves": [
+    0.03945,
+    -2.47559
+   ]
+  },
+  "poker": {
+   "trades": 2810,
+   "won": 0.49288,
+   "avg_win_pct": 3.13269,
+   "avg_loss_pct": -3.29456,
+   "ev_pct": -0.12668,
+   "ev_se_pct": 0.09247
+  }
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 1,
+  "active_share": 0.1,
+  "markets": 12,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -3.11,
+    "se": 0.09,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 95.0
+   },
+   "weak": {
+    "gain": 0.66,
+    "se": 0.08,
+    "worlds_better": 0.76,
+    "found": 0.17,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 5.75,
+    "se": 0.07,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 104.0
+   },
+   "strong": {
+    "gain": 14.61,
+    "se": 0.1,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 113.0
+   },
+   "misleading": {
+    "gain": -7.84,
+    "se": 0.1,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 90.0
+   },
+   "fading": {
+    "gain": 0.79,
+    "se": 0.08,
+    "worlds_better": 0.79,
+    "found": 0.07,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 4.45,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "strong_double_cost": {
+    "gain": 12.0,
+    "se": 0.11,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 110.0
+   },
+   "strong_in_crashes": {
+    "gain": 14.34,
+    "se": 0.13,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 113.0
+   }
+  }
+ },
+ "forecast": {
+  "link": 0.16805,
+  "se": 0.18238,
+  "p": 0.17841,
+  "n": 2810,
+  "weeks": 66,
+  "unit": "% a trade before costs, against the forced side",
+  "periods": [
+   {
+    "name": "June 2023 to Feb 2024",
+    "value": 0.44963,
+    "se": 0.15659,
+    "n": 1558
+   },
+   {
+    "name": "March to Oct 2024",
+    "value": -0.18234,
+    "se": 0.33676,
+    "n": 1252
+   }
+  ],
+  "parts": {
+   "after forced selling": {
+    "mean": 0.47403,
+    "se": 0.38082,
+    "p": 0.10661,
+    "n": 1446,
+    "periods": 66
+   },
+   "after forced buying": {
+    "mean": -0.15632,
+    "se": 0.19361,
+    "p": 0.79028,
+    "n": 1364,
+    "periods": 66
+   },
+   "Bitcoin alone": {
+    "mean": 0.03923,
+    "se": 0.18917,
+    "p": 0.41786,
+    "n": 148,
+    "periods": 61
+   }
+  },
+  "same_trades_at_random_hours_pct": [
+   -0.00042,
+   0.11234
+  ]
+ },
+ "best_use": "opportunity identification",
+ "uses_checked": {
+  "primary use": -7.26934
+ },
+ "evidence_needed": "About 10 years of side-marked records on these 20 coins, or many more coins.",
+ "blocker": null,
+ "unblocks": null,
+ "goal": "find the clue",
+ "evidence_level": "none"
+}
