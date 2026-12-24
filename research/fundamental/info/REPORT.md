@@ -18,7 +18,7 @@ So the other two kinds are where the value is, but what is left there is small. 
 | C3 shares in even weeks of the Fed calendar; 2017-25 | -.76 (.36) | .98 | -.92 | -1.83 (.83), range -3.19 to -.42 |
 
 - **C1: no gain shown.** Before costs the Sharpe is .53, and the rule beat 99% of 300 false calendars. The 30-year fund fell .39% (.14) before auctions, but the rebound was only .10% (.14). The rule breaks even at .061% a side and we charge .05%. At .02%, which bond futures may allow, Sharpe would be .36, worth about half a point at best. The 30-year part alone made .38 (.23), chosen after looking.
-- **C2: no gain shown.** New coins did fall, but older coins fell about as much relative to Bitcoin. The well-known statistic measures small coins in general, not coming supply. Matching risk gives +.39 (.52); the 30-180 day version loses. Four and a half years cannot settle it.
+- **C2: no gain shown.** The well-known fall is real: of 102 coins followed from day 30 to day 365, 85% trailed Bitcoin and the middle one lost 49% (middle older coin: -27%). But the average new coin lost only 8%, because a few multiply, and a short seller pays for those. Matching risk gives +.39 (.52); the 30-180 day version loses. Four and a half years cannot settle it.
 - **C3: ruled out in the registered direction.** The rule works on the paper's own years, so the code finds the effect where it existed. Twelve foreign indexes agree that it is gone (-.74, error .37).
 ## Controls
 | Planted Sharpe after costs | C1 found | C2 found | C3 found |
@@ -53,6 +53,6 @@ No collector was started.
 - Treasury's own site is refused here. The auction table is a public copy on Hugging Face; its 2024 dates fit the known schedule, but I did not compare it with the original. Later rows were dropped while streaming and never saved.
 - A web search returned 2025-26 results for new coins that I had not asked for. This is noted in PLAN.md; the rule's direction was already known from older reports.
 - One request for the list of dollar coins returned present-day supply. It was not read or used.
-- Coins count from their first month on Binance, not from their creation, so some "new" coins are old. Only 25 of 504 contracts end before June 2025, so dead coins may be under-counted.
+- Coins count from their first month on Binance, not from their creation, so some "new" coins are old. About 70 contracts stopped trading before June 2025 and are included; after that their position is held flat until the weekly reset.
 - False calendars show what luck gives on the same prices; they do not cover new kinds of markets.
 - Statements marked "general knowledge" in `sources.csv` were not checked. Nobody has reproduced these numbers yet.
