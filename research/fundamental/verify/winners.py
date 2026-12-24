@@ -23,7 +23,7 @@ my=[100*v/yrs for v in lost(t)]; tot=100*t.sum()/yrs; g=np.random.default_rng(1)
 def summ(L,name):
     L=np.array(L); T=L[:,0]; X=L[:,1:]; q=lambda a:[round(float(v),1) for v in np.percentile(a,[5,50,95])]; d={'total':q(T)}
     for i,kk in enumerate(Ks): d[f'lost best {kk}']=dict(mint=round(my[i],1),bench=q(X[:,i]),pct_of_bench_below=round(float((X[:,i]<my[i]).mean()),2)); d[f'left after best {kk}']=dict(mint=round(tot-my[i],1),bench=q(T-X[:,i]),pct_of_bench_below=round(float((T-X[:,i]<tot-my[i]).mean()),2))
-    s=X[:,2]/T; d['share of best 5 (benchmarks with total over 10 pts)']=dict(mint=round(my[2]/tot,2),bench=q(s[T>10]),n=int((T>10).sum())); d['top5 over sd']=0; R[name]=d; print(name); [print('  ',a,b) for a,b in d.items()]
+    s=X[:,2]/T; d['share of best 5 (benchmarks with total over 10 pts)']=dict(mint=round(my[2]/tot,2),bench=q(s[T>10]),n=int((T>10).sum())); R[name]=d; print(name); [print('  ',a,b) for a,b in d.items()]
 r6=P6.pct_change().fillna(0); hh=h[AA:ZZ]; rr=r6[AA:ZZ].values; L=[]
 for _ in range(1000):
     s=int(g.integers(120,len(hh)-120)); hs=pd.Series(np.roll(hh.values,s),hh.index); a,_,_=spells(hs,hs*rr); L.append([100*a.sum()/yrs]+[100*v/yrs for v in lost(a)])

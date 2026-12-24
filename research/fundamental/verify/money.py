@@ -62,7 +62,8 @@ if __name__=='__main__':
     R={}; 
     for n,k in {'all costs, real funding, fund fee':{},'funding fixed at 3%':dict(real=False),'no funding at all':dict(real=False,flat=0.),'daily resets of the Bitcoin book, paid':dict(daily=True),'filled 1 h late':dict(late=1),'filled 6 h late':dict(late=6),'filled 24 h late':dict(late=24),'half now, rest 6 h later':dict(part=6),'spread x2':dict(slip=.0006),'spread x3':dict(slip=.0009),'costs x2':dict(mult=2.),'costs x3':dict(mult=3.),'PREREG cost scale (.10% Bitcoin)':dict(slip=.0005),'rough: 1 h late, spread x3, 3% funding':dict(late=1,slip=.0009,real=False),'no transfers at all':dict(topup=False)}.items():
         R[n],E=go(**k); print(f'{n:42s}',{x:R[n][x] for x in ['cagr','sharpe','sharpe_ex','fall','fall_hourly','end','cost_usd','funding_usd','topups','largest_topup_pct_of_btc_half','liquidations','lowest_margin']})
-        if n.startswith('all costs'): E.to_frame('e').to_parquet(O+'money_hourly.parquet')
+        for a_,b_ in (('all costs','ledger_actual_funding'),('funding fixed','ledger_3pct_funding')):
+            if n.startswith(a_): d=E[E.index.hour==0].pct_change().dropna(); d.index=d.index-pd.Timedelta('1D'); d.to_frame('r').to_parquet(O+b_+'.parquet')
     # starting dates on the daily record since 2015
     B,W,G=mine(); r=acct(B,G)['2016-01-01':'2025-06-30']; r.to_frame('r').to_parquet(O+'matched.parquet')
     pd.DataFrame({'r':acct(B,G),'rb':B.r,'rg':G.r,'wb':B.w,'wg':G.w,'pb':B.price,'pg':G.price}).dropna().to_parquet(O+'parts.parquet')
