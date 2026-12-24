@@ -14,7 +14,7 @@ MINT is a paper-only research project. Every return here is simulated. Nothing i
 | SPEC.md | Exact rules, costs, windows, statistics, and where the rules left room |
 | claims.json, check.py | Published figures, limits set before the rebuild, offline check |
 | data/daily_returns.csv | Daily returns from the rebuild. "3pct" is fixed 3% funding, "real" the exchange's own. The two reserve columns are the extra above T-bills |
-| scripts/ | Rebuild and attack programs. attack_reserves.py also needs the project's folders and is there to be read |
+| scripts/ | Rebuild and attack programs. |
 | results/ | Expected outputs, 3,564 neighbouring settings, assumption map, stress scenarios, remedies, outside benchmarks |
 | TEST_STANDARD.md | The project's rules for new tests |
 
@@ -51,7 +51,7 @@ Bitcoin contracts .08% of each trade + .02 x daily volatility. Gold .32% + .02 x
 | Free daily resets, no gold fund fee | -.5 to -.6 a year | included in "allcosts" |
 | Two brake rules were only in the code | rebuilds gave 23.1% instead of 25.7% | written down, in SPEC.md |
 | First regulated reserve had too little margin (+2.7) | true figure +1.4 | corrected |
-| Crypto reserve quoted at +7.8 since 2020 | rebuild gives 9.2; no source found for 7.8 | open |
+| Crypto reserve quoted at +7.8 since 2020 | rebuild gives 9.2 compounded, 8.6 as a simple average (check.py); no source found for 7.8 | open |
 | Binance open-interest files read in the wrong order from January 2024 | noise in three earlier studies, 16% off on 5 March 2024 | found today, studies not rerun |
 | News archive clock 3.5 to 4.5 hours ahead | earlier news tests saw late news | corrected in later tests |
 
