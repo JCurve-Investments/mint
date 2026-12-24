@@ -39,3 +39,10 @@ H-INTRA: the frozen best rule has after-cost mean above zero in 2024-01..2025-06
 - Planted: add a known 3 bp/bar-hour reversal to real returns; the engine must find it at the right size.
 - Shuffled: the frozen signal permuted across contracts at each time (same turnover machinery) must earn zero gross and lose the costs.
 - Look-ahead: signals recomputed on data cut at t must be identical.
+
+## Amendment 1 (24 Dec 2026, after seeing 2020-22 only; 2023 returns not seen)
+- Changes of method: TOD uses 5 and 20 days (not 40: one month of context is loaded); SETTLED names dropped as exact duplicates of the plain name; half spread = .5 x (.934 tick + .061 x 5m volatility x sqrt($1m / daily volume)), 44 contract-days, median error 4%; tick read from the month before.
+- Seen on 2020-22: moves, taker flow, lead-lag and time of day give 1 to 3 bp per round trip at any horizon to 8 h, far below about 12 bp of cost. Only the premium family gives more (10 bp rank, 17 bp top tenth over 8 h), and it is slow enough to hold for days. 210 portfolio variants run on design years.
+- Shortlist for the choice on 2023 (hourly decisions, one-bar delay, taker, gross target 1). P96 = premium index averaged over 8 h; ex1 = never long a contract whose premium is more than 20 bp below the median; b = band in units of 1/N:
+  A P96 rank ex1 b.5; B P96 rank ex1 b1; C P96+.5 PEER96 rank ex1 b1; D same ex0 b1; E Pmix_all rank ex0 b.5; F Pmix_all rank ex1 b1; G P96 rank/vol ex1 b.5; H Pmix_all top20 ex0 daily.
+- Choice rule: highest after-cost Sharpe in 2023; if within .3 of a simpler one (A, B before the others), the simpler.
