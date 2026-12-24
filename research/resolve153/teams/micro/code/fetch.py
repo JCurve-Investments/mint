@@ -71,5 +71,14 @@ def deribit():
         for a in pd.date_range("2019-05-01", "2025-06-30", freq="25D"):
             z = min(a + pd.Timedelta(days=25), END - pd.Timedelta(hours=1)); x = json.loads(get(f"https://www.deribit.com/api/v2/public/get_funding_rate_history?instrument_name={s}&start_timestamp={int(a.value // 10**6)}&end_timestamp={int(z.value // 10**6)}"))["result"]; O_.append(pd.DataFrame([dict(s=s[:3], t=q["timestamp"] // 1000, f=q["interest_1h"], px=q["index_price"]) for q in x]))
     d = pd.concat(O_).drop_duplicates(["s", "t"]); d.to_parquet(f"{O}/deribit.parquet"); print("deribit", len(d), d.groupby("s").t.agg(["min", "max", "size"]), flush=True)
+def fall_spot():
+    A = pd.read_parquet(f"{RAW}/income/coins.parquet", columns=["s", "date"]); A = A[~A.s.str.contains("^(?:" + BAD + ")") & (A.date < "2020-01-01")]; g = A.groupby("s").date.agg(["min", "max"]); old = {x + "USDT" for x in "BTC ETH XRP BNB LTC ADA SOL DOGE LINK".split()}; f0 = kl("15m", cols="hlcqb")
+    def f(j):
+        a = table(f"{V}spot/monthly/klines/{j[0]}/15m/{j[0]}-15m-{j[1]}.zip")
+        if a is None: return None
+        a = a[a[0].str.isdigit()]; return pd.DataFrame(dict(s=j[0], t=(a[0].astype("int64") // 60000).astype("int32"), h=a[2].astype("float32"), l=a[3].astype("float32"), c=a[4].astype("float32"), q=a[7].astype("float32")))
+    run(f, [(s, str(m)) for s, r in g.iterrows() if s not in old for m in pd.period_range(max(r["min"], pd.Timestamp("2017-09-01")), r["max"], freq="M")], "f15_spot")
+def fall_perp():
+    P = pd.read_parquet(f"{RAW}/income/perp.parquet", columns=["s", "date", "qv"]); P = P[~P.s.str.contains("^(?:" + BAD + ")")]; g = P.groupby("s").agg(a=("date", "min"), z=("date", "max"), q=("qv", "median"), n=("date", "size")); A = lists()[1]; old = {x + "USDT" for x in "BTC ETH XRP BNB LTC ADA SOL DOGE LINK".split()}; S = g[~g.index.isin(set(A) | old) & (g.a < "2024-01-01") & (g.n > 300)].sort_values("q", ascending=False).index[:60]; print(list(S)); run(kl("15m", cols="hlcq"), [(s, m) for s in S for m in months(g, s)], "f15_perp")
 if __name__ == "__main__":
     for a in sys.argv[1:]: globals()[a]()
