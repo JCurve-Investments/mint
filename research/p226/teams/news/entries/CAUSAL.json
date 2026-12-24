@@ -1,0 +1,220 @@
+{
+ "code": "CAUSAL",
+ "team": "news",
+ "aim": "To find out if this is true: Splitting FOMC surprises into policy and information parts predicts gold's next five sessions.",
+ "why_unresolved": "Eight Fed meetings a year, and one lucky holding time.",
+ "method_was_ok": "partly: sound idea, small sample, holding time chosen",
+ "missing": "More meetings than exist.",
+ "fixable": "partly",
+ "fix": "All scheduled meetings with a clean measured surprise: tested 2008 to June 2025, refitted on the past.",
+ "alternative": "Several markets per meeting (S6-H1 shows no drift there either).",
+ "methods": [
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Fed surprises split into policy and information parts (public academic file), same simple model, gold futures, five sessions, one session late, .05% a side.",
+ "corrected_result": "-0.13 points a year at equal risk (error 1.08; 90% range -1.9 to +1.6). 139 meetings, right 50% against 53% for always up; -0.16% a trade (error .20). The split forecast was worse than market features alone.",
+ "best_use": "direction",
+ "goal": "find the clue",
+ "shares_test_with": null,
+ "blocker": null,
+ "unblocks": null,
+ "previous_estimate": "Hit rate 63.9% then 50% in 2008-14 (-0.57% net); flips at 3, 6 and 7 sessions",
+ "previous_uncertainty": "Error not reported; p 0.125 and 0.213, later 0.83",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": 0.39199,
+  "raw_se": 1.09707,
+  "eq_pp": -0.12615,
+  "se": 1.08092,
+  "lo": -1.91245,
+  "hi": 1.6152,
+  "p": 0.5535,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -18.19032,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.88781,
+  "by_year": {
+   "2015": -0.84,
+   "2016": -4.65,
+   "2017": 2.39,
+   "2018": -2.03,
+   "2019": 2.09,
+   "2020": -1.93,
+   "2021": 3.86,
+   "2022": 3.44,
+   "2023": -5.48,
+   "2024": -0.84,
+   "2025": 2.75
+  },
+  "without_best_year_pp": -0.57376,
+  "by_market": {
+   "bull": -2.56,
+   "bear": 1.48,
+   "sideways": 1.64,
+   "calm": -1.73,
+   "stormy": 1.47
+  },
+  "kept_best_months": 96.87677,
+  "turnover_per_year": null,
+  "capital_share": 0.72499,
+  "chance_of_seeing": {
+   "+0.1": 0.06,
+   "+0.5": 0.119,
+   "+1": 0.236,
+   "+2": 0.581,
+   "+3": 0.871,
+   "+5": 0.999
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.56563,
+  "late_pp": -0.34496,
+  "alone_sharpe": -0.07162,
+  "alone_pct_a_year": -0.29598,
+  "poker": {
+   "trades": 139,
+   "won": 0.48201,
+   "avg_win_pct": 1.68619,
+   "avg_loss_pct": -1.878,
+   "ev_pct": -0.16001,
+   "ev_se_pct": 0.19794
+  },
+  "meetings": 139,
+  "hit": 0.5036,
+  "always_up_hit": 0.53237,
+  "brier": {
+   "market": 0.25267,
+   "raw": 0.26015,
+   "split": 0.25877,
+   "base": 0.24975
+  },
+  "split_minus_market": [
+   -0.0061,
+   0.00508
+  ],
+  "net_per_trade_pct": [
+   -0.16001,
+   0.19794
+  ],
+  "other_holds_net_pct": {
+   "3": -0.20398,
+   "4": -0.17662,
+   "6": -0.16313,
+   "7": -0.20135,
+   "10": 0.18359
+  }
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "gold",
+  "horizon_days": 5,
+  "clue_halflife": 3,
+  "active_share": 0.15,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.05,
+    "se": 0.08,
+    "worlds_better": 0.15,
+    "found": 0.0,
+    "kept_best_months": 97.0
+   },
+   "weak": {
+    "gain": -0.05,
+    "se": 0.08,
+    "worlds_better": 0.51,
+    "found": 0.05,
+    "kept_best_months": 98.0
+   },
+   "moderate": {
+    "gain": 1.24,
+    "se": 0.08,
+    "worlds_better": 0.89,
+    "found": 0.34,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 3.16,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.9,
+    "kept_best_months": 102.0
+   },
+   "as_measured": {
+    "gain": -1.15,
+    "se": 0.08,
+    "worlds_better": 0.13,
+    "found": 0.0,
+    "kept_best_months": 97.0
+   },
+   "misleading": {
+    "gain": -2.0,
+    "se": 0.08,
+    "worlds_better": 0.01,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.0,
+    "se": 0.08,
+    "worlds_better": 0.47,
+    "found": 0.04,
+    "kept_best_months": 98.0
+   },
+   "strong_late": {
+    "gain": 1.68,
+    "se": 0.08,
+    "worlds_better": 0.95,
+    "found": 0.48,
+    "kept_best_months": 100.0
+   },
+   "strong_double_cost": {
+    "gain": 2.33,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.72,
+    "kept_best_months": 101.0
+   },
+   "strong_in_crashes": {
+    "gain": 3.21,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.93,
+    "kept_best_months": 102.0
+   }
+  }
+ },
+ "forecast": {
+  "link": -0.0109,
+  "se": 0.06215,
+  "p": 0.56961,
+  "n": 139,
+  "lo": -0.11314,
+  "hi": 0.09134,
+  "periods": [
+   {
+    "name": "2008 to 2016",
+    "value": -0.01246,
+    "se": 0.09056,
+    "n": 72
+   },
+   {
+    "name": "2017 to June 2025",
+    "value": -0.00303,
+    "se": 0.0892,
+    "n": 67
+   }
+  ]
+ },
+ "uses_checked": {},
+ "evidence_needed": "To see a true gain of 1 point a year four times out of five: about 71 years like these (error now 1.08 on 9.8 years); for 3 points: 8. In forecast terms, a link of .05 needs about 1,332 cases (now 139).",
+ "evidence_level": "estimated"
+}

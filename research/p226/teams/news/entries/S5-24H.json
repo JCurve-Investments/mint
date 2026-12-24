@@ -1,0 +1,209 @@
+{
+ "code": "S5-24H",
+ "team": "news",
+ "aim": "To find out if this is true: The release surprise still predicts the next 24 hours.",
+ "why_unresolved": "60 events and a day's noise of several percent.",
+ "method_was_ok": "yes, but far too few events",
+ "missing": "More events: solved with bond yields.",
+ "fixable": "yes",
+ "fix": "Surprise read from the 2-year US yield on every inflation, jobs and Fed day: 275 Bitcoin and 644 gold trades instead of 60.",
+ "alternative": "Many markets at once (S6-H1).",
+ "methods": [
+  "L",
+  "Poker"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Stand-in for the prediction-market surprise: that day's change of the 2-year US yield against its usual size. Higher yield = sell, held the whole next day, Bitcoin from 2015 and gold from 2004 (gold bought at the next open).",
+ "corrected_result": "-3.93 points a year at equal risk (error .82; 90% range -5.2 to -2.6). Gold -0.14% a trade (error .03), Bitcoin -0.37% (error .21). The surprise fits gold strongly on the same day (link +0.41) and nothing is left the next day (link -0.026 (error .029)).",
+ "best_use": "direction",
+ "goal": "find the clue",
+ "shares_test_with": null,
+ "blocker": null,
+ "unblocks": null,
+ "previous_estimate": "Bitcoin +25 bp, gold -68 bp",
+ "previous_uncertainty": "11% chance of seeing a useful 20",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -3.27198,
+  "raw_se": 0.74504,
+  "eq_pp": -3.93399,
+  "se": 0.81808,
+  "lo": -5.22558,
+  "hi": -2.55336,
+  "p": 1.0,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -18.78327,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.62138,
+  "by_year": {
+   "2015": -1.76,
+   "2016": -4.76,
+   "2017": -8.98,
+   "2018": -2.58,
+   "2019": -2.47,
+   "2020": -4.31,
+   "2021": -1.3,
+   "2022": -3.82,
+   "2023": -0.59,
+   "2024": -4.69,
+   "2025": -3.24
+  },
+  "without_best_year_pp": -4.24039,
+  "by_market": {
+   "bull": -4.38,
+   "bear": -3.05,
+   "sideways": -4.15,
+   "calm": -3.43,
+   "stormy": -4.45
+  },
+  "kept_best_months": 95.34108,
+  "turnover_per_year": null,
+  "capital_share": 1.44725,
+  "chance_of_seeing": {
+   "+0.1": 0.064,
+   "+0.5": 0.151,
+   "+1": 0.336,
+   "+2": 0.788,
+   "+3": 0.978,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -5.92003,
+  "late_pp": -3.33941,
+  "alone_sharpe": -1.03268,
+  "alone_pct_a_year": -2.21331,
+  "poker": {
+   "trades": 919,
+   "won": 0.42329,
+   "avg_win_pct": 0.93998,
+   "avg_loss_pct": -1.05026,
+   "ev_pct": -0.20782,
+   "ev_se_pct": 0.06593
+  },
+  "per_trade_bp": {
+   "btc": [
+    -36.67288,
+    20.81634,
+    275
+   ],
+   "gold": [
+    -13.99625,
+    3.09193,
+    644
+   ]
+  }
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 0.5,
+  "active_share": 0.12,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.68,
+    "se": 0.08,
+    "worlds_better": 0.28,
+    "found": 0.01,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": 0.39,
+    "se": 0.07,
+    "worlds_better": 0.69,
+    "found": 0.09,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 1.81,
+    "se": 0.08,
+    "worlds_better": 0.95,
+    "found": 0.6,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 4.49,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 103.0
+   },
+   "as_measured": {
+    "gain": -1.53,
+    "se": 0.08,
+    "worlds_better": 0.06,
+    "found": 0.0,
+    "kept_best_months": 97.0
+   },
+   "misleading": {
+    "gain": -2.05,
+    "se": 0.08,
+    "worlds_better": 0.01,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.44,
+    "se": 0.08,
+    "worlds_better": 0.67,
+    "found": 0.11,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 0.29,
+    "se": 0.08,
+    "worlds_better": 0.58,
+    "found": 0.1,
+    "kept_best_months": 99.0
+   },
+   "strong_double_cost": {
+    "gain": 3.93,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 103.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.37,
+    "se": 0.1,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "forecast": {
+  "link": -0.02566,
+  "se": 0.02935,
+  "p": 0.80895,
+  "n": 919,
+  "lo": -0.07394,
+  "hi": 0.02263,
+  "periods": [
+   {
+    "name": "Bitcoin from 2015",
+    "value": 0.01758,
+    "se": 0.04529,
+    "n": 275
+   },
+   {
+    "name": "gold from 2004",
+    "value": -0.04971,
+    "se": 0.03701,
+    "n": 644
+   }
+  ]
+ },
+ "uses_checked": {},
+ "evidence_needed": "To see a true gain of 1 point a year four times out of five: about 41 years like these (error now .82 on 9.8 years); for 3 points: 5. In forecast terms, a link of .05 needs about 1,964 cases (now 919).",
+ "evidence_level": "estimated"
+}

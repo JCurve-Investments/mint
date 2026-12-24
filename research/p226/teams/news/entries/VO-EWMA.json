@@ -1,0 +1,205 @@
+{
+ "code": "VO-EWMA",
+ "team": "news",
+ "aim": "To find out if this is true: The option gate works better with MINT's forecast than a simple average; news helps too.",
+ "why_unresolved": "Seven months of data.",
+ "method_was_ok": "yes, but short",
+ "missing": "Real bid and ask prices of one-day options.",
+ "fixable": "yes",
+ "fix": "Six years of one-day option volatility instead of seven months.",
+ "alternative": "Selling side with a crash limit (volatility team).",
+ "methods": [
+  "L",
+  "Poker"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Buy a one-day Bitcoin straddle (profits from a move either way) when the forecast from 1, 5 and 22 days plus headline counts is above the option's own; rival gate uses a slow average. Stand-in: price worked out from the quoted volatility, with a fixed .16% cost, no real quotes.",
+ "corrected_result": "-7.54 points a year at equal risk (error 1.05; 90% range -9.2 to -5.7). Days bought by the news gate lost .37% of the coin's price each (error .06), without news .34%, with the slow gate .41%, every day .42%. News gate minus slow gate -0.023% a day (error .028). Buying one-day options loses under every gate.",
+ "best_use": "non-directional income",
+ "goal": "win more than lose",
+ "shares_test_with": null,
+ "blocker": null,
+ "unblocks": null,
+ "previous_estimate": "P2 -0.009 (p 0.62); news against MINT +0.026 (p 0.11)",
+ "previous_uncertainty": "79% chance of seeing a useful 0.013",
+ "real": {
+  "window": [
+   "2019-08-31",
+   "2025-06-29"
+  ],
+  "days": 2130,
+  "raw_pp": -6.84569,
+  "raw_se": 1.07107,
+  "eq_pp": -7.54193,
+  "se": 1.05081,
+  "lo": -9.21345,
+  "hi": -5.71063,
+  "p": 1.0,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -18.60556,
+  "sharpe_mint": 1.64223,
+  "sharpe_new": 1.07977,
+  "by_year": {
+   "2019": -2.41,
+   "2020": -12.02,
+   "2021": -6.19,
+   "2022": -7.22,
+   "2023": -7.26,
+   "2024": -6.83,
+   "2025": -2.09
+  },
+  "without_best_year_pp": -7.84221,
+  "by_market": {
+   "bull": -9.4,
+   "bear": -6.51,
+   "sideways": -6.19,
+   "calm": -8.31,
+   "stormy": -6.85
+  },
+  "kept_best_months": 90.17903,
+  "turnover_per_year": null,
+  "capital_share": 0.08789,
+  "chance_of_seeing": {
+   "+0.1": 0.061,
+   "+0.5": 0.121,
+   "+1": 0.244,
+   "+2": 0.602,
+   "+3": 0.887,
+   "+5": 0.999
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": 1.0896,
+  "x2cost_pp": -10.49634,
+  "late_pp": -8.29272,
+  "over_twin": {
+   "gain": 1.0896,
+   "se": 1.33644,
+   "p": 0.20175,
+   "lo": -1.164,
+   "hi": 3.20154
+  },
+  "alone_sharpe": -2.52087,
+  "alone_pct_a_year": -82.56053,
+  "poker": {
+   "trades": 1326,
+   "won": 0.31373,
+   "avg_win_pct": 2.056,
+   "avg_loss_pct": -1.48449,
+   "ev_pct": -0.37375,
+   "ev_se_pct": 0.06017
+  },
+  "news_gate_minus_slow_gate_pct_a_day": [
+   -0.02323,
+   0.02753
+  ]
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 2,
+  "active_share": 0.64,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.66,
+    "se": 0.07,
+    "worlds_better": 0.26,
+    "found": 0.0,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": 0.23,
+    "se": 0.07,
+    "worlds_better": 0.61,
+    "found": 0.07,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 2.09,
+    "se": 0.08,
+    "worlds_better": 0.99,
+    "found": 0.65,
+    "kept_best_months": 101.0
+   },
+   "strong": {
+    "gain": 5.1,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 104.0
+   },
+   "as_measured": {
+    "gain": -2.02,
+    "se": 0.09,
+    "worlds_better": 0.03,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "misleading": {
+    "gain": -2.37,
+    "se": 0.08,
+    "worlds_better": 0.01,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.49,
+    "se": 0.08,
+    "worlds_better": 0.69,
+    "found": 0.09,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 3.08,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.91,
+    "kept_best_months": 102.0
+   },
+   "strong_double_cost": {
+    "gain": 4.42,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.99,
+    "se": 0.1,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 104.0
+   }
+  }
+ },
+ "forecast": {
+  "link": -0.03359,
+  "se": 0.0292,
+  "p": 0.87497,
+  "n": 2065,
+  "lo": -0.08163,
+  "hi": 0.01445,
+  "periods": [
+   {
+    "name": "before 2022-09-01",
+    "value": -0.0045,
+    "se": 0.03884,
+    "n": 1032
+   },
+   {
+    "name": "from 2022-09-01",
+    "value": -0.06199,
+    "se": 0.04191,
+    "n": 1033
+   }
+  ]
+ },
+ "uses_checked": {},
+ "evidence_needed": "To see a true gain of 1 point a year four times out of five: about 40 years like these (error now 1.05 on 5.8 years); for 3 points: 4. In forecast terms, a link of .05 needs about 4,368 cases (now 2,065).",
+ "evidence_level": "estimated"
+}

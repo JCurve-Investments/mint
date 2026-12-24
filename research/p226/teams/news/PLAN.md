@@ -48,3 +48,12 @@ Seen before writing: the old reports, headline counts, column names, the matrix.
 | NEWS-BURST | INTEL-1 rule, both signs, Bitcoin's move hedged, all its 48 coins, to the end of the archive. add_stream | stream, 5 markets |
 | VIEWS-BTC | Wikipedia views 7 against the 28 days before, two days late, about 20 coins' own articles, 5-day smoothing, equal risk. add_stream | stream, 5 markets |
 Neighbours and other uses of a clue (all five formats) are shown as secondary, chosen after looking. Forecast = rank link of the clue with what follows, by day, split into old years and 2024 on (or into halves).
+## Amendments (written while running, with reasons)
+1. `add_stream` fills the days after a clue's last day with zeros up to June 2025. All streams and the direction format are cut at the clue's last day instead (`common_out.stream`), else the window and the gain are wrong.
+2. The first run of the live-rule scripts linked calls with the trade's own exit result, which stops and targets distort. The forecast link now uses the next 24 hours' return. Gains were not affected.
+3. The headline archive ends on 1 February 2025; missing pages of 2024 were fetched during the work and every headline test was run again on the full set. The first runs on partial data were looked at; no rule was changed because of them, only the forecast link of point 2.
+4. S5-24H gold is bought at the next open and sold at that close (the planned "next day" for a fund that trades by session).
+5. Coin prices come from the income team's daily file of all Binance dollar coins (dead ones kept), because the shared file was not there. Coins that pay a fixed price and leveraged coins are left out.
+6. VO-EWMA got fixed costs of .16% of the coin's price a day, as no quotes exist for free.
+7. READER-R1 has no money test: the move it is checked against is already over.
+8. Rises only and large coins only in NEWS-BURST were chosen after looking and are marked secondary.

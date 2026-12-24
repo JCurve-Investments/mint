@@ -1,0 +1,213 @@
+{
+ "code": "DIR-H7",
+ "team": "news",
+ "aim": "To find out if this is true: War-risk news calls gold's next day.",
+ "why_unresolved": "Range still reached a useful gain.",
+ "method_was_ok": "partly: the index is published about two weeks late, which the old test must respect",
+ "missing": "Faster war-risk data; but even next-day data shows nothing.",
+ "fixable": "yes",
+ "fix": "Money test, true publication delay, gold futures back to 2000.",
+ "alternative": "War risk for the size of gold's moves, not the side.",
+ "methods": [
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "War-risk news index, last 7 days against last 182, available 14 days late as published; high = gold up the next session. Gold fund for money, gold futures 2000 to June 2025 for the forecast.",
+ "corrected_result": "-1.32 points a year at equal risk (error .98; 90% range -3 to +0.3). Link -0.005 (error .012) on 6,226 sessions. Had the index been known the next day: link -0.023 (error .012), -1.33 points a year (error 1.09). Lateness is not the reason it fails.",
+ "best_use": "direction",
+ "goal": "find the clue",
+ "shares_test_with": null,
+ "blocker": null,
+ "unblocks": null,
+ "previous_estimate": "+0.2 points on 2,712 calls",
+ "previous_uncertainty": "84% chance of seeing a useful 1",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-29"
+  ],
+  "days": 3572,
+  "raw_pp": -0.67737,
+  "raw_se": 0.98049,
+  "eq_pp": -1.32108,
+  "se": 0.98288,
+  "lo": -2.97744,
+  "hi": 0.26386,
+  "p": 0.9135,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -20.09721,
+  "sharpe_mint": 1.8969,
+  "sharpe_new": 1.80448,
+  "by_year": {
+   "2015": -1.12,
+   "2016": -2.03,
+   "2017": -3.3,
+   "2018": -2.78,
+   "2019": 0.41,
+   "2020": -4.04,
+   "2021": -2.71,
+   "2022": 3.01,
+   "2023": 1.71,
+   "2024": -2.67,
+   "2025": 0.59
+  },
+  "without_best_year_pp": -1.84466,
+  "by_market": {
+   "bull": -2.76,
+   "bear": -0.31,
+   "sideways": -0.34,
+   "calm": -2.71,
+   "stormy": 0.06
+  },
+  "kept_best_months": 97.13125,
+  "turnover_per_year": 9.46005,
+  "capital_share": 0.3285,
+  "chance_of_seeing": {
+   "+0.1": 0.061,
+   "+0.5": 0.128,
+   "+1": 0.265,
+   "+2": 0.652,
+   "+3": 0.92,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -1.81364,
+  "late_pp": -1.60571,
+  "alone_sharpe": -0.13165,
+  "alone_pct_a_year": -1.24486
+ },
+ "lab": {
+  "format": "direction",
+  "asset": "gold",
+  "horizon_days": 1,
+  "clue_halflife": 5,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.05,
+    "se": 0.08,
+    "worlds_better": 0.14,
+    "found": 0.01,
+    "kept_best_months": 97.0
+   },
+   "weak": {
+    "gain": 0.43,
+    "se": 0.08,
+    "worlds_better": 0.64,
+    "found": 0.11,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 2.35,
+    "se": 0.09,
+    "worlds_better": 0.99,
+    "found": 0.75,
+    "kept_best_months": 101.0
+   },
+   "strong": {
+    "gain": 5.99,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 105.0
+   },
+   "as_measured": {
+    "gain": -0.51,
+    "se": 0.08,
+    "worlds_better": 0.33,
+    "found": 0.01,
+    "kept_best_months": 98.0
+   },
+   "misleading": {
+    "gain": -2.73,
+    "se": 0.09,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.53,
+    "se": 0.08,
+    "worlds_better": 0.71,
+    "found": 0.11,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 5.08,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 104.0
+   },
+   "strong_double_cost": {
+    "gain": 5.01,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 104.0
+   },
+   "strong_in_crashes": {
+    "gain": 6.02,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 105.0
+   }
+  }
+ },
+ "forecast": {
+  "link": -0.00544,
+  "se": 0.01167,
+  "p": 0.67937,
+  "n": 6226,
+  "lo": -0.02464,
+  "hi": 0.01376,
+  "periods": [
+   {
+    "name": "gold futures 2000 to 2014",
+    "value": -0.02352,
+    "se": 0.0151,
+    "n": 3527
+   },
+   {
+    "name": "2014 to June 2025",
+    "value": 0.0185,
+    "se": 0.01825,
+    "n": 2699
+   }
+  ]
+ },
+ "uses_checked": {
+  "size": {
+   "eq_pp": -0.67006,
+   "se": 0.39436,
+   "over_twin": -0.68076,
+   "secondary": true
+  },
+  "filter": {
+   "eq_pp": -0.20474,
+   "se": 0.40741,
+   "over_twin": 0.06486,
+   "secondary": true
+  },
+  "derisk": {
+   "eq_pp": -0.01867,
+   "se": 0.21277,
+   "over_twin": 0.06884,
+   "secondary": true
+  },
+  "boost": {
+   "eq_pp": -0.19248,
+   "se": 0.08906,
+   "over_twin": -0.21185,
+   "secondary": true
+  }
+ },
+ "evidence_needed": "To see a true gain of 1 point a year four times out of five: about 59 years like these (error now .98 on 9.8 years); for 3 points: 7. In forecast terms, a link of .05 needs about 2,104 cases (now 6,226).",
+ "evidence_level": "estimated"
+}

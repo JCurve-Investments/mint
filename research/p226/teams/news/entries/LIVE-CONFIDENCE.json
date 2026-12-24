@@ -1,0 +1,231 @@
+{
+ "code": "LIVE-CONFIDENCE",
+ "team": "news",
+ "aim": "To find out if this is true: MINT's stated probability ranks its forecasts.",
+ "why_unresolved": "Slightly backwards on 319 forecasts; error too wide to say useless.",
+ "method_was_ok": "yes",
+ "missing": "Learning from outcomes: the number is a score from rules.",
+ "fixable": "yes",
+ "fix": "Five years of dated headlines instead of 5.5 weeks, with the rule itself unchanged.",
+ "alternative": "Fit the probability on past outcomes; with these inputs the fit is a flat 50%.",
+ "methods": [
+  "L",
+  "Poker"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Replay of MINT's own code on 229,109 dated headlines (Nov 2019 to Feb 2025), Bitcoin minute prices, costs .10% a side and funding, late by a random delay with MINT's measured spread. Stand-ins, plainly: the order-book vote and the AI vote could not be rebuilt and are left out; stops and targets are seen at minute closes. Does the stated probability separate right from wrong calls? Money: sizes 0, 1 or 2 by past thirds of the probability, against equal sizes.",
+ "corrected_result": "-7.47 points a year at equal risk (error 1.46; 90% range -9.8 to -5.1); against equal sizes +0.2 (error .89). Ranking score .491 (error .010; .5 = useless); stated 52.9%, happened 50.1%. Over all calls the stated probability carries no information about being right.",
+ "best_use": "confidence calibration",
+ "goal": "stay in cash",
+ "shares_test_with": null,
+ "blocker": null,
+ "unblocks": null,
+ "previous_estimate": "Ranking .444 (.391 to .495), slightly backwards; stated 55.4%, happened 54.9%.",
+ "previous_uncertainty": "47% chance of seeing a useful 0.05",
+ "real": {
+  "window": [
+   "2020-01-15",
+   "2025-02-07"
+  ],
+  "days": 1851,
+  "raw_pp": -6.72702,
+  "raw_se": 1.41292,
+  "eq_pp": -7.46516,
+  "se": 1.4555,
+  "lo": -9.8246,
+  "hi": -5.06033,
+  "p": 1.0,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -18.45437,
+  "sharpe_mint": 1.65117,
+  "sharpe_new": 1.11504,
+  "by_year": {
+   "2020": -8.69,
+   "2021": -4.4,
+   "2022": -6.97,
+   "2023": -7.42,
+   "2024": -8.53,
+   "2025": -1.84
+  },
+  "without_best_year_pp": -7.23888,
+  "by_market": {
+   "bull": -8.85,
+   "bear": -4.94,
+   "sideways": -8.04,
+   "calm": -8.29,
+   "stormy": -6.84
+  },
+  "kept_best_months": 88.37219,
+  "turnover_per_year": null,
+  "capital_share": 0.41332,
+  "chance_of_seeing": {
+   "+0.1": 0.057,
+   "+0.5": 0.097,
+   "+1": 0.169,
+   "+2": 0.393,
+   "+3": 0.661,
+   "+5": 0.963
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": 0.19943,
+  "x2cost_pp": -12.60132,
+  "late_pp": -7.88896,
+  "over_twin": {
+   "gain": 0.19943,
+   "se": 0.8891,
+   "p": 0.41075,
+   "lo": -1.26731,
+   "hi": 1.66401
+  },
+  "alone_sharpe": -2.15131,
+  "alone_pct_a_year": -22.89654,
+  "poker": {
+   "trades": 1954,
+   "won": 0.50256,
+   "avg_win_pct": 1.34151,
+   "avg_loss_pct": -1.80599,
+   "ev_pct": -0.22419,
+   "ev_se_pct": 0.04786
+  },
+  "trades": {
+   "per_trade_pct": {
+    "n": 1954,
+    "blocks": 336,
+    "mean": -0.22419,
+    "se": 0.0471
+   },
+   "gross_pct": {
+    "n": 1954,
+    "blocks": 336,
+    "mean": -0.02419,
+    "se": 0.0471
+   },
+   "long_share": 0.53634,
+   "long_net": -0.11828,
+   "short_net": -0.34669,
+   "reasons": {
+    "window": 0.40788,
+    "target": 0.38229,
+    "stop": 0.20983
+   },
+   "days_open": 0.16954
+  },
+  "random_side": {
+   "gain_mean": -6.58184,
+   "gain_sd": 1.13767,
+   "beaten_pct": 15.0,
+   "per_trade_mean": -0.19912
+  },
+  "costs_off_gain": -2.21069,
+  "perfect_direction_gain": 25.10856
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 0.5,
+  "active_share": 0.68,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.02,
+    "se": 0.07,
+    "worlds_better": 0.13,
+    "found": 0.0,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": -0.25,
+    "se": 0.07,
+    "worlds_better": 0.39,
+    "found": 0.02,
+    "kept_best_months": 98.0
+   },
+   "moderate": {
+    "gain": 1.59,
+    "se": 0.08,
+    "worlds_better": 0.94,
+    "found": 0.5,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 4.31,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 103.0
+   },
+   "as_measured": {
+    "gain": -3.2,
+    "se": 0.09,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 95.0
+   },
+   "misleading": {
+    "gain": -2.52,
+    "se": 0.08,
+    "worlds_better": 0.01,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.04,
+    "se": 0.08,
+    "worlds_better": 0.56,
+    "found": 0.05,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 0.14,
+    "se": 0.08,
+    "worlds_better": 0.5,
+    "found": 0.09,
+    "kept_best_months": 99.0
+   },
+   "strong_double_cost": {
+    "gain": 3.37,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.95,
+    "kept_best_months": 102.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.3,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.98,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "forecast": {
+  "link": -0.01578,
+  "se": 0.01958,
+  "p": 0.78982,
+  "n": 8511,
+  "lo": -0.04798,
+  "hi": 0.01643,
+  "periods": [
+   {
+    "name": "to 2023",
+    "value": -0.03104,
+    "se": 0.03097,
+    "n": 2896
+   },
+   {
+    "name": "2024 on",
+    "value": -0.00792,
+    "se": 0.02481,
+    "n": 5615
+   }
+  ]
+ },
+ "uses_checked": {},
+ "evidence_needed": "To see a true gain of 1 point a year four times out of five: about 67 years like these (error now 1.46 on 5.1 years); for 3 points: 7. In forecast terms, a link of .05 needs about 8,090 cases (now 8,511).",
+ "evidence_level": "estimated"
+}
