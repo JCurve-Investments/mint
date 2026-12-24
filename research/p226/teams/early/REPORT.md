@@ -34,7 +34,7 @@ CAUSES-COINS (+2.03, error 2.17) rests partly on a lean towards short coins. Its
 
 ## What the methods showed
 - **L** (enough information, or enough test?): the made-up clues above. It is the most useful method here, because it shows that waiting for more years will not save clues with links near .03.
-- **Shadow Clone:** five uses learned on practice worlds, then sat an exam in other worlds. For a middling slow clue, a separate long and short book was best in both (+.9, then +1.2), and boosting winners worst among the safe uses. Cutting size loses least when the clue is false.
+- **Shadow Clone:** five uses learned on practice worlds, then sat an exam in other worlds. For a middling slow clue, a separate long and short book was best in both (+.9, then +1.2; sizing reached +1.1 in the exam). Cutting or boosting only at extremes earns less, but costs only .2 when the clue knows nothing, against 1.1 for sizing.
 - **Return by Death:** before MINT's ten worst months, two or more of 13 clues warned 60% of the time, and 56% before other months. The warnings know nothing. Halving on two warnings gave +.1 (1.3) in the other months and was worse than its twin (-1.8, error .9).
 - **Laboratory:** at our measured strength it expects +.85 for the Fed night and +1.3 for month end, close to the real +.96 and +1.15.
 
