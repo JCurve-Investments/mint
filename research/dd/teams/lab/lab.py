@@ -120,7 +120,7 @@ def _acc(M, c, md, start=START, end=None, funding=None):
 # ---------------------------------------------------------------- score
 SEEDS = range(5000000, 5000060); _W, _B = {}, {}
 def get(cond, seed):
-    if (cond, seed) not in _W: M = world(cond, seed); _W[cond, seed] = M; _B[cond, seed] = acct(M, mint(M)).values
+    if (cond, seed) not in _W: M = world(cond, seed); _W[cond, seed] = M; M.base = mint(M); _B[cond, seed] = acct(M, M.base).values
     return _W[cond, seed], _B[cond, seed]
 def _rpf(x, c): return (np.log1p(x).mean() - np.log1p(c).mean()) * 365 / max(mdd(x), .01)
 def one(a, b, r, mo):
@@ -129,18 +129,19 @@ def one(a, b, r, mo):
 MO = np.unique(T6[:-1:4][WARM:].to_period("M").astype("int64"), return_inverse=True)[1]
 def paths(fn, cond, seeds=SEEDS):
     O = []
-    for s in seeds: M, b = get(cond, s); O.append(one(acct(M, fn(M)).values, b, rf(M).values, MO))
+    for s in seeds: M, b = get(cond, s); r = rf(M).values; a = acct(M, fn(M)).values; o = one(a, b, r, MO); k = o["vol"] / o["vol_mint"]; h = acct(M, dict(wb=k * M.base["wb"], wg=k * M.base["wg"])).values; k *= (a - r).std() / (h - r).std(); h = acct(M, dict(wb=k * M.base["wb"], wg=k * M.base["wg"])).values; O.append(o | dict(d2=o["rpf"] - _rpf(h, r), ev2=36500 * (a - h).mean() * o["vol_mint"] / o["vol"]))
     return pd.DataFrame(O)
 def summary(t):
     q = lambda k, p: float(np.quantile(t[k], p)); n = len(t) ** .5
-    return dict(ret_median=[q("ret", .5), q("ret_mint", .5), q("ret_resized", .5)], fall_median=[q("fall", .5), q("fall_mint", .5), q("fall_resized", .5)], fall_95=[q("fall", .95), q("fall_mint", .95), q("fall_resized", .95)], worst_path_fall=[float(t.fall.max()), float(t.fall_mint.max()), float(t.fall_resized.max())], worst_path_ret=[float(t.ret.min()), float(t.ret_mint.min()), float(t.ret_resized.min())], rpf=[float(t.rpf.mean()), float(t.rpf_mint.mean())], d_rpf=float(t.d_rpf.mean()), d_rpf_se=float(t.d_rpf.std() / n), better=float((t.d_rpf > 0).mean()), equal_vol_pts=float(t.evol.mean()), equal_vol_se=float(t.evol.std() / n), smaller_fall_than_resized=float((t.fall < t.fall_resized).mean()), kept_best_months=float(t.kept.median()), vol=[q("vol", .5), q("vol_mint", .5)], over_cash=[float(t.over_cash.mean()), float(t.over_cash.std() / n)], over_cash_mint=float(t.over_cash_mint.mean()))
+    return dict(ret_median=[q("ret", .5), q("ret_mint", .5), q("ret_resized", .5)], fall_median=[q("fall", .5), q("fall_mint", .5), q("fall_resized", .5)], fall_95=[q("fall", .95), q("fall_mint", .95), q("fall_resized", .95)], worst_path_fall=[float(t.fall.max()), float(t.fall_mint.max()), float(t.fall_resized.max())], worst_path_ret=[float(t.ret.min()), float(t.ret_mint.min()), float(t.ret_resized.min())], rpf=[float(t.rpf.mean()), float(t.rpf_mint.mean())], d_rpf=float(t.d_rpf.mean()), d_rpf_se=float(t.d_rpf.std() / n), better=float((t.d_rpf > 0).mean()), d2_rpf=float(t.d2.mean()), d2_rpf_se=float(t.d2.std() / n), better2=float((t.d2 > 0).mean()), ev2_pts=float(t.ev2.mean()), ev2_se=float(t.ev2.std() / n), equal_vol_pts=float(t.evol.mean()), equal_vol_se=float(t.evol.std() / n), smaller_fall_than_resized=float((t.fall < t.fall_resized).mean()), kept_best_months=float(t.kept.median()), vol=[q("vol", .5), q("vol_mint", .5)], over_cash=[float(t.over_cash.mean()), float(t.over_cash.std() / n)], over_cash_mint=float(t.over_cash_mint.mean()))
 def score(fn, conds=None, seeds=SEEDS):
-    """Every condition, same paths for every candidate. In lists the order is [candidate, MINT, MINT resized to the candidate's volatility]."""
+    """Every condition, same paths for every candidate. d2, ev2 (Amendment 2): the same against MINT with every HOLDING multiplied so that its volatility equals the candidate's (the hedge book stays). In lists the order is [candidate, MINT, MINT resized to the candidate's volatility]."""
     t0 = time.time(); O = {}; D = []
     for c in conds or WORLDS:
         t = paths(fn, c, seeds); O[c] = summary(t)
-        if c[:2] not in ("0 ", "11"): D.append((t.d_rpf.mean(), t.d_rpf.std() / len(t) ** .5, t.evol.mean(), t.evol.std() / len(t) ** .5)); O[c]["_d"] = t[["d_rpf", "evol"]].values
+        if c[:2] not in ("0 ", "11"): D.append((t.d_rpf.mean(), t.d_rpf.std() / len(t) ** .5, t.evol.mean(), t.evol.std() / len(t) ** .5)); O[c]["_d"] = t[["d_rpf", "evol", "d2", "ev2"]].values
     if D:   # the paths of the ten conditions share their luck, so the error is taken over seeds
         X = np.mean([O[c].pop("_d") for c in O if "_d" in O[c]], 0); m, s = X.mean(0), X.std(0, ddof=1) / len(X) ** .5; bad = [c for c in O if c[:2] not in ("0 ", "11") and O[c]["d_rpf"] < -3 * O[c]["d_rpf_se"] and O[c]["equal_vol_pts"] < 0]
         O["all ten"] = dict(d_rpf=m[0], d_rpf_se=s[0], equal_vol_pts=m[1], equal_vol_se=s[1], paths_better=float((X[:, 0] > 0).mean()), clearly_worse_in=bad, harmful=bool(m[0] < -2 * s[0] or bad))
+        bad2 = [c for c in O if c != "all ten" and c[:2] not in ("0 ", "11") and O[c]["d2_rpf"] < -.01 and O[c]["d2_rpf"] < -3 * O[c]["d2_rpf_se"] and O[c]["ev2_pts"] < 0]; O["all ten"] |= dict(d2_rpf=m[2], d2_rpf_se=s[2], ev2_pts=m[3], ev2_se=s[3], clearly_worse_in_2=bad2, harmful_2=bool(m[2] < min(-2 * s[2], -.01) or bad2))
     O["seconds"] = time.time() - t0; return O
