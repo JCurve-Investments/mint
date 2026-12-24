@@ -23,6 +23,7 @@ def daily(name):
     if name == "dev":
         t = pd.read_parquet(f"{RAW}/tech1/yahoo.parquet"); t = t[(t.date < END) & t.kind.isin(["share", "other", "gold_like"]) & (t.c > 0) & (t.adj > 0) & ~t.m.isin(["GC=F", "GLD"])]; g = t.drop_duplicates("m").set_index("m").kind; cost = pd.Series(np.where(g.index.str.contains("[=]"), .0004, .0005), g.index)
     elif name == "new": t = pd.read_parquet(f"{R1}/reserve.parquet"); g = t.drop_duplicates("m").set_index("m").g; cost = pd.Series(np.where(g.index.str.contains("[=]"), .0004, .0005), g.index)
+    elif name == "new4": t = pd.read_parquet(f"{R1}/reserve4.parquet"); g = t.drop_duplicates("m").set_index("m").g; cost = pd.Series(.0005, g.index)
     elif name == "coin":
         t = pd.read_parquet(f"{RAW}/income/coins.parquet").rename(columns=dict(s="m", qv="v")); t = t[(t.date < END) & (t.c > 0) & (t.m != "BTCUSDT")]; t["adj"] = t.c; g = pd.Series("coin", t.m.unique()); cost = pd.Series(.0015, g.index)
     piv = lambda c: t.pivot_table(index="date", columns="m", values=c, aggfunc="last").astype("float32")
