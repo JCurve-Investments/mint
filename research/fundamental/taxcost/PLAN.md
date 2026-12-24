@@ -26,3 +26,8 @@ Coins: every Binance USDT coin except Bitcoin and stablecoins, dead ones include
 - **C2**: how much that tax moves the comparison: (90 minus 30 after tax) minus (90 minus 30 before tax). Sign: positive.
 Shown beside them: 60, 120, 150 days; doubled costs; the same tax with yearly netting.
 Controls: 200 worlds of these coins with days shuffled (no trend); how often the test rejects when the true difference is set to 0, and when 2, 5 and 10 points are planted.
+
+## Amendments (after results were seen)
+- Added after looking: a lowest-cost combination; bands .25 and .35; the legal form tested on identical trades; the spot fund taxed as if it were a coin; the split of C2 into "refusing loss relief" and "a tax takes a share of any difference"; doubled costs after tax.
+- The no-trend control showed the 91-day block error to be too small on the coin panel (13.5% false finds at a 5% line in 200 worlds). C2's p is therefore given with the error widened by the measured factor (about 1.2). C1 and C2 themselves were not changed.
+- The "shuffled days" control keeps each coin's own dates, so part of the link between coins is lost in it.
