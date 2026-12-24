@@ -32,3 +32,6 @@ Holm over these and over all teams by the lead. Doubled costs always shown.
 Two-market and 24-market worlds, 10 years, 200 paths, from bench.py's maker: none planted (days shuffled, mean removed), drift only, trends weak and strong, reverting, planted clue. Every design against MINT's rule. False-positive and hit rate of the C1-C3 tests: whole panel with trend memory destroyed (block shuffles of days) must give p < .05 about 5% of the time; with planted trend memory the rate is reported.
 ## Decision
 A design enters the final proposal only if its confirmatory test passes AND it is positive on MINT and at doubled costs. Otherwise "no gain shown".
+## Amendments
+1. (Before any real outcome; seen: two trial worlds per control.) A flat .04% on a 1-year bond is 3% of its yearly risk per trade and would decide the bond class by cost alone. Bond costs now shrink with duration (.04% at 8 years' duration and above). Days above +200% in a coin are set to zero (a new coin under an old name), Brazil's shares start in 1995 (inflation before).
+2. (Same moment.) Own fault: Sharpe differences were printed in units 16 times too large (daily risk scaled to 1, not yearly). Fixed. Planted trend memory set to weak .15, middle .30, strong .45 of the smoothed past move.
