@@ -63,6 +63,8 @@ td.n{text-align:right}th.n{text-align:right}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--up);flex:none}.dot.warn{background:var(--down)}
 .health{margin-top:14px;font-size:13.5px;color:var(--soft)}
 .w small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.est{margin-top:16px;border:1px dashed var(--faint);border-radius:var(--r);padding:16px 22px;font-size:14px;color:var(--soft)}.est:empty{display:none}
+.est .row{display:flex;flex-wrap:wrap;gap:6px 28px;margin:8px 0;color:var(--ink)}.est .row span{white-space:nowrap}.est .row b{font-weight:600;margin-left:6px}.est p{margin:0;font-size:13px;color:var(--muted)}
 .cmp{display:flex;align-items:baseline;gap:12px;margin:14px 0 6px;font-size:13px;color:var(--muted)}.cmp>span{flex:none}.cmp .legend{margin:0}
 .fold{margin-top:16px;padding:0 22px}.fold summary{cursor:pointer;font-weight:600;padding:18px 0}.fold[open]{padding-bottom:16px}.fold .past{margin-top:4px}
 .scroll{overflow-x:auto;margin-bottom:18px}.fold .ev{padding-left:0;padding-right:0}
@@ -82,6 +84,7 @@ ul.plain{margin:10px 0;padding-left:20px;color:var(--soft);font-size:14px;line-h
   <p class="lead">$10,000 of paper money, traded on new days since 23 December 2026.</p>
   <div class="health" id="health" role="status"></div>
   <div class="grid" id="cards" style="margin-top:26px"></div>
+  <div class="est" id="est"></div>
   <div class="card panel" style="--i:4">
     <div style="position:relative" id="chartBox"></div>
     <div class="cmp"><span>Compare with</span><div class="legend" id="legend"></div></div>
@@ -100,7 +103,7 @@ ul.plain{margin:10px 0;padding-left:20px;color:var(--soft);font-size:14px;line-h
       <div><div class="k">Worst daily drawdown</div><div class="v">10.6%</div><div class="s">Largest fall from a peak</div></div>
       <div><div class="k">Period</div><div class="v">2020–25</div><div class="s">1 January 2020 to 26 June 2025</div></div>
     </div>
-    <ul class="plain"><li>The rules were designed using much of this same history, so expect less from new days.</li><li>From October 2015 the same rules had a deeper worst fall, about 16%.</li><li>The simulation assumed funding of about 3% a year. The live test uses the actual rate.</li></ul>
+    <ul class="plain"><li>The rules were designed using much of this same history, so expect less from new days.</li><li>These figures leave out some costs. With them added, an audit estimates 24.8% to 25.7% a year and a worst fall of about 11%.</li><li>From October 2015 the same rules had a deeper worst fall, about 16%.</li><li>The simulation assumed funding of about 3% a year. The live test uses the actual rate.</li></ul>
   </div></details>
   <details class="card fold"><summary>How it works</summary><ul class="plain">
     <li><b>Half Bitcoin, half gold.</b> The Bitcoin half is split into four equal parts, which decide at 00:00, 06:00, 12:00 and 18:00 UTC. Gold decides once a day.</li>
@@ -121,6 +124,7 @@ const SRC = "https://raw.githubusercontent.com/JCurve-Investments/mint/refs/head
 const SHARPE_DAYS = 30;
 const SER = [
   {id: "best", name: "Best MINT", hex: "#3F6FB5"},
+  {id: "est", name: "Best MINT, all costs (estimate)", hex: "#3F6FB5", dash: "2 4"},
   {id: "old", name: "Simpler MINT rules", hex: "#C8782E"},
   {id: "half", name: "Hold half Bitcoin, half gold", hex: "#3E9A7A"},
   {id: "btc", name: "Hold Bitcoin", hex: "#8E6BB0"},
@@ -154,17 +158,22 @@ function render() {
     (broken ? "Problem: " + esc(M.bad ? "some records used changed rules" : ST.status) + ". " : "Rules unchanged. ") + `Last decision ${when(M.newest)}${late ? ", which is later than expected" : ""}. Next one is due every six hours.`;
   const card = (k, v, cls, s, i) => `<div class="card" style="--i:${i}"><div class="k">${k}</div><div class="v${cls}">${v}</div><div class="s">${s}</div></div>`;
   const tone = v => v >= .005 ? ' up" style="color:var(--up)' : v <= -.005 ? ' dn" style="color:var(--down)' : "";
-  $("cards").innerHTML = card("Made so far", n ? signed(x.profit) : "$0.00", n ? tone(x.profit) : "", "After all costs, before taxes", 0) +
+  $("cards").innerHTML = card("Made so far", n ? signed(x.profit) : "$0.00", n ? tone(x.profit) : "", "Recorded, after trading costs", 0) +
     card("Overall return", n ? pct(x.pct) : "0.00%", n ? tone(x.pct) : "", n ? `${n} finished day${n > 1 ? "s" : ""}` : "The first day is added after 06:00 UTC on 24 December", 1) +
     card("Max drawdown", num(x.dd) + "%", "", "Largest fall from a peak so far", 2) +
     card("Account value", usd(x.value), "", "Started at $10,000", 3);
-  const R = M.results, note = {best: "This account", old: "Same trend signals, one Bitcoin decision a day, no funding income", half: "Bought at the start and never sold", btc: "Bought at the start and never sold", bills: "13-week rate less 0.25%", BM: "The Bitcoin momentum forward test, counted from the same start", BC: "The Bitcoin carry forward test, counted from the same start"};
+  const z = M.results.est;
+  $("est").innerHTML = n ? `<b>Estimated after all identified costs</b><div class="row"><span>Made <b>${signed(z.profit)}</b></span><span>Return <b>${pct(z.pct)}</b></span><span>Max drawdown <b>${num(z.dd)}%</b></span><span>Value <b>${usd(z.value)}</b></span></div>
+    <p>The recorded results above leave out some small costs, about 0.5 to 0.6 points a year in past data: the gold fund's fee, daily rebalancing, and opening and closing the funding hedge. The hedge cost, about $13.50, is charged in full on day one. Taxes are in neither.</p>` : "";
+  const R = M.results, note = {best: "Recorded result", est: "Estimate, not the test's own record", old: "Same trend signals, one Bitcoin decision a day, no funding income", half: "Bought at the start and never sold", btc: "Bought at the start and never sold", bills: "13-week rate less 0.25%", BM: "The Bitcoin momentum forward test, counted from the same start", BC: "The Bitcoin carry forward test, counted from the same start"};
   $("bench").innerHTML = `<tr><th>Account, $10,000 each</th><th class="n">Value</th><th class="n">Return</th><th class="n">Worst drawdown</th><th class="n">Sharpe</th></tr>` + SER.filter(s => R[s.id]).map(s => { const r = R[s.id], has = r.days > 0;
     return `<tr><td><span class="sw" style="background:${s.hex};display:inline-block;margin-right:8px"></span><b>${s.name}</b><div class="s" style="margin-top:2px">${note[s.id]}</div></td><td class="n">${has ? usd(r.value) : "–"}</td><td class="n">${has ? pct(r.pct) : "–"}</td><td class="n">${has ? num(r.dd) + "%" : "–"}</td><td class="n">${s.id === "bills" ? "–" : sharpe(r) ?? "–"}</td></tr>`; }).join("");
   const v = x.value, h = M.hold, line = (a, w, t) => `<tr><td><b>${a}</b><div class="s" style="margin-top:2px">${t}</div></td><td class="n">${Math.round(100 * w)}%</td><td class="n">${usd(w * v)}</td></tr>`;
   $("hold").innerHTML = `<tr><th>Holding</th><th class="n">Share</th><th class="n">About</th></tr>` + line("Bitcoin", h.btc, h.btc ? "Exposed to Bitcoin's price" : "No uptrend, so no exposure to Bitcoin's price") + line("Gold", h.gold, !M.last.gold ? "First decision on 24 December, 06:00 UTC" : h.gold ? "Exposed to gold's price" : "No uptrend, so no gold") + line("Not exposed to prices", 1 - h.btc - h.gold, "Earns funding through the hedged position, or Treasury bill interest");
   const P = M.parts, pr = (a, k, t) => `<tr><td><b>${a}</b><div class="s" style="margin-top:2px">${t}</div></td><td class="n">${n ? signed(P[k]) : "–"}</td></tr>`;
-  $("parts").innerHTML = `<tr><th>Source</th><th class="n">So far</th></tr>` + pr("Price moves", "price", "Gains and losses on Bitcoin and gold held") + pr("Trading fees and slippage", "costs", "Charged on every trade") + pr("Funding", "funding", "Actual Kraken Futures rate on the hedged position") + pr("Hedge upkeep", "upkeep", "1% a year on the Bitcoin half") + pr("Cash interest", "interest", "Treasury bill rate less 0.25% on idle gold money") + `<tr><td><b>Net profit</b></td><td class="n"><b>${n ? signed(x.profit) : "–"}</b></td></tr>`;
+  $("parts").innerHTML = `<tr><th>Source</th><th class="n">So far</th></tr>` + pr("Price moves", "price", "Gains and losses on Bitcoin and gold held") + pr("Trading fees and slippage", "costs", "Charged on every trade") + pr("Funding", "funding", "Actual Kraken Futures rate on the hedged position") + pr("Hedge upkeep", "upkeep", "1% a year on the Bitcoin half") + pr("Cash interest", "interest", "Treasury bill rate less 0.25% on idle gold money") + `<tr><td><b>Recorded net profit</b></td><td class="n"><b>${n ? signed(x.profit) : "–"}</b></td></tr>` +
+    `<tr><th>Left out of the record (estimate)</th><th></th></tr>` + [["Gold fund fee", "fee", "0.4% a year on gold held"], ["Daily rebalancing", "resets", "Fees and slippage to keep each holding at its target share"], ["Funding hedge set-up", "hedge", "0.27% of the Bitcoin half, once, for opening and closing it"]].map(q => `<tr><td><b>${q[0]}</b><div class="s" style="margin-top:2px">${q[2]}</div></td><td class="n">${n ? signed(M.missing[q[1]]) : "–"}</td></tr>`).join("") +
+    `<tr><td><b>Estimated net profit</b></td><td class="n"><b>${n ? signed(z.profit) : "–"}</b></td></tr>`;
   legend(); drawChart(); events();
   $("foot").innerHTML = `The Sharpe ratio appears after ${SHARPE_DAYS} finished days. Test FWD-V1. Rules fingerprint ${esc(C.rules_hash)}, sealed before the first decision. Status: ${esc(ST.status)}. Times are in your own time zone. Days run from midnight to midnight UTC. <a style="text-decoration:underline" href="https://github.com/JCurve-Investments/mint/tree/claude/project-thread-1hg7pr/research/ideal/forward/v14">Full rules and records</a>`;
 }
