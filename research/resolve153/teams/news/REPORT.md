@@ -17,7 +17,7 @@
 **Cheapest useful step:** store the AI's raw side, before the veto, for every live event. No price outcome is needed to start.
 
 ## Conclusions that changed
-Sixteen ideas move from "inconclusive" to "does not pay". Five of the nine that waited for the AI vote now have a plain loss (LIVE-A, B, D, FOLLOW-0, R2, with R3 as a sixth), NEWS-FADE71 fails by equivalence, and FOLLOW-R4 and GATES stay open. NEWS-AI and READER-R2 stay open for a better reason than before: a weak link probably exists, but it is smaller than the costs.
+Sixteen ideas move from "inconclusive" to "does not pay". Of the nine that waited for the AI vote, six now have a plain loss (LIVE-A, B, D, FOLLOW-0, R2, R3), NEWS-FADE71 fails by equivalence, and FOLLOW-R4 and GATES stay open. NEWS-AI and READER-R2 stay open for a better reason than before: a weak link probably exists, but it is smaller than the costs.
 
 ## Faults and limits
 - My reading stands in for MINT's stored AI votes. Memory can only flatter it, so it supports a "no" better than a "yes". Ordinary events were sampled (1,000 of 6,908).
