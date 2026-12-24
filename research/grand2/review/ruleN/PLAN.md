@@ -1,0 +1,6 @@
+# Review of rule N: plan, written before my own version ran (runaway code unread; its REPORT.md read for the claims)
+**Rebuild** from the raw weekly and daily tapes by FROZEN.md, own code. Seen blocks use the team's weeks only; the 12 weeks use both tapes. My readings where the text is open: orders chain while gaps are 1 second or less on one side; the last five orders may be older than a day; "first minute" is 60 seconds from the first trade beyond us; block trades out.
+**Main attack (chosen now):** the bid stands the full hour, up to 100 contracts, against all volume beyond it, at half and at full share. By size and in dollars. The claim falls if this takes the 12 weeks to zero or below; weakened if the dollars fall by a third or more.
+**Cancellation:** snap-back = a trade within 60 minutes at least 20 cents back from the fill print (15 minutes shown beside it). Cancel or reprice (we pay fair less 20) 25, 50, 75, 100% of them; break-even share.
+**Others:** fills whose contract has no outcome on file; early closing; end hour by local zone; month, category, series, best days; first minute, first order, and one print only; exposure needed; order changes; overlap with R3 (2 cents, one fill a side).
+The 12 weeks were already opened twice (R3 and N), so nothing here is a fresh test. Nothing closing on or after 1 July 2025 is read.
