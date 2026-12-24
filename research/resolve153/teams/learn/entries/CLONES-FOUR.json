@@ -1,0 +1,101 @@
+{
+ "code": "CLONES-FOUR",
+ "team": "learn",
+ "cause": "overfitting or unsuitable learner",
+ "fault": "both",
+ "diagnosis": "In training the four clones looked skilled (links .034 to .075). On new markets that fell to 0.025 for trend facts and to about zero for patterns, false breaks and all facts together: most of it was memory. The small rest sits in downward breaks only.",
+ "correction": "Ranked breakouts only against others in the same direction, so 'markets rise' cannot pass for skill.",
+ "methods": [
+  "Shadow Clones",
+  "First principles"
+ ],
+ "test": "Four ridge clones trained on 21,088 breakouts to 2004, frozen; 37,084 breakouts of new markets, 10 sessions; better half minus all of the same direction, after costs. 55-day breakouts stand in for the original turning points.",
+ "new_data": "355 large foreign shares and 33 gold and silver miners that no earlier study used, 2005 to June 2025",
+ "result": "Trend facts: better half -0.0083, all -0.0258 of a normal move; difference +0.0175 (error 0.0119), p 0.07. Others: patterns -0.0016, false breaks -0.0101, all +0.0026. Upward breaks link +0.002 (error 0.012); downward +0.056 (0.024). MINT with the old book +0.30 (error .88), -.67 at doubled costs.",
+ "missing_evidence": "A market where breakouts pay at all, and about twice the evidence on downward breaks.",
+ "next_step": "Possible later test: use the trend clone only to skip weak downward breaks.",
+ "class_proposed": 5,
+ "class_reason": "One clone of four shows a weak skill, not certain after correction, and the better breakouts still lose after costs.",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": 1.20456,
+  "raw_se": 0.9072,
+  "eq_pp": 0.29672,
+  "se": 0.88202,
+  "lo": -1.15542,
+  "hi": 1.72181,
+  "p": 0.37,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.32649,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.9174,
+  "by_year": {
+   "2015": -2.46,
+   "2016": -3.1,
+   "2017": 1.71,
+   "2018": 0.17,
+   "2019": 4.08,
+   "2020": 2.07,
+   "2021": 0.65,
+   "2022": -0.13,
+   "2023": 0.68,
+   "2024": 0.86,
+   "2025": -1.63
+  },
+  "without_best_year_pp": -0.12209,
+  "by_market": {
+   "bull": -0.99,
+   "bear": 2.21,
+   "sideways": 0.27,
+   "calm": -0.42,
+   "stormy": 1.02
+  },
+  "kept_best_months": 100.09222,
+  "turnover_per_year": 20.91125,
+  "capital_share": 0.28034,
+  "chance_of_seeing": {
+   "+0.1": 0.063,
+   "+0.5": 0.141,
+   "+1": 0.305,
+   "+2": 0.733,
+   "+3": 0.96,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.095,
+  "x2cost_pp": -0.66853,
+  "reused": "Project 226's saved account, unchanged"
+ },
+ "btc": "Not split: Project 226 saved one book over many markets.",
+ "gold": "Not split: Project 226 saved one book over many markets.",
+ "new_evidence": [
+  {
+   "what": "trend-fact clone inside one direction",
+   "link": 0.02474,
+   "se": 0.01178,
+   "p": 0.01785,
+   "n": 37084,
+   "new": true,
+   "net": false
+  }
+ ],
+ "comparison": {
+  "gain": 0.6796,
+  "se": 0.28203,
+  "lo": 0.21566,
+  "hi": 1.14354,
+  "p": 0.00798,
+  "meaning": "Reward for risk of the better half against all breakouts, as points of a 20% book. Both lose money."
+ },
+ "stand_in": "55-day closing breakouts for the original turning-point detector.",
+ "after_looking": [
+  "The skill in downward breaks alone was seen after looking."
+ ],
+ "primary_test": {
+  "p": 0.07124,
+  "holm_within_team": 1
+ }
+}

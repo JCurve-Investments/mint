@@ -1,0 +1,135 @@
+{
+ "code": "PLANNER-BTC",
+ "team": "learn",
+ "cause": "overfitting or unsuitable learner",
+ "fault": "the idea",
+ "diagnosis": "The planner estimates the reward of 12 market states from a few hundred days each. The differences between states are noise, and planning many steps ahead makes the noise grow.",
+ "correction": "The original planner, unchanged, on the 40 coins with the longest history.",
+ "methods": [
+  "Shadow Clones",
+  "Shikamaru"
+ ],
+ "test": "Planner's share of a volatility-sized position minus the 30-day on/off rule, equal risk.",
+ "new_data": "40 coins, new for this question",
+ "result": "-2.01 (error 0.85), upper end -0.62, points for a book at 20% of MINT's risk; before costs -2.19, so costs are not the reason. Reward for risk 0.42 against 1.13. Bitcoin itself: -4.68 (error 2.80). As an overlay on MINT -0.55 (error 0.75).",
+ "missing_evidence": "None for this planner and these states.",
+ "next_step": "Closed.",
+ "class_proposed": 4,
+ "class_reason": "Rule 4c: the comparison lies below zero on coins (upper end -0.62) and Bitcoin agrees (-0.81 with all extra uncertainty).",
+ "own": {
+  "window": [
+   "2016-03-02",
+   "2025-06-30"
+  ],
+  "days": 3408,
+  "raw_pp": -0.22447,
+  "raw_se": 0.74591,
+  "eq_pp": -0.54971,
+  "se": 0.74576,
+  "lo": -1.76679,
+  "hi": 0.6948,
+  "p": 0.77175,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -18.73635,
+  "sharpe_mint": 1.79201,
+  "sharpe_new": 1.75327,
+  "by_year": {
+   "2016": -2.11,
+   "2017": 4.34,
+   "2018": -2.5,
+   "2019": -1.06,
+   "2020": -0.92,
+   "2021": -0.76,
+   "2022": -2.3,
+   "2023": -1.84,
+   "2024": 1.08,
+   "2025": 0.94
+  },
+  "without_best_year_pp": -1.13189,
+  "by_market": {
+   "bull": -0.38,
+   "bear": -2.97,
+   "sideways": 1.58,
+   "calm": -1.37,
+   "stormy": 0.26
+  },
+  "kept_best_months": 100.80466,
+  "turnover_per_year": null,
+  "capital_share": 0.1168,
+  "chance_of_seeing": {
+   "+0.1": 0.065,
+   "+0.5": 0.165,
+   "+1": 0.381,
+   "+2": 0.85,
+   "+3": 0.991,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.7928,
+  "gross_pp": -0.30679,
+  "own": {
+   "sr": -0.20939,
+   "se": 0.29195,
+   "p": 0.76338,
+   "lo": -0.68964,
+   "hi": 0.27086,
+   "n": 3408,
+   "years": 9.33699
+  },
+  "link_with_mint": -0.0226,
+  "worth_if_perfectly_sized": 0.0
+ },
+ "btc": {
+  "gain": -0.54971,
+  "se": 0.74576,
+  "lo": -1.76679,
+  "hi": 0.6948,
+  "doubled_costs": -0.7928
+ },
+ "gold": "Not applicable: the idea is about the other market.",
+ "new_evidence": [
+  {
+   "what": "planner minus 30-day rule, coins",
+   "sr": -0.71873,
+   "se": 0.30287,
+   "p": 0.99118,
+   "n": 409,
+   "new": true,
+   "net": true
+  }
+ ],
+ "comparison": {
+  "gain": -2.01244,
+  "se": 0.84804,
+  "lo": -3.40748,
+  "hi": -0.61741,
+  "p": 0.99118,
+  "gross": -2.18913,
+  "doubled_costs": -1.836,
+  "before_and_after_2015": [
+   [
+    -2.012,
+    0.848
+   ]
+  ],
+  "pooled_with_spread": {
+   "gain": -2.28559,
+   "se": 0.89665,
+   "lo": -3.76058,
+   "hi": -0.8106,
+   "p": 0.9946
+  }
+ },
+ "original_use": {
+  "gain": -4.61749,
+  "se": 2.78018,
+  "lo": -9.14707,
+  "hi": 0.02078,
+  "doubled_costs": -4.53997
+ },
+ "translations": {},
+ "primary_test": {
+  "p": 0.99118,
+  "holm_within_team": 1
+ }
+}

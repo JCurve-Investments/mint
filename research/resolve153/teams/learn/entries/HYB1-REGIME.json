@@ -1,0 +1,166 @@
+{
+ "code": "HYB1-REGIME",
+ "team": "learn",
+ "cause": "overfitting or unsuitable learner",
+ "fault": "the idea",
+ "diagnosis": "Splitting one short history into calm and stormy halves gives each half fewer lessons. In made-up markets without state effects the split cost .1 to .6 points. Shadow Clones: on 20 linked made-up markets this kind of learner began to pay at a weekly link of 0.052 and was seen 4 times in 5 only at 0.109; on two markets it needs 0.060 to pay.",
+ "correction": "Compared with the same model without regimes, refitted on the same days, so only the split differs.",
+ "methods": [
+  "Shadow Clones",
+  "Pokemon"
+ ],
+ "test": "Own-market weights for calm and stormy weeks, pulled to the common ones, minus one set of weights; weekly books; 388 new markets.",
+ "new_data": "355 large foreign shares and 33 gold and silver miners that no earlier study used, 2005 to June 2025",
+ "result": "+0.07 (error 0.23), upper end +0.45, points for a book at 20% of MINT's risk. Shares +0.40 (error 0.24), miners -0.34 (error 0.20), second share set -0.03 (error 0.24). MINT with the gold book: -0.58 (error 0.86). The miners, the closest thing to gold, point against it.",
+ "missing_evidence": "A reason fixed in advance why one clue should work in one state only.",
+ "next_step": "Do not refit by regime.",
+ "class_proposed": 5,
+ "class_reason": "The first share set liked regimes, miners and coins did not; together the difference is zero with a small range.",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -0.25126,
+  "raw_se": 0.88023,
+  "eq_pp": -0.5824,
+  "se": 0.85839,
+  "lo": -1.95597,
+  "hi": 0.86962,
+  "p": 0.75975,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.99852,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.85588,
+  "by_year": {
+   "2015": 1.04,
+   "2016": -3.96,
+   "2017": -0.5,
+   "2018": -2.56,
+   "2019": -3.21,
+   "2020": 0.21,
+   "2021": -0.67,
+   "2022": 2.98,
+   "2023": 1.08,
+   "2024": -3.17,
+   "2025": 3.05
+  },
+  "without_best_year_pp": -0.90069,
+  "by_market": {
+   "bull": -2.08,
+   "bear": 1.9,
+   "sideways": -0.85,
+   "calm": -0.82,
+   "stormy": -0.35
+  },
+  "kept_best_months": 98.21656,
+  "turnover_per_year": null,
+  "capital_share": 0.25152,
+  "chance_of_seeing": {
+   "+0.1": 0.063,
+   "+0.5": 0.144,
+   "+1": 0.316,
+   "+2": 0.753,
+   "+3": 0.968,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.87486,
+  "gross_pp": -0.29031,
+  "own": {
+   "sr": -0.0482,
+   "se": 0.31759,
+   "p": 0.56031,
+   "lo": -0.57063,
+   "hi": 0.47424,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "link_with_mint": -0.03122,
+  "worth_if_perfectly_sized": 0.00041
+ },
+ "btc": "Not applicable: the idea is about the other market.",
+ "gold": {
+  "gain": -0.5824,
+  "se": 0.85839,
+  "lo": -1.95597,
+  "hi": 0.86962,
+  "doubled_costs": -0.87486
+ },
+ "new_evidence": [
+  {
+   "what": "regime learner's book, 388 markets",
+   "sr": 0.35672,
+   "se": 0.16749,
+   "p": 0.01659,
+   "n": 1613,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "regime learner",
+   "link": 0.00091,
+   "se": 0.00452,
+   "p": 0.42007,
+   "n": 358841,
+   "new": true,
+   "net": false
+  }
+ ],
+ "comparison": {
+  "gain": 0.07397,
+  "se": 0.23056,
+  "lo": -0.3053,
+  "hi": 0.45324,
+  "p": 0.37417,
+  "gross": 0.10781,
+  "doubled_costs": 0.04026,
+  "before_and_after_2015": [
+   [
+    0.028,
+    0.288
+   ],
+   [
+    0.231,
+    0.336
+   ]
+  ],
+  "pooled_with_spread": {
+   "gain": 0.25138,
+   "se": 0.35823,
+   "lo": -0.33792,
+   "hi": 0.84067,
+   "p": 0.24143
+  }
+ },
+ "after_looking": [
+  "Against the frozen model on the new markets: -0.02 (error 0.29)"
+ ],
+ "original_use": {
+  "gain": -0.86183,
+  "se": 0.56766,
+  "lo": -1.7524,
+  "hi": 0.11004,
+  "doubled_costs": -1.18755
+ },
+ "translations": {
+  "T2": {
+   "share_of_days_open": {
+    "gold": 0.0
+   },
+   "eq_pp": 0.0
+  },
+  "T3": {
+   "eq_pp": -0.21579,
+   "se": 0.23905,
+   "lo": -0.59445,
+   "hi": 0.19275,
+   "x2cost_pp": -0.27809
+  }
+ },
+ "primary_test": {
+  "p": 0.37417,
+  "holm_within_team": 1
+ }
+}

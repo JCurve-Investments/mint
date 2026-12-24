@@ -54,3 +54,10 @@ Seeds 8,100,001 up. 20 linked made-up markets (common factor, changing volatilit
 4. **REV1-SIZE, registered before running.** Seen: the frozen rule passes on reserve 1 (.054, error .017) and reserve 4 (.057, .019), but two thirds of it is WHEN trades start (US shares weak over 90 days), which all markets share, in the same years 2005 to 2025 in which the lead was found. New markets in seen years are not enough. Decisive test: weights fitted on the old pool's trades of 2005 to 2025 only, frozen, on trades of reserve 1 and 4 shares that began before October 2004, years in which this rule was never judged. Primary: best minus worst third above 0, one-sided. Second: inside months only.
 5. **Trend-day scores and the success chance as separate books on the reserve** (T1) are added, because T1 is their use on Bitcoin and gold.
 6. **Rule 4c** is read on the primary comparison as planned; the comparison on Bitcoin and gold must not contradict it by 2 errors, and the pooled number with the extra .15 spread is shown beside it.
+
+## Amendment 7 (written after the outcomes; a record, not a registration)
+- The comparisons were repeated on reserve set 4 as a check. This removed a class 4 that Q7-EXPERTS would otherwise have had.
+- The pooled result with between-market spread is shown beside rule 4(c).
+- Project 226's saved accounts for C5-DIPS and ENGINE were rescaled to 20% of MINT's risk, matching its own corrected numbers.
+- Futures prices and CFTC positions were fetched again because the old copies were missing.
+- The separate-book and ranking checks that were not registered are labelled as looked-at in the entries.

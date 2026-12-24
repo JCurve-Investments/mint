@@ -1,0 +1,101 @@
+{
+ "code": "DIR-H6",
+ "team": "learn",
+ "cause": "market conditions",
+ "fault": "both",
+ "diagnosis": "The score is mostly trend. Trend on coins wins rarely and big, so the average day looks wrong (link -0.019, error 0.013) while the book earns. Volume, funding and shares minus fear add nothing (links between -.002 and .000). MINT already owns the trend part.",
+ "correction": "The original formula and its sit-out rule, unchanged, on 327 coins. Open interest and option premium are missing there.",
+ "methods": [
+  "Observation Haki",
+  "Pokemon"
+ ],
+ "test": "Daily long and short book of the combined score on coins, after .15% a side.",
+ "new_data": "327 coins, new for this question, 2018 to June 2025",
+ "result": "Reward for risk +0.61 (error 0.37, p 0.047), +0.33 at doubled costs. The link needed to pay is about 0.012; Bitcoin had .047 (error .018) but -.003 after 2020. MINT with the book +.06 (error .70), -.13 at doubled costs.",
+ "missing_evidence": "Skill beyond trend. For MINT about 30 years of Bitcoin to see one point.",
+ "next_step": "Judge only the parts that are not trend. They look empty.",
+ "class_proposed": 5,
+ "class_reason": "The book paid on coins, but its forecast link points the other way there, and MINT gains nothing at doubled costs.",
+ "own": {
+  "window": [
+   "2016-04-01",
+   "2025-06-30"
+  ],
+  "days": 3378,
+  "raw_pp": 3.69917,
+  "raw_se": 1.13811,
+  "eq_pp": 0.05946,
+  "se": 0.70483,
+  "lo": -1.12222,
+  "hi": 1.18467,
+  "p": 0.4615,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -17.2711,
+  "sharpe_mint": 1.81931,
+  "sharpe_new": 1.82349,
+  "by_year": {
+   "2016": 2.35,
+   "2017": 1.03,
+   "2018": 3.16,
+   "2019": -2.0,
+   "2020": -1.81,
+   "2021": -0.31,
+   "2022": 3.02,
+   "2023": -4.82,
+   "2024": 1.14,
+   "2025": -1.2
+  },
+  "without_best_year_pp": -0.35445,
+  "by_market": {
+   "bull": -0.97,
+   "bear": 2.22,
+   "sideways": -0.69,
+   "calm": 0.9,
+   "stormy": -0.78
+  },
+  "kept_best_months": 98.39838,
+  "turnover_per_year": 2.26459,
+  "capital_share": 0.49797,
+  "chance_of_seeing": {
+   "+0.1": 0.066,
+   "+0.5": 0.175,
+   "+1": 0.411,
+   "+2": 0.884,
+   "+3": 0.995,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.059,
+  "x2cost_pp": -0.12789,
+  "reused": "Project 226's saved account, unchanged"
+ },
+ "btc": {
+  "gain": 0.05946,
+  "se": 0.70483
+ },
+ "gold": "Not applicable: the idea is about the other market.",
+ "new_evidence": [
+  {
+   "what": "original score, coins, daily",
+   "sr": 0.6114,
+   "se": 0.3654,
+   "p": 0.04714,
+   "n": 2227,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "original score, coins, next day",
+   "link": -0.01938,
+   "se": 0.01285,
+   "p": 0.93419,
+   "n": 125994,
+   "new": true,
+   "net": false
+  }
+ ],
+ "stand_in": "Coins lack open interest and option premium, two of the score's inputs.",
+ "primary_test": {
+  "p": 0.04714,
+  "holm_within_team": 1
+ }
+}

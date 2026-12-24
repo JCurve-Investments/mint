@@ -1,0 +1,172 @@
+{
+ "code": "FULLMODEL-GOLD",
+ "team": "learn",
+ "cause": "forecast not turned into profit",
+ "fault": "both",
+ "diagnosis": "The score has a small real link with the next week on trend days (+0.027, error 0.010). It says 'less' just before the strongest quiet trends, so changing the size removes more good weeks than bad ones. Without its cost rule the loss is nearly the same.",
+ "correction": "Trained on 414 markets, judged on new ones; a separate book was tried as the cheaper use.",
+ "methods": [
+  "Observation Haki",
+  "Shikamaru"
+ ],
+ "test": "Trend trades (50/200 days) sized .5 to 1.5 by a score frozen in 2004, minus the same trades at equal size.",
+ "new_data": "355 large foreign shares and 33 gold and silver miners that no earlier study used, 2005 to June 2025; repeated on 340 further shares",
+ "result": "-0.36 (error 0.22), upper end -0.00, points for a book at 20% of MINT's risk. Repeat on other shares: -0.39 (error 0.24). Miners: -0.23 (error 0.25). Gold itself (Project 226): -.29 (error .22). As a separate gold book: +0.51 (error 0.71), but the same book on new shares had reward for risk +0.09 and -0.02 (error .27).",
+ "missing_evidence": "None for sizing. The separate gold book is a different use and stays unproven.",
+ "next_step": "Leave gold's size alone.",
+ "class_proposed": 4,
+ "class_reason": "Rule 4c: sizing by the score loses to equal size; the upper end is just below zero on new markets, and -0.01 with gold and all extra uncertainty included. The margin is thin.",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": 1.02802,
+  "raw_se": 0.72606,
+  "eq_pp": 0.50698,
+  "se": 0.70925,
+  "lo": -0.64227,
+  "hi": 1.65658,
+  "p": 0.24475,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -17.99731,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.93211,
+  "by_year": {
+   "2015": -0.46,
+   "2016": 1.66,
+   "2017": -3.47,
+   "2018": -1.58,
+   "2019": 3.71,
+   "2020": -0.17,
+   "2021": 1.34,
+   "2022": 0.88,
+   "2023": -1.64,
+   "2024": 2.43,
+   "2025": 2.28
+  },
+  "without_best_year_pp": 0.15845,
+  "by_market": {
+   "bull": -0.82,
+   "bear": 1.3,
+   "sideways": 1.53,
+   "calm": 0.81,
+   "stormy": 0.21
+  },
+  "kept_best_months": 98.11444,
+  "turnover_per_year": null,
+  "capital_share": 0.36628,
+  "chance_of_seeing": {
+   "+0.1": 0.066,
+   "+0.5": 0.174,
+   "+1": 0.407,
+   "+2": 0.88,
+   "+3": 0.995,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.176,
+  "x2cost_pp": 0.18604,
+  "gross_pp": 0.82723,
+  "own": {
+   "sr": 0.44015,
+   "se": 0.27343,
+   "p": 0.05373,
+   "lo": -0.00965,
+   "hi": 0.88994,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "link_with_mint": -0.01001,
+  "worth_if_perfectly_sized": 0.77303
+ },
+ "btc": "Not applicable: the idea is about the other market.",
+ "gold": {
+  "gain": 0.50698,
+  "se": 0.70925,
+  "lo": -0.64227,
+  "hi": 1.65658,
+  "doubled_costs": 0.18604
+ },
+ "new_evidence": [
+  {
+   "what": "score on trend days, 388 markets",
+   "link": 0.02671,
+   "se": 0.01044,
+   "p": 0.00526,
+   "n": 243562,
+   "new": true,
+   "net": false
+  },
+  {
+   "what": "score as a separate book, 388 markets",
+   "sr": 0.08831,
+   "se": 0.2717,
+   "p": 0.37258,
+   "n": 1068,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "score as a separate book, 340 further shares",
+   "sr": -0.01638,
+   "se": 0.27236,
+   "p": 0.52398,
+   "n": 1068,
+   "new": true,
+   "net": true
+  }
+ ],
+ "comparison": {
+  "gain": -0.35942,
+  "se": 0.21629,
+  "lo": -0.71522,
+  "hi": -0.00362,
+  "p": 0.95172,
+  "gross": -0.27408,
+  "doubled_costs": -0.44482,
+  "before_and_after_2015": [
+   [
+    -0.117,
+    0.218
+   ],
+   [
+    -0.463,
+    0.236
+   ]
+  ],
+  "pooled_with_spread": {
+   "gain": -0.31537,
+   "se": 0.18595,
+   "lo": -0.62126,
+   "hi": -0.00949,
+   "p": 0.95506
+  }
+ },
+ "original_use": {
+  "gain": -0.29039,
+  "se": 0.22272,
+  "lo": -0.64633,
+  "hi": 0.08709,
+  "doubled_costs": -0.43412
+ },
+ "translations": {
+  "T2": {
+   "share_of_days_open": {
+    "gold": 0.0
+   },
+   "eq_pp": 0.0
+  },
+  "T3": {
+   "eq_pp": 0.09768,
+   "se": 0.32134,
+   "lo": -0.45427,
+   "hi": 0.59415,
+   "x2cost_pp": 0.01623
+  }
+ },
+ "primary_test": {
+  "p": 0.95172,
+  "holm_within_team": 1
+ }
+}

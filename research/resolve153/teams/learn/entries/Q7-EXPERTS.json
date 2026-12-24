@@ -1,0 +1,132 @@
+{
+ "code": "Q7-EXPERTS",
+ "team": "learn",
+ "cause": "wrong implementation or assumptions",
+ "fault": "both",
+ "diagnosis": "The learned mix ends close to an equal vote of all speeds, because the speeds win and lose together. Whether a mix beats one speed depends on which speed is the rival and on the markets.",
+ "correction": "Compared with single speeds on 728 new markets and 340 coins, not only with MINT.",
+ "methods": [
+  "Shadow Clones"
+ ],
+ "test": "Fixed-share weights over 12 trend speeds, own market, long or flat, minus the 250-day speed.",
+ "new_data": "355 large foreign shares and 33 gold and silver miners that no earlier study used, 2005 to June 2025; 340 further shares; coins",
+ "result": "First set: -0.41 (error 0.13), upper end -0.19, points for a book at 20% of MINT's risk. Second set: +0.19 (error 0.17). Coins: +0.62 (error 0.49). Against an equal vote: +0.002 (error 0.005). Against the 20-day speed: +0.55 (error 0.16), against 60 days: +0.26 (error 0.12). MINT with the old book +.15 (error .75), -.38 at doubled costs.",
+ "missing_evidence": "Why slow trend beat the mix in one set of shares and not in the other. For MINT itself: a decision which single speed is the rival.",
+ "next_step": "An equal vote of speeds does all the learner does. Do not build the learner.",
+ "class_proposed": 5,
+ "class_reason": "Against one slow speed the two share sets disagree by almost 3 errors. Against an equal vote the answer is known: no difference.",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": 1.72648,
+  "raw_se": 0.87446,
+  "eq_pp": 0.14888,
+  "se": 0.74833,
+  "lo": -1.04645,
+  "hi": 1.40346,
+  "p": 0.43125,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -17.42782,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.90705,
+  "by_year": {
+   "2015": -2.78,
+   "2016": -0.55,
+   "2017": 3.65,
+   "2018": -1.56,
+   "2019": 1.45,
+   "2020": -0.86,
+   "2021": 1.57,
+   "2022": -0.17,
+   "2023": -0.5,
+   "2024": 0.1,
+   "2025": 1.11
+  },
+  "without_best_year_pp": -0.26478,
+  "by_market": {
+   "bull": -1.04,
+   "bear": 0.11,
+   "sideways": 1.76,
+   "calm": -0.28,
+   "stormy": 0.58
+  },
+  "kept_best_months": 100.55177,
+  "turnover_per_year": 12.35566,
+  "capital_share": 0.26842,
+  "chance_of_seeing": {
+   "+0.1": 0.065,
+   "+0.5": 0.164,
+   "+1": 0.379,
+   "+2": 0.848,
+   "+3": 0.991,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.074,
+  "x2cost_pp": -0.37676,
+  "reused": "Project 226's saved account, unchanged"
+ },
+ "btc": "Not split: Project 226 saved one book over many markets.",
+ "gold": "Not split: Project 226 saved one book over many markets.",
+ "new_evidence": [
+  {
+   "what": "mix minus 250 days, 388 markets",
+   "sr": -0.1463,
+   "se": 0.04667,
+   "p": 0.99914,
+   "n": 1851,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "mix minus 250 days, 340 further shares",
+   "sr": 0.06654,
+   "se": 0.05949,
+   "p": 0.13165,
+   "n": 1851,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "mix minus equal vote, 388 markets",
+   "sr": 0.00075,
+   "se": 0.00173,
+   "p": 0.33201,
+   "n": 1851,
+   "new": true,
+   "net": true
+  }
+ ],
+ "comparison": {
+  "gain": -0.40965,
+  "se": 0.13067,
+  "lo": -0.6246,
+  "hi": -0.19469,
+  "p": 0.99914,
+  "gross": -0.2485,
+  "doubled_costs": -0.57063,
+  "before_and_after_2015": [
+   [
+    -0.413,
+    0.158
+   ],
+   [
+    -0.397,
+    0.233
+   ]
+  ],
+  "pooled_with_spread": {
+   "gain": 0.02372,
+   "se": 0.28314,
+   "lo": -0.44204,
+   "hi": 0.48949,
+   "p": 0.46662
+  }
+ },
+ "primary_test": {
+  "p": 0.99914,
+  "holm_within_team": 1
+ }
+}
