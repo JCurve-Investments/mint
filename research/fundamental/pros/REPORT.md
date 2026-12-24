@@ -38,7 +38,7 @@ Ours: .10% a side, purchase taxes, 1% lending, dividend tax, .5% financing. Larg
 - **Trend was tested fairly this time.** More speeds and balanced risk added .09 (.18) over one speed. Our programme moves with the live funds (weekly link .73), so the weak result is the market's, not a fault in the build. This does not contradict MINT's Bitcoin and gold trend; it says that breadth did not help trend in these years.
 - **Factor funds** sold to small investors kept none of the reward that the full two-sided books show.
 - Sizing by volatility made C1 worse, -.20 (.09). Renewing equal weights over 17 country funds earned -0.2% (0.4) a year against leaving them alone. Following bond trends in each country: .48 (.16) since the 1960s, .27 (.39) since 2015, +0.8 (1.4) points.
-- All five strategies together: -4.5 points (1.1), because of C2 and C3.
+- C1 to C4 and the trend programme together: -9.4 points (1.4), because of C2 and C3. Without those two (after looking): -1.2 (1.3).
 
 ## After publication
 C1 after costs: .76 (.38) for 2005 to 2014, .07 (.31) since. Before costs 2.14, then 1.38. Published work reports the same direction: 58% lower after publication, and .04% a month left for the average clue after costs. Alone after costs since 2015: strength .48 (.24), quality .16, low risk .02, value -.45.
