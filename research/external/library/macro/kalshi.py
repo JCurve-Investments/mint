@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path
 import pit
 from net import get, Refused, ROOT
 B = "https://api.elections.kalshi.com/trade-api/v2"
-SER = ["KXCPI", "KXCPICORE", "KXPAYROLLS", "KXU3", "KXFED", "KXCPIYOY", "KXCPICOREYOY", "KXPCECORE", "KXGDP", "KXFEDDECISION", "KXJOBLESSCLAIMS", "KXISMPMI", "KXUSRETAIL", "KXRETAIL", "RETAIL", "CPIYOY"]
+SER = ["KXCPI", "KXCPICORE", "KXPAYROLLS", "KXU3", "KXPCECORE", "KXGDP", "KXFEDDECISION", "KXFED", "KXJOBLESSCLAIMS"]
 
 
 def j(p):

@@ -26,6 +26,9 @@ S = {
  "FEDTARMD": ("pct", "FOMC projections", None, 9, "2012", "forecast"), "PCECTPICTM": ("pct", "FOMC projections", None, 9, "2012", "forecast"),
 }
 
+# Personal income (PCE prices) came out at 10:00, not 08:30, on these days (embargo line of the release itself, 2010 to June 2025)
+TEN = {"PCEPI", "PCEPILFE"}, {"2014-12-23", "2016-02-26", "2016-12-22", "2018-12-21", "2019-11-27", "2019-12-20", "2020-11-25", "2021-11-24", "2024-11-27", "2025-04-30"}
+
 
 def vintages(sid):
     page = get(f"https://alfred.stlouisfed.org/series/downloaddata?seid={sid}").decode("utf-8", "replace")
@@ -61,6 +64,8 @@ def load_series(sid):
     d.loc[(d.vintage == vin[0]) & (d.event_time < d[d.vintage == vin[0]].event_time.max()), "first_print"] = False
     # hhmm known: official fixed hour. Otherwise the day only, usable from the end of the New York day.
     d["release_time_utc"] = pit.ny(d.vintage, hhmm or "00:00")
+    if sid in TEN[0]:
+        d["release_time_utc"] = d.release_time_utc.where(~d.vintage.isin(TEN[1]), pit.ny(d.vintage, "10:00"))
     if hhmm is None:
         d["available_time_utc"] = pit.ny(d.vintage, "23:59")
     d = pit.make(d, series_id=f"alfred.{sid}", unit=unit, kind=kind, source=src,
