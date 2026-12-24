@@ -15,3 +15,7 @@ Where a team report and this page differ, this page holds. Reviews: devil/a/REVI
 
 ## Holm over all 14 registered tests
 taxcost C2 .0028 (by construction, not a profit); pros C4 .104; method C1 .48; pros C1 .54; verify C1 .84; all others 1. **No profit finding is confirmed.** No item reaches "lead" (80% chance after shrinkage), so by the rules nothing enters a combination and the proposal is: no change to MINT.
+
+## Added after access to the official sites (24 December 2026, later the same day)
+Opened on India's official income tax site: s.194 (30% on transfers of virtual digital assets, no deduction except cost, no set-off "of any loss", no carry-forward), s.2(111) (definition, now covering any crypto-asset on a distributed ledger), s.66(31) (speculative transaction: a contract in "any commodity" settled without delivery), s.113 (speculation losses only against speculation profits, four years), s.202 (30% above Rs 24 lakh). These match what the tax cases assume. Not confirmed: the 4% cess, the company rate, the long-term gain rate and holding periods, the remittance rules, the department's note on losses between coins. Still unresolved, because the law does not say: whether a crypto perpetual is a transfer of a virtual digital asset or a speculative contract, and every question about foreign Bitcoin funds.
+AQR's own pages were opened for the trading cost study (its $1.7 trillion of live trades cost about a tenth of earlier estimates) and the century of trend paper. SSRN refused automatic reading and was left alone.
