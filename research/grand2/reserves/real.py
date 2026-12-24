@@ -9,12 +9,13 @@ NOW={"BTC":107135.,"ETH":2486.}                                       # coin pri
 def maint(d): return np.where(d<T("2021-01-01"),.43,np.where(d<T("2022-12-20"),.35,.26))
 def fund_ret(k,ix):
     d=pd.read_csv(DD+("IBIT" if k=="BTC" else "ETHA")+".csv",index_col=0,parse_dates=True).close; return d.reindex(ix).values
-def sim(p,want,money,coin="BTC",menu=("std","mic"),scale=False,w=.5,k=1.,broker=1.375,interest=True,etf=True,cushion=1.1,ideal=False,gap=None,trace=False,reset=True,fill=False):
+COM={}
+def sim(p,want,money,coin="BTC",menu=("std","mic"),scale=False,w=.5,k=1.,broker=1.375,interest=True,etf=True,cushion=1.1,ideal=False,gap=None,trace=False,reset=True,fill=False,settle=False):
     """want: 0/1 state wanted, already lagged (held from this close on). Returns daily extra above T-bills on the money, and a log. ideal: any fraction of a contract, no frictions but spread."""
     F,S,dte,rf=(p[c].values for c in ("F","S","dte","rf")); ix=p.index; n=len(p); days=np.r_[0,np.diff(ix.values).astype("timedelta64[D]").astype(int)]; mt=maint(ix)*broker; E=float(money); fr=fund_ret(coin,ix) if etf else np.full(n,np.nan)
     av={m:(ix>=T(SIZE[coin][m][1])) if not scale else np.ones(n,bool) for m in menu}; order=sorted(menu,key=lambda m:-SIZE[coin][m][0]); pos={}; q=0.; ex=np.zeros(n); cut=0; roll=0; short=0; brk=0; costs=0.; use=np.zeros(n); fee_=0.; notheld=0; intr=0.
     def pick(t,E):
-        left=w*E; o={}; f=NOW[coin]/S[t] if scale else 1.
+        left=w*E; o={}; f=(next(iter(pos.items()))[1][1]/SIZE[coin][next(iter(pos))][0] if pos else NOW[coin]/S[t]) if scale else 1.
         for m in order:
             if not av[m][t]: continue
             s=SIZE[coin][m][0]*f; c=left/(s*S[t]); c=c if ideal else np.floor(c+1e-9)
@@ -22,7 +23,7 @@ def sim(p,want,money,coin="BTC",menu=("std","mic"),scale=False,w=.5,k=1.,broker=
             if ideal: break
         return o
     size=lambda o:sum(c*s for c,s in o.values())
-    def fc(o,t): return k*sum(c*(0 if ideal else SIZE[coin][m][2])+c*s*S[t]*SIZE[coin][m][3] for m,(c,s) in o.items())
+    def fc(o,t): return k*sum(c*(0 if ideal else COM.get((coin,m),SIZE[coin][m][2]))+c*s*S[t]*SIZE[coin][m][3] for m,(c,s) in o.items())
     def cc(x,t):                                                     # coin or fund order worth x dollars
         if x<=0: return 0.
         return k*(x*2e-4+(0 if ideal else 1.)) if ix[t]>=T("2024-01-11") else k*(x*12e-4+(0 if ideal else 5.))
@@ -47,7 +48,7 @@ def sim(p,want,money,coin="BTC",menu=("std","mic"),scale=False,w=.5,k=1.,broker=
             else: notheld+=1
         elif not g and pos: c=fc(pos,t)+cc(q*S[t],t); pos={}; q=0.
         elif pos and dte[t]==0:
-            o=pick(t,E); c=fc(pos,t)+fc(o,t)+cc(abs(size(o)-q)*S[t],t); pos=o; q=size(o); roll+=1
+            o=pick(t,E); c=(0. if settle else fc(pos,t))+fc(o,t)+cc(abs(size(o)-q)*S[t],t); pos=o; q=size(o); roll+=1
         elif pos:
             r=(E-q*S[t])/(q*S[t])
             if r<cushion*mt[t]:                                       # margin call at the close: cut contracts and coin back to w (contract sizes stay as they are)

@@ -21,9 +21,9 @@ S3,S2=("std","mic","nano"),("std","mic"); X={}
 for A in ACC:
     M=.4*A
     for view,sc in (("lived",False),("today",True)):
-        for n,f in {"plain":lambda **k:one("BTC",M,S2,scale=sc,**k),"a nano":lambda **k:one("BTC",M,S3,scale=sc,**k),"b both coins":lambda **k:pair(M,S2,scale=sc,**k),"d cost-tied":lambda **k:one("BTC",M,S2,"tied",scale=sc,**k),"e 60/40":lambda **k:one("BTC",M,S2,scale=sc,w=.6,**k),"abd":lambda **k:pair(M,S3,"tied",scale=sc,**k),"ab":lambda **k:pair(M,S3,scale=sc,**k),"ad":lambda **k:one("BTC",M,S3,"tied",scale=sc,**k)}.items():
-            for v,k in {"":{}, " cost x2":dict(k=2.)," margin pays nothing":dict(interest=False)," short fully margined":dict(broker=1/.26*.9)," next month sold on expiry day":dict(fill=True)}.items():
-                if v and n not in ("plain","abd","a nano"): continue
+        for n,f in {"plain":lambda **k:one("BTC",M,S2,scale=sc,**k),"a nano":lambda **k:one("BTC",M,S3,scale=sc,**k),"b both coins":lambda **k:pair(M,S2,scale=sc,**k),"d cost-tied":lambda **k:one("BTC",M,S2,"tied",scale=sc,**k),"e 60/40":lambda **k:one("BTC",M,S2,scale=sc,w=.6,**k),"abd":lambda **k:pair(M,S3,"tied",scale=sc,**k),"ab":lambda **k:pair(M,S3,scale=sc,**k),"ae nano 60/40":lambda **k:one("BTC",M,S3,scale=sc,w=.6,**k),"ad":lambda **k:one("BTC",M,S3,"tied",scale=sc,**k)}.items():
+            for v,k in {"":{}, " cost x2":dict(k=2.)," margin pays nothing":dict(interest=False)," short fully margined":dict(broker=1/.26*.9)," next month sold on expiry day":dict(fill=True)," f settle":dict(settle=True)," f settle, filled":dict(settle=True,fill=True)," f settle, cost x2":dict(settle=True,k=2.)}.items():
+                if v and n not in ("plain","abd","a nano","ae nano 60/40"): continue
                 x=f(**k); X[(A,view,n+v)]=x; O[f"{A} {view} {n}{v}"]=rep(x)
 q=pd.DataFrame({k:{"all":f"{v['all']['extra']} ({v['all']['se']})","p":v["all"]["p"],"2022":f"{v['2022']['extra']} ({v['2022']['se']})","2023":v["2023"]["extra"],"fall":v["all"]["fall"],"whole acct":round(.4*v["all"]["extra"],2),"cost":v.get("log",{}).get("cost_points_a_year"),"cuts":v.get("log",{}).get("cuts"),"nofit":v.get("log",{}).get("days_no_contract_fits"),"used":v.get("log",{}).get("avg_used")} for k,v in O.items()}).T
 print(q.to_string())

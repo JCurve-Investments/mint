@@ -28,3 +28,11 @@ Design years are shown first, the last block (from 1 January 2017; D1 seasons fr
 ## E. Why the basis fell (descriptive)
 Monthly mean of the yearly basis above T-bills on: Bitcoin's 30- and 90-day return, log size of hedged-dollar coins (USDe and similar), leveraged funds' net short at CME (regulator's weekly table) and money in US spot funds. Levels and changes, Newey-West errors. Used only to set the forward figure: average since 2022 pulled halfway to zero if the trend is supported.
 **Registered tests of this folder: 8 (A1 A2 B1 C1 D1 D2 D3 D4).**
+
+## Amendment 1 (24 Dec, after the first run of a.py)
+Seen: with the registered costs A1 is exactly 0, because half of a $20,000 reserve ($10,000) is less than one micro contract at the June 2025 price; $10,000 accounts lose .3 points a year with nano contracts; $250,000 earns +.8 (.3) on the reserve, +.1 (.1) since 2022.
+1. *Fault in my engine:* in the "today's scale" view the contract size was reset at every roll, which charged false coin orders. Now the size stays as it was at opening. Both versions are kept in the record.
+2. *Root cause of the small-account loss:* a fixed dollar commission and spread paid 24 times a year on a small contract. My rule charged two sides at each roll, but a contract that settles in cash needs no closing trade. New remedy (f): let it settle, sell the next one: one side. Shown beside the registered version; it can only be exploratory.
+3. Remedy (c) as planned, once with the Binance quarter's own prices and once with its level matched to the CME month on the same days, so that only the saved rolls remain.
+4. The breaking point is given as commission per contract and as account size.
+A1 and A2 keep their registered definitions (two sides).
