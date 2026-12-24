@@ -33,7 +33,7 @@ if __name__=='__main__':
     rows=[];k0=len(mf);late=0
     def ask(b):
         d=api.get('/historical/markets?limit=1000&tickers='+','.join(urllib.parse.quote(x) for x in b))
-        if d.get('_err') in (400,500,502,503,504):
+        if d.get('_err') in (400,414,500,502,503,504):
             if len(b)==1: print('refused',b[0],flush=True); return {'markets':[]}
             h=len(b)//2; return {'markets':(ask(b[:h]).get('markets') or [])+(ask(b[h:]).get('markets') or [])}
         if '_err' in d: print(d,flush=True); sys.exit(1)

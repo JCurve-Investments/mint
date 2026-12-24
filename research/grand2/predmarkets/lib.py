@@ -33,6 +33,9 @@ def cached(which):
     if not os.path.exists(f):
         M=markets(); D0=pd.Timestamp('2024-07-01',tz='UTC')
         t=trades('2021-01-01','2024-06-30',M[M.close<D0]) if which=='design' else trades('2024-06-24','2025-06-30',M[M.close>=D0])
+        if which=='late':   # Financials: only the fixed 10% hash share of events, whatever else was fetched
+            from meta import share
+            ev=t.event.cat.categories; ok=np.array([share(e+'-x')<.10 for e in ev]); t=t[(t['cat']!='Financials').values|ok[t.event.cat.codes.values]]; t=t[(t['cat']!='Crypto').values|t.series.astype(str).str.startswith('BTC').values]   # coins: Bitcoin only (the rest was not fetched whole)
         t.to_parquet(f)
     return pd.read_parquet(f)
 MK0=pd.Timestamp('2025-04-01',tz='UTC')
