@@ -1,11 +1,12 @@
 """Download the public trade tape week by week (only trades dated before 1 July 2025; contracts are matched later and any that closed later are dropped).
-usage: tape.py START END ; writes one parquet a week."""
+usage: tape.py START END [STEP weeks]; writes one parquet a week."""
 import sys,os,time,datetime as dt
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import api; api.GAP=0.12
 import pandas as pd
 D='/home/user/w/data/r2/predmarkets/trades/'
 a=dt.date.fromisoformat(sys.argv[1]);end=min(dt.date.fromisoformat(sys.argv[2]),dt.date(2025,7,1))
+STEP=int(sys.argv[3]) if len(sys.argv)>3 else 1
 ep=lambda d:int(dt.datetime(d.year,d.month,d.day,tzinfo=dt.timezone.utc).timestamp())
 while a<end:
     b=min(a+dt.timedelta(7),end); f=D+f'{a}.parquet'
@@ -24,4 +25,4 @@ while a<end:
             t['ts']=pd.to_datetime(t.ts,format='ISO8601',utc=True); t['ticker']=t.ticker.astype('category'); t['side']=t.side.astype('category')
         t.to_parquet(f+'.tmp'); os.replace(f+'.tmp',f)
         print(a,len(t),round(time.time()-t0),'s',flush=True)
-    a=b
+    a=a+dt.timedelta(7*STEP)

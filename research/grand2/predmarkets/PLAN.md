@@ -29,3 +29,8 @@ Selling a 5 cent long shot swings 22 cents a contract, about 23% of the stake. A
 ## Pass marks
 *Confirmed:* later block, after cost, day-clustered, Holm-corrected p below .05 over 5 tests, positive with the stress fees, positive without its best 5 days. *Lead:* right sign in both blocks and p below .10 uncorrected. Otherwise *cannot tell* or *no* (upper 95% end below .5% of stake a bet).
 Failures are traced to fee, spread, adverse selection (strict against touch fill) or size, with at most three aimed remedies.
+
+## Amendment 1 (24 December, after the first design map; later block not opened)
+Seen: the design map, the Bitcoin and set tables on design data. Fault found: "each contract-side-band once" with the *mean* price of all its trades in the band looks ahead (a loser drifts to 1 cent inside the 1-5 band while its chance was fixed at entry); it made long shots look 1.4 cents too cheap. Corrected to the first trade in the band. Rules T and M are not touched: they count each bet at the price when made.
+Weather model (W): both free forecast archives tried (Open-Meteo, Iowa mesonet) are refused by this network. W is not run; it counts as missing evidence and the family stays at 5 tests.
+Bitcoin contracts start in March 2024, so design for B is only 3.5 months.
