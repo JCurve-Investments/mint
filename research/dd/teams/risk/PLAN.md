@@ -22,3 +22,4 @@ Dropped from the suggested list: correlation alone (inside test 1 as the differe
 **Would make me believe it.** Class 1 or 2 of PREREG.md; neighbours on the same side; saving in at least three of five falls larger than what the rebounds cost. Smallest detectable gain = 2.49 bootstrap errors (80% chance at 5%).
 **Look-ahead test.** Prices and volumes after a random mark changed; no holding before may change.
 ## Amendments
+24 Dec 2026, after scoring: added a description of the days each rule cut and of MINT's results by calm/stormy days (saved under "after_the_fact"). Not a test; no setting changed.
