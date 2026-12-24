@@ -22,3 +22,11 @@ Exploratory beside it: net of costs; mean and spread of t; largest t; effective 
 
 ## M4 Learning objective (exploratory)
 Planted worlds: daily returns with fat tails and changing volatility; 10 features, one fast (half-life 1 day), one medium (5), one slow (30), seven useless; total daily link .05 and .10, and 0 as negative control. Cost .10% a side, daily volatility 3%. Same linear policy trained on direction (logistic), return, volatility-scaled return, return followed by cost-aware smoothing, and net profit after costs directly; ridge or stop chosen on the last quarter of training. Data 2, 5, 10, 20, 50 market-years. Measured: net reward for risk on 20 fresh years, against the true-coefficient optimum.
+
+## Amendments (all after first outcomes were seen)
+1. m1: Holm columns first used 600 bootstrap draws, too few for .05/226 (both Holm columns came out equal). Now the p comes from estimate over error. No other column changed.
+2. C1: a trial run with 20 redraws showed the observed count before the registered 2000 redraws; the test was not altered. After the full run, 805 of 430,000 redrawn t values (almost no active day, zero error) were removed. p .0405 before, .0400 after.
+3. C1 subsets (without carry and order ideas; five years or more) were added after seeing which ideas lead.
+4. m1e added after M1 and M3: a real clue inside a bad formula, half and quarter overlays, years needed, MINT after shrinking.
+5. The ten-market pooling was calculated on the t scale with a link of .15 between markets, not on simulated prices. RESOLVE-153's daily accounts are no longer on this machine, so only its stored numbers were used. Best-in-half used 10 blocks as planned.
+6. Re-judging: 24 possible false negatives and 31 possible positives, by the written rule. No idea was rebuilt from raw prices; the correction acts on the saved daily accounts.
