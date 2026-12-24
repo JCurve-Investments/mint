@@ -26,3 +26,11 @@ Status is always decided by status.py on the pooled evidence; the lines below sa
 13. **If Tardis opens (tried twice only):** first day of each month since 2019: marked forced sales on Binance, and Deribit option trades with sides. LIQUIDATION rule unchanged (top 1% hours of the day set, 24 hours cannot be held inside one free day, so 4 hours), OPT-DIR as links of dealers' position on the day with that day's reversal.
 
 Costs doubled everywhere as well. One confirmatory number per idea: tests 1 (K2, K5 share), 2b TM-CARRY, 2c FUNDING-PARK, 2d FG-XFUND, 3, 4, 5, 6, 7, 8, 9a, 9b (VO-SELL; MI1-D6 shares it).
+
+## Amendments
+1. (Before any look at the data.) **VIX-ROLL gets a new market:** Japan's fear-index futures note 2035.T (Nikkei volatility futures, Yahoo) sold when the US curve is calm the evening before, with the Nikkei fund 1321.T part removed by a past-only 250-day beta, cost .10% a side on changes and 1% a year for lending. Primary: reward for risk after costs, share part removed. Only if the free history has at least five years.
+2. **Coins for S1-STATE:** the stored hourly files give enough coins only in 2021, so hourly prices of the 60 coins of test 8 are fetched instead. Rule unchanged. No result had been seen: the first run stopped with an error before any number on profit.
+3. Tests 1, 5, 9 and 10 were run first; nothing in their rules was changed. In test 9b the block error (8 weeks) replaces the planned regression package, which is not installed.
+4. (Before any look.) Open interest for test 8 is fetched for every fourth day instead of every day, to keep the download short; the 28-day growth is carried forward between dates. 2035.T is not in the free source, so amendment 1 falls away and VIX-ROLL has no new market.
+5. (After looking.) Test 2 first gave very large gains. Traded volume and the price gap between contracts were then added, because most of the gain came from contracts nobody trades. FG-XFUND was also costed at .06% a side a leg, from the fee and from Deribit's own trades. Results with these changes are exploratory; the registered numbers are given beside them.
+6. (After looking.) JUMPS and MI1-LEAD-FALLS: old and new trades were joined in one book with errors by week.
