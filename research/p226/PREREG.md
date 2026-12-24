@@ -36,3 +36,6 @@ Two reviewers who did not build the tests recompute a sample with their own code
 - Entries already inside the best MINT are judged on the ablation (MINT with against without them) and marked "already inside, 0 extra".
 - Zero error means nothing traded: inconclusive, never rejected.
 - Combination: streams that already sit inside MINT are not added again.
+
+## Amendment 2, 24 Dec 2026, after the first combined run
+The registered placebo (series shifted in time) is not free of intelligence: a shifted income series keeps its average profit and loses its link with MINT, so it diversifies better than the real one. It came out at +3.3 against -0.2 for the honest engine. It stays in the output. A fairer copy is added: every entry's difference loses its average return beyond its link with MINT (its alpha), then MINT and all differences are redrawn together in 91-day blocks (same links, risks and engine, no skill). The honest engine and its rule are unchanged. A first version removed the equal-risk gain instead of the alpha and came out at +2.1; that is not skill-free either, because an entry that breaks even alone still helps when many are mixed. It was replaced.
