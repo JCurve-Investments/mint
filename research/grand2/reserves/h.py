@@ -19,10 +19,11 @@ for i,d in enumerate(z.index):
     path.append(a+b+cash)
 path=pd.Series(path,z.index); tb1=(1+t3.shift(1).fillna(0)*np.r_[0,np.diff(z.index.values).astype("timedelta64[D]").astype(int)]/365).cumprod(); y=(z.index[-1]-z.index[0]).days/365.25; O["separate check, real funds Jan 2024 to June 2025"]=dict(second_program=round(100*float(np.log(path.iloc[-1]/tb1.iloc[-1]))/y,2),first_program=A.stat(f(1e6)["2024-01-12":])["extra"]); print(O["separate check, real funds Jan 2024 to June 2025"])
 # MINT in an ordinary broker account
-c=tb.reindex(pd.date_range("2020-01-01","2025-06-30")); d0=c.index; M0,M2=(mint(W,wg).reindex(d0) for W in (W0,W2)); G=f(20000).reindex(CAL).fillna(0.); G25=f(5000).reindex(CAL).fillna(0.); S={"MINT":M0,"MINT + 200":M2,"60% MINT + bills":.6*M0+.4*c}
+c=tb.reindex(pd.date_range("2020-01-01","2025-06-30")); d0=c.index; M0,M2=(mint(W,wg).reindex(d0) for W in (W0,W2)); ff=lambda k:GG.go(q,A.lag(st)[ok],20000,mix,now=True,k=0.,band=0.)-k*(GG.go(q,A.lag(st)[ok],20000,mix,now=True,k=0.)-f(20000)); G=ff(1).reindex(CAL).fillna(0.);   # carry less cost, drift between resets left out (amendment 6)
+S={"MINT":M0,"MINT + 200":M2,"60% MINT + bills":.6*M0+.4*c}
 nano=pd.read_pickle(RUN+"a.pkl")[(50000,"today","a nano f settle")].reindex(CAL).fillna(0.)
 for ma,nm in ((0,""),(200," + 200")):
-    a,v=book(at(15),at(16),ses,ma); S["broker MINT 16:00"+nm]=acct(a,v,bills+G).reindex(d0); S["broker MINT 16:00, x2"+nm]=acct(a,v,bills+f(20000,k=2.).reindex(CAL).fillna(0.),mult=2.).reindex(d0)
+    a,v=book(at(15),at(16),ses,ma); S["broker MINT 16:00"+nm]=acct(a,v,bills+G).reindex(d0); S["broker MINT 16:00, x2"+nm]=acct(a,v,bills+ff(2).reindex(CAL).fillna(0.),mult=2.).reindex(d0)
     S["broker MINT four hours"+nm]=sum(acct(*book(at(h-1),at(h),ses,ma),bills+G,px=at(h)) for h in (10,12,14,16)).reindex(d0)/4
 cat=pd.read_csv("/mnt/project-files/track3/track3_CATASTROPHE-SHRIX.csv",index_col=0,parse_dates=True).r.reindex(d0).fillna(0.); R=c+G.reindex(d0)
 for b in ("MINT + 200","broker MINT 16:00 + 200","broker MINT four hours + 200"):

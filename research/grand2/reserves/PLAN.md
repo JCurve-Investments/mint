@@ -55,3 +55,6 @@ Added as exploratory: "today's costs" (the coin is a spot fund at $1 an order in
 
 ## Amendment 5 (24 Dec, after g.py was mended)
 Seen: with a 5% band, a spot fund at $1 an order and the short fund, the reserve earns +1.7 (.6) a year at $50,000, +.9 (.3) since 2022. Found after five looks at variants, so exploratory. To do: (1) a second, separate short program for the real-funds-only stretch Jan 2024 to June 2025; (2) one and two sessions later; (3) part B again with this reserve in the idle part, giving a MINT that needs only an ordinary broker account; (4) the final series. Four fund hours (10, 12, 14, 16) are shown beside the single 16:00 book because MINT itself has four clocks.
+
+## Amendment 6 (24 Dec, after h.py's first run)
+Seen: the fund-only reserve moved with MINT by month (.40), which pure carry should not. Cause: between resets coin and short fund drift apart, so a rising price leaves a small net holding; bands from 1 to 10% gave anything from -.5 to +1.0 since 2022. From here the quoted figure is **carry with the pair put back daily, less the real cost of the 5% band**; the drift is left out as luck. $20,000 sleeve: +1.28 (.39), since 2022 +.68 (.22), instead of +1.68 and +.85. This series goes into part B's final table and out/daily.csv.
