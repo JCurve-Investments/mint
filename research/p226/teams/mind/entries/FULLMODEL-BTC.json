@@ -1,0 +1,204 @@
+{
+ "code": "FULLMODEL-BTC",
+ "team": "mind",
+ "aim": "The full confidence model (trend, calm, positioning, dollar, fear) should size Bitcoin better.",
+ "why_unresolved": "Good in 6 of 8 years but error 2.8.",
+ "method_was_ok": "partly: trained on the coin it was judged on",
+ "missing": "Skill outside Bitcoin.",
+ "fixable": "yes",
+ "fix": "Train on trend weeks of 23 markets to 2012, freeze, apply to Bitcoin. News tone is left out (the service refuses us).",
+ "alternative": "None.",
+ "methods": [
+  "L",
+  "Observation Haki"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Expected 5-session result sets the size in steps from .5 to 1.5, zero when it does not pay the costs.",
+ "best_use": "confidence calibration",
+ "goal": "win more than lose",
+ "blocker": "No skill in the clues.",
+ "unblocks": "None.",
+ "previous_estimate": "+1.26 points a year, 6 of 8 years.",
+ "previous_uncertainty": "error 2.84 points a year; 90% range -3.4 to +5.9 points a year. Chance of finding a useful +1.00: 10%. 80% chance needs about 374 years.",
+ "shares_test_with": null,
+ "corrected_result": "MINT with it: -2.55 points a year at equal risk (error 0.98, 90% range -4.1 to -0.9, 2015-2025). The frozen model lost, more the stronger it was allowed to act. The old +1.26 does not transfer.",
+ "real": {
+  "window": [
+   "2015-09-18",
+   "2025-06-30"
+  ],
+  "days": 3574,
+  "raw_pp": -0.49614,
+  "raw_se": 1.52585,
+  "eq_pp": -2.54939,
+  "se": 0.98248,
+  "lo": -4.09191,
+  "hi": -0.85956,
+  "p": 0.9915,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -20.26831,
+  "sharpe_mint": 1.89652,
+  "sharpe_new": 1.71811,
+  "by_year": {
+   "2015": -5.21,
+   "2016": -8.18,
+   "2017": 1.83,
+   "2018": -1.48,
+   "2019": -10.91,
+   "2020": 0.28,
+   "2021": 5.12,
+   "2022": -0.51,
+   "2023": -4.92,
+   "2024": -1.24,
+   "2025": 0.24
+  },
+  "without_best_year_pp": -2.77912,
+  "by_market": {
+   "bull": -4.73,
+   "bear": -0.24,
+   "sideways": -1.76,
+   "calm": -4.35,
+   "stormy": -0.7
+  },
+  "kept_best_months": 92.9625,
+  "turnover_per_year": 2.77032,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.061,
+   "+0.5": 0.128,
+   "+1": 0.265,
+   "+2": 0.652,
+   "+3": 0.921,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -1.95085,
+  "x2cost_pp": -2.81084,
+  "late_pp": -1.85894,
+  "over_twin": {
+   "gain": -1.95085,
+   "se": 0.98997,
+   "p": 0.9665,
+   "lo": -3.51661,
+   "hi": -0.19591
+  },
+  "average_multiple": 1.12638,
+  "neighbours": {
+   "strength .1": -0.78346,
+   "strength .5": -3.80072,
+   "penalty 100": -2.63552,
+   "penalty 1000": -1.96885
+  }
+ },
+ "lab": {
+  "format": "size",
+  "asset": "btc",
+  "horizon_days": 5,
+  "clue_halflife": 5,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 100,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.52,
+    "se": 0.21,
+    "worlds_better": 0.2,
+    "found": 0.02,
+    "kept_best_months": 91.0
+   },
+   "weak": {
+    "gain": -0.53,
+    "se": 0.17,
+    "worlds_better": 0.39,
+    "found": 0.02,
+    "kept_best_months": 94.0
+   },
+   "moderate": {
+    "gain": 0.74,
+    "se": 0.2,
+    "worlds_better": 0.68,
+    "found": 0.1,
+    "kept_best_months": 95.0
+   },
+   "strong": {
+    "gain": 4.4,
+    "se": 0.2,
+    "worlds_better": 0.99,
+    "found": 0.76,
+    "kept_best_months": 104.0
+   },
+   "as_measured": {
+    "gain": -1.17,
+    "se": 0.17,
+    "worlds_better": 0.28,
+    "found": 0.01,
+    "kept_best_months": 92.0
+   },
+   "misleading": {
+    "gain": -3.78,
+    "se": 0.21,
+    "worlds_better": 0.03,
+    "found": 0.0,
+    "kept_best_months": 87.0
+   },
+   "fading": {
+    "gain": -0.26,
+    "se": 0.19,
+    "worlds_better": 0.48,
+    "found": 0.03,
+    "kept_best_months": 94.0
+   },
+   "strong_late": {
+    "gain": 3.2,
+    "se": 0.21,
+    "worlds_better": 0.95,
+    "found": 0.51,
+    "kept_best_months": 101.0
+   },
+   "strong_double_cost": {
+    "gain": 3.62,
+    "se": 0.18,
+    "worlds_better": 0.98,
+    "found": 0.64,
+    "kept_best_months": 102.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.2,
+    "se": 0.21,
+    "worlds_better": 0.99,
+    "found": 0.68,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "forecast": {
+  "kind": "link of the frozen score with the next 5 sessions on trend days",
+  "link": 0.00854,
+  "se": 0.05468,
+  "p": 0.43797,
+  "n": 1454,
+  "periods": [
+   {
+    "name": "2013-2018",
+    "link": -0.15843,
+    "se": 0.09491,
+    "value": -0.15843
+   },
+   {
+    "name": "2019-2025",
+    "link": 0.09225,
+    "se": 0.064,
+    "value": 0.09225
+   }
+  ],
+  "kind_note": "ranks; error from redrawn blocks of days"
+ },
+ "uses_checked": {
+  "confidence calibration": -2.54939
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 59 years of days like these (9.8 used). The measured effect is not positive, so more data would be spent on showing how much it costs.",
+ "evidence_level": "estimated"
+}

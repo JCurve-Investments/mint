@@ -1,0 +1,226 @@
+{
+ "code": "MI1-A-GOLD",
+ "team": "mind",
+ "aim": "Holding gold only when the expected value is positive should beat always following the trend.",
+ "why_unresolved": "Too few gold trades to estimate the odds.",
+ "method_was_ok": "partly: odds came from one market",
+ "missing": "Something that separates good trades from bad.",
+ "fixable": "yes",
+ "fix": "Take the odds from trend trades in all markets.",
+ "alternative": "None.",
+ "methods": [
+  "Pokemon",
+  "Shikamaru",
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Chance of success from the pooled model, average win and loss from past pooled trades; gold is dropped when the expected value does not pay the costs.",
+ "best_use": "entry and exit",
+ "goal": "stay in cash",
+ "blocker": "No skill in telling trades apart.",
+ "unblocks": "A success forecast with skill.",
+ "previous_estimate": "-4.2 a year against the plain rule (range -7.6 to -0.4).",
+ "previous_uncertainty": "error 2.19 points a year; 90% range -7.8 to -0.60 points a year. Chance of finding a useful +1.00: 12%. 80% chance needs about 163 years. Error worked out from the reported 90% range.",
+ "shares_test_with": null,
+ "corrected_result": "MINT with it: -0.04 points a year at equal risk (error 0.04, 90% range -0.1 to +0.0, 2015-2025). The rule almost never drops a trade, because trend trades in the pool have a positive expected value nearly always. So it changes nothing.",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -0.06423,
+  "raw_se": 0.04887,
+  "eq_pp": -0.03907,
+  "se": 0.0355,
+  "lo": -0.08571,
+  "hi": 0.02573,
+  "p": 0.86575,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.0126,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.87845,
+  "by_year": {
+   "2015": 0.02,
+   "2016": 0.04,
+   "2017": -0.2,
+   "2018": -0.01,
+   "2019": 0.03,
+   "2020": 0.05,
+   "2021": -0.38,
+   "2022": -0.01,
+   "2023": 0.03,
+   "2024": 0.03,
+   "2025": 0.01
+  },
+  "without_best_year_pp": -0.04492,
+  "by_market": {
+   "bull": -0.09,
+   "bear": -0.0,
+   "sideways": -0.01,
+   "calm": 0.03,
+   "stormy": -0.11
+  },
+  "kept_best_months": 99.97934,
+  "turnover_per_year": 0.5119,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.879,
+   "+0.5": 1.0,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -0.02509,
+  "x2cost_pp": -0.06482,
+  "late_pp": -0.08177,
+  "over_twin": {
+   "gain": -0.02509,
+   "se": 0.04067,
+   "p": 0.7565,
+   "lo": -0.08426,
+   "hi": 0.04666
+  },
+  "share_of_trend_days_kept": 0.98727,
+  "poker": {
+   "trades": 159,
+   "won": 0.59119,
+   "avg_win_pct": 4.31759,
+   "avg_loss_pct": -3.54195,
+   "ev_pct": 1.10457,
+   "ev_se_pct": 0.4039
+  },
+  "poker_dropped": {
+   "trades": 2,
+   "won": 1.0,
+   "avg_win_pct": 1.30916,
+   "avg_loss_pct": null,
+   "ev_pct": 1.30916,
+   "ev_se_pct": 0.40456
+  },
+  "detail": {
+   "chance_above_half_rule": 0.0,
+   "all_markets_kept_minus_dropped": 0.21916
+  },
+  "neighbours": null
+ },
+ "lab": {
+  "format": "filter",
+  "asset": "gold",
+  "horizon_days": 20,
+  "clue_halflife": 20,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 100,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.5,
+    "se": 0.07,
+    "worlds_better": 0.25,
+    "found": 0.01,
+    "kept_best_months": 99.0
+   },
+   "weak": {
+    "gain": -0.32,
+    "se": 0.07,
+    "worlds_better": 0.32,
+    "found": 0.01,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": -0.22,
+    "se": 0.06,
+    "worlds_better": 0.36,
+    "found": 0.04,
+    "kept_best_months": 99.0
+   },
+   "strong": {
+    "gain": 0.07,
+    "se": 0.07,
+    "worlds_better": 0.57,
+    "found": 0.08,
+    "kept_best_months": 100.0
+   },
+   "as_measured": {
+    "gain": -0.54,
+    "se": 0.08,
+    "worlds_better": 0.24,
+    "found": 0.02,
+    "kept_best_months": 99.0
+   },
+   "misleading": {
+    "gain": -0.81,
+    "se": 0.08,
+    "worlds_better": 0.14,
+    "found": 0.01,
+    "kept_best_months": 98.0
+   },
+   "fading": {
+    "gain": -0.4,
+    "se": 0.07,
+    "worlds_better": 0.29,
+    "found": 0.0,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 0.15,
+    "se": 0.06,
+    "worlds_better": 0.58,
+    "found": 0.09,
+    "kept_best_months": 100.0
+   },
+   "strong_double_cost": {
+    "gain": -0.01,
+    "se": 0.07,
+    "worlds_better": 0.49,
+    "found": 0.07,
+    "kept_best_months": 100.0
+   },
+   "strong_in_crashes": {
+    "gain": 0.18,
+    "se": 0.07,
+    "worlds_better": 0.59,
+    "found": 0.13,
+    "kept_best_months": 100.0
+   }
+  }
+ },
+ "forecast": {
+  "kind": "link of the success chance with gold's next 21 sessions in trend",
+  "link": -0.0257,
+  "se": 0.06768,
+  "p": 0.64794,
+  "n": 3359,
+  "periods": [
+   {
+    "name": "2005-2012",
+    "link": -0.16539,
+    "se": 0.09572,
+    "value": -0.16539
+   },
+   {
+    "name": "2013-2018",
+    "link": -0.15659,
+    "se": 0.11547,
+    "value": -0.15659
+   },
+   {
+    "name": "2019-2025",
+    "link": -0.0276,
+    "se": 0.10268,
+    "value": -0.0276
+   }
+  ],
+  "kind_note": "ranks; error from redrawn blocks of days"
+ },
+ "uses_checked": {
+  "entry and exit": -0.03907
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 0 years of days like these (9.9 used). The measured effect is not positive, so more data would be spent on showing how much it costs.",
+ "evidence_level": "estimated"
+}

@@ -1,0 +1,233 @@
+{
+ "code": "V2-D3",
+ "team": "mind",
+ "aim": "How shares, the dollar, bonds and fear react on event days should tell where a market goes next.",
+ "why_unresolved": "Gold's error could not exclude a small gain.",
+ "method_was_ok": "yes",
+ "missing": "Follow-through after events.",
+ "fixable": "yes",
+ "fix": "Pool 665 event days over 23 markets.",
+ "alternative": "Minutes after the release instead of days.",
+ "methods": [
+  "L",
+  "Byakugan",
+  "Pokemon"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Inflation, jobs and Fed days since 2004 in 23 markets: chance that the next 5 sessions rise, from the own reaction alone and with the other markets' reactions, refitted yearly.",
+ "best_use": "direction",
+ "goal": "find the clue",
+ "blocker": "The reaction is complete by the close.",
+ "unblocks": "Faster data (minutes).",
+ "previous_estimate": "Gold Brier change -0.0008 (p 0.68); Bitcoin 0.2519 against 0.2472 for its base",
+ "previous_uncertainty": "error 0.002 Brier units, gold; 90% range -0.0043 to 0.0023 Brier units, gold; 26% chance of finding a useful 0.002. Useful set at 0.002, about 1 point of hit rate.",
+ "shares_test_with": null,
+ "corrected_result": "MINT with it: -1.51 points a year at equal risk (error 0.89, 90% range -3.0 to -0.0, 2015-2025). Against the model with the own reaction only: -0.90 (error 0.71, p 0.89). Adding the other markets makes the forecast worse, clearly so (-.0013 in squared error, error .0003). This idea is close to answered: no.",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -0.11529,
+  "raw_se": 0.94499,
+  "eq_pp": -1.50529,
+  "se": 0.8922,
+  "lo": -2.98812,
+  "hi": -0.03802,
+  "p": 0.95375,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -21.20527,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.79131,
+  "by_year": {
+   "2015": -0.71,
+   "2016": -1.15,
+   "2017": 2.29,
+   "2018": -4.85,
+   "2019": -2.16,
+   "2020": -2.48,
+   "2021": -5.83,
+   "2022": -1.29,
+   "2023": -0.3,
+   "2024": 2.33,
+   "2025": -0.59
+  },
+  "without_best_year_pp": -2.10547,
+  "by_market": {
+   "bull": -0.94,
+   "bear": -3.08,
+   "sideways": -0.82,
+   "calm": -0.91,
+   "stormy": -2.1
+  },
+  "kept_best_months": 99.67671,
+  "turnover_per_year": 22.78043,
+  "capital_share": 0.38805,
+  "chance_of_seeing": {
+   "+0.1": 0.063,
+   "+0.5": 0.139,
+   "+1": 0.3,
+   "+2": 0.725,
+   "+3": 0.957,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -2.08251,
+  "late_pp": -1.49207,
+  "stream_alone": {
+   "per_year_pct": -3.71403,
+   "se": 2.16652,
+   "sharpe": -0.49836,
+   "from_": "2009-04-02",
+   "since_2015": 0.20226,
+   "sharpe_2015": 0.02727
+  },
+  "over_frozen": {
+   "gain": -0.89707,
+   "se": 0.71309,
+   "p": 0.88975,
+   "lo": -2.02394,
+   "hi": 0.2662
+  },
+  "twin_alone": {
+   "per_year_pct": -2.45129,
+   "se": 2.41599,
+   "sharpe": -0.31483,
+   "from_": "2009-04-02",
+   "since_2015": 5.59648,
+   "sharpe_2015": 0.74445
+  },
+  "twin_eq_pp": -0.68539,
+  "poker": {
+   "trades": 1016,
+   "won": 0.40157,
+   "avg_win_pct": 3.83053,
+   "avg_loss_pct": -2.78967,
+   "ev_pct": -0.13116,
+   "ev_se_pct": 0.18466
+  },
+  "detail": {
+   "events": 665,
+   "gold": {
+    "gain": -0.00228,
+    "se": 0.00168,
+    "p": 0.91269,
+    "n": 508
+   },
+   "btc": {
+    "gain": -0.00154,
+    "se": 0.00223,
+    "p": 0.75547,
+    "n": 300
+   },
+   "error_own_reaction": 0.24951,
+   "error_of_a_coin": 0.25
+  },
+  "neighbours": {
+   "0.03": -0.00055,
+   "0.3": -0.002
+  }
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 5,
+  "clue_halflife": 5,
+  "active_share": 0.15,
+  "markets": 2,
+  "extra_late": 0,
+  "worlds": 60,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.91,
+    "se": 0.11,
+    "worlds_better": 0.13,
+    "found": 0.0,
+    "kept_best_months": 97.0
+   },
+   "weak": {
+    "gain": 0.39,
+    "se": 0.12,
+    "worlds_better": 0.67,
+    "found": 0.1,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 1.77,
+    "se": 0.12,
+    "worlds_better": 0.97,
+    "found": 0.55,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 4.14,
+    "se": 0.13,
+    "worlds_better": 1.0,
+    "found": 0.98,
+    "kept_best_months": 103.0
+   },
+   "misleading": {
+    "gain": -2.01,
+    "se": 0.11,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.54,
+    "se": 0.15,
+    "worlds_better": 0.67,
+    "found": 0.18,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 2.91,
+    "se": 0.12,
+    "worlds_better": 1.0,
+    "found": 0.88,
+    "kept_best_months": 102.0
+   },
+   "strong_double_cost": {
+    "gain": 3.89,
+    "se": 0.14,
+    "worlds_better": 1.0,
+    "found": 0.95,
+    "kept_best_months": 102.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.08,
+    "se": 0.12,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "forecast": {
+  "kind": "lower squared error of the up/down chance with the other markets' reactions, 23 markets, 2009 on",
+  "improvement": -0.00127,
+  "se": 0.00034,
+  "p": 0.99992,
+  "n": 11476,
+  "periods": [
+   {
+    "name": "2009-2016",
+    "value": -0.00078,
+    "se": 0.0005
+   },
+   {
+    "name": "2017-2025",
+    "value": -0.00173,
+    "se": 0.00046
+   }
+  ]
+ },
+ "uses_checked": {
+  "direction": -1.50529
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 48 years of days like these (9.8 used). The measured effect is not positive, so more data would be spent on showing how much it costs.",
+ "evidence_level": "estimated"
+}

@@ -1,0 +1,215 @@
+{
+ "code": "VV-FULL",
+ "team": "mind",
+ "aim": "All volatility clues together should forecast volatility better than price alone.",
+ "why_unresolved": "On two markets extra clues added more fitting error than knowledge.",
+ "method_was_ok": "partly: too few markets for seven clues",
+ "missing": "Nothing; it needed more markets.",
+ "fixable": "yes",
+ "fix": "Fit one model over 22 markets.",
+ "alternative": "Option-implied volatility per market.",
+ "methods": [
+  "L",
+  "Shikamaru",
+  "Observation Haki"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Next day's variance from past ranges (1, 5, 22 days) alone, and with fear index, volume, share and currency volatility, crowding and event days; yearly refits from 2005; the ratio of the two forecasts resizes both halves. The Nasdaq future is left out (no daily range).",
+ "best_use": "position sizing",
+ "goal": "survive",
+ "blocker": "The better forecast is too small to change the size much.",
+ "unblocks": "Uses that live from volatility itself (options), not from direction.",
+ "previous_estimate": "Bitcoin -0.030, gold -0.025",
+ "previous_uncertainty": "error 0.034 loss units, Bitcoin; 90% range -0.088 to 0.023 loss units, Bitcoin; 44% chance of finding a useful 0.05. Useful set at 0.05, the champion's own gain, which added no money.",
+ "shares_test_with": null,
+ "corrected_result": "MINT with it: -0.12 points a year at equal risk (error 0.17, 90% range -0.4 to +0.2, 2015-2025). The full model forecasts better: loss lower by .0033 (error .0015, p .012), in all three periods and in 61% of markets; in gold by .010 (error .003). It is only about half a percent of the loss and does not raise profit.",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -0.22101,
+  "raw_se": 0.20852,
+  "eq_pp": -0.12175,
+  "se": 0.17149,
+  "lo": -0.40209,
+  "hi": 0.16142,
+  "p": 0.76625,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.28039,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.87261,
+  "by_year": {
+   "2015": -0.57,
+   "2016": -0.14,
+   "2017": 1.91,
+   "2018": -0.1,
+   "2019": -0.84,
+   "2020": -0.9,
+   "2021": 0.18,
+   "2022": 0.54,
+   "2023": -0.6,
+   "2024": -0.05,
+   "2025": -0.66
+  },
+  "without_best_year_pp": -0.16732,
+  "by_market": {
+   "bull": -0.21,
+   "bear": -0.09,
+   "sideways": -0.03,
+   "calm": -0.37,
+   "stormy": 0.13
+  },
+  "kept_best_months": 99.77155,
+  "turnover_per_year": 0.96951,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.144,
+   "+0.5": 0.898,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -0.09325,
+  "x2cost_pp": -0.19495,
+  "late_pp": -0.08695,
+  "over_twin": {
+   "gain": -0.09325,
+   "se": 0.17046,
+   "p": 0.7175,
+   "lo": -0.37329,
+   "hi": 0.18613
+  },
+  "average_multiple": {
+   "btc": 1.0026,
+   "gold": 0.99232
+  },
+  "detail": {
+   "btc": {
+    "gain": 0.0072,
+    "se": 0.00662,
+    "p": 0.13829,
+    "n": 2460
+   },
+   "gold": {
+    "gain": 0.01012,
+    "se": 0.00303,
+    "p": 0.00042,
+    "n": 4926
+   },
+   "markets_better": 0.6087,
+   "loss_of_price_only": 0.60762
+  },
+  "neighbours": null
+ },
+ "lab": {
+  "format": "size",
+  "asset": "btc",
+  "horizon_days": 5,
+  "clue_halflife": 5,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 100,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.52,
+    "se": 0.21,
+    "worlds_better": 0.2,
+    "found": 0.02,
+    "kept_best_months": 91.0
+   },
+   "weak": {
+    "gain": -0.53,
+    "se": 0.17,
+    "worlds_better": 0.39,
+    "found": 0.02,
+    "kept_best_months": 94.0
+   },
+   "moderate": {
+    "gain": 0.74,
+    "se": 0.2,
+    "worlds_better": 0.68,
+    "found": 0.1,
+    "kept_best_months": 95.0
+   },
+   "strong": {
+    "gain": 4.4,
+    "se": 0.2,
+    "worlds_better": 0.99,
+    "found": 0.76,
+    "kept_best_months": 104.0
+   },
+   "misleading": {
+    "gain": -3.37,
+    "se": 0.19,
+    "worlds_better": 0.04,
+    "found": 0.0,
+    "kept_best_months": 87.0
+   },
+   "fading": {
+    "gain": -0.57,
+    "se": 0.19,
+    "worlds_better": 0.41,
+    "found": 0.02,
+    "kept_best_months": 93.0
+   },
+   "strong_late": {
+    "gain": 3.13,
+    "se": 0.19,
+    "worlds_better": 0.95,
+    "found": 0.53,
+    "kept_best_months": 101.0
+   },
+   "strong_double_cost": {
+    "gain": 3.4,
+    "se": 0.2,
+    "worlds_better": 0.97,
+    "found": 0.54,
+    "kept_best_months": 101.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.2,
+    "se": 0.18,
+    "worlds_better": 0.99,
+    "found": 0.76,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "forecast": {
+  "kind": "lower forecast loss (QLIKE) of the full model, 23 markets",
+  "improvement": 0.00333,
+  "se": 0.00148,
+  "p": 0.01221,
+  "n": 97773,
+  "base_loss": 0.60762,
+  "periods": [
+   {
+    "name": "2005-2012",
+    "value": 0.00153,
+    "se": 0.00191
+   },
+   {
+    "name": "2013-2018",
+    "value": 0.00152,
+    "se": 0.00191
+   },
+   {
+    "name": "2019-2025",
+    "value": 0.00706,
+    "se": 0.00366
+   }
+  ]
+ },
+ "uses_checked": {
+  "position sizing": -0.12175
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 2 years of days like these (9.9 used). The measured effect is not positive, so more data would be spent on showing how much it costs.",
+ "evidence_level": "estimated"
+}

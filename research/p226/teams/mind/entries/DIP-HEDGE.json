@@ -1,0 +1,243 @@
+{
+ "code": "DIP-HEDGE",
+ "team": "mind",
+ "aim": "Buying dips should earn when the trend rule loses.",
+ "why_unresolved": "Both bought only in up-trends, so both suffered together.",
+ "method_was_ok": "partly: the up-trend condition tied them together",
+ "missing": "A dip rule that also buys in falling markets.",
+ "fixable": "yes",
+ "fix": "Drop the up-trend condition.",
+ "alternative": "Pay for real protection (options).",
+ "methods": [
+  "Return by Death",
+  "L",
+  "Shikamaru",
+  "Poker"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Five-day falls beyond one normal move in 8 share indexes from 2002, held 5 sessions, no trend condition; its result in the 44 months MINT lost.",
+ "best_use": "loss reduction",
+ "goal": "survive",
+ "blocker": "Losing months are shared risk-off months.",
+ "unblocks": "None for hedging.",
+ "previous_estimate": "Months the best system lost: share dips -0.47%, Bitcoin dips -0.67%.",
+ "previous_uncertainty": "error 0.237 % a month; 90% range -0.86 to -0.079 % a month. Chance of finding a useful +0.100: 11%. Descriptive, no p-value counted.",
+ "shares_test_with": null,
+ "corrected_result": "MINT with it: -0.07 points a year at equal risk (error 1.50, 90% range -2.4 to +2.5, 2015-2025). Against dips bought only in up-trends: +0.41 (error 0.82, p 0.32). Still no hedge: at 10% risk it made -0.39% (error .33) in MINT's losing months, better than -0.80% with the condition, and +0.58% in the others. It is income, not protection.",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": 1.06851,
+  "raw_se": 1.39342,
+  "eq_pp": -0.07136,
+  "se": 1.49647,
+  "lo": -2.4051,
+  "hi": 2.49611,
+  "p": 0.53125,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -20.61265,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.89164,
+  "by_year": {
+   "2015": -0.28,
+   "2016": 0.85,
+   "2017": 7.46,
+   "2018": -4.38,
+   "2019": -1.14,
+   "2020": -5.59,
+   "2021": 2.92,
+   "2022": -0.12,
+   "2023": 0.13,
+   "2024": 2.64,
+   "2025": -3.18
+  },
+  "without_best_year_pp": -1.07187,
+  "by_market": {
+   "bull": 1.42,
+   "bear": -4.09,
+   "sideways": 1.61,
+   "calm": -0.29,
+   "stormy": 0.15
+  },
+  "kept_best_months": 102.23451,
+  "turnover_per_year": 0.0,
+  "capital_share": 0.48828,
+  "chance_of_seeing": {
+   "+0.1": 0.057,
+   "+0.5": 0.095,
+   "+1": 0.164,
+   "+2": 0.379,
+   "+3": 0.641,
+   "+5": 0.955
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.32711,
+  "late_pp": -0.12707,
+  "stream_alone": {
+   "per_year_pct": 4.34642,
+   "se": 1.75874,
+   "sharpe": 0.44334,
+   "from_": "2002-01-15",
+   "since_2015": 2.71949,
+   "sharpe_2015": 0.30297
+  },
+  "over_frozen": {
+   "gain": 0.40565,
+   "se": 0.81811,
+   "p": 0.32075,
+   "lo": -0.88648,
+   "hi": 1.79521
+  },
+  "twin_alone": {
+   "per_year_pct": 2.08304,
+   "se": 0.98272,
+   "sharpe": 0.45029,
+   "from_": "2002-02-11",
+   "since_2015": 1.2353,
+   "sharpe_2015": 0.27618
+  },
+  "twin_eq_pp": -0.46119,
+  "poker": {
+   "trades": 1689,
+   "won": 0.64713,
+   "avg_win_pct": 2.46079,
+   "avg_loss_pct": -3.14333,
+   "ev_pct": 0.48326,
+   "ev_se_pct": 0.09659
+  },
+  "detail": {
+   "asked": {
+    "no trend condition": {
+     "in_losing_months_pct": -0.38932,
+     "se": 0.33282,
+     "in_other_months_pct": 0.58145,
+     "months": 44,
+     "link_with_mint": 0.21297
+    },
+    "with up-trend (original)": {
+     "in_losing_months_pct": -0.79524,
+     "se": 0.4412,
+     "in_other_months_pct": 0.79929,
+     "months": 44,
+     "link_with_mint": 0.20112
+    }
+   },
+   "halves": [
+    {
+     "per_year_pct": 4.53258,
+     "se": 2.64043,
+     "sharpe": 0.42393,
+     "from_": "2005-01-06",
+     "since_2015": null,
+     "sharpe_2015": 0.0
+    },
+    {
+     "per_year_pct": 3.30364,
+     "se": 2.55417,
+     "sharpe": 0.37219,
+     "from_": "2015-01-07",
+     "since_2015": 2.71949,
+     "sharpe_2015": 0.30297
+    }
+   ]
+  },
+  "neighbours": {
+   "3-day fall": -0.11802,
+   "10-day fall": -0.65126,
+   "only below trend": -0.76771
+  }
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 5,
+  "clue_halflife": 5,
+  "active_share": 0.3,
+  "markets": 8,
+  "extra_late": 0,
+  "worlds": 60,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.28,
+    "se": 0.11,
+    "worlds_better": 0.05,
+    "found": 0.0,
+    "kept_best_months": 97.0
+   },
+   "weak": {
+    "gain": 0.76,
+    "se": 0.12,
+    "worlds_better": 0.78,
+    "found": 0.22,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 3.69,
+    "se": 0.13,
+    "worlds_better": 1.0,
+    "found": 0.93,
+    "kept_best_months": 102.0
+   },
+   "strong": {
+    "gain": 9.24,
+    "se": 0.14,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 108.0
+   },
+   "misleading": {
+    "gain": -4.12,
+    "se": 0.13,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 94.0
+   },
+   "fading": {
+    "gain": 0.94,
+    "se": 0.16,
+    "worlds_better": 0.82,
+    "found": 0.25,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 6.38,
+    "se": 0.14,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 105.0
+   },
+   "strong_double_cost": {
+    "gain": 8.11,
+    "se": 0.13,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 106.0
+   },
+   "strong_in_crashes": {
+    "gain": 8.87,
+    "se": 0.18,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 107.0
+   }
+  }
+ },
+ "forecast": {
+  "kind": "average monthly result at 10% risk in the months MINT lost (fraction)",
+  "link": -0.00389,
+  "se": 0.00333,
+  "p": 0.87896,
+  "n": 44,
+  "kind_note": "ranks; error from redrawn blocks of days"
+ },
+ "uses_checked": {
+  "loss reduction": -0.07136
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 136 years of days like these (9.8 used). The measured effect is not positive, so more data would be spent on showing how much it costs.",
+ "evidence_level": "estimated"
+}

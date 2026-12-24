@@ -1,0 +1,161 @@
+{
+ "code": "PLANNER-BTC",
+ "team": "mind",
+ "aim": "A planner that looks several steps ahead should hold Bitcoin better.",
+ "why_unresolved": "Its table of states was too uncertain.",
+ "method_was_ok": "partly: 12 states from one coin",
+ "missing": "Reliable average results per state.",
+ "fixable": "yes",
+ "fix": "Pull each state's average towards the same state in 22 other markets.",
+ "alternative": "Fewer states.",
+ "methods": [
+  "Shikamaru",
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "The original planner with shared state averages, yearly refits, replaces the Bitcoin half.",
+ "best_use": "position sizing",
+ "goal": "win more than lose",
+ "blocker": "States carry no reward information.",
+ "unblocks": "None.",
+ "previous_estimate": "-4.2 points a year; corrected version -8.1.",
+ "previous_uncertainty": "error 3.83 points a year; 90% range -14.4 to -1.83 points a year. Chance of finding a useful +1.00: 8%. 80% chance needs about 771 years. Corrected version shown.",
+ "shares_test_with": null,
+ "corrected_result": "MINT with it: -4.62 points a year at equal risk (error 2.78, 90% range -9.1 to +0.0, 2016-2025). Against the plain trend rule rebuilt the same way: -4.68 (error 2.80, p 0.95). Sharing did not help: the original planner gives nearly the same loss. Uncertainty was not the cause; the states do not predict.",
+ "real": {
+  "window": [
+   "2016-01-01",
+   "2025-06-30"
+  ],
+  "days": 3469,
+  "raw_pp": -6.32372,
+  "raw_se": 2.864,
+  "eq_pp": -4.61749,
+  "se": 2.78018,
+  "lo": -9.14707,
+  "hi": 0.02078,
+  "p": 0.94875,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -25.70495,
+  "sharpe_mint": 1.79148,
+  "sharpe_new": 1.46427,
+  "by_year": {
+   "2016": -24.21,
+   "2017": -8.22,
+   "2018": -2.17,
+   "2019": -3.65,
+   "2020": -0.01,
+   "2021": 3.39,
+   "2022": -15.74,
+   "2023": -7.56,
+   "2024": 9.81,
+   "2025": 4.46
+  },
+  "without_best_year_pp": -6.19839,
+  "by_market": {
+   "bull": -9.79,
+   "bear": -6.96,
+   "sideways": 4.0,
+   "calm": -7.84,
+   "stormy": -1.24
+  },
+  "kept_best_months": 90.81277,
+  "turnover_per_year": 4.89357,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.054,
+   "+0.5": 0.071,
+   "+1": 0.099,
+   "+2": 0.177,
+   "+3": 0.286,
+   "+5": 0.561
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -4.6834,
+  "x2cost_pp": -4.53997,
+  "late_pp": -4.73979,
+  "over_twin": {
+   "gain": -4.6834,
+   "se": 2.80385,
+   "p": 0.95175,
+   "lo": -9.15211,
+   "hi": -0.0464
+  },
+  "average_holding_new_and_mint": {
+   "btc": [
+    0.30617,
+    0.32755
+   ]
+  },
+  "over_frozen": {
+   "gain": -4.6834,
+   "se": 2.80385,
+   "p": 0.95175,
+   "lo": -9.15211,
+   "hi": -0.0464
+  },
+  "twin_eq_pp": -0.35075,
+  "detail": {
+   "share_of_full_size": 0.4748,
+   "original_planner": {
+    "eq_pp": -4.65888,
+    "se": 2.82963,
+    "over_rule": {
+     "gain": -4.72884,
+     "se": 2.86927,
+     "p": 0.95375,
+     "lo": -9.44768,
+     "hi": -0.10093
+    }
+   }
+  },
+  "neighbours": {
+   "risk aversion 2.0": -2.86056,
+   "risk aversion 8.0": -1.88201
+  }
+ },
+ "lab": {
+  "mode": "replace",
+  "asset": "btc",
+  "worlds": 30,
+  "seed": 7500001,
+  "results": {
+   "noise": {
+    "gain": -1.41,
+    "se": 0.72,
+    "worlds_better": 0.3
+   },
+   "blocks": {
+    "gain": -5.55,
+    "se": 0.54,
+    "worlds_better": 0.03
+   },
+   "wild": {
+    "gain": -2.62,
+    "se": 0.7,
+    "worlds_better": 0.3
+   },
+   "shock": {
+    "gain": -2.56,
+    "se": 0.76,
+    "worlds_better": 0.27
+   },
+   "trending": {
+    "gain": -6.79,
+    "se": 0.71,
+    "worlds_better": 0.0
+   },
+   "reverting": {
+    "gain": 3.66,
+    "se": 0.94,
+    "worlds_better": 0.67
+   }
+  }
+ },
+ "forecast": {},
+ "uses_checked": {
+  "position sizing": -4.61749
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 455 years of days like these (9.5 used). The measured effect is not positive, so more data would be spent on showing how much it costs.",
+ "evidence_level": "estimated"
+}

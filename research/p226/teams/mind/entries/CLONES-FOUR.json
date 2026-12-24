@@ -1,0 +1,270 @@
+{
+ "code": "CLONES-FOUR",
+ "team": "mind",
+ "aim": "A clone trained on trend facts should tell which breakouts work.",
+ "why_unresolved": "Best of several, and it vanished on raw moves.",
+ "method_was_ok": "partly: result was measured against a group average nobody can trade",
+ "missing": "Skill in ranking breakouts of the same direction.",
+ "fixable": "yes",
+ "fix": "Judge the frozen trend-fact clone on raw, tradable results.",
+ "alternative": "None.",
+ "methods": [
+  "Shadow Clone",
+  "L",
+  "Pokemon",
+  "Poker"
+ ],
+ "test_kind": "corrected retest",
+ "test": "55-day closing breakouts in 421 markets (stand-in for the turning-point detector); weights fitted to end 2004 and frozen; breakouts with a score above 0 in 132 funds, futures and currencies for 10 sessions.",
+ "best_use": "opportunity identification",
+ "goal": "win more than lose",
+ "blocker": "The clone knows direction of the market, not quality of the breakout.",
+ "unblocks": "None.",
+ "previous_estimate": "Best: trend facts +.0185, p .0155, Holm .062; others .004 to .008.",
+ "previous_uncertainty": "error 0.0085 rank link, weekly; 90% range +0.005 to +0.032 rank link, weekly. Chance of finding a useful +0.021: 80%.",
+ "shares_test_with": null,
+ "corrected_result": "MINT with it: +0.30 points a year at equal risk (error 0.88, 90% range -1.2 to +1.7, 2015-2025). Against taking every breakout: +4.25 (error 1.15, p 0.00). The big link (.126) is only 'buy breakouts up, not down' in rising markets. Among upward breakouts alone the score has no skill (.008, error .022), nor among downward ones (.018, error .041).",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": 1.20456,
+  "raw_se": 0.9072,
+  "eq_pp": 0.29672,
+  "se": 0.88202,
+  "lo": -1.15542,
+  "hi": 1.72181,
+  "p": 0.37,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.32649,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.9174,
+  "by_year": {
+   "2015": -2.46,
+   "2016": -3.1,
+   "2017": 1.71,
+   "2018": 0.17,
+   "2019": 4.08,
+   "2020": 2.07,
+   "2021": 0.65,
+   "2022": -0.13,
+   "2023": 0.68,
+   "2024": 0.86,
+   "2025": -1.63
+  },
+  "without_best_year_pp": -0.12209,
+  "by_market": {
+   "bull": -0.99,
+   "bear": 2.21,
+   "sideways": 0.27,
+   "calm": -0.42,
+   "stormy": 1.02
+  },
+  "kept_best_months": 100.09222,
+  "turnover_per_year": 20.91125,
+  "capital_share": 0.28034,
+  "chance_of_seeing": {
+   "+0.1": 0.063,
+   "+0.5": 0.141,
+   "+1": 0.305,
+   "+2": 0.733,
+   "+3": 0.96,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.095,
+  "x2cost_pp": -0.66853,
+  "late_pp": -0.77971,
+  "stream_alone": {
+   "per_year_pct": 2.27389,
+   "se": 2.14002,
+   "sharpe": 0.20344,
+   "from_": "2005-01-03",
+   "since_2015": 4.60008,
+   "sharpe_2015": 0.43049
+  },
+  "over_frozen": {
+   "gain": 4.25269,
+   "se": 1.14531,
+   "p": 0.00025,
+   "lo": 2.30335,
+   "hi": 6.10319
+  },
+  "twin_alone": {
+   "per_year_pct": -4.77452,
+   "se": 2.16613,
+   "sharpe": -0.38063,
+   "from_": "2005-01-03",
+   "since_2015": -7.68774,
+   "sharpe_2015": -0.6056
+  },
+  "twin_eq_pp": -3.80373,
+  "poker": {
+   "trades": 4040,
+   "won": 0.52228,
+   "avg_win_pct": 2.24931,
+   "avg_loss_pct": -2.36713,
+   "ev_pct": 0.04393,
+   "ev_se_pct": 0.053
+  },
+  "detail": {
+   "breakouts": 22087,
+   "average_result_of_all_breakouts": -0.01479,
+   "average_result_score_above_0": 0.07578,
+   "money_markets": 132,
+   "weights": {
+    "r5": 0.016,
+    "r20": -0.027,
+    "r60": -0.009,
+    "r250": 0.015,
+    "high": -0.021,
+    "low": 0.015,
+    "volratio": -0.018,
+    "side": 0.081
+   },
+   "halves": [
+    {
+     "per_year_pct": 0.3484,
+     "se": 3.01772,
+     "sharpe": 0.02974,
+     "from_": "2005-01-03",
+     "since_2015": null,
+     "sharpe_2015": 0.0
+    },
+    {
+     "per_year_pct": 4.10698,
+     "se": 3.00732,
+     "sharpe": 0.38598,
+     "from_": "2015-01-01",
+     "since_2015": 4.60008,
+     "sharpe_2015": 0.43049
+    }
+   ]
+  },
+  "neighbours": null,
+  "check_after_first_look": {
+   "up-breakouts": {
+    "link": 0.00824,
+    "se": 0.02175,
+    "n": 13085,
+    "average_result": 0.07594
+   },
+   "down-breakouts": {
+    "link": 0.01765,
+    "se": 0.0406,
+    "n": 9002,
+    "average_result": -0.14669
+   }
+  }
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 10,
+  "clue_halflife": 5,
+  "active_share": 1.0,
+  "markets": 20,
+  "extra_late": 0,
+  "worlds": 60,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.38,
+    "se": 0.13,
+    "worlds_better": 0.1,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "weak": {
+    "gain": 1.05,
+    "se": 0.13,
+    "worlds_better": 0.87,
+    "found": 0.33,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 4.78,
+    "se": 0.12,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "strong": {
+    "gain": 11.67,
+    "se": 0.16,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 110.0
+   },
+   "as_measured": {
+    "gain": 9.44,
+    "se": 0.16,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 108.0
+   },
+   "misleading": {
+    "gain": -5.07,
+    "se": 0.16,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 94.0
+   },
+   "fading": {
+    "gain": 1.24,
+    "se": 0.12,
+    "worlds_better": 0.92,
+    "found": 0.27,
+    "kept_best_months": 100.0
+   },
+   "strong_late": {
+    "gain": 10.04,
+    "se": 0.14,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 108.0
+   },
+   "strong_double_cost": {
+    "gain": 10.26,
+    "se": 0.16,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 108.0
+   },
+   "strong_in_crashes": {
+    "gain": 11.45,
+    "se": 0.16,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 110.0
+   }
+  }
+ },
+ "forecast": {
+  "kind": "link of the frozen trend-fact score with the result of a breakout after 10 sessions, 421 markets, 2005-2025",
+  "link": 0.12552,
+  "se": 0.02988,
+  "p": 1e-05,
+  "n": 22087,
+  "periods": [
+   {
+    "name": "2005-2014",
+    "value": 0.0801,
+    "se": 0.04279
+   },
+   {
+    "name": "2015-2025",
+    "value": 0.17128,
+    "se": 0.04176
+   }
+  ],
+  "kind_note": "ranks; error from redrawn blocks of days"
+ },
+ "uses_checked": {
+  "opportunity identification": 0.29672
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 47 years of days like these (9.8 used). To prove the measured +0.30: about 536 years.",
+ "evidence_level": "estimated"
+}

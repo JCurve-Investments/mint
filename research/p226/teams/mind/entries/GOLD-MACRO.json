@@ -1,0 +1,223 @@
+{
+ "code": "GOLD-MACRO",
+ "team": "mind",
+ "aim": "Falling real yields or a falling dollar should lift gold next.",
+ "why_unresolved": "The link is mostly same-day, and the old test had a 16% chance to see one point.",
+ "method_was_ok": "partly: right data, weak test",
+ "missing": "Knowing the yield move before it happens.",
+ "fixable": "partly",
+ "fix": "Use both clues to size, not to switch gold off.",
+ "alternative": "Test on expected, not past, yield changes (interest-rate futures).",
+ "methods": [
+  "L",
+  "Byakugan"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Average of the 3-month fall in real yield and in the dollar sizes the gold half; gold 2004-2025 for the link, 2015-2025 for money.",
+ "best_use": "position sizing",
+ "goal": "find the clue",
+ "blocker": "The move is already in the price the same day.",
+ "unblocks": "Interest-rate futures around surprises.",
+ "previous_estimate": "Real yields -0.1 and -3.2% a year; dollar -0.5 and -4.9",
+ "previous_uncertainty": "error 1.6 % a year; 90% range -2.7 to 2.5 % a year; 16% chance of finding a useful 1.",
+ "shares_test_with": null,
+ "corrected_result": "MINT with it: -0.48 points a year at equal risk (error 0.47, 90% range -1.2 to +0.3, 2015-2025). There is no link with the next 5 sessions: -.010 (error .030).",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -0.39401,
+  "raw_se": 0.49554,
+  "eq_pp": -0.48468,
+  "se": 0.47141,
+  "lo": -1.21059,
+  "hi": 0.33717,
+  "p": 0.84225,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.3705,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.84701,
+  "by_year": {
+   "2015": -0.09,
+   "2016": 0.22,
+   "2017": 0.25,
+   "2018": -0.38,
+   "2019": -0.46,
+   "2020": -1.64,
+   "2021": -0.51,
+   "2022": -1.48,
+   "2023": -0.19,
+   "2024": 0.71,
+   "2025": -1.27
+  },
+  "without_best_year_pp": -0.7129,
+  "by_market": {
+   "bull": 0.44,
+   "bear": -1.66,
+   "sideways": -0.57,
+   "calm": 0.36,
+   "stormy": -1.33
+  },
+  "kept_best_months": 100.42814,
+  "turnover_per_year": 2.0972,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.076,
+   "+0.5": 0.28,
+   "+1": 0.683,
+   "+2": 0.995,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -0.52547,
+  "x2cost_pp": -0.58904,
+  "late_pp": -0.57507,
+  "over_twin": {
+   "gain": -0.52547,
+   "se": 0.4824,
+   "p": 0.8575,
+   "lo": -1.26604,
+   "hi": 0.31158
+  },
+  "average_multiple": 1.19363,
+  "detail": {
+   "each_alone": {
+    "dollar3m": [
+     -0.55534,
+     -0.00368
+    ],
+    "real3m": [
+     -0.53551,
+     -0.00865
+    ]
+   }
+  },
+  "neighbours": {
+   "filter": -0.60517,
+   "derisk": -0.25122,
+   "boost": -0.02864,
+   "direction": -0.8005
+  }
+ },
+ "lab": {
+  "format": "size",
+  "asset": "gold",
+  "horizon_days": 5,
+  "clue_halflife": 5,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 100,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.68,
+    "se": 0.05,
+    "worlds_better": 0.06,
+    "found": 0.0,
+    "kept_best_months": 99.0
+   },
+   "weak": {
+    "gain": -0.27,
+    "se": 0.06,
+    "worlds_better": 0.32,
+    "found": 0.01,
+    "kept_best_months": 100.0
+   },
+   "moderate": {
+    "gain": -0.0,
+    "se": 0.06,
+    "worlds_better": 0.49,
+    "found": 0.1,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 0.8,
+    "se": 0.07,
+    "worlds_better": 0.87,
+    "found": 0.45,
+    "kept_best_months": 101.0
+   },
+   "as_measured": {
+    "gain": -0.65,
+    "se": 0.06,
+    "worlds_better": 0.16,
+    "found": 0.0,
+    "kept_best_months": 99.0
+   },
+   "misleading": {
+    "gain": -1.11,
+    "se": 0.07,
+    "worlds_better": 0.04,
+    "found": 0.0,
+    "kept_best_months": 98.0
+   },
+   "fading": {
+    "gain": -0.38,
+    "se": 0.05,
+    "worlds_better": 0.25,
+    "found": 0.0,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 0.69,
+    "se": 0.06,
+    "worlds_better": 0.85,
+    "found": 0.39,
+    "kept_best_months": 100.0
+   },
+   "strong_double_cost": {
+    "gain": 0.48,
+    "se": 0.06,
+    "worlds_better": 0.79,
+    "found": 0.26,
+    "kept_best_months": 100.0
+   },
+   "strong_in_crashes": {
+    "gain": 0.9,
+    "se": 0.06,
+    "worlds_better": 0.96,
+    "found": 0.48,
+    "kept_best_months": 101.0
+   }
+  }
+ },
+ "forecast": {
+  "kind": "link with gold's next 5 sessions, 2004-2025",
+  "link": -0.01039,
+  "se": 0.03037,
+  "p": 0.63392,
+  "n": 5393,
+  "periods": [
+   {
+    "name": "2005-2012",
+    "value": 0.00905,
+    "se": 0.0561
+   },
+   {
+    "name": "2013-2018",
+    "value": -0.07027,
+    "se": 0.03433
+   },
+   {
+    "name": "2019-2025",
+    "value": -0.02139,
+    "se": 0.05724
+   }
+  ],
+  "kind_note": "ranks; error from redrawn blocks of days"
+ },
+ "uses_checked": {
+  "entry and exit": -0.60517,
+  "loss reduction": -0.25122,
+  "winner retention": -0.02864,
+  "direction": -0.8005,
+  "position sizing": -0.48468
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 14 years of days like these (9.9 used). The measured effect is not positive, so more data would be spent on showing how much it costs.",
+ "evidence_level": "estimated"
+}
