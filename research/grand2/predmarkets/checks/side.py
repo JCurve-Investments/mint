@@ -1,4 +1,4 @@
-import sys;sys.path.insert(0,__file__.rsplit('/',1)[0])
+import sys;sys.path.insert(0,__file__.rsplit('/',2)[0])
 from lib import *
 t=cached('design').sort_values(['ticker','ts'],kind='stable'); py=np.where(t.yes,t.c,100-t.c); k=t.ticker.cat.codes.values; y=t.yes.values
 dt=np.diff(t.ts.values).astype('timedelta64[us]').astype(float)/1e6

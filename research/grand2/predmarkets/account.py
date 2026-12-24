@@ -18,5 +18,5 @@ for nm,ks in sets.items():
             z=f.copy(); m=1 if fee=='real' else 2; z['g']=z.g-np.where(z.mk,(mfee(z.c,z.ts) if fee=='real' else mfee(z.c,None,True)),tfee(z.c)*m)-np.where(z.mk|(fee=='real'),0,1.)
             s,i=port.run(z,A0,fee='maker',feemult=0); q=port.summary(s,A0,a,b,i); R.append(dict(book=nm,account=A0,fee=fee,**q))
             if A0==10000 and fee=='real' and nm=='T + M strict': 
-                s=s.reindex(pd.date_range(a,b),fill_value=0.); s.rename_axis('date').rename('pnl_per_10000').to_csv(H+('/out/daily.csv' if which=='late' else '/out/daily_design.csv'),float_format='%.2f')
+                s=s.reindex(pd.date_range(a,b),fill_value=0.); s.rename_axis('date').rename('pnl_per_10000').to_csv(H+('/out/account_daily_late.csv' if which=='late' else '/out/account_daily_design.csv'),float_format='%.2f')
 R=pd.DataFrame(R); R.to_csv(H+f'/out/account_{which}.csv',index=False,float_format='%.3f'); pd.set_option('display.width',250); print(R.round(2).to_string(index=False))

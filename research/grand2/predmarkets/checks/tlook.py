@@ -1,5 +1,5 @@
 """Look inside rule T on design data"""
-import sys;sys.path.insert(0,__file__.rsplit('/',1)[0])
+import sys;sys.path.insert(0,__file__.rsplit('/',2)[0])
 from sim import *
 t=cached('design');T=ruleT(t);z=pick(T,35,0,24).copy();z['net']=z.g-tfee(z.c2);z['r']=z.net/z.stake*100;z.to_parquet('/home/user/w/run/r2/predmarkets/T35.parquet')
 def show(z,by):

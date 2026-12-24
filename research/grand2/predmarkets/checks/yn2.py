@@ -1,4 +1,4 @@
-import sys;sys.path.insert(0,__file__.rsplit('/',1)[0])
+import sys;sys.path.insert(0,__file__.rsplit('/',2)[0])
 from sim import *
 t=cached('design');A=ruleM(t);T=ruleT(t);R=[]
 z=pick(T,50,0,1e9)

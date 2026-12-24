@@ -1,4 +1,4 @@
-import sys;sys.path.insert(0,__file__.rsplit('/',1)[0])
+import sys;sys.path.insert(0,__file__.rsplit('/',2)[0])
 from lib import *
 M=markets();M=M[M.close<'2024-07-01'].copy();print('strike field present',M.strike.notna().mean().round(3)); M['k']=M.ticker.str.rsplit('-',n=1).str[1].str[0]
 e=M.groupby('event').k.agg(B=lambda s:(s=='B').sum(),T=lambda s:(s=='T').sum(),n='size');ex=e[(e.B>=3)&(e['T']<=2)&(e.B+e['T']==e.n)]

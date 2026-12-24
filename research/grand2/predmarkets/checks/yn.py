@@ -1,4 +1,4 @@
-import sys;sys.path.insert(0,__file__.rsplit('/',1)[0])
+import sys;sys.path.insert(0,__file__.rsplit('/',2)[0])
 from lib import *
 t=cached('design');t['band']=pd.cut(t.c,BANDS,labels=BN); t['g']=100*t.win-t.c; R=[]
 for (y,b),x in t.groupby(['yes','band'],observed=True):

@@ -1,4 +1,4 @@
-import sys;sys.path.insert(0,__file__.rsplit('/',1)[0])
+import sys;sys.path.insert(0,__file__.rsplit('/',2)[0])
 from lib import *
 t=cached('design');t['r']=(100*t.win-t.c)/t.c*100;t['mr']=(t.c-100*t.win)/(100-t.c)*100
 print('mean of single-trade returns: taker %.1f%%, maker %.1f%%; total profit over total stake: taker %.2f%%, maker %.2f%%'%(t.r.mean(),t.mr.mean(),((100*t.win-t.c)*t.n).sum()/(t.c*t.n).sum()*100,((t.c-100*t.win)*t.n).sum()/((100-t.c)*t.n).sum()*100))
