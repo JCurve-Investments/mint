@@ -1,6 +1,6 @@
 """FINAL-109 rules team: new panels, paired rules, and the three-level model. Run from /tmp/work/f109_rules."""
 import sys, os, pickle, json, warnings; warnings.filterwarnings("ignore")
-sys.path[:0] = ["/home/user/mint/research/resolve153/teams/quant/code", "/home/user/mint/research/p226/teams/volopt/code", "/home/user/mint/research/final109"]
+sys.path[:0] = ["/home/user/mint/research/resolve153/teams/quant/code", "/home/user/mint/research/final109"]
 import qx; from qx import *; import status
 F1 = f"{b.RAW}/f109_rules"; WD = "/tmp/work/f109_rules"; KB, KG = 13.48, 4.65          # points a year per 1.0 of yearly reward for risk: Bitcoin half, gold half
 def early():
@@ -32,11 +32,11 @@ def draws(T, ppy, B=1500, seed=5):
     if len(T) < 1: return None
     ks = sorted(set().union(*[s.index for s in T.values()])); A = np.stack([s.reindex(ks).fillna(0).values for s in T.values()], 1); K = len(ks); p = float(ppy)
     def val(Z): n = np.maximum(Z[..., 0], 1); f = lambda x, xx: (x / n) / np.sqrt(np.maximum(xx / n - (x / n) ** 2, 1e-12)) * np.sqrt(p); return f(Z[..., 1], Z[..., 2]) - f(Z[..., 3], Z[..., 4])
-    tot = A.sum(0); good = (tot[:, 2] > 1e-9) & (tot[:, 4] > 1e-9); A = A[:, good]; tot = tot[good]; v = val(tot); C = np.random.default_rng(seed).multinomial(K, np.ones(K) / K, B).astype(float); Z = np.tensordot(C, A, 1); d = val(Z); d = np.where((Z[..., 0] >= np.maximum(150, .3 * tot[:, 0])) & (Z[..., 4] > .15 * tot[:, 4]), d, np.nan); ok = (np.isfinite(d).mean(0) > .5); return v[ok], d[:, ok], np.array(list(T))[good][ok]
+    tot = A.sum(0); good = (tot[:, 2] > 1e-9) & (tot[:, 4] > 1e-9); A = A[:, good]; tot = tot[good]; v = val(tot); C = np.random.default_rng(seed).multinomial(K, np.ones(K) / K, B).astype(float); Z = np.tensordot(C, A, 1); d = val(Z); d = np.where((Z[..., 0] >= np.maximum(150, .3 * tot[:, 0])) & (Z[..., 4] > .15 * tot[:, 4]), d, np.nan); ok = (np.isfinite(d).mean(0) > .5); return v[ok], d[:, ok], np.array(list(T))[good][ok], tot[ok, 0] / p
 G = np.r_[0, np.geomspace(.003, .5, 40)]; GW = np.r_[.003 / 2, np.gradient(G)[1:]]; GW = GW / GW.sum()                 # grid and flat prior weight
 def klass(dr):
-    """For each true spread tau: class mean, its error, and the likelihood of tau from deviations around the class mean."""
-    v, d, _ = dr; n = len(v); w0 = 1 / np.nanvar(d, 0); w0 /= w0.sum(); common = np.nansum(d * w0, 1) / np.nansum(np.isfinite(d) * w0, 1); e = np.maximum(np.nanstd(d - common[:, None], 0), 1e-4) if n > 3 else np.nanstd(d, 0); R = []
+    """For each true spread tau between markets: class mean, its error, likelihood of tau. A market's own error is taken as (typical error of its class for one year) / root of its years: its own measured error is small exactly when the rule hardly acted there, and weighting by it would favour markets where nothing happened."""
+    v, d, _, yr = dr; n = len(v); scale = lambda e: np.sqrt(np.mean(np.sort(e ** 2 * yr)[int(.025 * n):max(1, n - int(.025 * n))]) / yr); w0 = yr / yr.sum(); common = np.nansum(d * w0, 1) / np.nansum(np.isfinite(d) * w0, 1); e = np.maximum(scale(np.nanstd(d - common[:, None], 0)), 1e-4) if n > 3 else np.nanstd(d, 0); R = []
     for t in G:
         w = 1 / (e ** 2 + t ** 2); W_ = w / w.sum(); m = float(W_ @ v); q = np.nansum(d * W_, 1) / np.nansum(np.isfinite(d) * W_, 1); s2 = float(np.nanvar(q) + t ** 2 * (W_ ** 2).sum()); l = -.5 * float((np.log(e ** 2 + t ** 2) + (v - m) ** 2 * w).sum() + np.log(w.sum())) if n > 3 else 0.; R.append((m, s2, l))
     R = np.array(R); p = np.exp(R[:, 2] - R[:, 2].max()) * GW; p /= p.sum(); mu = float(p @ R[:, 0]); return dict(m=R[:, 0], s2=R[:, 1], p=p, mean=mu, se=float(np.sqrt(p @ (R[:, 1] + (R[:, 0] - mu) ** 2))), tau=float(p @ G), n=n, better=float((v > 0).mean()))
