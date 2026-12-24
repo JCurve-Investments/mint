@@ -30,3 +30,6 @@ A made-up check is run for G only: does monthly averaging plus the one-month ski
 - FG-DISP, SHARES-BTC, MARKETS1-COMPANY, REV2-FEAT: ten to 172 markets used; pooling decides.
 - FG-GOLDPREM: all weeks of the only free premium record are used. VIEWS-BTC: daily page views come too late; hourly dumps are too large for this machine.
 - GOLD-LEARN: 388 markets used; only new years add.
+
+## Amendments
+1. **Before any result of T or C.** FRED no longer serves the mark, French franc and lira. The Danish krone (tied to the mark) stands in for the mark; the franc and lira are dropped. Test T has six currencies, not eight.
