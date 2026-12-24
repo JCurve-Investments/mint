@@ -13,13 +13,20 @@ pr('C3 costs x2', rank_test(Us, cm=2.))
 pr('C1 from 2015 only', compare({c: [Mk(c, m.name, pd.Series(m.r, m.ix)['2014-01-01':]) for m in M[c] if (m.ix >= '2014-01-01').sum() > 500] for c in M}, F_prop))
 met = [m for m in M['raw'] if m.name in ('SI=F', 'PL=F', 'PA=F', 'HG=F')]; pr('C1 other metals', compare(dict(raw=met), F_prop)); pr('C2 other metals', compare(dict(raw=met), F_abst))
 # band: MINT's no-trade zone against none and others, on/off rule
-for bd in (0., .1, .5, 9.): pr(f'on/off band {bd} v .25', q(F_on, band=bd, band_o=.25))
+for bd in (0., .1, .5): pr(f'on/off band {bd} v .25', q(F_on, band=bd, band_o=.25))
 pr('on/off band 0 v .25, costs x2', q(F_on, band=0., band_o=.25, cm=2.))
+# the cap (found on MINT: +.63 with cap 1.0 for .85; .85 and 1.0 over a typical .8 are 1.06 and 1.25 here)
+def cap_run(m, k): s_ = m.u; med = pd.Series(m.sd).expanding(100).median().values; m.u = np.minimum(k, med / m.sd); x = m.run(F_on(m.z, m.two)); m.u = s_; return pd.Series(norm(x[0], m.ppy), m.ix[m.start:])
+for hi_, lo_ in ((1.25, 1.06), (1.5, 1.06), (2., 1.06)):
+    V, E, C = [], [], {}
+    for c in M: d = daily([cap_run(m, hi_) - cap_run(m, lo_) for m in M[c]]).dropna(); v, e = boot(d.values, M[c][0].ppy); V.append(v); E.append(e); C[c] = [round(v, 4), round(e, 4)]
+    pr(f'cap {hi_} v {lo_}', dict(pool(V, E), classes=C))
 # always hold against the signal
-pr('always hold v on/off', q(lambda z, t: np.where(np.isfinite(z), 1., 0.) * (not t) + (t * F_on(z, t) if t else 0)))
+M_ = M; M = {k: v for k, v in M.items() if k != 'fx'}; pr('always hold v on/off (no currencies)', q(lambda z, t: np.where(np.isfinite(z), 1., 0.) * (not t) + (t * F_on(z, t) if t else 0))); M = M_
 save('panel_neighbours', O); O = {}
+CM = [1.]
 def sp(m, F):
-    x = m.run(F)[0]; return pd.Series(norm(x, m.ppy), m.ix[m.start:])
+    x = m.run(F, cm=CM[0])[0]; return pd.Series(norm(x, m.ppy), m.ix[m.start:])
 def cmpF(fF, fO=None, cls=None):
     V, E, C = [], [], {}
     for c in cls or M:
@@ -56,4 +63,6 @@ for c in M:
     for m in M[c]: m.start = int(np.argmax(np.isfinite(PRE[m.name])))
 pr('expected-return sizing v on/off', cmpF(lambda m: nz(np.clip(PRE[m.name], -2 if m.two else 0, 2)), f0))
 pr('expected-return sizing v proportional', cmpF(lambda m: nz(np.clip(PRE[m.name], -2 if m.two else 0, 2)), lambda m: nz(F_prop(m.z, m.two))))
+CM[0] = 0.; pr('expected-return sizing v on/off, NO costs', cmpF(lambda m: nz(np.clip(PRE[m.name], -2 if m.two else 0, 2)), f0)); CM[0] = 1.
+pr('expected return only as a filter (stay in the trend only if forecast above 0)', cmpF(lambda m: f0(m) * (np.sign(nz(PRE[m.name])) == np.sign(f0(m))), f0))
 save('panel_expected_return', O)

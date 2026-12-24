@@ -14,6 +14,7 @@ print('MINT rebuilt', stat(BASE['2020-01-01':'2025-06-26']), stat(BASE)); O['min
 one = lambda p, sd: np.where(np.isfinite(sd), 1., np.nan); cb, cg = (lambda w: float(w[w > 0].mean()))(B0[1][ix]), (lambda w: float(w[w > 0].mean()))(G0[1][ix]); O['average size when on'] = [cb, cg]
 design('off: signal (always hold)', dict(sig=one), dict(sig=one)); design('off: signal, Bitcoin only', dict(sig=one)); design('off: signal, gold only', {}, dict(sig=one))
 design('off: volatility sizing', dict(const=cb), dict(const=cg)); design('off: no-trade band', dict(band=0.), dict(band=0.)); design('off: brake', dict(brake=False), dict(brake=False)); design('off: cap .85', dict(cap=1.), dict(cap=1.))
+design('cap .7', dict(cap=.7), dict(cap=.7)); design('cap 1, Bitcoin only', dict(cap=1.)); design('cap 1, gold only', {}, dict(cap=1.))
 S1 = [account(btc_leg(hours=(h,))[0], G0[0]) for h in (0, 6, 12, 18)]; rec('off: four-times split (one hour, average of 4)', sum(S1) / 4); gs = [b.gain(BASE, s)['gain'] for s in S1]; O['off: four-times split (one hour, average of 4)'] = dict(pp=round(np.mean(gs), 2), each=np.round(gs, 2).tolist(), since2020=[round(np.mean([b.gain(BASE['2020':], s['2020':])['gain'] for s in S1]), 2)]); ALL.pop('off: four-times split (one hour, average of 4)'); print(O['off: four-times split (one hour, average of 4)'])
 rec('off: funding pair', account(B0[0], G0[0], carry=False)); rec('off: T-bills on idle gold money', account(B0[0], gold_leg(cash=False)[0])); rec('off: gold half (all Bitcoin)', account(B0[0], G0[0], 1.) + .5 * M0.carry); rec('off: Bitcoin half (all gold)', account(B0[0], G0[0], 0.) - .5 * M0.carry)
 part = list(ALL)
@@ -33,7 +34,7 @@ design('vote of speeds (repeat)', dict(sig=bsp((10, 30, 90, 180), on=True)), dic
 ab = lambda on, off: ((lambda p, sd: F_abst(np.r_[np.full(30, np.nan), np.log(p[30:] / p[:-30]) / (sd[30:] * 30 ** .5)], False, on, off))); ag = lambda on, off: ((lambda p, sd: F_abst(gz(p, 50, 200) / (sd * kgap(50, 200)), False, on, off)))
 design('stay out of weak trends (C2 rule)', dict(sig=ab(.5, .25)), dict(sig=ag(.5, .25)))
 for k in (2, 5, 10): design(f'rule looked at every {k} days', dict(every=k), dict(every=k))
-design('event only (size fixed at entry)', dict(band=9.), dict(band=9.))
+design('event only (size fixed at entry)', dict(freeze=True), dict(freeze=True))
 S = pd.read_parquet(f'{A}/split_schemes.parquet')
 for k in S:
     if k != 'fixed': rec('split: ' + k, S[k])
