@@ -1,0 +1,205 @@
+{
+ "code": "S6-H2",
+ "team": "early",
+ "previous_estimate": "p 0.98 Bitcoin, 0.82 gold",
+ "previous_uncertainty": "not reported",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -1.94295,
+  "raw_se": 0.80732,
+  "eq_pp": -2.53698,
+  "se": 0.81574,
+  "lo": -3.86124,
+  "hi": -1.19454,
+  "p": 0.9985,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -14.68885,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.71912,
+  "by_year": {
+   "2015": 0.62,
+   "2016": -1.52,
+   "2017": -8.85,
+   "2018": 3.24,
+   "2019": 0.32,
+   "2020": -5.21,
+   "2021": -2.43,
+   "2022": -1.64,
+   "2023": -3.25,
+   "2024": -4.5,
+   "2025": -1.64
+  },
+  "without_best_year_pp": -3.16416,
+  "by_market": {
+   "bull": -4.19,
+   "bear": 0.79,
+   "sideways": -3.37,
+   "calm": -3.2,
+   "stormy": -1.88
+  },
+  "kept_best_months": 92.40665,
+  "turnover_per_year": null,
+  "capital_share": 0.22043,
+  "chance_of_seeing": {
+   "+0.1": 0.064,
+   "+0.5": 0.151,
+   "+1": 0.338,
+   "+2": 0.79,
+   "+3": 0.979,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -3.79184,
+  "late_pp": -3.55586,
+  "alone": {
+   "per_year_pct": -9.25784,
+   "sharpe": -0.69171,
+   "sharpe_all_years": -0.79636,
+   "first": "2001-01-02",
+   "link_with_mint": 0.00829
+  },
+  "poker": {
+   "trades": 751,
+   "won": 0.44341,
+   "avg_win_pct": 1.00616,
+   "avg_loss_pct": -1.19237,
+   "ev_pct": -0.21752,
+   "ev_se_pct": 0.05227
+  }
+ },
+ "forecast": {
+  "link": -0.03295,
+  "se": 0.01368,
+  "p": 0.99201,
+  "n": 7736,
+  "markets": 21,
+  "markets_right": 7,
+  "periods": [
+   {
+    "name": "first half",
+    "value": -0.04231,
+    "se": 0.01935
+   },
+   {
+    "name": "second half",
+    "value": -0.0236,
+    "se": 0.01935
+   }
+  ],
+  "note": "error of each half taken as 1.4 times the whole"
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "gold",
+  "horizon_days": 5,
+  "clue_halflife": 3,
+  "active_share": 0.3,
+  "markets": 10,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -2.06,
+    "se": 0.08,
+    "worlds_better": 0.01,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "weak": {
+    "gain": 0.73,
+    "se": 0.08,
+    "worlds_better": 0.77,
+    "found": 0.19,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 4.09,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "strong": {
+    "gain": 10.83,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 109.0
+   },
+   "as_measured": {
+    "gain": -1.95,
+    "se": 0.09,
+    "worlds_better": 0.05,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "misleading": {
+    "gain": -5.62,
+    "se": 0.09,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 93.0
+   },
+   "fading": {
+    "gain": 0.75,
+    "se": 0.08,
+    "worlds_better": 0.81,
+    "found": 0.14,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 6.64,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 105.0
+   },
+   "strong_double_cost": {
+    "gain": 9.08,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 108.0
+   },
+   "strong_in_crashes": {
+    "gain": 10.81,
+    "se": 0.11,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 110.0
+   }
+  },
+  "note": "Clue acts on few days. The lab counts a link over all days, so its strengths weak, moderate and strong are very strong on the active days. as_measured uses our active-day link times the root of the active share."
+ },
+ "uses_checked": {
+  "non-directional income": {
+   "eq_pp": -2.53698,
+   "se": 0.81574,
+   "secondary": false
+  }
+ },
+ "aim": "Learn whether surprises drift more when traders lean the wrong way.",
+ "why_unresolved": "43 events in one market can't show an effect that needs two conditions.",
+ "method_was_ok": "partly: far too few events",
+ "missing": "Many markets with position data",
+ "fixable": "yes",
+ "fix": "21 futures markets from 2000: 7,700 market-events.",
+ "alternative": "Follow the change in positions the week after",
+ "methods": [
+  "Byakugan",
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "On release days when a market moves against speculators' position, follow the move for 5 sessions. Cost .04% a side. Income stream.",
+ "corrected_result": "The opposite happened: moves against the crowd partly reversed (link -.033, error .014; 7 of 21 markets right). The history was big enough and the idea fails. Money: -2.54 points a year at equal risk, error 0.82, 90% range -3.86 to -1.19.",
+ "best_use": "non-directional income",
+ "evidence_needed": "None for this direction. The reverse was seen afterwards and may only be tested on new data. Error 0.82 points a year over 10 years. To see +1 point: about 40 years like these; to see its own size (-2.54): about 6 years.",
+ "goal": "find the clue",
+ "evidence_level": "none"
+}

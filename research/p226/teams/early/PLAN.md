@@ -46,3 +46,13 @@ Signs, lags, windows below are those of the original study unless "corrected" is
 S3-SPEED words: up = surge, soar, rally, jump, gain, approve, adopt, bullish, record high, buys, launch, partner; down = crash, plunge, drop, fall, hack, ban, lawsuit, sue, bearish, sell-off, slump, fraud, reject, liquidat. Both or none = no trade.
 **Method experiments (shared).** L: perfect-clue ceiling and clues of known link on real BTC and gold history, against each entry's own error. Shadow Clone: the five uses learn on practice worlds which use pays most for a weak slow clue, frozen, then exam. Return by Death: MINT's ten worst months, clues known before, one fixed change (half size when at least two warned) tested on the other months.
 ## Amendments
+Changes made after the plan was committed. None changes a sign.
+- LIQUIDITY-BTC: the panel held 12 markets, not all 21. A luck check for the 13-week link was added.
+- BYAKUGAN: order book depth was not available, so the score has four parts.
+- LAT-SPEED: a "new buy" is a rise of the holding by more than .02 on a release day.
+- ANT-GAP: extra contract series were refused by the odds service, so only the stored contracts were used.
+- VV-FLOW: open positions come from the longer Binance record (September 2020 on); the short store gives the same answer.
+- HYBD-CRASH: the many-coin test was also run inside storminess thirds. A first version ranked the thirds together and gave a false link of .107; it was wrong and is replaced (.047, error .032).
+- V2-MONTHEND: 11 foreign share indexes were added as an extra check, with mid-month as control. The rule was written before the result was seen.
+- Added after seeing results, and labelled so: India's change alone (FG-GOLDPREM), the neutral coin book (CAUSES-COINS), and 2% bets (ANT-GAP).
+- Laboratory: it counts a link over all days, so our active-day links were multiplied by the root of the active share. Eight entries were run again for this.

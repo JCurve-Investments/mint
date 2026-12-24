@@ -1,0 +1,192 @@
+{
+ "code": "HYBD-CRASH",
+ "team": "early",
+ "previous_estimate": "Forecast -0.0035 (p 0.67); size cut +0.9% a year, fall 38% against 42%",
+ "previous_uncertainty": "0.76 % a year, Bitcoin overlay",
+ "real": {
+  "window": [
+   "2021-09-29",
+   "2025-06-30"
+  ],
+  "days": 1371,
+  "raw_pp": 0.05535,
+  "raw_se": 0.1528,
+  "eq_pp": 0.26544,
+  "se": 0.15413,
+  "lo": 0.00596,
+  "hi": 0.51616,
+  "p": 0.04625,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -10.57353,
+  "sharpe_mint": 1.41261,
+  "sharpe_new": 1.43338,
+  "by_year": {
+   "2021": -0.16,
+   "2022": 0.75,
+   "2023": -0.04,
+   "2024": 0.35,
+   "2025": 0.1
+  },
+  "without_best_year_pp": 0.0201,
+  "by_market": {
+   "bull": 0.47,
+   "bear": 0.3,
+   "sideways": 0.03,
+   "calm": 0.27,
+   "stormy": 0.25
+  },
+  "kept_best_months": 100.20328,
+  "turnover_per_year": 0.18662,
+  "capital_share": null,
+  "chance_of_seeing": {
+   "+0.1": 0.16,
+   "+0.5": 0.945,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.531,
+  "twin_pp": 0.14121,
+  "x2cost_pp": 0.21547,
+  "late_pp": 0.12537,
+  "over_twin": {
+   "gain": 0.14121,
+   "se": 0.16182,
+   "p": 0.19725,
+   "lo": -0.12735,
+   "hi": 0.40533
+  },
+  "average_multiple": 0.97416
+ },
+ "forecast": {
+  "link": 0.01697,
+  "se": 0.0455,
+  "p": 0.35462,
+  "n": 78524,
+  "markets": 136,
+  "markets_right": 82,
+  "periods": [
+   {
+    "name": "first half",
+    "value": -0.00018,
+    "se": 0.06435
+   },
+   {
+    "name": "second half",
+    "value": 0.0341,
+    "se": 0.06435
+   }
+  ],
+  "note": "error of each half taken as 1.4 times the whole"
+ },
+ "lab": {
+  "format": "derisk",
+  "asset": "btc",
+  "horizon_days": 10,
+  "clue_halflife": 7,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.25,
+    "se": 0.08,
+    "worlds_better": 0.38,
+    "found": 0.03,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": -0.09,
+    "se": 0.07,
+    "worlds_better": 0.45,
+    "found": 0.05,
+    "kept_best_months": 98.0
+   },
+   "moderate": {
+    "gain": 0.36,
+    "se": 0.07,
+    "worlds_better": 0.63,
+    "found": 0.11,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 1.18,
+    "se": 0.08,
+    "worlds_better": 0.92,
+    "found": 0.35,
+    "kept_best_months": 101.0
+   },
+   "as_measured": {
+    "gain": -0.23,
+    "se": 0.08,
+    "worlds_better": 0.37,
+    "found": 0.06,
+    "kept_best_months": 98.0
+   },
+   "misleading": {
+    "gain": -1.02,
+    "se": 0.07,
+    "worlds_better": 0.11,
+    "found": 0.01,
+    "kept_best_months": 97.0
+   },
+   "fading": {
+    "gain": 0.06,
+    "se": 0.07,
+    "worlds_better": 0.49,
+    "found": 0.08,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 1.11,
+    "se": 0.08,
+    "worlds_better": 0.87,
+    "found": 0.41,
+    "kept_best_months": 101.0
+   },
+   "strong_double_cost": {
+    "gain": 1.02,
+    "se": 0.07,
+    "worlds_better": 0.89,
+    "found": 0.32,
+    "kept_best_months": 101.0
+   },
+   "strong_in_crashes": {
+    "gain": 1.16,
+    "se": 0.07,
+    "worlds_better": 0.92,
+    "found": 0.43,
+    "kept_best_months": 101.0
+   }
+  }
+ },
+ "uses_checked": {
+  "loss reduction": {
+   "eq_pp": 0.26544,
+   "se": 0.15413,
+   "secondary": false
+  }
+ },
+ "aim": "Learn whether crowded borrowing raises the odds of a crash.",
+ "why_unresolved": "Few crashes on one coin, and the gain might be lower exposure only.",
+ "method_was_ok": "partly: no fair twin, one coin",
+ "missing": "A twin with the same average holding; many coins",
+ "fixable": "yes",
+ "fix": "Added the twin, and asked the crash question of 136 coins.",
+ "alternative": "Crash odds from option prices",
+ "methods": [
+  "Observation Haki",
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "MINT's Bitcoin is reduced when the old model's crash odds are above their average, against a twin with the same average holding. Panel: unusually high borrowing cost and a 20% fall within 10 days.",
+ "corrected_result": "A very small gain, half of it above the twin. It leans on one year: without it, +0.02. Crowded coins fell 27% of the time against 25%, but on the same day no more than the others (-1.4 points, error 1.5). So crowding marks bad days for all coins, weakly. Money: +0.27 points a year at equal risk, error 0.15, 90% range +0.01 to +0.52.",
+ "best_use": "loss reduction",
+ "evidence_needed": "Separate market-wide falls are what counts, not coins, and they are few. Error 0.15 points a year over 4 years. To see +1 point: about 1 years like these; to see its own size (+0.27): about 8 years.",
+ "goal": "survive",
+ "evidence_level": "estimated"
+}
