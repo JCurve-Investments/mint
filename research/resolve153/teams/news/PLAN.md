@@ -52,3 +52,4 @@ Money on MINT's days: res.judge or the original trade account, with the AI's sid
 ## Amendments
 1. (before scoring) After 1,070 shuffled cards I read only the 971 alerts still unread, so all 1,665 alerts and about 376 random other events are covered (2,041 in all) instead of 2,665. Reason: length. Tests on "every call" weight the random other events up to their true share.
 2. (before scoring) The share headlines come through the public viewer page by page, because the bulk file sits on a host this session may not reach. The first pages in order are used (the set is shuffled), so the sample is random.
+3. (after scoring the first 2,041) I go back and read the 624 other events of the original random draw that amendment 1 had dropped, to finish the plan as first written. They are scored on their own first, because I had by then seen the overall result (AI side alone +.082, error .041; with MINT's veto +.023, error .040).
