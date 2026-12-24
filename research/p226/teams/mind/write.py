@@ -75,6 +75,7 @@ def main():
         if c == "S2-V1": lb = dict(lb, note="Only the wider band is in these worlds; financing cannot be simulated.")
         nb = x.pop("neighbours", None)
         for k_, v in x.items(): r.setdefault("detail", {})[k_] = v
+        if c == "S2-CLUES": r["chance_of_seeing"] = None; r["chance_of_seeing_own_size"] = None; r["capital_share"] = 0.; r["note"] = "The gate never opened, so error 0 means no trade, not certainty. The ungated version has error .86."
         r["neighbours"] = nb; chk = f"{RES}/check_{c}.json"
         if os.path.exists(chk): r["check_after_first_look"] = json.load(open(chk))
         if f and f.get("n") == 0: f = {}
