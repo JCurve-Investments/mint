@@ -1,0 +1,122 @@
+{
+ "code": "WORD-MODEL",
+ "team": "news",
+ "own": {
+  "window": [
+   "2021-02-03",
+   "2025-02-02"
+  ],
+  "days": 1461,
+  "raw_pp": -4.0099,
+  "raw_se": 2.56603,
+  "eq_pp": -3.39865,
+  "se": 2.33143,
+  "lo": -6.91526,
+  "hi": 0.69295,
+  "p": 0.9195,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -11.84758,
+  "sharpe_mint": 1.2746,
+  "sharpe_new": 1.00848,
+  "by_year": {
+   "2021": 0.75,
+   "2022": -2.04,
+   "2023": -12.59,
+   "2024": 0.42,
+   "2025": -0.13
+  },
+  "without_best_year_pp": -4.46643,
+  "by_market": {
+   "bull": -8.6,
+   "bear": 1.02,
+   "sideways": -2.06,
+   "calm": -4.74,
+   "stormy": -1.4
+  },
+  "kept_best_months": 86.65185,
+  "turnover_per_year": 9.49863,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.055,
+   "+0.5": 0.076,
+   "+1": 0.112,
+   "+2": 0.216,
+   "+3": 0.36,
+   "+5": 0.691
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -3.37822,
+  "x2cost_pp": -5.86962,
+  "late_pp": -2.29129,
+  "over_twin": {
+   "gain": -3.37822,
+   "se": 2.20583,
+   "p": 0.92875,
+   "lo": -6.71533,
+   "hi": 0.50127
+  },
+  "average_multiple": 0.95023
+ },
+ "cause": "overfitting or unsuitable learner",
+ "fault": "both",
+ "methods": [
+  "Shadow Clones"
+ ],
+ "diagnosis": "Thousands of words and few days. With 20,647 test company-days the model still had no link.",
+ "correction": "Trained on earlier years only, tested 2013 to 2020.",
+ "test": "Ridge on words, five sessions.",
+ "new_data": "Company headlines 2009 to 2020 with next-day prices, never used here.",
+ "result": "Shares: link -0.010 (error 0.007) from 20647 company-days. Bitcoin (Project 226): +0.021 (error 0.033). Pooled -0.002 (error 0.016), upper end 0.025; costs need 0.015.  Money, reused from Project 226: -3.40 (error 2.33).",
+ "missing_evidence": "Five-day links differ between markets by about .018, so shares alone cannot settle Bitcoin. A coin panel is missing.",
+ "next_step": "Low priority: a reader that already knows language does better.",
+ "class_proposed": 5,
+ "class_reason": "The pooled range reaches 0.025, above the 0.015 needed, so it cannot be ruled out; the best estimate would not pay.",
+ "pooled": {
+  "link": -0.00227,
+  "se": 0.01645,
+  "lo": -0.02933,
+  "hi": 0.0248,
+  "p": 0.55477,
+  "disagree_p": 0.40971,
+  "parts": [
+   {
+    "what": "Project 226's own number for Bitcoin or gold",
+    "link": 0.02085,
+    "se": 0.03251,
+    "own": true
+   },
+   {
+    "what": "company headlines",
+    "link": -0.01022,
+    "se": 0.00746,
+    "own": false
+   }
+  ]
+ },
+ "equivalence": {
+  "edge": -0.00227,
+  "se": 0.01645,
+  "hi": 0.0248,
+  "needed": 0.01518,
+  "below": false,
+  "p_below": 0.14446,
+  "power": 0.23512
+ },
+ "new_evidence": [
+  {
+   "what": "company headlines 2009 to 2020",
+   "link": -0.01022,
+   "se": 0.00746,
+   "p": 0.91472,
+   "n": 20647,
+   "new": true,
+   "net": false
+  }
+ ],
+ "limits": "Companies without a price today are missing; that hardly matters because each share is compared with the others on the same day.",
+ "gold": "not applicable: MINT's news calls were replayed on Bitcoin only",
+ "btc": {
+  "gain": -3.39865,
+  "se": 2.33143
+ }
+}

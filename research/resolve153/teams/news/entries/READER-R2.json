@@ -1,0 +1,128 @@
+{
+ "code": "READER-R2",
+ "team": "news",
+ "own": {
+  "window": [
+   "2020-08-29",
+   "2025-02-06"
+  ],
+  "days": 1623,
+  "raw_pp": -0.99955,
+  "raw_se": 1.48499,
+  "eq_pp": -1.75656,
+  "se": 1.31392,
+  "lo": -3.92899,
+  "hi": 0.41943,
+  "p": 0.90825,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -13.52072,
+  "sharpe_mint": 1.66452,
+  "sharpe_new": 1.53933,
+  "by_year": {
+   "2020": -1.92,
+   "2021": -2.25,
+   "2022": -0.82,
+   "2023": -1.91,
+   "2024": -1.0,
+   "2025": 0.09
+  },
+  "without_best_year_pp": -1.8381,
+  "by_market": {
+   "bull": -3.07,
+   "bear": -0.89,
+   "sideways": -0.91,
+   "calm": -0.53,
+   "stormy": -3.27
+  },
+  "kept_best_months": 91.72931,
+  "turnover_per_year": null,
+  "capital_share": 0.40398,
+  "chance_of_seeing": {
+   "+0.1": 0.058,
+   "+0.5": 0.103,
+   "+1": 0.188,
+   "+2": 0.451,
+   "+3": 0.738,
+   "+5": 0.985
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -3.0975,
+  "late_pp": -1.63135,
+  "gross_pp": -0.41667,
+  "own": {
+   "sr": -0.47083,
+   "se": 0.57839,
+   "p": 0.79219,
+   "lo": -1.42228,
+   "hi": 0.48062,
+   "n": 1623,
+   "years": 4.44658
+  },
+  "link_with_mint": 0.04027,
+  "worth_if_perfectly_sized": 0.0
+ },
+ "cause": "weak but possibly real signal",
+ "fault": "neither, too little data",
+ "methods": [
+  "Observation Haki",
+  "Shadow Clones"
+ ],
+ "diagnosis": "Weeks of data could not show a weak link. 27,371 company-days can.",
+ "correction": "The same question on shares with their own headlines.",
+ "test": "Label of the day against the next day's return above the average share; whole dates kept together. Plus my daily Bitcoin reading.",
+ "new_data": "28,599 dated headlines of 1,291 US companies, 2009 to 2020, never used here.",
+ "result": "Shares: link +0.023 (error 0.007), positive in both halves (+0.041, +0.011), but right only 50.9% and a loss after .05% a side. Bitcoin by day: -0.007 (error 0.036). Pooled +0.020 (error 0.010); costs need 0.033. Money: -1.76 points a year (error 1.31, range -3.9 to +0.4; doubled costs -3.1).",
+ "missing_evidence": "The pooled range just reaches the need. Another independent market with its own headlines, best other coins, read without memory risk.",
+ "next_step": "Use a reader only where the trade happens anyway (timing), or where costs are under .06% a side.",
+ "class_proposed": 5,
+ "class_reason": "A weak real link is likely, below what costs need at its best estimate, but the range still touches the need.",
+ "pooled": {
+  "link": 0.02035,
+  "se": 0.00992,
+  "lo": 0.00404,
+  "hi": 0.03667,
+  "p": 0.02008,
+  "disagree_p": 0.42252,
+  "parts": [
+   {
+    "what": "Bitcoin, my daily average, next day",
+    "link": -0.00724,
+    "se": 0.03581,
+    "own": true
+   },
+   {
+    "what": "company headlines, machine label",
+    "link": 0.02265,
+    "se": 0.0067,
+    "own": false
+   }
+  ]
+ },
+ "equivalence": {
+  "edge": 0.02035,
+  "se": 0.00992,
+  "hi": 0.03667,
+  "needed": 0.03339,
+  "below": false,
+  "p_below": 0.09436,
+  "power": 0.95744
+ },
+ "new_evidence": [
+  {
+   "what": "company shares, machine label, next day",
+   "link": 0.02265,
+   "se": 0.0067,
+   "p": 0.00036,
+   "n": 27371,
+   "new": true,
+   "net": false
+  }
+ ],
+ "gold": "not applicable: MINT's news calls were replayed on Bitcoin only",
+ "stand_in": "The share labels come from a machine reader of unknown origin; it may have been trained on later data.",
+ "shares_test_with": "NEWS-AI",
+ "btc": {
+  "gain": -1.75656,
+  "se": 1.31392
+ }
+}

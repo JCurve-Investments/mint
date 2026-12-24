@@ -1,0 +1,123 @@
+{
+ "code": "STALE-NEWS",
+ "team": "news",
+ "own": {
+  "window": [
+   "2020-02-29",
+   "2025-02-02"
+  ],
+  "days": 1801,
+  "raw_pp": -1.71119,
+  "raw_se": 1.45975,
+  "eq_pp": -1.16413,
+  "se": 1.59647,
+  "lo": -3.97419,
+  "hi": 1.23693,
+  "p": 0.773,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -12.34993,
+  "sharpe_mint": 1.68105,
+  "sharpe_new": 1.59753,
+  "by_year": {
+   "2020": -0.47,
+   "2021": -2.28,
+   "2022": -1.13,
+   "2023": -5.91,
+   "2024": 5.97,
+   "2025": -1.92
+  },
+  "without_best_year_pp": -2.94877,
+  "by_market": {
+   "bull": 1.16,
+   "bear": -0.8,
+   "sideways": -4.39,
+   "calm": -0.97,
+   "stormy": -1.38
+  },
+  "kept_best_months": 93.06857,
+  "turnover_per_year": 7.14347,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.057,
+   "+0.5": 0.091,
+   "+1": 0.154,
+   "+2": 0.347,
+   "+3": 0.593,
+   "+5": 0.932
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -1.17024,
+  "x2cost_pp": -2.639,
+  "late_pp": -4.13266,
+  "over_twin": {
+   "gain": -1.17024,
+   "se": 1.56254,
+   "p": 0.78025,
+   "lo": -3.9109,
+   "hi": 1.19575
+  },
+  "average_multiple": 0.9764
+ },
+ "cause": "too little data or power",
+ "fault": "neither, too little data",
+ "methods": [
+  "Byakugan"
+ ],
+ "diagnosis": "Repeats are rare: 580 on shares, few on Bitcoin.",
+ "correction": "Company headlines with the same story 1 to 7 days earlier.",
+ "test": "Repeats, bet against the last five sessions, five sessions.",
+ "new_data": "10,603 headlines of 139 companies, sorted by company, 2009 to 2020.",
+ "result": "Shares: link +0.050 (error 0.040) from 580 company-days. Bitcoin (Project 226): -0.058 (error 0.044). Pooled -0.003 (error 0.031), upper end 0.048; costs need 0.027.  Money, reused from Project 226: -1.16 (error 1.60).",
+ "missing_evidence": "Five-day links differ between markets by about .018, so shares alone cannot settle Bitcoin. Repeats are also rare. New stories reversed too, link +0.016 (error 0.018), so staleness itself is not shown.",
+ "next_step": "Read more pages of the same free set; the sign on shares fits the idea, on Bitcoin it does not.",
+ "class_proposed": 5,
+ "class_reason": "The pooled range reaches 0.048, above the 0.027 needed, so it cannot be ruled out; the best estimate would not pay.",
+ "pooled": {
+  "link": -0.00284,
+  "se": 0.031,
+  "lo": -0.05383,
+  "hi": 0.04816,
+  "p": 0.53645,
+  "disagree_p": 0.08028,
+  "parts": [
+   {
+    "what": "Project 226's own number for Bitcoin or gold",
+    "link": -0.05809,
+    "se": 0.04426,
+    "own": true
+   },
+   {
+    "what": "company headlines",
+    "link": 0.05037,
+    "se": 0.03972,
+    "own": false
+   }
+  ]
+ },
+ "equivalence": {
+  "edge": -0.00284,
+  "se": 0.031,
+  "hi": 0.04816,
+  "needed": 0.02687,
+  "below": false,
+  "p_below": 0.16895,
+  "power": 0.21827
+ },
+ "new_evidence": [
+  {
+   "what": "company headlines 2009 to 2020",
+   "link": 0.05037,
+   "se": 0.03972,
+   "p": 0.10241,
+   "n": 580,
+   "new": true,
+   "net": false
+  }
+ ],
+ "limits": "Companies without a price today are missing; that hardly matters because each share is compared with the others on the same day.",
+ "gold": "not applicable: MINT's news calls were replayed on Bitcoin only",
+ "btc": {
+  "gain": -1.16413,
+  "se": 1.59647
+ }
+}
