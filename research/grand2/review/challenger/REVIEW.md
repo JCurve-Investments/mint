@@ -1,5 +1,5 @@
 # Final independent review of CORE and GROWTH (24 December 2026)
-Own code (`code/`, all output in `results.txt`, daily series in `daily.csv`), written before reading `challenger/mix.py`. January 2020 to June 2025. Falls are at daily closes unless said. Brackets: standard error, 91-day blocks. "Corrected" = reserve at its since-2022 level (+.7), SHRIX at +2.5 over bills, crash orders at half.
+Own code (`code/`, all output in `results.txt`, daily series in `daily.csv`). The rebuild was written before I read `challenger/mix.py`; the stress tests came after. I had read the teams' code for the parts first, so close agreement shows the sums are right, not that a second reader would choose the same rules. January 2020 to June 2025. Falls are at daily closes unless said. Brackets: standard error, 91-day blocks. "Corrected" = reserve at its since-2022 level (+.7), SHRIX at +2.5 over bills, crash orders at half.
 
 **In one line:** the arithmetic is right and I found no lookahead. The claimed gain is not established: after correction it is +2.4 (2.5), and nearly all of it is the crash orders.
 
