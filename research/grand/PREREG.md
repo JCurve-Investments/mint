@@ -20,3 +20,9 @@ Falls use daily closes, with open positions, funding and costs inside.
 
 ## Reading
 Confirmed / lead / cannot tell / no, as in the standard. Holm over every confirmatory test of this study: F1, the ones in news/PLAN.md and those in learn/PLAN.md.
+
+## Added before the frontier was run (24 December, about 13:40 UTC)
+- The news, learning and audit teams had already reported; none of their results enters the frontier. Track 1 reported too (no idea adopted). Its funding result on 30 coins (CARRY-K6) is why the income book below is worth showing. The data are used, so everything about it is descriptive.
+- **Income book (one rule).** Each day, the 30 coins with the largest 30-day median contract volume that have both a spot and a contract price (contract within 5% of spot). Enter when the last 7 days' funding, as a yearly rate, is above 10%; leave below the T-bill rate or when the coin drops out of the first 45. Hold coin and short contract, 75% of the money in the coin and 25% as margin, equal amounts per coin, at most 10% of the book a coin, the rest in T-bills. Decided on yesterday's data. Cost .15% of the amount at each change, both legs together, doubled beside it. Daily value uses both closing prices. Neighbours: enter at 5% and 15%, 10 and 50 coins, Bitcoin and Ethereum only, half the funding.
+- **Share and bond trend books.** MINT's gold rule on SPY, IEF and TLT and on an equal mix of the 22 funds in the stored list, above T-bills.
+- **Oracles** change only Bitcoin's four books: skip every trade that will lose; the same with a reader right 60, 70, 80 and 90% of the time; leave at each trade's best price; future 20-day volatility known; no costs. Same account and costs as MINT.
