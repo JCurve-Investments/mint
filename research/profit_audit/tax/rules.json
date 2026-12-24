@@ -1,0 +1,244 @@
+{
+ "meta": {
+  "as_of": "2026-12-24",
+  "tax_year": "2026-27 (1 Apr 2026 - 31 Mar 2027)",
+  "act": "Income-tax Act, 2025 as amended by Finance Act 2026",
+  "status": "ILLUSTRATIVE, hypothetical; not advice. No official page could be opened directly (network policy); official text was seen only as quoted search extracts. Human must confirm before reliance.",
+  "use": "Convert each period's P&L to INR first. Rates in percent include 4% cess. Surcharge band is set by TOTAL income, not strategy profit; use upto_50L for a small account with no other large income. Marginal relief is ignored."
+ },
+ "components": {
+  "spot_btc": "VDA transfer; taxed only on disposal. Unrealised gain is not taxed. Holding period irrelevant.",
+  "futures_pnl": "Scenario dependent (S1/S2/S3).",
+  "funding": "Unsettled. S1: receipts taxed at slab as separate income, payments NOT deductible (conservative assumption). S2/S3: net into futures P&L.",
+  "exchange_fees_gst": "S1 and all spot: NOT deductible (purchase fee as part of cost of acquisition is arguable; treat as not deductible). S2/S3 futures: deductible.",
+  "interest": "Slab rate; not nettable against VDA; keep separate from trading result."
+ },
+ "slabs_new_regime": [
+  {
+   "up_to": 400000,
+   "rate_pct": 0
+  },
+  {
+   "up_to": 800000,
+   "rate_pct": 5.0
+  },
+  {
+   "up_to": 1200000,
+   "rate_pct": 10.0
+  },
+  {
+   "up_to": 1600000,
+   "rate_pct": 15.0
+  },
+  {
+   "up_to": 2000000,
+   "rate_pct": 20.0
+  },
+  {
+   "up_to": 2400000,
+   "rate_pct": 25.0
+  },
+  {
+   "up_to": null,
+   "rate_pct": 30.0
+  }
+ ],
+ "rebate": {
+  "resident_individual_only": true,
+  "total_income_limit": 1200000,
+  "max": 60000,
+  "marginal_relief": "tax <= income - 1200000",
+  "applies_to": "slab-rate income, not special-rate income such as capital gains; exclusion of VDA is by inference, not seen stated officially"
+ },
+ "cess_pct": 4,
+ "surcharge_new_regime_pct": {
+  "upto_50L": 0,
+  "50L_1cr": 10.0,
+  "1cr_2cr": 15.0,
+  "above_2cr": 25.0
+ },
+ "vda_effective_pct_by_total_income": {
+  "upto_50L": 31.2,
+  "50L_1cr": 34.32,
+  "1cr_2cr": 35.88,
+  "above_2cr": 39.0
+ },
+ "ltcg_12_5_effective_pct_by_total_income": {
+  "upto_50L": 13.0,
+  "50L_1cr": 14.3,
+  "1cr_2cr": 14.95,
+  "above_2cr": 14.95
+ },
+ "scenarios": {
+  "S1": {
+   "name": "Resident individual, everything crypto (spot + perps) = VDA",
+   "rate_pct": 31.2,
+   "base_primary_S1a": "SUM over disposals in year of max(0, sale consideration - cost of acquisition). No fee deduction. Losing disposals ignored. NO netting, NO carry-forward.",
+   "base_sensitivity_S1b": "max(0, yearly net VDA gain), no carry-forward. NOT supported by clause (a) wording, by the department's page, or by the 2022 ministerial reply. Use as a lower bound only.",
+   "wording": "S1a supported",
+   "warning": "Needs trade-level data. Tax can exceed economic profit for a hedged book. Yearly totals alone understate S1a.",
+   "zero_other_income": "same rate; assume no basic exemption or rebate against VDA",
+   "in_30pct_bracket": "same rate",
+   "surcharge_by_income": {
+    "upto_50L": 31.2,
+    "50L_1cr": 34.32,
+    "1cr_2cr": 35.88,
+    "above_2cr": 39.0
+   }
+  },
+  "S2": {
+   "name": "Resident individual: spot = VDA (S1a); crypto perps and offshore futures = speculative business",
+   "spot": "S1a",
+   "futures_base": "net yearly futures P&L incl. funding, fees and GST; losses set off only against speculative profits; carry forward 4 tax years against speculative profits only; return must be filed on time",
+   "zero_other_income": "slab table with rebate (all slab-rate income together)",
+   "in_30pct_bracket_pct": 31.2,
+   "cross_offset": "futures loss CANNOT reduce spot VDA gain; spot loss CANNOT reduce futures profit"
+  },
+  "S3": {
+   "name": "Resident individual: spot = VDA (S1a); crypto perps = NON-speculative business",
+   "likelihood": "weak for cash-settled perps: exclusion needs a recognised stock exchange / CTT-chargeable commodity derivative. Correct for MCX gold futures.",
+   "spot": "S1a",
+   "futures_base": "net yearly P&L after expenses; loss offsets other heads except salary (and not VDA) in-year; carry forward 8 tax years against business income only",
+   "zero_other_income": "slab table with rebate",
+   "in_30pct_bracket_pct": 31.2
+  },
+  "S4": {
+   "name": "Non-resident individual",
+   "S4a": "offshore account, no Indian situs, no Indian operations: Indian tax 0%; home-country tax NOT modelled",
+   "S4b": {
+    "desc": "Indian exchange/Indian-situs VDA: same as S1a, no rebate",
+    "rate_pct": 31.2
+   },
+   "warning": "Trading physically from India: 182+ days makes the person resident; for fewer days, operations carried out in India can create a business connection, so 0% is not safe."
+  },
+  "S5": {
+   "name": "Indian company opting section 200 (old 115BAA)",
+   "business_pct": 25.168,
+   "vda_pct": 34.32,
+   "losses": "VDA as S1a. Speculative 4y, other business 8y.",
+   "zero_other_income": "flat rate, no slab or rebate",
+   "note": "Extracting profit as dividend is taxed again on the shareholder at slab; not included. A company is not an individual, so LRS does not apply. LLP: 31.2% (34.944% if income > 1 crore)."
+  },
+  "S6": {
+   "name": "Gold sleeve alternatives, resident individual",
+   "options": {
+    "indian_gold_etf": {
+     "long_term_after_months": 12,
+     "lt_pct": 13.0,
+     "st": "slab"
+    },
+    "foreign_gold_etf_GLD": {
+     "long_term_after_months": 24,
+     "lt_pct": 13.0,
+     "st": "slab",
+     "extra": "Schedule FA; LRS; TCS 20% above INR 10 lakh/yr"
+    },
+    "physical_or_digital_gold": {
+     "long_term_after_months": 24,
+     "lt_pct": 13.0,
+     "st": "slab",
+     "extra": "GST 3% on purchase is a real cost (secondary source)"
+    },
+    "PAXG": {
+     "treatment": "as S1a (likely VDA; no official statement found)",
+     "rate_pct": 31.2
+    },
+    "MCX_gold_futures": {
+     "treatment": "as S3 futures",
+     "ctt_pct_of_sell_value": 0.01
+    },
+    "offshore_gold_futures": {
+     "treatment": "as S2 futures (speculative)",
+     "extra": "LRS margin remittance prohibited"
+    }
+   },
+   "capital_losses": "short-term loss vs any capital gain; long-term loss vs long-term only; carry forward 8 tax years; not against VDA",
+   "default_for_weeks_to_months_hold": "short-term: slab (0 other income: table; 30% bracket: 31.2%)",
+   "zero_other_income": "slab-rate gains use table; 13% LT not covered by rebate"
+  }
+ },
+ "withholding": {
+  "vda_tds_pct_of_sale_value": 1,
+  "thresholds_inr": {
+   "specified_person": 50000,
+   "other": 10000
+  },
+  "creditable": true,
+  "lockup_formula": "0.01 * annual gross VDA sale value (stays locked until credit/refund)",
+  "exceeds_final_tax_when_gain_below_pct_of_sale_value": 3.205,
+  "derivatives": "no official statement found; base case 0 on perps, stress case 1%"
+ },
+ "tcs_lrs": {
+  "rate_pct_other_purposes": 20,
+  "threshold_inr_per_year": 1000000,
+  "creditable": true
+ },
+ "gst": {
+  "rate_pct_on_platform_fees": 18,
+  "formula": "fees * 0.18 added to cost"
+ },
+ "test_vectors_slab_income": [
+  {
+   "net_slab_income_inr": 200000,
+   "tax_resident_zero_other": 0,
+   "eff_pct": 0.0,
+   "tax_nonresident_no_rebate": 0,
+   "tax_in_30pct_bracket": 62400,
+   "vda_31_2pct_if_no_losing_trades": 62400
+  },
+  {
+   "net_slab_income_inr": 400000,
+   "tax_resident_zero_other": 0,
+   "eff_pct": 0.0,
+   "tax_nonresident_no_rebate": 0,
+   "tax_in_30pct_bracket": 124800,
+   "vda_31_2pct_if_no_losing_trades": 124800
+  },
+  {
+   "net_slab_income_inr": 800000,
+   "tax_resident_zero_other": 0,
+   "eff_pct": 0.0,
+   "tax_nonresident_no_rebate": 20800,
+   "tax_in_30pct_bracket": 249600,
+   "vda_31_2pct_if_no_losing_trades": 249600
+  },
+  {
+   "net_slab_income_inr": 1200000,
+   "tax_resident_zero_other": 0,
+   "eff_pct": 0.0,
+   "tax_nonresident_no_rebate": 62400,
+   "tax_in_30pct_bracket": 374400,
+   "vda_31_2pct_if_no_losing_trades": 374400
+  },
+  {
+   "net_slab_income_inr": 1500000,
+   "tax_resident_zero_other": 109200,
+   "eff_pct": 7.28,
+   "tax_nonresident_no_rebate": 109200,
+   "tax_in_30pct_bracket": 468000,
+   "vda_31_2pct_if_no_losing_trades": 468000
+  },
+  {
+   "net_slab_income_inr": 2400000,
+   "tax_resident_zero_other": 312000,
+   "eff_pct": 13.0,
+   "tax_nonresident_no_rebate": 312000,
+   "tax_in_30pct_bracket": 748800,
+   "vda_31_2pct_if_no_losing_trades": 748800
+  },
+  {
+   "net_slab_income_inr": 3000000,
+   "tax_resident_zero_other": 499200,
+   "eff_pct": 16.64,
+   "tax_nonresident_no_rebate": 499200,
+   "tax_in_30pct_bracket": 936000,
+   "vda_31_2pct_if_no_losing_trades": 936000
+  }
+ ],
+ "sources": {
+  "act": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf",
+  "section_194": "https://wm.incometaxindia.gov.in/w/section-194-76",
+  "loss_page": "https://www.incometaxindia.gov.in/w/set-off-and-carry-forward-of-losses-under-the-income-tax-law%E2%80%8B",
+  "note": "full list in TAX_NOTE.md"
+ }
+}
