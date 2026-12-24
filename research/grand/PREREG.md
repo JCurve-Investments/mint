@@ -42,3 +42,11 @@ Why: the second review rebuilt the candidate (19.2% / 5.5%) and named exchange f
   Pass: corrected p below .05 and above zero since 2022. If the effect is there but small: clue.
 - **G2 (descriptive). What exchange failure costs.** For MINT, 60% MINT + T-bills and the candidate: daily money held on an exchange (coins, margin, contracts), then the yearly cost and the ten-year picture at a yearly failure chance of .5, 1 and 2%, everything lost, for (a) one exchange, (b) three exchanges with equal shares, (c) coins held outside, only the margin on the exchange. 4,000 made-up ten-year histories from 91-day blocks of 2020 to 2025 and of 2022 to 2025.
 - The candidate's numbers to quote become the lower rebuilt ones of review2.
+
+## Amendment 4 (after G1's first numbers were seen)
+Fault in G1: the file's close on the expiry day belongs to a contract that stopped trading hours before (or already to the next one), so it is no price for the pair. The false price came in on that day and went out on the next, so the total stayed right (+2.68 a year before and after), but gains landed in the wrong year: 31 December 2021 was an expiry day, and +2.36 since 2022 becomes +1.45. Found because 2022 made 5.2% while the basis was below zero. Repair: on the expiry day the pair earns the rest of the last real basis, and the next contract is sold at the following close. Nothing else changes.
+
+## Outcome of G1, and amendment 5 (24 December, after the third review)
+- G1 passes the mark written above (Bitcoin +2.7, corrected p far below .05, +1.45 since 2022). A third reviewer rebuilt it with its own engine: reproduced, with correction. Quote the corrected figure, not the first one: dollar prices instead of USDT, half the money as margin, margin refilled: **+1.4 a year (.4), +.8 (.3) since 2022, worst fall 1.2%**; at double costs +.41 (.27) since 2022, not clear of zero. Ethereum the same way +1.2 (.35) and +.9 (.3). It rests on past data only.
+- The candidate with this reserve instead of the exchange book, and G2, are in frontier/failure.json; that file still uses the 70/30 version, so its regulated reserve is about .8 points a year too good (.3 on the whole account).
+- New paper test, frozen before its first day: forward_regulated/ (FWD-REGULATED).
