@@ -36,3 +36,6 @@ Trend book of each EARLY coin and BTC0 beside a trend book of gold (gold share f
 | MI1-D5 | equal mix of FUNDS, monthly, above T-bills, as a 20% book beside MINT | points for MINT. Funds that closed are missing, which flatters it |
 Reserve: only TECH-ACCOUNT has one, opened once. All other new data are used once, with frozen rules. No rule is tuned on them. Anything added later is marked "after looking".
 Confirmatory p values: ten (A), one (B), three (C), seven (D) = 21.
+## Amendments
+1. (Before any outcome.) MI1-E-REGIME and MI1-E-CONF are put on MINT's own trend rule with its own sizing, not on an always held market as in `f3.py`: that is how MINT would use them. MINESHARE starts in 2017. Q2-JUMP is slow, so at most 60 to 80 names a class by alphabet.
+2. (Before any outcome.) A fault of ours: a metadata check of the old engine store printed one Bitcoin and one gold-fund price of December 2026. They were not saved or used.
