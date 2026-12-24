@@ -133,6 +133,7 @@ def clean_metrics(a, day):
     twice and files from about 2024 are not in time order, so 'the last row' is not the latest one."""
     day = pit.ts(day); a = a.assign(t=pd.to_datetime(a.create_time, utc=True).dt.round("5min"))
     a = dedup(a.drop(columns=["create_time", "symbol"]), ["t"], "metrics"); inside(a.t, day, day + D, "metrics")
+    a["sum_open_interest"] = a.sum_open_interest.where(a.sum_open_interest > 0)                                        # zeros are outages, 20 days
     for c, (_, _, lo, hi) in METRICS.items(): unit_ok(a[c], lo, hi, 20 if c == "sum_open_interest" else None, c)
     return a
 
@@ -254,13 +255,13 @@ def cot_rule(report):
     return pit.ny([f], "15:30")[0]
 
 
-def cot(code="133741", dataset="gpe5-46if", fields=None, name="btc"):
+def cot(code="133741", dataset="gpe5-46if", fields=None, name="btc", since="2006-06-01"):
     """Weekly positions. The CFTC database records when each row was inserted. From 16 Sept 2022 that is the real publication time
     (exact). Older rows were loaded in one batch in 2022, so their time comes from cot_rule."""
     fields = fields or ["open_interest_all", "asset_mgr_positions_long", "asset_mgr_positions_short", "lev_money_positions_long", "lev_money_positions_short",
                         "dealer_positions_long_all", "dealer_positions_short_all"]
     q = {"$select": ",".join([":created_at", ":updated_at", "report_date_as_yyyy_mm_dd"] + fields), "$limit": 5000, "$order": "report_date_as_yyyy_mm_dd",
-         "$where": f"cftc_contract_market_code='{code}' and report_date_as_yyyy_mm_dd<'2025-07-01'"}
+         "$where": f"cftc_contract_market_code='{code}' and report_date_as_yyyy_mm_dd<'2025-07-01' and report_date_as_yyyy_mm_dd>='{since}'"}
     b = get(CFTC + dataset + ".json?" + urllib.parse.urlencode(q)); return clean_cot(pd.DataFrame(json.loads(b)), fields, name, CFTC + dataset + ".json", pit.sha(b))
 
 
@@ -289,6 +290,7 @@ def clean_gld(d, u, h):
     d = dedup(d[d.t < pit.CUT].dropna(), ["t"], "gld"); r = d.oz / d.tonnes / 32150.7
     if ((r - 1).abs() > .02).mean() > .01: raise BadData("gld: ounces and tonnes disagree, unit change?")
     unit_ok(d.oz, 1e5, 1e8, 20, "gld ounces")
+    px = d.nav / d.oz; d["nav"] = d.nav.where((px / px.rolling(11, center=True, min_periods=3).median() - 1).abs() < .3)    # one wrong value, 31 Dec 2004
     nxt = pit.ny((d.t.dt.tz_localize(None) + pd.offsets.BDay(1)), "09:00")
     k = dict(kind="flow", source="SPDR Gold Shares", source_url=u, stamp_quality="inferred", sha256=h)
     return join([rows("spdr.gld.ounces", d.t.values, nxt.values, d.oz.values, unit="ounce", **k), rows("spdr.gld.nav", d.t.values, nxt.values, d.nav.values, unit="USD", **k)])
