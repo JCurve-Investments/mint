@@ -24,7 +24,7 @@ def r3fills(which):
     f=frozenR3(cached(which)); z=pd.DataFrame(dict(t=f.ts.dt.as_unit('us').astype('int64').values,close=f.close.dt.as_unit('us').astype('int64').values,event=f.event.astype(str).values,ticker=f.ticker.values,cat=f['cat'].astype(str).values,bid=2.,won=(~f.win).astype(float).values,size=f['size'].values,beyond=1.,last=np.nan)); z['fee']=mfee(z.bid,f.ts); z['g']=100*z.won-2-z.fee; z['gs']=100*z.won-3-1.75*.02*.98; z['rule']='R3'; return z
 def prep(f):
     z=f[['t','event','ticker','cat','bid','won','size','beyond','last','fee','g','gs','rule']].copy(); z['close']=f['close'] if 'close' in f else np.nan; z['event']=z.event.astype(str); return z
-def simulate(F,W,A0,cap,ev=.01,rules=('N','U','R3'),half=False,cancel=False,stress=False,own=.5):
+def simulate(F,W,A0,cap,ev=.01,rules=('N','U','R3'),half=False,cancel=False,stress=False,fixed=False):
     """returns daily profit, info. cancel: fills printed more than 50 cents from the last price are void"""
     F=F[F.rule.isin(rules)]; 
     if cancel: F=F[~(F['last']-F.beyond>50)]
@@ -37,7 +37,7 @@ def simulate(F,W,A0,cap,ev=.01,rules=('N','U','R3'),half=False,cancel=False,stre
     mx=0;tt=[];ut=[]
     for t,c,e,b,sz,g,r in zip(F.t.values,F.close.values,F.event.values,F.bid.values/100,F['size'].values,adj,F.rule.values):
         while Q and Q[0][0]<=t:
-            u,_,a,p=heapq.heappop(Q); tied-=a; eq+=p; d=int(u//(24*HR)); pl[d]=pl.get(d,0)+p
+            u,_,a,p=heapq.heappop(Q); tied-=a; eq+=0 if fixed else p; d=int(u//(24*HR)); pl[d]=pl.get(d,0)+p
         if R.setdefault(e,r)!=r: continue
         k=np.searchsorted(wh,t,side='right')-1; w=wv[max(k,0)]; q=min(cap,max(0,eq-tied)/w if w>0 else cap); room=ev*eq-E.get(e,0); x=int(min(sz,q,room/b))
         if x<1: continue
