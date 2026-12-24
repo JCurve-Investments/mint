@@ -31,7 +31,7 @@ This tab answers the Round II brief. All results are simulated on past data that
 | News reaches MINT too late | True at every speed MINT can reach | After an inflation release, Bitcoin had made about half its move after 2 seconds and all of it after 1 minute |
 | Signals are too weak | True for prices. Not true for paying the impatient | Forecasting fast coin moves earns 4 to 10 times less than it costs. Being paid for patience works in two places |
 | Learning adds no profit | Partly a limit of the data | With enough data, a learner that asks for proof keeps an income while it lives and stops when it dies |
-| Smaller falls cost return | Mostly true | Crash orders earn in the same hours when MINT falls. They won back 0.3 to 2.3 points in each of MINT’s five worst falls |
+| Smaller falls cost return | Mostly true | Crash orders earn in the same hours when MINT falls. At their full past effect they won back 0.3 to 2.3 points in each of MINT’s five worst falls |
 | MINT depends on a few big winners | Still true for the trend part | The new incomes rest on hundreds of separate events, but they are too small to change the total |
 | Small gains take years to prove | Not always | Comparing two versions side by side is about 20 times faster than comparing two separate records. Order rules can be judged within weeks |
 
@@ -118,7 +118,7 @@ About 38 tests were registered. After correcting for all of them, four stand: th
 | 20% with a fall below 5% | 18.9% with 4.5% | Best mix with hindsight, before corrections. The need is 2.4 | About 13 |
 | Highest return with a fall below 1% | 6.3% with 0.9%: 10% MINT, 80% fund reserve, 5% catastrophe fund | Best mix with hindsight, daily closes. The cautious plan gives 4.6% with 1.9% | |
 
-No line is a validated outcome. If the past repeats, GROWTH reaches 25% with a fall below 10% in about one of three 5.5-year histories. On the cautious plan it is about 1 in 60.
+No line is a validated outcome. If the past repeats as recorded, GROWTH reaches 25% with a fall below 10% in about one of three 5.5-year histories. On the cautious plan it is about 1 in 60.
 
 ## 9. Research methods that proved useful
 
@@ -147,7 +147,7 @@ The reviewers are fresh copies of the same AI, so they are not a fully outside c
 
 ## 12. How much was done, and what is untested
 
-Eleven specialist teams and three reviewers worked on 38 registered tests. They read about 10 million event-contract trades, 5-minute prices of about 100 coin contracts since 2020, and one-minute coin prices since 2018.
+Nine specialist teams, the auditor included, and three reviewers worked with the coordinator on about 38 registered tests. They read about 10 million event-contract trades, 5-minute prices of about 100 coin contracts since 2020, and one-minute coin prices since 2018.
 
 **Not tested, and why:**
 
