@@ -37,7 +37,7 @@ def funcs(c, coin):
 def jumpf(c, coin):
     J = Q.jump(c, False, 50., gate=False); yr = c.index.year.values; first = next((y for y in np.unique(yr) if np.flatnonzero(yr == y)[0] - 60 >= 500), 9999); J = np.where(yr < first, 1., J); o1 = c.values > c.shift(30 if coin else 21).values; return {"Q2-JUMP": [(o * J, o) for o in (o1, gold_on(c))]}
 def go():
-    P = panels(which_part=part); FEE = dict(shares=.0005, ushares=.0005, index=.0005, raw=.0004, money=.0004, coins=.0015); Z = {}; EV = {}; t0 = time.time()
+    P = panels(("coins",), part) if part == "reserve" else panels(which_part=part); FEE = dict(shares=.0005, ushares=.0005, index=.0005, raw=.0004, money=.0004, coins=.0015); Z = {}; EV = {}; t0 = time.time()
     for cl, MM in P.items():
         coin = cl == "coins"; names = sorted(MM)[:40] if JUMP else sorted(MM)
         for m in names:

@@ -1,0 +1,130 @@
+{
+ "code": "WAIT-BTC",
+ "team": "quant",
+ "cause": "too little data or power",
+ "fault": "neither, too little data",
+ "diagnosis": "What waiting saves on false starts it pays back in later prices. Ten coins could not show the balance.",
+ "correction": "The same rule on 128 other coins with hourly prices from December 2021.",
+ "methods": [
+  "Shikamaru"
+ ],
+ "test": "Original use: buy at least 12 hours later and only at or above the signal price, against buying at once, after costs.",
+ "new_data": "Hourly prices of 128 coins that Project 226 did not use.",
+ "result": "Difference in yearly reward for risk +0.021 (error 0.034); half of the coins gain. For MINT that is +0.29 points (error 0.45). MINT's own: -0.02 (0.59). Waiting neither helps nor harms.",
+ "missing_evidence": "Coins before 2022 by the hour. The gain, if any, is below about one point.",
+ "next_step": "Buy at once, as now. It is simpler.",
+ "class_proposed": 5,
+ "class_reason": "Zero within errors in all three sources, and the upper end is above zero.",
+ "own": {
+  "eq_pp": -0.02314,
+  "se": 0.59007,
+  "lo": -1.03119,
+  "hi": 0.93792,
+  "p": 0.50475,
+  "x2cost_pp": 0.23064,
+  "late_pp": -0.15575,
+  "raw_pp": -0.54671,
+  "without_best_year_pp": -0.25034,
+  "by_year": {
+   "2015": -0.55,
+   "2016": -1.4,
+   "2017": 0.5,
+   "2018": 0.05,
+   "2019": 1.37,
+   "2020": 1.86,
+   "2021": -0.78,
+   "2022": 0.87,
+   "2023": -1.54,
+   "2024": -2.32,
+   "2025": 1.71
+  },
+  "by_market": {
+   "bull": -0.45,
+   "bear": 0.97,
+   "sideways": -0.44,
+   "calm": -0.1,
+   "stormy": 0.05
+  },
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.05501,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.87957,
+  "kept_best_months": 99.93183,
+  "chance_of_seeing": {
+   "+0.1": 0.07,
+   "+0.5": 0.213,
+   "+1": 0.52,
+   "+2": 0.959,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "capital_share": 0.0,
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ]
+ },
+ "btc": {
+  "gain": -0.02314,
+  "se": 0.59007
+ },
+ "gold": "not applicable",
+ "new_evidence": [
+  {
+   "what": "128 coins",
+   "sr": 0.02123,
+   "se": 0.03362,
+   "p": 0.26387,
+   "n": 128,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "Project 226's ten coins, reused",
+   "sr": -0.07977,
+   "se": 0.09768,
+   "p": null,
+   "n": 10,
+   "new": false,
+   "net": true
+  }
+ ],
+ "pooled": {
+  "sr": -0.00418,
+  "se": 0.04098,
+  "p": 0.54059,
+  "lo": -0.0716,
+  "hi": 0.06324,
+  "disagree_p": 0.90087,
+  "parts": [
+   {
+    "sr": -0.00172,
+    "se": 0.04378,
+    "own": true
+   },
+   {
+    "sr": 0.02123,
+    "se": 0.03362
+   },
+   {
+    "sr": -0.07977,
+    "se": 0.09768
+   }
+  ],
+  "points": -0.0563
+ },
+ "comparison": {
+  "gain": 0.02123,
+  "se": 0.03362,
+  "lo": -0.03407,
+  "hi": 0.07653,
+  "p": 0.26387,
+  "points_hi": 1.03164
+ },
+ "numbers": {
+  "smallest_gain_seen_80pct": 1.46719,
+  "years_needed_for_1_point": 21.31132,
+  "chance_of_plus_half": 0.21258,
+  "chance_of_plus_one": 0.51988
+ }
+}

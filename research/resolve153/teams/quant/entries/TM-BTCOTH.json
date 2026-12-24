@@ -1,0 +1,196 @@
+{
+ "code": "TM-BTCOTH",
+ "team": "quant",
+ "cause": "market conditions",
+ "fault": "neither, too little data",
+ "diagnosis": "Slow speeds suit calm markets and fast speeds suit coins. One pooled number hides that.",
+ "correction": "The vote of four speeds against the one-month rule in five kinds of market.",
+ "methods": [
+  "Pokemon"
+ ],
+ "test": "Original use (replacement of MINT's rule), compared with MINT's rule on the same prices, after costs, on markets never used for it.",
+ "new_data": "204 foreign and extra US shares, 207 US shares, 33 share indexes (S&P 500 from 1928), raw materials, eight exchange rates from 1971 and 274 coins, none used for this rule before.",
+ "result": "MINT's own history: -3.39 points a year (error 2.44), reused from Project 226. New: 204 foreign and extra US shares, 207 US shares, 33 share indexes (S&P 500 from 1928), raw materials, eight exchange rates from 1971 and 274 coins, none used for this rule before. The new rule's reward for risk differs from the old rule's by +0.065 a year (error 0.024) on 736 markets never used for it. With earlier evidence from other markets that is +0.58 points for MINT, at most +1.06. In the fixed state of stormy, strongly moving markets it is -0.027 (0.047). On shares it gains +0.10 (0.02), on coins it loses 0.18 (0.13). At the same average holding it cuts the worst fall by 11% on other markets, but not surely on MINT itself (chance of luck .65).",
+ "missing_evidence": "Coins from other years. The coin result (worse) and the share result (better) disagree, and Bitcoin looks like the coins.",
+ "next_step": "Leave Bitcoin on 30 days.",
+ "class_proposed": 5,
+ "class_reason": "It is worse on Bitcoin and leans worse on coins, but it is clearly better on shares. The evidence does not agree, so no verdict is forced.",
+ "own": {
+  "eq_pp": -3.38717,
+  "se": 2.43563,
+  "lo": -7.40585,
+  "hi": 0.81515,
+  "p": 0.91675,
+  "x2cost_pp": -2.8692,
+  "late_pp": -3.76894,
+  "raw_pp": -3.19541,
+  "without_best_year_pp": -4.65197,
+  "by_year": {
+   "2015": -13.49,
+   "2016": -2.21,
+   "2017": 11.14,
+   "2018": 1.62,
+   "2019": -11.76,
+   "2020": -10.96,
+   "2021": -9.24,
+   "2022": 7.61,
+   "2023": -17.62,
+   "2024": 9.97,
+   "2025": 1.23
+  },
+  "by_market": {
+   "bull": -6.43,
+   "bear": -5.5,
+   "sideways": 2.75,
+   "calm": -4.91,
+   "stormy": -2.43
+  },
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -14.84171,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.64221,
+  "kept_best_months": 88.65911,
+  "chance_of_seeing": {
+   "+0.1": 0.054,
+   "+0.5": 0.075,
+   "+1": 0.109,
+   "+2": 0.205,
+   "+3": 0.34,
+   "+5": 0.658
+  },
+  "capital_share": 0.0,
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ]
+ },
+ "new_evidence": [
+  {
+   "what": "736 markets never used for this question",
+   "sr": 0.06509,
+   "se": 0.02393,
+   "p": 0.00326,
+   "n": 736,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, doubled costs",
+   "sr": 0.10103,
+   "se": 0.02419,
+   "p": 1e-05,
+   "n": 736,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "Project 226's other markets, reused",
+   "sr": -0.03933,
+   "se": 0.04673,
+   "p": 0.79999,
+   "n": null,
+   "new": false,
+   "net": true
+  }
+ ],
+ "pooled": {
+  "sr": -0.07825,
+  "se": 0.1161,
+  "p": 0.74985,
+  "lo": -0.26923,
+  "hi": 0.11273,
+  "disagree_p": 0.21141,
+  "parts": [
+   {
+    "what": "MINT itself, July 2015 to June 2025",
+    "sr": -0.25129,
+    "se": 0.18069,
+    "own": true
+   },
+   {
+    "what": "all other markets",
+    "sr": 0.0434,
+    "se": 0.0213,
+    "own": false
+   }
+  ],
+  "points": -1.05477,
+  "points_hi": 1.51948
+ },
+ "comparison": {
+  "what": "new rule less old rule on other markets, yearly reward for risk; points = what it would mean for MINT",
+  "gain": 0.0434,
+  "se": 0.0213,
+  "lo": 0.00836,
+  "hi": 0.07843,
+  "p": 0.0208,
+  "points": 0.58495,
+  "points_se": 0.2871,
+  "points_hi": 1.05724
+ },
+ "risk": {
+  "worst_fall": 14.84171,
+  "twin_worst_fall": 17.2515,
+  "tail": 6.4576,
+  "twin_tail": 5.23254,
+  "p": 0.65,
+  "other_markets_agree": true,
+  "other_markets": {
+   "tail_change_pct": -7.1508,
+   "tail_p": 0.00111,
+   "fall_change_pct": -11.43327,
+   "fall_p": 0.0
+  },
+  "note": "against MINT's rule at the same average holding; added after the plan"
+ },
+ "secondary": [
+  {
+   "what": "by class of market (difference, error, markets)",
+   "value": {
+    "shares": [
+     0.102,
+     0.022,
+     411
+    ],
+    "index": [
+     -0.024,
+     0.045,
+     33
+    ],
+    "raw": [
+     0.058,
+     0.054,
+     10
+    ],
+    "money": [
+     0.004,
+     0.065,
+     8
+    ],
+    "coins": [
+     -0.184,
+     0.13,
+     274
+    ]
+   }
+  },
+  {
+   "what": "stormy and strongly moving days",
+   "value": [
+    -0.02669,
+    0.04654
+   ]
+  }
+ ],
+ "numbers": {
+  "smallest_gain_seen_80pct": 6.05613,
+  "years_needed_for_1_point": 363.09977,
+  "chance_of_plus_half": 0.07499,
+  "chance_of_plus_one": 0.10855
+ },
+ "btc": {
+  "gain": -3.38717,
+  "se": 2.43563
+ },
+ "gold": "not applicable, only the Bitcoin half changes"
+}

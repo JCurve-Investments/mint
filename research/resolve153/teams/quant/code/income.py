@@ -1,6 +1,6 @@
 """Part B: income mechanisms on markets never opened for them. usage: income.py <names> [reserve]   writes /tmp/work/quant/B_<code>.json and s_<code>.parquet"""
 from qx import *
-part = "reserve" if "reserve" in sys.argv else "open"; SFX = "_reserve" if part == "reserve" else ""
+part = "reserve" if "reserve" in sys.argv else "all" if "all" in sys.argv else "open"; SFX = "" if part == "open" else "_" + part
 cal = lambda x: x.dropna().pipe(lambda x: x.reindex(pd.date_range(x.index[0], min(x.index[-1], END - D))).fillna(0))
 bd = lambda E, lim=5: E[E.index.dayofweek < 5].sort_index().ffill(limit=lim)
 def fin(code, f, ev=None, judge=True, **more):
@@ -60,7 +60,7 @@ def fundmom():
     P, C, G = sharepanel(); I = bd(pd.DataFrame(panels(("index",), part)["index"]))
     def one(E, H, cm, n=252, fr=1 / 3):
         R = E.pct_change(fill_method=None).clip(-.5, .5); v = R.rolling(60, min_periods=40).std(); s = (np.log(E.shift(21)) - np.log(E.shift(n))) / v; r = inrank(s, H) if H is not None else s.rank(axis=1, pct=True).where(s.notna().sum(axis=1) >= 10); w, q = ((r > 1 - fr) / v).fillna(0), ((r <= fr) / v).fillna(0); Wt = .5 * w.div(w.sum(axis=1), axis=0).fillna(0) - .5 * q.div(q.sum(axis=1), axis=0).fillna(0); Wt = monthly(Wt); z = lag2(Wt, R, .0005, cm) - Wt.shift(2).abs().sum(axis=1).fillna(0) / 2 * .005 / 252; z = z[z.ne(0).cumsum() > 0]; return z / z.expanding(250).std().shift(1) * .1 / 252 ** .5
-    f = lambda cm: pd.DataFrame(dict(i=one(I, None, cm), s=one(C, G, cm))).mean(axis=1).dropna(); fin("FUND-MOMENTUM", f, dict(indexes_alone=res.sr(cal(one(I, None, 1.).dropna())), shares_alone=res.sr(cal(one(C, G, 1.).dropna()))))
+    f = (lambda cm: pd.DataFrame(dict(i=one(I, None, cm), s=one(C, G, cm))).mean(axis=1).dropna()) if part != "reserve" else (lambda cm: one(C, G, cm).dropna()); I = C if part == "reserve" else I; fin("FUND-MOMENTUM", f, dict(indexes_alone=res.sr(cal(one(I, None, 1.).dropna())), shares_alone=res.sr(cal(one(C, G, 1.).dropna()))))
 def busy():
     P, C, G = sharepanel(); V = pd.DataFrame({m: P[m].v for m in C}).reindex(C.index); R = C.pct_change(fill_method=None).clip(-.5, .5); cm_ = {g: R[G.index[G == g]].mean(axis=1) for g in G.unique()}; mk = pd.DataFrame({m: cm_[G[m]] for m in C}); be = pd.DataFrame({m: R[m].rolling(120, min_periods=80).cov(mk[m]) / mk[m].rolling(120, min_periods=80).var() for m in C}).shift(1); own = R - be * mk; s = own.rolling(60, min_periods=40).std(); o5 = own.rolling(5).sum() / (s * 5 ** .5); lv = np.log(V.where(V > 0)); hv = lv.rolling(5).mean() - lv.rolling(60, min_periods=40).mean(); hv = hv - pd.DataFrame({m: hv[G.index[G == G[m]]].median(axis=1) for m in C}); wk = np.arange(len(C)) % 5 == 4; thin, bus = -o5.where(hv < 0), o5.where(hv > 0)
     def book(sc): z = sc[wk]; Wt = z.rank(axis=1, pct=True) - .5; Wt = Wt.sub(Wt.mean(axis=1), axis=0); Wt = Wt.div(Wt.abs().sum(axis=1), axis=0).fillna(0); return Wt.rolling(4, min_periods=1).mean().reindex(C.index).ffill().fillna(0)

@@ -1,0 +1,211 @@
+{
+ "code": "HYBD-PREM",
+ "team": "quant",
+ "cause": "wrong implementation or assumptions",
+ "fault": "both",
+ "diagnosis": "Three kinds of release were mixed. Only Fed days pay more.",
+ "correction": "45 older years of exact release dates.",
+ "methods": [
+  "Byakugan",
+  "Pokemon"
+ ],
+ "test": "Hold the S&P 500 only on release days, less .03% a side, against other days.",
+ "new_data": "Jobs and inflation days from January 1955 and Fed days from 1994, all to July 2000; dates from the Fed's archive.",
+ "result": "All release days earn 5.1 hundredths of a percent more (error 2.8); costs need 6. After costs the reward for risk is -0.00 (0.15). Fed days alone: 29 (error 12) on 52 days, like the 22 (9) of Project 226 from 2000 on. Money in MINT is Project 226's: -0.77 (0.92).",
+ "missing_evidence": "Fed days only: about 100 more to judge today's size. For inflation and jobs days nothing is missing.",
+ "next_step": "Hand the Fed days to the idea V2-PREFED. Drop the other two.",
+ "class_proposed": 5,
+ "class_reason": "The mixed rule earns exactly its costs. The upper end is above what costs need, so it is not closed.",
+ "own": {
+  "eq_pp": -1.17332,
+  "se": 1.19408,
+  "lo": -3.1209,
+  "hi": 0.85989,
+  "p": 0.837,
+  "x2cost_pp": -2.34457,
+  "raw_pp": -0.02536,
+  "without_best_year_pp": -1.68329,
+  "by_year": {
+   "2015": 1.82,
+   "2016": -2.72,
+   "2017": 2.47,
+   "2018": -4.51,
+   "2019": 2.53,
+   "2020": -7.63,
+   "2021": 0.43,
+   "2022": -1.15,
+   "2023": 2.31,
+   "2024": -1.91,
+   "2025": -3.13
+  },
+  "by_market": {
+   "bull": -1.59,
+   "bear": -3.03,
+   "sideways": 1.05,
+   "calm": -1.35,
+   "stormy": -1.0
+  },
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -20.33029,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.81454,
+  "kept_best_months": 96.59642,
+  "chance_of_seeing": {
+   "+0.1": 0.059,
+   "+0.5": 0.11,
+   "+1": 0.21,
+   "+2": 0.512,
+   "+3": 0.807,
+   "+5": 0.994
+  },
+  "capital_share": 0.6284,
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ]
+ },
+ "btc": "not applicable",
+ "gold": "not applicable",
+ "new_evidence": [
+  {
+   "what": "book on new markets, 1955 to 2000",
+   "sr": -0.00174,
+   "se": 0.1523,
+   "p": 0.50457,
+   "n": null,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, doubled costs",
+   "sr": -0.33899,
+   "se": 0.14984,
+   "p": 0.98816,
+   "n": null,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, before costs",
+   "sr": 0.33552,
+   "se": 0.15459,
+   "p": 0.01499,
+   "n": null,
+   "new": true,
+   "net": false
+  }
+ ],
+ "pooled": {
+  "sr": 0.00079,
+  "se": 0.14605,
+  "p": 0.49785,
+  "lo": -0.23946,
+  "hi": 0.24103,
+  "disagree_p": 0.98708,
+  "parts": [
+   {
+    "what": "Project 226's book",
+    "sr": 0.003,
+    "se": 0.2,
+    "own": true
+   },
+   {
+    "what": "new markets",
+    "sr": -0.00174,
+    "se": 0.1523
+   }
+  ],
+  "worth_points_if_perfectly_sized": 0.0,
+  "worth_points_upper_end": 0.21543
+ },
+ "stand_in": null,
+ "numbers": {
+  "smallest_gain_seen_80pct": 2.96905,
+  "years_needed_for_1_point": 87.27105,
+  "chance_of_plus_half": 0.11008,
+  "chance_of_plus_one": 0.20972
+ },
+ "p226_original": {
+  "gain": -0.76692,
+  "se": 0.91757,
+  "lo": -2.26644,
+  "hi": 0.8054,
+  "doubled": -1.66751
+ },
+ "periods": {
+  "to_2014": {
+   "sr": -0.00174,
+   "se": 0.1523,
+   "p": 0.50457,
+   "lo": -0.25228,
+   "hi": 0.24879,
+   "n": 16629,
+   "years": 45.5589
+  },
+  "from_2015": null
+ },
+ "secondary": [
+  {
+   "what": "by release and period",
+   "value": {
+    "all": {
+     "value": 5.09247,
+     "se": 2.76981,
+     "inside": 5.96905,
+     "n": 1118
+    },
+    "by_release": {
+     "cpi": {
+      "value": 1.92225,
+      "se": 3.70447,
+      "inside": 3.22602,
+      "n": 543
+     },
+     "nfp": {
+      "value": 5.26508,
+      "se": 4.09066,
+      "inside": 6.36103,
+      "n": 529
+     },
+     "fed": {
+      "value": 29.09491,
+      "se": 12.41664,
+      "inside": 33.38204,
+      "n": 52
+     }
+    },
+    "eras": {
+     "1955-1969": {
+      "value": 2.49348,
+      "se": 3.79257,
+      "inside": 3.60048,
+      "n": 348
+     },
+     "1970-1984": {
+      "value": 4.61797,
+      "se": 4.60946,
+      "inside": 3.06151,
+      "n": 356
+     },
+     "1985-2000-07": {
+      "value": 7.43383,
+      "se": 5.5034,
+      "inside": 10.46022,
+      "n": 414
+     }
+    },
+    "needed_bp": 6.0,
+    "unit": "hundredths of a %, release day less other days"
+   }
+  }
+ ],
+ "equivalence": {
+  "edge": 5.09247,
+  "se": 2.76981,
+  "hi": 9.64881,
+  "needed": 6.0,
+  "below": false,
+  "p_below": 0.37159,
+  "power": 0.69894
+ }
+}
