@@ -3,7 +3,7 @@ import sys,json
 from adapt import *
 a,b_=sys.argv[1],sys.argv[2];T=mk(SG['Pmix_all'],'rank',1);R={}
 import pyarrow.parquet as pq
-L=[]
+L=[];nn=0
 for m in months(a,b_):
     o,W=run([m],T,band=1.,keep=True);H=W[0][1].astype(float);d=get(m);sy=list(d['syms'])
     p=pq.read_table(D+f'panel/{m}.parquet',columns=['ts','sym','close']).to_pandas().pivot(index='ts',columns='sym',values='close')[sy].astype(float).ffill()
@@ -13,9 +13,9 @@ for m in months(a,b_):
     for s,x,r in zip(f.sym,ft,f.rate):
         if x>t[0] and x<=t[-1]+pd.Timedelta('55min'):
             # units held through the stamp: decided one hour step earlier when the stamp is on the hour
-            k=np.searchsorted(t.values,x.to_datetime64(),'left')-1;j=sy.index(s);pr=p[s].asof(x);fu-=q[k,j]*pr*r
+            k=np.searchsorted(t.values,x.to_datetime64(),'left')-1;j=sy.index(s);pr=p[s].asof(x);z=q[k,j]*pr*r;fu-=z if z==z else 0.;nn+=z!=z
     L.append((m,(cash+end+fu)*100,float(o.g.sum()*100)))
-x=pd.DataFrame(L,columns=['m','ledger','engine']);R['ledger vs engine, gross % summed']=[float(x.ledger.sum()),float(x.engine.sum())];R['largest month gap (points)']=float((x.ledger-x.engine).abs().max());R['months']=len(x)
+x=pd.DataFrame(L,columns=['m','ledger','engine']);R['ledger vs engine, gross % summed']=[float(x.ledger.sum()),float(x.engine.sum())];R['largest month gap (points)']=float((x.ledger-x.engine).abs().max());R['months']=len(x);R['months without a number']=int(x.isna().any(axis=1).sum());R['funding stamps skipped for lack of a price']=int(nn)
 T2=mk(SG['Pmix_all'],'top20',0);ms=months(a,b_);o,W=run(ms,T2,band=0.,every=24,keep=True)
 d1=pd.read_csv(D+'d1/all.csv',header=None,usecols=[0,1,5]);d1.columns=['s','t','c'];d1=d1[~d1.s.str.contains('SETTLED')];d1['t']=pd.to_datetime(pd.to_numeric(d1.t),unit='ms');r=d1.pivot(index='t',columns='s',values='c').pct_change(fill_method=None)
 X=[]

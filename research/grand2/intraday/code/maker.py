@@ -21,7 +21,7 @@ def msim(tgt,band,C,Hi,Lo,tot,rr,live,half,off,mk,tk,w0,Tc,step,taker_after,can,
                 g[k]+=w[i]*tot[b,i];PN[k,i]+=w[i]*tot[b,i];w[i]*=1+rr[b,i]
                 if x!=0. and live[b,i]:
                     if (x>0 and Lo[b,i]<lim) or (x<0 and Hi[b,i]>lim):
-                        w[i]+=x;g[k]+=x*(C[b,i]/lim-1);c[k]+=abs(x)*mk;PN[k,i]+=x*(C[b,i]/lim-1)-abs(x)*mk;X[k,i]+=abs(x);to[k]+=abs(x);fill+=abs(x);x=0.
+                        w[i]+=x*C[b,i]/lim;g[k]+=x*(C[b,i]/lim-1);c[k]+=abs(x)*mk;PN[k,i]+=x*(C[b,i]/lim-1)-abs(x)*mk;X[k,i]+=abs(x);to[k]+=abs(x);fill+=abs(x);x=0.
                     elif taker_after>0 and b-t>=taker_after:
                         w[i]+=x;c[k]+=abs(x)*(tk+half[i]);to[k]+=abs(x);tkv+=abs(x);x=0.
             gr[k]+=abs(w[i]);W[k,i]=w[i]
