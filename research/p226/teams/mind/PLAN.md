@@ -64,4 +64,18 @@ Rivals: frozen ridge, monthly ridge, forgetting, daily RLS, regime refit, change
 | CLONES-FOUR | 55-day closing breakouts in the 421 markets (stand-in for the turning-point detector); trend-fact ridge fitted to end 2004, frozen; result after 10 sessions, 2005-25; money: breakouts with score above 0 in funds, futures, currencies; stream | stream |
 | Q7-EXPERTS | Fixed-share weights over 12 speeds (5 to 500 days, rate and share as registered) on 23 markets, long-flat; stream; twin equal vote | stream, 20 markets |
 ## Amendments
-(none yet)
+All made while the code was being written or after a first look; each says which.
+1. **Replacement tests** (HYB1-INTONLY, MI1-E-DIST, MI1-E-OTHERS, PLANNER-*): a rebuilt holding times the daily price move does not equal MINT's own half (financing, idle interest, order timing). The whole half is therefore replaced, with 3% a year financing on Bitcoin, and MINT's plain trend rule rebuilt in the same machinery is the twin (`over_frozen`). Made after seeing that the first version favoured MINT.
+2. **VV-FULL** uses 22 markets (NQ has no daily range in the free files; ES uses the S&P 500 index range).
+3. **U3-ML, U3-LEARN, MI1-A-GOLD, FULLMODEL**: the pooled trend state is 50/200 for every market and 21 sessions for Bitcoin.
+4. **S2-V1**: also shown with the same financing assumption on both sides, which is the fair comparison.
+5. **TM-RLS** money from June 2019 and **V2-LEARN** from January 2019: the first dates on which both frozen twins exist.
+6. **MI1-A-GOLD** and other pooled models leave the traded market's own history in the training (always past only).
+7. **DIR2-T2**: orders fill at the next close as in the original study, so the "next day" is the first session after a realistic fill; faster fills are shown.
+8. **MI1-D6**: premium results are booked on the day each cycle ends; doubled cost = one more volatility point (gold) and .3% (Bitcoin) a cycle.
+9. **S2-CLUES**: no clue ever passed the gate, so the money effect is exactly 0; the ungated six clues are the twin.
+10. **ENGINE**: all eight streams could be rebuilt with the original code (coin prices, funding and 22 funds downloaded again); doubled cost was not rerun because costs sit inside the old stream code.
+11. **C5-DIPS**: the model learns from share-like markets only (shares, share indexes, share funds), not from currencies and commodities. **CLONES-FOUR**: 8 facts, fill at the next close (not the open).
+12. **C5-NEWS**: 38 outlets with at least 300 Bitcoin headlines; the word list is the one of CONF-1.
+13. **After the first look, secondary**: TM-LEARN against a frozen twin with the same average tilt; CLONES-FOUR inside up- and down-breakouts; PLANNER-GOLD against always-in-the-market.
+14. **Shadow Clone**: 12 markets stand for 20 (as in bench.py), the first 1,000 days of each world are for learning only, trees refit yearly.
