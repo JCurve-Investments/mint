@@ -18,11 +18,15 @@ def main():
         mk = ct + SC + pt + SP; f = lambda bad, fl=F60: fl * cm + (1 - fl) * (ct + SC) + pt + SP + bad; rs = f(FP); B = account(mk)
         T[n] = dict(market_order_pct=mk, resting_pct=rs, yearly_cost_market=float(tr.sum() / 5 * mk), yearly_cost_resting=float(tr.sum() / 5 * rs), resting_against_market=g(B, account(rs)), bad_fills_doubled=g(B, account(f(2 * FP)))["gain"], bad_fills_tripled_and_a_quarter_missed=g(B, account(f(3 * FP, .75)))["gain"], no_slippage_saved=g(account(mk - SC), account(rs))["gain"], resting_against_mint_as_recorded=g(A, account(rs)), market_against_mint_as_recorded=g(A, account(mk))["gain"])
     O["by fee list"] = T; k = "MINT's assumption (Kraken before July 2026)"; ct, cm, pt, pm = FEES[k]; mk = ct + SC + pt + SP; rs = F60 * cm + (1 - F60) * (ct + SC) + pt + SP + FP
-    O["costs doubled on both sides"] = g(account(2 * mk), account(2 * rs)); new = account(rs); O["record against market orders"] = {k: v for k, v in b.evaluate(new).items() if k not in ("chance_of_seeing",)}
+    O["costs doubled on both sides"] = g(account(2 * mk), account(2 * rs)); new = account(rs); O["full record, resting against MINT as recorded"] = {k: v for k, v in b.evaluate(new).items() if k not in ("chance_of_seeing",)}
+    late = PO["MINT's own resize days"]["hedge_one_minute_late"]["value"] / 100; h_ = lambda e, m_, r_: A + .5 * (.01 / 365 - tr * e * m_ / 100); S = {}
+    for nm, tn, slip, bad in (("central", 1., .05, FP), ("coin slippage .01% instead of .05%", 1., .01, FP), ("pair sized on the whole account (turnover 1.71)", .737, .05, FP), ("hedge one minute late", 1., .05, late), ("coin price must go .05% beyond the limit", 1., .05, .0987), ("turnover 1.71, slippage .01%, hedge late", .737, .01, late)):
+        m_, r_ = ct + slip + pt + SP, F60 * cm + (1 - F60) * (ct + slip) + pt + SP + bad; ac = lambda c: A + .5 * (.01 / 365 - tr * tn * c / 100); S[nm] = dict(against_market=g(ac(m_), ac(r_))["gain"], against_recorded=g(A, ac(r_))["gain"])
+    O["ranges at MINT's assumed fees"] = S
     # width of the band in which the pair is left alone
     W = {}
     for band in (.10, .15, .20): X = run(band=band); t2 = X.tr.reindex(A.index).fillna(0); W[band] = {"coins at most, share of the pair's money": float(X.lev.max()), "resizes": int((X.sg != 0).sum()), "gain at market orders": g(account(mk), A + .5 * (.01 / 365 - t2 * mk / 100))["gain"], "gain with resting": g(account(mk), A + .5 * (.01 / 365 - t2 * rs / 100))["gain"]}
-    O["resize band"] = W
+    O["resize band, an idea seen after looking, costs only"] = W
     # the trend half: turnover times saving
     h = M.h_btc[S0:]; to = float(h.diff().abs().sum() / 5); hg = M.h_gold[S0:]; tg = float(hg.diff().abs().sum() / 5); sv = TO["MAIN kraken, with the move, 30 min"]; de = TO["after deribit fees, kraken's book"]; q = h.diff().abs().fillna(0); fb = lambda s: g(A, A + .5 * q * s / 1e4)
     tk = J("queue_ticks")["beyond the price only | with the 4 h move"]; low = tk["saving_before_fees"][0] + 3 * tk["filled_30min"]

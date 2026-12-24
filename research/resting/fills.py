@@ -2,14 +2,16 @@
 import json, os, sys
 import numpy as np, pandas as pd
 from scipy import stats as st
-W = os.environ.get("MIN", "/tmp/w/d"); HERE = os.path.dirname(os.path.abspath(__file__)); END = 1751328000; D = 86400
+W = os.environ.get("MIN", "/tmp/w/d"); HERE = os.path.dirname(os.path.abspath(__file__)); END = 1751328000; STRICT = os.environ.get("STRICT", "1") == "1"; D = 86400
 def save(n, o): json.dump(o, open(f"{HERE}/out/{n}.json", "w"), indent=1, default=lambda v: round(float(v), 5)); print("##", n, json.dumps(o, default=lambda v: round(float(v), 4)))
 def blk(x, t, days=28):
     """Mean and error, blocks of 4 weeks; one-sided p for a mean above 0."""
     x = np.asarray(x, float); k = np.isfinite(x); x, t = x[k], np.asarray(t)[k]; g = pd.Series(x).groupby(t // (days * D)).agg(["sum", "size"]); v = x.mean(); e = float(((g["sum"] - v * g["size"]) ** 2).sum() ** .5 / len(x)); return dict(value=float(v), se=e, lo=v - 1.645 * e, hi=v + 1.645 * e, p=float(st.norm.sf(v / e)), n=len(x), blocks=len(g))
 def grid(f, a, b=END, fill=True):
     """open, high, low, close on every minute; empty minutes take the last price"""
-    x = pd.read_parquet(f"{W}/{f}.parquet"); assert x.t.max() < END; x = x.set_index("t").reindex(np.arange(a, b, 60)); v = x.v.fillna(0).values; c = x.c.ffill().values; h = np.where(v > 0, x.h, np.nan); l = np.where(v > 0, x.l, np.nan); return dict(a=a, c=c, h=h, l=l, v=v)
+    x = pd.read_parquet(f"{W}/{f}.parquet"); assert x.t.max() < END; x = x.set_index("t").reindex(np.arange(a, b, 60)); v = x.v.fillna(0).values; c = x.c.ffill().values; h = np.where(v > 0, x.h, np.nan); l = np.where(v > 0, x.l, np.nan)
+    if f.startswith("trade_") and STRICT: o = x.o.values; h, l = np.where(h > o, h, np.nan), np.where(l < o, l, np.nan)      # Kraken candles open at the PREVIOUS close, so a high or low equal to the open is no proof of a new trade (found by the Devil's Advocate)
+    return dict(a=a, c=c, h=h, l=l, v=v)
 def bookg(s):
     x = pd.read_parquet(f"{W}/book_{s}.parquet").drop_duplicates("t").set_index("t").sort_index(); assert x.index.max() < END; a = int(x.index[0]); x = x.reindex(np.arange(a, END, 60)).ffill(limit=5); return a, x.bid.values, x.ask.values, x.bl.values, x.al.values
 def align():
@@ -42,7 +44,7 @@ def trend():
         X = pd.DataFrame(rows); q = X[X.w == 1]; O = {}; f = lambda q, k, v: blk(q[f"s{k}"] + (FEE[v][1] - FEE[v][0]) * q[f"f{k}"], q.t)
         O["MAIN kraken, with the move, 30 min"] = f(q, 30, "kraken"); h = q.t < q.t.median(); O["halves"] = [f(q[h], 30, "kraken")["value"], f(q[~h], 30, "kraken")["value"]]; O["before fees"] = {k: blk(q[f"s{k}"], q.t) for k in (5, 15, 30, 60, 240, "c")}; O["filled"] = {k: float(q[f"f{k}"].mean()) for k in (5, 15, 30, 60, 240, "c")}; O["after kraken fees"] = {k: f(q, k, "kraken") for k in (5, 15, 60, 240, "c")}; O["after deribit fees, kraken's book"] = f(q, 30, "deribit")
         O["against the move"] = f(X[X.w == 0], 30, "kraken"); O["both sides"] = f(X, 30, "kraken"); med = q.vol.median(); O["calm days"], O["stormy days"] = f(q[q.vol <= med], 30, "kraken"), f(q[q.vol > med], 30, "kraken"); O["fee gap needed"] = float(-q.s30.mean() / q.f30.mean()); O["worst 10"] = sorted(q.s30.round(1))[:10]; O["average when not filled"] = float(q.s30[q.f30 == 0].mean()); O["spread"] = 1e4 * float(np.nanmean(A / B - 1)); O["first_day"] = str(pd.Timestamp(q.t.min(), unit="s"))[:10]; R[s] = O; X.to_parquet(f"/tmp/w/trend_{s}.parquet")
-    save("trend_orders", R)
+    save("trend_orders" + ("" if STRICT else "_before_repair"), R)
 def pairs(events, wait=60, late=1):
     """events: list of (unix time of the decision, sg) with sg -1 = sell coins and buy back the perpetual, +1 the reverse. Pair cost against trading both at once, hundredths of a percent of the notional, before fees; plus = resting is worse."""
     a = int(pd.Timestamp("2020-06-24").timestamp()); C = grid("cb_BTC-USD", a); P1 = grid("trade_PI_XBTUSD", a); P2 = grid("trade_PF_XBTUSD", a); sw = int(pd.Timestamp("2022-05-01").timestamp()); O = []
@@ -64,7 +66,7 @@ def pairs(events, wait=60, late=1):
 def pair():
     a = int(pd.Timestamp("2020-06-24").timestamp()); C = grid("cb_BTC-USD", a)["c"]; days = np.arange(int(pd.Timestamp("2020-07-08").timestamp()), END - D, D); s = [(int(t), -1 if C[(t - a) // 60] > C[(t - a) // 60 - 7 * 1440] else 1) for t in days]; X = pairs(s); O = {}
     O["MAIN share of a .15% fee gap kept"] = (lambda z: dict(value=z["value"], se=z["se"], lo=z["lo"], hi=z["hi"], p_above_half=float(st.norm.sf((z["value"] - .5) / z["se"])), n=z["n"]))(blk((15 * X.f60 - X.c60) / 15, X.t)); O["pair cost before fees"] = {k: blk(X[f"c{k}"], X.t) for k in (5, 15, 60, 240, "c")}; O["one minute later still"] = {k: blk(X[f"l{k}"], X.t) for k in (5, 60)}; O["filled"] = {k: float(X[f"f{k}"].mean()) for k in (5, 15, 60, 240, "c")}; O["median minutes to fill"] = float(X.m60[X.f60 == 1].median()); O["coin leg alone (as if not hedged)"] = blk(X.single60, X.t); O["both legs rest"] = dict(cost=blk(X.both, X.t), perp_filled=float(X.fp.mean()), minutes_with_one_leg=float(X.one_legged_min.mean()), spread=float(X.both.std())); O["spread of single results"] = float(X.c60.std()); O["worst 10"] = sorted(X.c60.round(1))[::-1][:10]; y = pd.to_datetime(X.t, unit="s").dt.year; O["by_year"] = {int(k): [round(float(v.c60.mean()), 2), round(float(v.f60.mean()), 3)] for k, v in X.groupby(y)}; O["selling coins"], O["buying coins"] = blk(X.c60[X.g < 0], X.t[X.g < 0]), blk(X.c60[X.g > 0], X.t[X.g > 0]); O["other direction"] = blk(pairs([(t, -g) for t, g in s]).c60, days[:len(X)] if len(X) == len(days) else X.t)
-    sys.path.insert(0, HERE); from sleeve import run; E = run(); E = E[E.sg != 0]; Y = pairs([(int(d.timestamp()), int(g)) for d, g in E.sg.items() if d > pd.Timestamp("2020-07-01")]); O["MINT's own resize days"] = dict(cost=blk(Y.c60, Y.t), filled=float(Y.f60.mean()), waits={k: float(Y[f"c{k}"].mean()) for k in (5, 15, 60, 240, "c")}, both=float(Y.both.mean()), worst=sorted(Y.c60.round(1))[::-1][:5], n=len(Y)); Y.to_parquet("/tmp/w/own_pairs.parquet"); X.to_parquet("/tmp/w/pairs.parquet"); save("pair_orders", O)
+    sys.path.insert(0, HERE); from sleeve import run; E = run(); E = E[E.sg != 0]; Y = pairs([(int(d.timestamp()), int(g)) for d, g in E.sg.items() if d > pd.Timestamp("2020-07-01")]); O["MINT's own resize days"] = dict(cost=blk(Y.c60, Y.t), filled=float(Y.f60.mean()), share_of_gap_kept=blk((15 * Y.f60 - Y.c60) / 15, Y.t), p_at_least_half=(lambda z: float(st.norm.sf((z["value"] - .5) / z["se"])))(blk((15 * Y.f60 - Y.c60) / 15, Y.t)), hedge_one_minute_late=blk(Y.l60, Y.t), without_the_worst_day=float(np.sort(Y.c60)[:-1].mean()), waits={k: float(Y[f"c{k}"].mean()) for k in (5, 15, 60, 240, "c")}, both=float(Y.both.mean()), worst=sorted(Y.c60.round(1))[::-1][:5], n=len(Y)); Y.to_parquet("/tmp/w/own_pairs.parquet"); X.to_parquet("/tmp/w/pairs.parquet"); save("pair_orders", O)
 # the align check shows that a book row carries the state at the START of its minute, so off = 0
 OFF = int(os.environ.get("OFF", "0"))
 if __name__ == "__main__":

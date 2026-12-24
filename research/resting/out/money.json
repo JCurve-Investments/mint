@@ -157,7 +157,7 @@
   "lo": 0.3,
   "hi": 0.463
  },
- "record against market orders": {
+ "full record, resting against MINT as recorded": {
   "window": [
    "2020-07-01",
    "2025-06-30"
@@ -195,7 +195,33 @@
   "capital_share": null,
   "chance_of_seeing_own_size": 0.38
  },
- "resize band": {
+ "ranges at MINT's assumed fees": {
+  "central": {
+   "against_market": 0.192,
+   "against_recorded": 0.074
+  },
+  "coin slippage .01% instead of .05%": {
+   "against_market": 0.147,
+   "against_recorded": 0.074
+  },
+  "pair sized on the whole account (turnover 1.71)": {
+   "against_market": 0.142,
+   "against_recorded": 0.186
+  },
+  "hedge one minute late": {
+   "against_market": 0.087,
+   "against_recorded": -0.032
+  },
+  "coin price must go .05% beyond the limit": {
+   "against_market": 0.114,
+   "against_recorded": -0.004
+  },
+  "turnover 1.71, slippage .01%, hedge late": {
+   "against_market": 0.03,
+   "against_recorded": 0.109
+  }
+ },
+ "resize band, an idea seen after looking, costs only": {
   "0.1": {
    "coins at most, share of the pair's money": 0.8248586883370489,
    "resizes": 117,
@@ -226,15 +252,15 @@
   },
   "turnover_a_year": 13.306866962182358,
   "kraken": {
-   "gain": 0.134,
-   "se": 0.016,
+   "gain": 0.101,
+   "se": 0.012,
    "p": 0.0,
-   "lo": 0.107,
-   "hi": 0.159
+   "lo": 0.081,
+   "hi": 0.12
   },
-  "kraken_low": 0.108,
-  "kraken_high": 0.159,
-  "deribit": 0.07,
+  "kraken_low": 0.075,
+  "kraken_high": 0.127,
+  "deribit": 0.039,
   "per_hundredth": 0.067,
   "gold_turnover": 2.2433275884554194,
   "gold_best_case_note": "gold fund: half the usual gap of about .005% x turnover",
@@ -242,11 +268,11 @@
  },
  "pair and trend together": {
   "against market orders": {
-   "gain": 0.326,
-   "se": 0.025,
+   "gain": 0.293,
+   "se": 0.024,
    "p": 0.0,
-   "lo": 0.284,
-   "hi": 0.366
+   "lo": 0.253,
+   "hi": 0.332
   },
   "against market orders, cautious": {
    "gain": 0.195,
@@ -256,11 +282,11 @@
    "hi": 0.225
   },
   "against MINT as recorded": {
-   "gain": 0.208,
-   "se": 0.062,
+   "gain": 0.175,
+   "se": 0.06,
    "p": 0.0,
-   "lo": 0.111,
-   "hi": 0.312
+   "lo": 0.083,
+   "hi": 0.278
   },
   "against MINT as recorded, cautious": {
    "gain": 0.076,
@@ -271,11 +297,11 @@
   },
   "worst fall": [
    -10.585121451183987,
-   -10.527912967233155
+   -10.534275629431633
   ],
   "sharpe": [
    1.758224849278369,
-   1.7731223113832573
+   1.770790612289663
   ]
  }
 }
