@@ -19,3 +19,6 @@ Negative: 300 false calendars (auction and Fed dates moved by a random number of
 `res.judge` at 20% of MINT's risk, 91-day block error, doubled costs, one day late, by year and market state.
 ## Data
 Auction records: a public copy of the Treasury's own auction table on Hugging Face (Kristyan1/treasury_auctions), rows after June 2025 dropped while streaming. Checked against the known 2024 dates. Binance archive. FRED. Stored Yahoo funds and indexes. Fed dates from MINT's store.
+## Amendments
+- A1 (after seeing C1, C3, E1-E6; C2 not yet run). Added as exploratory: X1 C1 at lower futures costs and its break-even cost; X2 the Bitcoin result E2 against 1,000 false calendars and in both halves, because it was the best of the side looks; X3 the dealer-share clue E3 per half and per maturity. The scheduled March 2020 Fed meeting was put back into the calendar (decided before C3 ran, not in the first plan).
+- A2 (after X1-X3). X4: neighbours of the Bitcoin side look (3+3, 10+5, 5+10; long leg against 1,000 false calendars). C2: returns across a gap in a coin's bars are set to nothing (relaunched tickers); fixed after a crash of the script, before any C2 result was seen.
