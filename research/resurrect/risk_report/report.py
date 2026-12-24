@@ -110,15 +110,15 @@ def compare(Q, asset="btc"):
 
 
 def write(day, now, H, F, A, Q, daily):
-    p = lambda v: "no number" if v is None else f"{100 * v:.2f}%"; T = {(r["account"], r["measure"]): r for r in A}; L = [f"# MINT paper risk report, {day:%d %B %Y}", "", f"Made {now:%d %b %Y %H:%M} UTC. Paper accounts only. **These numbers change no trade.**", "", "## How much each paper account could lose today", ""]
-    if not any(any(h) for h in H.values()): L += ["Both accounts are fully in cash, so price moves can't hurt them today.", ""]
-    L += ["| Account | Holds | Measure | Normal day's move | Loss passed 1 day in 20 | Loss passed 1 day in 100 |", "|---|---|---|---|---|---|"]
-    for a in ACCOUNTS:
+    p = lambda v: "no number" if v is None else f"{100 * abs(v):.2f}%"; T = {(r["account"], r["measure"]): r for r in A}; L = [f"# MINT paper risk report, {day:%d %B %Y}", "", f"Made {now:%d %b %Y %H:%M} UTC. Paper accounts only. **These numbers change no trade.**", "", "## How much each paper account could lose today", ""]
+    if not any(any(h) for h in H.values()): L += ["Both accounts are fully in cash, so price moves can't hurt them today. The table returns when one of them holds something."]
+    else: L += ["| Account | Holds | Measure | Normal day's move | Loss passed 1 day in 20 | Loss passed 1 day in 100 |", "|---|---|---|---|---|---|"]
+    for a in ACCOUNTS if any(any(h) for h in H.values()) else ():
         for m in MEASURES:
             r = T.get((a, m)); w = f"{50 * H[a][0]:.0f}% Bitcoin, {50 * H[a][1]:.0f}% gold"; L.append(f"| {a} | {w} | {m} | " + (f"{p(float(r['normal_day']))} | {p(float(r['loss_1_in_20']))} | {p(float(r['loss_1_in_100']))} |" if r else "no number | no number | no number |"))
     L += ["", "## Expected size of the next move", "", "| Market | Improved | Three-day | MINT today |", "|---|---|---|---|"] + [f"| {n} | " + " | ".join(p(F[a, m][2]) for m in MEASURES) + " |" for a, n in (("btc", "Bitcoin, today"), ("gold", "Gold, next session"))]
     x, y = F["btc", "improved"][2], F["btc", "MINT today"][2]
-    if y: L += ["", f"The improved measure puts Bitcoin's risk at {x / y:.2f} times MINT's own number."]
+    if y: L += ["", f"The improved measure puts Bitcoin's risk at {x / y:.2f} times the MINT today measure. All three measures get the same correction for past misses, so MINT today can differ slightly from the number MINT sizes with."]
     d, S = compare(Q); n = len(d); L += ["", "## Improved against three-day", "", f"{n} of 365 Bitcoin days scored."]
     if n >= 30:
         L += ["", "| Market | Days | Improved | Three-day | MINT today |", "|---|---|---|---|---|"]

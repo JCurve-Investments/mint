@@ -22,3 +22,5 @@ For both FWD-V1 accounts (version 1, today's rules): expected size of a normal d
 - A missed day is never filled in later. Running scores are shown from day 30 and change nothing.
 ## Seen before writing
 out/history.json: on Bitcoin and nine coins the improved measure scores better each day (.032 and .038) but is equal by month; on gold the three-day measure is better by month (.075 against .119) and equal by day.
+## Amendment 1 (24 Dec 2026, 04:00 UTC, first day, before any day was scored)
+Wording of REPORT.md only: no table while both accounts are in cash, no "-0.00%", and a note that MINT today carries the level correction. The first launch (rules 0d76401e860b7c6a) was replaced the same hour; its numbers were the same. The first day was logged at about 04:00 UTC instead of just after 00:00. Its inputs end at 00:00.
