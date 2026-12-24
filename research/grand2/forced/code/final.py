@@ -28,7 +28,7 @@ if __name__=='__main__':
     else:
         res={}
         if sys.argv[1]=='dry': PARTS=PARTS[:2]
-        for lab,a,b inPARTS:
+        for lab,a,b in PARTS:
             S0,E0=pd.Timestamp(a+'-01'),pd.Period(b).end_time.floor('D');print('\n==',lab);g=get(a=a,b=b);res[lab]={}
             def go(n,r,x,w=.005,cap=.10):
                 k,s=book(r,x,w=w,cap=cap,start=S0,end=E0);show(n,s,k);res[lab][n]=stat(s,k);return k,s
