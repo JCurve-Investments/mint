@@ -1,0 +1,172 @@
+{
+ "code": "OPT-DIR",
+ "team": "volopt",
+ "aim": "Do moves reverse when dealers are long options and continue when they are short?",
+ "why_unresolved": "194 days could not show a gain below 9 points, and who is the dealer is a guess.",
+ "method_was_ok": "partly: the sign of dealers' holdings is assumed.",
+ "missing": "Years of trades with sides; free history starts on 21 November 2024.",
+ "fixable": "partly",
+ "fix": "Ethereum added as a second market for the same days.",
+ "alternative": "Paid trade archives back to 2019.",
+ "methods": [
+  "Byakugan",
+  "L"
+ ],
+ "previous_estimate": "+0.3 points of hit rate; -12.7 basis points a day.",
+ "previous_uncertainty": "23% chance of seeing 3 points.",
+ "test_kind": "corrected retest",
+ "test": "28-day signed option flow gives dealers' position. Next day trades against yesterday's move when dealers are long, with it when short. Bitcoin and Ethereum, 19 Dec 2024 to June 2025.",
+ "corrected_result": "It points the wrong way: link -0.089 (0.039). Bitcoin is right 50.3% of days and Ethereum 40.9%. By this measure dealers were short on 89% of days, so the rule is almost plain 'follow yesterday'. The reversed rule was not tested as a result. Only 133 days reach the MINT comparison. In MINT: -7.52 points a year at equal risk (error 1.17, 90% range -9.47 to -5.67); -8.73 at double cost, -6.55 one day late.",
+ "real": {
+  "window": [
+   "2025-02-18",
+   "2025-06-30"
+  ],
+  "days": 133,
+  "raw_pp": -7.00671,
+  "raw_se": 1.24988,
+  "eq_pp": -7.52477,
+  "se": 1.16598,
+  "lo": -9.4723,
+  "hi": -5.67209,
+  "p": 1.0,
+  "worst_fall_mint": -3.11943,
+  "worst_fall_new": -3.74437,
+  "sharpe_mint": 2.30033,
+  "sharpe_new": 1.65033,
+  "by_year": {
+   "2025": -2.74
+  },
+  "without_best_year_pp": null,
+  "by_market": {
+   "bull": -8.55,
+   "bear": -5.3,
+   "sideways": null,
+   "calm": -7.74,
+   "stormy": -8.2
+  },
+  "kept_best_months": 72.2761,
+  "turnover_per_year": null,
+  "capital_share": 0.67391,
+  "chance_of_seeing": {
+   "+0.1": 0.059,
+   "+0.5": 0.112,
+   "+1": 0.216,
+   "+2": 0.528,
+   "+3": 0.823,
+   "+5": 0.996
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -8.72948,
+  "late_pp": -6.5513
+ },
+ "lab": {
+  "format": "direction",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 1,
+  "active_share": 1.0,
+  "markets": 2,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -2.73,
+    "se": 0.09,
+    "worlds_better": 0.01,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "weak": {
+    "gain": -1.22,
+    "se": 0.08,
+    "worlds_better": 0.14,
+    "found": 0.0,
+    "kept_best_months": 97.0
+   },
+   "moderate": {
+    "gain": 0.97,
+    "se": 0.08,
+    "worlds_better": 0.81,
+    "found": 0.25,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 5.21,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "as_measured": {
+    "gain": -7.51,
+    "se": 0.1,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 91.0
+   },
+   "misleading": {
+    "gain": -5.08,
+    "se": 0.09,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 93.0
+   },
+   "fading": {
+    "gain": -1.24,
+    "se": 0.08,
+    "worlds_better": 0.12,
+    "found": 0.0,
+    "kept_best_months": 98.0
+   },
+   "strong_late": {
+    "gain": 1.21,
+    "se": 0.09,
+    "worlds_better": 0.89,
+    "found": 0.31,
+    "kept_best_months": 100.0
+   },
+   "strong_double_cost": {
+    "gain": 2.65,
+    "se": 0.09,
+    "worlds_better": 0.99,
+    "found": 0.8,
+    "kept_best_months": 101.0
+   },
+   "strong_in_crashes": {
+    "gain": 5.3,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 104.0
+   }
+  }
+ },
+ "best_use": "direction",
+ "goal": "find the clue",
+ "evidence_level": "none",
+ "evidence_needed": "The money test had 0.4 years. At this error, a true +1 point a year needs about 3 years to show (80% chance), and an effect of its own size less than a year. About 2 more years of trades with sides are needed.",
+ "uses_checked": {
+  "direction": -7.52477
+ },
+ "forecast": {
+  "link": -0.08882,
+  "se": 0.03949,
+  "p": 0.98775,
+  "n": 193,
+  "periods": [
+   {
+    "name": "BTC",
+    "value": -0.02166,
+    "se": 0.06174
+   },
+   {
+    "name": "ETH",
+    "value": -0.15003,
+    "se": 0.07015
+   }
+  ]
+ }
+}

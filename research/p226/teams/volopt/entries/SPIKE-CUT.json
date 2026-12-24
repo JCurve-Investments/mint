@@ -1,0 +1,132 @@
+{
+ "code": "SPIKE-CUT",
+ "team": "volopt",
+ "aim": "Does stepping out pay when 5-day volatility spikes above the 60-day level?",
+ "why_unresolved": "A hindsight pick from one era, with a wide error.",
+ "method_was_ok": "partly: chosen after seeing Bitcoin.",
+ "missing": "Markets not used to choose it.",
+ "fixable": "yes",
+ "fix": "Frozen rule in MINT and on 160 markets.",
+ "alternative": "Many markets.",
+ "methods": [
+  "Pokemon",
+  "Shadow Clone",
+  "Return by Death"
+ ],
+ "previous_estimate": "Bitcoin +4.0; 131 coins -1.44.",
+ "previous_uncertainty": "44% chance of seeing 1 point.",
+ "test_kind": "corrected retest",
+ "test": "Both halves are out while 5-day volatility is above 1.8 times the 60-day one.",
+ "corrected_result": "A small, uncertain plus. Return per unit of risk on 160 markets rises 0.013 (0.018), 112 of them better. It is out only 0.8% of days, and without the best year the gain is gone. In MINT: +0.49 points a year at equal risk (error 0.66, 90% range -0.75 to +1.35); +0.46 at double cost, +0.22 one day late, -0.17 without the best year.",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": 0.31716,
+  "raw_se": 0.56514,
+  "eq_pp": 0.49258,
+  "se": 0.65905,
+  "lo": -0.74991,
+  "hi": 1.34777,
+  "p": 0.2135,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.0126,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.91596,
+  "by_year": {
+   "2015": 0.16,
+   "2016": -0.69,
+   "2017": 5.53,
+   "2018": -0.07,
+   "2019": 1.17,
+   "2020": -1.98,
+   "2021": 0.12,
+   "2022": 0.2,
+   "2023": 0.24,
+   "2024": 0.18,
+   "2025": 0.06
+  },
+  "without_best_year_pp": -0.16622,
+  "by_market": {
+   "bull": 0.46,
+   "bear": -0.62,
+   "sideways": 1.63,
+   "calm": -0.26,
+   "stormy": 1.24
+  },
+  "kept_best_months": 101.01759,
+  "turnover_per_year": 0.53293,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.068,
+   "+0.5": 0.188,
+   "+1": 0.449,
+   "+2": 0.918,
+   "+3": 0.998,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.185,
+  "twin_pp": 0.49519,
+  "x2cost_pp": 0.45571,
+  "late_pp": 0.2234,
+  "over_twin": {
+   "gain": 0.49519,
+   "se": 0.65651,
+   "p": 0.212,
+   "lo": -0.74256,
+   "hi": 1.34664
+  },
+  "average_multiple": {
+   "mb": 0.99637,
+   "mg": 0.99177
+  }
+ },
+ "lab": {
+  "mode": "replace",
+  "asset": "btc",
+  "worlds": 150,
+  "seed": 7500001,
+  "results": {
+   "noise": {
+    "gain": -0.07,
+    "se": 0.04,
+    "worlds_better": 0.41
+   },
+   "blocks": {
+    "gain": 0.37,
+    "se": 0.04,
+    "worlds_better": 0.75
+   },
+   "wild": {
+    "gain": -0.13,
+    "se": 0.1,
+    "worlds_better": 0.45
+   },
+   "shock": {
+    "gain": -0.27,
+    "se": 0.1,
+    "worlds_better": 0.45
+   },
+   "trending": {
+    "gain": -0.33,
+    "se": 0.11,
+    "worlds_better": 0.39
+   },
+   "reverting": {
+    "gain": -0.06,
+    "se": 0.1,
+    "worlds_better": 0.53
+   }
+  },
+  "note": "MINT's own rule on made-up prices is the baseline; this rule changes only its size"
+ },
+ "best_use": "loss reduction",
+ "goal": "survive",
+ "evidence_level": "estimated",
+ "evidence_needed": "The money test had 10.0 years. At this error, a true +1 point a year needs about 27 years to show (80% chance), and an effect of its own size more than 100 years.",
+ "uses_checked": {
+  "loss reduction": 0.49258
+ }
+}

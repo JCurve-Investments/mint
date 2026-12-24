@@ -1,0 +1,207 @@
+{
+ "code": "MAG-GVZ",
+ "team": "volopt",
+ "aim": "Does gold's option index improve its five-day range?",
+ "why_unresolved": "The money value was never measured, and the timing needed care.",
+ "method_was_ok": "partly: same-day use may leak later prices.",
+ "missing": "A one-day lag, other markets and a money test.",
+ "fixable": "yes",
+ "fix": "One-day lag, 16 other option-index markets, sizing and loss limits.",
+ "alternative": "Loss limits, where the gain shows.",
+ "methods": [
+  "Observation Haki",
+  "Pokemon",
+  "L"
+ ],
+ "previous_estimate": "+1.3% range gain.",
+ "previous_uncertainty": "p 0.0016, corrected 0.016; 31% chance of seeing a useful gain.",
+ "test_kind": "corrected retest",
+ "test": "The log of the gold option index was added to the 5-day volatility forecast; money through the gold half. The index was used one day late, as a careful user would.",
+ "corrected_result": "A solid forecast: loss down 0.027 (error 0.006), positive in all four periods and in 16 of 17 other markets (0.019, error 0.003). The loss-limit score improves by 0.039 (0.012). In MINT: -0.07 points a year at equal risk (error 0.07, 90% range -0.18 to +0.06); -0.13 at double cost, +0.01 one day late, -0.10 without the best year.",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -0.06364,
+  "raw_se": 0.08104,
+  "eq_pp": -0.06801,
+  "se": 0.07462,
+  "lo": -0.18467,
+  "hi": 0.06096,
+  "p": 0.81925,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.08385,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.87641,
+  "by_year": {
+   "2015": -0.0,
+   "2016": 0.26,
+   "2017": 0.04,
+   "2018": -0.06,
+   "2019": -0.05,
+   "2020": -0.74,
+   "2021": 0.18,
+   "2022": -0.07,
+   "2023": -0.3,
+   "2024": -0.02,
+   "2025": 0.08
+  },
+  "without_best_year_pp": -0.09611,
+  "by_market": {
+   "bull": 0.07,
+   "bear": 0.0,
+   "sideways": -0.32,
+   "calm": -0.09,
+   "stormy": -0.05
+  },
+  "kept_best_months": 100.11429,
+  "turnover_per_year": 1.21277,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.38,
+   "+0.5": 1.0,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -0.08035,
+  "x2cost_pp": -0.12878,
+  "late_pp": 0.00524,
+  "over_twin": {
+   "gain": -0.08035,
+   "se": 0.09332,
+   "p": 0.8095,
+   "lo": -0.22277,
+   "hi": 0.0818
+  },
+  "average_multiple": {
+   "mg": 1.05661
+  }
+ },
+ "lab": {
+  "format": "size (hidden volatility clue; LV, team extension of lab_clue)",
+  "asset": "btc and gold",
+  "horizon_days": 1,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.0,
+    "se": 0.0,
+    "worlds_better": 0.27,
+    "found": 0.0,
+    "kept_best_months": 100.0,
+    "qlike_gain": -0.0
+   },
+   "weak": {
+    "gain": 0.16,
+    "se": 0.02,
+    "worlds_better": 0.77,
+    "found": 0.17,
+    "kept_best_months": 101.0,
+    "qlike_gain": 0.0996
+   },
+   "moderate": {
+    "gain": 0.32,
+    "se": 0.04,
+    "worlds_better": 0.73,
+    "found": 0.13,
+    "kept_best_months": 101.0,
+    "qlike_gain": 0.2315
+   },
+   "strong": {
+    "gain": 0.44,
+    "se": 0.08,
+    "worlds_better": 0.67,
+    "found": 0.11,
+    "kept_best_months": 101.0,
+    "qlike_gain": 0.4027
+   },
+   "perfect": {
+    "gain": 0.38,
+    "se": 0.15,
+    "worlds_better": 0.56,
+    "found": 0.07,
+    "kept_best_months": 98.0,
+    "qlike_gain": 0.5462
+   },
+   "perfect_late": {
+    "gain": 0.23,
+    "se": 0.14,
+    "worlds_better": 0.53,
+    "found": 0.07,
+    "kept_best_months": 98.0,
+    "qlike_gain": 0.4943
+   },
+   "perfect_double_cost": {
+    "gain": -1.37,
+    "se": 0.15,
+    "worlds_better": 0.25,
+    "found": 0.01,
+    "kept_best_months": 96.0,
+    "qlike_gain": 0.5462
+   },
+   "perfect_in_crashes": {
+    "gain": -0.31,
+    "se": 0.16,
+    "worlds_better": 0.41,
+    "found": 0.05,
+    "kept_best_months": 97.0,
+    "qlike_gain": 0.5636
+   },
+   "as_measured": {
+    "gain": 0.043,
+    "note": "read off between tested strengths, not simulated"
+   }
+  }
+ },
+ "best_use": "confidence calibration",
+ "goal": "survive",
+ "evidence_level": "supported",
+ "evidence_needed": "The money test had 10.0 years. At this error, a true +1 point a year needs less than a year to show (80% chance), and an effect of its own size about 74 years.",
+ "uses_checked": {
+  "confidence calibration": -0.06801
+ },
+ "forecast": {
+  "link": null,
+  "loss_improvement": 0.02689,
+  "se": 0.00578,
+  "p": 0.0,
+  "n": 3786,
+  "periods": [
+   {
+    "name": "2010-2012",
+    "value": 0.02619,
+    "se": 0.0075
+   },
+   {
+    "name": "2013-2016",
+    "value": 0.01932,
+    "se": 0.01707
+   },
+   {
+    "name": "2017-2020",
+    "value": 0.03647,
+    "se": 0.00928
+   },
+   {
+    "name": "2021-2025",
+    "value": 0.02551,
+    "se": 0.00842
+   }
+  ],
+  "other_markets": {
+   "gain": 0.01931,
+   "se": 0.00274,
+   "p": 0.0,
+   "n": 7629,
+   "markets": 17,
+   "better": 16
+  }
+ }
+}

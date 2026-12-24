@@ -1,0 +1,131 @@
+{
+ "code": "MI1-E-CONF",
+ "team": "volopt",
+ "aim": "Does sizing by a self-correcting loss range beat volatility sizing?",
+ "why_unresolved": "The gain was mostly a larger position.",
+ "method_was_ok": "partly: exposure and timing were mixed.",
+ "missing": "A same-exposure comparison.",
+ "fixable": "yes",
+ "fix": "Old constants inside MINT, against the same average size.",
+ "alternative": "Use such ranges for loss limits, not size.",
+ "methods": [
+  "L",
+  "Shadow Clone"
+ ],
+ "previous_estimate": "Bitcoin +2.4 a year.",
+ "previous_uncertainty": "Range -2.9 to +8.2.",
+ "test_kind": "corrected retest",
+ "test": "Holdings are sized from a self-correcting 5% loss mark of 5-day results.",
+ "corrected_result": "It does not beat volatility sizing: it holds 12% more Bitcoin and deepens the worst fall from 16.0 to 18.2%. Made-up markets agree. In MINT: -1.57 points a year at equal risk (error 0.94, 90% range -3.05 to +0.05); -1.70 at double cost, -1.65 one day late, -2.11 without the best year.",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": 1.52031,
+  "raw_se": 1.2537,
+  "eq_pp": -1.56633,
+  "se": 0.93554,
+  "lo": -3.04736,
+  "hi": 0.04513,
+  "p": 0.945,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -18.15818,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.77069,
+  "by_year": {
+   "2015": -2.76,
+   "2016": -5.38,
+   "2017": -4.65,
+   "2018": 1.2,
+   "2019": 0.23,
+   "2020": -1.83,
+   "2021": -0.09,
+   "2022": 1.9,
+   "2023": -4.83,
+   "2024": 0.43,
+   "2025": 0.18
+  },
+  "without_best_year_pp": -2.11124,
+  "by_market": {
+   "bull": -3.97,
+   "bear": -0.68,
+   "sideways": 0.77,
+   "calm": -3.1,
+   "stormy": -0.04
+  },
+  "kept_best_months": 97.17112,
+  "turnover_per_year": 1.77806,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.062,
+   "+0.5": 0.133,
+   "+1": 0.282,
+   "+2": 0.689,
+   "+3": 0.941,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -0.93976,
+  "x2cost_pp": -1.70212,
+  "late_pp": -1.65162,
+  "over_twin": {
+   "gain": -0.93976,
+   "se": 0.97736,
+   "p": 0.8335,
+   "lo": -2.49494,
+   "hi": 0.73051
+  },
+  "average_multiple": {
+   "mb": 1.12006,
+   "mg": 1.02074
+  }
+ },
+ "lab": {
+  "mode": "replace",
+  "asset": "btc",
+  "worlds": 150,
+  "seed": 7500001,
+  "results": {
+   "noise": {
+    "gain": -0.15,
+    "se": 0.05,
+    "worlds_better": 0.39
+   },
+   "blocks": {
+    "gain": -0.71,
+    "se": 0.05,
+    "worlds_better": 0.11
+   },
+   "wild": {
+    "gain": -0.13,
+    "se": 0.05,
+    "worlds_better": 0.41
+   },
+   "shock": {
+    "gain": -0.11,
+    "se": 0.05,
+    "worlds_better": 0.41
+   },
+   "trending": {
+    "gain": -0.17,
+    "se": 0.07,
+    "worlds_better": 0.36
+   },
+   "reverting": {
+    "gain": -0.02,
+    "se": 0.05,
+    "worlds_better": 0.49
+   }
+  },
+  "note": "MINT's own rule on made-up prices is the baseline; this rule changes only its size"
+ },
+ "best_use": "position sizing",
+ "goal": "survive",
+ "evidence_level": "none",
+ "evidence_needed": "The money test had 10.0 years. At this error, a true +1 point a year needs about 54 years to show (80% chance), and an effect of its own size about 22 years.",
+ "uses_checked": {
+  "position sizing": -1.56633
+ }
+}

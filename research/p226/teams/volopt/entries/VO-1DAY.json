@@ -1,0 +1,346 @@
+{
+ "code": "VO-1DAY",
+ "team": "volopt",
+ "aim": "Does the one-day option price improve MINT's volatility forecast?",
+ "why_unresolved": "Seven months of data, and the option price was set later than MINT's reading.",
+ "method_was_ok": "partly: the comparison favoured the later reading.",
+ "missing": "More years and an equally fresh price-based rival.",
+ "fixable": "yes",
+ "fix": "One-day option prices since June 2019, and a rival that also knows the last six hours.",
+ "alternative": "The running forward test (its log was not opened).",
+ "methods": [
+  "Observation Haki",
+  "L"
+ ],
+ "previous_estimate": "Rank link 0.75 against 0.42 for MINT.",
+ "previous_uncertainty": "Not reported.",
+ "test_kind": "corrected retest",
+ "test": "One-day at-the-money volatility, read at midnight, was added to a forecast that knows weekends. Money through the Bitcoin half.",
+ "corrected_result": "The lead holds on seven times more data: loss down 0.037 (error 0.006). It still gains 0.032 (0.006) over a rival that knows the last six hours. Ethereum: 0.034 (0.007). Most of the old gap came from MINT's slow average: rank links are 0.55 today, 0.71 for a plain model, 0.72 for the option price, 0.74 together. The loss-limit score improves 0.040 (0.016), but the monthly risk miss gets slightly worse. Sizing by it lowered returns. In MINT: -1.02 points a year at equal risk (error 0.41, 90% range -1.66 to -0.34); -1.43 at double cost, -0.60 one day late, -1.03 without the best year.",
+ "real": {
+  "window": [
+   "2020-12-24",
+   "2025-06-30"
+  ],
+  "days": 1650,
+  "raw_pp": -1.04504,
+  "raw_se": 0.42851,
+  "eq_pp": -1.02295,
+  "se": 0.40759,
+  "lo": -1.66019,
+  "hi": -0.34036,
+  "p": 0.99075,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -10.83525,
+  "sharpe_mint": 1.49203,
+  "sharpe_new": 1.41376,
+  "by_year": {
+   "2020": -0.01,
+   "2021": -0.71,
+   "2022": -0.49,
+   "2023": -0.27,
+   "2024": -2.53,
+   "2025": -0.62
+  },
+  "without_best_year_pp": -1.02714,
+  "by_market": {
+   "bull": -1.09,
+   "bear": -0.91,
+   "sideways": -1.06,
+   "calm": -1.96,
+   "stormy": -0.09
+  },
+  "kept_best_months": 98.58564,
+  "turnover_per_year": 1.84867,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.081,
+   "+0.5": 0.338,
+   "+1": 0.791,
+   "+2": 0.999,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -0.71172,
+  "x2cost_pp": -1.42964,
+  "late_pp": -0.59905,
+  "over_twin": {
+   "gain": -0.71172,
+   "se": 0.39785,
+   "p": 0.9605,
+   "lo": -1.33584,
+   "hi": -0.04538
+  },
+  "average_multiple": {
+   "mb": 1.05695
+  }
+ },
+ "lab": {
+  "format": "size (hidden volatility clue; LV, team extension of lab_clue)",
+  "asset": "btc and gold",
+  "horizon_days": 1,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.0,
+    "se": 0.0,
+    "worlds_better": 0.27,
+    "found": 0.0,
+    "kept_best_months": 100.0,
+    "qlike_gain": -0.0
+   },
+   "weak": {
+    "gain": 0.16,
+    "se": 0.02,
+    "worlds_better": 0.77,
+    "found": 0.17,
+    "kept_best_months": 101.0,
+    "qlike_gain": 0.0996
+   },
+   "moderate": {
+    "gain": 0.32,
+    "se": 0.04,
+    "worlds_better": 0.73,
+    "found": 0.13,
+    "kept_best_months": 101.0,
+    "qlike_gain": 0.2315
+   },
+   "strong": {
+    "gain": 0.44,
+    "se": 0.08,
+    "worlds_better": 0.67,
+    "found": 0.11,
+    "kept_best_months": 101.0,
+    "qlike_gain": 0.4027
+   },
+   "perfect": {
+    "gain": 0.38,
+    "se": 0.15,
+    "worlds_better": 0.56,
+    "found": 0.07,
+    "kept_best_months": 98.0,
+    "qlike_gain": 0.5462
+   },
+   "perfect_late": {
+    "gain": 0.23,
+    "se": 0.14,
+    "worlds_better": 0.53,
+    "found": 0.07,
+    "kept_best_months": 98.0,
+    "qlike_gain": 0.4943
+   },
+   "perfect_double_cost": {
+    "gain": -1.37,
+    "se": 0.15,
+    "worlds_better": 0.25,
+    "found": 0.01,
+    "kept_best_months": 96.0,
+    "qlike_gain": 0.5462
+   },
+   "perfect_in_crashes": {
+    "gain": -0.31,
+    "se": 0.16,
+    "worlds_better": 0.41,
+    "found": 0.05,
+    "kept_best_months": 97.0,
+    "qlike_gain": 0.5636
+   },
+   "as_measured": {
+    "gain": 0.059,
+    "note": "read off between tested strengths, not simulated"
+   }
+  }
+ },
+ "best_use": "confidence calibration",
+ "goal": "survive",
+ "evidence_level": "supported",
+ "evidence_needed": "The money test had 4.5 years. At this error, a true +1 point a year needs about 5 years to show (80% chance), and an effect of its own size about 4 years.",
+ "uses_checked": {
+  "confidence calibration": -1.02295
+ },
+ "forecast": {
+  "link": null,
+  "loss_improvement": 0.03665,
+  "se": 0.00617,
+  "p": 0.0,
+  "n": 1648,
+  "periods": [
+   {
+    "name": "2020-2021",
+    "value": 0.00437,
+    "se": 0.0044
+   },
+   {
+    "name": "2022-2023",
+    "value": 0.04065,
+    "se": 0.00938
+   },
+   {
+    "name": "2024-2025",
+    "value": 0.05338,
+    "se": 0.00794
+   }
+  ],
+  "other_markets": {
+   "BTC": {
+    "gain": 0.03665,
+    "se": 0.00617,
+    "p": 0.0,
+    "n": 1648,
+    "loss_base": 0.36941,
+    "periods": [
+     {
+      "name": "2020-2021",
+      "value": 0.00437,
+      "se": 0.0044
+     },
+     {
+      "name": "2022-2023",
+      "value": 0.04065,
+      "se": 0.00938
+     },
+     {
+      "name": "2024-2025",
+      "value": 0.05338,
+      "se": 0.00794
+     }
+    ]
+   },
+   "BTC_base_knows_last_6_hours": {
+    "gain": 0.0322,
+    "se": 0.00569,
+    "p": 0.0,
+    "n": 1648,
+    "loss_base": 0.36139,
+    "periods": [
+     {
+      "name": "2020-2021",
+      "value": 0.00252,
+      "se": 0.00408
+     },
+     {
+      "name": "2022-2023",
+      "value": 0.03571,
+      "se": 0.00827
+     },
+     {
+      "name": "2024-2025",
+      "value": 0.04782,
+      "se": 0.00805
+     }
+    ]
+   },
+   "BTC_rank_links": {
+    "today": 0.5537,
+    "plain_model": 0.71249,
+    "option_price": 0.71635,
+    "both": 0.74462
+   },
+   "BTC_against_MINT_today": {
+    "gain": 0.16417,
+    "se": 0.02427,
+    "p": 0.0,
+    "n": 1648,
+    "loss_base": 0.49693,
+    "periods": [
+     {
+      "name": "2020-2021",
+      "value": 0.10439,
+      "se": 0.03445
+     },
+     {
+      "name": "2022-2023",
+      "value": 0.15402,
+      "se": 0.04423
+     },
+     {
+      "name": "2024-2025",
+      "value": 0.21867,
+      "se": 0.02448
+     }
+    ]
+   },
+   "ETH": {
+    "gain": 0.03406,
+    "se": 0.00694,
+    "p": 0.0,
+    "n": 1441,
+    "loss_base": 0.36832,
+    "periods": [
+     {
+      "name": "2021-2021",
+      "value": 0.0067,
+      "se": 0.01244
+     },
+     {
+      "name": "2022-2023",
+      "value": 0.03667,
+      "se": 0.01204
+     },
+     {
+      "name": "2024-2025",
+      "value": 0.03908,
+      "se": 0.00782
+     }
+    ]
+   },
+   "ETH_base_knows_last_6_hours": {
+    "gain": 0.03128,
+    "se": 0.00619,
+    "p": 0.0,
+    "n": 1441,
+    "loss_base": 0.36303,
+    "periods": [
+     {
+      "name": "2021-2021",
+      "value": 0.00684,
+      "se": 0.01217
+     },
+     {
+      "name": "2022-2023",
+      "value": 0.03331,
+      "se": 0.0103
+     },
+     {
+      "name": "2024-2025",
+      "value": 0.03617,
+      "se": 0.00781
+     }
+    ]
+   },
+   "ETH_rank_links": {
+    "today": 0.50797,
+    "plain_model": 0.68626,
+    "option_price": 0.68532,
+    "both": 0.71676
+   },
+   "ETH_against_MINT_today": {
+    "gain": 0.13701,
+    "se": 0.02858,
+    "p": 0.0,
+    "n": 1441,
+    "loss_base": 0.47126,
+    "periods": [
+     {
+      "name": "2021-2021",
+      "value": 0.01097,
+      "se": 0.03052
+     },
+     {
+      "name": "2022-2023",
+      "value": 0.13382,
+      "se": 0.04678
+     },
+     {
+      "name": "2024-2025",
+      "value": 0.1806,
+      "se": 0.02953
+     }
+    ]
+   }
+  }
+ }
+}

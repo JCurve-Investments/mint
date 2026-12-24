@@ -1,0 +1,181 @@
+{
+ "code": "HAKI-DIR",
+ "team": "volopt",
+ "aim": "Does option skew forecast Bitcoin's five-day direction?",
+ "why_unresolved": "A small loss with low power.",
+ "method_was_ok": "yes.",
+ "missing": "A second market.",
+ "fixable": "yes",
+ "fix": "The same frozen model on Ethereum, plus the first money test.",
+ "alternative": "None.",
+ "methods": [
+  "Observation Haki",
+  "Pokemon"
+ ],
+ "previous_estimate": "Forecast loss -0.0037; ranking 0.508.",
+ "previous_uncertainty": "Error 0.0034.",
+ "test_kind": "corrected retest",
+ "test": "A walk-forward model with four option clues against the same model without them. Money: long or short on the difference.",
+ "corrected_result": "The old number was reproduced: -0.0037 (0.0032). Ethereum is also worse, -0.0058 (0.0025). The small money plus has no forecast behind it. In MINT: +0.82 points a year at equal risk (error 1.52, 90% range -1.70 to +3.27); +0.47 at double cost, +1.15 one day late, +0.07 without the best year.",
+ "real": {
+  "window": [
+   "2021-02-13",
+   "2025-06-30"
+  ],
+  "days": 1599,
+  "raw_pp": 0.76767,
+  "raw_se": 1.68725,
+  "eq_pp": 0.82066,
+  "se": 1.51512,
+  "lo": -1.69903,
+  "hi": 3.27474,
+  "p": 0.2945,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -11.37724,
+  "sharpe_mint": 1.30572,
+  "sharpe_new": 1.37072,
+  "by_year": {
+   "2021": 4.17,
+   "2022": 0.47,
+   "2023": 0.05,
+   "2024": -1.37,
+   "2025": 0.27
+  },
+  "without_best_year_pp": 0.06512,
+  "by_market": {
+   "bull": -4.54,
+   "bear": 2.58,
+   "sideways": 5.7,
+   "calm": -2.12,
+   "stormy": 3.68
+  },
+  "kept_best_months": 96.81273,
+  "turnover_per_year": 3.66062,
+  "capital_share": 0.41194,
+  "chance_of_seeing": {
+   "+0.1": 0.057,
+   "+0.5": 0.094,
+   "+1": 0.162,
+   "+2": 0.373,
+   "+3": 0.631,
+   "+5": 0.951
+  },
+  "chance_of_seeing_own_size": 0.135,
+  "x2cost_pp": 0.47358,
+  "late_pp": 1.1546
+ },
+ "lab": {
+  "format": "direction",
+  "asset": "btc",
+  "horizon_days": 5,
+  "clue_halflife": 10,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.48,
+    "se": 0.08,
+    "worlds_better": 0.33,
+    "found": 0.01,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": 0.05,
+    "se": 0.07,
+    "worlds_better": 0.51,
+    "found": 0.04,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 1.17,
+    "se": 0.07,
+    "worlds_better": 0.93,
+    "found": 0.29,
+    "kept_best_months": 101.0
+   },
+   "strong": {
+    "gain": 2.98,
+    "se": 0.08,
+    "worlds_better": 0.99,
+    "found": 0.91,
+    "kept_best_months": 103.0
+   },
+   "as_measured": {
+    "gain": -0.7,
+    "se": 0.08,
+    "worlds_better": 0.24,
+    "found": 0.02,
+    "kept_best_months": 98.0
+   },
+   "misleading": {
+    "gain": -1.46,
+    "se": 0.08,
+    "worlds_better": 0.08,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.31,
+    "se": 0.07,
+    "worlds_better": 0.59,
+    "found": 0.06,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 2.67,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.81,
+    "kept_best_months": 102.0
+   },
+   "strong_double_cost": {
+    "gain": 2.47,
+    "se": 0.08,
+    "worlds_better": 0.99,
+    "found": 0.81,
+    "kept_best_months": 102.0
+   },
+   "strong_in_crashes": {
+    "gain": 2.93,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.87,
+    "kept_best_months": 102.0
+   }
+  }
+ },
+ "best_use": "direction",
+ "goal": "find the clue",
+ "evidence_level": "none",
+ "evidence_needed": "The money test had 4.4 years. At this error, a true +1 point a year needs about 62 years to show (80% chance), and an effect of its own size about 93 years.",
+ "uses_checked": {
+  "direction": 0.82,
+  "position sizing": -5.33,
+  "entry and exit (filter)": -3.84,
+  "loss reduction (half size)": -1.35,
+  "winner retention (boost)": -1.31
+ },
+ "forecast": {
+  "link": -0.01244,
+  "loss_improvement": -0.00369,
+  "se": 0.00321,
+  "p": 0.87487,
+  "n": 1715,
+  "periods": [
+   {
+    "name": "2020-2022",
+    "value": -0.0069,
+    "se": 0.00426
+   },
+   {
+    "name": "2023-2025",
+    "value": -0.00083,
+    "se": 0.00385
+   }
+  ]
+ }
+}
