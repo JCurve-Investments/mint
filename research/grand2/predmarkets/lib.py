@@ -42,6 +42,6 @@ def mfee(c,ts=None,always=False):
     return f if always else np.where(np.asarray(pd.Series(ts)>=MK0),f,0.)
 def cl(x,w,g):
     """weighted mean and cluster error"""
-    x=np.asarray(x,float);w=np.asarray(w,float);g=pd.factorize(np.asarray(g))[0];W=w.sum()
+    x=np.asarray(x,float);w=np.asarray(w,float);g=(g.cat.codes.values if hasattr(g,"cat") and str(getattr(g,"dtype",""))=="category" else pd.factorize(g)[0]); g=np.unique(g,return_inverse=True)[1];W=w.sum()
     if W<=0 or len(x)<3: return np.nan,np.nan,0
     m=(x*w).sum()/W; G=np.bincount(g,w*(x-m)); k=len(G); return m,np.sqrt((G**2).sum()*k/max(k-1,1))/W,k

@@ -15,5 +15,7 @@ for mins in(5,1):
         if nm[0]=='s': a['gain']=a.s-a.f-100; full=a[a.k>=2]
         else: a['tot']=a.event.map(ex.n); full=a[a.k==a.tot]; full=full.assign(gain=100-full.s-full.f); 
         h=full[full.gain>0]; first=h.drop_duplicates('event'); full=full.assign(gross=full.gain+full.f)
-        out[f'{nm}, {mins} min']=dict(windows=len(full),events=int(full.event.nunique()),gross_positive=int((full.gross>0).sum()),hits=len(h),hit_events=int(h.event.nunique()),median_gain_cents=float(h.gain.median()) if len(h) else 0,median_sets=float(h.n.median()) if len(h) else 0,dollars_all=float((h.gain*h.n).sum()/100),dollars_first_per_event=float((first.gain*first.n).sum()/100),by_cat=h.groupby('cat').size().to_dict())
+        nxt=full.merge(h[['event','w']].assign(w=lambda x:x.w+pd.Timedelta(minutes=mins)),on=['event','w']); nh=nxt[nxt.gain>0]
+        per=dict(hits_with_prints_next_window=len(nxt),next_window_still_pays=len(nh),dollars_next_window=float((nh.gain*nh.n).sum()/100))
+        out[f'{nm}, {mins} min']=dict(**per,windows=len(full),events=int(full.event.nunique()),gross_positive=int((full.gross>0).sum()),hits=len(h),hit_events=int(h.event.nunique()),median_gain_cents=float(h.gain.median()) if len(h) else 0,median_sets=float(h.n.median()) if len(h) else 0,dollars_all=float((h.gain*h.n).sum()/100),dollars_first_per_event=float((first.gain*first.n).sum()/100),by_cat=h.groupby('cat').size().to_dict())
 json.dump(out,open(__file__.rsplit('/',1)[0]+f'/out/sets_{which}.json','w'),indent=1); print(json.dumps(out,indent=1))
