@@ -46,3 +46,14 @@ Bitcoin (dollar price at 16:00 New York) held outside exchanges, CME monthly fut
 
 ## Statistics
 Compound yearly growth = (end/start)^(365/days)-1. Worst fall on daily closes. Sharpe = mean/sd x sqrt(365) of daily returns, once plain and once above T-bills. Errors from 91-day blocks.
+
+## Where these rules left room, and what the reference program does (added after two blind rebuilds)
+| Point | Reference reading | Effect of the other reading, points a year |
+|---|---|---|
+| Which hourly candle gives the 06:00 price | the one that closes at 06:00 | .1 to .5 for MINT, up to 1.1 for the 200-day rule |
+| How four books make one day | four 6-hour steps, multiplied | .1 |
+| Trades counted in the daily resets | net Bitcoin size and gold | also resetting both legs of the hedged pair costs about 1 point more |
+| Warm-up | no signal in the first 30 days, no halving in the first 200 | small after 2016 |
+| Gold brake | uses the size really held; decision of session j is held from j+1 | small |
+| Regulated reserve on expiry | no profit or loss is booked over the expiry weekend | next contract from expiry 1.69 instead of 1.41; leaving the coin unhedged 5.22 with an 8.5% fall |
+| Crypto reserve: cost per leg, how drift is measured, interest on margin | .15% for both legs together; margin earns nothing | 8.5 to 9.6 since 2020 |

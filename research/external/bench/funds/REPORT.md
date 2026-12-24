@@ -1,3 +1,5 @@
+> **Correction, 24 December 2026 (second reviewer, see ../check/REPORT.md).** The finding holds for funds and products open to outsiders, not safely for every company: Flow Traders made about 31 to 35% a year on owners' money in 2015 to 2017 with no or one losing trading day. Medallion's average borrowing is 12.9 times (Senate report). Thorp's later fund made 18%. PDT reportedly made over 20% a year to 2010.
+
 # Funds and firms: has anyone documented 30% a year with very small falls?
 24 December 2026. 44 records in `systems.csv`, with every source link. Sums in `reverse.py`, `public_funds.py`.
 **Limits of the evidence.** Most hosts were refused, so most figures are search extracts ("reported"). I read in full only the [paper that reprints Medallion's yearly table](https://arxiv.org/pdf/2405.10917). Daily falls of public funds are computed from Yahoo prices to 30 June 2025. No audited accounts were seen.

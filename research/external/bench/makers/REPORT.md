@@ -1,3 +1,5 @@
+> **Correction, 24 December 2026 (second reviewer, see ../check/REPORT.md).** Flow Traders did publish loss days: none in 2015, 2016 and 2018 and one small one in 2017, with about 31 to 35% a year on owners' money in 2015 to 2017 (reported, our arithmetic; size of the loss day unknown). The US high-speed Sharpe is 4.3 for the middle firm. The 18% chance at a Sharpe of 8 becomes 43% with a true 30% a year.
+
 # Trading businesses outside hedge funds: does anyone earn 30% a year with falls under 1%?
 **Answer: no system we could check meets the written rule** (30% a year net for three years, and a daily worst fall below 1%). Virtu documents days without losses but we found no net return on its capital. Others document high profit but no daily falls. The nearest system open to outsiders is the Hyperliquid HLP vault: about 24% a year since January 2024, with a known fall of about 6% inside one day.
 

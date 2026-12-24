@@ -1,3 +1,5 @@
+> **Added by the coordinating session after its own check, 24 December 2026.** The remedy "no hedged pair, idle money in T-bills" was recomputed with separate code: -.2 points a year since 2015 and +.8 to +.9 since 2022, as stated below. **But that assumes coins cost no more to trade than contracts.** Each .05% of extra coin fee takes off about .4 points a year (the Bitcoin half turns over 16 times a year). At .05% extra the gain since 2022 is +.3 (error .2), at .15% it is -.6, at .35% it is -2.5. It is protection that costs something, not extra profit.
+
 # What can break these accounts, and what helps (24 December 2026)
 Paper research, prices to 30 June 2025. Losses are shares of the whole account. Every scenario was laid on each of the 2,008 days from 2020 to June 2025, for all accounts alike. Sizes marked * come from real events (links in PLAN.md, read as search extracts); the others are assumed. All chances of failure are assumed.
 
