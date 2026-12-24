@@ -48,3 +48,10 @@ Seen: small accounts fail on contract size and on fixed dollar costs. **Remedy g
 - Model of the fund (minus the futures' day + interest on its cash - .95% a year) laid over Dec 2017 to June 2025 only if it follows the real fund within .5 points a year.
 - Same idea twice as strong (SBIT, minus two times, since April 2024) and for ether (SETH, minus one, since Nov 2023): shown, not registered.
 Skill-free copies: the rule's own on/off pattern moved to random dates, 200 times, for A ($250,000 and $50,000) and A3.
+
+## Amendment 4 (24 Dec, after the first run of g.py)
+*Fault found and mended:* on days when futures trade and funds do not (share-market holidays) the first run counted the short fund's move as zero that day, and in the spliced version counted it twice. Those days are now left out once the real fund is used. First numbers kept outside the folder: $10,000 -1.24 (.57), $50,000 +.63 (.43). A3 keeps its definition.
+Added as exploratory: "today's costs" (the coin is a spot fund at $1 an order in every year, no $5 withdrawal), a 10% band, and brokers without a minimum.
+
+## Amendment 5 (24 Dec, after g.py was mended)
+Seen: with a 5% band, a spot fund at $1 an order and the short fund, the reserve earns +1.7 (.6) a year at $50,000, +.9 (.3) since 2022. Found after five looks at variants, so exploratory. To do: (1) a second, separate short program for the real-funds-only stretch Jan 2024 to June 2025; (2) one and two sessions later; (3) part B again with this reserve in the idle part, giving a MINT that needs only an ordinary broker account; (4) the final series. Four fund hours (10, 12, 14, 16) are shown beside the single 16:00 book because MINT itself has four clocks.
