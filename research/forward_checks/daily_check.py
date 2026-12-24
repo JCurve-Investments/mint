@@ -8,7 +8,7 @@ It reads other branches and changes nothing there. For each test it asks three t
   1. does every row that should exist by now exist, and was it saved on its own day;
   2. are the rule files, programs and fitted settings still the ones in fingerprints.json;
   3. are yesterday's logged rows still there, unchanged (only for logs that may only grow).
-It shows no profit and judges no result. NEW marks a problem not reported on an earlier day; only those need a message.
+It shows no profit and judges no result. NEW marks a problem not already found in the last days; only those need a message.
 """
 import csv, datetime as dt, hashlib, io, json, os, re, subprocess, sys
 
@@ -180,7 +180,10 @@ def cmd_run():
     out.append(("Logged rows", "altered: " + ", ".join(alt) if alt else ""))
     json.dump(seen, open(SEEN, "w"), indent=1)
     old = list(csv.DictReader(open(LOG))) if os.path.exists(LOG) else []
-    told = {(r["check"], r["problem"]) for r in old if r["problem"] and r["date"] >= (now.date() - 14 * DAY).isoformat()}
+    exact = ("Rule files", "Logged rows")  # elsewhere a test that stays broken is reported once, until it has been well for 3 days
+    recent = [r for r in old if r["problem"] and r["date"] >= (now.date() - (14 if r["check"] in exact else 3) * DAY).isoformat()]
+    told = {(r["check"], r["problem"] if r["check"] in exact else "") for r in recent}
+    is_new = lambda a, b: (a, b if a in exact else "") not in told  # noqa: E731
     with open(LOG, "a", newline="") as f:
         w = csv.writer(f)
         if not old:
@@ -188,8 +191,8 @@ def cmd_run():
         w.writerows([now.date().isoformat(), now.isoformat(timespec="seconds"), a, b] for a, b in out)
     bad = [(a, b) for a, b in out if b]
     for a, b in bad:
-        print("NEW " if (a, b) not in told else "OLD ", a, "|", b)
-    print(f"{len(out)} checks, {len(bad)} problems, {sum((a, b) not in told for a, b in bad)} new")
+        print("NEW " if is_new(a, b) else "OLD ", a, "|", b)
+    print(f"{len(out)} checks, {len(bad)} problems, {sum(is_new(a, b) for a, b in bad)} new")
 
 
 if __name__ == "__main__":
