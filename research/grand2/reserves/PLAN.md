@@ -36,3 +36,8 @@ Seen: with the registered costs A1 is exactly 0, because half of a $20,000 reser
 3. Remedy (c) as planned, once with the Binance quarter's own prices and once with its level matched to the CME month on the same days, so that only the saved rolls remain.
 4. The breaking point is given as commission per contract and as account size.
 A1 and A2 keep their registered definitions (two sides).
+
+## Amendment 2 (24 Dec, before any D return was computed; fund list facts only)
+- D1: Yahoo has both price and asset value for 18 of the 25 funds (missing MYD MUI MVF PMF BLE BFK KTF); the 18 are used. All still trade today, so failed or merged funds are absent.
+- C: EGRIX is a global macro fund (Eaton Vance), not a catastrophe fund; it is dropped. Pioneer's interval fund XILSX takes its place. SHRIX with repaired payouts comes from track 3 (already above T-bills); I checked its years against published totals.
+- B, added after its first run: the same rules at every hour from 10:00 to 16:00, to see how much is luck of the clock.

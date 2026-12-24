@@ -77,3 +77,8 @@ for k,sh in SH.items():
         e=np.cumsum(z,1,dtype="f8"); pk=np.maximum(np.maximum.accumulate(e,1),0); f=100*(1-np.exp((e-pk).min(1))); O["failure"][k][f"{100*pr:g}%"]=dict(mean_growth=round(100*float(np.expm1(e[:,-1].mean()/Y)),2),average_cost=round(100*pr*sh,2),median_fall=round(float(np.median(f)),1),fall_above_15=round(float((f>15).mean()),3),fall_above_25=round(float((f>25).mean()),3))
     print(k,O["failure"][k])
 json.dump(json.loads(json.dumps(O,default=float),parse_float=lambda x:round(float(x),3)),open(OUT+"b.json","w"),indent=1); pd.DataFrame(S).to_csv(RUN+"b_daily.csv"); wd.to_csv(RUN+"b_hold.csv")
+# luck of the clock (added after the first run): step 3 with every tradable fund hour
+Q={}
+for h in range(10,17):
+    a,v=book(at(h-1),at(h),ses); x=acct(a,v,bills,px=at(h)).reindex(d0); a2,v2=book(at(h-1),at(h),ses,200); x2=acct(a2,v2,bills,px=at(h)).reindex(d0); l,l2=line(x,S["MINT"]),line(x2,S["MINT"]); Q[h]={k:round(l[k],2) for k in("ret","fall","sharpe","gain_equal_risk")}|{"with200":{k:round(l2[k],2) for k in("ret","fall","sharpe")}}; print(h,Q[h])
+ew_=sum(acct(*book(at(h-1),at(h),ses),bills,px=at(h)).reindex(d0) for h in (10,12,14,16))/4; Q["four books 10 12 14 16"]={k:round(v,2) for k,v in line(ew_,S["MINT"]).items() if k!="years"}; print(Q["four books 10 12 14 16"]); json.dump(Q,open(OUT+"b_clock.json","w"),indent=1)
