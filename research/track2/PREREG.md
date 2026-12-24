@@ -28,3 +28,10 @@ Each idea is a small separate part: its difference with MINT, scaled to its own 
 The strongest findings are recomputed with separately written code before anything is reported.
 ## Yardstick
 Best MINT, all identified costs, Jan 2020 to June 2025: 25.6% / 1.63 / 11.3%. Extra points a year at equal risk, 91-day block error, worst fall, Sharpe, recovery time.
+
+## Amendment 1, 24 Dec 2026, after the first runs of parts A and C were seen
+- **A4 was upside down.** The exchange-rate file gives dollars for one unit; the code inverted it, and the first run showed a false reward for risk of 2.66. The 1980 levels printed for this purpose showed it. Corrected: -.02 (.33). Both are reported.
+- **C1 and C2 broke their own risk limit.** Parts that were quiet in earlier years grew when they woke up (added risk .98 instead of .30 for the 29). The mix is now held to its planned risk by its own last 180 days. First results: C1 -.08 (1.12), C2 +1.95 (3.51).
+- **Evidence from other markets** counts with an extra error of .25 in reward for risk, because another market is not MINT's market. The plan did not state this. BRK-MONTH also gets the stored result of 261 shares since 2005.
+- Added after seeing: control for simply holding Bitcoin and gold; check whether shrunken estimates foretell later years.
+- AP's written standard (research/standards/TEST_STANDARD.md) arrived after the plan. Its statuses are used: confirmed, lead, cannot tell, no.
