@@ -49,3 +49,8 @@ Made-up linked markets, seeds from 8,200,001. (1) A clue whose meaning drifts at
 A separate book is judged on yearly reward for risk (status.PRIOR_SR). It can add +0.10 points a year only if that is above .16 when unrelated to MINT (res.worth). So rule 2b for a book means: upper 95% end at most .16.
 One confirmatory p per idea, handed to the lead for Holm over the whole study. The new data are opened once per frozen rule. Faults found later are listed under Amendments.
 ## Amendments
+1. (After opening) **Early gold**: the free daily gold price starts in August 2000 and RESOLVE-153 had already shown gold's book from 2001 on, so this part was neither 1995 to 2004 nor unused. The registered number (p .47) is reported beside the coins alone (p .025). Neither passes.
+2. (After opening) **Second looks, not registered**: clone against the one-line rule; ENGINE at MINT-like cost and against arithmetic; the judge without last week and month; sizing for POKER-TRUE and REV1-SIZE on the new markets; what U3-LEARN's book holds.
+3. The forecast links of U-MIND and S2-CLUES were not named as a primary number above. Their registered money tests failed. "Supported as a forecast" rests on links registered in RESOLVE-153 and repeated here on unused markets and years.
+4. Two readings of "all evidence" are shown where markets disagree: with and without a true spread between sets. **Stricter than planned**: HYB1-REGIME and MI1-E-DIST would be rejected under the plan's pooling, but only because coins speak for gold; PREREG asks for the best fair use, which is gold, so they stay open. The family estimate was not used for any rejection: its upper end is +0.32.
+5. The MI1-E-DIST panel used 120 US, 60 new-country and 60 older foreign histories.
