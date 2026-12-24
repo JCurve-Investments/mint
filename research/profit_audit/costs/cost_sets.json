@@ -1,0 +1,49 @@
+{
+ "note": "Decimal fractions; per-side costs apply to traded notional. Upkeep, entry_exit are fractions of the Bitcoin half. Not taxes.",
+ "as_of": "2026-12-24",
+ "funding_series_file": "/tmp/audit/costs/binance_funding_daily.csv",
+ "sets": {
+  "A_efficient_global": {
+   "btc_perp_cost_per_side": 0.0007,
+   "spot_cost_per_side": 0.0011,
+   "funding": "dated Binance series from 2020; flat fallback",
+   "funding_flat_fallback": 0.075,
+   "funding_flat_when_net_short": 0.075,
+   "funding_flat_when_net_long": 0.075,
+   "upkeep_per_year_of_btc_half": 0.008,
+   "entry_exit_one_off_of_btc_half": 0.0027,
+   "gold_cost_per_side": 0.0005,
+   "gold_min_fee_usd_per_order": 0.35,
+   "gold_annual_cost": 0.001,
+   "cash_yield": "T-bill 13w minus 0.0025 (gold half); 0 on Bitcoin half"
+  },
+  "B_india_realistic": {
+   "btc_perp_cost_per_side": 0.001,
+   "spot_cost_per_side": 0.0064,
+   "funding": "flat (judgement: haircut to 2022-2025H1 Binance mean 0.075)",
+   "funding_flat_fallback": 0.05,
+   "funding_flat_when_net_short": 0.05,
+   "funding_flat_when_net_long": 0.075,
+   "upkeep_per_year_of_btc_half": 0.025,
+   "entry_exit_one_off_of_btc_half": 0.0111,
+   "gold_cost_per_side": 0.0012,
+   "gold_min_fee_usd_per_order": 0,
+   "gold_annual_cost": 0.008,
+   "cash_yield": "T-bill 13w minus 0.0050 as USD proxy; 0 on Bitcoin half"
+  },
+  "C_pessimistic": {
+   "btc_perp_cost_per_side": 0.002,
+   "spot_cost_per_side": 0.01,
+   "funding": "asymmetric stress",
+   "funding_flat_fallback": null,
+   "funding_flat_when_net_short": 0.0,
+   "funding_flat_when_net_long": 0.135,
+   "upkeep_per_year_of_btc_half": 0.045,
+   "entry_exit_one_off_of_btc_half": 0.018,
+   "gold_cost_per_side": 0.0032,
+   "gold_min_fee_usd_per_order": 0,
+   "gold_annual_cost": 0.01,
+   "cash_yield": "0"
+  }
+ }
+}
