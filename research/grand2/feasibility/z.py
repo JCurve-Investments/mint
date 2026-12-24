@@ -24,7 +24,7 @@ def shocks(kind,n,T):
 def need(g,d,yrs,q,kind='normal',peryear=False,n=3000):
     T=int(D*yrs); s=shocks(kind,n,T); mu=log(1+g)/D
     def f(S):
-        v=(g-RF)/S/sqrt(D); x=mu+.5*v*v+v*s
+        v=(log(1+g)-log(1+RF))/S/sqrt(D); x=mu+.5*v*v+v*s   # Sharpe as usual: daily average above cash, yearly
         if peryear:
             m=np.max([mdd(x[:,i:i+D])[0] for i in range(0,T-D//2,D)],0)
         else: m,_=mdd(x)
