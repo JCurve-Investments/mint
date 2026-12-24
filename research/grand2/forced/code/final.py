@@ -22,11 +22,13 @@ def get(v='A0.05|br25live',ex='half4h',s=1.,a='2020-02',b='2025-06'):
     r['name']=r.sym;r['sym']=r.rk;return r
 def taker(g,mu=1,h='btc'): return g.late-(0 if h is None else g[h])-mu*(2*(.0005+HALF)+(0 if h is None else .0012))
 def rest(g,mu=1): return g.raw-g.btc-mu*(np.where(g.g>0,.0005+HALF,.0002)+.0005+HALF+.0012)
+PARTS=[('design','2020-02','2022-12'),('2023','2023-01','2023-12'),('FINAL','2024-01','2025-06')]
 if __name__=='__main__':
     if sys.argv[1]=='build': build(*sys.argv[2:4])
     else:
         res={}
-        for lab,a,b in(('design','2020-02','2022-12'),('2023','2023-01','2023-12'),('FINAL','2024-01','2025-06')):
+        if sys.argv[1]=='dry': PARTS=PARTS[:2]
+        for lab,a,b inPARTS:
             S0,E0=pd.Timestamp(a+'-01'),pd.Period(b).end_time.floor('D');print('\n==',lab);g=get(a=a,b=b);res[lab]={}
             def go(n,r,x,w=.005,cap=.10):
                 k,s=book(r,x,w=w,cap=cap,start=S0,end=E0);show(n,s,k);res[lab][n]=stat(s,k);return k,s
@@ -37,6 +39,7 @@ if __name__=='__main__':
             go('resting orders, exact cap',g,rest(g));go('resting, double cost',g,rest(g,2));k,s,mx=book2(g,rest(g),.005,.10,S0,E0);show(f'resting, no cancel inside minute, peak {mx:.2f}',s,k)
             e=extra(k0.assign(sym=k0.name));dly=lambda n:(pd.Series(np.asarray(n)*.005).groupby(pd.to_datetime(e.tx,unit='ms').dt.floor('D').values).sum()).reindex(s0.index,fill_value=0.)
             for n,x in(('control: BTC alone same moments',e.b_alone-.0012),('control: ETH alone',e.e_alone-.0012),('control: whole universe less BTC',e.ew-e.b_alone-.0052),('coin less universe, no cost',e.late-e.ew),('control: random times',sum(e[f'rnd{j}'] for j in range(10))/10-.0052)): s=dly(x);show(n,s,None);res[lab][n]=stat(s)
+            for q in(2,5): s=dly(np.where(e[f'dl{q}'].notna(),e[f'dl{q}'].fillna(e.late-e.btc)-.0052,0));show(f'F entered {q} minutes after the fill minute starts',s,None);res[lab][f'F delay {q}']=stat(s)
             for v in('A0.03|br25live','A0.05|br25live','A0.08|br25live','A0.05|none','A0.05|lone'):
                 for ex in('m15','h1','h4','h24','half4h'): q=get(v,ex,a=a,b=b);go(f'map {v} {ex}',q,taker(q))
             for v in('A0.05|br25live','A0.08|br25live'): q=get(v,'half4h',-1.,a,b);go(f'mirror {v}',q,taker(q))

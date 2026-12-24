@@ -9,6 +9,8 @@ def extra(g):
         t=np.minimum(((q.ts.values-d['t0'])//60000).astype(int)+1,T);x=np.minimum(((q.tx.values-d['t0'])//60000).astype(int),T);q=q.copy()
         q['b_alone']=bo[x]/bo[t]-1;q['e_alone']=eo[x]/eo[t]-1
         with np.errstate(all='ignore'): q['ew']=[np.nanmean(O[:n,b]/O[:n,a]-1) for a,b in zip(t,x)];q['med']=[np.nanmedian(O[:n,b]/O[:n,a]-1) for a,b in zip(t,x)]
+        for k in(2,5):
+            z=np.minimum(t+k-1,T);i=np.array([ix[y] for y in q.sym]);q[f'dl{k}']=np.where(x>z,O[i,x]/O[i,z]-1-(bo[x]/bo[z]-1),np.nan)
         for j in range(10):
             h=x-t;a=rng.integers(d['a'],d['b'],len(q));b=np.minimum(a+h,T);i=np.array([ix[s] for s in q.sym]);q[f'rnd{j}']=O[i,b]/O[i,a]-1-(bo[b]/bo[a]-1)
         R.append(q)

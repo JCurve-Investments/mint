@@ -16,3 +16,8 @@ Chosen by the t value in design (t 7.1 by day; 2023: 3.1; above zero at double c
 
 **Pass marks.** p < .05 (by day, and by month as a check); above zero at double costs; better than random-time copies and than Bitcoin bought at the same moments; above zero without the best 5 days; worst day above -1%.
 **Reported beside it, not tested:** the resting-order version, no hedge, late hedge, missed fills, 5% cap, neighbouring exits and depths, the mirror (selling squeezes), a skill-free copy.
+
+## Pair rules, frozen the same day (design 2021-22, 2023 seen; 12 large coins, real coin and contract minutes)
+**T, timing:** to open a pair, wait up to 24 h for the first minute whose premium is in the top 5% of the past week, to close, the bottom 5%; act at the next minute's open. Compared with acting at 00:01 UTC, funding while waiting included. Design +4.6 (open) and +6.3 bp (close), 2023 +2.7 and +3.5; with two minutes of delay a third to a half less.
+**S, stepping out:** a pair holder closes both legs at the next open when the contract is 1% or more under its normal premium (median of the past day) and reopens at the first open after the gap is below .1%, at the latest after 48 h. Cost .34% for the round trip. Design +23 points a year on the pair's money (error 11), 2023 +6.3 (2.0); nearly gone after a delay of 5 minutes, thin without the best 5 days.
+Both are looked at once in the final block as secondary questions, S as a second registered test (one-sided, by day): counts for Holm are F and S.
