@@ -16,14 +16,14 @@ def cutassert(x):
 def at16(cb):
     cal=pd.date_range("2017-12-12","2025-06-30"); f=lambda h:pd.Series(cb.reindex(pd.DatetimeIndex(cal+pd.Timedelta(hours=h)).tz_localize("America/New_York").tz_convert("UTC").tz_localize(None),method="ffill").values,cal).ffill()
     return cal,f(15),f(16)
-def fund_book(D):
+def fund_book(D,ma=True):
     """Size of the Bitcoin fund in account 5: decided on the 15:00 New York price, traded at 16:00 on share-market days, 200-day rule on."""
     cb=D["coinbase"].close.copy(); cb.index+=pd.Timedelta(hours=1); cal,s,f=at16(cb); s,f=s.values,f.values; n=len(s); v=e.ewvol(s,20)*365**.5; av=e.rolling_mean(s,200); ok=cal.isin(D["gold"].index)
     h=0.; i=k=1.; H=np.zeros(n); b0=False
     for t in range(n):
         if t: i*=1+h*(f[t]/f[t-1]-1); k=max(k,i)
         if ok[t]:
-            b=bool(s[t]<av[t]); w=0.
+            b=bool(ma and s[t]<av[t]); w=0.
             if t>=30 and s[t]>s[t-30]: w=min(min(.4/v[t],1.)*(.5 if b else 1.)*(.5 if i<.85*k else 1.),.85)
             if (w==0 and h>0) or abs(w-h)>.2 or (b!=b0 and w!=h): h=w
             b0=b
