@@ -47,4 +47,6 @@
 | DEAR-OPTIONS | INTEL-1's frozen finalist (sell when implied is above forecast, 10% wings, every day), Bitcoin + Ethereum equally, 2020-25, at MEASURED costs | Each coin; old cost guess; half cost (patient orders) | LO |
 Out of reach on purpose: anything dated 1 July 2025 or later; the file HOLDOUT_UNOPENED.
 ## Amendments
-(none yet)
+1. (after seeing the first run of the one-month books, before any one-day book) Three faults of mine, fixed so that the tests are the registered ones: (a) hedges must use the entry volatility, as in the old construction, not the day's; (b) the veto must use the frozen model of the old study (range-HAR, 21 days, read at the start of entry day). My HAR forecast was the root of expected VARIANCE, which sits above expected volatility and vetoed 75 of 87 months. The rebuilt model now equals the stored forecasts (link 1.0000) and gives the same 32 vetoes on the same 72 months; the one-day forecast is likewise expected volatility, as in INTEL-1; (c) bench.add_stream sizes a mostly idle book from its idle days (jumps to the cap, drops flat days). Option and roll books are sized from the risk of the same book held all the time.
+2. Pooled other-market forecast gains cap a day's loss difference at 3 either way: some of the 160 series hold broken high/low prints.
+3. Veto delay ("one day late") shifts the forecast, not the option trade.
