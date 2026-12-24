@@ -23,8 +23,8 @@
 - **Capacity:** about $13,000 a year, whatever the account; half that is the prudent figure. A $10,000 or $50,000 limit shows $33,000 to $38,000, but the extra comes from one day.
 
 ## B. Thin coins: one order against bad news
-- **First cause, found in design:** 5 and 8% falls lose when the pair had risen over 3% in the hour before (the end of a pump). Quiet pairs earned 4.2% a fill in 2021 to 2023, in every year. The remedy followed from that. It did not hold: .4% a fill or less at every depth to 8% since 2024, and .8% (not clear of zero) at 12%.
-- **Second cause, found in the look (a finding, not a rule):** the middle fill still earned 4.1%, but 40 of 341 lost over 10% and together took 930% of a stake. Every trade of the fill minutes was read:
+- **First cause, found in design:** 5 and 8% falls lose when the pair had risen over 3% in the hour before (the end of a pump). Quiet pairs earned 4.2% a fill in 2021 to 2023, in every year. The remedy followed from that. It did not hold: .1% a fill or less at every depth to 8% since 2024, and .8% (not clear of zero) at 12%.
+- **Second cause, found in the look (a finding, not a rule):** the middle fill still earned 4.1%, but 40 of 341 lost over 10% and together cost 9.3 whole stakes, as much as all the others made. Every trade of the fill minutes was read:
 
 | Selling beyond our order lasted | Fills | Mean a fill, by-day error | Lost over 10% |
 |---|---|---|---|
