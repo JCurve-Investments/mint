@@ -1,5 +1,5 @@
 """Raw public trade tape for the 12 unopened weeks (whole UTC weeks from Monday). Resumable a day at a time; keeps every raw field that matters. Only before 1 July 2025."""
-import urllib.request,urllib.error,json,time,os,sys,datetime as dt
+import urllib.request,urllib.error,http.client,json,time,os,sys,datetime as dt
 import pandas as pd
 B='https://api.elections.kalshi.com/trade-api/v2'; OUT='/home/user/w/data/r2/review_r3/trades/'; LOCK='2025-07-01'
 WEEKS=['2025-01-20','2025-06-09','2025-03-31','2025-05-12','2025-02-17','2025-06-23','2025-04-28','2025-03-03','2025-05-26','2025-02-03','2025-04-14','2025-03-17']
@@ -13,9 +13,9 @@ def get(u):
             return d
         except urllib.error.HTTPError as e:
             k+=1
-            if e.code not in(429,500,502,503,504) or k>60: raise
-            time.sleep(min(10,.7+.3*k))
-        except (urllib.error.URLError,TimeoutError,ConnectionError,json.JSONDecodeError):
+            if e.code not in(429,500,502,503,504) or k>200: raise
+            time.sleep(min(10,max(.7+.3*k,float(e.headers.get('x-ratelimit-reset') or 0)+.05)) if e.code==429 else min(10,1+k))
+        except (urllib.error.URLError,TimeoutError,ConnectionError,http.client.HTTPException,json.JSONDecodeError):
             k+=1
             if k>20: raise
             time.sleep(2+k)

@@ -1,0 +1,13 @@
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from pnl import *
+r=pd.read_parquet(RUN+'fills_old.parquet'); j=join(r)
+line(j[j.t0<'2024-07-01'],'design'); L=j[j.t0>='2024-07-01'].copy(); line(L,'later year, all')
+N=L[L.ticker.map(named_ok)]; line(N,'later, named'); L.to_parquet(RUN+'late_old.parquet')
+print('blocks',L.block.mean(), 'not joined', (~r[r.t0>='2024-07-01'].ticker.isin(j.ticker)).mean())
+L['half']=np.where(L.t0<'2025-01-01','2024','2025')
+for k,g in L.groupby('half'): line(g,k)
+for k,g in L.groupby(L.t0.dt.strftime('%Y-%m')): line(g,k)
+for k,g in L.groupby('cat'): line(g,k)
+for c in(20,50): line(L[L.jump>c],f'jump>{c}'); line(L[~(L.jump>c)],f'jump<={c} or unknown')
+line(L[(L.jump>5)&(L.jump<=20)],'5<jump<=20'); line(L[L.jump<=5],'jump<=5'); line(L[L.jump.isna()],'no last')
+j3=join(r,3.); line(j3[j3.t0>='2024-07-01'],'paying 3')
