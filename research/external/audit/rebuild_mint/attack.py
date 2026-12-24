@@ -94,6 +94,7 @@ def neighbours(D):
         if a < s:
             r = .5 * B + .5 * e.gold_half(D["gold"], D["tbill"], B.index, {**B0, "gfast": a, "gslow": s}).ret
             gg[f"{a}/{s}"] = [round(x, 2) for w in W.values() for x in quick(r, w)]
+    if D["gold"].std() == 0: gg = {}
     out["gold averages"] = gg
     rows = []; keys = []
     for t, hl, ta, ba, ca, br in itertools.product([10, 15, 20, 25, 30, 35, 40, 50, 60, 75, 90], [10, 20, 40, 60], [.3, .4, .5], [.1, .2, .3], [.7, .85, 1.], [0, .85, .9]):
@@ -105,7 +106,8 @@ def neighbours(D):
     def rank(tab, cc, cols): return {k: dict(chosen=round(float(cc[k]), 2), better=int((tab[k] > cc[k] + 1e-9).sum()), of=len(tab), median=round(float(tab[k].median()), 2), p10=round(float(tab[k].quantile(.1)), 2), p90=round(float(tab[k].quantile(.9)), 2), best=round(float(tab[k].max()), 2)) for k in cols}
     out["joint grid of Bitcoin settings"] = rank(R, c, R.columns)
     same = R.xs((20, .4, .2, .85, .85), level=["halflife", "target", "band", "cap", "brake"]); out["trend length only"] = rank(same, c, R.columns)
-    Gt = pd.DataFrame(gg, index=R.columns).T; out["gold averages rank"] = rank(Gt, Gt.loc["50/200"], R.columns)
+    Gt = pd.DataFrame(gg, index=R.columns).T
+    if gg: out["gold averages rank"] = rank(Gt, Gt.loc["50/200"], R.columns)
     out["average Sharpe by trend length over all other settings (2020-25, 2015-25)"] = {int(k): [round(float(v[q]), 2) for q in ("s20", "s15") if q in v] for k, v in R.groupby(level="trend").mean().iterrows()}
     return out
 
@@ -209,6 +211,7 @@ def intraday(D):
         base = v0.reindex(day).to_numpy(); 
         ch = base[:, None] * (1 + .5 * (start.to_numpy()[:, None] * (1 + b.w.to_numpy()[:, None] * (cl / b.P.to_numpy()[:, None] - 1)) - 1))
         lw = base[:, None] * (1 + .5 * (start.to_numpy()[:, None] * (1 + b.w.to_numpy()[:, None] * (lo / b.P.to_numpy()[:, None] - 1)) - 1))
+        end = b.index.hour == 18; ch[end, 5] = v0.to_numpy() * (1 + r.to_numpy()); lw[end, 5] = np.minimum(lw[end, 5], ch[end, 5])   # the last mark of a day also holds gold, funding and resets
         for wn, w in W.items():
             k = (day >= S(w[0])) & (day <= S(w[1])); dc = (1 + r)[w[0]:w[1]].cumprod(); s0 = v0[S(w[0])]
             def dd(mark, low=None):
@@ -225,7 +228,8 @@ def funding_sweep(D):
         o = {}
         for F in (0, .03, .06, .11, .20): o[f"funding {F:.0%}"] = f4(e.stats(r - .5 * (w - .75) * (F - .03) / 365, bill, wi))
         o["no funding pair, buyer pays 3%"] = f4(e.stats(r + .5 * (-.75 * .03) / 365, bill, wi))
-        o["Bitcoin half alone"] = f4(e.stats(B, bill, wi)); o["gold half alone"] = f4(e.stats(G.ret, bill, wi)); out[wn] = o
+        o["Bitcoin half alone"] = f4(e.stats(B, bill, wi)); out[wn] = o
+        if D["gold"].std() > 0: o["gold half alone"] = f4(e.stats(G.ret, bill, wi))
     return out
 
 if __name__ == "__main__":
