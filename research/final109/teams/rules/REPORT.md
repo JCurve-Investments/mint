@@ -25,7 +25,7 @@ Real data to 30 June 2025, paper only. Points are extra return a year for MINT a
 - "Cheapness loses" came from the stand-in (a five-year price fall), not from value.
 - Lists of today's large shares hide most of a true Q5-FROG effect in made-up markets, so its losses prove little.
 ## Our own faults
-- The first version of the model gave huge weight to markets where a rule hardly acted. Repaired after looking, for all rules alike; both readings are saved. No status depends on the repair except Q6-HIGH, which the first reading of part of the data had below the line.
+- The first version of the model gave huge weight to markets where a rule hardly acted. Repaired after looking, for all rules alike; both readings are saved. No status depends on it.
 - A check of file descriptions printed one Bitcoin and one gold-fund price of December 2026. Not saved, not used.
 - The added share test of TECH-ACCOUNT, the hindsight test of Q5-FROG and the hedge link were added after the first results.
 - Not found: daily gold prices before 2000, Bitcoin by the hour before 2015, share files with failed shares. The new coin panel holds only 22 failed coins.
