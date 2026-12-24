@@ -41,6 +41,7 @@ Paper research on data to 30 June 2025. MINT, its paper tests and FWD-ORDERS are
 
 ## Corrections and limits
 - The Devil's Advocate found that Kraken's one-minute candles open at the previous close, which counted some fills without a new trade. Repaired: Bitcoin saving .020% became .015%, Ethereum .018% became .009%. Both versions are in `out/`.
+- Clock of Kraken's book history: a ten-minute check against the live book was too short to settle it. Two other checks support it: over two years its rows match Binance best with no delay, and a version that never uses the book for the order's price gives a saving of .017% to .020%, not less than the .015% quoted.
 - Tardis full order books could not be used: the free download limit is spent until mid January 2027.
 - Checking the funding formula read Kraken funding, prices and books of 23 and 24 December 2026, and one probe showed two funding rates of 17 December 2025. No test used them.
 - Code: `fetch.py`, `fills.py`, `queue_ticks.py`, `robust_trend.py`, `sleeve.py`, `money.py`; review in `devil/REVIEW.md`.
