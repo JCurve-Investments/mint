@@ -1,7 +1,7 @@
-"""Phase 2: attacks on the rebuilt result. Uses only engine.py. Usage: python attack.py cache_folder results.json"""
+"""Phase 2: attacks on the rebuilt result. Uses only engine.py. Usage: python attack.py cache_folder results.json gold_source [tests]"""
 import sys, json, os, itertools, numpy as np, pandas as pd
 import engine as e
-S = pd.Timestamp; W = e.WINDOWS; W1 = W["2020-2025"]; W2 = W["2015-2025"]; B0 = e.BASE
+S = pd.Timestamp; W = e.WINDOWS; W1 = ("2020-01-01", "2025-06-26"); B0 = e.BASE
 RNG = np.random.default_rng(20261224)
 f4 = lambda s: [float(s[k]) for k in ("growth", "worst_fall", "sharpe", "sharpe_above_bills")]
 
@@ -100,13 +100,13 @@ def neighbours(D):
         c = {**B0, "trend": t, "halflife": hl, "target": ta, "band": ba, "cap": ca, "brake": br}
         r = .5 * e.btc_daily(e.btc_half(D["coinbase"], c), "fixed", c) + .5 * G.ret
         keys.append((t, hl, ta, ba, ca, br)); rows.append([x for w in W.values() for x in quick(r, w)])
-    R = pd.DataFrame(rows, index=pd.MultiIndex.from_tuples(keys, names=list(axes)), columns=["g20", "f20", "s20", "g15", "f15", "s15"])
-    R.round(3).to_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "neighbour_grid.csv")); c = R.loc[(30, 20, .4, .2, .85, .85)]
+    R = pd.DataFrame(rows, index=pd.MultiIndex.from_tuples(keys, names=list(axes)), columns=["g20", "f20", "s20", "g15", "f15", "s15"][:3 * len(W)])
+    R.round(3).to_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"neighbour_grid_{len(W)}w.csv")); c = R.loc[(30, 20, .4, .2, .85, .85)]
     def rank(tab, cc, cols): return {k: dict(chosen=round(float(cc[k]), 2), better=int((tab[k] > cc[k] + 1e-9).sum()), of=len(tab), median=round(float(tab[k].median()), 2), p10=round(float(tab[k].quantile(.1)), 2), p90=round(float(tab[k].quantile(.9)), 2), best=round(float(tab[k].max()), 2)) for k in cols}
     out["joint grid of Bitcoin settings"] = rank(R, c, R.columns)
     same = R.xs((20, .4, .2, .85, .85), level=["halflife", "target", "band", "cap", "brake"]); out["trend length only"] = rank(same, c, R.columns)
     Gt = pd.DataFrame(gg, index=R.columns).T; out["gold averages rank"] = rank(Gt, Gt.loc["50/200"], R.columns)
-    out["average Sharpe by trend length over all other settings (2020-25, 2015-25)"] = {int(k): [round(float(v.s20), 2), round(float(v.s15), 2)] for k, v in R.groupby(level="trend").mean().iterrows()}
+    out["average Sharpe by trend length over all other settings (2020-25, 2015-25)"] = {int(k): [round(float(v[q]), 2) for q in ("s20", "s15") if q in v] for k, v in R.groupby(level="trend").mean().iterrows()}
     return out
 
 def concentration(D):
@@ -181,8 +181,8 @@ def coins(D, cache):
     return out
 
 def gold_signal(D):
-    out = {}; days = pd.date_range("2010-06-01", "2025-06-30"); bill = e.bill_daily(D["tbill"], days, B0); r0 = e.mint(D, extra=True, full=True)
-    c = {**B0, "gold_start": S("2010-06-01")}
+    out = {}; first = max(S("2010-06-01"), D["gold"].index[0]); days = pd.date_range(first, "2025-06-30"); bill = e.bill_daily(D["tbill"], days, B0); r0 = e.mint(D, extra=True, full=True)
+    c = {**B0, "gold_start": first}
     def always(**k):
         c2 = {**c, "gfast": 1, "gslow": 1, **k}; g = D["gold"]; cal = g.reindex(pd.date_range(g.index[0], g.index[-1])).ffill()
         old = pd.Series.rolling
@@ -192,7 +192,8 @@ def gold_signal(D):
         own = pd.Series(held, index=g.index).reindex(pd.date_range(g.index[0], days[-1])).ffill().shift(1).reindex(days).fillna(0)
         return pd.Series(ret, index=g.index).reindex(days).fillna(0) + (1 - own) * (bill - .0025 / 365) - own * .004 / 365, own
     G = e.gold_half(D["gold"], D["tbill"], days, c); sig = G.ret - G.w * .004 / 365; al, own = always()
-    for nm, w in {**W, "2010-2025": ("2011-01-01", "2025-06-30"), "2011-2015 only": ("2011-01-01", "2015-09-30")}.items():
+    more = {"2010-2025": ("2011-01-01", "2025-06-30"), "2011-2015 only": ("2011-01-01", "2015-09-30")} if first < S("2011-01-01") else {}
+    for nm, w in {**W, **more}.items():
         a, b = sig[w[0]:w[1]], al[w[0]:w[1]]; x = bill[w[0]:w[1]]; k = (a - x).std() / (b - x).std(); q = x + k * (b - x)
         out[nm] = {"gold half with signal": f4(e.stats(a, bill)), "always held, sized by swings": f4(e.stats(b, bill)), "always held, scaled to equal swings": f4(e.stats(q, bill)), "scale": round(float(k), 2), "gap test": block_boot(a, q)}
         if nm in W: 
@@ -228,8 +229,9 @@ def funding_sweep(D):
     return out
 
 if __name__ == "__main__":
-    cache, outf = sys.argv[1], sys.argv[2]; D = e.load(cache)
-    todo = sys.argv[3].split(",") if len(sys.argv) > 3 else ["plants", "fills", "neighbours", "concentration", "simplest", "coins", "gold_signal", "intraday", "funding_sweep"]
-    res = json.load(open(outf)) if os.path.exists(outf) else {}
+    cache, outf, src = sys.argv[1:4]; D = e.load(cache, src)
+    todo = sys.argv[4].split(",") if len(sys.argv) > 4 else ["plants", "fills", "neighbours", "concentration", "simplest", "gold_signal", "intraday", "funding_sweep"] + (["coins"] if src != "paxg" else [])
+    if src == "bills": todo.remove("gold_signal") if "gold_signal" in todo else None
+    res = json.load(open(outf)) if os.path.exists(outf) else {}; mine = res.setdefault(src, {})
     for t in todo:
-        res[t] = globals()[t](D, cache) if t == "coins" else globals()[t](D); json.dump(res, open(outf, "w"), indent=1); print("done", t, flush=True)
+        mine[t] = globals()[t](D, cache) if t == "coins" else globals()[t](D); json.dump(res, open(outf, "w"), indent=1); print("done", src, t, flush=True)

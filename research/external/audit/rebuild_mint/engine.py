@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Independent rebuild of "Best MINT" from written rules only (SPEC.md sections A, B, E, Statistics).
 
-Usage:  python engine.py [cache_folder] [output.json]
+Usage:  python engine.py [cache_folder] [output.json] [gold]
+gold = gcf    the written rule: COMEX gold future GC=F from Yahoo (default; stops with an error if Yahoo refuses)
+       bills  no gold at all: the gold half sits in T-bills. Tests the Bitcoin half over the full windows.
+       paxg   NOT the written rule: gold token PAXG (Coin Metrics), weekdays, readable from 1 October 2020 only
 Needs Python 3.9+, pandas, numpy and internet access. Downloads its own public prices once into the
 cache folder. Nothing dated 1 July 2025 or later is used (cut on load and asserted).
 Simulated returns only; this is not a trading program.
@@ -85,6 +88,11 @@ def dl_gold():
     s.index.name = "date"
     return s.dropna().groupby(level=0).last()
 
+def dl_paxg():
+    j = json.loads(fetch("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=paxg&metrics=PriceUSD&frequency=1d&end_time=2025-06-30&page_size=10000"))["data"]
+    s = pd.DataFrame({"close": [float(x["PriceUSD"]) for x in j]}, index=pd.to_datetime([x["time"][:10] for x in j])); s.index.name = "date"
+    return s[s.index.dayofweek < 5]
+
 def dl_tbill():
     d = pd.read_csv(io.BytesIO(fetch("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3&cosd=2009-01-01&coed=2025-06-30", "curl/8")), na_values=".")
     d.index = pd.to_datetime(d.iloc[:, 0]); d.index.name = "date"
@@ -100,13 +108,20 @@ def dl_funding(symbol="BTCUSDT"):
     d.index = pd.to_datetime(d.calc_time, unit="ms").dt.round("h"); d.index.name = "time"
     return d[["last_funding_rate"]].groupby(level=0).last()
 
-def load(cache):
+def load(cache, gold="gcf"):
     os.makedirs(cache, exist_ok=True)
-    return dict(coinbase=cached(cache, "coinbase_btcusd_1h.csv", dl_coinbase),
-                binance=cached(cache, "binance_btcusdt_1h.csv", dl_binance),
-                gold=cached(cache, "gold_gcf_daily.csv", dl_gold)["close"],
-                tbill=cached(cache, "dtb3.csv", dl_tbill)["DTB3"],
-                funding=cached(cache, "binance_btcusdt_funding.csv", dl_funding)["last_funding_rate"])
+    D = dict(coinbase=cached(cache, "coinbase_btcusd_1h.csv", dl_coinbase),
+             binance=cached(cache, "binance_btcusdt_1h.csv", dl_binance),
+             tbill=cached(cache, "dtb3.csv", dl_tbill)["DTB3"],
+             funding=cached(cache, "binance_btcusdt_funding.csv", dl_funding)["last_funding_rate"])
+    if gold == "gcf": D["gold"] = cached(cache, "gold_gcf_daily.csv", dl_gold)["close"]
+    elif gold == "paxg":
+        D["gold"] = cached(cache, "paxg_daily.csv", dl_paxg)["close"]
+        WINDOWS.clear(); WINDOWS["Oct 2020-2025 PAXG"] = ("2020-10-01", "2025-06-26")
+    elif gold == "bills":       # a flat gold price: the signal is never on, so the half earns T-bills less 0.25%
+        d = pd.bdate_range("2009-01-02", "2025-06-30"); D["gold"] = pd.Series(1.0, index=d)
+    else: raise SystemExit("gold must be gcf, bills or paxg")
+    return D
 
 # ---------------------------------------------------------------- the rules
 BASE = dict(trend=30, halflife=20, target=0.40, cap=0.85, band=0.20, brake=0.85, brake_mult=0.5, fee=0.0008, volfee=0.02,
@@ -255,7 +270,7 @@ def bh5050(D, days, venue="coinbase", reset=True, window=None):
 def table(D):
     out = {}
     for wn, w in WINDOWS.items():
-        for venue in ("coinbase", "binance") if wn == "2020-2025" else ("coinbase",):
+        for venue in ("coinbase", "binance") if w[0] >= "2020" else ("coinbase",):
             st = START if venue == "coinbase" else pd.Timestamp("2017-08-18")
             T = {}
             for fn in ("fixed", "real"):
@@ -272,7 +287,7 @@ def table(D):
 
 if __name__ == "__main__":
     cache = sys.argv[1] if len(sys.argv) > 1 else "./cache"
-    D = load(cache); res = table(D)
+    D = load(cache, sys.argv[3] if len(sys.argv) > 3 else "gcf"); res = table(D)
     json.dump(res, open(sys.argv[2] if len(sys.argv) > 2 else "outputs.json", "w"), indent=1)
     for k, t in res.items():
         print(k)

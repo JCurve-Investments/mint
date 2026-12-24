@@ -1,10 +1,10 @@
 """Phase 1, blind: headline numbers plus one number for every reading of an unclear rule.
-Usage: python phase1_readings.py cache_folder out.json"""
+Usage: python phase1_readings.py cache_folder out.json [gold source]"""
 import sys, json, copy, numpy as np, pandas as pd
 import engine as e
 
-def run(cache, out):
-    D = e.load(cache); H = e.table(D); S = pd.Timestamp
+def run(cache, out, gold):
+    D = e.load(cache, gold); H = e.table(D); S = pd.Timestamp
     def both(**k):
         o = {}
         for wn, w in e.WINDOWS.items():
@@ -16,7 +16,7 @@ def run(cache, out):
         return o
     R = {"chosen reading (3% funding, without left-out costs)": both(),
       "day return = plain sum of four 6-hour steps": both(account="sum"),
-      "candle labelled 06:00 is taken as the 06:00 price (one hour of foresight if labels are opening times)": both(label_shift=1),
+      "candle that opens at 06:00 is used for the 06:00 decision (everything one hour later)": both(label_shift=1),
       "gold brake index follows the decided size, not the filled size": both(gold_index="decided"),
       "gold cost uses volatility of the fill day": both(gold_cost_vol="fill"),
       "gold book and brake start in 2010 instead of July 2015": both(gold_start=S("2010-01-04")),
@@ -36,4 +36,4 @@ def run(cache, out):
         for n, s in t.items(): print(f"  {n:58s} {s['growth']:6.2f} {s['worst_fall']:7.2f} {s['sharpe']:.2f} {s['sharpe_above_bills']:.2f} +-{s['growth_error_91d']}")
     for k, v in R.items(): print(k, {a: list(b.values()) for a, b in v.items()})
 
-if __name__ == "__main__": run(sys.argv[1], sys.argv[2])
+if __name__ == "__main__": run(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 'gcf')
