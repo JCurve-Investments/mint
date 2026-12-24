@@ -1,0 +1,351 @@
+{
+ "code": "S4-DERISK",
+ "team": "trend",
+ "aim": "Avoid the risk of United States data releases.",
+ "why_unresolved": "The old rule sold before 08:30 every weekday, so costs decided it.",
+ "method_was_ok": "no: the design traded about 250 times a year.",
+ "missing": "The true release dates, and a form that does not trade twice for each release.",
+ "fixable": "yes",
+ "fix": "Only postpone purchases that would fall within 24 hours before a release. Nothing is sold.",
+ "alternative": "None needed.",
+ "methods": [
+  "Shikamaru",
+  "Return by Death",
+  "Poker",
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Purchases due in the 24 hours before an inflation, payroll or Fed release wait until after it. The original form, on true release days only, is shown beside it. The trade table belongs to the original form.",
+ "best_use": "loss reduction",
+ "goal": "survive",
+ "corrected_result": "-0.02 points a year at equal risk (error 0.24, 90% range -0.41 to +0.37); -0.02 with doubled cost of the change, -0.42 when late, -0.15 without its best year. Forecast or other markets: -0.0267 (error 0.0464); measured as how much worse a held day is when a US release falls in it. Release days are not worse than other days while the trend is on. The original form loses 4.1 points a year, of which only 0.9 remains without costs. So costs were most of the fault, but not all of it.",
+ "previous_estimate": "First study: Cost of trading in and out 24% to 45% a year",
+ "previous_uncertainty": "Decided by cost arithmetic, not by a sample.",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -0.0932,
+  "raw_se": 0.29118,
+  "eq_pp": -0.01954,
+  "se": 0.23938,
+  "lo": -0.40704,
+  "hi": 0.37132,
+  "p": 0.53525,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.035,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.87983,
+  "by_year": {
+   "2015": 0.07,
+   "2016": -0.7,
+   "2017": 1.43,
+   "2018": -0.06,
+   "2019": 0.19,
+   "2020": 1.4,
+   "2021": 0.37,
+   "2022": -0.65,
+   "2023": -1.91,
+   "2024": -1.36,
+   "2025": 1.02
+  },
+  "without_best_year_pp": -0.14754,
+  "by_market": {
+   "bull": 0.28,
+   "bear": 0.27,
+   "sideways": -0.71,
+   "calm": 0.05,
+   "stormy": -0.09
+  },
+  "kept_best_months": 100.2546,
+  "turnover_per_year": null,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.11,
+   "+0.5": 0.671,
+   "+1": 0.994,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.01813,
+  "late_pp": -0.41857,
+  "by_half": {
+   "bitcoin": {
+    "eq_pp": -0.07,
+    "se": 0.23
+   },
+   "gold": {
+    "eq_pp": 0.05,
+    "se": 0.1
+   }
+  },
+  "gold_buys_postponed": 3,
+  "neighbours": {
+   "original form on true release days (half size 24 h before, restored after)": {
+    "eq_pp": -4.07,
+    "se": 0.6
+   },
+   "original form at no cost": {
+    "eq_pp": -0.87,
+    "se": 0.58
+   },
+   "original form, Bitcoin only": {
+    "eq_pp": -1.73,
+    "se": 0.51
+   },
+   "wait 48 h before a release": {
+    "eq_pp": -0.18,
+    "se": 0.29
+   }
+  },
+  "poker": {
+   "bitcoin": {
+    "rule": {
+     "trades": 527,
+     "won": 0.40417,
+     "avg_win_pct": 10.17864,
+     "avg_loss_pct": -1.96956,
+     "ev_pct": 2.94043,
+     "ev_se_pct": 0.54846
+    },
+    "mint": {
+     "trades": 527,
+     "won": 0.39658,
+     "avg_win_pct": 11.3409,
+     "avg_loss_pct": -1.87972,
+     "ev_pct": 3.36338,
+     "ev_se_pct": 0.59648
+    },
+    "ten_worst": {
+     "n": 10,
+     "change_pct_a_trade": 0.61704,
+     "se": 0.38672
+    },
+    "other_losers": {
+     "n": 308,
+     "change_pct_a_trade": -0.05205,
+     "se": 0.04155
+    },
+    "winners": {
+     "n": 209,
+     "change_pct_a_trade": -1.01928,
+     "se": 0.20549
+    },
+    "profit_kept_on_best_tenth_pct": 91.86638
+   },
+   "gold": {
+    "rule": {
+     "trades": 11,
+     "won": 0.45455,
+     "avg_win_pct": 9.61778,
+     "avg_loss_pct": -3.2685,
+     "ev_pct": 2.5889,
+     "ev_se_pct": 3.06718
+    },
+    "mint": {
+     "trades": 11,
+     "won": 0.63636,
+     "avg_win_pct": 12.02646,
+     "avg_loss_pct": -2.60472,
+     "ev_pct": 6.70603,
+     "ev_se_pct": 4.09828
+    },
+    "ten_worst": {
+     "n": 10,
+     "change_pct_a_trade": -3.53434,
+     "se": 1.1876
+    },
+    "other_losers": null,
+    "winners": {
+     "n": 7,
+     "change_pct_a_trade": -5.66163,
+     "se": 1.63424
+    },
+    "profit_kept_on_best_tenth_pct": 60.69058
+   },
+   "note": "trade table of the original form (half size before releases)"
+  }
+ },
+ "lab": {
+  "format": "derisk",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 1,
+  "active_share": 0.12,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.09,
+    "se": 0.03,
+    "worlds_better": 0.37,
+    "found": 0.03,
+    "kept_best_months": 100.0
+   },
+   "weak": {
+    "gain": 0.18,
+    "se": 0.03,
+    "worlds_better": 0.73,
+    "found": 0.16,
+    "kept_best_months": 100.0
+   },
+   "moderate": {
+    "gain": 0.47,
+    "se": 0.03,
+    "worlds_better": 0.95,
+    "found": 0.44,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 1.04,
+    "se": 0.03,
+    "worlds_better": 0.99,
+    "found": 0.93,
+    "kept_best_months": 101.0
+   },
+   "as_measured": {
+    "gain": -0.16,
+    "se": 0.02,
+    "worlds_better": 0.28,
+    "found": 0.01,
+    "kept_best_months": 100.0
+   },
+   "misleading": {
+    "gain": -0.43,
+    "se": 0.03,
+    "worlds_better": 0.13,
+    "found": 0.0,
+    "kept_best_months": 99.0
+   },
+   "fading": {
+    "gain": 0.15,
+    "se": 0.03,
+    "worlds_better": 0.69,
+    "found": 0.14,
+    "kept_best_months": 100.0
+   },
+   "strong_late": {
+    "gain": 0.35,
+    "se": 0.03,
+    "worlds_better": 0.84,
+    "found": 0.3,
+    "kept_best_months": 100.0
+   },
+   "strong_double_cost": {
+    "gain": 1.0,
+    "se": 0.03,
+    "worlds_better": 1.0,
+    "found": 0.91,
+    "kept_best_months": 101.0
+   },
+   "strong_in_crashes": {
+    "gain": 1.0,
+    "se": 0.03,
+    "worlds_better": 1.0,
+    "found": 0.88,
+    "kept_best_months": 101.0
+   }
+  }
+ },
+ "forecast": {
+  "measure": "how much worse a held day is when a US release falls in it, in daily volatility units (above 0 = release days are worse, as the idea says); Bitcoin and gold pooled, coins shown but not pooled",
+  "improvement": -0.02671,
+  "se": 0.04644,
+  "p": 0.71739,
+  "n": 698,
+  "periods": [
+   {
+    "name": "Bitcoin 2015-2025",
+    "value": -0.05044,
+    "se": 0.10041,
+    "n": 182
+   },
+   {
+    "name": "gold 2001-06",
+    "value": 0.04625,
+    "se": 0.06708,
+    "n": 315
+   },
+   {
+    "name": "gold 2015-07",
+    "value": -0.12417,
+    "se": 0.08385,
+    "n": 201
+   },
+   {
+    "name": "ETH",
+    "value": -0.23763,
+    "se": 0.11074,
+    "n": 107
+   },
+   {
+    "name": "SOL",
+    "value": -0.22637,
+    "se": 0.13797,
+    "n": 53
+   },
+   {
+    "name": "XRP",
+    "value": 0.27102,
+    "se": 0.15922,
+    "n": 49
+   },
+   {
+    "name": "DOGE",
+    "value": 0.06169,
+    "se": 0.15041,
+    "n": 48
+   },
+   {
+    "name": "ADA",
+    "value": -0.51296,
+    "se": 0.22353,
+    "n": 43
+   },
+   {
+    "name": "LTC",
+    "value": -0.25257,
+    "se": 0.17746,
+    "n": 47
+   },
+   {
+    "name": "LINK",
+    "value": -0.22273,
+    "se": 0.14065,
+    "n": 45
+   },
+   {
+    "name": "BCH",
+    "value": -0.22358,
+    "se": 0.14981,
+    "n": 53
+   },
+   {
+    "name": "AVAX",
+    "value": -0.292,
+    "se": 0.16791,
+    "n": 47
+   },
+   {
+    "name": "DOT",
+    "value": -0.40334,
+    "se": 0.23294,
+    "n": 30
+   }
+  ]
+ },
+ "uses_checked": {
+  "loss reduction": -4.07
+ },
+ "evidence_needed": "The window had 9.9 years and an error of 0.24 points. To see a true effect of 1 point a year in 8 cases out of 10 this needs about 4 years. The estimate is not above zero, so more years are not worth waiting for.",
+ "blocker": null,
+ "unblocks": null,
+ "evidence_level": "estimated"
+}

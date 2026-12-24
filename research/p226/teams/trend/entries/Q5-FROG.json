@@ -1,0 +1,224 @@
+{
+ "code": "Q5-FROG",
+ "team": "trend",
+ "aim": "Show that smooth trends last longer than jumpy ones.",
+ "why_unresolved": "A rule for ranking shares was used to time single markets.",
+ "method_was_ok": "no: the published rule ranks shares against each other.",
+ "missing": "A share-ranking test.",
+ "fixable": "yes",
+ "fix": "The published form on 261 shares since 1987.",
+ "alternative": "The same with dead shares included, which costs money.",
+ "methods": [
+  "L",
+  "Poker"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Each month, among strong and weak shares, smooth winners and jumpy losers are bought and the opposite is sold. The basket is added at 20% of MINT's risk. The shares are ones that still trade today, which is a known weakness.",
+ "best_use": "non-directional income",
+ "goal": "find the clue",
+ "corrected_result": "-2.07 points a year at equal risk (error 0.93, 90% range -3.63 to -0.59); -2.46 with doubled cost of the change, -1.63 when late, -2.54 without its best year. Forecast or other markets: -3.95 (error 1.32); measured as return of the long-short basket after costs. On these large surviving shares the effect is the wrong way round in all three periods. Dead and small shares, where it was published, are missing.",
+ "previous_estimate": "First study: -0.10 points a year.",
+ "previous_uncertainty": "1.007 points a year",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -1.56786,
+  "raw_se": 0.95528,
+  "eq_pp": -2.07047,
+  "se": 0.93089,
+  "lo": -3.63427,
+  "hi": -0.59223,
+  "p": 0.9895,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -18.66562,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.75176,
+  "by_year": {
+   "2015": -0.04,
+   "2016": -4.33,
+   "2017": 1.95,
+   "2018": -1.88,
+   "2019": -3.1,
+   "2020": -5.31,
+   "2021": -3.78,
+   "2022": -1.16,
+   "2023": -4.99,
+   "2024": -1.35,
+   "2025": 3.73
+  },
+  "without_best_year_pp": -2.54266,
+  "by_market": {
+   "bull": -4.15,
+   "bear": 1.55,
+   "sideways": -2.61,
+   "calm": -3.03,
+   "stormy": -1.12
+  },
+  "kept_best_months": 94.69945,
+  "turnover_per_year": null,
+  "capital_share": 0.42189,
+  "chance_of_seeing": {
+   "+0.1": 0.062,
+   "+0.5": 0.134,
+   "+1": 0.284,
+   "+2": 0.693,
+   "+3": 0.943,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -2.45947,
+  "late_pp": -1.63006,
+  "late_note": "late = one month later",
+  "stream_alone": {
+   "sharpe_2015_on": -0.726,
+   "sharpe_1987_2014": -0.40711,
+   "per_year_pct_2015_on": -5.58092
+  },
+  "neighbours": {
+   "6-month formation": {
+    "eq_pp": -1.05,
+    "se": 0.81
+   },
+   "winners only": {
+    "eq_pp": -1.45,
+    "se": 0.72
+   },
+   "the old use (smooth winners against smooth losers)": {
+    "eq_pp": -0.97,
+    "se": 0.72
+   }
+  },
+  "poker": {
+   "trades": 119,
+   "won": 0.41176,
+   "avg_win_pct": 1.49511,
+   "avg_loss_pct": -1.83973,
+   "ev_pct": -0.46656,
+   "ev_se_pct": 0.1994,
+   "note": "months of the long-short basket"
+  }
+ },
+ "lab": {
+  "format": "direction",
+  "asset": "gold",
+  "horizon_days": 21,
+  "clue_halflife": 10,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.87,
+    "se": 0.08,
+    "worlds_better": 0.2,
+    "found": 0.02,
+    "kept_best_months": 97.0
+   },
+   "weak": {
+    "gain": -0.16,
+    "se": 0.08,
+    "worlds_better": 0.46,
+    "found": 0.03,
+    "kept_best_months": 98.0
+   },
+   "moderate": {
+    "gain": 0.67,
+    "se": 0.08,
+    "worlds_better": 0.77,
+    "found": 0.11,
+    "kept_best_months": 99.0
+   },
+   "strong": {
+    "gain": 2.24,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.71,
+    "kept_best_months": 101.0
+   },
+   "as_measured": {
+    "gain": -1.26,
+    "se": 0.09,
+    "worlds_better": 0.1,
+    "found": 0.01,
+    "kept_best_months": 97.0
+   },
+   "misleading": {
+    "gain": -1.42,
+    "se": 0.09,
+    "worlds_better": 0.09,
+    "found": 0.0,
+    "kept_best_months": 97.0
+   },
+   "fading": {
+    "gain": -0.07,
+    "se": 0.08,
+    "worlds_better": 0.45,
+    "found": 0.05,
+    "kept_best_months": 98.0
+   },
+   "strong_late": {
+    "gain": 2.03,
+    "se": 0.08,
+    "worlds_better": 0.97,
+    "found": 0.65,
+    "kept_best_months": 101.0
+   },
+   "strong_double_cost": {
+    "gain": 1.5,
+    "se": 0.08,
+    "worlds_better": 0.95,
+    "found": 0.41,
+    "kept_best_months": 100.0
+   },
+   "strong_in_crashes": {
+    "gain": 2.29,
+    "se": 0.08,
+    "worlds_better": 0.99,
+    "found": 0.67,
+    "kept_best_months": 101.0
+   }
+  }
+ },
+ "forecast": {
+  "measure": "return of the long-short basket after costs, points a year at one dollar long and one short",
+  "improvement": -3.95445,
+  "se": 1.31701,
+  "p": 0.99866,
+  "n": 473,
+  "periods": [
+   {
+    "name": "1987-1999",
+    "value": -4.90671,
+    "se": 2.18655,
+    "n": 156,
+    "sharpe": -0.62238
+   },
+   {
+    "name": "2000-2014",
+    "value": -2.04447,
+    "se": 2.36769,
+    "n": 180,
+    "sharpe": -0.22295
+   },
+   {
+    "name": "2015-2025",
+    "value": -4.70333,
+    "se": 2.30029,
+    "n": 126,
+    "sharpe": -0.631
+   }
+  ],
+  "sharpe": -0.45863
+ },
+ "uses_checked": {},
+ "evidence_needed": "The window had 9.8 years and an error of 0.93 points. To see a true effect of 1 point a year in 8 cases out of 10 this needs about 52 years. The estimate is not above zero, so more years are not worth waiting for.",
+ "blocker": null,
+ "unblocks": null,
+ "evidence_level": "estimated"
+}

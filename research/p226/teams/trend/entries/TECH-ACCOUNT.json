@@ -1,0 +1,255 @@
+{
+ "code": "TECH-ACCOUNT",
+ "team": "trend",
+ "aim": "Trade chart shapes on Bitcoin and gold beside MINT.",
+ "why_unresolved": "Too few shapes on two markets.",
+ "method_was_ok": "yes: a fair test with few events.",
+ "missing": "More events of the same kind.",
+ "fixable": "yes",
+ "fix": "The same rule on this bench, plus 134,000 breaks on other markets, most of them never scored.",
+ "alternative": "None needed.",
+ "methods": [
+  "L",
+  "Poker"
+ ],
+ "test_kind": "corrected retest",
+ "test": "All 16 shapes on Bitcoin and gold, ten sessions, quarter size, beside MINT.",
+ "best_use": "opportunity identification",
+ "goal": "find the clue",
+ "corrected_result": "-0.39 points a year at equal risk (error 0.90, 90% range -1.89 to +1.12); -0.69 with doubled cost of the change, -0.87 when late, -0.98 without its best year. Forecast or other markets: +0.0382 (error 0.0692); measured as 10 sessions after any of 16 shapes breaks its line. Bitcoin breaks did pay (two standard errors), but they overlap with the trend MINT already holds. Other markets show nothing after costs.",
+ "previous_estimate": "First study: -0.31 points a year; 2023 on -2.5.",
+ "previous_uncertainty": "0.86 points a year",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": 1.23054,
+  "raw_se": 1.03319,
+  "eq_pp": -0.38553,
+  "se": 0.8976,
+  "lo": -1.88807,
+  "hi": 1.12029,
+  "p": 0.67275,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -15.66292,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.854,
+  "by_year": {
+   "2015": -3.14,
+   "2016": 2.46,
+   "2017": -2.38,
+   "2018": 1.75,
+   "2019": -2.37,
+   "2020": 5.09,
+   "2021": -3.84,
+   "2022": 4.95,
+   "2023": -2.15,
+   "2024": -4.51,
+   "2025": 0.3
+  },
+  "without_best_year_pp": -0.9817,
+  "by_market": {
+   "bull": -1.69,
+   "bear": 1.97,
+   "sideways": -0.96,
+   "calm": -1.2,
+   "stormy": 0.35
+  },
+  "kept_best_months": 99.8654,
+  "turnover_per_year": null,
+  "capital_share": 0.25,
+  "chance_of_seeing": {
+   "+0.1": 0.063,
+   "+0.5": 0.138,
+   "+1": 0.298,
+   "+2": 0.72,
+   "+3": 0.955,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.68836,
+  "late_pp": -0.87389,
+  "neighbours": {
+   "5 sessions": {
+    "eq_pp": -0.58,
+    "se": 0.82
+   },
+   "20 sessions": {
+    "eq_pp": -1.2,
+    "se": 1.21
+   }
+  },
+  "by_half": {
+   "bitcoin": {
+    "eq_pp": 0.06,
+    "se": 0.9
+   },
+   "gold": {
+    "eq_pp": -0.49,
+    "se": 0.35
+   }
+  },
+  "poker": {
+   "btc": {
+    "trades": 108,
+    "won": 0.59259,
+    "avg_win_pct": 8.29416,
+    "avg_loss_pct": -6.92545,
+    "ev_pct": 2.09358,
+    "ev_se_pct": 0.99684
+   },
+   "gold": {
+    "trades": 131,
+    "won": 0.45802,
+    "avg_win_pct": 1.79234,
+    "avg_loss_pct": -2.07906,
+    "ev_pct": -0.3059,
+    "ev_se_pct": 0.21933
+   }
+  }
+ },
+ "lab": {
+  "format": "direction",
+  "asset": "btc",
+  "horizon_days": 10,
+  "clue_halflife": 5,
+  "active_share": 0.3,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.56,
+    "se": 0.08,
+    "worlds_better": 0.33,
+    "found": 0.01,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": -0.05,
+    "se": 0.08,
+    "worlds_better": 0.51,
+    "found": 0.05,
+    "kept_best_months": 98.0
+   },
+   "moderate": {
+    "gain": 1.03,
+    "se": 0.08,
+    "worlds_better": 0.85,
+    "found": 0.23,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 2.82,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.91,
+    "kept_best_months": 101.0
+   },
+   "as_measured": {
+    "gain": -0.07,
+    "se": 0.08,
+    "worlds_better": 0.49,
+    "found": 0.05,
+    "kept_best_months": 98.0
+   },
+   "misleading": {
+    "gain": -1.51,
+    "se": 0.08,
+    "worlds_better": 0.05,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.13,
+    "se": 0.08,
+    "worlds_better": 0.53,
+    "found": 0.06,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 1.86,
+    "se": 0.08,
+    "worlds_better": 0.97,
+    "found": 0.53,
+    "kept_best_months": 101.0
+   },
+   "strong_double_cost": {
+    "gain": 2.27,
+    "se": 0.08,
+    "worlds_better": 0.99,
+    "found": 0.71,
+    "kept_best_months": 101.0
+   },
+   "strong_in_crashes": {
+    "gain": 2.68,
+    "se": 0.08,
+    "worlds_better": 0.99,
+    "found": 0.84,
+    "kept_best_months": 102.0
+   }
+  }
+ },
+ "forecast": {
+  "measure": "10 sessions after any of 16 shapes breaks its line, in the direction of the break, in volatility units before costs; headline = Bitcoin and gold",
+  "improvement": 0.03817,
+  "se": 0.06915,
+  "p": 0.29048,
+  "n": 239,
+  "periods": [
+   {
+    "name": "Bitcoin 2015-2025",
+    "value": 0.22018,
+    "se": 0.10847,
+    "n": 108
+   },
+   {
+    "name": "gold 2015-2025",
+    "value": -0.08646,
+    "se": 0.08976,
+    "n": 131
+   },
+   {
+    "name": "practice markets before 2015",
+    "value": 0.00786,
+    "se": 0.0126,
+    "n": 26567,
+    "after_costs": -0.01227,
+    "against_group": 0.0016
+   },
+   {
+    "name": "practice markets 2015-2025",
+    "value": 0.01754,
+    "se": 0.02788,
+    "n": 13703,
+    "after_costs": -0.0051,
+    "against_group": 0.00625
+   },
+   {
+    "name": "exam markets before 2015",
+    "value": 0.01204,
+    "se": 0.01048,
+    "n": 64622,
+    "after_costs": -0.00936,
+    "against_group": 0.00345
+   },
+   {
+    "name": "exam markets 2015-2025",
+    "value": 0.01694,
+    "se": 0.02831,
+    "n": 29654,
+    "after_costs": -0.00769,
+    "against_group": 0.01314
+   }
+  ]
+ },
+ "uses_checked": {},
+ "evidence_needed": "The window had 9.9 years and an error of 0.90 points. To see a true effect of 1 point a year in 8 cases out of 10 this needs about 50 years. The estimate is not above zero, so more years are not worth waiting for.",
+ "blocker": null,
+ "unblocks": null,
+ "evidence_level": "estimated"
+}

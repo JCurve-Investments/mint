@@ -48,3 +48,14 @@ Seen before writing: the old reports of these entries (so signs and rough sizes 
 | Q6-HIGH | hold while the price is within half a year's volatility of its 52-week high, in place of the trend rules, both halves; new evidence: exam markets before 2015 | .25, 1 |
 Lab for BRK-1700, SPLIT1, HOURLY-CHECK, WAIT-BTC, ORDERS-PATIENT: my hourly made-up market. For JUMPS, V2-JUMPCUT: lab_clue on active days. SWITCH, RISK-SPLIT: lab worlds of the bench with the same weights rule. PATTERNS, FROG: lab_clue stream with many markets.
 ## Amendments
+All of these were made on 24 Dec 2026, after the plan was committed. Where results had been seen first, it says so.
+1. **Simulator made exact (results had been seen).** The first runs of the rules on MINT's own books used my approximate simulator (gold link .86). I then rebuilt it to match MINT exactly on both halves and reran everything. First-version numbers were, for example, BE-STOP -1.85, SPLIT1 -.08, GOLD-MA +.75. No rule or setting was changed.
+2. **More history in front** for long look-backs (gold futures before 2004, Yahoo Bitcoin), so that rules with 252 or 365 days are not blind at the start.
+3. **SLOW-DRIFT** starts in January 2019, not 2018, and is fitted on eight coins with minute prices. The full coin list had not arrived, and there were too few coin days before 2018. Decided before the result was seen.
+4. **S1-STATE** is scored from the first forecast on (March 2017), not from 2015.
+5. **PATTERNS-SINGLE** leaves out coins, because their file was missing.
+6. **ORDERS-PATIENT made-up test** was run twice (the first result was seen). A minute grid made fills look too costly (-.28 in pure noise, where the true answer is about 0). The second run uses seconds.
+7. **SPLIT1 error on other coins** was widened from .17 to .30 after seeing the first figure, because coins move together. This makes the claim weaker.
+8. **S4-DERISK and the lab for V2-JUMPCUT**: the measured difference between days was turned into a link by the usual formula for rare events.
+9. **REV1-STATE** has overlapping trades, so its error comes from redrawing whole half-years. For SLOW-DRIFT and V2-JUMPCUT the pooled error may not fall below half of Bitcoin's own, because coins move together. Both were set before the results were seen.
+10. Neighbours named in the plan but not run: GOLD-MOM long-short form.

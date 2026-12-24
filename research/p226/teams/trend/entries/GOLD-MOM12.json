@@ -1,0 +1,217 @@
+{
+ "code": "GOLD-MOM12",
+ "team": "trend",
+ "aim": "Hold gold when its last year was up.",
+ "why_unresolved": "One market, and a flat funding charge that was too high for low-rate years.",
+ "method_was_ok": "partly: fair rule, wrong funding cost.",
+ "missing": "Many markets, true interest rates, and a comparison with MINT's present gold rule.",
+ "fixable": "yes",
+ "fix": "Replace MINT's gold rule, with true T-bill rates, and also run it on 152 other markets.",
+ "alternative": "None needed.",
+ "methods": [
+  "Return by Death",
+  "Shikamaru",
+  "Poker"
+ ],
+ "test_kind": "corrected retest",
+ "test": "MINT's gold half is held only when the last 252 sessions rose, in place of the 50 and 200 day averages.",
+ "best_use": "direction",
+ "goal": "find the clue",
+ "corrected_result": "-2.08 points a year at equal risk (error 0.86, 90% range -3.49 to -0.67); -2.88 with doubled cost of the change, -1.65 when late, -2.42 without its best year. Forecast or other markets: +0.64 (error 0.76); measured as gain of the rule over MINT's rule on other markets. On other markets a one-year rule is as good as MINT's rule. On gold in these ten years it lost.",
+ "previous_estimate": "First study: Long-flat +0.8 and -1.2% a year; long-short +1.1 and -2.2",
+ "previous_uncertainty": "1.4 % a year",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -2.19093,
+  "raw_se": 0.85989,
+  "eq_pp": -2.08447,
+  "se": 0.85924,
+  "lo": -3.49345,
+  "hi": -0.67265,
+  "p": 0.99375,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -18.42728,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.73413,
+  "by_year": {
+   "2015": 0.11,
+   "2016": -4.24,
+   "2017": 0.95,
+   "2018": -3.21,
+   "2019": -1.52,
+   "2020": 1.32,
+   "2021": -1.69,
+   "2022": -8.34,
+   "2023": -3.53,
+   "2024": -0.65,
+   "2025": 0.04
+  },
+  "without_best_year_pp": -2.41678,
+  "by_market": {
+   "bull": -2.97,
+   "bear": 0.09,
+   "sideways": -3.04,
+   "calm": -1.85,
+   "stormy": -2.33
+  },
+  "kept_best_months": 98.57486,
+  "turnover_per_year": null,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.063,
+   "+0.5": 0.144,
+   "+1": 0.315,
+   "+2": 0.753,
+   "+3": 0.968,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -1.96666,
+  "x2cost_pp": -2.88129,
+  "late_pp": -1.65278,
+  "over_twin": {
+   "gain": -1.96666,
+   "se": 0.84665,
+   "p": 0.99075,
+   "lo": -3.35404,
+   "hi": -0.5791
+  },
+  "holding_against_mint": {
+   "gold": 0.91532
+  },
+  "neighbours": {
+   "168 sessions": {
+    "eq_pp": -1.49,
+    "se": 0.69
+   },
+   "378 sessions": {
+    "eq_pp": -2.72,
+    "se": 0.95
+   }
+  },
+  "poker": {
+   "gold": {
+    "rule": {
+     "trades": 11,
+     "won": 0.36364,
+     "avg_win_pct": 15.92734,
+     "avg_loss_pct": -2.87518,
+     "ev_pct": 3.9621,
+     "ev_se_pct": 3.95996
+    },
+    "mint": {
+     "trades": 11,
+     "won": 0.63636,
+     "avg_win_pct": 12.02646,
+     "avg_loss_pct": -2.60472,
+     "ev_pct": 6.70603,
+     "ev_se_pct": 4.09828
+    },
+    "ten_worst": {
+     "n": 10,
+     "change_pct_a_trade": -2.65772,
+     "se": 0.9823
+    },
+    "other_losers": null,
+    "winners": {
+     "n": 7,
+     "change_pct_a_trade": -3.27122,
+     "se": 1.09773
+    },
+    "profit_kept_on_best_tenth_pct": 80.43424
+   }
+  }
+ },
+ "lab": {
+  "mode": "replace",
+  "asset": "gold",
+  "worlds": 150,
+  "seed": 7500001,
+  "results": {
+   "noise": {
+    "gain": 0.05,
+    "se": 0.09,
+    "worlds_better": 0.57
+   },
+   "blocks": {
+    "gain": -0.1,
+    "se": 0.07,
+    "worlds_better": 0.46
+   },
+   "wild": {
+    "gain": -0.2,
+    "se": 0.07,
+    "worlds_better": 0.39
+   },
+   "shock": {
+    "gain": -0.17,
+    "se": 0.07,
+    "worlds_better": 0.4
+   },
+   "trending": {
+    "gain": -0.09,
+    "se": 0.07,
+    "worlds_better": 0.42
+   },
+   "reverting": {
+    "gain": -0.38,
+    "se": 0.07,
+    "worlds_better": 0.34
+   }
+  },
+  "rule_code": "the same rule code as on real prices, on daily bars"
+ },
+ "forecast": {
+  "measure": "gain of the rule over MINT's rule on other markets, points a year at 10% risk, pooled by precision (segments of the same years are not fully independent)",
+  "improvement": 0.64067,
+  "se": 0.76005,
+  "p": 0.19963,
+  "n": 305,
+  "periods": [
+   {
+    "name": "gold futures 2001 to mid-2015",
+    "value": 0.32587,
+    "se": 1.32457,
+    "p": 0.4068,
+    "markets": 1
+   },
+   {
+    "name": "practice markets 2001-2014",
+    "value": 0.49262,
+    "se": 1.49961,
+    "p": 0.3729,
+    "markets": 54
+   },
+   {
+    "name": "practice markets 2015-2025",
+    "value": 0.71375,
+    "se": 1.95693,
+    "p": 0.3518,
+    "markets": 54
+   },
+   {
+    "name": "exam markets 2001-2014",
+    "value": -0.28107,
+    "se": 1.99308,
+    "p": 0.5551,
+    "markets": 98
+   },
+   {
+    "name": "exam markets 2015-2025",
+    "value": 2.89144,
+    "se": 2.21631,
+    "p": 0.0946,
+    "markets": 98
+   }
+  ]
+ },
+ "uses_checked": {},
+ "evidence_needed": "The window had 9.9 years and an error of 0.86 points. To see a true effect of 1 point a year in 8 cases out of 10 this needs about 45 years. The estimate is not above zero, so more years are not worth waiting for.",
+ "blocker": null,
+ "unblocks": null,
+ "evidence_level": "estimated"
+}
