@@ -1,0 +1,61 @@
+# Economic information with the time it became public
+Paper research. Nothing here tests a trade. Every row in the store carries its release time, and nothing released from 1 July 2025 is in it. Figures are in `information.csv`, `encompassing.csv`, `verification.csv`, `consensus_timing.csv`; sources and links are in `catalogue.csv`.
+
+## Answer
+- **MINT can now ask "what was known at time t?"** for the main US releases from 1994 to 2001 on, for Fed texts from 2000 and for Treasury releases by the minute from 2018. All store files pass the schema and the "never a later row" test.
+- **The missing piece, what people expected, exists for free.** A survey consensus covers 2007 to April 2025. We proved from dated public saves that it was almost always fixed before the release, but only for 11 months of 2019-20 and 6 months of 2025. Outside those windows the time stamp is our inference.
+- **It cannot be redistributed.** The values belong to Forex Factory and Trading Economics. They stay outside the repo.
+- Earlier MINT work already found that the price move is over within a minute. Better expectations help to measure surprises. They do not reopen that question.
+
+## Usable expectation before each release
+Events up to June 2025. "Cut" is how much smaller the average miss is than simply repeating the last value, without 2020-21. The bracket is a 95% range.
+
+| Release | Survey consensus (inferred stamp) | Cleveland Fed or GDPNow (day stamp) | Kalshi, one hour before (exact stamp) |
+|---|---|---|---|
+| CPI, month | 219 from 2007, cut 65% (59 to 70) | 133 from June 2014, cut 58% (49 to 67) | 30 from 2023, cut 58% (34 to 73) |
+| Core CPI | 219 from 2007, cut 17% (4 to 28) | 133 from 2014, cut 3% (-17 to 19) | 28 from 2023, cut 22% (-9 to 46) |
+| Core PCE | 218 from 2007, cut 48% (38 to 57) | 133 from 2014, cut 33% (17 to 45) | 5, too few |
+| Payrolls | 220 from 2007, cut 29% (20 to 39) | none | 26 from April 2023, cut 22% (-8 to 46) |
+| Unemployment | 220 from 2007, cut 13% (5 to 21) | none | 28 from 2023, no cut (-24 to 18) |
+| Jobless claims | 826 from June 2009, cut 12% (8 to 16) | none | not used |
+| Retail sales | 219 from 2007, cut 54% (47 to 60) | none | none |
+| GDP, first estimate | 41 from 2015, cut 59% (45 to 69) | GDPNow 36 from July 2016, cut 62% (44 to 74) | not fetched |
+| Fed decision | 145 from 2007, not scored | none | 18 from May 2023: favourite right 17 times |
+
+In bits, the consensus is worth about 1.4 for CPI, 1.2 for retail sales, 0.9 for core PCE, 0.5 for payrolls and 0.3 for core CPI and unemployment.
+
+## Which sources really differ
+- **The two calendars are one source.** Their misses move together (.92 to .997).
+- **Cleveland's core CPI nowcast is a 12-month average** (misses move together .997). It adds nothing. Its headline CPI nowcast is good, but slightly worse than the consensus.
+- **Kalshi adds most against Cleveland**: the best mix puts about 73% (error 15) on Kalshi for CPI. For core CPI it also leads the consensus (weight 77%, error 25), but on 26 events and among some 50 comparisons. This is a lead, not a finding.
+- **GDPNow beats the consensus** on the same 27 quarters (.52 against .65 points; best weight on GDPNow 83%, error 18). The sample is small.
+- The St. Louis Fed nowcast is hardly better than the last value.
+
+## Was the consensus fixed before the release?
+| Archive | US events | Last save before release equals the final value | Main releases |
+|---|---|---|---|
+| Forex Factory, saved each midnight UTC, Nov 2019 to Oct 2020 | 734 | 95.4% | 96.1% of 154 |
+| Trading Economics, saved hourly, Jan to June 2025 | 698 | 91.5% | 96.6% of 116 |
+
+- The save times are believable: a result shows before its event in 0 of 7,340 and 1 of 6,083 rows.
+- The late changes went towards the result 39 times and away 24 times. A few may have been typed in after the release. So up to 4% of main events could carry a small look-ahead.
+- Old forecasts are not rewritten: 2 of 3,169 differ between a scrape of March 2023 and one of April 2025.
+- Commit times can in principle be set by hand. The internal check above is our main protection.
+
+## Accuracy and traps found
+- First values from ALFRED match the original releases in all but 1 payroll, 1 claims and 1 PCE figure (1,989 checked). In the payroll and claims cases two other sources agree against ALFRED. ALFRED also lacks the claims release of 22 March 2018.
+- **PCE prices came out at 10:00, not 08:30, on ten days** since 2014. Corrected. Days before 2010 are unknown.
+- **Treasury marks New York times as UTC.** All 30 refunding statements since 2018 prove it. Corrected. Before 2018 only the day is real.
+- The long Forex Factory file has wrong times of day. Use its dates only.
+- The minute of 81 Fed statements matches the printed page in every case. The other 74 of 213 statements carry the usual hour, marked "inferred".
+- Kalshi's settled value matches in 158 of 159 cases. One core PCE event (November 2024) differs.
+- Revisions matter: since 2019 the first payroll figure differs from the one known in June 2025 by 106,000 on average.
+- Not verified by a second source, so not "verified" under our rule: GDPNow, St. Louis nowcast, Michigan, yields and breakevens, speeches, minutes, press releases as a whole. Old Cleveland values could not be compared with a copy of their time; only 302 recent ones were. Its file starts in August 2013, but the public page opened on 20 May 2014, so earlier rows are not used.
+
+## Roadmap
+| | What |
+|---|---|
+| Free now | Use the consensus for surprise studies with the "inferred" warning. Save both calendars ourselves twice a day: this gives an exact stamp from today, if their terms allow it. Add Kalshi GDP and the rest of core PCE (hosts are open, the rate limit is slow). Retry Yahoo fed funds futures, which answered "too many requests" three times. |
+| Needs one host allowed | philadelphiafed.org (forecaster survey), atlantafed.org (GDPNow 2014 to 2016 and exact minutes), cftc.gov (crypto rulings), sec.gov and federalregister.gov (rules), api.fiscaldata.treasury.gov (auctions). |
+| Needs waiting | An exactly stamped consensus for 100 monthly releases takes over 8 years; for weekly claims about 2 years. Kalshi gains about 12 events a year for each release. |
+| Paid, not bought | ISM figures at the source, and professional consensus archives with a time for each forecast. Prices were not looked up. |
