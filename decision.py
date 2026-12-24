@@ -32,6 +32,7 @@ import sys
 import urllib.request
 from datetime import datetime, timezone
 
+import ai_votes
 from common import FOLDER, load_json
 from supervisor import data_folder, load_memory, save_memory, parse_time, hours_between, asset_states
 
@@ -379,8 +380,9 @@ def analyse(ev, factor, choice):
     return out
 
 
-def analyse_events(memory, choice, factors, now):
-    """Give every event that has no analysis yet MINT's view. Returns how many were analysed."""
+def analyse_events(memory, choice, factors, now, log_votes=False):
+    """Give every event that has no analysis yet MINT's view. Returns how many were analysed.
+    log_votes: also save the AI's own direction, before MINT's rules, in the AI vote log (ai_votes.py)."""
     done = 0
     for ev in memory["events"]:
         if ev.get("analysis") or ev["state"] is None:
@@ -388,17 +390,25 @@ def analyse_events(memory, choice, factors, now):
         if done >= ANALYSES_PER_RUN:
             break
         f = factors.get(ev["factor"], {})
+        asked, error = ai_votes.clock(), None
         try:
             a = analyse(ev, f, choice)
         except Exception as e:
+            error = e
             print(f"   AI analysis problem [{ev['id']}]: {e}. Using rules for this one.")
             a = analyse(ev, f, None)
         pred = ev.get("prediction") or {}
         frozen = (ev.get("outcome") or {}).get("d1") is not None
+        overruled = past_events_disagree(pred, a.get("direction"))
         if a["by"].startswith("AI") and a.get("direction") in ("up", "down") and not frozen \
-                and not past_events_disagree(pred, a["direction"]):
+                and not overruled:
             ev["prediction"] = {**pred, "direction": a["direction"], "by": "AI + past events",
                                 "reason": a.get("what_past_events_show") or pred.get("reason", "")}
+        if choice and log_votes:
+            ai_votes.record("analysis", ev, asked, now, choice[2], None if error else a, pred.get("direction"),
+                            (ev.get("prediction") or {}).get("direction"),
+                            "failed" if error else "frozen" if frozen else "overruled by past events" if overruled
+                            else "used", error)
         level, why = confidence(ev.get("prediction") or {})
         a["confidence"], a["confidence_reason"], a["time"] = level, why, now.isoformat()
         ev["analysis"] = a
@@ -434,7 +444,7 @@ def run(test_mode=False, now=None):
     print(f"MINT DECISION AGENT  {now:%Y-%m-%d %H:%M} UTC{'  (TEST MODE)' if test_mode else ''}")
     print(f"Mode: {'AI: ' + PROVIDERS[provider]['name'] + ', ' + model if choice else 'rules (no AI chosen in Settings)'}. "
           f"{len(todo)} confirmed event(s) to decide.\n")
-    n = analyse_events(memory, choice, factors, now)
+    n = analyse_events(memory, choice, factors, now, log_votes=not test_mode)
     if n:
         print(f"   Wrote MINT's view for {n} event(s).\n")
 
@@ -442,12 +452,15 @@ def run(test_mode=False, now=None):
     for ev in todo:
         factor = factors.get(ev["factor"], {})
         used = mode
+        before, asked, error, raw = (ev.get("prediction") or {}).get("direction"), ai_votes.clock(), None, None
         try:
             if choice:
-                d = check_answer(ask_ai(describe_event(ev, now, factor), provider, key, model))
+                raw = ask_ai(describe_event(ev, now, factor), provider, key, model)
+                d = check_answer(dict(raw))
             else:
                 d = rules_decision(ev, factor)
         except Exception as e:
+            error = e
             summary["errors"].append(f"{ev['id']}: {e}")
             print(f"   AI problem for [{ev['id']}]: {e}. Using rules mode for this one.")
             d, used = rules_decision(ev, factor), "rules (AI failed)"
@@ -457,6 +470,10 @@ def run(test_mode=False, now=None):
                 (ev.get("prediction") or {}).get("direction") == "unclear":
             ev["prediction"] = {"direction": d["expected_direction"], "by": "AI",
                                 "reason": d.get("direction_reason") or "AI prediction"}
+        if choice and not test_mode:
+            after = (ev.get("prediction") or {}).get("direction")
+            ai_votes.record("alert", ev, asked, now, model, raw, before, after,
+                            "failed" if error else "used" if before != after else "not needed for direction", error)
         if d["send_alert"]:
             ev["state"] = "alerted"
             ev["state_reason"] = "stamped by the Decision agent - alert ready"
