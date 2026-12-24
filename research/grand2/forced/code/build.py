@@ -26,12 +26,13 @@ def one(a):
         if b is None: continue
         ts,x=parse(b,cols);i=(ts-t0)//60000;ok=(i>=0)&(i<T);out[i[ok],off:off+x.shape[1]]=x[ok]
     return out
-for m in sorted(U):
-    if not (sys.argv[1]<=m<=sys.argv[2]) or m>'2025-06' or os.path.exists(D+m+'.npy'): continue
-    y,mo=map(int,m.split('-'));T=calendar.monthrange(y,mo)[1]*1440;t0=calendar.timegm((y,mo,1,0,0,0))*1000
-    S=[u[0] for u in U[m]];S+=[s for s in ('BTCUSDT','ETHUSDT') if s not in S]
-    A=np.lib.format.open_memmap(D+m+'.tmp',mode='w+',dtype='f4',shape=(len(S),T,10))
-    with ThreadPoolExecutor(8) as ex:
-        for i,o in enumerate(ex.map(one,[(s,m,t0,T) for s in S])): A[i]=o
-    miss=[s for i,s in enumerate(S) if np.isnan(A[i,:,3]).all()];mi=[s for i,s in enumerate(S) if np.isnan(A[i,:,9]).all()]
-    A.flush();del A;json.dump(dict(syms=S,t0=t0,noidx=mi,nobar=miss),open(D+m+'.json','w'));os.rename(D+m+'.tmp',D+m+'.npy');print(m,len(S),'nobar',miss,'noindex',len(mi),mi[:5],time.strftime('%X'),flush=True)
+if __name__=='__main__':
+  for m in sorted(U):
+      if not (sys.argv[1]<=m<=sys.argv[2]) or m>'2025-06' or os.path.exists(D+m+'.npy'): continue
+      y,mo=map(int,m.split('-'));T=calendar.monthrange(y,mo)[1]*1440;t0=calendar.timegm((y,mo,1,0,0,0))*1000
+      S=[u[0] for u in U[m]];S+=[s for s in ('BTCUSDT','ETHUSDT') if s not in S]
+      A=np.lib.format.open_memmap(D+m+'.tmp',mode='w+',dtype='f4',shape=(len(S),T,10))
+      with ThreadPoolExecutor(8) as ex:
+          for i,o in enumerate(ex.map(one,[(s,m,t0,T) for s in S])): A[i]=o
+      miss=[s for i,s in enumerate(S) if np.isnan(A[i,:,3]).all()];mi=[s for i,s in enumerate(S) if np.isnan(A[i,:,9]).all()]
+      A.flush();del A;json.dump(dict(syms=S,t0=t0,noidx=mi,nobar=miss),open(D+m+'.json','w'));os.rename(D+m+'.tmp',D+m+'.npy');print(m,len(S),'nobar',miss,'noindex',len(mi),mi[:5],time.strftime('%X'),flush=True)
