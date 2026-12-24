@@ -55,16 +55,24 @@ for ks, s, how, k in (("KXCPI", "CPIAUCSL", "pct", 1), ("KXCPICORE", "CPILFESL",
                 if abs(v - x[d]) > .051:
                     b += 1; note.append(f"{t}: {v:g} vs {x[d]:.2f}")
         add(f"kalshi.{ks}", "settled value", n, b, "ALFRED first print", "; ".join(note[:5]))
+# 4b. The 'actual' field of the two undated calendars against ALFRED first prints
+c = pd.read_parquet(f"{ROOT}/cons.parquet")
+for k, (s, how) in {"cpi": ("CPIAUCSL", "pct"), "core": ("CPILFESL", "pct"), "nfp": ("PAYEMS", "diff"), "ur": ("UNRATE", "lvl"), "claims": ("ICSA", "k"), "retail": ("RSAFS", "pct"), "corepce": ("PCEPILFE", "pct")}.items():
+    x = first(s, how); x["date"] = x.t.dt.strftime("%Y-%m-%d"); m = c[c.key == k].merge(x, on="date")
+    for col, nm in (("ffa", "ff_dump"), ("tea", "te_hist")):
+        q = m.dropna(subset=[col]); bad = (q[col] - q.x).abs() > (.0501 if how in ("pct", "lvl") else .5)
+        add(nm, f"published value, {k}", len(q), bad.sum(), "ALFRED first print", "; ".join(f"{a}: {b:g} vs {v:g}" for a, b, v in zip(q.date[bad], q[col][bad], q.x[bad]))[:120])
 # 5. Cleveland file against the copies MINT's collector saved earlier (is old history ever rewritten?)
 now = json.loads(get("https://www.clevelandfed.org/-/media/files/webcharts/inflationnowcasting/nowcast_month.json?sc_lang=en"))
+q = lambda D: {(b["chart"]["subcaption"], s["seriesname"], i): x.get("value") for b in D for s in b["dataset"] for i, x in enumerate(s["data"]) if "Actual" not in s["seriesname"]}
 for r in sys.argv[1:2]:
-    ls = [x for x in subprocess.run(["git", "-C", "/home/user/mw", "ls-tree", "-r", "--name-only", r, "research/hybrid/anticipation/forward"], capture_output=True, text=True).stdout.split() if "cleveland" in x]
-    old = json.loads(gzip.decompress(subprocess.run(["git", "-C", "/home/user/mw", "show", f"{r}:{ls[0]}"], capture_output=True).stdout))
-    old = old.get("month", old) if isinstance(old, dict) else old
-    q = lambda D: {(b["chart"]["subcaption"], s["seriesname"], i): x.get("value") for b in D for s in b["dataset"] for i, x in enumerate(s["data"]) if "Actual" not in s["seriesname"]}
-    if isinstance(old, list):
-        A, B = q(old), q(now); c = [k for k in A if A[k] not in (None, "")]
-        add("cleveland", "daily nowcast values", len(c), sum(A[k] != B.get(k) for k in c), f"copy saved by MINT's collector, {ls[0].split('/')[-2]}")
-    else:
-        print("collector file has other shape", type(old), list(old)[:5])
+    old = json.load(gzip.open(r, "rt")); A, B = q(old["data"]["month"]), q(now); c = [k for k in A if A[k] not in (None, "")]
+    add("cleveland", "daily nowcast values unchanged", len(c), sum(A[k] != B.get(k) for k in c), f"copy saved by MINT's collector {old['collected_at'][:10]}", "recent months only")
+f = first("CPIAUCSL", "pct"); act = {b["chart"]["subcaption"]: [float(x["value"]) for s in b["dataset"] if s["seriesname"] == "Actual CPI Inflation" for x in s["data"] if x.get("value") not in (None, "")] for b in now}
+n = b = 0
+for e in f.itertuples():
+    v = act.get(f"{e.event_time.year}-{e.event_time.month}")
+    if v:
+        n += 1; b += abs(v[-1] - e.x) > .0501
+add("cleveland", "actual CPI drawn in the same file", n, b, "ALFRED first print")
 pd.DataFrame(V).to_csv(f"{HERE}/verification.csv", index=False)

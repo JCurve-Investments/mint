@@ -109,6 +109,20 @@ def main():
         L.append(f.assign(release=g))
     R = pd.DataFrame(R).round(3); E = pd.DataFrame(E).round(3)
     R.to_csv(f"{HERE}/information.csv", index=False); E.to_csv(f"{HERE}/encompassing.csv", index=False); pd.concat(L).to_parquet(f"{ROOT}/panel.parquet")
+    p = f"{ROOT}/kalshi_KXFEDDECISION.json"
+    if os.path.exists(p):           # Fed decisions: probability given to what happened, last quote at least an hour before
+        o = []
+        for t, e in json.load(open(p)).items():
+            q = {}
+            for m in e["markets"]:
+                rel = pd.Timestamp(m["close_time"]).tz_convert("America/New_York").normalize() + pd.Timedelta("14:00:00"); c = [y for y in m["c"] if y[0] <= rel.timestamp() - 3540 and y[1] is not None and y[2] is not None]
+                if c:
+                    q[m["ticker"]] = ((float(c[-1][1]) + float(c[-1][2])) / 2, m["result"], m["yes_sub_title"])
+            tot = sum(v[0] for v in q.values()); w = [v for v in q.values() if v[1] == "yes"]
+            if w and tot > 0:
+                o.append((t, len(q), w[0][0] / tot, w[0][2], max(q.values())[1] == "yes"))
+        o = pd.DataFrame(o, columns=["event", "choices", "prob_of_outcome", "outcome", "favourite_won"]); o.round(3).to_csv(f"{HERE}/fed_decisions.csv", index=False)
+        print("Fed decisions", len(o), "favourite right", int(o.favourite_won.sum()), "mean bits lost", round(-np.log2(o.prob_of_outcome.clip(.005)).mean(), 2), o.sort_values("prob_of_outcome").head(4).to_string())
     print(R[R["sample"] != "all"].drop(columns=["sample", "cut_low", "cut_high"]).to_string()); print(E.to_string())
 
 
