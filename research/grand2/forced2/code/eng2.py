@@ -1,7 +1,7 @@
 """Deep resting orders. Order in force in minute t is built from data to the end of minute t-1-lag (lag 1 = registered form, 0 = old timing)."""
 import sys;from common import *
 from numba import njit
-PRE,POST=1441,1500
+PRE,POST=1445,1500   # PRE must be a multiple of 5, or the 5-minute marks leave the clock
 def pm(m,k): return str(pd.Period(m)+k)
 def load(k,m):
     J=json.load(open(DD+f'{k}_{m}.json'));A=np.load(DD+f'{k}_{m}.npy',mmap_mode='r');S=J['syms'];T=A.shape[1];Z=np.full((len(S),PRE+T+POST,6),np.nan,'f4');Z[:,PRE:PRE+T]=A
