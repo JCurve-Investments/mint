@@ -70,6 +70,7 @@ Test: `py btc_scout.py --test` now also shows "B1 ... - official feeds" with 2 k
 | `supervisor.py` | **Supervisor**: groups stories into events, applies the proof rules (official source alone / 2 news organisations / social = Watch only), remembers events in `data/seen_events.json`, sets Calm / Watch / Alert |
 | `prices.py` | **Price Tracker**: CoinGecko prices (free, no key; gold = PAX Gold), and for every event the price move after 1 hour, 1 day, 7 days |
 | `decision.py` | **Decision agent**: Claude (if you add an API key in Settings) or simple rules; checks the event date; writes the alert |
+| `ai_votes.py` | Diary of the AI's first opinion and the true times, before MINT's rules can change it. Nothing reads it back |
 | `pipeline.py` | Runs all agents in order and tracks what each one is doing |
 | `app.py`, `ui/index.html`, `MINT.pyw` | The MINT app (opens at http://localhost:8765, only reachable from your own computer) |
 | `test_supervisor.py` | 10 tests for the Supervisor (also a button in Settings) |
