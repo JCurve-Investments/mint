@@ -36,7 +36,8 @@ def yah(s):
     if len(a) < 100: return f"{s} FAILED short"
     a.to_csv(f); return f"{s} {len(a)} {a.index[0].date()}"
 def yahoo():
-    L = list(dict.fromkeys([m + "=F" for m in FUT] + MIN + CEF + NAV + METAL + SH))
+    PR = [n[1:-1] for n in NAV]   # price of each fund whose value we have (added after the first download; no outcome seen)
+    L = list(dict.fromkeys(PR + ["CAD=X"] + [m + "=F" for m in FUT] + MIN + CEF + NAV + METAL + SH))
     with ThreadPoolExecutor(6) as ex: O = list(ex.map(yah, L))
     print(len(L), "ok", sum("FAILED" not in o for o in O)); print("\n".join(o for o in O if "FAILED" in o)); print(" | ".join(o for o in O if "FAILED" not in o and " have" not in o))
 def fred():

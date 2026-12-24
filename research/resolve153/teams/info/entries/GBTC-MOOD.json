@@ -1,0 +1,294 @@
+{
+ "code": "GBTC-MOOD",
+ "team": "info",
+ "cause": "wrong implementation or assumptions",
+ "fault": "both",
+ "diagnosis": "Project 226 let the clue resize MINT and got -4.92 points. The same clue in a separate book gives -0.57. So changing the use and the holding time moves the result by +4.35 points, without any change of the clue. The trust's premium ended in January 2024, so funds of other kinds are the only way to more data.",
+ "correction": "The same mechanism on 48 funds whose price can differ from the value of what they own.",
+ "methods": [
+  "Byakugan",
+  "First principles"
+ ],
+ "test": "Separate long and short book sized by the clue, 21 days, against a high premium; three groups of funds, equal weight.",
+ "new_data": "48 closed-end funds and metal trusts with published or computed value, 1999 to 2025. Never used in any MINT study.",
+ "result": "As a separate book beside MINT it changes the yearly return by -0.57 points (error 0.90, 90% range -2.02 to +0.94); before costs -0.52, at doubled costs -0.62. New evidence (closed-end funds, 3 groups; 48 markets, 1999 to 2025): reward for risk of the whole basket after costs -0.46 (error 0.22, p 0.98); the forecast link is -0.037 (error 0.022), 7 of 48 markets lean the right way. This rests on about 106 separate stretches of time, not on 241,725 independent cases. All evidence together gives one market a reward for risk of -0.14 after costs (90% range -0.41 to +0.12). The premium link is wrong in 41 of 48 funds.",
+ "missing_evidence": "The direction leans against the idea in all three groups. Only a new trust on Bitcoin with a lasting premium would be direct evidence.",
+ "next_step": "Drop as a trading clue. Look again only if a new non-redeemable Bitcoin trust appears.",
+ "class_proposed": 5,
+ "class_reason": "A high premium was followed by slightly higher returns, not lower. The range still reaches small gains, so the rules do not allow the word unprofitable.",
+ "own": {
+  "window": [
+   "2015-10-13",
+   "2024-02-06"
+  ],
+  "days": 3039,
+  "raw_pp": 0.2235,
+  "raw_se": 1.17403,
+  "eq_pp": -0.56765,
+  "se": 0.90486,
+  "lo": -2.02163,
+  "hi": 0.93586,
+  "p": 0.74275,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -18.91581,
+  "sharpe_mint": 1.90323,
+  "sharpe_new": 1.86335,
+  "by_year": {
+   "2015": 1.82,
+   "2016": -3.51,
+   "2017": 2.91,
+   "2018": -2.89,
+   "2019": 0.44,
+   "2020": -0.0,
+   "2021": 0.45,
+   "2022": -1.74,
+   "2023": -2.08,
+   "2024": -0.12
+  },
+  "without_best_year_pp": -0.87842,
+  "by_market": {
+   "bull": -1.31,
+   "bear": -2.32,
+   "sideways": 1.65,
+   "calm": -0.41,
+   "stormy": -0.75
+  },
+  "kept_best_months": 102.08898,
+  "turnover_per_year": null,
+  "capital_share": 0.17631,
+  "chance_of_seeing": {
+   "+0.1": 0.062,
+   "+0.5": 0.137,
+   "+1": 0.295,
+   "+2": 0.714,
+   "+3": 0.953,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.61593,
+  "late_pp": -0.88329,
+  "gross_pp": -0.51939,
+  "own": {
+   "sr": 0.01225,
+   "se": 0.45468,
+   "p": 0.48926,
+   "lo": -0.7357,
+   "hi": 0.76019,
+   "n": 3039,
+   "years": 8.32603
+  },
+  "link_with_mint": 0.05371,
+  "worth_if_perfectly_sized": 0.0,
+  "own_gross": {
+   "sr": 0.03072,
+   "se": 0.45545,
+   "p": 0.47312,
+   "lo": -0.71849,
+   "hi": 0.77992,
+   "n": 3039,
+   "years": 8.32603
+  },
+  "own_net": {
+   "sr": 0.01225,
+   "se": 0.45468,
+   "p": 0.48926,
+   "lo": -0.7357,
+   "hi": 0.76019,
+   "n": 3039,
+   "years": 8.32603
+  },
+  "cost_in_sr": 0.01847
+ },
+ "btc": {
+  "gain": -0.56765,
+  "se": 0.90486
+ },
+ "gold": "not applicable",
+ "new_evidence": [
+  {
+   "what": "closed-end funds, 3 groups, book after costs",
+   "sr": -0.46491,
+   "se": 0.2209,
+   "p": 0.98234,
+   "n": 48,
+   "new": true,
+   "net": true,
+   "average_one_market": {
+    "sr": -0.1667,
+    "se": 0.07881
+   },
+   "doubled_cost": -0.56904,
+   "halves": [
+    -0.0862,
+    -0.2472
+   ]
+  },
+  {
+   "what": "closed-end funds, 3 groups, rank link",
+   "link": -0.03692,
+   "se": 0.02154,
+   "p": 0.95677,
+   "n": 241725,
+   "new": true,
+   "net": false
+  },
+  {
+   "what": "bonds and US shares, book after costs",
+   "sr": -0.41937,
+   "se": 0.3036,
+   "p": 0.91641,
+   "n": 35,
+   "new": true,
+   "net": true,
+   "average_one_market": {
+    "sr": -0.15655,
+    "se": 0.11449
+   },
+   "doubled_cost": -0.54442,
+   "halves": [
+    -0.10473,
+    -0.20836
+   ]
+  },
+  {
+   "what": "bonds and US shares, rank link",
+   "link": -0.03584,
+   "se": 0.02498,
+   "p": 0.92433,
+   "n": 180549,
+   "new": true,
+   "net": false
+  },
+  {
+   "what": "country shares, book after costs",
+   "sr": -0.23765,
+   "se": 0.24146,
+   "p": 0.8375,
+   "n": 7,
+   "new": true,
+   "net": true,
+   "average_one_market": {
+    "sr": -0.12392,
+    "se": 0.12344
+   },
+   "doubled_cost": -0.2986,
+   "halves": [
+    -0.06107,
+    -0.18675
+   ]
+  },
+  {
+   "what": "country shares, rank link",
+   "link": -0.02711,
+   "se": 0.03033,
+   "p": 0.81424,
+   "n": 37803,
+   "new": true,
+   "net": false
+  },
+  {
+   "what": "metal trusts, book after costs",
+   "sr": -0.24013,
+   "se": 0.17783,
+   "p": 0.91154,
+   "n": 6,
+   "new": true,
+   "net": true,
+   "average_one_market": {
+    "sr": -0.18367,
+    "se": 0.14026
+   },
+   "doubled_cost": -0.2818,
+   "halves": [
+    -0.11753,
+    -0.24978
+   ]
+  },
+  {
+   "what": "metal trusts, rank link",
+   "link": -0.06117,
+   "se": 0.02967,
+   "p": 0.98039,
+   "n": 23373,
+   "new": true,
+   "net": false
+  }
+ ],
+ "pooled": {
+  "sr": -0.14488,
+  "se": 0.15878,
+  "p": 0.81924,
+  "lo": -0.40607,
+  "hi": 0.11631,
+  "disagree_p": 0.71228,
+  "parts": [
+   {
+    "sr": 0.01225,
+    "se": 0.45468,
+    "own": true
+   },
+   {
+    "sr": -0.1667,
+    "se": 0.07881,
+    "own": false
+   }
+  ]
+ },
+ "pooled_before_costs": {
+  "sr": -0.1099,
+  "se": 0.1588,
+  "p": 0.75554,
+  "lo": -0.37113,
+  "hi": 0.15133,
+  "disagree_p": 0.74185,
+  "parts": [
+   {
+    "sr": 0.03072,
+    "se": 0.45545,
+    "own": true
+   },
+   {
+    "sr": -0.12936,
+    "se": 0.07879,
+    "own": false
+   }
+  ]
+ },
+ "equivalence": {
+  "edge": -0.1099,
+  "se": 0.1588,
+  "hi": 0.15133,
+  "needed": 0.01847,
+  "below": false,
+  "p_below": 0.20945,
+  "power": 0.06319
+ },
+ "stand_in": null,
+ "secondary": [
+  {
+   "use": "T2, acts only on proof",
+   "gain": 0.0,
+   "se": 0.0,
+   "active_share": 0.0,
+   "note": "the clue never proved itself, so MINT stays unchanged"
+  },
+  {
+   "use": "T3, only the outer tenths",
+   "gain": -1.6435,
+   "se": 0.92239,
+   "doubled_cost": -1.77097,
+   "over_twin": -1.64251,
+   "over_twin_se": 0.91876
+  }
+ ],
+ "after_looking": [],
+ "confirm": {
+  "frozen_rule": "Separate long and short book sized by the clue, 21 days, against a high premium; three groups of funds, equal weight.",
+  "data": "closed-end funds, 3 groups",
+  "net": -0.46491,
+  "se": 0.2209,
+  "p": 0.98234
+ },
+ "smallest_gain_seen": 2.24991,
+ "years_needed_for_1_point": 42.1472
+}

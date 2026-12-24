@@ -36,3 +36,11 @@ Class rules considered: 1 or 2 from the pooled sign and own gain; 3 only for the
 **Methods.** Byakugan: forced trend trades, fund premiums, positions. Observation Haki: ANT-WIDTH, WARNING-GOLD (does the added information improve the forecast?). First principles: horizon fits the clue; who pays. Pokemon: COMPANY and REV2 only while rising. Shikamaru: T1, T2, T3 side by side. Return by Death and Shadow Clones are not used unless a book needs them.
 **Shared panels.** GOLD-MACRO, TM-GOLDFAC and GOLD-G7 share metals; HASH and ADDRESSES share coins. Each keeps its own clue and reading.
 ## Amendments
+Made after the plan was committed. None changes the sign or the setting of a clue.
+1. **Countries**: the downloaded shares come from eight countries (172 shares), not nine (200). The plan's count was wrong.
+2. **Before any outcome of the idea**: pooled estimates use all other markets (new and used before). Confirmatory tests use only new ones. Prices of the closed-end funds whose value we had were added. `TRENDFUND-GOLD` also reports its 12 largest markets; that list stood in the code before the first run, not in this plan.
+3. **HASH**: only three unused coins have free mining data. **VIEWS-BTC**: the page-view service limited requests; about half of the 63 companies were loaded. **FG-GOLDPREM**: India's record starts in January 2012. **WARNING-GOLD**: 11 clues, those that exist for every future.
+4. **ANT-WIDTH, added**: the odds' own spread on 59 release days, because the option price is only a stand-in for it. After looking: the test without five single shares. It removes the registered success, so we do not claim class 3.
+5. **WARNING-GOLD, added**: the ten days after alarms on 22 futures against what halving gold needs. It gives rule (b) a natural unit.
+6. **After looking, all ideas with short horizons**: `res.book(hold=5)` resets the position every day, so a 5-day clue pays for daily trading. We also ran the same clues truly held (`e_hold.py`), and the fast ones traded less often (`c_event.py slow`). This turned two proposed class 4 verdicts (TRENDFUND-GOLD, SHARES-BTC) into class 5. It produced no class 1 or 2.
+7. Neighbours and shifted clues for LIQUIDITY-BTC and India's premium are after looking (`d_check.py`).
