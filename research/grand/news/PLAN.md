@@ -28,3 +28,6 @@ N2: discovery half; 72 h; moves of 2 and 2.5; real news only and price talk only
 - Perfect reader: average size of the next move from 0, 1, 5, 10, 30, 60 min (hold 1, 4, 24 h), after 0.2% round trip, accuracy to break even = 0.5 + 0.1%/average size. Shown for news and for random times, because knowing the next move is worth the same without any news. The part news can claim is the extra movement left after the entry; the same sums are given for it.
 - Risk: next-day realised variance, log model on past day/week/month variance and today's jump, with and without a count of big-story hours around the jump; fitted on past only, scored out of sample.
 Methods are first run on made-up prices with and without a planted effect.
+
+## Amendments
+1. (after the first N2 run) That run showed coins rising about 1% a day "against the market" after moves in both directions, which is impossible as a trade. Cause: my market was the sum of hourly medians, and coin returns are skewed, so that sum loses 1% a day on its own. The events stay exactly as they were. The return after entry is now the coin's simple return less beta times the simple return of an equal-money basket of all listed coins bought at the same hour. The news-minus-no-news difference barely depends on this because both groups carry the same fault; the money check did. Both versions are reported.

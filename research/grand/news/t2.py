@@ -1,10 +1,12 @@
 import sys,json;sys.path.insert(0,'/home/user/w/r/research/grand/news');from lib import *;import coins as C
 def fwd(P,ev,MKT,H,late=0):
-    R=np.log(P).diff();c={s:i for i,s in enumerate(P.columns)};X=R.values;m=np.nan_to_num(MKT.values);cm=np.r_[0,np.cumsum(m)]
-    cx=np.vstack([np.zeros(X.shape[1]),np.nancumsum(X,axis=0)]);k=ev.h.values-int(P.index[0])+1+late;e=np.minimum(k+H,len(X))
-    j=ev.s.map(c).values;f=(cx[e,j]-cx[k,j])-ev.b.values*(cm[e]-cm[k])
-    # a delisted coin keeps its last price; clipped as planned
-    return np.sign(ev.z.values)*np.clip(np.expm1(f),-.5,.5)
+    """Amendment 1: coin return less beta x equal-money basket of all coins listed at entry (last price kept after a delisting)"""
+    a=P.drop(columns='BTC',errors='ignore');A=a.ffill(limit=H).values;c={s:i for i,s in enumerate(a.columns)}
+    k=ev.h.values-int(P.index[0])+late;e=np.minimum(k+H,len(A)-1);live=a.values
+    u,iv=np.unique(k,return_inverse=True);eu=np.minimum(u+H,len(A)-1)
+    G=np.where(np.isnan(live[u]),np.nan,np.clip(A[eu]/live[u]-1,-.95,3));mk=np.nanmean(G,axis=1)[iv]
+    f=G[iv,ev.s.map(c).values]-ev.b.values*mk
+    return np.sign(ev.z.values)*np.clip(np.nan_to_num(f),-.5,.5)
 def prep(ev,P,MKT):
     ev=ev.sort_values('h').reset_index(drop=True);ev['t']=ev.h;ev['lz']=np.log(ev.z.abs());ev['ls']=np.log(ev.sd);ev['sg']=np.sign(ev.z)
     for H in(24,72):ev[f'f{H}']=fwd(P,ev,MKT,H)
@@ -35,7 +37,7 @@ if __name__=='__main__':
                 if pl: ev['f24']+=.012*(ev.nany>0)
                 t=test(ev,'untouched');out[pl].append((t['est'],t['se'],t['p']))
         for pl in out:a=np.array(out[pl]);print('planted 1.2%' if pl else 'none',a.mean(0).round(3),'sd of est',a[:,0].std().round(3),'pass',(a[:,2]<.05).mean())
-        json.dump({str(k):v for k,v in out.items()},open('sim_t2.json','w'))
+        json.dump({str(k):v for k,v in out.items()},open('sim_t2.json','w'),default=float)
     else:
         res={}
         for z in(30,25,20):
@@ -48,5 +50,5 @@ if __name__=='__main__':
                     res[f'{h}_late1h']=test(ev,h,'f24l');res[f'{h}_samecoin']=test(ev,h,same=('sg','s'));res[f'{h}_reg']=reg(ev,h);res[f'{h}_reg72']=reg(ev,h,'f72')
                     e=ev[ev.half==h]
                     for d,nm in((1,'up'),(-1,'down')):res[f'{h}_{nm}']=test(ev[ev.sg==d],h)
-        for k,v in res.items():print(k,v)
-        json.dump(res,open('t2.json','w'))
+        for k,v in res.items():print(k,{a:float(b) for a,b in v.items()})
+        json.dump(res,open('t2.json','w'),default=float)
