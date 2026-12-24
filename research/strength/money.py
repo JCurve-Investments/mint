@@ -27,7 +27,7 @@ report("November 2020 left out (hindsight, diagnosis only)", no_nov)
 E = "/home/user/raw/etf"
 def px(m): j = json.load(open(f"{E}/{m}.json"))["chart"]["result"][0]; t = pd.to_datetime(j["timestamp"], unit="s").normalize(); s = pd.Series(np.array(j["indicators"]["adjclose"][0]["adjclose"], float), t).dropna(); return s[(s > 0) & (s.index < END)].loc[lambda z: ~z.index.duplicated()]
 Q = {}
-for x, y in (("MTUM", "SPY"), ("IMTM", "EFA"), ("EEMO", "EEM"), ("XMMO", "MDY"), ("IEFM.L", "IMEU.L")): p = pd.concat([px(x), px(y)], axis=1).dropna(); r = p.pct_change(); r = r.where(r.abs() < .2); Q[x] = r.iloc[:, 0] - r.iloc[:, 1]
+for x, y in (("MTUM", "SPY"), ("IMTM", "EFA"), ("EEMO", "EEM"), ("XMMO", "MDY"), ("IEFM.L", "IMEU.L")): p = pd.concat([px(x), px(y)], axis=1).dropna(); med = p.rolling(5, center=True, min_periods=3).median(); p = p.where((p / med - 1).abs() < .12).ffill(); r = p.pct_change(); Q[x] = r.iloc[:, 0] - r.iloc[:, 1]
 Q = pd.DataFrame(Q)["2013-05":]
 for nm, S in (("five real fund pairs", list(Q)), ("two world funds only: MTUM-SPY and IMTM-EFA", ["MTUM", "IMTM"])): report(nm, lambda l, S=S: cal(comb(Q[S] - {"none": 0, "light": .005, "base": .008, "heavy": .016}[l] / 252)[0]))
 # trading caused by changing country sizes
