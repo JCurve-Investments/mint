@@ -41,3 +41,10 @@ A1 and A2 keep their registered definitions (two sides).
 - D1: Yahoo has both price and asset value for 18 of the 25 funds (missing MYD MUI MVF PMF BLE BFK KTF); the 18 are used. All still trade today, so failed or merged funds are absent.
 - C: EGRIX is a global macro fund (Eaton Vance), not a catastrophe fund; it is dropped. Pioneer's interval fund XILSX takes its place. SHRIX with repaired payouts comes from track 3 (already above T-bills); I checked its years against published totals.
 - B, added after its first run: the same rules at every hour from 10:00 to 16:00, to see how much is luck of the clock.
+
+## Amendment 3 (24 Dec, after parts A to E; no price of the funds below had been read)
+Seen: small accounts fail on contract size and on fixed dollar costs. **Remedy g, no contracts at all:** hold the spot fund and, beside it, a fund that is itself short CME Bitcoin futures (ProShares BITI, minus one times the day, since 21 June 2022; its fee, its rolls, its margin and the interest on its cash are inside its price). Any amount can be bought, no margin call can come.
+- **A3 (registered, 9th test):** half coin (own custody to 10 Jan 2024, IBIT after), half BITI, Round I's signal, one session later, reset when the two differ by more than 5% of the sleeve or at a new year; .05% a side on each fund, $1 minimum; own custody .12%. $10,000 account ($4,000 sleeve), June 2022 to June 2025, extra above 0, p < .05. Payouts included and checked. Double cost and $50,000 beside it.
+- Model of the fund (minus the futures' day + interest on its cash - .95% a year) laid over Dec 2017 to June 2025 only if it follows the real fund within .5 points a year.
+- Same idea twice as strong (SBIT, minus two times, since April 2024) and for ether (SETH, minus one, since Nov 2023): shown, not registered.
+Skill-free copies: the rule's own on/off pattern moved to random dates, 200 times, for A ($250,000 and $50,000) and A3.
