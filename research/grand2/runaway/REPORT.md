@@ -3,9 +3,9 @@
 
 **Rule N (FROZEN.md).** Contracts with a day in their name, outside Financials and coins. The bid stands for an hour, the last until 18:00 UTC on that day. Filled only if someone buys YES through our price; we get half of what trades beyond us, at most 100 contracts; held to settlement.
 
-| Fills / events | By count (error) | By size | By size, 1 cent worse and full fee |
+| Fills / events (seen rows include 22 coin fills) | By count (error) | By size | By size, 1 cent worse and full fee |
 |---|---|---|---|
-| Seen, to June 2024: 1,163 / 916 | +17.3 (1.5) | +8.5 (2.4) | +7.2 |
+| Seen, to June 2024: 1,163 / 916 | +17.3 (1.5) | +8.5 (2.4) | +7.1 |
 | Seen, July to Dec 2024: 713 / 461 | +30.5 (1.9) | +27.9 (2.8) | +26.5 |
 | Seen, Jan to June 2025: 655 / 430 | +22.9 (1.9) | +14.3 (2.6) | +13.1 |
 | **Single look, 12 weeks: 608 / 379** | **+16.3 (2.4), p < .0001** | **+7.8 (3.1)** | **+6.6 (3.1): pass** |
@@ -18,7 +18,7 @@ The look made $2,102, or $860 without its best five days. Prints over 50 cents f
 - **What tells them apart:** sibling contracts of the event standing still before the fill (seen: +24, +36, +32 cents; if one had moved 10 cents: +7, +24, +15; in the look +25.7 against +8.9); a fresh jump rather than a slow approach; YES buying; small size. Orders just before the 12:30 UTC releases are weakest.
 
 ## Why nothing closer works
-Bids 1 to 6 cents from the price lose 2 to 6 cents in all three periods, with updates each minute or ten, and even if we were first in the queue: whoever trades through a nearby bid knows more. Fills pay only from about 30 cents away. The lead "takers lose 4 cents" is real, but a third of that gain comes from trades 10 cents or more off the price; the rest goes to those first at the best price, which this record cannot show. I tried no fair price built from siblings, only their movement.
+Bids on both sides 1 to 6 cents from the price lose 1.3 to 5.9 cents in all three periods, with updates each minute or ten, and still .3 to 4.9 if we were first in the queue: whoever trades through a nearby bid knows more. Fills pay only from about 30 cents away. The lead "takers lose 4 cents" is real, but a third of that gain comes from trades 10 cents or more off the price; the rest goes to those first at the best price, which this record cannot show. I tried no fair price built from siblings, only their movement.
 
 ## Money (rule N; 12 new weeks as a yearly rate / all of July 2024 to June 2025, mostly seen)
 | Account (cap a fill) | $ a year | Worst fall | Half edge, new weeks | Prints over 50 void, new weeks | Cash waiting, mean / most |
