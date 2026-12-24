@@ -1,4 +1,4 @@
-# Team A, releases: plan (24 Dec 2026, about 15:40 UTC, committed before any price was compared with any release)
+# Team A, releases: plan (24 Dec 2026, commit 15:36 UTC, committed before any price was compared with any release)
 **Seen so far:** only event tables and source quality, no price outcome. Prices are downloaded but not opened.
 
 ## Data
@@ -34,13 +34,23 @@ Cost is about 13bp a round trip, so only a gross edge above about 30bp (30 min) 
 ## Value for MINT
 Points a year = net basis points x trades a year / 100, at a position equal to all of the account during the trade (the book is otherwise not changed). Pass mark: Holm p < .05, positive at double cost.
 
-## Amendment 1 (24 Dec 2026, about 15:45 UTC; design period to 2022 seen, 2023 on not opened)
+## Amendment 1 (24 Dec 2026, about 15:38 UTC; design period to 2022 seen, 2023 on not opened)
 - **Seen:** first design run. CPI: Bitcoin -29bp per unit in the first minute, -63 after an hour. Gold-token net results all negative.
 - **Cause found:** the April to June 2020 payroll and claims misses blew up the past-only scale, so payroll surprises of 2020 to 2022 looked near zero. Remedy: each absolute surprise in the scale window is capped at 4 times the window's median (if that isn't zero).
 - Maximum-of-grid p uses 500 shuffles of surprises inside each family.
 - Rules for H5 to H7 chosen on design with the grids in `design2.py`; everything frozen in `out/frozen.json` before 2023 is opened.
 
-## Amendment 2 (24 Dec 2026, about 16:00 UTC; design to 2022 seen in full, 2023 on not opened)
+## Amendment 2 (24 Dec 2026, commit 15:41 UTC; design to 2022 seen in full, 2023 on not opened)
 - Two tests added, both from design: **H1b** (CPI, 30 minutes, rule A: shorter hold, much better power than the 24 h winner) and **H8** (the sign of Bitcoin's link with inflation changes with the regime; the first minute shows today's sign, so trade only when it agrees with the surprise). Nine tests, Holm over nine. H1 stays the main test.
 - 120 shuffles were run instead of 500 (time). p for the best of 150 Bitcoin rules: .03 net, .20 gross; for the best of 108 gold-token rules .77 net.
 - Everything frozen in `out/frozen.json`. The Cleveland nowcast gap didn't predict the surprise on design; H5 is run once anyway to close the question.
+
+## Amendment 3 (24 Dec 2026, about 15:42 UTC; both periods seen)
+- **Seen:** no rule passes on 2023 to June 2025. In that period the whole reaction to CPI is inside the first minute (-81bp per unit, 14), then nothing.
+- **Cause to attack:** one minute is too slow. Aimed remedy: one-second bars of Bitcoin and the gold token on CPI and payroll days. Measure the share of the 60-second and 5-minute move done after 1, 2, 3, 5, 10, 20, 30 seconds; trade at 1, 2, 5, 10, 20, 30 seconds after release (rule A, |s|>0, out after 5 minutes) with costs as before plus the real quote spread (bookTicker 2023-24) if measurable. Because the later period is already open, the result is a lead at most.
+- Also: Kalshi against the survey as forecast of the surprise; oracle ceilings.
+(Clock times in this file were first guessed and later corrected from the commit log.)
+
+## Amendment 4 (24 Dec 2026, about 16:02 UTC; written before the data below was fetched)
+- **Seen:** a line that was only descriptive has the same sign in both periods: on Fed decision days, go with Bitcoin's first minute after 14:00 and hold 24 hours: +130bp gross (51) on 69 days, 2017 to June 2025. It was picked from about 40 descriptive lines, so its own p (.007) counts for little.
+- **H10, one test on untouched data:** Bitstamp 1-minute Bitcoin prices (public GitHub archive), Fed announcements January 2013 to 16 August 2017 in the Jarocinski-Karadi list. Rule: sign of the open-to-open move from the announcement minute to the next minute (days with no trade or no move in that minute are skipped), enter at the next minute's open, out after 1440 minutes, cost 11bp and also 60bp (old fees). One-sided. Expected power is low (about 37 days with a spread near 400bp: error about 65bp).

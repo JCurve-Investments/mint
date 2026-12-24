@@ -28,7 +28,7 @@ def kal(series,step,lag_h=(0,24,120)):
     m=json.load(open(P+f'kal/{series}.json')); c=json.load(open(P+f'kal/{series}_c.json')); ev=collections.defaultdict(list)
     for x in m:
         t=x['ticker']
-        if '-T' in t and t in c and c[t]: ev[x['event_ticker']].append((float(t.rsplit('-T',1)[1]),x['close_time'],c[t]))
+        if '-T' in t and t in c and c[t]: ev[x['event_ticker']].append((float(t.rsplit('-T',1)[1].replace('N','-')),x['close_time'],c[t]))
     out=[]
     for e,L in ev.items():
         ct=max(z[1] for z in L); T=calendar.timegm(time.strptime(ct[:19],'%Y-%m-%dT%H:%M:%S')); row={'ev':e,'close':ct}
@@ -42,7 +42,7 @@ def kal(series,step,lag_h=(0,24,120)):
                 q.append((K,(a+b)/2))
             if len(q)<3: continue
             K=np.array([z[0] for z in q]); p=np.minimum.accumulate(np.clip([z[1] for z in q],0,1)); 
-            if p[0]<.6 or p[-1]>.4: continue
-            row[f'k{h}']=K[0]+step/2*1-(1-p[0])*step+np.sum(p[1:]*np.diff(K))+p[-1]*step if False else float(K[0]*1+step*p[0]+np.sum(p[1:]*np.diff(K)) )   # published values sit on a step grid: P(X>K)
+            if p[0]<.8 or p[-1]>.3: continue            # both tails must be quoted
+            row[f'k{h}']=float(K[0]+np.sum(p[:-1]*np.diff(K))+p[-1]*step)   # value sits on a step grid; above the last strike = one step more
         out.append(row)
     return pd.DataFrame(out)
