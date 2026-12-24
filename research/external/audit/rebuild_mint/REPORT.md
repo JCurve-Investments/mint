@@ -1,4 +1,25 @@
 # Independent rebuild of Best MINT from the written rules (24 December 2026)
+**Update, 18:45 UTC: REPRODUCED.** Yahoo answered one request at 18:41 UTC. `engine.py`, committed at 17:06 and unchanged since, was then run on the real gold future. This second step was run by the coordinating session, which knew the published figures; the program itself was written without them. The file matches the project's own gold prices exactly on 3,894 days, so the source is the same one, not a second opinion on the prices.
+
+| Growth / worst fall | Rebuilt | Published | Within the limits set beforehand (1.0 / 1.5) |
+|---|---|---|---|
+| Best MINT, 2020 to 26 June 2025, 3% funding | 25.8 / 11.1 | 25.7 / 10.6 (11.0 with gold on the right day) | yes |
+| same, left-out costs added | 25.3 / 11.2 | 25.1 / 11.1 | yes |
+| Best MINT, October 2015 to June 2025, all costs | 28.5 / 17.0 | 29.1 / 16.3 | yes |
+| 200-day rule, October 2015 to June 2025, all costs | 29.7 / 11.1 | 29.6 / 11.1 | yes |
+| 200-day rule, 2020 to 26 June 2025, all costs | 24.7 / 8.9 | no separate figure compared | |
+
+**What the same program says against MINT** (all costs, `attack_gcf.json`):
+- Without its best 5 of 56 holding periods, growth in 2020 to 2025 is 1.5% a year.
+- Holding the same average sizes all the time earned 16.9% with a 20.8% fall. MINT's extra 8.4 points has an error of 6.1 (chance of no gain 6.5%). Over ten years it is 10.1 with an error of 4.5 (0.8%).
+- The gold signal adds nothing that can be seen: 11.0% against 10.2% for always holding (error 2.2), and 6.7% against 6.9% over ten years.
+- The 200-day rule earned less than MINT in 2020 to 2025 (24.7% against 25.3%), with a smaller fall. Its ten-year fall is 14.3% on hourly lows.
+- Doubled costs take off 2.2 points. Six hours of delay cost nothing.
+
+The original report, written before gold was available, follows unchanged.
+
+---
+# Independent rebuild of Best MINT from the written rules (24 December 2026)
 **Verdict: not yet reproduced and not refuted. The full test could not be run.** The written rule needs the gold future GC=F from Yahoo. Yahoo answered "429 Too Many Requests" to every request we made between 16:37 and 18:40 UTC. The brief forbids working around a refusal, so we did not. There is therefore no rebuilt figure for Best MINT or the 200-day rule to hold against the PREREG tolerance (1.0 point of growth, 1.5 points of fall).
 
 Two partial rebuilds were made and committed before any published figure was opened. They are not substitutes for the headline.
