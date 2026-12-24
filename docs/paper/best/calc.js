@@ -4,6 +4,8 @@
 "use strict";
 const START = 10000, NEW = "version 1", OLD = "today's rules", CARRY = .75, UPKEEP = .01, H6 = 216e5, DAY = 864e5;
 const COST = {btc: .0005 + .0003, gold: .0025 + .0007};       // buy-and-hold pays the same fee and slippage once
+// Costs the test's own record leaves out (research/profit_audit, 24 Dec 2026). They feed the separate estimate only and never the recorded result.
+const LEFT_OUT = {goldFee: .004, hedge: .0027, slip: .02};    // gold fund fee a year; opening and closing the hedged holding, share of the Bitcoin half; extra slippage per unit of daily volatility
 const iso = t => new Date(t).toISOString().replace(".000Z", "Z");
 
 function csv(text) {
@@ -34,7 +36,7 @@ function newest(D, model, book, before) {                      // newest decisio
 }
 
 function build(decisions, daily, config, btc, gold) {
-  const first = Date.parse(config.first_slot), days = [], S = {best: START, old: START, bills: START}, series = [];
+  const first = Date.parse(config.first_slot), days = [], S = {best: START, est: START, old: START, bills: START}, missing = {fee: 0, resets: 0, hedge: 0}, series = [];
   const parts = {price: 0, costs: 0, funding: 0, upkeep: 0, interest: 0}, valueBefore = {};
   const b0 = btc[iso(first)], goldDays = Object.keys(gold).sort(), g0day = goldDays.find(d => d >= config.start);
   const N = decisions.filter(r => r.model === NEW);
@@ -49,10 +51,21 @@ function build(decisions, daily, config, btc, gold) {
     const g = newest(N, NEW, "gold", t0 + DAY), interest = .5 * (1 - (g ? +g.held_weight : 0)) * cash, costs = +d.cost_actual, all = +d.candidate;
     const add = {funding: .5 * funding, upkeep: -.5 * upkeep, interest, costs: -costs}; add.price = all - add.funding - add.upkeep - add.interest - add.costs;
     for (const k in add) parts[k] += v * add[k];
+    // the record resets every position to its target share each day for free; here each reset pays the usual fee and slippage
+    let resets = 0;
+    for (const r of N) {
+      const t = Date.parse(r.decision_utc); if (t < t0 || t >= t0 + DAY || r.reason === "no new session") continue;
+      const o = newest(N, NEW, r.book, t); if (!o || !+o.held_weight) continue;
+      const k = r.book === "gold" ? "gold" : "btc", move = +r.price / +o.price - 1;
+      resets += share(r.book) * +o.held_weight * Math.abs(move - all) * (COST[k] + LEFT_OUT.slip * +r.volatility);
+    }
+    const lost = {fee: .5 * (g ? +g.held_weight : 0) * LEFT_OUT.goldFee / 365, resets, hedge: series.length ? 0 : .5 * LEFT_OUT.hedge};
+    for (const k in lost) missing[k] -= S.est * lost[k];
+    S.est *= 1 + all - lost.fee - lost.resets - lost.hedge;
     S.best *= 1 + all; S.old *= 1 + +d.champion; S.bills *= 1 + cash;
     const bEnd = btc[iso(t0 + DAY)], gd = goldDays.filter(x => x <= d.day).pop();
     const hb = b0 && bEnd ? (1 - COST.btc) * bEnd / b0 : null, hg = g0day && gd >= g0day ? (1 - COST.gold) * gold[gd] / gold[g0day] : 1;
-    series.push({day: d.day, t: t0 + DAY, best: S.best, old: S.old, bills: S.bills, half: hb == null ? null : START * (.5 * hb + .5 * hg), btc: hb == null ? null : START * hb});
+    series.push({day: d.day, t: t0 + DAY, best: S.best, est: S.est, old: S.old, bills: S.bills, half: hb == null ? null : START * (.5 * hb + .5 * hg), btc: hb == null ? null : START * hb});
   }
   const col = k => stats(series.map(p => p[k]).filter(v => v != null));
   const last = Object.fromEntries(["btc 00", "btc 06", "btc 12", "btc 18", "gold"].map(b => [b, newest(N, NEW, b, Infinity)]));
@@ -64,7 +77,7 @@ function build(decisions, daily, config, btc, gold) {
   });
   const bad = decisions.filter(r => r.rules_hash !== config.rules_hash).length;
   const newestT = decisions.length ? Date.parse(decisions[decisions.length - 1].decision_utc) : null;
-  return {series, parts, log, hold, last, bad, newest: newestT, results: {best: col("best"), old: col("old"), bills: col("bills"), half: col("half"), btc: col("btc")}};
+  return {series, parts, missing, log, hold, last, bad, newest: newestT, results: {best: col("best"), est: col("est"), old: col("old"), bills: col("bills"), half: col("half"), btc: col("btc")}};
 }
 
 function addOther(M, config, points, ids) {   // the site's other forward tests, rebased to $10,000 at this test's start
