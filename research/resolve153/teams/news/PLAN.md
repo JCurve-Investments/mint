@@ -48,3 +48,7 @@ Needed link = res.needed_link with Bitcoin's cost and spread, for a daily book (
 
 Money on MINT's days: res.judge or the original trade account, with the AI's side where the idea uses it, else Project 226's saved account (said in the entry). T2 and T3 of the daily AI clue are secondary. **Reserve:** the share set's "test" pages are not fetched unless a frozen rule passes; then opened once.
 **Class rules in play:** 4(b) and 4(c) for ideas that fail, 3 for MAG-NEWS, 5 where the range still reaches the need.
+
+## Amendments
+1. (before scoring) After 1,070 shuffled cards I read only the 971 alerts still unread, so all 1,665 alerts and about 376 random other events are covered (2,041 in all) instead of 2,665. Reason: length. Tests on "every call" weight the random other events up to their true share.
+2. (before scoring) The share headlines come through the public viewer page by page, because the bulk file sits on a host this session may not reach. The first pages in order are used (the set is shuffled), so the sample is random.
