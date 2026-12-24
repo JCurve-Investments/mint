@@ -59,6 +59,7 @@ def load(m,plant=None,rng=None):
     S.tot=S.r-S.fund                       # what a long earns, funding included
     S.cr=np.cumsum(S.res,0);S.cq=np.cumsum(S.q,0);S.cs=np.cumsum(S.q*(2*S.tb-1),0);S.cb=np.cumsum(S.btc)
     S.ok=S.live&S.enough
+    S.PX=np.cumprod(1+S.r,0);S.cf=np.cumsum(S.fund,0)   # price path; buy-and-hold returns come from ratios, never from sums of 5m returns
     return S
 def lag(c,L):
     x=np.full_like(c,np.nan);x[L:]=c[L:]-c[:-L];return x

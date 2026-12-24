@@ -8,8 +8,9 @@ def run(m,plant=None,shuffle=False,tag='',only=None):
     rng=np.random.default_rng(int(m.replace('-','')));S=load(m,plant,rng);sg=signals(S)
     if only: sg={k:v for k,v in sg.items() if only(k)}
     t=np.arange(S.Tc,S.Tc+S.T-103,ST);day=(t-S.Tc)//288;nd=day.max()+1
-    CT=np.cumsum(S.tot,0);CR=np.cumsum(S.res-S.fund,0)
-    fw={(d,H):(CT[t+d+H]-CT[t+d]) for d in Ds for H in Hs};fr={H:(CR[t+1+H]-CR[t+1]) for H in Hs}
+    PX,cf=S.PX,S.cf
+    hold=lambda s,e:PX[e]/PX[s]-1-(cf[e]-cf[s])
+    fw={(d,H):hold(t+d,t+d+H) for d in Ds for H in Hs};fr={H:fw[1,H]-fw[1,H].mean(1,keepdims=True)*S.beta for H in Hs}
     # no entry when the entry bar has no trade
     names=list(sg);E=np.full((len(names),2,4,7,nd),np.nan,'f4');G=np.full((len(names),7,4,nd),np.nan,'f4');TO=np.zeros((len(names),2))
     gi=[(S.rank<=10),(S.rank>10)&(S.rank<=30),(S.rank>30)&(S.rank<=60),S.rank>60];cnt=np.bincount(day,minlength=nd)

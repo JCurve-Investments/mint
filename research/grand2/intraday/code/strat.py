@@ -33,7 +33,7 @@ def run(ms,target,band=0.,fee=.0005,spread=1.,every=1,kappa=1.,suf='',keep=False
         if every>1:
             W=W.copy();h=((d['ts']//300+1)//12+phase)%every!=0;W[h]=np.nan
         b=np.full(N,band/N)
-        g,cc,to,H,wl=sim(W,b,np.nan_to_num(d['ret']).astype(float),c,d['can'],w0,kappa)
+        g,cc,to,H,wl=sim(W,b,np.nan_to_num(d['ret']).astype(float),np.nan_to_num(d['retp']).astype(float),c,d['can'],w0,kappa)
         gp=(H*np.nan_to_num(d['retp'])).sum(1);g[0]+=g0;gp[0]+=g0;cc[0]+=c0;to[0]+=cl
         out.append(pd.DataFrame(dict(ts=pd.to_datetime(d['ts']+300,unit='s'),g=g,c=cc,to=to,gp=gp,gross=np.abs(H).sum(1),btc=d['btc'])));prev=dict(zip(sy,wl))
         if keep: Ws.append((m,H))
@@ -45,3 +45,9 @@ def stat(o,col='n'):
 def line(name,o):
     n=stat(o);g=stat(o,'g');y=[stat(q) for _,q in o.groupby(o.index.year)]
     return f"{name:34s} gross {g['ann']:6.1f}% Sh {g['sh']:5.2f} | price {o.gp.mean()*8760*100:6.1f} | turn/d {o.to.mean()*24:5.2f} | net {n['ann']:7.1f}% Sh {n['sh']:6.2f} dd {n['dd']:6.1f} t {n['t']:5.1f} | yrs "+' '.join(f"{a['ann']:.0f}({a['sh']:.1f})" for a in y)
+
+def fwd(d,h,k,price=False):
+    """buy-and-hold return from step k to k+h, funding included unless price"""
+    p=np.vstack([np.ones(d['ret'].shape[1]),np.cumprod(1+np.nan_to_num(d['retp']).astype(float),0)]);y=p[k+h]/p[k]-1
+    if price: return y
+    f=np.vstack([np.zeros(d['ret'].shape[1]),np.cumsum(np.nan_to_num(d['retp']-d['ret']).astype(float),0)]);return y-(f[k+h]-f[k])

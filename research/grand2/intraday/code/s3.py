@@ -9,7 +9,7 @@ for m in months('2020-03',sys.argv[1]):
     for h in(8,24,72):
         k=np.arange(0,K-h,4)
         for nm,q in(('tot',r),('price',rp)):
-            c=np.vstack([np.zeros(N),np.cumsum(q,0)]);y=(c[k+h]-c[k]);y=np.where(ok[k],y,np.nan);y=y-np.nanmean(y,1,keepdims=True)*d['beta'];b=np.digitize(p[k],B)-1;b=np.where(np.isfinite(p[k]),b,-1)
+            y=fwd(d,h,k,nm=='price');y=np.where(ok[k],y,np.nan);y=y-np.nanmean(y,1,keepdims=True)*d['beta'];b=np.digitize(p[k],B)-1;b=np.where(np.isfinite(p[k]),b,-1)
             for g in range(11):
                 x=y[b==g]
                 if len(x): rows.append((m,h,nm,g,x.sum()*1e4,len(x)))

@@ -23,8 +23,7 @@ def feats(m,plant=None,rng=None,step=12,off=0):
     zr=xrank(-f['REV24'],S.ok[t]);zf=xrank(g(S.cs,24)/np.maximum(q[24],1),S.ok[t]);f['AGAINST24']=np.where(np.sign(zr)!=np.sign(zf),f['REV24']/S.sig,0)
     f['VOLR12']=q[12]/12/np.maximum(q[288]/288,1)
     X=np.stack([xrank(f[k],S.ok[t]) for k in FN],-1).astype('f4')
-    CT=np.concatenate([np.cumsum(S.tot,0)]);e=np.minimum(t+1+step,Tc+S.T-1);ret=CT[e]-CT[t+1]
-    CP=np.cumsum(S.r,0);retp=CP[e]-CP[t+1]
+    e=np.minimum(t+1+step,Tc+S.T-1);retp=S.PX[e]/S.PX[t+1]-1;ret=retp-(S.cf[e]-S.cf[t+1])
     can=S.live[t+1]&S.ok[t]
     np.savez(D+f'feat/{m}{"" if step==12 and off==0 else f"_{step}_{off}"}.npz',X=X,ret=ret.astype('f4'),retp=retp.astype('f4'),first=S.tot[Tc:t[0]+2].sum(0).astype('f4') if t[0]+2>Tc else np.zeros(S.n,'f4'),can=can,ok=S.ok[t],beta=S.beta,sig=S.sig,vd=vd.astype('f4'),adv=S.adv/pd.Period(str(pd.Period(m)-1)).days_in_month,rank=S.rank,syms=np.array(S.syms),ts=S.ts[t],btc=(np.cumsum(S.btc)[e]-np.cumsum(S.btc)[t+1]).astype('f4'),raw_prem=np.nan_to_num(-f['PREM96']).astype('f4'))
 def signals_P(S):
