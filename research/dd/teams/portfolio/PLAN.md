@@ -16,3 +16,8 @@ Seen before writing: reports of P226, RESOLVE-153, BREADTH-1 and FINAL-109 (so t
 **Hedge accounting:** cost of protection = yearly return lost at MINT's own size; saved = change of the worst fall and of the five worst falls; price per point = first over second.
 **Co-loss table:** MINT's two halves, the 8 streams, the saved single streams and the real trend funds: result in each of the 19 falls and in MINT's worst tenth of months, monthly links in all months and in those, share lost together, longest stretch with every one of (Bitcoin half, gold half, stream) below its level of 91 days before.
 **Checks:** prices after a mark are changed; nothing before may change.
+## Amendments, 24 Dec 2026, after the first results (settings of the 8 primary tests unchanged)
+- Extra neighbours shown: each market group and each saved stream alone, 1.5% and 6% volatility for the bundle, half-spread of 2 points for the options.
+- Extra look, not planned: what reward for risk an unrelated made-up stream needs to raise rpf.
+- Real trend funds were also scored as an addition to MINT (second evidence of test 1), once at 3% volatility and once only with idle gold money.
+- Doubled cost and delay were also applied inside the streams, because dd.full does not reach them.

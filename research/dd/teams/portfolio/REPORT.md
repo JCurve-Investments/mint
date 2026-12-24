@@ -1,5 +1,5 @@
 # Team 3 (portfolio): other streams, hedges and splits, 24 Dec 2026
-**Result: none of the 8 tests supports a change. One (INCOME-BUNDLE) is positive but unproven; seven do not help.** Paper research, October 2015 to June 2025. The ruler (rpf) is return above T-bills per point of worst fall: MINT has 1.47 in the typical redrawn history. Errors are in brackets. With these errors only gains of about .35 to .55 could have been shown.
+**Result: none of the 8 tests supports a change. One (INCOME-BUNDLE) is positive but unproven; seven do not help.** Paper research, October 2015 to June 2025. The ruler (rpf) is return above T-bills per point of worst fall: MINT has 1.47 in the typical redrawn history. Errors are in brackets. Most tests could only have shown gains of .35 to .58 (funding .05, collar .93).
 
 | Test | rpf gain | p | At doubled cost | Return / worst fall at own size (MINT 29.1 / 16.3) | Worst fall at MINT's return | Second evidence | Class (my reading) |
 |---|---:|---:|---:|---:|---:|---|---|
@@ -23,7 +23,7 @@
 
 ## What was learned
 - **Protection is dear.** Each point of worst fall avoided cost 4.7 points of yearly return with put spreads always on, 13 with puts only on large holdings, 3.8 with the collar. The split, which mainly holds less, cost 1.5. The puts lost 2.9 points a year even before costs, so cheaper trading would not rescue them. On real traded prices only (from April 2019) the result is worse, not better.
-- **Why puts fail here:** MINT's falls are slow drips of many small losses. MINT sells before a monthly put has paid, then buys a new one at a higher price.
+- **Why puts fail here (our reading, not tested):** MINT's falls are slow drips of many small losses. MINT sells before a monthly put has paid, then buys a new one at a higher price.
 - **The collar** kept only 72% of the best months. MINT lives on a few very large rises.
 - **The trend book** earned about zero before costs since 2015 (reward for risk -.02) and -.43 (.31) after. Seven real trend funds, after fees, had .03 (.33). From 2006 to 2015 our book had .19 (.29). This is a poor era, not proof that trend following is dead.
 - **The income bundle** adds return, not shelter: about +2.1 points a year, spread evenly, and nothing in MINT's worst months. Its first half is a shade worse than MINT (1.76 against 1.77). Each stream left out in turn still gives +.08 to +.15.
