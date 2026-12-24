@@ -1,0 +1,128 @@
+{
+ "code": "MI1-D6",
+ "team": "risk",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -0.47247,
+  "raw_se": 0.7941,
+  "eq_pp": -1.03064,
+  "se": 0.79904,
+  "lo": -2.31501,
+  "hi": 0.30898,
+  "p": 0.8975,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -13.71297,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.82452,
+  "by_year": {
+   "2015": -0.66,
+   "2016": -4.76,
+   "2017": -8.24,
+   "2018": 3.39,
+   "2019": 2.74,
+   "2020": 1.33,
+   "2021": 1.63,
+   "2022": 1.25,
+   "2023": -2.39,
+   "2024": -2.34,
+   "2025": -2.03
+  },
+  "without_best_year_pp": -1.47139,
+  "by_market": {
+   "bull": -3.22,
+   "bear": 1.56,
+   "sideways": -0.49,
+   "calm": -0.55,
+   "stormy": -1.51
+  },
+  "kept_best_months": 96.87917,
+  "turnover_per_year": null,
+  "capital_share": 0.41952,
+  "chance_of_seeing": {
+   "+0.1": 0.064,
+   "+0.5": 0.154,
+   "+1": 0.347,
+   "+2": 0.805,
+   "+3": 0.983,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -1.59236,
+  "late_pp": -1.0324,
+  "gross_pp": -0.46951,
+  "own": {
+   "sr": -0.04542,
+   "se": 0.30658,
+   "p": 0.55889,
+   "lo": -0.54974,
+   "hi": 0.45891,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "link_with_mint": 0.02475,
+  "worth_if_perfectly_sized": 0.0
+ },
+ "cause": "trading costs",
+ "fault": "the testing method",
+ "diagnosis": "Two of the three parts do not earn. The old gain came from a gold premium priced from an index without real costs.",
+ "correction": "Gold part replaced by the listed note, Bitcoin part at measured cost, trend on futures.",
+ "methods": [
+  "Pokemon",
+  "First principles"
+ ],
+ "test": "Three parts at equal risk, together up to 20% of MINT's risk.",
+ "new_data": "GLDI for gold; eight listed option-selling funds as a second bundle",
+ "result": "In MINT -1.03 (error 0.80), against +.89 (.91) with the index stand-in. Reward for risk of the parts: trend -.09 (.27), gold -.19 (.15), Bitcoin covered sales +1.07 (.35). The bundle beats trend alone by .41 (.28). Eight listed option-selling funds together: -.59 (.17).",
+ "new_evidence": [
+  {
+   "what": "eight listed option-selling funds, equal risk",
+   "sr": -0.59381,
+   "se": 0.16782,
+   "p": 1.0,
+   "new": true,
+   "net": true
+  }
+ ],
+ "btc": "Bitcoin part alone: reward for risk 1.07 (.35), used history; see MI1-D1.",
+ "gold": "Gold part alone: -.19 (.15).",
+ "comparison": {
+  "gain": 0.41409,
+  "se": 0.28013,
+  "p": 0.06968,
+  "lo": -0.0466,
+  "hi": 0.8746,
+  "unit": "reward for risk, bundle against trend alone"
+ },
+ "tail": {
+  "worst_month_of_the_book_pct": -4.14608,
+  "worst_fall_of_the_book": -26.15985,
+  "march_2020_book": 3.31601
+ },
+ "missing_evidence": "A second premium that survives real costs. Without one there is no bundle, only the Bitcoin part.",
+ "next_step": "Judge the Bitcoin part alone (MI1-D1).",
+ "class_proposed": 5,
+ "class_reason": "With real costs the best estimate is negative, but the range still reaches +.3.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": 0.88509,
+   "se": 0.914,
+   "lo": -0.56341,
+   "hi": 2.43364,
+   "doubled_cost": -2.06452,
+   "by_market": {
+    "bull": -0.75,
+    "bear": 2.88,
+    "sideways": 1.24,
+    "calm": 1.02,
+    "stormy": 0.76
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -14.01327
+  }
+ ]
+}

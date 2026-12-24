@@ -1,0 +1,211 @@
+{
+ "code": "VV-NEWS",
+ "team": "risk",
+ "own": {
+  "eq_pp": 0.0,
+  "se": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "p": 1.0,
+  "note": "The gate never opened, so MINT is unchanged.",
+  "window": [
+   "2019-01-05",
+   "2025-06-15"
+  ],
+  "days": 2354,
+  "share_of_days_acting": 0.0
+ },
+ "cause": "weak but possibly real signal",
+ "fault": "the idea",
+ "diagnosis": "News is counted after prices have moved, so counts repeat what price ranges already show.",
+ "correction": "A much longer news count on many markets.",
+ "methods": [
+  "Observation Haki",
+  "Pokemon"
+ ],
+ "test": "Number of US newspaper articles on policy uncertainty (1, 5, 22 days) added to the forecast, a day late.",
+ "new_data": "daily article count 1985 to 2025 on 218 markets",
+ "result": "It makes forecasts worse: loss +.0039 (error .0004), better in 19 of 218 markets. On the original Bitcoin and gold news the change was -.5% (error .9%).",
+ "new_evidence": [
+  {
+   "what": "policy news count, 218 markets",
+   "sr": null,
+   "measure": "lower forecast loss, new minus old",
+   "link": -0.00389,
+   "se": 0.00043,
+   "p": 1.0,
+   "n": 10015,
+   "markets": 218,
+   "better": 19,
+   "periods": [
+    {
+     "name": "1987-1999",
+     "value": -0.00379,
+     "se": 0.00062
+    },
+    {
+     "name": "2000-2009",
+     "value": -0.00291,
+     "se": 0.00053
+    },
+    {
+     "name": "2010-2019",
+     "value": -0.00515,
+     "se": 0.00119
+    },
+    {
+     "name": "2020-2025",
+     "value": -0.00364,
+     "se": 0.00084
+    }
+   ],
+   "groups": {
+    "funds_and_futures": {
+     "gain": -0.00778,
+     "se": 0.00094,
+     "p": 1.0,
+     "n": 10015,
+     "markets": 152,
+     "better": 9,
+     "periods": [
+      {
+       "name": "1987-1999",
+       "value": -0.01237,
+       "se": 0.00226
+      },
+      {
+       "name": "2000-2009",
+       "value": -0.00444,
+       "se": 0.00064
+      },
+      {
+       "name": "2010-2019",
+       "value": -0.00674,
+       "se": 0.00153
+      },
+      {
+       "name": "2020-2025",
+       "value": -0.00498,
+       "se": 0.00106
+      }
+     ]
+    },
+    "shares": {
+     "gain": -0.00125,
+     "se": 0.00024,
+     "p": 1.0,
+     "n": 9679,
+     "markets": 66,
+     "better": 10,
+     "periods": [
+      {
+       "name": "1987-1999",
+       "value": -0.00234,
+       "se": 0.00043
+      },
+      {
+       "name": "2000-2009",
+       "value": -0.00061,
+       "se": 0.00041
+      },
+      {
+       "name": "2010-2019",
+       "value": -0.00105,
+       "se": 0.00045
+      },
+      {
+       "name": "2020-2025",
+       "value": -0.00016,
+       "se": 0.00054
+      }
+     ]
+    }
+   },
+   "new": true,
+   "net": false
+  }
+ ],
+ "forecast": {
+  "value": -0.00389,
+  "se": 0.00043,
+  "p": 1.0,
+  "periods": [
+   {
+    "name": "1987-1999",
+    "value": -0.00379,
+    "se": 0.00062
+   },
+   {
+    "name": "2000-2009",
+    "value": -0.00291,
+    "se": 0.00053
+   },
+   {
+    "name": "2010-2019",
+    "value": -0.00515,
+    "se": 0.00119
+   },
+   {
+    "name": "2020-2025",
+    "value": -0.00364,
+    "se": 0.00084
+   }
+  ],
+  "markets": 218,
+  "better": 19
+ },
+ "risk": {
+  "worst_fall": -11.39875,
+  "twin_worst_fall": -11.39145,
+  "tail": -2.01826,
+  "twin_tail": -2.01577,
+  "p": 0.81316,
+  "tail_p": 0.81316,
+  "fall_p": 0.57804,
+  "unit": "monthly spreads, average of the new markets, same average holding, sized on the old forecast",
+  "against_constant": {
+   "tail_gain": 0.3588,
+   "tail_p": 0.00063,
+   "fall_gain": 1.19357,
+   "fall_p": 0.08829
+  },
+  "other_markets_agree": 0.45872,
+  "MINT": null
+ },
+ "equivalence": {
+  "edge": -0.00249,
+  "se": 0.00493,
+  "hi": 0.00562,
+  "needed": 0.35951,
+  "below": true,
+  "p_below": 0.0,
+  "power": 1.0,
+  "unit": "points a year from the ORIGINAL news data; share of the loss removed x the ceiling of a perfect forecast (.53)"
+ },
+ "stand_in": "For the many-market part only: volume of policy news, no tone. The verdict rests on the original news data.",
+ "missing_evidence": "Long free news tone (the San Francisco Fed's file is blocked here).",
+ "next_step": "Leave news out of the risk forecast.",
+ "class_proposed": 4,
+ "class_reason": "Equivalence on the original data: the upper end of the forecast gain is worth under .01 points a year against .36 of cost. The long news count agrees.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -0.66542,
+   "se": 0.49899,
+   "lo": -1.38475,
+   "hi": 0.23761,
+   "doubled_cost": -1.02493,
+   "by_market": {
+    "bull": -2.43,
+    "bear": 0.89,
+    "sideways": -0.18,
+    "calm": -0.48,
+    "stormy": -0.85
+   },
+   "worst_fall_mint": -10.58512,
+   "worst_fall_new": -10.37409
+  }
+ ],
+ "btc": "Not separated: Project 226 stored only the joint account.",
+ "gold": "Not separated: Project 226 stored only the joint account."
+}

@@ -1,0 +1,182 @@
+{
+ "code": "MAG-EVENT",
+ "team": "risk",
+ "own": {
+  "eq_pp": 0.0,
+  "se": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "p": 1.0,
+  "note": "The gate never opened, so MINT is unchanged.",
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "share_of_days_acting": 0.0
+ },
+ "cause": "weak but possibly real signal",
+ "fault": "neither, too little data",
+ "diagnosis": "On gold and Bitcoin the gain was smaller than its error. The same calendar knowledge works better inside the daily forecast (S6-H5).",
+ "correction": "Same widening rule on 29 new markets.",
+ "methods": [
+  "Pokemon",
+  "First principles"
+ ],
+ "test": "Range error on release days, widened against plain range.",
+ "new_data": "29 currencies, rate futures, metals, sector and small-company funds around US inflation, jobs and Fed releases, 2000 to June 2025",
+ "result": "The range error falls by .08% (error .26%), not provable. The nine-in-ten range does get honest: it held 87.2% of release days before and 90.0% after. All four rate futures gain 1 to 3%; that was seen afterwards.",
+ "new_evidence": [
+  {
+   "what": "29 currencies, rate futures, metals, sector and small-company funds around US inflation, jobs and Fed releases, 2000 to June 2025",
+   "sr": null,
+   "measure": "lower forecast loss, new minus old",
+   "link": 0.00082,
+   "se": 0.0026,
+   "p": 0.37643,
+   "n": 791,
+   "markets": 29,
+   "better": 18,
+   "periods": [
+    {
+     "name": "2000-2009",
+     "value": -0.00241,
+     "se": 0.00488
+    },
+    {
+     "name": "2010-2017",
+     "value": -0.00019,
+     "se": 0.00168
+    },
+    {
+     "name": "2018-2025",
+     "value": 0.00596,
+     "se": 0.00273
+    }
+   ],
+   "groups": null,
+   "new": true,
+   "net": false
+  }
+ ],
+ "forecast": {
+  "value": 0.00082,
+  "se": 0.0026,
+  "p": 0.37643,
+  "periods": [
+   {
+    "name": "2000-2009",
+    "value": -0.00241,
+    "se": 0.00488
+   },
+   {
+    "name": "2010-2017",
+    "value": -0.00019,
+    "se": 0.00168
+   },
+   {
+    "name": "2018-2025",
+    "value": 0.00596,
+    "se": 0.00273
+   }
+  ],
+  "markets": 29,
+  "better": 18
+ },
+ "risk": {
+  "worst_fall": -13.71857,
+  "twin_worst_fall": -13.59567,
+  "tail": -2.03856,
+  "twin_tail": -2.0469,
+  "p": 0.74248,
+  "tail_p": 0.05049,
+  "fall_p": 0.74248,
+  "unit": "monthly spreads, average of the new markets, same average holding, sized on the old forecast",
+  "against_constant": {
+   "tail_gain": 0.4349,
+   "tail_p": 0.00105,
+   "fall_gain": 1.21521,
+   "fall_p": 0.17046
+  },
+  "other_markets_agree": 0.58621,
+  "MINT": {
+   "worst_fall": -16.4216,
+   "twin_worst_fall": -15.93265,
+   "tail": -4.83522,
+   "twin_tail": -4.80885,
+   "p": 0.96095,
+   "tail_p": 0.68427,
+   "fall_p": 0.96095
+  }
+ },
+ "equivalence": {
+  "edge": 0.00072,
+  "se": 0.0023,
+  "hi": 0.0045,
+  "needed": 0.16344,
+  "below": true,
+  "p_below": 0.0,
+  "power": 1.0,
+  "unit": "points a year; value of the forecast gain at the ceiling of Project 226 (.38 + one error), against the yearly cost of the resizing"
+ },
+ "after_looking": [
+  "The gain sits in rate futures and since 2018 (+.0060, error .0027)."
+ ],
+ "missing_evidence": "About 8 times more release days on gold, or earnings dates of shares (the filing service is blocked here), to prove a gain this small.",
+ "next_step": "Use S6-H5 in its place; it carries the same knowledge and is proven.",
+ "class_proposed": 5,
+ "class_reason": "The new test points the right way but is within its error. As a profit rule it loses (-.41, upper end -.24).",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -0.40926,
+   "se": 0.0965,
+   "lo": -0.56913,
+   "hi": -0.24177,
+   "doubled_cost": -0.5727,
+   "by_market": {
+    "bull": -0.57,
+    "bear": -0.39,
+    "sideways": -0.21,
+    "calm": -0.46,
+    "stormy": -0.36
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -16.4216
+  }
+ ],
+ "btc": {
+  "gain": -0.21801,
+  "se": 0.08293,
+  "lo": -0.35604,
+  "hi": -0.08059,
+  "doubled_cost": -0.28347,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -16.08437,
+   "twin_worst_fall": -15.92883,
+   "tail": -4.8261,
+   "twin_tail": -4.81068,
+   "p": 0.73419,
+   "tail_p": 0.64778,
+   "fall_p": 0.73419
+  }
+ },
+ "gold": {
+  "gain": -0.19029,
+  "se": 0.05211,
+  "lo": -0.27343,
+  "hi": -0.1022,
+  "doubled_cost": -0.28772,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -16.36486,
+   "twin_worst_fall": -16.01941,
+   "tail": -4.8529,
+   "twin_tail": -4.83491,
+   "p": 0.98081,
+   "tail_p": 0.78397,
+   "fall_p": 0.98081
+  }
+ }
+}

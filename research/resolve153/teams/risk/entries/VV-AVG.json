@@ -1,0 +1,248 @@
+{
+ "code": "VV-AVG",
+ "team": "risk",
+ "own": {
+  "eq_pp": 0.0,
+  "se": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "p": 1.0,
+  "note": "The gate never opened, so MINT is unchanged.",
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "share_of_days_acting": 0.0
+ },
+ "cause": "wrong implementation or assumptions",
+ "fault": "the idea",
+ "diagnosis": "The average contains two weak models. It avoided rare bad misses on some markets, but where one model is clearly better it only dilutes it.",
+ "correction": "261 shares and 300 coins, not used for this before.",
+ "methods": [
+  "Pokemon",
+  "Observation Haki"
+ ],
+ "test": "Average of four forecasts against the best one so far, next day.",
+ "new_data": "261 US shares 1987 to 2025 and 300 Binance coins 2019 to 2025 (dead ones included)",
+ "result": "The average is worse: loss +.0051 (error .0010), better in only 136 of 561 markets, and worse in each decade since 2000. This is against the old result (+.008, error .005 on Bitcoin and gold; +.016 on 159 markets, of which only 70 improved).",
+ "new_evidence": [
+  {
+   "what": "shares and coins",
+   "sr": null,
+   "measure": "lower forecast loss, new minus old",
+   "link": -0.00507,
+   "se": 0.00102,
+   "p": 1.0,
+   "n": 10413,
+   "markets": 561,
+   "better": 136,
+   "periods": [
+    {
+     "name": "1987-1999",
+     "value": 0.00328,
+     "se": 0.001
+    },
+    {
+     "name": "2000-2009",
+     "value": -0.00406,
+     "se": 0.00133
+    },
+    {
+     "name": "2010-2019",
+     "value": -0.01042,
+     "se": 0.00196
+    },
+    {
+     "name": "2020-2025",
+     "value": -0.01292,
+     "se": 0.0031
+    }
+   ],
+   "groups": {
+    "shares": {
+     "gain": -0.00518,
+     "se": 0.00104,
+     "p": 1.0,
+     "n": 9679,
+     "markets": 261,
+     "better": 49,
+     "periods": [
+      {
+       "name": "1987-1999",
+       "value": 0.00328,
+       "se": 0.001
+      },
+      {
+       "name": "2000-2009",
+       "value": -0.00406,
+       "se": 0.00133
+      },
+      {
+       "name": "2010-2019",
+       "value": -0.01144,
+       "se": 0.00187
+      },
+      {
+       "name": "2020-2025",
+       "value": -0.01581,
+       "se": 0.00403
+      }
+     ]
+    },
+    "coins": {
+     "gain": -0.00062,
+     "se": 0.0043,
+     "p": 0.55774,
+     "n": 2352,
+     "markets": 300,
+     "better": 87,
+     "periods": [
+      {
+       "name": "2019-2019",
+       "value": 0.0272,
+       "se": 0.01186
+      },
+      {
+       "name": "2020-2025",
+       "value": -0.00541,
+       "se": 0.00415
+      }
+     ]
+    }
+   },
+   "new": true,
+   "net": false
+  }
+ ],
+ "forecast": {
+  "value": -0.00507,
+  "se": 0.00102,
+  "p": 1.0,
+  "periods": [
+   {
+    "name": "1987-1999",
+    "value": 0.00328,
+    "se": 0.001
+   },
+   {
+    "name": "2000-2009",
+    "value": -0.00406,
+    "se": 0.00133
+   },
+   {
+    "name": "2010-2019",
+    "value": -0.01042,
+    "se": 0.00196
+   },
+   {
+    "name": "2020-2025",
+    "value": -0.01292,
+    "se": 0.0031
+   }
+  ],
+  "markets": 561,
+  "better": 136
+ },
+ "risk": {
+  "worst_fall": -9.1405,
+  "twin_worst_fall": -9.22129,
+  "tail": -1.93194,
+  "twin_tail": -1.94164,
+  "p": 0.15052,
+  "tail_p": 0.10319,
+  "fall_p": 0.15052,
+  "unit": "monthly spreads, average of the new markets, same average holding, sized on the old forecast",
+  "against_constant": {
+   "tail_gain": 0.27767,
+   "tail_p": 1e-05,
+   "fall_gain": 1.59335,
+   "fall_p": 0.00096
+  },
+  "other_markets_agree": 0.57692,
+  "MINT": {
+   "worst_fall": -15.67468,
+   "twin_worst_fall": -15.79469,
+   "tail": -4.56197,
+   "twin_tail": -4.76782,
+   "p": 0.39264,
+   "tail_p": 0.27213,
+   "fall_p": 0.39264
+  }
+ },
+ "comparison": {
+  "gain": -0.00507,
+  "se": 0.00102,
+  "lo": -0.0068,
+  "hi": -0.00339,
+  "p": 1.0,
+  "unit": "forecast loss, average against best so far"
+ },
+ "equivalence": {
+  "edge": -0.00444,
+  "se": 0.00089,
+  "hi": -0.00297,
+  "needed": 0.43142,
+  "below": true,
+  "p_below": 0.0,
+  "power": 1.0,
+  "unit": "points a year; value of the forecast gain at the ceiling of Project 226 (.38 + one error), against the yearly cost of the resizing"
+ },
+ "missing_evidence": "None for profit. The two groups of markets disagree on the forecast itself; the majority of markets is against averaging in both.",
+ "next_step": "Use the plain three-range forecast.",
+ "class_proposed": 4,
+ "class_reason": "Comparison of two versions: upper end below zero on new markets. As profit it is far below its cost in either group.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -0.26782,
+   "se": 0.69916,
+   "lo": -1.4633,
+   "hi": 0.82634,
+   "doubled_cost": -0.69924,
+   "by_market": {
+    "bull": -1.28,
+    "bear": -0.33,
+    "sideways": 1.15,
+    "calm": -0.8,
+    "stormy": 0.26
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -15.67468
+  }
+ ],
+ "btc": {
+  "gain": -0.20836,
+  "se": 0.68811,
+  "lo": -1.38066,
+  "hi": 0.87846,
+  "doubled_cost": -0.58602,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -15.63334,
+   "twin_worst_fall": -15.79689,
+   "tail": -4.57098,
+   "twin_tail": -4.76812,
+   "p": 0.3825,
+   "tail_p": 0.2846,
+   "fall_p": 0.3825
+  }
+ },
+ "gold": {
+  "gain": -0.05884,
+  "se": 0.05674,
+  "lo": -0.15391,
+  "hi": 0.03453,
+  "doubled_cost": -0.11169,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -16.07914,
+   "twin_worst_fall": -16.01372,
+   "tail": -4.82627,
+   "twin_tail": -4.83643,
+   "p": 0.62811,
+   "tail_p": 0.22916,
+   "fall_p": 0.62811
+  }
+ }
+}

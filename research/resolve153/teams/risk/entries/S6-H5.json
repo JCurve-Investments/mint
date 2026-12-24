@@ -1,0 +1,176 @@
+{
+ "code": "S6-H5",
+ "team": "risk",
+ "own": {
+  "eq_pp": 0.0,
+  "se": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "p": 1.0,
+  "note": "The gate never opened, so MINT is unchanged.",
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "share_of_days_acting": 0.0
+ },
+ "cause": "forecast not turned into profit",
+ "fault": "neither, too little data",
+ "diagnosis": "The forecast works. The money test failed because release days have paid MINT well, so cutting size on them costs return.",
+ "correction": "The same forecast on 29 markets not used for this question; risk against a twin with the same average holding.",
+ "methods": [
+  "Pokemon",
+  "Observation Haki",
+  "First principles"
+ ],
+ "test": "Add 'release tomorrow' to the next-day risk forecast. Settings unchanged.",
+ "new_data": "29 currencies, rate futures, metals, sector and small-company funds around US inflation, jobs and Fed releases, 2000 to June 2025",
+ "result": "The forecast error falls by .0033 (error .0007), better in 23 of 29 markets and in all three periods; the gain is largest in rate futures (.01 to .02). Sizing by it does not make bad months or worst falls smaller, on other markets or on MINT, and it costs MINT .40 points a year (.10).",
+ "new_evidence": [
+  {
+   "what": "29 currencies, rate futures, metals, sector and small-company funds around US inflation, jobs and Fed releases, 2000 to June 2025",
+   "sr": null,
+   "measure": "lower forecast loss, new minus old",
+   "link": 0.00331,
+   "se": 0.00074,
+   "p": 0.0,
+   "n": 7272,
+   "markets": 29,
+   "better": 23,
+   "periods": [
+    {
+     "name": "1997-2009",
+     "value": 0.00221,
+     "se": 0.00091
+    },
+    {
+     "name": "2010-2017",
+     "value": 0.00301,
+     "se": 0.00114
+    },
+    {
+     "name": "2018-2025",
+     "value": 0.00543,
+     "se": 0.00191
+    }
+   ],
+   "groups": null,
+   "new": true,
+   "net": false
+  }
+ ],
+ "forecast": {
+  "value": 0.00331,
+  "se": 0.00074,
+  "p": 0.0,
+  "periods": [
+   {
+    "name": "1997-2009",
+    "value": 0.00221,
+    "se": 0.00091
+   },
+   {
+    "name": "2010-2017",
+    "value": 0.00301,
+    "se": 0.00114
+   },
+   {
+    "name": "2018-2025",
+    "value": 0.00543,
+    "se": 0.00191
+   }
+  ],
+  "markets": 29,
+  "better": 23
+ },
+ "risk": {
+  "worst_fall": -13.80257,
+  "twin_worst_fall": -13.59567,
+  "tail": -2.04046,
+  "twin_tail": -2.0469,
+  "p": 0.90415,
+  "tail_p": 0.04743,
+  "fall_p": 0.90415,
+  "unit": "monthly spreads, average of the new markets, same average holding, sized on the old forecast",
+  "against_constant": {
+   "tail_gain": 0.43334,
+   "tail_p": 0.00108,
+   "fall_gain": 1.13978,
+   "fall_p": 0.18412
+  },
+  "other_markets_agree": 0.65517,
+  "MINT": {
+   "worst_fall": -16.32593,
+   "twin_worst_fall": -16.01128,
+   "tail": -4.84075,
+   "twin_tail": -4.83608,
+   "p": 0.91941,
+   "tail_p": 0.53573,
+   "fall_p": 0.91941
+  }
+ },
+ "confirm": {
+  "frozen_rule": "release-tomorrow term, Project 226 settings",
+  "data": "29 currencies, rate futures, metals, sector and small-company funds around US inflation, jobs and Fed releases, 2000 to June 2025",
+  "net": false,
+  "p": 0.0
+ },
+ "missing_evidence": "None for the forecast. For profit: nothing suggests any.",
+ "next_step": "Use it to widen loss limits and warning ranges on release days. Do not cut holdings with it.",
+ "class_proposed": 3,
+ "class_reason": "A risk forecast better than its baseline on new markets in every period (p below .0001). It helps the forecast, not the size of bad months, and not profit.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -0.39647,
+   "se": 0.10192,
+   "lo": -0.55563,
+   "hi": -0.22446,
+   "doubled_cost": -0.54708,
+   "by_market": {
+    "bull": -0.52,
+    "bear": -0.36,
+    "sideways": -0.28,
+    "calm": -0.53,
+    "stormy": -0.27
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -16.32593
+  }
+ ],
+ "btc": {
+  "gain": -0.2087,
+  "se": 0.09193,
+  "lo": -0.34894,
+  "hi": -0.04622,
+  "doubled_cost": -0.25277,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -15.9924,
+   "twin_worst_fall": -16.01082,
+   "tail": -4.83338,
+   "twin_tail": -4.8362,
+   "p": 0.62261,
+   "tail_p": 0.47474,
+   "fall_p": 0.62261
+  }
+ },
+ "gold": {
+  "gain": -0.18774,
+  "se": 0.05631,
+  "lo": -0.27942,
+  "hi": -0.09449,
+  "doubled_cost": -0.29425,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -16.34724,
+   "twin_worst_fall": -16.01306,
+   "tail": -4.85023,
+   "twin_tail": -4.83661,
+   "p": 0.96521,
+   "tail_p": 0.76829,
+   "fall_p": 0.96521
+  }
+ }
+}

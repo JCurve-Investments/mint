@@ -1,0 +1,129 @@
+{
+ "code": "SWITCH",
+ "team": "risk",
+ "own": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": 1.05821,
+  "raw_se": 0.66831,
+  "eq_pp": 0.01548,
+  "se": 0.52565,
+  "lo": -0.86642,
+  "hi": 0.86952,
+  "p": 0.48125,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.0126,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.8823,
+  "by_year": {
+   "2015": -0.95,
+   "2016": -1.45,
+   "2017": -1.82,
+   "2018": 0.39,
+   "2019": -1.25,
+   "2020": -1.83,
+   "2021": 2.93,
+   "2022": 1.06,
+   "2023": -0.11,
+   "2024": 0.65,
+   "2025": 2.53
+  },
+  "without_best_year_pp": 0.3534,
+  "by_market": {
+   "bull": -0.47,
+   "bear": -0.05,
+   "sideways": 0.72,
+   "calm": -0.79,
+   "stormy": 0.83
+  },
+  "kept_best_months": 98.51856,
+  "turnover_per_year": null,
+  "capital_share": null,
+  "chance_of_seeing": {
+   "+0.1": 0.073,
+   "+0.5": 0.244,
+   "+1": 0.602,
+   "+2": 0.985,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.053,
+  "share_of_days_acting": 0.42185
+ },
+ "cause": "wrong implementation or assumptions",
+ "fault": "the idea",
+ "diagnosis": "A trend book is already out when its trend is off. Giving its share to the other one only removes diversification and adds trading.",
+ "correction": "246 new pairs.",
+ "methods": [
+  "Pokemon",
+  "First principles",
+  "Shikamaru"
+ ],
+ "test": "Every Monday weight 1 for a book in trend and one half for the other, against equal weights.",
+ "new_data": "24 trend books (metals, gas, grains, softs, meat, currencies, foreign shares, coins) in 246 pairs, none used in the old test",
+ "result": "It loses: reward for risk -.040 (error .009), about -.55 points a year at MINT's risk; worse in 81% of pairs, in both halves of the years and with coins. Bad months get 14% larger.",
+ "risk": {
+  "worst_fall": -12.77363,
+  "twin_worst_fall": -10.85859,
+  "tail": -2.18006,
+  "twin_tail": -1.90773,
+  "p": 1.0,
+  "other_markets_agree": 0.00407
+ },
+ "missing_evidence": "None.",
+ "next_step": "Leave out.",
+ "class_proposed": 4,
+ "class_reason": "Comparison of two versions: the upper end (-.024) is below zero on new pairs; MINT's own number (-.21, error .77) agrees.",
+ "new_evidence": [
+  {
+   "what": "246 pairs of trend books from different groups, 1998 to 2025",
+   "sr": -0.0396,
+   "se": 0.0094,
+   "p": 0.99999,
+   "n": 246,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, doubled cost",
+   "sr": -0.05449,
+   "se": 0.00926,
+   "p": 1.0,
+   "new": true,
+   "net": true
+  }
+ ],
+ "comparison": {
+  "gain": -0.0396,
+  "se": 0.0094,
+  "lo": -0.05506,
+  "hi": -0.02413,
+  "p": 0.99999,
+  "unit": "reward for risk, new split against old split",
+  "points_a_year_at_MINT_risk": -0.55433
+ },
+ "btc": "Not applicable: the idea moves money between Bitcoin and gold.",
+ "gold": "Not applicable: same reason.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -0.21309,
+   "se": 0.77128,
+   "lo": -1.47491,
+   "hi": 1.09337,
+   "doubled_cost": -0.57642,
+   "by_market": {
+    "bull": -1.07,
+    "bear": 0.7,
+    "sideways": 0.04,
+    "calm": -0.29,
+    "stormy": -0.14
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -18.99082
+  }
+ ]
+}
