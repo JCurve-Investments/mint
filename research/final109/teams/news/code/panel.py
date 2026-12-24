@@ -1,3 +1,4 @@
+from shift import true
 import sys,re,numpy as np,pandas as pd,warnings;warnings.filterwarnings("ignore")
 D="/tmp/e8/raw/f109_news/";RAW="/tmp/e8/raw/income/"
 def prices():
@@ -8,7 +9,7 @@ def sym(c,cols):
     for k in(alt.get(c,c),c): 
         if k+"USDT" in cols: return k+"USDT"
 def make():
-    O,C,F=prices();x=pd.read_parquet(D+"scored.parquet");cnt=x.s.value_counts();m={c:sym(c,O.columns) for c in cnt.index};m={c:v for c,v in m.items() if v};x=x[x.s.isin(m)&(x.t.dt.strftime("%H:%M:%S")!="00:00:00")].copy();order=[c for c in cnt.index if c in m];half={c:"AB"[i%2] for i,c in enumerate(order)}
+    O,C,F=prices();x=pd.read_parquet(D+"scored.parquet");cnt=x.s.value_counts();m={c:sym(c,O.columns) for c in cnt.index};m={c:v for c,v in m.items() if v};x=x[x.s.isin(m)&(x.t.dt.strftime("%H:%M:%S")!="00:00:00")].copy();x["t"]=true(x.t);x=x[x.t.dt.strftime("%H:%M:%S")!="00:00:00"].copy();order=[c for c in cnt.index if c in m];half={c:"AB"[i%2] for i,c in enumerate(order)}
     x["day"]=(x.t+pd.Timedelta(hours=1)).dt.floor("D")            # headlines 23:00 to 23:00; position opens at 00:00 of day+1
     U=[m[c] for c in order];O,C,F=O[U],C[U],F[U].fillna(0.)
     # return from open of day d to open of d+1; last day of a dead coin: its own close
