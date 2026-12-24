@@ -2,10 +2,10 @@
 Paper research. Nothing here tests a trade. Every row in the store carries its release time, and nothing released from 1 July 2025 is in it. Figures are in `information.csv`, `encompassing.csv`, `verification.csv`, `consensus_timing.csv`; sources and links are in `catalogue.csv`.
 
 ## Answer
-- **MINT can now ask "what was known at time t?"** for the main US releases from 1994 to 2001 on, for Fed texts from 2000 and for Treasury releases by the minute from 2018. All store files pass the schema and the "never a later row" test.
+- **MINT can now ask "what was known at time t?"** for the main US releases (most from 1994 to 2001 on, jobless claims from 2009, GDP growth from 2014), for Fed texts from 2000 and for Treasury releases by the minute from 2018. All store files pass the schema and the "never a later row" test.
 - **The missing piece, what people expected, exists for free.** A survey consensus covers 2007 to April 2025. We proved from dated public saves that it was almost always fixed before the release, but only for 11 months of 2019-20 and 6 months of 2025. Outside those windows the time stamp is our inference.
 - **It cannot be redistributed.** The values belong to Forex Factory and Trading Economics. They stay outside the repo.
-- Earlier MINT work already found that the price move is over within a minute. Better expectations help to measure surprises. They do not reopen that question.
+- Earlier MINT work found that the price move is over within a minute. Better expectations do not reopen that question.
 
 ## Usable expectation before each release
 Events up to June 2025. "Cut" is how much smaller the average miss is than simply repeating the last value, without 2020-21. The bracket is a 95% range.
@@ -40,7 +40,7 @@ In bits, the consensus is worth about 1.4 for CPI, 1.2 for retail sales, 0.9 for
 - The save times are believable: a result shows before its event in 0 of 7,340 and 1 of 6,083 rows.
 - The late changes went towards the result 39 times and away 24 times. A few may have been typed in after the release. So up to 4% of main events could carry a small look-ahead.
 - Old forecasts are not rewritten: 2 of 3,169 differ between a scrape of March 2023 and one of April 2025.
-- Commit times can in principle be set by hand. The internal check above is our main protection.
+- Commit times can in principle be set by hand, so the first check matters most.
 
 ## Accuracy and traps found
 - First values from ALFRED match the original releases in all but 1 payroll, 1 claims and 1 PCE figure (1,989 checked). In the payroll and claims cases two other sources agree against ALFRED. ALFRED also lacks the claims release of 22 March 2018.
@@ -49,7 +49,7 @@ In bits, the consensus is worth about 1.4 for CPI, 1.2 for retail sales, 0.9 for
 - The long Forex Factory file has wrong times of day. Use its dates only.
 - The minute of 81 Fed statements matches the printed page in every case. The other 74 of 213 statements carry the usual hour, marked "inferred".
 - Kalshi's settled value matches in 158 of 159 cases. One core PCE event (November 2024) differs.
-- Revisions matter: since 2019 the first payroll figure differs from the one known in June 2025 by 106,000 on average.
+- Revisions matter: since 2019 the first payroll figure typically (median) differs by 58,000 from the one known in June 2025.
 - Not verified by a second source, so not "verified" under our rule: GDPNow, St. Louis nowcast, Michigan, yields and breakevens, speeches, minutes, press releases as a whole. Old Cleveland values could not be compared with a copy of their time; only 302 recent ones were. Its file starts in August 2013, but the public page opened on 20 May 2014, so earlier rows are not used.
 
 ## Roadmap
