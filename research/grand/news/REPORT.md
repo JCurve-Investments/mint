@@ -42,7 +42,7 @@ Knowing the sign of Bitcoin's next move would pay well, but equally well at any 
 |---|---|---|---|
 | 1 h | 73 to 75% | 74 to 75% | 0.21 to 0.23% |
 | 4 h | 61 to 62% | 62% | 0.64 to 0.68% |
-| 24 h | 55% | 55% | 1.67 to 1.69% |
+| 24 h | 55% | 55% | 1.66 to 1.69% |
 
 Waiting an hour costs such a reader almost nothing. For the part that news itself adds in the first hour, no accuracy is enough at any delay on the best estimate; at the top of the range a reader entering at 10 minutes needs 99%. Over 24 hours the range is too wide to say. After inflation releases about 0.68% of extra movement is left from 10 to 60 minutes, so a reader needs about 65%. With 12 releases a year, being right 75% of the time would earn about 1.7% a year before risk.
 
@@ -59,4 +59,4 @@ By the time something is a headline, it is either not news to the price or alrea
 - My first market measure (hourly medians added up) loses about 1% a day by itself and made every coin event look profitable. It was fixed after the first N2 run (amendment 1). N2 was +0.47% before and +0.43% after.
 - The "beats all 20 random times" count looks impressive against its textbook 4.8%; random moments score 7.9%, so I use that.
 - Coins were picked because they were named in 100 or more headlines, which uses hindsight about fame. Prices are Binance spot, downloaded for this test, because the hourly file held only 243 named events.
-- Over 80% of big stories date from 2023 and 2024. "Big" is known only hours later and is used for the map alone. Posts on X were not studied.
+- About 90% of big stories date from 2023 and 2024. "Big" is known only hours later and is used for the map alone. Posts on X were not studied.
