@@ -2,8 +2,8 @@
 None is a proven gain. Sizes are honest estimates, or "unknown" where evidence is missing. Sources are in REPORT.md and systems.csv.
 
 **1. Own a share of a market maker instead of trying to be one.**
-*Action:* add the HLP vault to the paper books as a lead with a cap of 5% of capital. Log its public value daily, because the free history has only one point each one to three weeks. Judge it on data after the start date.
-*Size:* since January 2025 it made about 13.6% a year. If cash pays 4% (assumed), a 5% holding adds about 0.5 points a year. Without its windfall fortnights it adds about 0.1. A failed exchange would cost the full 5%, which alone breaks the 1% fall goal. It shares exchange risk with the hedged funding pair, so count them together.
+*Action:* add the HLP vault to the paper books as a lead with a cap of 1% of capital, because it can go to zero. Log its public value daily, because the free history has only one point each one to three weeks. Judge it on data after the start date.
+*Size:* since January 2025 it made about 13.6% a year. If cash pays 4% (assumed), a 1% holding adds only about 0.1 points a year. A 5% holding would add about 0.5, or 0.1 without its windfall fortnights, but a failed exchange would then cost 5% and break the 1% fall goal. It shares exchange risk with the hedged funding pair, so count them together.
 
 **2. Count independent bets, not trades or ideas.**
 *Action:* for each new candidate, report its independent bets a year and its link to MINT before its profit. Prefer weak but unrelated edges over better versions of the Bitcoin trend.
