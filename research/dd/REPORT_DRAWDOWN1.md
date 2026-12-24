@@ -18,3 +18,5 @@ Plain-language report: https://claude.ai/artifact/UMJm55D5SUitkaYGtq12At. Rules 
 Deviations from the plan: gold was booked one day late in `dd.py` at first scoring (found by the Devil's Advocate), corrected, everything rescored, no class changed; "harmful in the laboratory" was never coded (no class depends on it); the luck test was repaired to follow the plan; the six-lead average and the test without 2018 and 2022 were added after looking; `late_6h` delays Bitcoin only.
 
 Files: `dd.py` bench, `phase1/` falls and causes, `teams/*/REPORT.md` five teams, `teams/devil/REVIEW.md`, `teams/quant/LITERATURE.md`, `final/` combination and frontier, `out/` all numbers.
+
+**Added after the report (`final/forward.py`).** Everything above assumes past returns repeat. FUNDAMENTAL-1 plans on about 14% a year at full size (9 to 22, partly judgement). With a constant taken off every day to reach 14%: 60% size gives 9.2% a year with a typical ten-year fall of 15.9%; a typical fall of 10% needs about 40% size (6.8% a year); targets A, B and C are about 0. At 22%: 60% gives 13.8% and 11.5%, A under 1%.
