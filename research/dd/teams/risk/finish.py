@@ -1,0 +1,29 @@
+"""Adds plain words and the corrected five-fall table, a description of the days each rule cut (made AFTER the results), and saves with dd.put."""
+from run import *
+W = {
+"ACCT-VOL": ("Both halves shrink together whenever the whole account's forecast volatility is above 15% a year, using Bitcoin's and gold's current volatility and their correlation.", "One risk budget for the whole account should stop both halves being large together.", "Only holds less. The fall drops from 16.3 to 13.8%, but MINT resized to the same volatility falls 13.7%. The correlation adds nothing: it hovers around zero.", "Only holds less"),
+"CUSHION": ("Instead of the brake, both halves shrink smoothly as the account falls, in proportion to the cushion above 80% of its peak, never below half size.", "Theory says exposure should follow the cushion you can still lose.", "Harmful. The smaller fall is all less holding, and return per point of fall drops. It meets every fall at full size and cuts only after the loss: at equal volatility it lost more on the way down in four of the five worst falls.", "Harmful"),
+"ACCT-BRAKE": ("The brake is moved from each book to the whole account: half size while the account is more than 7.5% below its peak.", "The account's fall is what AP feels, so the brake should watch the account.", "Harmful. The present brake, inside each book, does better. Shifting it to 10, 20 or 25% also gives nothing.", "Harmful"),
+"DOWNVOL": ("Size by the volatility of falls only, not of all moves.", "Upward bursts are not risk, so they should not cut a winner.", "No difference that can be seen. It holds slightly more and falls slightly more.", "Unproven"),
+"MAXVOL": ("Size by the larger of a fast (5-day) and a slow (60-day) volatility.", "Fast part reacts to storms, slow part prevents large size in a short calm.", "Looks good on the one real path (12.8% fall, 1.4 points beyond holding less) but not on redrawn histories, nor on other markets. All of the gain is one fall, 2018.", "Only holds less"),
+"CONT": ("MINT at five eighths of its size so that no limit ever binds: risk stays level in calm markets too.", "The cap makes MINT take LESS risk in calm markets than in normal ones; this removes that.", "Small gain on Bitcoin and gold (p .15), none on 185 other markets. Cutting calm-market size (lower cap) made things worse, so calm markets are not where the harm comes from.", "Unproven"),
+"LIQ": ("The Bitcoin half shrinks, down to half, when trading an amount moves the price more than usual for the last 90 days.", "Falls spread when the market is thin.", "Tiny gain, mostly from the 2018 and 2024 falls; none on ten coins.", "Unproven"),
+"GIVEBACK": ("Hold less the further the price is from the level where the trend signal would switch off, so that a full give-back costs at most 10% of a half.", "The likely give-back is known in advance and grows with the distance, the reward per day should not.", "Harmful. It trims the big winners. It saved 4.9 points in early 2017 but lost more in the other four falls once resized.", "Harmful")}
+CL = {}
+s = M.days >= START; m = base.values; eq = np.cumprod(1 + m); dd_ = 1 - eq / np.maximum.accumulate(np.r_[1, eq])[1:]
+def sr(x): return 365 ** .5 * x.mean() / x.std()
+def days(mask, B=1000):
+    """MINT's own Sharpe over T-bills on the days a rule cut against all other days; mask known before the day."""
+    x = (base - C).values; j = boot(len(x), B); o = [sr(x[i][mask[i]]) - sr(x[i][~mask[i]]) for i in j if mask[i].sum() > 50]; return dict(share_of_days=float(mask.mean()), sharpe_cut_days=float(sr(x[mask])), sharpe_other_days=float(sr(x[~mask])), difference=float(sr(x[mask]) - sr(x[~mask])), se=float(np.std(o)))
+def hold(d): return (.5 * np.asarray(d["wb"])[::4], .5 * np.r_[0, d["wg"][:-1]])      # holding at 00:00, so nothing from inside the day (a first version averaged the day's four marks and leaked)
+D = {}
+vb, vg = btc_vol(M)[::4] * Y, np.r_[0, gold_vol(M)[:-1]] * YG; risk = lambda d: np.hypot(hold(d)[0] * np.nan_to_num(vb), hold(d)[1] * np.nan_to_num(vg)); r0 = risk(MB)
+for n, f in CANDS.items():
+    r = json.load(open(f"/tmp/work/risk/o/{n}.json")); d = f(M); r |= more(d, account(M, d)); q = (risk(d) / np.maximum(r0, 1e-9)); q = np.where(r0 > 0, q, np.nan)[s]; cut = np.nan_to_num(q, nan=9.) < .9 * (.625 if n == "CONT" else 1); r["after_the_fact_days_cut"] = days(cut) if cut.sum() > 60 else None
+    F = r["five_falls"]; w, y, z, c = W[n]; r |= dict(what=w, why=y, in_short=z, proposed_class=c, second_evidence_note="two-market accounts" if n in ("ACCT-VOL", "CUSHION", "ACCT-BRAKE") else "ten coins and 175 other markets" if n != "LIQ" else "ten coins with their own volumes; no volumes for the other markets"); put("risk", n, r); print(n, "beyond", round(r["split"]["saved_beyond"], 2), "| saved", [round(e["saved_down"], 1) for e in F], "missed", [round(e["missed_rebound"], 1) for e in F], "sum", round(sum(e["saved_down"] for e in F), 1), round(sum(e["missed_rebound"] for e in F), 1), "detect", round(r["smallest_detectable"], 2), clean(r["after_the_fact_days_cut"]))
+E_ = base.copy(); print("window check", [(e["fall"], round(100 * float(-np.expm1(np.log1p(base[(base.index >= e["start"]) & (base.index <= e["bottom"])]).sum())), 2)) for e in EP])
+O = {"account 7.5% or more below its peak the evening before": np.r_[False, dd_[:-1] > .075], "account 5% or more below its peak": np.r_[False, dd_[:-1] > .05]}
+v = vb[s]; h = r0[s]; on = hold(MB)[0][s] > 0
+for k, a, b_ in (("Bitcoin held, calm (volatility under 47%)", 0, .47), ("Bitcoin held, middle", .47, .7), ("Bitcoin held, stormy (over 70%)", .7, 9)): O[k] = on & (v >= a) & (v < b_)
+O = {k: days(x) | dict(points_a_year=float(100 * m[x].sum() / (len(m) / 365)), share_of_all_losing_points=float(m[x & (m < 0)].sum() / m[m < 0].sum())) for k, x in O.items()}; put("risk", "_days_after_the_fact", O)
+for k, x in O.items(): print(k, clean(x))
