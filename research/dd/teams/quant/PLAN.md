@@ -1,0 +1,16 @@
+# Team quant: plan, written before any outcome (24 Dec 2026)
+Earlier studies were searched (all REPORT.md and PLAN.md files): none of the five below was tested. Nearest relatives: "trend strength as size" (p226/recovery; stronger trend = bigger), risk split Bitcoin/gold (fixed split), the brake (reacts to a book's own fall), 20-day volatility of the PRICE as size.
+MINT = dd.mint. Primary number: fair()["rpf_gain"] and its one-sided p. All rules use prices up to the mark only, keep the .85 cap, the .2 band and the brake unless the rule itself replaces them.
+
+| Name | Mechanism | Registered setting and source | Neighbours (shown, none chosen) |
+|---|---|---|---|
+| BSC | Momentum loses most when the STRATEGY's own returns have been wild; own-return variance differs from price variance (it includes how often the rule was in) | Each half's size x (typical own volatility / own volatility of last six months: 182 days Bitcoin, 126 sessions gold). Barroso & Santa-Clara 2015: six months. Typical = median of all own-volatility readings so far. Multiplier held within .25 to 2; 1 in the first six months | 91/63, 365/252; upper limit 1 (only cuts) |
+| STRETCH | A trend that ran far beyond its normal width tends to give back; attacks "winners giving back" | x = 30-day return / (daily volatility x sqrt 30). Size x1 up to x = sqrt 2, then x*exp(-x^2/4) scaled to 1 at its peak (response of trend firms, Baz et al. 2015). Gold: (50-day average / 200-day average - 1) / its random-walk width | peak at 1, at 2; Bitcoin half only |
+| BUFFER | Trade only to the edge of the no-trade zone, not to the target: optimal when costs are proportional (Davis & Norman 1990; de Lataillade et al. 2012) | Band stays .2; entries and exits full; a resize stops .2 short of the target | band .1 and .3 to the edge |
+| CUSHION | Money to the half that is near its peak (Grossman & Zhou 1993 / CPPI between two halves); total stays 1 | Half's share = c_b/(c_b+c_g), c = 1 - .8 x peak/equity, floor .02; equity = the half's own MINT returns before costs; updated daily; each half's holding multiplied by 2 x share; if |share - applied share| > .05 | floor .7, .9 |
+| CONTRA | The opposite: money to the half that has fallen, if falls mean-revert | Share = c_g/(c_b+c_g), all else as CUSHION | floor .7, .9 |
+
+CUSHION and CONTRA are mirror images, so both cannot be right; both count as primary tests. Expectation in advance: gains of 0 to 10% in rpf at best, none reaching p < .05; CUSHION and CONTRA about 0 minus costs; STRETCH loses some best months.
+**What would make me believe one:** rpf gain above 0 with p < .20, both halves of history not worse, above 0 at doubled cost and one step late, other markets above 0, most neighbours the same sign.
+**Second evidence:** panel_test for BSC, STRETCH, BUFFER. For CUSHION and CONTRA two markets are needed: markets in panel order are shuffled (seed 11) and joined in pairs, same measure, each pair against its own 50/50.
+**Theory (Part B, not a test):** worst fall over 10 years against Sharpe ratio (above T-bills), 4,000 paths: (i) normal days, (ii) MINT's own days redrawn in 91-day blocks, mean shifted to the wanted Sharpe, resized to the wanted return. T-bills 2%.
