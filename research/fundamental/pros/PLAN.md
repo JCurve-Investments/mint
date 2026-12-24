@@ -24,3 +24,9 @@ Holm over these four here, and over all teams by the lead.
 C1, C4: the net book's test on demeaned returns resampled in blocks (none planted) and with a yearly reward for risk of .5 planted: share with p < .05. C2 and C3: engines run on made-up factor panels with the real covariance, means zero (none), and with planted persistent or fixed means. 200 worlds (C3: 60).
 ## What would change MINT
 Nothing by itself: a confirmed or lead item goes to the lead for the combination.
+## Amendments
+1. C4, after its first run: the script's own check (a flat 5% bond must earn .41% a month) returned 0, so the monthly coupon had been left out. Added. The faulty run had shown net SR +.43 (.17) over all years, -.30 (.29) from 2015.
+2. After C1 and C2 were seen (net far below gross): a cost ladder is added, exploratory: 0, .25, .5, 1, 2 times base cost and a "large firm" case (.05% a side, no purchase tax, .3% lending, no dividend tax, no financing). It cannot change a verdict.
+3. After E2 was seen (AQR-heavy "multi" group +.70 (.47) since 2015): the group is small and picked by reputation, so a wider list, written down before its prices were fetched, is added as E2w, exploratory: VMNIX CVSIX MERFX ARBFX HSGFX BDMIX HDG FTLS CCOR MNA JHQAX GTAPX LBHIX TMSRX DIVO-type income funds excluded; same rule. Also E2 multi without each fund in turn and with the market hedged (past 252-day beta).
+4. C2's planned control showed that with base costs even a strong planted effect is not found; so its net result says "unpayable at these costs", not "no factor momentum".
+5. C3's control used 30 made-up histories instead of 60 (computing time), run after C3's real result had been seen. The controls of C1, C2 and C4 ran in the same or a later script than their results, not before, against the rule in PREREG.
