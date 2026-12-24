@@ -32,7 +32,10 @@ def build():
             y=y[y.day>(x.day.max() if x is not None else '2006')] if x is not None else y
             x=y if x is None else pd.concat([x,y])
         x=x[(x.day<'2025-07-01')&(x.day>='2007')].dropna(subset=['a','f']).drop_duplicates('day').sort_values('day').reset_index(drop=True)
-        r=s*(x.a-x.f); sc=(r.abs().rolling(36,min_periods=12).mean()*1.2533).shift(1)      # past-only scale, robust
+        r=s*(x.a-x.f)
+        def rob(v):                                     # mean absolute surprise, each capped at 4 medians (amendment 1)
+            m=np.median(v); return (np.minimum(v,4*m) if m>0 else v).mean()*1.2533
+        sc=r.abs().rolling(36,min_periods=12).apply(rob,raw=True).shift(1)      # past-only scale
         x['raw']=r; x['s']=(r/sc.clip(lower=1e-3)).clip(-3,3); x['name']=k
         x['t']=pd.to_datetime(x.day+' '+hm).dt.tz_localize('America/New_York').dt.tz_convert('UTC'); out.append(x)
     return pd.concat(out,ignore_index=True)
@@ -57,3 +60,4 @@ if __name__=='__main__':
     for s,k in (('CPIAUCSL','cpi'),('CPILFESL','core_cpi'),('PAYEMS','nfp')):
         a=pd.read_csv(P+f'alf/{s}.csv',parse_dates=['obs','vint']).sort_values('obs'); g=a.groupby('vint').val.apply(lambda v:(v.iloc[-1]/v.iloc[-2]-1)*100 if s!='PAYEMS' else v.iloc[-1]-v.iloc[-2]); g.index=g.index.strftime('%Y-%m-%d')
         z=e[(e.name==k)&(e.day>='2017-08')].copy(); z['g']=z.day.map(g); bad=z[(z.a-z.g).abs()>(.0501 if s!='PAYEMS' else .6)]; print(k,len(z),'without vintage',z.g.isna().sum(),'official mismatch',len(bad)); print(bad[['day','a','f','g']].to_string())
+

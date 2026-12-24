@@ -33,3 +33,14 @@ Placebo: same clock time 7 days earlier when no major release; surprises shuffle
 Cost is about 13bp a round trip, so only a gross edge above about 30bp (30 min) on big releases, or 20bp on all, can be both seen and worth it. 24 trades a year at 30bp net = 7 points a year at full size; 100 a year at 7bp = 7 points.
 ## Value for MINT
 Points a year = net basis points x trades a year / 100, at a position equal to all of the account during the trade (the book is otherwise not changed). Pass mark: Holm p < .05, positive at double cost.
+
+## Amendment 1 (24 Dec 2026, about 15:45 UTC; design period to 2022 seen, 2023 on not opened)
+- **Seen:** first design run. CPI: Bitcoin -29bp per unit in the first minute, -63 after an hour. Gold-token net results all negative.
+- **Cause found:** the April to June 2020 payroll and claims misses blew up the past-only scale, so payroll surprises of 2020 to 2022 looked near zero. Remedy: each absolute surprise in the scale window is capped at 4 times the window's median (if that isn't zero).
+- Maximum-of-grid p uses 500 shuffles of surprises inside each family.
+- Rules for H5 to H7 chosen on design with the grids in `design2.py`; everything frozen in `out/frozen.json` before 2023 is opened.
+
+## Amendment 2 (24 Dec 2026, about 16:00 UTC; design to 2022 seen in full, 2023 on not opened)
+- Two tests added, both from design: **H1b** (CPI, 30 minutes, rule A: shorter hold, much better power than the 24 h winner) and **H8** (the sign of Bitcoin's link with inflation changes with the regime; the first minute shows today's sign, so trade only when it agrees with the surprise). Nine tests, Holm over nine. H1 stays the main test.
+- 120 shuffles were run instead of 500 (time). p for the best of 150 Bitcoin rules: .03 net, .20 gross; for the best of 108 gold-token rules .77 net.
+- Everything frozen in `out/frozen.json`. The Cleveland nowcast gap didn't predict the surprise on design; H5 is run once anyway to close the question.
