@@ -14,14 +14,14 @@ def make(p6, t6, pg, dec, ir, fund=.03, name="real"):
     n = len(pg); assert len(p6) == 4 * n + 1; return NS(p6=np.asarray(p6, float), t6=t6, days=t6[:-1:4].normalize(), pg=np.asarray(pg, float), dec=np.asarray(dec, bool), ir=np.asarray(ir, float), fund=np.full(n, fund) if np.isscalar(fund) else np.asarray(fund, float), n=n, name=name, r6=np.diff(p6) / p6[:-1])
 def real(fund=.03):
     """fund: number a year, or 'actual' for the funding Binance charged (3% before Sep 2019). Rates a year."""
-    p = pd.read_parquet(f"{RAW}/dd/btc6.parquet").px; g = pd.read_parquet(f"{RAW}/dd/gold_day.parquet"); d = pd.date_range("2015-07-21", "2025-06-30"); p = p.reindex(pd.date_range(d[0], END, freq="6h")).ffill(); assert p.index.max() <= END
+    p = pd.read_parquet(f"{RAW}/dd/btc6.parquet").px; g = gold_long(); d = pd.date_range("2015-07-21", "2025-06-30"); p = p.reindex(pd.date_range(d[0], END, freq="6h")).ffill(); assert p.index.max() <= END
     g = g.reindex(d); g["dec"] = g.dec.eq(True); g["px"] = g.px.ffill(); g["ir"] = g.ir.ffill()
     if isinstance(fund, str):
         f = pd.read_parquet(f"{RAW}/mind/funding.parquet"); f = f[f.s == "BTCUSDT"]; t = pd.to_datetime(f.t, unit="s"); f = f.f.astype(float).groupby(t.dt.normalize().values).sum() * 365; fund = f.reindex(d).fillna(.03).values
     return make(p.values, p.index, g.px.values, g.dec.values, g.ir.values, fund)
 def gold_long():
     """Gold closes with the 280 calendar days before the bench starts, so the 200-day average exists from day one."""
-    return pd.read_parquet(f"{RAW}/dd/gold_day.parquet")
+    g = pd.read_parquet(f"{RAW}/dd/gold_day.parquet"); g.index = g.index - pd.Timedelta(days=1); return g   # the file stamps each close with the NEXT day (fault found by the Devil's Advocate, corrected 24 Dec after the first scoring)
 
 # ---------------------------------------------------------------- MINT's parts, each replaceable
 @njit(cache=True)
