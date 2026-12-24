@@ -39,7 +39,7 @@ def load(which):
         if i>=0: inv[i]=x
     print(which,cen,'trades',len(g),flush=True);return np.array(inv,dtype=object),g[o],ts[o],p[o],n[o],y[o]
 @njit
-def run(g,ts,p,n,y,nd,D,LASTH,MA,NORD,LB):
+def run(g,ts,p,n,y,nd,LASTH,MA,NORD,LB):
     N=len(g);F=[];H=[];i=0
     while i<N:
         j=i
@@ -63,7 +63,9 @@ def run(g,ts,p,n,y,nd,D,LASTH,MA,NORD,LB):
                         f=q;break
                     q+=1
                 if f>=0:
-                    t0=ts[f];v1=0.;vh=0.;vo=0.;vf=n[f];px=p[f];r15=1e9;r60=1e9;q=f;lat=t0;vex=0.;inst=0.
+                    t0=ts[f];v1=0.;vh=0.;vo=0.;vf=n[f];px=p[f];r15=1e9;r60=1e9;r1=1e9;q=f;z=f-1
+                    while z>i and y[z] and ts[z+1]-ts[z]<=1.: z-=1
+                    pre=p[z] if z>=i else last;prets=ts[z];lat=t0;vex=0.;inst=0.
                     while q<j and ts[q]<t0+3600:
                         if y[q] and 100-p[q]<bid-1e-9:
                             if ts[q]<h+3600: vh+=n[q]
@@ -71,17 +73,18 @@ def run(g,ts,p,n,y,nd,D,LASTH,MA,NORD,LB):
                             if ts[q]==t0: inst+=n[q]
                             if ts[q]<=t0+1.: vo+=n[q]
                         if y[q] and ts[q]<h+3600 and abs(100-p[q]-bid)<1e-9: vex+=n[q]
+                        if ts[q]<t0+60: r1=min(r1,p[q])
                         if ts[q]<t0+900: r15=min(r15,p[q])
                         r60=min(r60,p[q]);q+=1
                     va=0.;q=f
                     while q<j: 
                         if y[q] and 100-p[q]<bid-1e-9: va+=n[q]
                         q+=1
-                    F.append((float(g[i]),h,t0,bid,fair,last,px,v1,vh,vo,vf,inst,vex,r15,r60,va))
+                    F.append((float(g[i]),h,t0,bid,fair,last,px,v1,vh,vo,vf,inst,vex,r15,r60,va,r1,pre,prets,ts[k-1]))
             h+=3600
         i=j
     return np.array(F),np.array(H)
-FC='g h t0 bid fair last px v1 vh vo vf inst vex r15 r60 va'.split()
+FC='g h t0 bid fair last px v1 vh vo vf inst vex r15 r60 va r1 pre prets known'.split()
 def mk():
     m=pd.concat([pd.read_parquet(f,columns=['ticker','event','result','value','open','close']) for f in sorted(glob.glob(TH+'markets/*'))+sorted(glob.glob(MY+'markets/*'))]).drop_duplicates('ticker')
     m['close']=pd.to_datetime(m.close,format='ISO8601',utc=True).dt.tz_localize(None);m['open']=pd.to_datetime(m.open,format='ISO8601',utc=True).dt.tz_localize(None);assert (m.close<'2025-07-01').all();return m
