@@ -44,7 +44,7 @@ Fixed before the look: averaging prices inside a band looked ahead; averaging si
 
 ## Not settled
 1. **Fills.** Would our bid be in the book at that moment? Rule 5.11 lets the exchange cancel trades far from fair value, though it says it generally will not. The size waiting in the book is not recorded.
-2. Eleven weeks of 2025 (from 20 January, every second week) are unopened: use them for an independent check.
+2. Twelve weeks of 2025 (from 20 January, every second week) are unopened: use them for an independent check.
 3. Maker fees by group and date are not in a source I could reach; I charge .0175 x p x (1-p) from April 2025.
 4. The spread lead needs new data.
 5. Whether a person outside the US may use the venue is unknown. Nothing was opened or registered.
