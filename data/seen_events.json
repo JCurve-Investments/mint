@@ -121692,9 +121692,9 @@
           "verdict": "wrong"
         },
         "checks": {
-          "done": 5,
+          "done": 6,
           "right": 1,
-          "wrong": 2,
+          "wrong": 3,
           "total": 9
         },
         "final": false,
@@ -121747,6 +121747,12 @@
           "price": 49414.26,
           "move": 4.67,
           "time": "2026-12-25T01:00:00+00:00",
+          "verdict": "wrong"
+        },
+        "d2": {
+          "price": 50342.02,
+          "move": 6.63,
+          "time": "2026-12-25T13:00:00+00:00",
           "verdict": "wrong"
         }
       },
@@ -125706,6 +125712,241 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-25T12:36:04.722623+00:00"
       }
+    },
+    {
+      "id": "BTC-20261225-03",
+      "asset": "Bitcoin",
+      "factor": "B2",
+      "factor_name": "Exchange collapses and hacks",
+      "title": "JUST IN: Coinbase confirms $80 million worth of corporate cash was hacked through a now-patched bug. @WatcherGuru",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "social",
+      "proof_reason": "approved social media account: Watcher.Guru (Telegram) (from social media)",
+      "first_seen": "2026-12-25T13:10:53.470817+00:00",
+      "earliest_report": "2026-12-25T13:06:44+00:00",
+      "last_updated": "2026-12-25T13:10:53.470817+00:00",
+      "words": [
+        "bug",
+        "cash",
+        "coinbase",
+        "confirm",
+        "corporate",
+        "hack",
+        "just",
+        "million",
+        "now-patch",
+        "through",
+        "watcherguru",
+        "worth"
+      ],
+      "amounts": [
+        80.0
+      ],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Watcher.Guru (Telegram)",
+          "kind": "social",
+          "site": "WatcherGuru",
+          "title": "JUST IN: Coinbase confirms $80 million worth of corporate cash was hacked through a now-patched bug. @WatcherGuru",
+          "link": "https://t.me/WatcherGuru/16970",
+          "published": "2026-12-25T13:06:44+00:00",
+          "found_at": "2026-12-25T13:10:53.470817+00:00",
+          "summary": "JUST IN: Coinbase confirms $80 million worth of corporate cash was hacked through a now-patched bug. @WatcherGuru",
+          "factor": "B2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-25T13:10:53.470817+00:00",
+          "note": "new event, first report by Watcher.Guru (Telegram)"
+        },
+        {
+          "time": "2026-12-25T13:10:53.470817+00:00",
+          "note": "new -> confirmed: approved social media account: Watcher.Guru (Telegram) (from social media) - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-25T13:10:53.470817+00:00",
+          "note": "confirmed -> alerted: The hack is a fresh event and fits a pattern that usually pushes Bitcoin down, so an alert is warranted."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-25",
+        "date_evidence": "Report published 2026-12-25 says the hack was just confirmed",
+        "send_alert": true,
+        "impact": "high",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Exchange hacks have historically pushed Bitcoin lower",
+        "alert_title": "Coinbase hack $80M cash",
+        "alert_message": "Coinbase says $80\u202fmillion of corporate cash was hacked via a bug that is now patched. The breach could hurt confidence in Bitcoin and trigger selling.",
+        "why_it_matters": [
+          "Large hack may shake trust in crypto exchanges",
+          "Potential sell\u2011off could lower Bitcoin price"
+        ],
+        "reason": "The hack is a fresh event and fits a pattern that usually pushes Bitcoin down, so an alert is warranted.",
+        "time": "2026-12-25T13:10:53.470817+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Bitcoin\nCoinbase hack $80M cash\n\nCoinbase says $80\u202fmillion of corporate cash was hacked via a bug that is now patched. The breach could hurt confidence in Bitcoin and trigger selling.\n\nMINT's prediction: Bitcoin UP - Recent hacks of exchanges or related firms usually led to a small rise (e.g., Binance +1.4%, Elliptic +1.7%) with only one case showing a drop (-4.3%).\n\nBitcoin had already moved +0.0% since the first report.\nSources: Watcher.Guru (Telegram)\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 0 at 25 Dec 13:10 UTC",
+        "telegram_sent_at": "2026-12-25T13:10:53.470817+00:00"
+      },
+      "outcome": {
+        "start_price": 50342.02,
+        "start_time": "2026-12-25T12:39:30+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.1,
+        "now": {
+          "move": 0.0,
+          "time": "2026-12-25T12:39:30+00:00",
+          "hours": -0.5,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 4 hours window (biggest move so far +0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 50342.02,
+          "start_time": "2026-12-25T13:10:53.470817+00:00",
+          "threshold": 1.67,
+          "window_hours": 4,
+          "peak": 0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 4 hours window (biggest move so far +0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "up",
+        "by": "AI + past events",
+        "reason": "Recent hacks of exchanges or related firms usually led to a small rise (e.g., Binance +1.4%, Elliptic +1.7%) with only one case showing a drop (-4.3%).",
+        "similar": [
+          {
+            "id": "START-20190507-B",
+            "date": "2019-05-07",
+            "title": "Binance hacked, 7,000 bitcoin stolen",
+            "d1": 1.44,
+            "d7": 39.11,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.88
+          },
+          {
+            "id": "BTC-20261120-06",
+            "date": "2026-11-20",
+            "title": "Binance hack laundering ramps up as $149 million in bitcoin mixed through coinjoins: Elliptic",
+            "d1": 1.69,
+            "d7": 1.19,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.77
+          },
+          {
+            "id": "BTC-20261207-07",
+            "date": "2026-12-07",
+            "title": "Nestl\u00e9 Probes Breach as Hackers Demand $80 Million in Bitcoin or Monero",
+            "d1": 0.19,
+            "d7": -1.6,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.77
+          },
+          {
+            "id": "BTC-20261111-03",
+            "date": "2026-11-11",
+            "title": "Arkham says Bitget hacker moved 1,052 BTC worth $78.6M, with 80% routed through CoinJoin",
+            "d1": -4.34,
+            "d7": -16.23,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.74
+          },
+          {
+            "id": "BTC-20261110-06",
+            "date": "2026-11-10",
+            "title": "JUST IN: Crypto wallet company Ledger CEO says \"everybody will be hacked at some point.\" @WatcherGuru",
+            "d1": 1.23,
+            "d7": -13.23,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.71
+          }
+        ],
+        "votes": {
+          "up": 3.13,
+          "down": 2.95
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-25T13:11:08.163227+00:00",
+          "low": 0.45,
+          "mid": 1.33,
+          "high": 1.63,
+          "window_hours": 4,
+          "probability": 0.74,
+          "agree": 4,
+          "similar": 5,
+          "basis": "4 of 5 similar past events moved this way (typical move 1.3%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 4.09,
+          "threshold": 1.67,
+          "floor": 1.67,
+          "lenses": {
+            "volume": 1,
+            "buy_sell": 1
+          },
+          "lens_text": {
+            "volume": "busy: 1.3x a normal day, price +3.7% - real buying",
+            "buy_sell": "buyers started 58% of trades (24 h); 47% of waiting orders near the price are buy orders"
+          },
+          "lens_notes": [
+            "agrees: volume",
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.71,
+            "volume": 0.75,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 3.13,
+            "down": 2.95
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Coinbase said $80\u202fmillion of its own cash was stolen by a bug that has now been fixed.",
+        "what_past_events_show": "Recent hacks of exchanges or related firms usually led to a small rise (e.g., Binance +1.4%, Elliptic +1.7%) with only one case showing a drop (-4.3%).",
+        "direction": "up",
+        "why": [
+          "Most similar hacks caused modest price gains, not big crashes.",
+          "The loss is corporate cash, not user funds, so investors expect Coinbase to cover it."
+        ],
+        "watch_next": "If Coinbase confirms users are safe or reimburses the loss, the effect could stay small; new reports of user losses would make it worse.",
+        "confidence": "high",
+        "confidence_reason": "4 of 5 similar past events moved this way",
+        "time": "2026-12-25T13:10:53.470817+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-25T13:11:11.150109+00:00"
+      }
     }
   ],
   "counter": {
@@ -125804,31 +126045,32 @@
     "BTC-20261223": 7,
     "BTC-20261224": 2,
     "GOLD-20261224": 6,
-    "BTC-20261225": 2
+    "BTC-20261225": 3
   },
   "last_run": {
-    "run_time": "2026-12-25T13:05:44.280917+00:00",
+    "run_time": "2026-12-25T13:10:53.470817+00:00",
     "test_mode": false,
-    "stories": 56,
-    "off_topic": 35,
+    "stories": 52,
+    "off_topic": 30,
     "repeats": 21,
-    "new_events": 0,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
         "reasons": [
-          "Alert: China proposes expanding its Bitcoin mining ban to cover equipment manufacturing, sales, storage, repair and imports"
+          "Alert: China proposes expanding its Bitcoin mining ban to cover equipment manufacturing, sales, storage, repair and imports",
+          "Being checked: JUST IN: Coinbase confirms $80 million worth of corporate cash was hacked through a now-patched bug. @WatcherGuru (approved social media account: Watcher.Guru (Telegram) (from social media))"
         ]
       },
       "Gold": {
@@ -125848,7 +126090,8 @@
     "Bitcoin": {
       "state": "Alert",
       "reasons": [
-        "Alert: China proposes expanding its Bitcoin mining ban to cover equipment manufacturing, sales, storage, repair and imports"
+        "Alert: China proposes expanding its Bitcoin mining ban to cover equipment manufacturing, sales, storage, repair and imports",
+        "Alert: JUST IN: Coinbase confirms $80 million worth of corporate cash was hacked through a now-patched bug. @WatcherGuru"
       ]
     },
     "Gold": {
