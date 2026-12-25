@@ -13,13 +13,20 @@ a = fred("WALCL"); a.index = a.index + pd.Timedelta(days=2); l = past_z(np.log(a
 S = pd.DataFrame({m: 0 * l if C[m] == "bond" or m in FARM else l for m in C.index}); t = book(S.loc[:"2016-12-31"].reindex(CAL), R.loc[:"2016-12-31"].reindex(CAL), C, K); O["A5 remedy, Fed assets only, to 2016"] = stat(t, None, "2016-12-31"); print(O["A5 remedy, Fed assets only, to 2016"])
 if (O["A5 remedy, Fed assets only, to 2016"]["t"] or 0) >= 1: O["A5 remedy final 2017 on"] = stat(book(S, R, C, K), "2017-01-01"); print(O["A5 remedy final 2017 on"])
 # Fed words
-s = pit.load(L + "fed_fomc.parquet"); print([c for c in s.columns]); s = s[s.series_id == "fed.fomc_statement"].sort_values("release_time_utc"); HARD = "inflation inflationary elevated firm firming firmed tighten tightening increase increases increased raise raised strong stronger strengthened solid robust upside restrictive".split(); SOFT = "weak weaker weakened slow slowed slowing soft softened ease easing eased accommodative accommodation lower lowered decline declined reduce reduced downside subdued stress strains uncertain moderated".split()
+s = pit.load(L + "fed_fomc.parquet"); s = s[s.series_id == "fed.fomc_statement"].sort_values("release_time_utc"); HARD = "inflation inflationary elevated firm firming firmed tighten tightening increase increases increased raise raised strong stronger strengthened solid robust upside restrictive".split(); SOFT = "weak weaker weakened slow slowed slowing soft softened ease easing eased accommodative accommodation lower lowered decline declined reduce reduced downside subdued stress strains uncertain moderated".split()
 import re
 def cnt(t): w = re.findall("[a-z]+", str(t).lower()); return sum(x in HARD for x in w) - sum(x in SOFT for x in w)
-if "added" in s: v = pd.Series([cnt(a) - cnt(b) for a, b in zip(s.added, s.removed)], known_day(s.release_time_utc)).astype(float); v = v[v.index >= "2000-06-01"]
+import os, difflib
+fs = sorted(os.listdir(D + "fed")); tx = [re.findall("[a-z]+", open(D + "fed/" + k).read().lower()) for k in fs]; vv = []
+for p, q_ in zip(tx[:-1], tx[1:]):
+    ad, rm = [], []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, p, q_, autojunk=False).get_opcodes():
+        if op != "equal": rm += p[i1:i2]; ad += q_[j1:j2]
+    vv.append(cnt(" ".join(ad)) - cnt(" ".join(rm)))
+v = pd.Series(vv, known_day(pd.to_datetime([k[:12] for k in fs[1:]], format="%Y%m%d%H%M").tz_localize("UTC"))).astype(float)
 z = past_z(v.groupby(level=0).sum(), 8); D0 = z.reindex(CAL); O["Fed words"] = {"meetings": int(z.notna().sum())}
 for h in (20, 40):
-    Z = D0.ffill(limit=h); S = pd.DataFrame({m: -Z if C[m] in ("bond", "fx", "index") or m in PM else 0 * Z for m in C.index}); t, cl, _ = book(S, R, C, K, parts=True); O["Fed words"][f"{h} sessions"] = dict(all=stat(t), to2012=stat(t, None, "2012-12-31")["sharpe"], since2013=stat(t, "2013-01-01")["sharpe"], classes={c: stat(cl[c])["sharpe"] for c in cl}); print(h, O["Fed words"][f"{h} sessions"])
+    Z = D0.ffill(limit=h).fillna(0); S = pd.DataFrame({m: -Z if C[m] in ("bond", "fx", "index") or m in PM else 0 * Z for m in C.index}); t, cl, _ = book(S, R, C, K, parts=True); O["Fed words"][f"{h} sessions"] = dict(all=stat(t), to2012=stat(t, None, "2012-12-31")["sharpe"], since2013=stat(t, "2013-01-01")["sharpe"], classes={c: stat(cl[c])["sharpe"] for c in cl}); print(h, O["Fed words"][f"{h} sessions"])
 # Bitcoin's next-week swing: own past, VIX, crypto rules
 b = pd.read_parquet("/home/user/w/data/raw/dd/btc6.parquet").px; b = b[b.index < END]; r = np.log(b).diff(); d2 = (r ** 2).resample("D").sum().iloc[:-1]; lg = lambda k: np.log(d2.rolling(k).mean()); vx = np.log(fred("VIXCLS").reindex(d2.index, method="ffill")).shift(1)
 f = pit.load(L + "federal_register.parquet"); f = f[f.series_id.isin(["fedreg.Rule", "fedreg.Proposed_Rule"]) | f.series_id.eq("fedreg.Presidential_Document")]; fd = pd.Series(1., pd.DatetimeIndex(f.release_time_utc.dt.tz_localize(None).dt.normalize())).groupby(level=0).sum().reindex(d2.index).fillna(0); print("crypto rules since 2015", fd.sum())

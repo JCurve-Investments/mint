@@ -33,5 +33,7 @@ g = np.random.default_rng(2)
 def diff(x, y): z = pd.concat([x, y], axis=1).loc[A:END_].dropna().values; f = lambda q: q.mean(-2) / q.std(-2) * 252 ** .5; B = 63; i = g.integers(0, len(z) - B, (2000, len(z) // B + 1)); s = f(z[(i[..., None] + np.arange(B)).reshape(2000, -1)]); d = f(z); se = (s[:, 0] - s[:, 1]).std(); return dict(sharpe=round(float(d[0]), 3), against=round(float(d[1]), 3), points=round(float(10 * (d[0] - d[1])), 2), se=round(float(10 * se), 2), p=round(float(nn.sf((d[0] - d[1]) / se)), 3))
 O["trend sized by all, against base (A6m)"] = diff(bk["all"], bk["base"]); O["trend sized by base, against naive"] = diff(bk["base"], bk["naive"]); O["holding sized by all, against base"] = diff(bk["hold all"], bk["hold base"])
 c = lambda x: x.loc[A:END_]; fatt = lambda x: dict(kurtosis=round(float(c(x).kurt()), 1), worst_month=round(float(c(x).resample("ME").sum().min() / c(x).std() / 21 ** .5), 2)); O["tails (daily)"] = {n: fatt(bk[n]) for n in bk}
+def deep(x): x = c(x).dropna(); x = x * .10 / (x.std() * 252 ** .5); return round(float((1 - (1 + x).cumprod() / (1 + x).cumprod().cummax()).max() * 100), 1)
+O["worst fall at a 10% swing"] = {n: deep(bk[n]) for n in bk}
 if mode == "final": O["coefficients 2025"] = {a: float(b) for a, b in coef.items()}
 json.dump(O, open(f"../out/risk_{mode}.json", "w"), indent=1); print(json.dumps(O))
