@@ -18,3 +18,7 @@ Own hourly ledger of SPEC_V2 with 10 points of crash dollars apart: free cash = 
 ## Kinds and power
 Claims 1 and 4 (cash) are arithmetic; 2 is a judgement; 3 and the 200-day rule are paired choices with errors near .05 Sharpe and 1.5 points: no profit can be confirmed here. No new skill test is registered.
 ## Amendments
+**A1.** The first ledger of claim 4 booked gold's return a day late (link with the saved series .85). Corrected before use: link .9997.
+**A2.** After the first floor run: weekly checks with a 5-point trading band added, because 6-hourly trading costs .5 a year. This form was chosen after looking.
+**A3.** The team's code was opened after commit 49b27da1ad. Run later: e1 (planning figures, frontier), a4 (six seeds) and a check of the brake's pooled cost. The frontier for "trend dies" ran out of time and is missing; a2 and a4 cover that case for floors.
+**A4.** Not done: hourly gaps enter only as lows inside the 6-hour step, not as separate jumps; the 11.2 inside the day of claim 4 was not rebuilt.
