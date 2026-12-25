@@ -8,13 +8,13 @@ def tse(D):
     n = np.array([len(x) for x in D]); X = pd.concat([x.groupby(x.index.to_period("Q")).sum() / len(x) for x in D], axis=1).fillna(0).mean(axis=1).values; j = np.random.default_rng(3).integers(0, len(X), (2000, len(X))); return float(X[j].sum(1).std())
 def real_facts(L, K, vol):
     """L list of price series. One table: facts of the rule, trend minus hold Sharpe, by blocks of markets for an error."""
-    o, h = [], []; F = []; K = dict(K, vol=vol); lv = []; keep = []; dif = []; trs = []
+    o, h = [], []; F = []; K = dict(K, vol=vol); lv = []; rv = []; keep = []; dif = []; trs = []
     for s, _, _ in L:
         p = s.values.astype(float); r = np.r_[0., p[1:] / p[:-1] - 1][:, None]; r = np.where(np.isfinite(r), r, 0.)
         if len(r) < 700: continue
-        v = vols(r); a, W = mintrule(r, v, K); b, _ = mintrule(r, v, K, sig=np.ones_like(r), brake=(9., 1.)); keep.append(table(r, W, a, K['ppy'])); dif.append(pd.Series(a[250:, 0] / max(a[250:].std(), 1e-9) - b[250:, 0] / max(b[250:].std(), 1e-9), s.index[250:])); trs.append(pd.Series(a[250:, 0] / max(a[250:].std(), 1e-9), s.index[250:])); sa, sb = sharpe(a, K["ppy"]) if a[250:].std() > 0 else 0., sharpe(b, K["ppy"]) if b[250:].std() > 0 else 0.; o.append(sa); h.append(sb); lv.append(np.log(np.maximum(v[100:], 1e-6)).std())
+        v = vols(r); a, W = mintrule(r, v, K); b, _ = mintrule(r, v, K, sig=np.ones_like(r), brake=(9., 1.)); rv.append(r.std()); keep.append(table(r, W, a, K['ppy'])); dif.append(pd.Series(a[250:, 0] / max(a[250:].std(), 1e-9) - b[250:, 0] / max(b[250:].std(), 1e-9), s.index[250:])); trs.append(pd.Series(a[250:, 0] / max(a[250:].std(), 1e-9), s.index[250:])); sa, sb = sharpe(a, K["ppy"]) if a[250:].std() > 0 else 0., sharpe(b, K["ppy"]) if b[250:].std() > 0 else 0.; o.append(sa); h.append(sb); lv.append(np.log(np.maximum(v[100:], 1e-6)).std())
     f = lambda ix: facts_list([keep[i] for i in ix]); base = f(range(len(keep))); rng = np.random.default_rng(1); bs = [f(rng.integers(0, len(keep), len(keep))) for _ in range(30 if len(keep) > 3 else 1)]
-    r = {k: [base[k], float(np.std([b[k] for b in bs]))] for k in base}; d = np.array(o) - np.array(h); A_ = K["ppy"] ** .5; r["hold_sharpe"] = [float(np.mean(h)), 0.]; r["trend_sharpe"] = [float(np.mean(o)), tse(trs) * A_]; r["trend_minus_hold"] = [float(d.mean()), tse(dif) * A_]; r["spread_log_vol"] = [float(np.mean(lv)), 0.]; r["yearly_vol"] = [float(np.median([k[0].std() for k in keep]) * K["ppy"] ** .5), 0.]; return r
+    r = {k: [base[k], float(np.std([b[k] for b in bs]))] for k in base}; d = np.array(o) - np.array(h); A_ = K["ppy"] ** .5; r["hold_sharpe"] = [float(np.mean(h)), 0.]; r["trend_sharpe"] = [float(np.mean(o)), tse(trs) * A_]; r["trend_minus_hold"] = [float(d.mean()), tse(dif) * A_]; r["spread_log_vol"] = [float(np.mean(lv)), 0.]; r["yearly_vol"] = [float(np.median(rv) * K["ppy"] ** .5), 0.]; return r
 def table(r, W, o, ppy):
     w = W[:, 0]; g = w * r[:, 0]; A = [(b - a, o[a:b + 1, 0].sum(), max(np.cumsum(g[a:b]).max(), 0), max(np.cumsum(g[a:b]).max(), 0) - g[a:b].sum()) for a, b in spells(w > 0)]; z = o[250:, 0]; z = (z - z.mean()) / max(z.std(), 1e-9); c = np.r_[0, np.cumsum(z)]; t = np.arange(61, len(z)); return np.array(A).reshape(-1, 4), (len(r) - 200) / ppy, float((z[t] * (c[t] - c[t - 60])).sum()), len(t)
 def facts_list(Q):
