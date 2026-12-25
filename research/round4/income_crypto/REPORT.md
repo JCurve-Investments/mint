@@ -2,7 +2,7 @@
 Paper only. All prices end on 30 June 2025. Points are a year on the whole account unless a line says otherwise; errors in brackets. Nobody has confirmed that AP may use Hyperliquid, Deribit, Binance contracts or staking services.
 
 ## Answer in short
-1. **No new income passed its registered test.** Six tests, none below 5% after correction for six (best .15). The project had already registered 218 tests before this round.
+1. **No new income passed its registered test.** Six tests, none below 5% after correction for six (best .14). The project had already registered 218 tests before this round.
 2. **The largest lead is selling short new coin contracts in their first month.** On Binance it made 10.2% (4.9) a contract since 2023, about 130 contracts a year. The gain sits in days 3 to 30 and is gone afterwards. On a second venue, Hyperliquid, it made 1.0% (9.4) on 27 contracts, which settles nothing.
 3. **The vault that takes over liquidations earned well but is fading:** 13.6% (4.0) above T-bills in its second year, 7.3% in the first half of 2025.
 4. **A staked coin held against a short contract is a small, steady lead.** It failed as registered.
@@ -13,11 +13,11 @@ Paper only. All prices end on 30 June 2025. Points are a year on the whole accou
 | Test | Main result | p, then after correction | Word |
 |---|---|---|---|
 | T1 Hyperliquid main vault, July 2023 to June 2025, on vault money | +56% (25); second year alone +13.6 (4.0) | .030, .15 | promising but unconfirmed |
-| T2 Staked ether and solana against short contracts, always held | -1.4% (5.2) on the pair's money | .60, 1 | no |
-| T2b Rule that steps out, 27 other staking coins | +2.3% (2.7); first run, with two faults of mine, +3.8 (1.7) | .20, .80 | cannot tell |
-| T3 Bitcoin and ether variance, capped, 20% of MINT's risk | +1.2 points (1.1); double cost +.3 | .14, .68 | cannot tell |
-| T5 New contracts, day 2 to 30, listings since 2023 | +10.2% (4.9) a contract; double cost +9.8; positive in all three years | .024, .15 | promising but unconfirmed |
-| T5b The same on Hyperliquid | +1.0% (9.4), 27 contracts | .46, 1 | cannot tell |
+| T2 Staked ether and solana against short contracts, always held | -1.4% (5.2) on the pair's money | .60, .91 | no |
+| T2b Rule that steps out, 27 other staking coins | +2.3% (2.7); first run, with two faults of mine, +3.8 (1.7) | .20, .61 | cannot tell |
+| T3 Bitcoin and ether variance, capped, 20% of MINT's risk | +1.2 points (1.1); double cost +.3 | .14, .54 | cannot tell |
+| T5 New contracts, day 2 to 30, listings since 2023 | +10.2% (4.9) a contract; double cost +9.8; positive in all three years | .024, .14 | promising but unconfirmed |
+| T5b The same on Hyperliquid | +1.0% (9.4), 27 contracts | .46, .91 | cannot tell |
 
 ## Cycles on the new contracts
 | Cycle | Hypothesis | Experiment | Result | Flaw found | Corrective action | Updated result |
@@ -45,8 +45,8 @@ On ether alone the 40% form gives +1.7 (.9). If the margin itself earns T-bill i
 ## Where the vault's money came from
 - Its profit was $67 million from July 2023. The liquidation accounts made $15 million, the two trading strategies $2.5 million. The remaining $50 million is not shown by the public accounts I could read. Fees and closed strategies are the likely source, but I cannot prove it.
 - The income has no visible link with Bitcoin or other coins (R² about 0).
-- It earned $1.38 for each $10,000 traded in early 2024 and $.14 in early 2025. When the vault is ten times larger, the yearly rate is lower by about 53 points for each unit of log size (11). New deposits share the same pot.
-- In the two weeks up to 26 March 2025 (the JELLY attack) the record shows a profit, because the venue set the closing price itself. The public record has one point every one to two weeks, so deeper falls in between are hidden.
+- It earned $1.38 for each $10,000 traded in early 2024 and $.14 in early 2025. Since 2024 each doubling of the vault went with a yearly rate about 37 points lower (8), though time passed too. New deposits share the same pot.
+- In the two weeks up to 26 March 2025 (the JELLY attack) the record shows a profit, and by public accounts the venue set the closing price itself. The public record has one point every one to two weeks, so deeper falls in between are hidden.
 
 ## Closed or not testable
 - **Selling spikes in market-wide rises** was tested before (grand2/forced) and lost 1.03, .06 and .23 points in three periods.
@@ -71,6 +71,6 @@ Plan means half the past gain for new contracts, +.2 on its own money for the st
 ## Faults and limits
 - Two faults in T2b, described above, were found only after its first result.
 - The rule band (cycle 2), the 40% margin and the split by venue were chosen after looking.
-- Every Binance listing to May 2025 is now used. Only new listings can test the lead: a paper record of about 130 a year needs roughly two years to show a true 10%.
+- Every Binance listing to May 2025 is now used. Only new listings can test the lead: a paper record needs about two and a half years before a true 10% stands two errors from zero.
 - New contracts are filled at daily closes with .15% cost. Forced closing by the exchange, a missing right to sell and limits on new contracts are not modelled.
 - The capped variance is built from the volatility index, not from real option prices. My price for the cap is a guess.
