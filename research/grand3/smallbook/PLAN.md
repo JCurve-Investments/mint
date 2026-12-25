@@ -27,3 +27,9 @@ Written before any outcome below was computed. Paper only, nothing after 30 June
 **Grid:** trend 0 to 100% by 10 (plus 5%), pot 0/5/10%, event cash 0/5/10/15/20/25%, reserve 0/20/40%. Main mix by size: highest middle return with a middle fall under 5%, and one under 2%. For every goal the mix with the best chance is searched on one half of the histories and its chance reported on the other half.
 **Goals:** 30/5, 30/3, 30/1, 25/5, 20/5, 20/2, 15/2, 15/1, fall under 1%. **What decides:** chance of the goal in the upper against the lower half of each drawn unknown. Time a paper record needs to separate E above from below the needed level, from the weekly noise of the thinned series.
 **Attacks on the best cell:** income ends after one year; exchange or Kalshi fails with all cash there; costs double; cancelled trades (half of the event profit gone); fills a tenth; MINT earns nothing; all but one together.
+
+# Changes after the plan (all in the calculation of parts 2 to 4, none in X1 and X2)
+1. Ratio of part 1: X1 gave 1.01. The lower figure of the opened USDC months, on public trades, is used instead: .89 x .89 = .79.
+2. The trend may also stand wholly in funds at any size (the plan mixed it with the exchange form whenever 25% allowed). Trend shares of 5 and 15% and event cash of $5,000 at $250,000 were added to the grid.
+3. The bad week shrinks with the number of fills when these fall under the reviewer's middle figure. Thin orders: USDC pairs only, one coin of cash, 12 months.
+4. Added after the first results: today's number of bids (ten times as many bids to stand behind), looser assumptions, event income as a fixed number. SMALL2 has 10% at Kalshi, not the 20% of the best cell, because it loses half as much if Kalshi fails and because today's books make the last dollars doubtful. This was chosen after seeing the table.
