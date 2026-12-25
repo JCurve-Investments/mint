@@ -36,7 +36,7 @@ if __name__=='__main__':
             A,I=group(list(S),rate,**kw);m=show_(nm,A,I,R)
             if nm=='rule': print(pd.DataFrame(I).T.to_string());R['coins']=I;show_('ETH+SOL',A[['ETH','SOL']],I,R);A.to_csv(O+'t2c2.csv')
     else:
-        for nm,kw in(('rule',{}),('half reward',dict(half=.5)),('no reward',dict(half=0.)),('double cost',dict(cost=.003)),('no emergency',dict(em=-9.))):
+        for nm,kw in[(n,dict(up=4.,dn=-4.)|k) for n,k in(('rule',{}),('half reward',dict(half=.5)),('no reward',dict(half=0.)),('double cost',dict(cost=.003)),('band 2',dict(up=2.,dn=-2.)),('always in',dict(up=-999.,dn=-9999.,em=-9.)))]:
             A,I=group(list(S2),rate2,wait=30,**kw);m=show_(nm,A,I,R)
             if nm=='rule': print(pd.DataFrame(I).T.to_string());R['coins']=I;A.to_csv(O+'t2c3.csv')
     json.dump(clean(R),open(OUT+f't2_{k}.json','w'),indent=1)
