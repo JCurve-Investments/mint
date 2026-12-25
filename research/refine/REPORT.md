@@ -176,6 +176,7 @@ January 2020 to June 2025. All figures in a column belong to the same portfolio.
 | Gap to a 1% fall (10 years) | 21 | 21 | 10 | 9 | 16 | 15 | 18 |
 
 - Tax lines are examples only. Your country and rates are not confirmed.
+- The company loss covers an exchange, a coin or gold fund, or the insurance fund. **It leaves out the broker, which holds about 77% of the refined account.** What a failing broker would cost was not worked out; Round IV is studying it.
 - The company-loss figure of 25 for GROWTH and full trend is carried over from MINT's version 2, which was not rerun for them. Version 1 gave 19 and 21.
 - CORE without its insurance fund needs only $50,000. It earned 16.4% with a 5.7% fall, and the plan is 10.1%.
 - MINT and GROWTH could probably run at tens of millions. Crash orders fade above about $1 million, which limits CORE and GROWTH to about $10 million.
