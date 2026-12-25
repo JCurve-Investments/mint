@@ -7,8 +7,8 @@ RAW = os.environ.get("E8_RAW", "/tmp/e8/raw"); END = pd.Timestamp("2025-07-01");
 CE, D, Q, CK, G, B, WAY, DUE, KIND, ALIVE, PF, FIX, BK, V, SPR, NS = 0, 2, 4, 6, 8, 10, 11, 12, 13, 14, 16, 17, 18, 40, 44, 46
 # books: BK+4*j = held, index, peak, v ; SPR: last w, last gold size
 # ---- parameters
-PN = ["S", "Sband", "C", "Clo", "Chi", "Dt", "Dlo", "Dhi", "delay", "chk", "haircut", "mm", "fc", "s0", "s1", "cx", "cf", "both", "borrow", "ffee", "gc", "gfee", "liqfee", "act", "fundhours", "trig", "bdt", "gdt", "autoconv", "autofee", "stop", "stopslip"]
-BASE = dict(S=.375, Sband=.0375, C=.24, Clo=.168, Chi=.312, Dt=0., Dlo=-.05, Dhi=.05, delay=24, chk=0, haircut=.95, mm=.01, fc=.0005, s0=.0003, s1=.02, cx=.001, cf=.0005, both=.0002, borrow=.05, ffee=.0025, gc=.0005, gfee=.001, liqfee=.01, act=1, fundhours=0, trig=0, bdt=.02, gdt=.02, autoconv=0, autofee=.005, stop=0, stopslip=.01)
+PN = ["S", "Sband", "C", "Clo", "Chi", "Dt", "Dlo", "Dhi", "delay", "chk", "haircut", "mm", "fc", "s0", "s1", "cx", "cf", "both", "borrow", "ffee", "gc", "gfee", "liqfee", "act", "fundhours", "trig", "bdt", "gdt", "autoconv", "autofee", "stop", "stopslip", "sellfund", "vstorm", "Sstorm", "rcap", "stoplink"]
+BASE = dict(S=.375, Sband=.0375, C=.24, Clo=.168, Chi=.312, Dt=0., Dlo=-.05, Dhi=.05, delay=24, chk=0, haircut=.95, mm=.01, fc=.0005, s0=.0003, s1=.02, cx=.001, cf=.0005, both=.0002, borrow=.05, ffee=.0025, gc=.0005, gfee=.001, liqfee=.01, act=1, fundhours=0, trig=0, bdt=.02, gdt=.02, autoconv=0, autofee=.005, stop=0, stopslip=.01, sellfund=0, vstorm=9., Sstorm=.375, rcap=99., stoplink=0)
 def par(**k): assert set(k) <= set(PN), k; return np.array([float({**BASE, **k}[n]) for n in PN])
 AC = ["coin", "contract", "gold", "tbill", "borrow", "funding", "fees_fund", "cost_btc", "cost_correct", "cost_refill", "cost_gold", "liq", "lost"]
 OUT = ["E", "cx1", "cx2", "d1", "d2", "k1", "k2", "g1", "g2", "bills", "way", "Qnet", "cover_up", "closed", "X", "S", "moves", "err", "cover_dn", "w"]
@@ -31,7 +31,7 @@ def jump(st, k, p, hc, mm, up):
 def sim(P, Hi, Lo, F, I, ny, gp, gdec, wg, t0, t1, st, x, m, mk, hcs, blk, noex, acc, out, rec):
     """Steps from moment t0 (state st already valid there, that moment's orders done) to t1. m: factor on price per hour since t0 (stress path), mk: mark over price, hcs: haircut (nan = base),
     blk: 1 = no transfers, noex: 1 = no orders possible. Returns first closing hour or -1."""
-    S, Sb, C, Clo, Chi, Dt, Dlo, Dhi, delay, chk, hc0, mm, fc, s0, s1, cx, cf, both, bor, ffee, gc, gfee, lq, act, fundh, trig, bdt, gdt, autoc, afee, stop, sslip = x
+    S, Sb, C, Clo, Chi, Dt, Dlo, Dhi, delay, chk, hc0, mm, fc, s0, s1, cx, cf, both, bor, ffee, gc, gfee, lq, act, fundh, trig, bdt, gdt, autoc, afee, stop, sslip, sellf, vst, Sst, rcap, slink = x
     first = -1; E0 = 0.; n = len(m); done = 0
     def_ = 0
     p = P[t0] * m[0]
@@ -48,9 +48,10 @@ def sim(P, Hi, Lo, F, I, ny, gp, gdec, wg, t0, t1, st, x, m, mk, hcs, blk, noex,
                 for z in (hi, lo):
                     pm = z * (mark if z >= pp else 2 - mark)
                     if st[Q + k] != 0 and stop > 0 and z == hi and st[Q + k] < 0 and z >= pp:   # standing orders: buy back the short and sell the same coins when cover per dollar short falls under `stop`
-                        qa = -st[Q + k]; e = eq_at(st, k, pm, pp, hc, mm)
-                        if e < stop * qa * pm:
-                            r = min(qa, st[CE + k]); gap = sslip * r * z; st[D + k] += -r * (z - pp) + r * z - gap - r * z * (cx + fc); acc[8] -= gap + r * z * (cx + fc); acc[1] += -r * (z - pp); acc[0] += r * (z - pp); st[CE + k] -= r; st[Q + k] += r
+                        qa = -st[Q + k]; den = qa * (1 + mm + stop) - hc * st[CE + k]; pt = (st[D + k] + qa * pp) / den if den > 0 else 1e18   # mark at which the orders go off if trading is continuous
+                        if pt < pm and st[CE + k] > 0 and (slink == 0 or eq_at(st, k, pm, pp, hc, mm) >= 0):                          # slink = 1: a gap jumps over the orders
+                            zt = max(pt * z / pm, pp) if slink == 0 else z
+                            r = min(qa, st[CE + k]); gap = sslip * r * zt; c = r * zt * (cx + fc); st[D + k] += -r * (zt - pp) + r * zt - gap - c; acc[8] -= gap + c; acc[1] -= r * (zt - pp); acc[0] += r * (zt - pp); st[CE + k] -= r; st[Q + k] += r
                     if st[Q + k] != 0 and eq_at(st, k, pm, pp, hc, mm) < 0:
                         g = st[Q + k] * (pm - pp); c = lq * abs(st[Q + k]) * pm; st[D + k] += g - c; acc[1] += g; acc[11] -= c; st[Q + k] = 0; closed += 1
                         if first < 0: first = i
@@ -69,6 +70,9 @@ def sim(P, Hi, Lo, F, I, ny, gp, gdec, wg, t0, t1, st, x, m, mk, hcs, blk, noex,
         nal = st[ALIVE] + st[ALIVE + 1]
         S1 = lambda: 0
         coins = (st[CE] + st[CE + 1] + st[CK] + st[CK + 1]) * p; E = coins + st[D] + st[D + 1] + st[B] + st[WAY] + (st[G] + st[G + 1]) * gp[day]
+        if E <= 1e-3 * E0:                                      # the account is gone (only in invented paths)
+            if rec: out[i:] = 0.; out[i:, 13] = 1.
+            return first if first > 0 else i
         # 3. money that arrives, sized now. KIND 1 dollars, 2 coins, 3 both
         if st[DUE] > 0 and t >= st[DUE] and b_ == 0 and nx == 0 and nal > 0 and (fundh == 0 or ny[t] == 1):
             exc = (st[CE] * st[ALIVE] + st[CE + 1] * st[ALIVE + 1]) * p; exd = st[D] * st[ALIVE] + st[D + 1] * st[ALIVE + 1]; way = st[WAY]; did = 0
@@ -110,17 +114,28 @@ def sim(P, Hi, Lo, F, I, ny, gp, gdec, wg, t0, t1, st, x, m, mk, hcs, blk, noex,
             st[SPR + 1] = wg[day]
         # 6. correction of coins at 00:00
         if h == 0 and nx == 0 and nal > 0:
-            ct = st[CE] + st[CE + 1] + st[CK] + st[CK + 1]; u = S * E - ct * p
+            ct = st[CE] + st[CE + 1] + st[CK] + st[CK + 1]; Sn = Sst if np.sqrt(max(st[BK + 3], 0)) > vst else S; u = Sn * E - ct * p
+            if u > 0 and rcap < 99 and nal < 2:                    # only after one exchange has failed
+                room = rcap * (st[CE] * st[ALIVE] + st[CE + 1] * st[ALIVE + 1]) * p + (st[Q] + st[Q + 1]) * p; u = min(u, max(room, 0.))
             if abs(u) > Sb * E and st[PF] == 0:
+                goal = ct * p + u
+                if u < 0 and sellf > 0 and (fundh == 0 or (t + 15 < len(ny) and ny[t + 15] == 1)):   # too many coins: exchanges keep up to C, the rest leaves the coin funds, money to the broker
+                    exc = (st[CE] * st[ALIVE] + st[CE + 1] * st[ALIVE + 1]) * p; fromf = min(-u - min(-u, max(exc - C * E, 0.)), (st[CK] + st[CK + 1]) * p)
+                    if fromf > 0:
+                        fr = fromf / ((st[CK] + st[CK + 1]) * p); c = fromf * (cf + fc + both); acc[8] -= c; st[B] += fromf * (1 - cf - both)
+                        for k in range(2):
+                            st[CK + k] -= st[CK + k] * fr
+                            if st[ALIVE + k] > 0: st[Q + k] += fromf / p / nal; st[D + k] -= fromf * fc / nal
+                        u += fromf
                 if u < 0:
-                    exc = (st[CE] * st[ALIVE] + st[CE + 1] * st[ALIVE + 1]) * p; u = max(u, -exc); c = -u * (cx + fc + both); acc[8] -= c
+                    exc = (st[CE] * st[ALIVE] + st[CE + 1] * st[ALIVE + 1]) * p; u = min(max(u, -exc), -1e-12); c = -u * (cx + fc + both); acc[8] -= c
                     for k in range(2):
                         if st[ALIVE + k] > 0: a = u * st[CE + k] * p / exc if exc > 0 else 0.; st[CE + k] += a / p; st[D + k] -= a; st[Q + k] -= u / p / nal; st[D + k] -= c / nal
                 else:
                     for k in range(2):
                         if st[ALIVE + k] > 0:
                             a = min(max(st[D + k], 0.) / (1 + cx + fc + both), u / nal); c = a * (cx + fc + both); st[CE + k] += a / p; st[D + k] -= a + c; st[Q + k] -= a / p; acc[8] -= c
-                    r = S * E - (st[CE] + st[CE + 1] + st[CK] + st[CK + 1]) * p
+                    r = goal - (st[CE] + st[CE + 1] + st[CK] + st[CK + 1]) * p
                     if r > 1e-6 * E:
                         if fundh > 0: st[PF] = r
                         else:
@@ -214,3 +229,23 @@ W20, W15 = ("2020-01-01", "2025-06-26"), ("2015-10-01", "2025-06-26")
 def gf(E, w):
     """growth and worst fall on daily closes; day d's close is the value at 00:00 of d+1."""
     e = E[E.index.hour == 0]; e = e[pd.Timestamp(w[0]):pd.Timestamp(w[1]) + pd.Timedelta(days=1)]; n = (e.index[-1] - e.index[0]).days; return 100 * ((e.iloc[-1] / e.iloc[0]) ** (365 / n) - 1), -100 * (e / e.cummax() - 1).min()
+
+@njit(cache=True)
+def batch(P, Hi, Lo, F, I, ny, gp, gdec, wg, T, SS, H, x, m, mk, hcs, blk, noex):
+    """The same scenario started from every state in SS (one per moment in T), H hours long. Rows: first closing hour, value at the end / start, lowest value / start, lowest bills / value at start."""
+    n = len(T); R = np.zeros((n, 6)); acc = np.zeros(13); out = np.zeros((H + 1, 20))
+    for a in range(n):
+        st = SS[a].copy(); t0 = int(T[a]); t1 = min(t0 + H, len(P) - 1); p = P[t0]; E = (st[0] + st[1] + st[6] + st[7]) * p + st[2] + st[3] + st[10] + st[11] + (st[8] + st[9]) * gp[t0 // 24]
+        R[a, 0] = sim(P, Hi, Lo, F, I, ny, gp, gdec, wg, t0, t1, st, x, m, mk, hcs, blk, noex, acc, out, True); R[a, 1] = out[t1 - t0, 0] / E; q = out[1:t1 - t0 + 1]; R[a, 2] = q[:, 0].min() / E; R[a, 3] = q[:, 9].min() / E; R[a, 4] = q[:, 13].sum(); R[a, 5] = E
+    return R
+KM = ("P", "Hi", "Lo", "F", "I", "ny", "gp", "gdec", "wg")
+def states(M, x, every=24, t0=24):
+    """state after the orders of each moment t0 + k*every; stepping equals one long run (checked)."""
+    st = start(M, x); acc = np.zeros(13); T = np.arange(t0, len(M["P"]) - 1, every); SS = np.zeros((len(T), NS)); o = np.zeros((every + 1, 20))
+    for i, t in enumerate(T):
+        SS[i] = st
+        if i + 1 < len(T): sim(*[M[k] for k in KM], t, t + every, st, x, one, one, nan, zero, zero, acc, o, False)
+    return T, SS
+def shock(M, x, T, SS, H, m=one, mk=one, hc=nan, blk=zero, noex=zero):
+    L = max(map(len, (m, mk, hc, blk, noex))); ext = lambda a, v: np.r_[a, np.full(L - len(a), v)].astype(float)
+    return batch(*[M[k] for k in KM], T.astype(np.int64), SS, H, x, ext(m, m[-1]), ext(mk, 1.), ext(hc, np.nan), ext(blk, 0.), ext(noex, 0.))
