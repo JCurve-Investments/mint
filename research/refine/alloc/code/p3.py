@@ -1,17 +1,7 @@
 """Part 3: frontier."""
 from base2 import *; O={}; D=TB.index; base=K.ledger(M3,m2['wb'],m2['wg'],'best').total.reindex(D); n=len(D); t=TB.values; bill=t.mean()*365
 xt=(base-TB).values; sT=xt.std()*365**.5; k_,r_,c_=level(xK,.5).values/.10,level(xR,.5).values,level(xC,3.).values                  # per dollar
-@njit(cache=True)
-def paths(ix,z,add):
-    """z: daily returns of one mix, add: extra per history; returns growth a year and worst fall at closes for two horizons"""
-    B,N=ix.shape; o=np.empty((B,4))
-    for b in range(B):
-        e=0.; pk=0.; f=0.
-        for i in range(N):
-            e+=np.log1p(z[ix[b,i]]+add[b]); pk=max(pk,e); f=max(f,pk-e)
-            if i==2007: o[b,0]=100*(np.exp(e*365/2008)-1); o[b,1]=100*(1-np.exp(-f))
-        o[b,2]=100*(np.exp(e*365/N)-1); o[b,3]=100*(1-np.exp(-f))
-    return o
+from sim import paths
 def book(w,c,re,s): return t+w*xt+c*k_+re*r_+s*c_
 def draws(B,seed=8,mid=14.,sd=4.6): g=np.random.default_rng(seed); return g.normal(mid,sd,B),g.uniform(0,1,B)-.5,g.uniform(0,1,B)-.5,g.uniform(0,6,B)-3.
 def plan(m,B,J,mid=14.):
