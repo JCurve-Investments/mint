@@ -1,0 +1,52 @@
+# FWD-MIX: CORE, GROWTH and SPREAD beside Best MINT, on new days
+Written 25 December 2026, before the first day (1 January 2027, 00:00 UTC). Paper only: no account, key, purchase or order exists in this code. AP approved separate paper challengers on 25 December 2026. **Best MINT stays the official benchmark. It is copied from its own log and never changed here.** This file and `mix.py` are frozen by SHA-256 in `log/frozen.json`; a change stops the program.
+
+## Accounts, $10,000 each, all starting in cash
+| Account | Weights | Taken from |
+|---|---|---|
+| Best MINT | 100% | FWD-V1's log, "version 1" |
+| MINT + 200-day | 100% | FWD-LONG200's log |
+| 60% Best MINT + T-bills | 60 / 40 | FWD-V1's log |
+| **GROWTH** | 90% MINT + 200-day, 10% dollars for crash orders | FWD-LONG200's log, crash record |
+| **CORE** | 60% regulated trend with the 200-day rule, 20% fund reserve, 10% catastrophe fund (SHRIX), 10% dollars for crash orders | own positions at real closes |
+| CORE without SHRIX | the same, the fund's 10% in T-bills | own positions |
+| SPREAD (candidate, no verdict) | 25% coin on an exchange, 25% coin in IBIT and FBTC, 50% gold in GLDM and PHYS | own positions; ../portfolio/SPREAD_SPEC.md |
+
+**SHRIX cannot be held with $10,000.** Its stated minimum is $25 million ([Morningstar](https://www.morningstar.com/funds/xnas/shrix/quote), [Weiss](https://weissratings.com/en/mutual-fund/shrix-nasdaq/comparison)); it is sold mainly through approved advisers, who may set other minimums ([SEC filing, 2016](https://www.sec.gov/Archives/edgar/data/0001559992/000089418916008120/srt-reinsurance_497c.htm)). No broker minimum or fee for private persons was found. CORE is kept as approved and buys at the published asset value as if that were allowed. "CORE without SHRIX" is the form a $10,000 account can hold and always stands beside it.
+
+## Rules
+- **Trend in funds (CORE, half Bitcoin, half gold).** Bitcoin: decided on Coinbase's 15:00 New York price, traded at IBIT's close, share-market days only. In when the price is above its price 30 days earlier. Size = 40% / yearly swing (squared daily moves, 20-day half-life), half below the 200-day average, half while this book is over 15% under its best, at most 85%. Changed only for more than 20 points, a switch off or a crossing of the average. Gold: the decisions FWD-LONG200 logs, traded in GLDM at the next close.
+- **Fund reserve.** Half IBIT, half BITI (short futures), on when the middle of five sessions' yearly CME premium (BTC=F against Coinbase at 16:00) is over 10%, off below the T-bill rate, one session later; reset when the halves are more than 5% (plus $60) apart. The idle money of CORE's Bitcoin half follows the same rule. Otherwise T-bills. At $10,000 this part has earned nothing since 2022 in the past test.
+- **SPREAD.** Four look-backs (15, 30, 60, 120 days), on the exchange at 00, 06, 12, 18 UTC (sixteen books), in funds at 15:00. Dollars on the exchange earn nothing except crash orders, which use at most 10% of the account and only what is idle.
+- **Crash orders.** Form C's fills in the crash record (../record_job). An order counts as weight x share really tradable for $100 five seconds late x result at .40 / .60% fees, on the day of sale; the result at .60 / 1.20% is saved beside it. Until that record has fills the dollars earn **nothing**; no income is assumed. The ready dollars never earn interest. Open orders show only when sold, so falls inside a crash day are understated.
+- **Monthly reset to the weights:** accounts made of logs at 00:00 UTC on the 1st, accounts with funds at the first session's close. In between, holdings drift.
+- **Whole shares**, rounded down; SHRIX in thousandths. Payouts are booked on their day and wait in T-bills.
+- **Costs, always inside the results and shown:** Bitcoin funds .05% + 2% of the day's swing; coins .08% + the same; gold .32% + the same (as Best MINT, more than real gold funds should cost); reserve .05%; T-bills less .10% a year. Fund fees are in the prices. The two running tests leave out daily resets and the gold fund's fee, about .5 points a year in favour of Best MINT and GROWTH; this is said in every report and not corrected.
+
+## Sources and time
+A day is a UTC day. Coins are valued at its end, funds at that day's New York close (weekends: the last one), SHRIX at its asset value. Yahoo daily closes, one request a symbol a run; after a refusal no more requests in that run. No second free source for closes answers from here (Nasdaq and Stooq are blocked), so Yahoo's silence means waiting. T-bills: FRED DTB3, the rate of the day before. Bitcoin: Coinbase hourly.
+- The first value seen is saved in `log/inputs.csv` and stays. All rows are worked out again from it at each run and must agree with `log/daily.csv`.
+- **An unknown price is never filled: that day and all later ones wait.** Only if the source has later days but, five days on, still none for that one, there was no close: nothing is traded in that fund, the row says so.
+- If FWD-V1 is silent for a week or ends (its limit is 365 days), the same rule's account inside FWD-LONG200 takes over, said in the row. If the crash record is silent for a week, those days earn zero and late sales count on the next day.
+- More than 5% of days with a remark: no verdict.
+
+## What is judged
+Two primary questions: **CORE, and GROWTH, each against Best MINT held together with T-bills at the same planned swing.** Planned swings a year (past test, crash orders at zero): Best MINT 14.2, CORE 8.7, GROWTH 12.3, SPREAD 12.8. So CORE is compared with .613 Best MINT + .387 T-bills, GROWTH with .866 + .134. The shares never change.
+Looks after 12, 24 and 36 complete months only (`mix.py look`). Monthly differences, one-sided Student p. Pass: below .0083 (5% over two questions and three looks). Worse with the same certainty: stop. After 36 months: "not proven" and end. SPREAD and CORE without SHRIX are shown, never judged. Totals may be reported at any time, a gain over the benchmark only at a look.
+
+**Power, honestly.** The link with MINT over a day is .75 for CORE and .98 for GROWTH. The error of a year's comparison is about 3 points.
+| If the true gain is | CORE passes by 36 months | GROWTH passes by 36 months | Years for four chances in five, CORE / GROWTH |
+|---|---|---|---|
+| 1 point a year | 3% | 3% | 106 / 89 |
+| 2 points | 9% | 10% | 27 / 22 |
+| 3 points | 20% | 25% | 12 / 10 |
+| 5 points | 59% | 67% | - |
+
+The reviewed past gain is 2.4 (2.5) for CORE and 1.5 (1.4) for GROWTH with crash orders at half. **"Not proven" is the expected end.** What the accounts can show earlier: real costs, whole shares, how often sources fail, real falls and shares at one company.
+
+**Early marks, checked at each run.** Under the best value: CORE 10% review, 15% stop; GROWTH 15% and 20%; SPREAD 15% and 18% (review only by its own specification). A stop mark ends the claim that the account can be used; the record goes on.
+
+**Risk report** (`mix.py report`): worst fall, swing, costs, largest share at one company, and how many companies hold over 25%, 10% and 5%. IBIT and the crash dollars are counted together at Coinbase, which keeps IBIT's coins and is the crash record's exchange. Best MINT and GROWTH hold about half at one exchange. SPREAD may not use Coinbase as its exchange, but its crash orders are recorded there.
+
+## Not shown
+The failure of an exchange or fund, taxes, whether AP's country allows these US funds, refusals and queues for crash orders, broker fees for a fund like SHRIX.

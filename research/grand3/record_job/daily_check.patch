@@ -1,0 +1,66 @@
+diff --git a/research/forward_checks/daily_check.py b/research/forward_checks/daily_check.py
+index b982908..27d5ff0 100644
+--- a/research/forward_checks/daily_check.py
++++ b/research/forward_checks/daily_check.py
+@@ -25,6 +25,7 @@ V1, L200, HYB, SH = "research/ideal/forward/v14/", "research/dd/forward200/", "r
+ CAR, ONE, DIPS, ORD = "research/hybrid/carry/forward/", "research/hybrid/carry/forward2/", "research/confidence/dips_forward/", "research/intel1/orders_live/"
+ RISK, VOL, BRK, PIC = "research/resurrect/risk_report/", "research/volopt/fwdvol/", "research/breakthrough/forward/", "research/tech1/forward/"
+ MON, RES, REG = "research/p226/monthend_forward/", "research/grand/forward_reserve/", "research/grand/forward_regulated/"
++RES2, MIX, JOB = "research/grand/forward_reserve2/", "research/grand3/forward_mix/", "research/grand3/record_job/"
+ # branch -> files that must not change
+ RULES = {
+     "1hg7pr": [V1 + "FWD_V1_PREREG.md", V1 + "live.py", V1 + "log/config.json", "research/ideal/forward/tracker.py"],
+@@ -40,11 +41,15 @@ RULES = {
+     "c02dwl": [BRK + x for x in ("FWD_BRK_PREREG.md", "brk_fwd.py", "launch.json")],
+     "2rwvad": [PIC + x for x in ("FWD_PIC_PREREG.md", "reader.py", "evaluate.py", "markets.csv", "weights.npz")],
+     "1c393d": [MON + x for x in ("FWD_MONTHEND_PREREG.md", "monthend.py")],
+-    "vfmj4x": [RES + x for x in ("RULES.md", "reserve.py", "log/frozen.json")] + [REG + x for x in ("RULES.md", "regulated.py", "log/frozen.json")],
++    "vfmj4x": [RES + x for x in ("RULES.md", "reserve.py", "log/frozen.json")] + [REG + x for x in ("RULES.md", "regulated.py", "log/frozen.json")]
++              + [RES2 + x for x in ("RULES.md", "reserve.py", "log/frozen.json")] + [MIX + x for x in ("RULES.md", "mix.py", "log/frozen.json")]
++              + [JOB + x for x in ("bids/record_fixed.py", "crash/record_fixed.py", "log/frozen.json")],
+ }
+ OTHER = ["x4xtlq", "egg5ej", "gk1a1j", "tjn2iv"]
+ GROW_ONLY = [("1hg7pr", V1 + "log/decisions.csv"), ("5ehhq1", L200 + "log/decisions.csv"), ("evowtm", HYB + "log/journal.csv"), ("evowtm", SH + "log/decisions.csv"),
+-             ("ee9zkn", CAR + "log/decisions.csv"), ("ee9zkn", ONE + "log/decisions.csv"), ("5zn00n", DIPS + "log/decisions.csv")]
++             ("ee9zkn", CAR + "log/decisions.csv"), ("ee9zkn", ONE + "log/decisions.csv"), ("5zn00n", DIPS + "log/decisions.csv"),
++             ("vfmj4x", RES2 + "log/daily.csv"), ("vfmj4x", MIX + "log/inputs.csv"), ("vfmj4x", MIX + "log/daily.csv")]
++GROW_DIRS = [("vfmj4x", JOB + "log/bids"), ("vfmj4x", JOB + "log/crash")]      # one file a month, each may only grow
+ 
+ 
+ def git(*a, ok=True):
+@@ -119,8 +124,26 @@ def checks(now):
+     last = D.replace(day=1) - DAY         # last complete month
+     if D.day >= 8 and last.isoformat() >= "2027-01-31":
+         yield "FWD-RESERVE", miss([last.isoformat()], {r.get("day") or r.get("date") for r in rows("vfmj4x", RES + "log/daily.csv")})
++        yield "FWD-RESERVE2", miss([last.isoformat()], {r["day"] for r in rows("vfmj4x", RES2 + "log/daily.csv")})
+     if D.isoformat() >= "2027-01-25" and D.day >= 25:
+         yield "FWD-REGULATED", "" if any((r["day"][:7] == d[:7]) for r in rows("vfmj4x", REG + "log/daily.csv")) else f"no day of {d[:7]}"
++    if d >= "2027-01-04":                 # it may wait a day for a price; a longer wait is a problem
++        yield "FWD-MIX", "" if any(r["day"] >= (D - 2 * DAY).isoformat() for r in rows("vfmj4x", MIX + "log/daily.csv")) else f"no row since {(D - 2 * DAY).isoformat()}"
++    J = [json.loads(x) for f in files("vfmj4x", JOB + "log/summary")[-2:] for x in show("vfmj4x", f).splitlines() if x.strip()]
++    if J or d >= "2027-01-02":            # record job at 00:35, 04:35 ... UTC; a summary arrives within 80 minutes. Checked from its first run on
++        have, slots = {x["job"][:11] + f"{int(x['job'][11:13]) // 4 * 4:02d}" for x in J}, []
++        t = now.replace(hour=now.hour // 4 * 4, minute=35, second=0, microsecond=0)
++        while t > now - dt.timedelta(hours=26):
++            if t + dt.timedelta(minutes=80) <= now and (not J or t.strftime("%Y-%m-%dT%H:%M:%SZ") >= J[0]["job"][:16]):
++                slots.append(t.strftime("%Y-%m-%dT%H"))
++            t -= dt.timedelta(hours=4)
++        yield "Record job: runs", miss(slots[::-1], have)
++        late = [x["job"] for x in J if x["job"] >= (now - DAY).isoformat() and x["steps"].get("bids", {}).get("window") and not x["steps"]["bids"].get("before_start")]
++        yield "Record job: bids committed before their hour", ", ".join(late)
++        for step in ("bids", "crash", "thin"):
++            o = next((x["steps"][step] for x in reversed(J) if step in x["steps"]), None)
++            if o:
++                yield f"Record job: {step}", "" if o["ok"] or o["in_a_row"] < 2 else f"failed {o['in_a_row']} times in a row"
+     J = [json.loads(x) for m_ in {y[:7]} for x in show("5zn00n", f"research/eight/forward/{m_}.jsonl").splitlines() if x.strip()]
+     yield "Collection: exchange flows and order book", miss([y], {j["fetched"][:10] for j in J})
+     if D.weekday() in (1, 2, 3, 4, 5) and d >= "2026-12-25":
+@@ -171,7 +194,7 @@ def cmd_run():
+     out.append(("Rule files", "changed: " + ", ".join(ch) if ch else ""))
+     seen = json.load(open(SEEN)) if os.path.exists(SEEN) else {}
+     alt = []
+-    for b, p in GROW_ONLY:
++    for b, p in GROW_ONLY + [(b, f) for b, folder in GROW_DIRS for f in files(b, folder)]:
+         x, k = show(b, p).encode(), f"{b}:{p}"
+         if k in seen and hashlib.sha256(x[:seen[k]["bytes"]]).hexdigest() != seen[k]["sha256"]:
+             alt.append(k)                 # keep the old mark, so that the problem stays visible

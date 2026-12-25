@@ -1,0 +1,1 @@
+Slot for the thin-pair record, switched off. To switch it on after its review: copy the reviewed program here unchanged as `record_thin.py` and write its SHA-256 into a file named `ON` in this folder. The job then runs it once a day, from 06 UTC. Without the file `ON` nothing happens.
