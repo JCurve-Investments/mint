@@ -25,10 +25,10 @@ def run(v,d,frac=.2,hold=7*86400,cost=.002,shift=0,val=None):
         x=j+1+q[0] if len(q) else min(e,n-1); px=tg if len(q) else c[x]
         R.append((t[j],V[j-1],b,px,(px/b-1-cost)*100,(t[x]-t[j])/3600,100*(l[j:x+1].min()/b-1),v[j,5])); i=x+1; k=np.searchsorted(hit,i)
     return pd.DataFrame(R,columns="t V bid px net hours worst turn".split())
-def tab(P,d,loader=binance,**k):
+def tab(P,d,loader=binance,cap=False,**k):
     o=[]
     for p in P:
-        x=run(loader(p),d,**k); x.insert(0,"p",p); o.append(x)
+        v=loader(p); x=run(v,d,val=np.minimum(value(v),1.0) if cap else None,**k); x.insert(0,"p",p); o.append(x)
     x=pd.concat(o).sort_values("t"); x["ep"]=(x.t.diff().fillna(1e9)>7*86400).cumsum(); x["T"]=pd.to_datetime(x.t,unit="s"); return x
 def summ(x):
     if not len(x): return dict(fills=0)
