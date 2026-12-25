@@ -1,0 +1,29 @@
+# Plan of FINAL (written 25 December 2026, before any outcome of this team)
+Paper only. All prices, funding and rates are cut at 30 June 2025 on load and asserted. The 2026 funding levels in review A are information; no test uses them. The paper tests that began on 23 to 25 December 2026 are not opened.
+
+## Seen before this plan
+All reports and reviews of the round. From cost/: over 2020 to June 2025 Bitcoin's funding averaged about 11% in the trend and 4.4% out of it, and the frozen 10% rule was no better than an always-on pair. So I already expect that a Bitcoin rule will earn about nothing in the past. What I have not seen: any rule judged on other coins, and any rule with a narrow or theory-based band.
+
+## 1. Low funding rule (kind: paired choice; judged as insurance)
+**Theory.** Per dollar of the pair, "on" (coin held, contract short) earns funding f; "off" (coin sold, contract bought back; the trend is then held in contracts) earns T-bills. The difference is x = f - T - b with b = .7% (running cost, cost/ and review A). It does not depend on the trend. A switch costs c = .12% of the pair each way at fund or cheap coin fees (coin .05, contract .05, both legs .02), .17% at .10% and .47% at .40%. If x moves like a random walk with yearly swing s, the best rule waits until x is h past zero on either side, h = (1.5 c s^2)^(1/3). Funding returns to a middle level, so I also solve the same choice by dynamic programming for a daily AR(1) plus noise.
+**Rule family.** m = average funding of the last N complete days, a year. Leave when m < T + b - h; return when m > T + b + h. One N, one h, same on both sides.
+**Panel.** The first 30 coins listed with funding other than Bitcoin (listing order, so no choice by survival), 1 January 2020 to 30 June 2025, cut at their own last record. Fees .12% a switch (.17, .47 beside).
+**Choice.** N and s are estimated on the coins. Theory gives h. The grid N 3, 7, 14, 30, 60 and h 0, 1, 2, 3, 5, 8% is shown whole. I take the theory's rule, rounded to N in the grid and a whole percent, unless on the coins it trails the grid's best by more than .3 points a year per dollar of the pair; then the middle of the best region. Fixed and committed before Bitcoin is opened.
+**One look on Bitcoin**, January 2020 to 26 June 2025, on the whole account (pair = .375 of it): rule minus always-on, 91-day errors, by year, at .12, .17 and .47%.
+**Pass mark as insurance.** (a) Bitcoin: costs under .10 points of the account a year on average and under .5 in its worst year; (b) coins: gain not below zero by more than twice its error; (c) assumed paths of -5 and -12% for 6 and 12 months: saves at least half of what always-on loses against T-bills. All three: "take as insurance". It is never counted as income.
+**Assumed paths** (before and after: 8% funding, T-bills 4.3%): 0, -5, -12% for 3, 6, 12 months; 2, 3, 4% for three years. Arithmetic, no skill claimed. Daily noise of real coins added in a second version.
+**Power.** Bitcoin will give perhaps 5 to 15 switches. An income of .1 points a year cannot be told apart from zero. The look can only refute.
+**Neighbours:** N one step up and down, h plus and minus 1%. **Method check:** made-up funding with a lasting low period (must gain) and constant-level noise (must not gain); later funding changed: earlier choices must not move.
+
+## 2. Integration
+Reasoning from both rounds at reviewers' figures. New sums only where a joint effect needs one; each is named.
+
+## 3. Candidates (1 January 2020 to 26 June 2025, same costs, closes)
+1 Original Best MINT (record's rules and costs). 2 Refined Best MINT, safe form (16 points of coins at two exchanges, two coin funds, two gold funds, 2% and 3.75% zones). 3, 4 CORE original, refined. 5, 6 GROWTH original, refined (crash dollars apart at three exchanges). 7 "Best with supported Round III findings": the 200-day trend at full size, refined, plus crash orders on .10 of the account that the refined form leaves idle; event bids, thin pairs, slow clues, learner at 0. 8 any better design, only if one beats candidate 6 at equal swing by more than its error. Beside them, for small accounts: refined CORE without the insurance fund, and the plain rival 60% refined MINT + 200-day with T-bills.
+**Past** at the refined ledger; **planning** at review A's +.5 a year (0 to 1.2) times the trend share, on 14% a year at full size (swing of the belief 4.6), crash orders .5 (0 to 1), reserve .5 on its own money, insurance fund 3 (0 to 6), others 0. Falls by review B's logic: half the days since 2015, half since 2020, 91-day blocks, lower income taken off in proportion to risk, belief drawn anew in each history. 6,000 histories.
+**Tax cases, hypothetical, no country assumed:** none; 30% on the yearly net gain, losses carried forward; 30% on every winning sale, funding and interest received, no relief for losses. Average cost per instrument on the 6-hour ledger; tax paid at the end of each year. Crash orders, reserve and insurance fund are not known sale by sale: days (reserve: months, winning leg) stand in, labelled rough.
+**Frontier:** targets 1, 2, 3, 5, 7.5, 10%; trend 0 to 100%, crash dollars 0 to 10%, reserve 0 to 40%, no insurance fund. "Planned" = highest middle return whose middle 5.5-year fall is under the target.
+**Better design:** claimed only if it beats at equal swing by more than twice its error and at planning level.
+
+## 4. Whole and parts
+Remove one part at a time from Refined GROWTH and Refined CORE; the freed money goes to T-bills. Change in return, fall, return at equal swing, largest loss. Then add each part alone to T-bills and compare the sum of single gains with the whole. Five-year Monte Carlo at planning level with yearly failure chances of 1% an exchange, .5% a coin keeper (assumed, theft or fraud), .1% a fund or broker, nothing back; a second run adds a 50% Bitcoin day at 1% a year. Chances of 30/1, 20/10, 15/10, 10/5 and of losing money.
