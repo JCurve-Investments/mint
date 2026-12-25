@@ -1,10 +1,9 @@
 """Topic 2: five rules, one per cause of missed rises, on least-used coins (dead ones included) and new shares."""
 from com import *; import glob
 def markets():
-    U=set(pd.read_csv('/home/user/mint/research/refine/decide/out/unused_markets.csv').name.astype(str)); C=pd.read_parquet('/tmp/e8/raw/income/coins.parquet',columns=['s','date','c']); C['date']=pd.to_datetime(C.date); C=cut(C.set_index('date')); bn={'ADA','AVAX','BCH','DOGE','DOT','ETH','LINK','LTC','SOL','XRP','BTC'}; O={}
-    for k,g in C.groupby('s'):
-        b=k.replace('USDT','')
-        if len(g)>=500 and b not in bn and b not in U and k not in U: s=g.c.astype(float); s=s[s>0]; (O.__setitem__('c_'+b,(s,365,'coin')) if s.pct_change().std()>.01 else None)      # dollar tokens out
+    U=set(pd.read_csv('/home/user/mint/research/refine/decide/out/unused_markets.csv').name.astype(str)); bn={'ADA','AVAX','BCH','DOGE','DOT','ETH','LINK','LTC','SOL','XRP','BTC'}; O={}
+    for b,(q,_) in allcoins(500).items():
+        if b not in bn and b not in U and b+'USDT' not in U: O['c_'+b]=(q,365,'coin')
     for f in sorted(glob.glob(RP+'y/*.json')):
         s=ybar(f)
         if s is not None and len(s)>1500: s=s[s.pct_change().abs().fillna(0)<.6]; O['n_'+os.path.basename(f)[:-5]]=(s,252,'share')

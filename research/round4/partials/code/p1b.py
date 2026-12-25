@@ -53,8 +53,7 @@ def tests(A,kd,K=20,B=200,blk=1):
     O['markets']=[int(c.sum()),int((~c).sum())]; return O
 def extra():
     """least-used markets: coins outside the bench with 500+ days (dead ones included), not in decide's unused list; new Yahoo shares"""
-    import glob; A={}; kd={}; U=set(pd.read_csv('/home/user/mint/research/refine/decide/out/unused_markets.csv').name.astype(str)); C=pd.read_parquet('/tmp/e8/raw/income/coins.parquet',columns=['s','date','c']); C['date']=pd.to_datetime(C.date); C=C[C.date<END]; bench_={'ADA','AVAX','BCH','DOGE','DOT','ETH','LINK','LTC','SOL','XRP','BTC'}
-    S=[(f'c_{k}',g.set_index('date').c.astype(float),365,'coin') for k,g in C.groupby('s') if len(g)>=500 and k.replace('USDT','') not in bench_ and k not in U and k.replace('USDT','') not in U]+[(f'n_{os.path.basename(f)[:-5]}',ybar(f),252,'share') for f in sorted(glob.glob(RP+'y/*.json'))]
+    from p2b import markets; A={}; kd={}; S=[(k,*v) for k,v in markets().items()]
     for k,s,ppy,kind in S:
         if s is None or len(s)<500: continue
         if kind=='share': s=s[s.pct_change().abs().fillna(0)<.6]
