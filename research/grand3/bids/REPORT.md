@@ -1,3 +1,5 @@
+> **After review, 25 December 2026:** plan on $2,000 a year on Kalshi (0 to 5,000), $2,500 with Polymarket, and zero until access is cleared; the ranking gains less than stated. See ../review/bids/REVIEW.md. The text below is the team's own and was not changed.
+
 # Patient bids: who pays, why, and does it hold elsewhere? (Round III, 25 December 2026)
 **Answer.** The income is real in the old tapes and it is not a quirk of Kalshi. **Both rules, unchanged, passed on a second venue that no team had touched** (Polymarket, public chain record, where a trade is final). We now know why it did not grow with size, and one simple change mends most of that: **take the first order that runs through the bid, then withdraw.** It stays small: supply ends near $12,000 a year per venue at 100 contracts, before haircuts. **Two things can still make it zero for AP: access (reports say both venues are closed to residents of India) and today's much deeper books.** Paper only; no price after 30 June 2025 used here.
 

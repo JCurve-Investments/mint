@@ -1,3 +1,5 @@
+> **After review, 25 December 2026:** with thin pairs at 0: 13.9 / 4.6, or 7.4 / 4.0 if ten times the bids need cash. Not frozen, not running. See ../review/books/REVIEW.md. The text below is the team's own and was not changed.
+
 # SMALL2: an experimental paper book for a small account ($10,000)
 **Not proven, not achieved, not advice. Paper only.** Hypothetical access: a US broker, one large coin exchange, Kalshi. Without a lawyer's yes for Kalshi, that line is zero and its $1,000 stays in T-bills. Reports say India is on Kalshi's list of restricted places.
 

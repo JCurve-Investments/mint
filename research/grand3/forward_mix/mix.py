@@ -8,7 +8,7 @@
   mix.py check    do the sources answer? names and dates only, nothing is saved
   mix.py freeze   once, before the first day
 Standard library only. An unknown price is never filled: the day waits. The first value seen stays."""
-import calendar, csv, glob, hashlib, io, json, math, os, statistics, subprocess, sys, time, urllib.error, urllib.request
+import calendar, csv, glob, hashlib, http.client, io, json, math, os, statistics, subprocess, sys, time, urllib.error, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 H = os.path.dirname(os.path.abspath(__file__)); LOG = f"{H}/log"; CRASHLOG = f"{H}/../record_job/log/crash"; NY = ZoneInfo("America/New_York"); UTC = timezone.utc; ONE = timedelta(days=1)
@@ -23,7 +23,7 @@ MIX = {"CORE": dict(btc=.30, gold=.30, res=.20, cat=.10, crash=.10), "CORE witho
 SHARE = {"GROWTH": ("MINT + 200-day", .90), "60% Best MINT + T-bills": ("Best MINT", .60)}
 SWING = {"CORE": 8.7, "GROWTH": 12.3, "SPREAD": 12.8, "Best MINT": 14.2}; SCALE = {k: round(SWING[k] / SWING["Best MINT"], 3) for k in ("CORE", "GROWTH", "SPREAD")}       # planned yearly swings, fixed here
 STOP = {"CORE": (.10, .15), "CORE without SHRIX": (.10, .15), "GROWTH": (.15, .20), "SPREAD": (.15, .18)}; LIMITS = (.25, .10, .05); LOOK = (12, 24, 36); PASS = .05 / 6
-TB_FEE = .001; COIN_FUND = .0005; COIN_EX = .0008; GOLD = .0032; PAIR = .0005; ENTER = .10; GIVEUP = 7
+TB_FEE = .001; COIN_FUND = .0005; COIN_EX = .0008; GOLD = .0032; PAIR = .0005; ENTER = .10; GIVEUP = 7; V1_END = "2027-12-22"      # last of FWD-V1's 365 days
 IN = ["kind", "key", "sym", "value", "extra", "seen", "prev", "hash"]
 OUT = ["day", "book", "equity", "return", "mint", "btc", "gold", "reserve", "catastrophe", "crash", "bills", "cost", "cost_to_date", "coin_share", "gold_share", "company", "company_share", "at", "tbill", "note", "prev", "hash"]
 PARTS = ("mint", "btc", "gold", "reserve", "catastrophe", "crash", "bills")
@@ -38,6 +38,9 @@ def nyse(d):
     y = d.year; nth = lambda m, wd, n: date(y, m, 1) + timedelta((wd - date(y, m, 1).weekday()) % 7 + 7 * (n - 1)); a, b, c = y % 19, y // 100, y % 100; h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30; l = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7; m = (a + 11 * h + 22 * l) // 451; q = h + l - 7 * m + 114
     move = lambda x: x - ONE if x.weekday() == 5 else x + ONE if x.weekday() == 6 else x; ny = date(y, 1, 1); last = date(y, 5, 31)
     return d not in {ny + ONE if ny.weekday() == 6 else ny, nth(1, 0, 3), nth(2, 0, 3), date(y, q // 31, q % 31 + 1) - 2 * ONE, last - timedelta(last.weekday()), move(date(y, 6, 19)), move(date(y, 7, 4)), nth(9, 0, 1), nth(11, 3, 4), move(date(y, 12, 25))}
+def half(d):
+    """New York closes at 13:00: the day after Thanksgiving, 24 December, 3 July"""
+    return nyse(d) and (d.month == 11 and d.weekday() == 4 and not nyse(d - ONE) or (d.month, d.day) in ((12, 24), (7, 3)))
 def expiry(d):
     """last Friday of the month on which the CME month contract ends (or the session before); from the day after it, next month's"""
     def e(y, m):
@@ -194,7 +197,7 @@ def walk(K, start=START, stop=None, session=nyse, whole=True, books=None, warm=N
         r1, r2 = K.num("v1", d), K.num("l2", d); x1, x2 = K.ex("v1", d), K.ex("l2", d); crash = sum(booked.get(s, []))
         for x, n in ((x1, "FWD-V1"), (x2, "FWD-LONG200")):
             if x.get("void"): note.append(f"{n} marks the day as missing")
-            if x.get("from"): note.append(f"{n} silent: {x['from']}")
+            if x.get("from"): note.append(f"{n} {'over' if s > V1_END else 'silent'}: {x['from']}")
         if K.num("crashto", d) == 0: note.append("no crash record")
         def held(model):                                               # Bitcoin weight, gold weight and their swings now, in a MINT account
             L = [z for z in decs.get(model, []) if z[0] <= t0][-4:]; g = next((z for z in reversed(golds) if z[0] < s), None); return (sum(z[1] for z in L) / 4, (sum(z[2] for z in L) / len(L)) if L else .04, g[2] if g else 0., g[3] if g else .01)
@@ -218,9 +221,11 @@ def walk(K, start=START, stop=None, session=nyse, whole=True, books=None, warm=N
             p = K.num("cb", mark(d, h)); six[h].append(p); step6(ex, h, six[h]); w = sum(x.h for x in ex.values()) / 16; f = F["SPREAD"]; v = swing(six[h][-300:]); f.cpx = p
             if w != f.exw or ("ex" in f.resize and h == "00"): u = f.val("ex"); o = f.coins * p; c = abs(u * w - o) * (COIN_EX + .02 * v); f.coins = u * w / p; f.cash["ex"] = u - u * w - c; f.book("btc", -c); f.cost += c; f.exw = w; f.resize.discard("ex")
             q = K.num("cb", mark(d, nx)) if nx else K.num("cb", mark(d + ONE, "00")); f.book("btc", f.coins * (q - p)); f.cpx = q
-        p15.append(K.num("ny", d, "15")); live = session(d); step15(fb, p15, K.num("ny", d, "16"), live)
+        p15.append(K.num("ny", d, "15")); live = session(d); step15(fb, p15, K.num("ny", d, "16"), live and not half(d))      # on a half day the funds close before 15:00: no new size
         if live:
             res.session(d, K.num("px", d, "BTC=F"), K.num("ny", d, "16"), bill(K, d)); open_ = [y for y in FUNDS if K.num("px", d, y)]
+            for y in FUNDS:
+                if K.ex("px", d, y).get("late"): note.append(f"payout of {y} from {', '.join(K.ex('px', d, y)['late'])} booked late")
             if len(open_) < len(FUNDS): note.append("no close at the source for " + " ".join(y for y in FUNDS if y not in open_))
             g = next((z for z in reversed(golds) if z[0] <= s and z[1] < s), None); wg, vg = (g[2], g[3]) if g else (0., .01); first = gmonth != (d.year, d.month); vb = swing(p15[-300:])
             if len(open_) == len(FUNDS): gmonth = (d.year, d.month)
@@ -273,7 +278,7 @@ def tests(T):
 def own_cost(R, model, day):
     """costs that one model's decisions of a day booked, as a share of its account"""
     return sum(float(r["cost_actual"] or 0) * (.5 if r["book"] == "gold" else .125) for r in R if r["model"] == model and r["decision_utc"][:10] == day)
-def from_logs(K, today):
+def from_logs(K, today, done=START - ONE):
     dec1, day1 = tests(V1); dec2, day2 = tests(L2)
     for old, R in (("v1", day1), ("l2", day2)):
         H_ = {r["day"]: r["hash"] for r in R}
@@ -282,6 +287,7 @@ def from_logs(K, today):
             if h and H_.get(k) != h: raise Halt(f"STOP: the day {k} of {old} was changed after it was read")
     for T, R in ((V1, dec1), (L2, dec2)):
         for r in R:
+            if done >= START and r["decision_utc"][:10] <= str(done): continue      # known only after its day was written: written rows never change
             if r["model"] == (T["mint"] if T is V1 else L2["new"]) and r["book"] != "gold": K.add("dec", f"{r['decision_utc'][:13]}", r["model"], float(r["held_weight"]), v=float(r["volatility"]))
             if T is L2 and r["model"] == L2["new"] and r["book"] == "gold": K.add("gold", r["decision_utc"][:10], "", float(r["held_weight"]), v=float(r["volatility"]), note=r["note"])
     A = {r["day"]: r for r in day1}; B = {r["day"]: r for r in day2}
@@ -289,9 +295,10 @@ def from_logs(K, today):
         if s < str(START): continue
         K.add("l2", s, "", float(r["candidate"]), hash=r["hash"], cost=own_cost(dec2, L2["new"], s), void=r["void"])
         if s in A: K.add("v1", s, "", float(A[s]["candidate"]), hash=A[s]["hash"], cost=own_cost(dec1, V1["mint"], s), void=A[s]["void"])
-        elif (today - D(s)).days > GIVEUP: K.add("v1", s, "", float(r["champion"]), **{"from": "the same rule in FWD-LONG200"}, cost=own_cost(dec2, L2["mint"], s), void=r["void"])
+        elif (today - D(s)).days > GIVEUP or s > V1_END or K.ex("v1", D(s) - ONE).get("from"): K.add("v1", s, "", float(r["champion"]), **{"from": "the same rule in FWD-LONG200"}, cost=own_cost(dec2, L2["mint"], s), void=r["void"])
 def from_crash(K, today, done):
     """form C of the crash record, only whole blocks: an order counts with the share of $100 really tradable 5 seconds late, at .40 / .60% fees"""
+    if not os.path.isdir(CRASHLOG): raise Halt("STOP: the folder of the crash record is not in this copy")
     R = [json.loads(l) for f in sorted(glob.glob(f"{CRASHLOG}/*.jsonl")) for l in open(f) if l.strip()]; end = max([i for i, r in enumerate(R) if r["type"] == "run"], default=-1); void = {n for r in R if r["type"] == "void" for n in r.get("lines", [])}; R = [r for r in R[:end + 1] if r["n"] not in void]
     for r in R:
         if len(r.get("hash", "")) == 64 and "form" in r and r["hash"] != hashlib.sha256(json.dumps({k: v for k, v in r.items() if k != "hash"}, sort_keys=True, separators=(",", ":")).encode()).hexdigest(): raise Halt(f"STOP: line {r['n']} of the crash record is altered")
@@ -302,14 +309,14 @@ def from_crash(K, today, done):
     d = done + ONE
     while d < today:
         if to >= calendar.timegm((d + ONE).timetuple()) // 60: K.add("crashto", d, "", 1)
-        elif not to or (today - d).days > GIVEUP: K.add("crashto", d, "", 0)      # not begun, or silent for a week: zero, said in the row
+        elif not to or (today - d).days > GIVEUP or K.num("crashto", d - ONE) == 0: K.add("crashto", d, "", 0)      # not begun, or silent for a week: zero, said in the row
         d += ONE
 def yahoo(y, a, b):
     """finished New York days a..b: {day: (close, payout, split)}"""
     e = lambda d: int(datetime(d.year, d.month, d.day, tzinfo=NY).timestamp()); u = f"https://query1.finance.yahoo.com/v8/finance/chart/{y.replace('=', '%3D')}?period1={e(a)}&period2={e(b + 2 * ONE)}&interval=1d&events=div,splits"
     try: r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=40).read())["chart"]["result"][0]
     except urllib.error.HTTPError as x: raise Late(f"Yahoo answers {x.code}")
-    except (OSError, ValueError, KeyError, TypeError) as x: raise Late(f"Yahoo: {type(x).__name__}")
+    except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as x: raise Late(f"Yahoo: {type(x).__name__}")
     n = lambda t: datetime.fromtimestamp(t, NY).date(); ev = r.get("events") or {}; dv = {}; sp = {}
     for x in (ev.get("dividends") or {}).values(): dv[n(x["date"])] = dv.get(n(x["date"]), 0.) + x["amount"]
     for x in (ev.get("splits") or {}).values(): sp[n(x["date"])] = x["numerator"] / x["denominator"]
@@ -321,12 +328,17 @@ def from_yahoo(K, today):
         a = D(K.last("px", y)) + ONE if K.last("px", y) else START - timedelta(20) if y == "BTC=F" else START
         while a < today and not nyse(a): a += ONE
         if a >= today: continue
-        try: X = yahoo(y, a, today - ONE)
+        try: X = yahoo(y, max(a - timedelta(20), START) if y != "BTC=F" else a, today - ONE)
         except Late as e: said.append(str(e)); break                    # refused or down: no further request in this run
         d = a
         while d < today:
             if nyse(d):
-                if d in X: K.add("px", d, y, float(X[d][0]), **({"div": X[d][1]} if X[d][1] else {}), **({"split": X[d][2]} if X[d][2] != 1 else {}))
+                if d in X:
+                    c, div, sp = X[d]; old = next((v for v in (K.num("px", d - i * ONE, y) for i in range(1, 30)) if v), None); late = []
+                    if y in FUNDS and old and not .6 < c * sp / old < 1.6 and (today - d).days <= 5: said.append(f"{y} on {d} moved over 40% and the source names no split: waits"); break
+                    for q in sorted(X):                                     # payouts the source named only after their day was saved: booked now, once
+                        if y in FUNDS and q < d and X[q][1] and K.has("px", q, y) and not K.ex("px", q, y).get("div") and not any(str(q) in K.ex("px", z, y).get("late", []) for z in X): late.append(str(q)); div += X[q][1] / math.prod(X[z][2] for z in X if q < z <= d)
+                    K.add("px", d, y, float(c), **({"div": div} if div else {}), **({"split": sp} if sp != 1 else {}), **({"late": late} if late else {}))
                 elif any(z > d for z in X) and (today - d).days > 5: K.add("px", d, y, None)       # the source has later days but not this one: no close exists, nothing is traded in it
                 else: break                                             # not there yet: later days wait too, so that the order stays
             d += ONE
@@ -346,7 +358,7 @@ def from_fred(K, today):
 def candles(a, b):
     for i in range(4):
         try: return json.loads(urllib.request.urlopen(urllib.request.Request(f"https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start={a:%Y-%m-%dT%H:%M:%SZ}&end={b:%Y-%m-%dT%H:%M:%SZ}", headers={"User-Agent": "python"}), timeout=40).read())
-        except (OSError, ValueError) as e:
+        except (OSError, ValueError, http.client.HTTPException) as e:
             if i == 3: raise Late(f"Coinbase: {type(e).__name__}")
             time.sleep(2 * i + 1)
 def from_coinbase(K, now):
@@ -376,7 +388,7 @@ def run():
     if today <= START: return print("not started: the first day is", START)
     I = read("inputs", IN); O = read("daily", OUT); K = Known(I); done = D(O[-1]["day"]) if O else START - ONE; said = []
     if len(O) % len(BOOKS): raise Halt("STOP: daily.csv ends inside a day; put back the last committed file")
-    for f in (lambda: from_logs(K, today), lambda: from_crash(K, today, done), lambda: from_fred(K, today), lambda: from_coinbase(K, now), lambda: said.extend(from_yahoo(K, today))):
+    for f in (lambda: from_logs(K, today, done), lambda: from_crash(K, today, done), lambda: from_fred(K, today), lambda: from_coinbase(K, now), lambda: said.extend(from_yahoo(K, today))):
         try: f()
         except (Late, subprocess.TimeoutExpired) as e: said.append(str(e))
     append("inputs", IN, I, K.new); R = list(walk(K, stop=today - ONE))
@@ -386,7 +398,12 @@ def run():
     append("daily", OUT, O, R[len(O):]); end = D(R[-1]["day"]) if R else START - ONE; M = missing(K, end + ONE) if end + ONE < today else []
     print(f"{(len(R) - len(O)) // len(BOOKS)} days added, record ends {end}" + (f"; {end + ONE} waits for {', '.join(M)}" if M else "") + (f"; {'; '.join(said)}" if said else ""))
     if (today - end).days > 4: print("LATE: the record is more than three days behind")
-    for b, w, m in marks(R): print(f"{m}: {b} stands or stood {100 * w:.1f}% under its best")
+    told = {(b, m) for b, w, m in marks(R[:len(O)])}
+    for b, w, m in marks(R):
+        if (b, m) not in told: print(f"{m}: {b} stands or stood {100 * w:.1f}% under its best")
+def counted(r):
+    """a remark that counts toward the 5%: not the same rule read from FWD-LONG200, not a silent crash record (booked as zero, never in favour of CORE or GROWTH)"""
+    return any(x and not x.endswith("the same rule in FWD-LONG200") and x != "no crash record" for x in r["note"].split("; "))
 def marks(R):
     for b, (a, z) in STOP.items():
         pk = MONEY; w = 0.
@@ -406,7 +423,7 @@ def report(O=None):
         for r in R: e = float(r["equity"]); pk = max(pk, e); w = max(w, 1 - e / pk)
         x = [float(r["return"]) - float(r["tbill"]) for r in R]; top = max(R, key=lambda r: float(r["company_share"])); at = {k: v for k, v in json.loads(R[-1]["at"]).items() if k != "T-bills"}
         print(f"{b:26s}{float(R[-1]['equity']):10.2f}{100 * w:11.2f}%{float(R[-1]['cost_to_date']):8.2f}{100 * statistics.pstdev(x) * 365 ** .5:9.1f}%  {R[-1]['company']} {100 * float(R[-1]['company_share']):.0f}%, most {100 * float(top['company_share']):.0f}%".ljust(118) + " / ".join(str(sum(v > l for v in at.values())) for l in LIMITS))
-    n = sum(bool(r["note"]) for r in T); print(f"days with a remark: {n}" + (" - over 5%: the test does not count" if n > max(3, .05 * len(T)) else ""))
+    n = sum(map(counted, T)); print(f"days with a remark: {sum(bool(r['note']) for r in T)}, of these counted: {n}" + (" - over 5%: the test does not count" if n > max(3, .05 * len(T)) else ""))
 def tail(t, n):
     """one-sided p of Student's t with n degrees of freedom"""
     c = math.exp(math.lgamma((n + 1) / 2) - math.lgamma(n / 2)) / math.sqrt(n * math.pi); f = lambda x: c * (1 + x * x / n) ** (-(n + 1) / 2); a, m = abs(t), 4000; s = a / m * (f(0) + f(a) + sum((4 if i % 2 else 2) * f(i * a / m) for i in range(1, m))) / 3; return .5 - s if t > 0 else .5 + s
@@ -421,10 +438,9 @@ def judge(O, n=None):
     return res
 def look():
     O = read("daily", OUT); d = D(O[-1]["day"]) if O else START; n = (d.year - START.year) * 12 + d.month - START.month + ((d + ONE).day == 1)
-    T = [r for r in O if r["book"] == "Best MINT"]; bad = sum(bool(r["note"]) for r in T)
     if n < LOOK[0]: raise Halt(f"{n} months are complete; looks are allowed after 12, 24 and 36")
-    m = max(x for x in LOOK if x <= n)
-    if bad > max(3, .05 * len(T)): print(f"NO VERDICT: {bad} of {len(T)} days carry a remark, more than 5%")
+    verify(); m = max(x for x in LOOK if x <= n); T = [r for r in O if r["book"] == "Best MINT" and (int(r["day"][:4]) - START.year) * 12 + int(r["day"][5:7]) - START.month < m]; bad = sum(map(counted, T))
+    if bad > max(3, .05 * len(T)): return print(f"NO VERDICT: {bad} of {len(T)} days carry a remark that counts, more than 5%")
     for b, r in judge(O, m).items(): print(f"{b} less Best MINT held at {SCALE[b]:.3f} with T-bills, first {m} months: {r['gain']:+.2f} points a year (error {r['se']:.2f}), p {r['p']:.4f}: " + ("for information only" if b == "SPREAD" else "PASS" if r["p"] < PASS else "WORSE: stop" if 1 - r["p"] < PASS else "NOT PROVEN, end" if m == LOOK[-1] else "not proven, go on"))
 def check():
     now = clock(); today = now.date(); a = today - timedelta(7); bad = 0
@@ -442,4 +458,5 @@ def freeze():
 if __name__ == "__main__":
     C = dict(run=run, report=report, look=look, verify=verify, check=check, freeze=freeze)
     if len(sys.argv) != 2 or sys.argv[1] not in C: raise SystemExit(__doc__)
-    sys.exit(C[sys.argv[1]]())
+    try: sys.exit(C[sys.argv[1]]())
+    except Exception as e: sys.exit(f"STOP: the program broke off, {type(e).__name__}: {e}")

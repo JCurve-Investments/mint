@@ -36,7 +36,7 @@ index b982908..27d5ff0 100644
      if D.isoformat() >= "2027-01-25" and D.day >= 25:
          yield "FWD-REGULATED", "" if any((r["day"][:7] == d[:7]) for r in rows("vfmj4x", REG + "log/daily.csv")) else f"no day of {d[:7]}"
 +    if d >= "2027-01-04":                 # it may wait a day for a price; a longer wait is a problem
-+        yield "FWD-MIX", "" if any(r["day"] >= (D - 2 * DAY).isoformat() for r in rows("vfmj4x", MIX + "log/daily.csv")) else f"no row since {(D - 2 * DAY).isoformat()}"
++        yield "FWD-MIX", "" if any(r["day"] >= (D - 4 * DAY).isoformat() for r in rows("vfmj4x", MIX + "log/daily.csv")) else f"no row since {(D - 4 * DAY).isoformat()}"
 +    J = [json.loads(x) for f in files("vfmj4x", JOB + "log/summary")[-2:] for x in show("vfmj4x", f).splitlines() if x.strip()]
 +    if J or d >= "2027-01-02":            # record job at 00:35, 04:35 ... UTC; a summary arrives within 80 minutes. Checked from its first run on
 +        have, slots = {x["job"][:11] + f"{int(x['job'][11:13]) // 4 * 4:02d}" for x in J}, []

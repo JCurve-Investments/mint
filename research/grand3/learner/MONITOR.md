@@ -1,3 +1,5 @@
+> **DO NOT USE.** A reviewer found faults (../review/minds/REVIEW.md). Not frozen, not running, not mended.
+
 # Income monitor, specification (paper only; it reports, it changes nothing)
 **Job.** Once a day, for each engine, say *alive*, *doubtful* or *dead*, with the belief behind it. No order, size or stop may depend on it until a separate decision.
 **Input.** The engine's daily return above T-bills after all costs, from its own forward record, joined to its research history up to 30 June 2025. The two parts are marked, and the state from the forward part alone is shown beside the joint one. Missing days stay missing.

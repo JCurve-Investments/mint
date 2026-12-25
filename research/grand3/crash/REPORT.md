@@ -1,3 +1,5 @@
+> **After review, 25 December 2026:** plan on .5 point a year (0 to 1), not .9; "independent" is too strong for fills that repeat old crash moments; most of the gain of form C is larger orders. See ../review/crash/REVIEW.md. The text below is the team's own and was not changed.
+
 # Crash orders: real, fillable, and better when the money goes to the nearest orders
 **Status: supported by independent historical evidence** (three changes registered in advance passed on markets never opened before). Not "validated on new data": the crash days are the same as in the old studies. "Points" are a year on the whole account; errors in brackets. All to 30 June 2025; paper only.
 

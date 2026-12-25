@@ -1,3 +1,5 @@
+> **After review, 25 December 2026:** with thin pairs at 0 the coin pot adds nothing: $10,000 gives 15.8 / 5.0 with event bids and 6.2 / 4.2 without; today's lists need about 21 times the old cash, which would cut the $10,000 book to 7.0 / 4.1. See ../review/books/REVIEW.md. The text below is the team's own and was not changed.
+
 # The small account: what the dollar-limited incomes do to the goals (Round III, 25 December 2026)
 Paper only, no price after June 2025. "16.5 / 5.0" = yearly return / worst fall. Errors in brackets. Access scenarios are hypothetical; nothing is assumed about AP's residence. Plan committed first; later changes are listed at its end.
 

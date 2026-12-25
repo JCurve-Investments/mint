@@ -78,7 +78,7 @@ fresh("closed"); CLOSED.add(x); go(end); check("unplanned closing: fund values s
 fresh("split"); SPLIT[date(2027, 1, 20), "IBIT"] = 2.; go(end); check("a share split changes nothing but rounding", max(abs(u / v - 1) for u, v in zip(eq(rows(), "CORE"), I["CORE"])) < 2e-3)
 fresh("payout"); DIV[date(2027, 1, 20), "SHRIX"] = .9; go(end); u, v = eq(rows(), "CORE"), I["CORE"]; sh = 1000 / 9.3; check("a payout is booked once", 80 < u[25] - v[25] < 110 and eq(rows(), "SPREAD") == I["SPREAD"])
 fresh("hour"); OLD_ = M.candles; hole = int(datetime(2027, 1, 14, 11, tzinfo=timezone.utc).timestamp()); M.candles = lambda a, b: [r for r in OLD_(a, b) if r[0] != hole]; go(end); K_ = M.Known(M.read("inputs", M.IN)); check("an hour without a trade: the trade before it", K_.num("cb", "2027-01-14T12") == coin(datetime(2027, 1, 14, 11, tzinfo=timezone.utc)) and rows()[-1]["day"] == str(end - ONE)); M.candles = OLD_
-fresh("late"); LATE1[0] = date(2027, 2, 1); go(date(2027, 2, 5)); check("a silent test: the days wait", rows()[-1]["day"] == "2027-01-31"); go(date(2027, 2, 12)); R = rows(); check("after a week the same rule's other log is used and said", R[-1]["day"] == "2027-02-04" and "silent" in R[-1]["note"])
+fresh("late"); LATE1[0] = date(2027, 2, 1); go(date(2027, 2, 5)); check("a silent test: the days wait", rows()[-1]["day"] == "2027-01-31"); go(date(2027, 2, 12)); R = rows(); check("after a week the same rule's other log is used and said", R[-1]["day"] == "2027-02-11" and "silent" in R[-1]["note"] and not any(map(M.counted, R)))
 fresh("crash"); mk = lambda s: int(datetime.fromisoformat(s + "+00:00").timestamp() // 60); L = []; prev = "0" * 64
 def line(**d):
     d["n"] = len(L) + 1; d["prev"] = prev; d["hash"] = __import__("hashlib").sha256(json.dumps(d, sort_keys=True, separators=(",", ":")).encode()).hexdigest(); L.append(d); open(M.CRASHLOG + "/2027-01.jsonl", "w").write("".join(json.dumps(x) + "\n" for x in L))
@@ -92,4 +92,17 @@ for f, word in (("inputs", "altered"), ("daily", "altered")):
 R = M.read("daily", M.OUT); s = open(M.LOG + "/daily.csv").read(); R[-7]["equity"] = "10999.000000"; os.remove(M.LOG + "/daily.csv"); M.append("daily", M.OUT, [], R); check("a row rewritten with a new chain comes out differently", halts(lambda: go(end), "differently")); open(M.LOG + "/daily.csv", "w").write(s)
 EDIT[M.V1["branch"], "2027-01-10"] = dict(hash="other"); check("a changed day in a running test stops the run", halts(lambda: go(end), "was changed")); EDIT.clear(); RULES[M.L2["branch"]] = 1; check("changed rules of a running test stop the run", halts(lambda: go(end), "rules")); RULES.clear()
 json.dump({"RULES.md": "x", "mix.py": "y"}, open(M.LOG + "/frozen.json", "w")); check("changed own rules stop the run", halts(lambda: go(end), "frozen")); check("no early look", halts(M.look, "allowed after")); check("Student's t", abs(M.tail(2.718, 11) - .01) < 1e-4 and abs(M.tail(-1.796, 11) - .95) < 1e-3)
+# ---- added by the reviewer (review/books)
+fresh("back"); LATE1[0] = date(2027, 2, 1); PUSHED = M.tests
+def unsent(T_):
+    a, b = PUSHED(T_); return ([r for r in a if T_ is not M.V1 or LATE1[0] is None or r["decision_utc"][:10] < str(LATE1[0])], b)
+w_ = lambda T_: ([dict(r, held_weight="0.9" if T_ is M.V1 and r["decision_utc"][:10] >= "2027-02-02" else r["held_weight"]) for r in unsent(T_)[0]], unsent(T_)[1])
+M.tests = w_; go(date(2027, 2, 12)); k = len(rows()); LATE1[0] = None; go(date(2027, 2, 13)); check("decisions of a silent test that arrive late do not stop the record", len(rows()) == k + 7); M.tests = PUSHED
+check("half days", [str(d) for d in (date(2027, 1, 1) + timedelta(i) for i in range(1096)) if M.half(d)] == ["2027-11-26", "2028-07-03", "2028-11-24", "2029-07-03", "2029-11-23", "2029-12-24"])
+fresh("latepay"); q = date(2027, 1, 20); go(q + ONE); DIV[q, "SHRIX"] = .9; go(end); u = eq(rows(), "CORE"); L_ = [r for r in rows() if "booked late" in r["note"]]; check("a payout named a day late is booked once", 80 < u[25] - v[25] < 110 and {r["day"] for r in L_} == {"2027-01-21"}); quiet(M.verify)
+fresh("latesplit"); KEEP = M.yahoo
+def nameless(y, a, b): return {d: (c * (.5 if y == "IBIT" and d >= q else 1), dv, 1.) for d, (c, dv, s) in KEEP(y, a, b).items()}
+def named(y, a, b): return {d: (c * (.5 if y == "IBIT" and d >= q else 1), dv, 2. if y == "IBIT" and d == q else s) for d, (c, dv, s) in KEEP(y, a, b).items()}
+M.yahoo = nameless; o = go(q + ONE); check("a halved price without a split waits", rows()[-1]["day"] == str(q - ONE) and "names no split" in o); M.yahoo = named; go(end); check("and is right when the split is named", max(abs(a / b - 1) for a, b in zip(eq(rows(), "CORE"), I["CORE"])) < 2e-3); M.yahoo = KEEP
+fresh("ended"); line_ = L; L = []; prev = "0" * 64; line(type="run", ok=True, to_minute=mk("2027-01-20T01:00")); go(date(2027, 1, 30)); check("a crash record that ended: one wait, then zero at once", rows()[-1]["day"] == "2027-01-29" and not any(map(M.counted, rows())))
 M.LOG = f"{T}/many/log"; check("the report prints", "GROWTH" in quiet(M.report)); shutil.rmtree(T); print(n, "tests passed")

@@ -1,3 +1,5 @@
+> **DO NOT USE.** A reviewer found faults (../review/minds/REVIEW.md). Not frozen, not running, not mended.
+
 # Paper rule AGREE-1, frozen 25 December 2026
 A lead, not a proven income. Paper only. No part may be changed; a change starts a new record.
 1. **Clue, every weekday after 16:00 New York**, from data public by then, per market, between -1 and 1:

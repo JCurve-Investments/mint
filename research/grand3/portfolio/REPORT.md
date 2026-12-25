@@ -1,3 +1,5 @@
+> **After review, 25 December 2026:** the table stands; CORE equals 62% of MINT with the 200-day rule in result, with less money at an exchange. See ../review/minds/REVIEW.md. The text below is the team's own and was not changed.
+
 # Can CORE's protection and GROWTH's profit be joined? (Round III, 25 December 2026)
 Paper only, no price after 30 June 2025. Points = percent a year. Errors in brackets, 91-day blocks. "24.8 / 12.6" = return / worst fall at daily closes, January 2020 to June 2025. Crash orders count .5 a year, the fund reserve .5 and SHRIX 3.0 on their own money, event bids 0. At these levels CORE is **16.2 / 5.7**, GROWTH **22.7 / 8.6** (Round II levels rebuilt: 16.8 / 5.4 and 23.0 / 8.3).
 

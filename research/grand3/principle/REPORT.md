@@ -1,3 +1,5 @@
+> **After review, 25 December 2026:** plan on 0 for MINT from thin pairs at slow prices, dollar coins and closed-end funds. P8: 34 of its 438 fills were marked more than 10% under our price before the sale, the worst 93% (single prints); UST is left out and lost 75 to 94% a fill. See ../review/principle/REVIEW.md. The text below is the team's own and was not changed.
+
 # Who pays for standing ready? A map of 27 settings and nine tests (Round III, 25 December 2026)
 Paper only, all data end on 30 June 2025. Errors in brackets; "points" are a year on the whole account unless a line says otherwise.
 

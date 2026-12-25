@@ -6,7 +6,7 @@
 | `mix.py run` | daily; first useful day 2 January 2027. Saves inputs, adds every complete day, catches up, says what it waits for |
 | `mix.py verify`, `mix.py report`, `mix.py look` | check both files; risk report; the judged comparison after 12, 24, 36 months |
 
-Exit words: STOP = something was altered, change nothing and tell AP. LATE = more than three days behind. REVIEW MARK / STOP MARK = a fall reached a mark in RULES.md. It needs the crash record in `../record_job/log/crash` (same branch) and reads the branches of FWD-V1 and FWD-LONG200 by `git fetch`; it never writes there.
+Exit words: STOP = something was altered or the program broke off, change nothing and tell AP. Do not switch off the tasks of FWD-LONG200 or of the record job when their own tests end: this record needs FWD-LONG200 until 1 January 2030. LATE = more than three days behind. REVIEW MARK / STOP MARK = a fall reached a mark in RULES.md. It needs the crash record in `../record_job/log/crash` (same branch) and reads the branches of FWD-V1 and FWD-LONG200 by `git fetch`; it never writes there.
 
 ## Prompt of the scheduled task "MINT FWD-MIX" (cron `40 12 * * *`, UTC: after the 06 UTC runs, before the 13:21 daily check)
 ---

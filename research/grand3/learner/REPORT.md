@@ -1,3 +1,5 @@
+> **After review, 25 December 2026:** T1 is .95 (.35) at equal swing, half of it known momentum among factors; T3 does not pass; nothing in it helps MINT today. See ../review/minds/REVIEW.md. The text below is the team's own and was not changed.
+
 # A learner that notices death but keeps slow incomes (25 December 2026)
 Data to 30 June 2025. **One point = 1% a year at a 10% swing (.1 Sharpe).** Brackets hold one standard error, from one-year blocks with all incomes together. PLAN.md and the frozen choice were committed before the confirmation families were opened.
 

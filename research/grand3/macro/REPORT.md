@@ -1,3 +1,5 @@
+> **After review, 25 December 2026:** MIX3 and AGREE-1 are leads only; after correcting for 14 tests the registered p of AGREE-1 is about .4. See ../review/minds/REVIEW.md. The text below is the team's own and was not changed.
+
 # Slow information, and what to predict (Round III, 25 December 2026)
 **Answer.** Information can be used without racing, but what we found is small and not proven. **Nothing here raises MINT today.** Two leads: (1) a trend trade does better when slow economic clues point the same way; (2) a book of slow clues alone earned money, but only in the two big turns of 2008 and 2022. Risk can be forecast, profit almost not, and a better risk forecast earned nothing. Data to June 2025, after costs, errors in brackets. "Points" are a year at a 10% swing. R = result in units of the swing expected at entry. 14 registered tests, 2 pass after correction, neither with useful money.
 

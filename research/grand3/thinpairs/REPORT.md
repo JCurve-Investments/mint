@@ -1,3 +1,5 @@
+> **After review, 25 December 2026:** plan on 0 until the live record passes (0 to .7); moving orders between dollar coins was never charged; the income faded in 2025; five of the 24 months had been opened before. See ../review/thinpairs/REVIEW.md. The text below is the team's own and was not changed.
+
 # Thin pairs with a value read elsewhere: it lives under exact trades, but the money is small (Round III, 25 December 2026)
 Paper only, nothing after 30 June 2025. Errors in brackets. "A fill" = profit in % of the money of one order after cost; "a month" = % on the dollars that wait; "points" = % a year on the whole account.
 

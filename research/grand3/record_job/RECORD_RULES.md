@@ -13,3 +13,5 @@ Written 25 December 2026, 12:10 UTC, before the first line of any record. AP app
 **Expected.** Bids: $2,000 a year (0 to 5,000). Crash orders .5 point a year (0 to 1). Thin pairs 0 (0 to .7). A pass is evidence on new days about fills that would have been possible; only real orders could show refusals and how others react.
 **Every 4 hours, not hourly,** to spare AP's shared usage. Lost by that: a fresh order book for about three quarters of the crash fills.
 **Access is not confirmed** for any of these venues. A pass is no advice to open an account.
+
+**Addenda, 25 December 2026, after the first run and before any fill was scored.** (1) The time "12:10" at the top is wrong: the file was committed at 12:00:06 UTC and the first line of a record was written at 12:06:59, so the order was right. (2) A list of bids without a line in `log/summary` (the job was killed) counts as not proven in time. (3) SHA-256 of the text above this addendum is in commit 91e4c511b.
