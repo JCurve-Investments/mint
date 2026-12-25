@@ -1,6 +1,6 @@
 {
  "buy_hold_opened": true,
- "checksum": "6a6399b7c257b2222723fe274a27e1d657655b351889916668ca3bc0ab1b031d",
+ "checksum": "d6de54fd94cf00fe8e86a81c6ed477b60b2d6e38ce541c9aa021a28afc030876",
  "config_version": 1,
  "created": "2026-12-09T10:36:41.209857+00:00",
  "health": {
@@ -12,20 +12,20 @@
   "freshness": {
    "Bitcoin": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.04,
+    "last_closed_candle_lag_min": 0.08,
     "minute_candles": 360
    },
    "Gold": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.04,
+    "last_closed_candle_lag_min": 0.08,
     "minute_candles": 360
    }
   },
-  "run_id": "64d9e71c00",
-  "time": "2026-12-25T16:08:02.129945+00:00",
+  "run_id": "6566880e0c",
+  "time": "2026-12-25T16:14:04.873826+00:00",
   "warnings": []
  },
- "last_run": "2026-12-25T16:08:02.129945+00:00",
+ "last_run": "2026-12-25T16:14:04.873826+00:00",
  "mode": "validation",
  "portfolios": {
   "A": {
@@ -94,9 +94,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9646.891326080618,
+   "equity": 9650.42799800735,
    "equity_history": [
     [
      "2026-12-09",
@@ -164,7 +165,7 @@
     ],
     [
      "2026-12-25",
-     9646.8913
+     9650.428
     ]
    ],
    "fees": 62.56516176482266,
@@ -189,11 +190,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04085443882804808,
-     "funding_open": -0.0012335202255798095,
+     "funding_open": -0.0021615934941232426,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "d819c27d1e61fb15",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "A",
      "probability": 0.56,
      "qty": 0.0528,
@@ -279,9 +280,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9614.67880737209,
+   "equity": 9619.005871888508,
    "equity_history": [
     [
      "2026-12-09",
@@ -349,7 +351,7 @@
     ],
     [
      "2026-12-25",
-     9614.6788
+     9619.0059
     ]
    ],
    "fees": 28.975775184024233,
@@ -374,11 +376,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.06773520910122424,
-     "funding_open": -0.0015091933062965092,
+     "funding_open": -0.0026446768886432092,
      "funding_periods": 7,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "d14db3978c65f1b9",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "B",
      "probability": 0.56,
      "qty": 0.0646,
@@ -395,7 +397,33 @@
    "slippage": 23.28969687915067,
    "start_capital": 10000.0,
    "strategy": "confirm",
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "da285d10b000198e",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 49405.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 3
   },
   "C": {
@@ -464,7 +492,8 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
    "equity": 9932.507788715497,
    "equity_history": [
@@ -550,7 +579,33 @@
    "slippage": 6.5755983870419,
    "start_capital": 10000.0,
    "strategy": "fade",
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "9d0ccb94cf498dc1",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "no overreaction yet; watching until 17:32 UTC",
+     "ref_price": 50241.007962414966,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 2
   },
   "D": {
@@ -619,9 +674,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9784.491201341483,
+   "equity": 9788.891946523041,
    "equity_history": [
     [
      "2026-12-09",
@@ -689,7 +745,7 @@
     ],
     [
      "2026-12-25",
-     9784.4912
+     9788.8919
     ]
    ],
    "fees": 37.37118481165373,
@@ -714,11 +770,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.06888859501471259,
-     "funding_open": -0.001534891644329422,
+     "funding_open": -0.0026897100864374437,
      "funding_periods": 7,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "e88f940aca3b7edb",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "D",
      "probability": 0.56,
      "qty": 0.06570000000000001,
@@ -804,9 +860,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9472.023834908134,
+   "equity": 9476.10640408721,
    "equity_history": [
     [
      "2026-12-09",
@@ -874,7 +931,7 @@
     ],
     [
      "2026-12-25",
-     9472.0238
+     9476.1064
     ]
    ],
    "fees": 34.73898569532568,
@@ -899,11 +956,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.06668667645259849,
-     "funding_open": -0.0014858311808120432,
+     "funding_open": -0.0026037376179211783,
      "funding_periods": 7,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "f252ca17a52dda01",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E01",
      "probability": 0.56,
      "qty": 0.0636,
@@ -928,11 +985,11 @@
      "event_id": "GOLD-20261224-02",
      "expiry": "2026-12-25T17:21:12.720675+00:00",
      "funding": -0.06026237278786118,
-     "funding_open": 0.006694888291937083,
+     "funding_open": 0.01173197380604826,
      "funding_periods": 35,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "4e1df928fc061eea",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E01",
      "probability": 0.57,
      "qty": 1.217,
@@ -949,7 +1006,33 @@
    "run": 1,
    "slippage": 26.82611208348395,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "c51dd5709dd26659",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 49405.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 4
   },
   "E02": {
@@ -1019,7 +1102,8 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
    "equity": 9822.776635146114,
    "equity_history": [
@@ -1105,7 +1189,33 @@
    "run": 2,
    "slippage": 28.6946970326833,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "a9b419fb7def2368",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 49405.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 5
   },
   "E03": {
@@ -1175,9 +1285,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9674.94557846077,
+   "equity": 9678.495646872074,
    "equity_history": [
     [
      "2026-12-09",
@@ -1245,7 +1356,7 @@
     ],
     [
      "2026-12-25",
-     9674.9456
+     9678.4956
     ]
    ],
    "fees": 32.606033842503265,
@@ -1270,11 +1381,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04100919049027554,
-     "funding_open": -0.0012381926506767028,
+     "funding_open": -0.002169781348267649,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "a092437e940414ab",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E03",
      "probability": 0.56,
      "qty": 0.053000000000000005,
@@ -1361,9 +1472,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9803.064720329803,
+   "equity": 9807.472163753646,
    "equity_history": [
     [
      "2026-12-09",
@@ -1431,7 +1543,7 @@
     ],
     [
      "2026-12-25",
-     9803.0647
+     9807.4722
     ]
    ],
    "fees": 47.604102860571416,
@@ -1456,11 +1568,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.06899344827957517,
-     "funding_open": -0.0015372278568778687,
+     "funding_open": -0.0026938040135096467,
      "funding_periods": 7,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "b9a0b2126b8f7bd2",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E04",
      "probability": 0.56,
      "qty": 0.0658,
@@ -1547,9 +1659,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9740.82155417515,
+   "equity": 9747.41262458406,
    "equity_history": [
     [
      "2026-12-09",
@@ -1617,7 +1730,7 @@
     ],
     [
      "2026-12-25",
-     9740.8216
+     9747.4126
     ]
    ],
    "fees": 56.986792973828805,
@@ -1642,11 +1755,11 @@
      "event_id": "BTC-20261225-03",
      "expiry": "2026-12-25T17:11:08.163227+00:00",
      "funding": -0.05318666286951231,
-     "funding_open": -0.002298833147671463,
+     "funding_open": -0.00402842423904786,
      "funding_periods": 3,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "39358871d9856b00",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E05",
      "probability": 0.74,
      "qty": 0.0984,
@@ -1663,7 +1776,33 @@
    "run": 5,
    "slippage": 47.847272910904884,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "d0aec4f664ecd621",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 49405.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 7
   },
   "E06": {
@@ -1733,9 +1872,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9761.5739022124,
+   "equity": 9765.785039377832,
    "equity_history": [
     [
      "2026-12-09",
@@ -1803,7 +1943,7 @@
     ],
     [
      "2026-12-25",
-     9761.5739
+     9765.785
     ]
    ],
    "fees": 33.82157445623242,
@@ -1828,11 +1968,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.06878374174985001,
-     "funding_open": -0.0015325554317809755,
+     "funding_open": -0.0026856161593652402,
      "funding_periods": 7,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "a37b5fbd881369a9",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E06",
      "probability": 0.56,
      "qty": 0.0656,
@@ -1857,11 +1997,11 @@
      "event_id": "GOLD-20261224-02",
      "expiry": "2026-12-25T17:21:12.720675+00:00",
      "funding": -0.062094507375495274,
-     "funding_open": 0.0068984304996623684,
+     "funding_open": 0.012088656657998782,
      "funding_periods": 35,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "9a4494ac30e44fc7",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E06",
      "probability": 0.57,
      "qty": 1.254,
@@ -1948,9 +2088,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9654.238923653558,
+   "equity": 9654.42110412208,
    "equity_history": [
     [
      "2026-12-09",
@@ -2018,7 +2159,7 @@
     ],
     [
      "2026-12-25",
-     9654.2389
+     9654.4211
     ]
    ],
    "fees": 42.6502278099891,
@@ -2043,11 +2184,11 @@
      "event_id": "GOLD-20261224-04",
      "expiry": "2026-12-26T20:11:15.981524+00:00",
      "funding": 0.651190307554914,
-     "funding_open": -0.006870924795915709,
+     "funding_open": -0.012040456272600064,
      "funding_periods": 26,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "116523165d94e6c3",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E07",
      "probability": 0.56,
      "qty": 1.249,
@@ -2064,7 +2205,33 @@
    "run": 7,
    "slippage": 31.573504454281178,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "29ff22cb5dda6f7b",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 49405.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 5
   },
   "E08": {
@@ -2134,7 +2301,8 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
    "equity": 9741.574414839899,
    "equity_history": [
@@ -2220,7 +2388,33 @@
    "run": 8,
    "slippage": 40.71719896863774,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "e01a3b0d345f2aae",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "no overreaction yet; watching until 17:32 UTC",
+     "ref_price": 50241.007962414966,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 6
   },
   "E09": {
@@ -2290,9 +2484,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9901.462003407029,
+   "equity": 9905.91633452687,
    "equity_history": [
     [
      "2026-12-09",
@@ -2360,7 +2555,7 @@
     ],
     [
      "2026-12-25",
-     9901.462
+     9905.9163
     ]
    ],
    "fees": 40.61627058830088,
@@ -2385,11 +2580,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.0697274211336132,
-     "funding_open": -0.001553581344716995,
+     "funding_open": -0.0027224615030150686,
      "funding_periods": 7,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "5936a282932614ab",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E09",
      "probability": 0.56,
      "qty": 0.0665,
@@ -2406,7 +2601,33 @@
    "run": 9,
    "slippage": 30.017064125278814,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "cf6df16292b0cd7d",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "no overreaction yet; watching until 17:32 UTC",
+     "ref_price": 50241.007962414966,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 7
   },
   "E10": {
@@ -2476,9 +2697,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9847.634807474738,
+   "equity": 9852.062345625438,
    "equity_history": [
     [
      "2026-12-09",
@@ -2546,7 +2768,7 @@
     ],
     [
      "2026-12-25",
-     9847.6348
+     9852.0623
     ]
    ],
    "fees": 41.4141461547393,
@@ -2571,11 +2793,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.0693080080741629,
-     "funding_open": -0.0015442364945232087,
+     "funding_open": -0.002706085794726256,
      "funding_periods": 7,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "ee3f66fa80f875be",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E10",
      "probability": 0.56,
      "qty": 0.0661,
@@ -2592,7 +2814,33 @@
    "run": 10,
    "slippage": 32.59098560176287,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "2c44eac574691f07",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "no overreaction yet; watching until 17:32 UTC",
+     "ref_price": 50241.007962414966,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 7
   },
   "E11": {
@@ -2662,9 +2910,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9927.472595433494,
+   "equity": 9930.931049824869,
    "equity_history": [
     [
      "2026-12-09",
@@ -2732,7 +2981,7 @@
     ],
     [
      "2026-12-25",
-     9927.4726
+     9930.931
     ]
    ],
    "fees": 42.74920546570179,
@@ -2757,11 +3006,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04209245212586772,
-     "funding_open": -0.0012708996263549551,
+     "funding_open": -0.002227096327278492,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "bf1937d8564ee739",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E11",
      "probability": 0.56,
      "qty": 0.054400000000000004,
@@ -2786,11 +3035,11 @@
      "event_id": "GOLD-20261224-02",
      "expiry": "2026-12-25T17:21:12.720675+00:00",
      "funding": -0.06293629894278652,
-     "funding_open": 0.006991949892401013,
+     "funding_open": 0.012252537968354427,
      "funding_periods": 35,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "f7b7d33f942a9266",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E11",
      "probability": 0.57,
      "qty": 1.2710000000000001,
@@ -2807,7 +3056,33 @@
    "run": 11,
    "slippage": 35.09289385941679,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "6c3fe5cc8b040c00",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "no overreaction yet; watching until 17:32 UTC",
+     "ref_price": 50241.007962414966,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 6
   },
   "E12": {
@@ -2877,9 +3152,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9472.200033356998,
+   "equity": 9472.020478387622,
    "equity_history": [
     [
      "2026-12-09",
@@ -2947,7 +3223,7 @@
     ],
     [
      "2026-12-25",
-     9472.2
+     9472.0205
     ]
    ],
    "fees": 40.62000317728384,
@@ -2955,7 +3231,7 @@
    "halted_day": null,
    "id": "E12",
    "kind": "random_selector",
-   "max_dd": 0.05358622189014646,
+   "max_dd": 0.05360416210428332,
    "name": "Random selector #12",
    "peak": 10008.518739313542,
    "positions": {
@@ -2972,11 +3248,11 @@
      "event_id": "GOLD-20261224-02",
      "expiry": "2026-12-25T17:21:12.720675+00:00",
      "funding": -0.060955612902100755,
-     "funding_open": 0.006771904262427732,
+     "funding_open": 0.011866934885164675,
      "funding_periods": 35,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "e4c86e2ebfa3f046",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E12",
      "probability": 0.57,
      "qty": 1.231,
@@ -2993,7 +3269,33 @@
    "run": 12,
    "slippage": 32.32960976347175,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "f201cef34fffd2ba",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "no overreaction yet; watching until 17:32 UTC",
+     "ref_price": 50241.007962414966,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 3
   },
   "E13": {
@@ -3063,9 +3365,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9848.807302490637,
+   "equity": 9852.233724281221,
    "equity_history": [
     [
      "2026-12-09",
@@ -3133,7 +3436,7 @@
     ],
     [
      "2026-12-25",
-     9848.8073
+     9852.2337
     ]
    ],
    "fees": 33.72989649789052,
@@ -3158,11 +3461,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04170557297029908,
-     "funding_open": -0.0012592185636127221,
+     "funding_open": -0.0022066266919174766,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "48e5ce89feb4fb69",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E13",
      "probability": 0.56,
      "qty": 0.0539,
@@ -3187,11 +3490,11 @@
      "event_id": "GOLD-20261224-02",
      "expiry": "2026-12-25T17:21:12.720675+00:00",
      "funding": -0.06244112743261504,
-     "funding_open": 0.006936938484907693,
+     "funding_open": 0.01215613719755699,
      "funding_periods": 35,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "76ed95eef45ccaa6",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E13",
      "probability": 0.57,
      "qty": 1.2610000000000001,
@@ -3208,7 +3511,33 @@
    "run": 13,
    "slippage": 26.218249693806413,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "b9874697bfa6719e",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "no overreaction yet; watching until 17:32 UTC",
+     "ref_price": 50241.007962414966,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 6
   },
   "E14": {
@@ -3278,9 +3607,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9536.02141400956,
+   "equity": 9535.842442484438,
    "equity_history": [
     [
      "2026-12-09",
@@ -3348,7 +3678,7 @@
     ],
     [
      "2026-12-25",
-     9536.0214
+     9535.8424
     ]
    ],
    "fees": 36.762791923826434,
@@ -3356,7 +3686,7 @@
    "halted_day": null,
    "id": "E14",
    "kind": "random_selector",
-   "max_dd": 0.0487653057289456,
+   "max_dd": 0.04878315844934031,
    "name": "Random selector #14",
    "peak": 10024.888149519355,
    "positions": {
@@ -3373,11 +3703,11 @@
      "event_id": "GOLD-20261224-02",
      "expiry": "2026-12-25T17:21:12.720675+00:00",
      "funding": -0.06075754429803243,
-     "funding_open": 0.0067498996994304035,
+     "funding_open": 0.011828374576845697,
      "funding_periods": 35,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "85f279aec2bb69cf",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E14",
      "probability": 0.57,
      "qty": 1.227,
@@ -3394,7 +3724,33 @@
    "run": 14,
    "slippage": 28.583286897487092,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "4c8e7c2e12d4bea4",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "no overreaction yet; watching until 17:32 UTC",
+     "ref_price": 50241.007962414966,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 4
   },
   "E15": {
@@ -3464,9 +3820,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9675.045992571731,
+   "equity": 9679.218107171959,
    "equity_history": [
     [
      "2026-12-09",
@@ -3534,7 +3891,7 @@
     ],
     [
      "2026-12-25",
-     9675.046
+     9679.2181
     ]
    ],
    "fees": 28.631968213904745,
@@ -3559,11 +3916,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.06815462216067456,
-     "funding_open": -0.0015185381564902958,
+     "funding_open": -0.0026610525969320217,
      "funding_periods": 7,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "30541c0699662b64",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E15",
      "probability": 0.56,
      "qty": 0.065,
@@ -3588,11 +3945,11 @@
      "event_id": "GOLD-20261224-02",
      "expiry": "2026-12-25T17:21:12.720675+00:00",
      "funding": -0.061698370167357824,
-     "funding_open": 0.006854421373667712,
+     "funding_open": 0.01201153604136083,
      "funding_periods": 35,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "c2304f426e9fbe33",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E15",
      "probability": 0.57,
      "qty": 1.246,
@@ -3609,7 +3966,33 @@
    "run": 15,
    "slippage": 21.889121736133667,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "e5f6843674838d87",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "no overreaction yet; watching until 17:32 UTC",
+     "ref_price": 50241.007962414966,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 5
   },
   "E16": {
@@ -3679,9 +4062,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9566.442107251036,
+   "equity": 9570.131103594811,
    "equity_history": [
     [
      "2026-12-09",
@@ -3749,7 +4133,7 @@
     ],
     [
      "2026-12-25",
-     9566.4421
+     9570.1311
     ]
    ],
    "fees": 37.38738863578013,
@@ -3774,11 +4158,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04054493550359317,
-     "funding_open": -0.001224175375386023,
+     "funding_open": -0.0021452177858344297,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "0b19a6a6eb27b820",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E16",
      "probability": 0.56,
      "qty": 0.0524,
@@ -3803,11 +4187,11 @@
      "event_id": "GOLD-20261224-04",
      "expiry": "2026-12-26T20:11:15.981524+00:00",
      "funding": 0.6402415513830537,
-     "funding_open": -0.006755400840179736,
+     "funding_open": -0.011838014653925442,
      "funding_periods": 26,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "dee9190c6558307f",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E16",
      "probability": 0.56,
      "qty": 1.228,
@@ -3894,9 +4278,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9725.617712707737,
+   "equity": 9729.005841238437,
    "equity_history": [
     [
      "2026-12-09",
@@ -3964,7 +4349,7 @@
     ],
     [
      "2026-12-25",
-     9725.6177
+     9729.0058
     ]
    ],
    "fees": 44.75233718883819,
@@ -3989,11 +4374,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.041241317983616715,
-     "funding_open": -0.0012452012883220423,
+     "funding_open": -0.0021820631294842577,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "592c6ca76783b028",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E17",
      "probability": 0.56,
      "qty": 0.0533,
@@ -4018,11 +4403,11 @@
      "event_id": "GOLD-20261224-02",
      "expiry": "2026-12-25T17:21:12.720675+00:00",
      "funding": -0.061797404469392504,
-     "funding_open": 0.006865423655166375,
+     "funding_open": 0.012030816195520317,
      "funding_periods": 35,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "d308b7327238bc34",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E17",
      "probability": 0.57,
      "qty": 1.248,
@@ -4039,7 +4424,33 @@
    "run": 17,
    "slippage": 34.815352834769584,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "2a0cba02d29166e4",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 49405.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 6
   },
   "E18": {
@@ -4109,9 +4520,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9630.114494134225,
+   "equity": 9633.64446781867,
    "equity_history": [
     [
      "2026-12-09",
@@ -4179,7 +4591,7 @@
     ],
     [
      "2026-12-25",
-     9630.1145
+     9633.6445
     ]
    ],
    "fees": 43.046690208785186,
@@ -4204,11 +4616,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04077706299693434,
-     "funding_open": -0.0012311840130313626,
+     "funding_open": -0.002157499567051039,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "27ddff8dd3fb7dc9",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E18",
      "probability": 0.56,
      "qty": 0.052700000000000004,
@@ -4225,7 +4637,33 @@
    "run": 18,
    "slippage": 36.199252209639155,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "7163274096025b22",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 49405.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 4
   },
   "E19": {
@@ -4295,9 +4733,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9539.007031460085,
+   "equity": 9543.47316977004,
    "equity_history": [
     [
      "2026-12-09",
@@ -4365,7 +4804,7 @@
     ],
     [
      "2026-12-25",
-     9539.007
+     9543.4732
     ]
    ],
    "fees": 41.349928113341356,
@@ -4390,11 +4829,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.06710608951204879,
-     "funding_open": -0.0014951760310058296,
+     "funding_open": -0.0026201133262099903,
      "funding_periods": 7,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "18fb9cd375210361",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E19",
      "probability": 0.56,
      "qty": 0.064,
@@ -4419,11 +4858,11 @@
      "event_id": "GOLD-20261224-04",
      "expiry": "2026-12-26T20:11:15.981524+00:00",
      "funding": 0.6407629207245711,
-     "funding_open": -0.006760901980929068,
+     "funding_open": -0.011847654731005186,
      "funding_periods": 26,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "e3f12d1e016a6af1",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E19",
      "probability": 0.56,
      "qty": 1.229,
@@ -4510,9 +4949,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9645.070631624256,
+   "equity": 9649.411092625245,
    "equity_history": [
     [
      "2026-12-09",
@@ -4580,7 +5020,7 @@
     ],
     [
      "2026-12-25",
-     9645.0706
+     9649.4111
     ]
    ],
    "fees": 34.28216558422452,
@@ -4605,11 +5045,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.06794491563094938,
-     "funding_open": -0.0015138657313934025,
+     "funding_open": -0.0026528647427876153,
      "funding_periods": 7,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "d4405bf6a8027ffb",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E20",
      "probability": 0.56,
      "qty": 0.0648,
@@ -4626,7 +5066,33 @@
    "run": 20,
    "slippage": 28.37808369275597,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "2d27ca1d6e227d5e",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 49405.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 2
   },
   "E21": {
@@ -4696,9 +5162,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9637.166673215954,
+   "equity": 9641.500435974656,
    "equity_history": [
     [
      "2026-12-09",
@@ -4766,7 +5233,7 @@
     ],
     [
      "2026-12-25",
-     9637.1667
+     9641.5004
     ]
    ],
    "fees": 33.820326208219456,
@@ -4791,11 +5258,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.06784006236608683,
-     "funding_open": -0.001511529518844956,
+     "funding_open": -0.0026487708157154127,
      "funding_periods": 7,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "f3dfc6c1e2ee79ff",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E21",
      "probability": 0.56,
      "qty": 0.06470000000000001,
@@ -4816,7 +5283,7 @@
    "wins": 3
   },
   "E22": {
-   "cash": 9731.247923807869,
+   "cash": 9728.816443082418,
    "closed_trades": 16,
    "control": true,
    "day": "2026-12-25",
@@ -4882,9 +5349,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9731.927621365354,
+   "equity": 9728.119378486299,
    "equity_history": [
     [
      "2026-12-09",
@@ -4952,10 +5420,10 @@
     ],
     [
      "2026-12-25",
-     9731.9276
+     9728.1194
     ]
    ],
-   "fees": 55.32180927051124,
+   "fees": 57.75328999596124,
    "funding": 9.092496373127437,
    "halted_day": null,
    "id": "E22",
@@ -4964,6 +5432,35 @@
    "name": "Random selector #22",
    "peak": 10008.518739313542,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "0033b050402e01dd",
+     "decision_mid": 49405.5,
+     "entry_fee": 2.43148072545,
+     "entry_half_spread_cost": 0.0492,
+     "entry_mid": 49404.5,
+     "entry_price": 49420.33994817073,
+     "entry_slip_cost": 1.558650899999938,
+     "entry_time": "2026-12-25T16:14:09.739955+00:00",
+     "event_id": "BTC-20261225-04",
+     "expiry": "2026-12-25T20:11:13.927727+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-25T16:14:09.739955+00:00",
+     "id": "d40451b6014eb78b",
+     "last_candle": "2026-12-25T16:14:00+00:00",
+     "portfolio": "E22",
+     "probability": 0.56,
+     "qty": 0.0984,
+     "reason": "ride: up 1.65% within 4 h",
+     "side": 1,
+     "stop": 48604.90433902592,
+     "strategy": "ride",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 50235.775557315545
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "f50e4adc1bee0ba1",
@@ -4977,11 +5474,11 @@
      "event_id": "GOLD-20261224-04",
      "expiry": "2026-12-26T20:11:15.981524+00:00",
      "funding": 0.6501475688718801,
-     "funding_open": -0.006859922514417044,
+     "funding_open": -0.012021176118440575,
      "funding_periods": 26,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "85f3c83abbf362ac",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E22",
      "probability": 0.56,
      "qty": 1.247,
@@ -4996,7 +5493,7 @@
    },
    "realized": -267.14939391472603,
    "run": 22,
-   "slippage": 46.85016301322051,
+   "slippage": 48.40881391322045,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 8
@@ -5068,9 +5565,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9478.766202776422,
+   "equity": 9482.242590522583,
    "equity_history": [
     [
      "2026-12-09",
@@ -5138,7 +5636,7 @@
     ],
     [
      "2026-12-25",
-     9478.7662
+     9482.2426
     ]
    ],
    "fees": 48.43525615547164,
@@ -5163,11 +5661,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04015805634802453,
-     "funding_open": -0.0012124943126437901,
+     "funding_open": -0.002124748150473414,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "4eb8cc87d65ceaed",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E23",
      "probability": 0.56,
      "qty": 0.0519,
@@ -5184,7 +5682,33 @@
    "run": 23,
    "slippage": 38.702182459955935,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "9630940b14e446fc",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 49405.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 5
   },
   "E24": {
@@ -5254,9 +5778,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9325.878064306422,
+   "equity": 9329.3008661143,
    "equity_history": [
     [
      "2026-12-09",
@@ -5324,7 +5849,7 @@
     ],
     [
      "2026-12-25",
-     9325.8781
+     9329.3009
     ]
    ],
    "fees": 59.30372812484238,
@@ -5349,11 +5874,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.0395390496991147,
-     "funding_open": -0.0011938046122562172,
+     "funding_open": -0.0020919967338957892,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "87714f9b0132e56c",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E24",
      "probability": 0.56,
      "qty": 0.0511,
@@ -5370,7 +5895,33 @@
    "run": 24,
    "slippage": 46.97130697255989,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "89e1de1553af0cae",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 49405.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 5
   },
   "E25": {
@@ -5440,9 +5991,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9802.809814671924,
+   "equity": 9807.033619016607,
    "equity_history": [
     [
      "2026-12-09",
@@ -5510,7 +6062,7 @@
     ],
     [
      "2026-12-25",
-     9802.8098
+     9807.0336
     ]
    ],
    "fees": 38.838582639338824,
@@ -5535,11 +6087,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.06899344827957517,
-     "funding_open": -0.0015372278568778687,
+     "funding_open": -0.0026938040135096467,
      "funding_periods": 7,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "2edbc5c44767f630",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E25",
      "probability": 0.56,
      "qty": 0.0658,
@@ -5564,11 +6116,11 @@
      "event_id": "GOLD-20261224-02",
      "expiry": "2026-12-25T17:21:12.720675+00:00",
      "funding": -0.06234209313058086,
-     "funding_open": 0.006925936203409029,
+     "funding_open": 0.012136857043397502,
      "funding_periods": 35,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "d09845b84c0d059e",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "E25",
      "probability": 0.57,
      "qty": 1.2590000000000001,
@@ -5585,7 +6137,33 @@
    "run": 25,
    "slippage": 30.804854063079446,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261225-04": {
+     "decision_id": "ffa45162fca33782",
+     "event_id": "BTC-20261225-04",
+     "feats": {
+      "reaction_pct": -1.663,
+      "round_trip_cost_pct": 0.162,
+      "sigma_window_pct": 1.3331
+     },
+     "kind": "watch",
+     "opened": "2026-12-25T16:14:04.873826+00:00",
+     "reason": "no overreaction yet; watching until 17:32 UTC",
+     "ref_price": 50241.007962414966,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "up",
+      "event_id": "BTC-20261225-04",
+      "made": "2026-12-25T16:11:13.927727+00:00",
+      "mid_pct": 1.65,
+      "probability": 0.56,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-25T17:32:49.927727+00:00"
+    }
+   },
    "wins": 6
   },
   "F01": {
@@ -5655,9 +6233,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9630.87439350667,
+   "equity": 9634.404367191117,
    "equity_history": [
     [
      "2026-12-09",
@@ -5725,7 +6304,7 @@
     ],
     [
      "2026-12-25",
-     9630.8744
+     9634.4044
     ]
    ],
    "fees": 62.59947838232179,
@@ -5750,11 +6329,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04077706299693434,
-     "funding_open": -0.0012311840130313626,
+     "funding_open": -0.002157499567051039,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "934d9a4a29f4b1fc",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F01",
      "probability": 0.56,
      "qty": 0.052700000000000004,
@@ -5841,9 +6420,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9485.087962419044,
+   "equity": 9481.618272915168,
    "equity_history": [
     [
      "2026-12-09",
@@ -5911,7 +6491,7 @@
     ],
     [
      "2026-12-25",
-     9485.088
+     9481.6183
     ]
    ],
    "fees": 62.32572313350205,
@@ -5936,11 +6516,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.04008068051691081,
-     "funding_open": 0.0012101581000953437,
+     "funding_open": 0.0021206542234012116,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "a0fce59684a81583",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F02",
      "probability": 0.56,
      "qty": 0.051800000000000006,
@@ -6027,9 +6607,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 10355.157738582919,
+   "equity": 10351.373231691625,
    "equity_history": [
     [
      "2026-12-09",
@@ -6097,7 +6678,7 @@
     ],
     [
      "2026-12-25",
-     10355.1577
+     10351.3732
     ]
    ],
    "fees": 68.14871201596927,
@@ -6122,11 +6703,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.043717344579256,
-     "funding_open": 0.001319960089872334,
+     "funding_open": 0.0023130687957947575,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "3a5b114c0d5ae9e3",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F03",
      "probability": 0.56,
      "qty": 0.0565,
@@ -6213,9 +6794,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 10014.696196474004,
+   "equity": 10018.366833246446,
    "equity_history": [
     [
      "2026-12-09",
@@ -6283,7 +6865,7 @@
     ],
     [
      "2026-12-25",
-     10014.6962
+     10018.3668
     ]
    ],
    "fees": 82.16531842866188,
@@ -6308,11 +6890,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.042401955450322625,
-     "funding_open": -0.0012802444765487415,
+     "funding_open": -0.002243472035567304,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "089b4e69c3d9ddd7",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F04",
      "probability": 0.56,
      "qty": 0.0548,
@@ -6399,9 +6981,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 10036.400196484901,
+   "equity": 10032.729559712461,
    "equity_history": [
     [
      "2026-12-09",
@@ -6469,7 +7052,7 @@
     ],
     [
      "2026-12-25",
-     10036.4002
+     10032.7296
     ]
    ],
    "fees": 62.32572409434111,
@@ -6494,11 +7077,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.042401955450322625,
-     "funding_open": 0.0012802444765487415,
+     "funding_open": 0.002243472035567304,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "a1670819ae4e6541",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F05",
      "probability": 0.56,
      "qty": 0.0548,
@@ -6585,9 +7168,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9688.778797678702,
+   "equity": 9692.33556433229,
    "equity_history": [
     [
      "2026-12-09",
@@ -6655,7 +7239,7 @@
     ],
     [
      "2026-12-25",
-     9688.7788
+     9692.3356
     ]
    ],
    "fees": 68.03487029679279,
@@ -6680,11 +7264,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04108656632138926,
-     "funding_open": -0.0012405288632251492,
+     "funding_open": -0.0021738752753398516,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "027eb8763cb9f469",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F06",
      "probability": 0.56,
      "qty": 0.0531,
@@ -6771,9 +7355,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 10396.67110054988,
+   "equity": 10392.86649893173,
    "equity_history": [
     [
      "2026-12-09",
@@ -6841,7 +7426,7 @@
     ],
     [
      "2026-12-25",
-     10396.6711
+     10392.8665
     ]
    ],
    "fees": 63.835338256060226,
@@ -6866,11 +7451,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.04394947207259717,
-     "funding_open": 0.0013269687275176737,
+     "funding_open": 0.0023253505770113665,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "aa8cc17c1c8489e6",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F07",
      "probability": 0.56,
      "qty": 0.0568,
@@ -6957,9 +7542,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 10158.176615276665,
+   "equity": 10154.459090808226,
    "equity_history": [
     [
      "2026-12-09",
@@ -7027,7 +7613,7 @@
     ],
     [
      "2026-12-25",
-     10158.1766
+     10154.4591
     ]
    ],
    "fees": 68.95727602628918,
@@ -7052,11 +7638,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.042943586268118714,
-     "funding_open": 0.0012965979643878678,
+     "funding_open": 0.002272129525072726,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "68e0ee4bad74a5ad",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F08",
      "probability": 0.56,
      "qty": 0.0555,
@@ -7143,9 +7729,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9819.900900458584,
+   "equity": 9823.50455480817,
    "equity_history": [
     [
      "2026-12-09",
@@ -7213,7 +7800,7 @@
     ],
     [
      "2026-12-25",
-     9819.9009
+     9823.5046
     ]
    ],
    "fees": 62.67374526238493,
@@ -7238,11 +7825,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04162819713918535,
-     "funding_open": -0.0012568823510642755,
+     "funding_open": -0.0022025327648452736,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "ddb29bf7f427e5ee",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F09",
      "probability": 0.56,
      "qty": 0.0538,
@@ -7329,9 +7916,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 10072.804155026854,
+   "equity": 10076.501584768435,
    "equity_history": [
     [
      "2026-12-09",
@@ -7399,7 +7987,7 @@
     ],
     [
      "2026-12-25",
-     10072.8042
+     10076.5016
     ]
    ],
    "fees": 63.650444368821724,
@@ -7424,11 +8012,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04271145877477755,
-     "funding_open": -0.001289589326742528,
+     "funding_open": -0.002259847743856117,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "f7a31c1054bb8d96",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F10",
      "probability": 0.56,
      "qty": 0.055200000000000006,
@@ -7515,9 +8103,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9909.191406062666,
+   "equity": 9905.567656986223,
    "equity_history": [
     [
      "2026-12-09",
@@ -7585,7 +8174,7 @@
     ],
     [
      "2026-12-25",
-     9909.1914
+     9905.5677
     ]
    ],
    "fees": 62.54813095508993,
@@ -7610,11 +8199,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.041860324632526535,
-     "funding_open": 0.0012638909887096154,
+     "funding_open": 0.002214814546061883,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "c0570f4e9b16fb27",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F11",
      "probability": 0.56,
      "qty": 0.0541,
@@ -7701,9 +8290,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 10295.168465483548,
+   "equity": 10291.404053319111,
    "equity_history": [
     [
      "2026-12-09",
@@ -7771,7 +8361,7 @@
     ],
     [
      "2026-12-25",
-     10295.1685
+     10291.4041
     ]
    ],
    "fees": 64.84141947663475,
@@ -7796,11 +8386,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.04348521708591481,
-     "funding_open": 0.001312951452226994,
+     "funding_open": 0.002300787014578148,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "d6bd96c4afc63215",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F12",
      "probability": 0.56,
      "qty": 0.0562,
@@ -7887,9 +8477,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9972.804058691323,
+   "equity": 9969.153516645738,
    "equity_history": [
     [
      "2026-12-09",
@@ -7957,7 +8548,7 @@
     ],
     [
      "2026-12-25",
-     9972.8041
+     9969.1535
     ]
    ],
    "fees": 68.67650722160572,
@@ -7982,11 +8573,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.04216982795698144,
-     "funding_open": 0.0012732358389034016,
+     "funding_open": 0.0022311902543506947,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "314813ffdec555c7",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F13",
      "probability": 0.56,
      "qty": 0.0545,
@@ -8073,9 +8664,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9749.5683064186,
+   "equity": 9746.004841522727,
    "equity_history": [
     [
      "2026-12-09",
@@ -8143,7 +8735,7 @@
     ],
     [
      "2026-12-25",
-     9749.5683
+     9746.0048
     ]
    ],
    "fees": 63.26248322583227,
@@ -8168,11 +8760,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.04116394215250299,
-     "funding_open": 0.0012428650757735958,
+     "funding_open": 0.0021779692024120547,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "69d7f27d24d7e56f",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F14",
      "probability": 0.56,
      "qty": 0.053200000000000004,
@@ -8259,9 +8851,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9790.331268250557,
+   "equity": 9793.921526115571,
    "equity_history": [
     [
      "2026-12-09",
@@ -8329,7 +8922,7 @@
     ],
     [
      "2026-12-25",
-     9790.3313
+     9793.9215
     ]
    ],
    "fees": 63.4187188307023,
@@ -8354,11 +8947,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.0414734454769579,
-     "funding_open": -0.0012522099259673822,
+     "funding_open": -0.002194344910700867,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "79a1814a89d66e46",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F15",
      "probability": 0.56,
      "qty": 0.0536,
@@ -8445,9 +9038,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 10169.292533813472,
+   "equity": 10165.575009345033,
    "equity_history": [
     [
      "2026-12-09",
@@ -8515,7 +9109,7 @@
     ],
     [
      "2026-12-25",
-     10169.2925
+     10165.575
     ]
    ],
    "fees": 69.3302681079544,
@@ -8540,11 +9134,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.042943586268118714,
-     "funding_open": 0.0012965979643878678,
+     "funding_open": 0.002272129525072726,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "b7965fe524471482",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F16",
      "probability": 0.56,
      "qty": 0.0555,
@@ -8631,9 +9225,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9561.098194126826,
+   "equity": 9557.601711653808,
    "equity_history": [
     [
      "2026-12-09",
@@ -8701,7 +9296,7 @@
     ],
     [
      "2026-12-25",
-     9561.0982
+     9557.6017
     ]
    ],
    "fees": 61.97878318116026,
@@ -8726,11 +9321,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.040390183841365716,
-     "funding_open": 0.0012195029502891296,
+     "funding_open": 0.0021370299316900237,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "dbde44cf632755da",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F17",
      "probability": 0.56,
      "qty": 0.0522,
@@ -8817,9 +9412,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9670.820087823706,
+   "equity": 9667.283415896974,
    "equity_history": [
     [
      "2026-12-09",
@@ -8887,7 +9483,7 @@
     ],
     [
      "2026-12-25",
-     9670.8201
+     9667.2834
     ]
    ],
    "fees": 67.1915032560843,
@@ -8912,11 +9508,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.04085443882804808,
-     "funding_open": 0.0012335202255798095,
+     "funding_open": 0.0021615934941232426,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "404ab2dc26ddd901",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F18",
      "probability": 0.56,
      "qty": 0.0528,
@@ -9003,9 +9599,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 10211.838322969314,
+   "equity": 10215.582640406896,
    "equity_history": [
     [
      "2026-12-09",
@@ -9073,7 +9670,7 @@
     ],
     [
      "2026-12-25",
-     10211.8383
+     10215.5826
     ]
    ],
    "fees": 64.27552912995401,
@@ -9098,11 +9695,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04325308959257364,
-     "funding_open": -0.0013059428145816543,
+     "funding_open": -0.002288505233361539,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "e25f3482e49e0466",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F19",
      "probability": 0.56,
      "qty": 0.055900000000000005,
@@ -9189,9 +9786,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9977.149425066538,
+   "equity": 9980.806665354408,
    "equity_history": [
     [
      "2026-12-09",
@@ -9259,7 +9857,7 @@
     ],
     [
      "2026-12-25",
-     9977.1494
+     9980.8067
     ]
    ],
    "fees": 81.68313435602734,
@@ -9284,11 +9882,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04224720378809517,
-     "funding_open": -0.0012755720514518484,
+     "funding_open": -0.0022352841814228985,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "d6f4fcc8e034b4a9",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F20",
      "probability": 0.56,
      "qty": 0.0546,
@@ -9375,9 +9973,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9847.899502523685,
+   "equity": 9851.509855115557,
    "equity_history": [
     [
      "2026-12-09",
@@ -9445,7 +10044,7 @@
     ],
     [
      "2026-12-25",
-     9847.8995
+     9851.5099
     ]
    ],
    "fees": 67.02538523774041,
@@ -9470,11 +10069,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04170557297029908,
-     "funding_open": -0.0012592185636127221,
+     "funding_open": -0.0022066266919174766,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "99d167e8a21cf561",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F21",
      "probability": 0.56,
      "qty": 0.0539,
@@ -9561,9 +10160,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9641.372235236604,
+   "equity": 9637.848959794444,
    "equity_history": [
     [
      "2026-12-09",
@@ -9631,7 +10231,7 @@
     ],
     [
      "2026-12-25",
-     9641.3722
+     9637.849
     ]
    ],
    "fees": 62.287933101525674,
@@ -9656,11 +10256,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.04069968716582062,
-     "funding_open": 0.001228847800482916,
+     "funding_open": 0.0021534056399788357,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "f0922f3b25427571",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F22",
      "probability": 0.56,
      "qty": 0.0526,
@@ -9747,9 +10347,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 9807.564713031445,
+   "equity": 9811.161669138744,
    "equity_history": [
     [
      "2026-12-09",
@@ -9817,7 +10418,7 @@
     ],
     [
      "2026-12-25",
-     9807.5647
+     9811.1617
     ]
    ],
    "fees": 62.99848439555584,
@@ -9842,11 +10443,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.041550821308071625,
-     "funding_open": -0.0012545461385158288,
+     "funding_open": -0.00219843883777307,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "cd581a972947c12c",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F23",
      "probability": 0.56,
      "qty": 0.053700000000000005,
@@ -9933,9 +10534,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 10241.949548113382,
+   "equity": 10238.2052306758,
    "equity_history": [
     [
      "2026-12-09",
@@ -10003,7 +10605,7 @@
     ],
     [
      "2026-12-25",
-     10241.9495
+     10238.2052
     ]
    ],
    "fees": 69.27183893174141,
@@ -10028,11 +10630,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": 0.04325308959257364,
-     "funding_open": 0.0013059428145816543,
+     "funding_open": 0.002288505233361539,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "492a8754976978a4",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F24",
      "probability": 0.56,
      "qty": 0.055900000000000005,
@@ -10119,9 +10721,10 @@
     "GOLD-20261224-04",
     "BTC-20261225-01",
     "BTC-20261225-02",
-    "BTC-20261225-03"
+    "BTC-20261225-03",
+    "BTC-20261225-04"
    ],
-   "equity": 10162.347781599083,
+   "equity": 10166.078702552093,
    "equity_history": [
     [
      "2026-12-09",
@@ -10189,7 +10792,7 @@
     ],
     [
      "2026-12-25",
-     10162.3478
+     10166.0787
     ]
    ],
    "fees": 67.67862584958412,
@@ -10214,11 +10817,11 @@
      "event_id": "BTC-20261225-01",
      "expiry": "2026-12-26T03:45:07.923967+00:00",
      "funding": -0.04309833793034616,
-     "funding_open": -0.0013012703894847608,
+     "funding_open": -0.002280317379217132,
      "funding_periods": 8,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "edf9b46cbf7dd481",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "F25",
      "probability": 0.56,
      "qty": 0.0557,
@@ -10244,7 +10847,7 @@
    "day": "2026-12-25",
    "day_start_equity": 9811.200192760438,
    "decided": [],
-   "equity": 9836.557815626033,
+   "equity": 9843.590132769928,
    "equity_history": [
     [
      "2026-12-09",
@@ -10312,7 +10915,7 @@
     ],
     [
      "2026-12-25",
-     9836.5578
+     9843.5901
     ]
    ],
    "fees": 4.981131041145001,
@@ -10337,11 +10940,11 @@
      "event_id": null,
      "expiry": "2036-12-06T10:36:41.209857+00:00",
      "funding": -4.633377776005499,
-     "funding_open": -0.0023852730119639873,
+     "funding_open": -0.0041798995407193755,
      "funding_periods": 390,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "8cad583c8e634e73",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "G",
      "probability": null,
      "qty": 0.10210000000000001,
@@ -10366,11 +10969,11 @@
      "event_id": null,
      "expiry": "2036-12-06T10:36:41.209857+00:00",
      "funding": -20.747163481185687,
-     "funding_open": -0.007294512633614274,
+     "funding_open": -0.012782742207740339,
      "funding_periods": 390,
      "funding_settled_to": "2026-12-25T16:00:00+00:00",
      "id": "7c1e31c1fe4d2296",
-     "last_candle": "2026-12-25T16:07:00+00:00",
+     "last_candle": "2026-12-25T16:13:00+00:00",
      "portfolio": "G",
      "probability": null,
      "qty": 1.326,
@@ -10414,7 +11017,7 @@
   "time": "2026-12-25T11:13:52.257939+00:00"
  },
  "schema": 1,
- "seq": 4627,
+ "seq": 4628,
  "signals": {
   "BTC-20261223-01": {
    "status": "decided",
@@ -10470,6 +11073,10 @@
   "BTC-20261225-03": {
    "status": "decided",
    "time": "2026-12-25T13:13:51.494160+00:00"
+  },
+  "BTC-20261225-04": {
+   "status": "decided",
+   "time": "2026-12-25T16:14:04.873826+00:00"
   },
   "GOLD-20261221-12": {
    "reason": "MINT state is 'context', not an alert",
