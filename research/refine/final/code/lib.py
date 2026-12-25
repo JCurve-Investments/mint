@@ -7,8 +7,11 @@ OUT=R0+'final/out/'; A,Z='2020-01-01','2025-06-26'
 def save(n,o): json.dump(clean(o),open(OUT+n+'.json','w'),indent=1)
 P=pd.read_csv(R0+'safe/out/candidates_safe_daily.csv',index_col=0,parse_dates=True); L_=pd.read_csv(R0+'safe/out/candidates_safe_long_daily.csv',index_col=0,parse_dates=True); AL=pd.read_csv(R0+'alloc/out/candidates_daily.csv',index_col=0,parse_dates=True); assert P.index.max()<END and L_.index.max()<END and AL.index.max()<END
 D=P.index; TBl=P['T-bills']; mo,mr='MINT + 200-day original','MINT + 200-day refined'
-S={'Original Best MINT':P['MINT original'],'Refined Best MINT':P['MINT refined (two funds)'],'Original CORE':P['CORE original'],'Refined CORE':P['CORE refined'],'Original GROWTH':P['GROWTH original'],'Refined GROWTH':P['GROWTH refined'],
- 'Full trend + crash orders':P['GROWTH refined']+.1*(P[mr]-TBl),'Refined CORE, no insurance fund':AL['CORE refined, no insurance fund'],'60% refined MINT + 200-day':.6*P[mr]+.4*TBl}
+# one gold price for every candidate: the gold fund's own closes (as the GROWTH and CORE records use), its .40% fee put back so that each form pays its own
+_H=FB.mixes()[2]; MF=real(.03); _g=_H.X.gld(); _g=_g*np.exp(.004/365*(_g.index-_g.index[0]).days.values); MF.pg=_g.reindex(MF.days,method='ffill').values; MF.dec=MF.days.isin(_g.index); WF=_H.X.gold_hold().reindex(MF.days).fillna(0).values
+SAFE=dict(kap=.16,trig=.05,settle=1,fs=.0005,cfee=.0025,coll=2,every=24,off=0); FO=lambda c:K.ledger(MF,c['wb'],WF,'recorded').total.reindex(D); FR=lambda c:run(MF,c['wb'],WF,**SAFE)[1].reindex(D); M2F=FR(m2)
+S={'Original Best MINT':FO(m1),'Refined Best MINT':FR(m1),'Original CORE':P['CORE original'],'Refined CORE':P['CORE refined'],'Original GROWTH':P['GROWTH original'],'Refined GROWTH':P['GROWTH refined'],
+ 'Full trend + crash orders':P['GROWTH refined']+.1*(M2F-TBl),'Refined CORE, no insurance fund':AL['CORE refined, no insurance fund'],'60% refined MINT + 200-day':.6*M2F+.4*TBl}
 # ---- planning simulator: trend excess (belief at full size, income taken off in proportion to risk), side incomes at their levels
 _v=lambda M,c:np.nan_to_num(np.hypot(.5*np.asarray(c['wb'])[::4]*btc_vol(M)[::4],.5*np.r_[0,np.asarray(c['wg'])[:-1]]*gold_vol(M)))
 RISK={'M':pd.Series(_v(M3,m1),M3.days),'L':pd.Series(_v(M3,m2),M3.days)}

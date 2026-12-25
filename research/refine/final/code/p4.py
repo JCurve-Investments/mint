@@ -1,6 +1,6 @@
 """Frontier at reviewers' level, five-year Monte Carlo with failing companies, sizes."""
 from lib import *
-O={}; tr=(P[mr]-TBl)[A:Z].values; k_=((KC-.1*TB)[A:Z].values-(KC-.1*TB)[A:Z].mean()+.5/36500)/.10; r_=xr+.5/36500
+O={}; tr=(M2F-TBl)[A:Z].values; k_=((KC-.1*TB)[A:Z].values-(KC-.1*TB)[A:Z].mean()+.5/36500)/.10; r_=xr+.5/36500
 GR=[(round(w,2),c,re) for w in np.arange(0,1.0001,.02) for c in(0.,.04,.08,.10) for re in(0.,.2,.4) if .9*w+c+re<=1.0001]
 past=np.array([(100*cagr(t20+w*tr+c*k_+re*r_),100*mdd(t20+w*tr+c*k_+re*r_)) for w,c,re in GR]); sp=lambda m:(m[0],'L',m[1],m[2],0,.5*m[0])
 gz=np.array([(lambda z:(np.median(z[:,0]),np.median(z[:,1]),np.quantile(z[:,1],.8)))(plan(sp(m),B=1000,hz=(2008,))) for m in GR]); print(len(GR),'mixes')
