@@ -27,7 +27,7 @@ At most three registered forms, written here as an amendment and committed befor
 ## Part 5. Use in MINT. ## Part 6. Live paper record
 Nothing dated 1 July 2025 or later enters parts 1 to 5. The first reachability test of the venues on 25 December 2026 showed a few current prices; they are used nowhere.
 
-# Amendment 1, 25 December 2026, 05:05 UTC: three registered forms. Set c, d and e were not opened for any fill or return
+# Amendment 1, 25 December 2026, 05:02 UTC: three registered forms. Set c, d and e were not opened for any fill or return
 **What the spent data showed (sets b = pairs 1 to 100, o = contracts 1 to 100).** (1) The old book spreads the money over 100 orders although only 5 or so are near their price; under a strict rule (open positions plus resting orders never above 10%) it earns 1.41 a year on b, not 1.57. (2) The rebound continues for four hours; the exit at half the fall leaves part of it. (3) Deeper orders earn in proportion to their depth and hardly ever lose. (4) Predicting the profit of an order (walk-forward ridge and trees on 16 measures) adds nothing once the money sits at the orders nearest to their price. (5) Contract discount and real liquidations do not predict the profit; a large fall on little selling and a thin book do.
 **Fault corrected before this text:** in the first ranking all orders were equally near in every fifth minute (price renewed) and ties were broken by rounding; that flattered the slots (3.46 instead of 2.5 to 2.9 at 1%). Nearness is now measured in units of the coin's own movement and ties count against us.
 

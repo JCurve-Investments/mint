@@ -28,7 +28,7 @@ def one(a):
     k,s,d,W=a;f=D3+f'tk/{k}_{s}_{d}.npz'
     if os.path.exists(f) : return 0
     try:
-        fam='spot' if k=='b' else 'futures/um';R=[]
+        fam='spot' if k in 'bc' else 'futures/um';R=[]
         ds={d}|{str(pd.to_datetime(h,unit='ms').date()) for _,h in W}|{str(pd.to_datetime(l,unit='ms').date()) for l,_ in W}
         for x in sorted(ds):
             r=day_trades(fam,s,x)
