@@ -2,7 +2,7 @@
 from fund import *; O={}; T=bill(); F=panel2(); assert F.shape[1]==30 and not set(F)&set(panel()); print(list(F)); ix=cb(len(F)); r1=lambda f,t:rule(f,t,14,5); r2=lambda f,t:rule2(f,t,.5); RU={'rule 1 (level)':r1,'rule 2 (sum)':r2}
 for nm,r in RU.items():
     for ck,c in COST.items():
-        g=pd.DataFrame({s:gain(F[s].dropna(),T,r(F[s].dropna(),T),c) for s in F}); m=g.mean(axis=1).fillna(0).values; m0=(g.mean(axis=1)*0).values; O[f'coins 31-60, {nm}, {ck}']=dict(gain=365*np.nanmean(g.mean(axis=1)),se=float(365*m[ix].mean(1).std()),better=100*float((g.mean()>0).mean()),by_year={int(y):float(v) for y,v in g.mean(axis=1).groupby(g.index.year).sum().items()})
+        g=pd.DataFrame({s:gain(F[s].dropna(),T,r(F[s].dropna(),T),c) for s in F}); m=g.mean(axis=1).fillna(0).values; m0=(g.mean(axis=1)*0).values; O[f'coins 31-60, {nm}, {ck}']=dict(gain=365*np.nanmean(g.mean(axis=1)),se=float(365*m[cb(len(m))].mean(1).std()),better=100*float((g.mean()>0).mean()),by_year={int(y):float(v) for y,v in g.mean(axis=1).groupby(g.index.year).sum().items()})
         print(nm,ck,{k:(round(v,2) if isinstance(v,float) else {a:round(b,2) for a,b in v.items()}) for k,v in O[f'coins 31-60, {nm}, {ck}'].items()})
 f=panel(btc=True)['BTCUSDT'][:'2025-06-26']; ix=cb(len(f)); S=.375
 def look(K,c): on=rule2(f,T,K); g=S*gain(f,T,on,c); x=g.values; return on,g,365*x.mean(),float(365*x[ix].mean(1).std())
