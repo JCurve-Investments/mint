@@ -18,8 +18,8 @@ I found no lookahead: bars end before the bid is written, and fills need a print
 2. **Results are lost for good** if time runs out while settling: 100 were struck off the open list, none written.
 3. **False cancellations.** A contract with over 30,000 prints in the window reads old trades as "gone", which can trigger the early stop or the fail mark.
 4. **The chain does not protect enough.** A changed file, window or "void" mark goes unnoticed; a torn last line stops the program for ever.
-5. **The state file is not "only a cache".** Without it, open fills are never settled. Now rebuilt from the log (test: identical).
-6. (Read in code.) After a four hour gap the first-come order disappears: the same contracts would always be left unpriced. Jumps in hours without a bid were hidden. Sibling moves were stale. A failed contract list stopped scoring too.
+5. **The state file is not "only a cache".** Without it, open fills are never settled. Now rebuilt from the log.
+6. (Read in code.) After a four hour gap the first-come order disappears: the same contracts would always be left unpriced. Jumps in hours without a bid were hidden. A failed contract list stopped scoring too.
 7. The machine's clock was never checked. Now a gap over 5 seconds to the exchange's clock voids the bids.
 
 **Every four hours.** Prices and scoring survive the gap, but only 18% to 36% of the fills remain (349 to 702 of 1,968 in the year to June 2025, depending on the start). **Remedy, tested on the old tape: let each list of bids stand four hours.** Slot 0 is rule N ("fresh"); hours 2 to 4 are a separate line ("held"). With first windows at 01, 05, 09, 13, 17, 21 UTC:
@@ -37,15 +37,15 @@ I found no lookahead: bars end before the bid is written, and fills need a print
 ## B and C. The rebuild and the attacks
 Own date parser, own word list, own engine: 1,434 of their 1,438 fills are the same.
 - **Tape.** Each row is one resting order hit; the taker's own summary row is left out, so nothing is counted twice. Within a buying transaction prices fall in 0.2% of steps, so sweeps run in book order. One transaction instead of one block: +12.0 (3.6) at cap 1,000. Prices 15 minutes old: +17.8 (1.4).
-- **Would we have been hit?** Yes, if our bid was there: the buyer paid more than our price.
+- **Would we have been hit?** Yes: the buyer paid more than our price.
 - **Leaks.** All fills came before settlement. Markets open on 30 June 2025 are missing; for "by date" questions that leaves out No results, which works against the rule.
 - **Wash trades.** No wallet on both sides. Without pairs that also traded the other way: +22.6 (1.5).
 - **One fill an event:** +18.0 (1.7). **Prints over 50 cents away void:** +20.9 (1.8). **New York temperature out:** +17.5 (1.6).
 - **Weak spots.** What people say: -2.1 (5.6) by size. Without the hours that snapped back: -13.2 (2.0) by size, so a venue that cancels such trades ends the income.
-- **Leaving slowly** matters only for large bids: at cap 1,000 the gain falls from 11.2 to 4.9 cents if we leave after a minute; at 100 from 13.2 to 10.1.
+- **Leaving after a minute** cuts 11.2 cents to 4.9 at cap 1,000, and 13.2 to 10.1 at 100.
 
 ## D. What I would plan on
-The old fills came through empty books: the median runaway met **no** contracts before our price, 1% met over 1,500. Today only 17% of bids have under 1,500 ahead, 10% under 500. But volume in those thin contracts is not small: 218,000 contracts a day (111,000 under 500), against 324,000 in all of rule N's contracts in the old year. That scales $11,800 to about $4,000 to $7,900. I halve the low end for rivals, missed time and cancelled trades: **$2,000 a year on Kalshi, range 0 to $5,000.** For Polymarket I add only $500, because nobody has seen its present books. This rests on one book snapshot on Christmas night. Temperature contracts gave 63% of the old dollars, so one better forecaster could end most of it. Size does not help: at 1,000 contracts the second quarter of 2025 earned +3.4 cents (3.3). **In AP's plan it should stand at zero until a lawyer clears access.**
+The old fills came through empty books: the median runaway met **no** contracts before our price, 1% met over 1,500. Today only 17% of bids have under 1,500 ahead, 10% under 500. But volume in those thin contracts is not small: 218,000 contracts a day (111,000 under 500), against 324,000 in all of rule N's contracts in the old year. That scales $11,800 to about $4,000 to $7,900. I halve the low end for rivals, missed time and cancelled trades: **$2,000 a year on Kalshi, range 0 to $5,000.** For Polymarket I add only $500, because nobody has seen its present books. This rests on one book snapshot on Christmas night. Temperature contracts gave 63% of the old dollars, so one better forecaster could end most of it. **In AP's plan it should stand at zero until a lawyer clears access.**
 
 ## Limits
-The tests of the program used live prices only to see that it works; no result was read into a number above. API limits were tight: a cold run took 385 seconds and left 1,020 contracts unpriced, a run after four hours took 607 seconds. Not tested: a full sport Sunday, unattended weeks. My faults, mended: my first clock check mistook a slow answer for a wrong clock.
+Live prices were read only to see that the program works; none entered a number above. Timing on a crowded address: a cold run wrote its bids after 783 seconds with 799 contracts unpriced; a run after a staged four hour gap wrote 2,486 bids after 327 seconds, none unpriced, and ended after 470. So start the first run at minute 20. Records grow by about 70 KB a run and the state file by 85 to 100 KB if committed each time, about 115 MB in 16 weeks. Not tested: a full sport Sunday, unattended weeks, two containers at once (the lock file is local, so only one job may ever run).
