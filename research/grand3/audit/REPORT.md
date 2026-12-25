@@ -42,7 +42,7 @@ One income alone, five years of history, then three years (4,000 made-up histori
 
 With many experts on real days, income that never dies: Sharpe 1 keeps 3.7 of 8.2 points, Sharpe 2 15.4 of 20.2, from Sharpe 3 nothing is lost.
 - **When does it pay?** A dead income that merely earns nothing gives a stop rule nothing to save, whatever the rule. If death turns +1 Sharpe into -.5, BAYES needs a yearly chance of death of 41%, CUSUM 15%. Fast trading is that case, because dead signals go on paying costs. MINT's reserve and crash orders are not.
-- **On MINT's incomes since 2022** (points on their own money): BAYES less holding is -.2 (.8) for funding, **-1.3 (.5)** for the regulated reserve, **-.7 (.3)** for crash dips, **-.7 (.2)** for crash orders on coin pairs, **-.7 (.3)** for the fund reserve. It helped none.
+- **On MINT's incomes since 2022** (points on the reserve's own money; crash lines on the account): BAYES less holding is -.2 (.8) for funding, **-1.3 (.5)** for the regulated reserve, **-.7 (.3)** for crash dips, **-.7 (.2)** for crash orders on coin pairs, **-.7 (.3)** for the fund reserve. It helped none.
 
 **What to believe.** An income that costs money to run needs a stop, and any sensible stop would have saved most of the 17 points. The 95% mark asks slow incomes for proof they cannot give. **Remedy to test next, not proven:** hold by the rate on the screen where there is one, otherwise CUSUM or a 50% mark, and stop faster the more a dead income costs. Test it on many deaths, for example the 17 currencies and 21 indexes whose trend income died about 2004, not on this block.
 
