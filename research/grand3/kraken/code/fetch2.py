@@ -42,6 +42,7 @@ if __name__=='__main__':
                         z=touch(h[0],r.a,r.b)
                         if len(z): later(k,h,z,r.a);nl+=1
                 if h[0]: x=pd.DataFrame(h[0],columns=COL);x['k']=k;A.append(x)
+            if not A: x=pd.DataFrame(dict(zip(COL,[np.zeros(0),np.zeros(0),np.zeros(0),np.zeros(0,bool),np.zeros(0,bool),np.zeros(0,int)])));x['k']=pd.Series([],dtype=str);A=[x]
             x=pd.concat(A).drop_duplicates(['k','id','t','p','q']).sort_values(['k','t','id'],kind='stable');x['k']=x.k.astype('category');x.to_parquet(f+'.tmp');os.rename(f+'.tmp',f);print(d,'trades',len(x),'calls',stat['calls']-c0,'later',nl,'sec',round(time.time()-T0),stat,flush=True)
     else:
         done=[d for d in J['order'] if os.path.exists(D+f't/{d}.parquet')];z=B[B.day.isin(done)&(B.dip>-.04)].sample(frac=1,random_state=11);O=json.load(open('../out/leftout.json')) if os.path.exists('../out/leftout.json') else []
