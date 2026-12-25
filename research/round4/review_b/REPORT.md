@@ -74,7 +74,8 @@ By the plan's own rule, "no" needs the upper end below the cost. For question 1 
 4. Forecasts: the map may be used for goals. Replace "impossible even with perfect foresight" by "impossible with any accuracy ever measured here".
 
 ## Limits and my own faults
-- The capped reward table of the staked pair is the team's typed estimate. My version handles a forced close more roughly, and one coin (ZIL) carries much of its gain.
-- My first old-coin calendar book dropped days without a basket in 2020; this was repaired before the report. The Kraken test, the split by Kraken listing and the margin table were planned, but the month and volume splits were read after the main number.
+- The reward table of the staked pair is the team's typed estimate. My version handles a forced close more roughly, and one coin (ZIL) carries much of its gain.
+- My first old-coin calendar book dropped days without a basket in 2020; this was repaired before the report. The Kraken test and the margin table were planned. The split of Binance coins by Kraken listing and the split by month were seen after the main number.
+- Contact with later days: an early run split contracts by whether they still had archive files in late 2026. That line broke the boundary, so I removed it, and it enters no figure here. The vault's public answer also holds later points, which are cut on loading.
 - Bybit's public interface refuses this location, so it was not used. Order-book depth covers 55 of 60 sampled contracts.
 - All 475 listings are spent. Nothing here confirms the lead.

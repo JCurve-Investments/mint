@@ -4,7 +4,7 @@ R='/tmp/e8/raw/r4_review_b/'; O='/home/user/mint/research/round4/review_b/out/';
 h=pd.read_parquet(R+'h1.parquet'); d=pd.read_parquet(R+'d1.parquet'); f=pd.read_parquet(R+'fund.parquet'); assert max(h.t.max(),d.t.max(),f.t.max())<CUT
 BAD={'BTCDOMUSDT','DEFIUSDT','FOOTBALLUSDT','BLUEBIRDUSDT','USDCUSDT','BUSDUSDT','TUSDUSDT','FDUSDUSDT','PAXGUSDT','XAUTUSDT','XAUUSDT','BTCSTUSDT','ALLUSDT','USTCUSDT'}
 BAD-={'BTCSTUSDT','USTCUSDT'}   # ordinary coins
-U=json.load(open(R+'univ.json')); last={s:m[-1] for s,m,_ in U if m}
+U=json.load(open(R+'univ.json')); last={s:[x for x in m if x<'2025-07'][-1] for s,m,_ in U if m and m[0]<'2025-07'}
 h=h[(h.qv>0)&~h.s.isin(BAD)]; first=h.groupby('s').t.min(); D0=first.dt.normalize()
 d=d[~d.s.isin(BAD)&(d.qv>0)]; C=d.pivot(index='t',columns='s',values='c'); QV=d.pivot(index='t',columns='s',values='qv'); C=C.reindex(pd.date_range(C.index[0],C.index[-1])); QV=QV.reindex(C.index)
 f=f[~f.s.isin(BAD)].copy(); f['day']=(f.t-pd.Timedelta(hours=1)).dt.normalize()  # payment at 00:00 belongs to the day that ends then
@@ -28,7 +28,7 @@ def book(a=2,b=30,lo='2020-02-01',hi='2025-06-01',shift=0):
         z=leg(s,a+shift,b+shift)
         if z is None: o.append(dict(s=s,d0=D0[s],miss=1)); continue
         p,fr,n,i,x,mx=z; hb,fb=hedge(i,x,RB,FB); hk,fk=hedge(i,x,BK,BF)
-        o.append(dict(s=s,d0=D0[s],i=i,x=x,n=n,p=p,fr=fr,hb=hb,fb=fb,hk=hk,fk=fk,mx=mx,dead=last[s]<'2025-06',deadnow=last[s]<'2026-11'))
+        o.append(dict(s=s,d0=D0[s],i=i,x=x,n=n,p=p,fr=fr,hb=hb,fb=fb,hk=hk,fk=fk,mx=mx,dead=last[s]<'2025-06'))
     o=pd.DataFrame(o); o['btc']=o.p+o.fr+o.hb+o.fb-.004; o['alt']=o.p+o.fr+o.hk+o.fk-.006; o['m']=o.d0.dt.to_period('M'); return o
 def cl(x,g):
     x=x.dropna(); g=g[x.index]; m=x.mean(); e=(x-m).groupby(g).sum(); G=len(e); return 100*m,100*np.sqrt((e**2).sum()*G/max(G-1,1))/len(x),len(x)
@@ -39,7 +39,7 @@ if __name__=='__main__':
     print('MAIN since 2023 vs BTC',sh(cl(B.btc[n],B.m)),'| alt',sh(cl(B.alt[n],B.m)),'| all BTC',sh(cl(B.btc,B.m)),'alt',sh(cl(B.alt,B.m)),'| design20-22',sh(cl(B.btc[~n],B.m)),sh(cl(B.alt[~n],B.m)))
     for k in ('p','fr','hb','fb','hk','fk'): print(k,'%.1f all %.1f since23'%(100*B[k].mean(),100*B[k][n].mean()),end=' | ')
     print(); y=B.d0.dt.year; print('by year btc',{int(k):sh(cl(B.btc[y==k],B.m)) for k in sorted(set(y))}); print('by year alt',{int(k):sh(cl(B.alt[y==k],B.m)) for k in sorted(set(y))})
-    print('dead now',sh(cl(B.alt[B.deadnow],B.m)),'alive',sh(cl(B.alt[~B.deadnow],B.m)),'stopped inside window',int((B.n<28).sum()))
+    print('stopped inside window',int((B.n<28).sum()))
     print('median btc/alt',100*B.btc[n].median(),100*B.alt.median(),'won',(B.btc[n]>0).mean(),(B.alt>0).mean(),'worst',B.nsmallest(6,'btc')[['s','d0','btc','alt','fr','mx']].round(2).to_string())
     print('worst since 2023',B[n].nsmallest(5,'btc')[['s','d0','btc','fr','mx']].round(2).to_string())
     print('funding received by short: q',(100*B.fr[n]).quantile([0,.01,.05,.25,.5,.75,1]).round(1).tolist(),'share negative',(B.fr[n]<0).mean())
