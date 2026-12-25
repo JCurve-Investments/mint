@@ -43,3 +43,11 @@ Income = sum of size x (sale / entry - 1 - cost) over the days. Error from **cra
 Positive: random-sign tapes with a planted rebound of 3% after each fill must pass. Negative: the same tapes without it must earn minus the cost.
 ## Not registered (exploration, marked so)
 (a) Income after fees for $10,000 and $100,000 on Binance, Kraken, Coinbase. (b) C against R1 at equal worst fall, Binance and Kraken together.
+
+# Amendment 1, 25 December 2026, 12:59 UTC: less download, same rules. No Kraken price of the chosen days has been read
+**Why.** Kraken's guidance is one public call a second. The full plan needs about 15,000 calls (one crash day alone 950), over four hours. The first download was stopped after four minutes with nothing saved. For 80 seconds a second small program of mine (it counted trades by their numbers) ran beside it: two callers at once, against the brief; not repeated.
+**Change.** Gate minutes with gaps up to 20 minutes form a block. For each block and pair Kraken's trades are fetched only if (i) **Binance's low in the block came 4% or more under Binance's own reference**, or (ii) Binance minutes of the coin are not held here. That is 1,930 of 21,480 pair-blocks. Bitcoin is fetched for every block (dead minutes). From 23 minutes before the block to 6 after; to 260 minutes after a touch of 8% below any price of the last 22 minutes.
+- Pairs not fetched still take their place in the ranking, with nearness from Binance prices; they cannot fill. So a fall of 8% that happened on Kraken alone while Binance fell under 4% is missed. **Check:** a random sample of the pairs left out, as many as the clock allows after the main list; the number of missed fills is reported and scaled.
+- Nearness uses the 60-minute movement of the same coin on Binance (median of the others if not held). Prices and references of orders stay Kraken's own.
+- Days still come in the random order; Bitcoin and the pairs of a day are finished together.
+- **Controls** are run on tapes with 20 steps a minute, because whole-minute steps jump past our price by 2.6% on average, which hides both the zero and the planted 3%.
