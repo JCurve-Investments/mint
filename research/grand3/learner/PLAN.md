@@ -12,3 +12,10 @@
 **Controls.** Positive: planted deaths found; negative: incomes that never die, no signal at all, shuffled time.
 **Clone worlds** (blocks of real incomes with averages removed, family dependence kept): steady, dying, reversing, slowly fading, crash and recovery, cost shock, everything correlated, false signal, no signal. Diagnosis only.
 **Use in MINT.** Frozen rule on MINT, regulated reserve, crash orders, fund reserve (SHRIX), funding book; no tuning.
+
+## Frozen after three cycles on the development families, before any result of the confirmation families (only counts were printed: 182 built, 117 admitted)
+**Chosen learner = "share by filter".** Filter `post()` in rules.py: every day the income's Sharpe may, with chance .1 a year, be redrawn from a prior that is half dead (around -.2) and half alive (.8, spread .5); days cut at 4 swings; belief = average Sharpe under the filter. Inside a family the money goes in proportion to belief where it is above zero, renewed every 21 trading days, at most 3 times the equal share; none where belief is zero or less. **Monitor = the same filter alone**: out when belief falls below zero, back when above (with a gap for opening costs).
+**Best simple rival** = the same sharing by the plain average of the last 3 years (.77 on development, the highest of the simple sharing rules; the N-days, fall and CUSUM stops of the first plan reached at most .08 and would be too easy a rival).
+**Changed from the first plan, before the look:** T2's rival is therefore the harder one. T3 is now the monitor (stop only) less HOLD, because MINT has one income per family and can use only that; the first T3 (simple stop less HOLD) is reported without a test.
+**Development:** T1 1.26 (.30), T2 .49 (.27), T3 .43 (.25) points a year. If the truth equals these and errors are alike, power at one-sided 5%, before Holm: 99%, 57%, 53%. So T2 and T3 may well end in "cannot tell".
+**Words.** Pass: Holm p below .05. Fail: upper 95% bound below 1 point. Otherwise cannot tell. Code: confirm.py conf, run once.
