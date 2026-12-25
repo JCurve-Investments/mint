@@ -209,7 +209,7 @@ Figures are percent of the account. **Spreading has a price.** If each company f
 | Limit of 25% at one company | The refined form carries this out almost for free |
 | Five nearby trend speeds as a safety design | Replaced by the refined form |
 
-**Both programmes agree:** the trend earns almost everything, small extra incomes add about half a point, and 30% with 1% is not reachable with what we have. Round III's last two checks are finished and are being reviewed, so they are preliminary. Crash orders earned the same on Kraken as on Binance on 32 past crash days, which supports using Kraken but not a higher figure. The reopened ideas (a weekly coin trend, option prices for crash orders, funding on more coins) add nothing. The candidates in this report therefore stay as they are.
+**Both programmes agree:** the trend earns almost everything, small extra incomes add about half a point, and 30% with 1% is not reachable with what we have. Round III's last two checks are finished and reviewed. Crash orders earned the same on Kraken as on Binance on 32 past crash days, which supports using Kraken but not a higher figure. The reopened ideas (a weekly coin trend, option prices for crash orders, funding on more coins) add nothing. The candidates in this report therefore stay as they are.
 
 ## 14. Limits and missing evidence
 
