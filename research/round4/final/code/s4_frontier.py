@@ -8,7 +8,7 @@ def best(fv,rv,t,ok=None):
     i=np.argsort(fv); f,r=fv[i],rv[i]; return float(np.interp(t,f,r)) if t>=f[0] else np.nan
 rows=[]
 def frontier(tag,mid,sd,extra={},ex2={},**k):
-    W=[full(s,c)|{a:b*(s if a!='one' else s) for a,b in extra.items()} for s,c in GR]; FW=[full(1,.1)|extra for _ in DG]; o=run(S,W+FW,FL=[0]*len(W)+list(DG),B=B,mid=mid,sd=sd,**k); n=len(W); R={}
+    W=[full(s,c)|{a:b*(s if a!='one' else s) for a,b in extra.items()} for s,c in GR]; FW=[full(1,.1)|extra for _ in DG]; EL=np.zeros((len(W)+len(FW),9)); EL[:,8]=np.r_[[s*LS['L'][8] for s,_ in GR],[LS['5'][8]]*len(FW)]; o=run(S,W+FW,FL=[0]*len(W)+list(DG),EL=EL,B=B,mid=mid,sd=sd,**k); n=len(W); R={}
     for h,(cr,cf) in(('5.5 years',(0,1)),('10 years',(2,3))):
         ret,fm,f20=med(o,cr),med(o,cf),med(o,cf,.95); lo,hi=med(o,cr,.05),med(o,cr,.95)
         for judged,fv in(('typical fall',fm),('1-in-20 fall',f20)):
@@ -21,11 +21,10 @@ def frontier(tag,mid,sd,extra={},ex2={},**k):
                 rows.append(dict(case=tag,belief=mid,horizon=h,judged_by=judged,target=t,constant_return=a[0],constant_low=best(fv[j],lo[j],t) if j else np.nan,constant_high=best(fv[j],hi[j],t) if j else np.nan,trend_share=100*a[2],crash_dollars=100*a[1],constant_1in20_fall=best(fv[j],f20[j],t) if j else np.nan,floor_return=best(fd,ret[fl],t) if t<=fd.max() else np.nan,floor_low=best(fd,lo[fl],t) if t<=fd.max() else np.nan,floor_high=best(fd,hi[fl],t) if t<=fd.max() else np.nan,floor_distance=100*dd,floor_1in20_fall=best(fd,f20[fl],t) if t<=fd.max() else np.nan)); R[h,judged,t]=rows[-1]
     return R
 for mid,sd in BEL:
-    frontier('base',mid,sd); frontier('base with doubts (falls count the -50% day)',mid,sd,doubts=True)
+    frontier('base',mid,sd); frontier('floor steers the trend only, crash dollars stand',mid,sd,part=True); frontier('base with doubts (falls count the -50% day)',mid,sd,doubts=True)
 one=lambda tag,extra={},**k:frontier(tag,12.,4.7,extra,**k)
 one('crash orders 1 instead of .5',crash=1.); one('crash orders 0',crash=0.); one('new contracts .25% each, half level',dict(sh=1,one=-.13),shl=.45); one('new contracts .25% each, full level',dict(sh=1,one=-.13),shl=.9); one('new contracts .5% each, full level',dict(sh=2,one=-.26),shl=.9); one('200-day rule keeps the MINT level',mode='same')
 for sr in(.35,.5,.75,1.,1.5): one(f'an unlinked income of Sharpe {sr:g}, swing half of the trend (6.5)',dict(new=1),new=(sr,6.5))
-one('no belief error (12% known)',m=None) if False else None
 Q=pd.DataFrame(rows); Q.to_csv(OUT+'frontier.csv',index=False,float_format='%.2f'); pd.set_option('display.width',250,'display.max_rows',500,'display.max_columns',30); q=Q[(Q.case.str.startswith('base'))]; print(q.round(1).to_string())
 q=Q[(Q.belief==12)&(Q.judged_by=='typical fall')&(Q.horizon=='5.5 years')]; print(q.pivot(index='case',columns='target',values='constant_return').round(1).to_string()); print(q.pivot(index='case',columns='target',values='floor_return').round(1).to_string())
 # what 30% needs: the whole account keeps its daily shape; its reward for risk and size are free

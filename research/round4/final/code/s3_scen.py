@@ -1,6 +1,6 @@
 """Catastrophes: every rule re-run on a changed world, from many past start days."""
 from sim import *; J2=json.load(open(OUT+'s2.json')); s9=J2['share of the rival']; W_['9']=dict(L=s9,cheap=s9)
-M=world(); I=allin(M); base=past(M,I,share9=s9); NN=list(base); R=[]; starts=[DAYS.get_loc(d) for d in pd.date_range('2020-01-15','2024-06-20',freq='33D')]; print(len(starts),'starts')
+M=world(); I=allin(M); base=past(M,I,share9=s9); NN=list(NAMES); R=[]; starts=[DAYS.get_loc(d) for d in pd.date_range('2020-01-15','2024-06-20',freq='33D')]; print(len(starts),'starts')
 def hit(d,btc=1.,gold=1.,crash=None,fund=None,days=365):
     Q=NS(**vars(M)); i=24*d+1
     if btc!=1: Q.p=M.p.copy(); Q.p[i:]*=btc; Q.L=M.L.copy(); Q.H=M.H.copy(); Q.L[i:]*=btc; Q.H[i:]*=btc; Q.L[i-1]=min(Q.p[i-1],Q.p[i]); Q.H[i-1]=max(Q.p[i-1],Q.p[i])
@@ -36,6 +36,6 @@ for nm,tot in(('three years, Bitcoin ends where it began',1.),('three years, Bit
         for n,d in FLOOR.items(): P[n]=floored(P['5'],Q.ir,d,a=dts)
         for n in NN: x=P[n].r.values[s0:]; v[n].append((cagr(x),fall(x)))
     for n in NN: z=np.array(v[n]); T_.append(dict(scenario=nm,candidate=NAMES[n],id=n,return_a_year_median=np.median(z[:,0]),return_a_year_1in10=np.quantile(z[:,0],.1),chance_of_loss=100*(z[:,0]<0).mean(),fall_median=np.median(z[:,1]),fall_1in10=np.quantile(z[:,1],.9)))
-S=shapes(M,I); o=run(S,[W_[n] for n in NN],FL=[FLOOR.get(n,0) for n in NN],mode='dead',B=3000,sd=0.,mid=0.)
+S=shapes(M,I); o=run(S,[W_['5' if n=='5b' else n] for n in NN],FL=[FLOOR.get(n,0) for n in NN],mode='dead',B=3000,sd=0.,mid=0.)
 for n,q in zip(NN,o): T_.append(dict(scenario='trend dead from the start, 5.5 years',candidate=NAMES[n],id=n,return_a_year_median=np.median(q[:,0]),return_a_year_1in10=np.quantile(q[:,0],.1),chance_of_loss=100*(q[:,0]<0).mean(),fall_median=np.median(q[:,1]),fall_1in10=np.quantile(q[:,1],.9)))
 Q=pd.DataFrame(T_); Q.to_csv(OUT+'scenarios.csv',index=False,float_format='%.2f'); pd.set_option('display.width',250,'display.max_rows',400,'display.max_columns',30); print(Q.drop(columns='candidate').round(1).to_string()); print(closed)

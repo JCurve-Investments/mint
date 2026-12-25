@@ -28,7 +28,7 @@ def draw(S,rng,B,N,mid=12.,sd=4.7,mode='size',doubts=False,crash=.5,crash_sd=Non
     if new: sr,sw=new; X[IX['new']]=rng.standard_normal((B,N))*sw/100/365**.5+sr*sw/36500        # invented unlinked income, swing sw points
     return X,ir
 @njit(cache=True,fastmath=True)
-def go(X,ir,W,FL,ed,EL,n5):
+def go(X,ir,W,FL,ed,EL,n5,part=False):
     """W[c,J] weights, FL[c] floor (0 none), ed[B,e] event days, EL[c,e] losses. Out: growth 5.5y, fall 5.5y, growth N, fall N, share of positive years, below start at end"""
     C,J=W.shape; B,N=ir.shape; O=np.empty((C,B,5)); 
     for c in range(C):
@@ -36,9 +36,11 @@ def go(X,ir,W,FL,ed,EL,n5):
         for b in range(B):
             V=pk=1.; f=0.; k=min(1.,5.5*d) if d>0 else 1.; y0=1.; py=0; hit=False
             for i in range(N):
-                r=0.
-                for s in range(len(nz)): r+=w[s]*X[nz[s],b,i]
-                g=ir[b,i]+k*r; V*=1+g
+                r=0.; z=0.
+                for s in range(len(nz)):
+                    if part and nz[s]>5: z+=w[s]*X[nz[s],b,i]              # part: the floor steers the trend only, the rest stands
+                    else: r+=w[s]*X[nz[s],b,i]
+                g=ir[b,i]+k*r+z; V*=1+g
                 for e in range(ed.shape[1]):
                     if ed[b,e]==i: V*=1-k*EL[c,e]
                 if V>pk: pk=V
@@ -50,10 +52,10 @@ def go(X,ir,W,FL,ed,EL,n5):
             O[c,b,2]=V; O[c,b,3]=f; O[c,b,4]=py/(N//365)
     O[:,:,0]=100*(O[:,:,0]**(365/n5)-1); O[:,:,2]=100*(O[:,:,2]**(365/N)-1); O[:,:,1]*=100; O[:,:,3]*=100; O[:,:,4]*=100
     return O
-def run(S,W,FL=None,EL=None,B=6000,N=3650,n5=2008,seed=7,chunk=500,fail=False,doubts=False,**k):
+def run(S,W,FL=None,EL=None,B=6000,N=3650,n5=2008,seed=7,chunk=500,fail=False,doubts=False,part=False,**k):
     W=np.array([vec(w) for w in W]) if isinstance(W[0],dict) else np.asarray(W); C=len(W); FL=np.zeros(C) if FL is None else np.asarray(FL,float); EL=np.zeros((C,9)) if EL is None else EL; R=[]
     for c in range(0,B,chunk):
-        rng=np.random.default_rng([seed,c]); X,ir=draw(S,rng,chunk,N,doubts=doubts,**k); g2=np.random.default_rng([seed,c,9]); ed=np.ceil(g2.exponential(1,(chunk,9))*365/RATE).astype(np.int64); on=np.r_[np.full(8,fail),doubts]; ed=np.where(on,ed,-1); R.append(go(X,ir,W,FL,ed,EL,n5))
+        rng=np.random.default_rng([seed,c]); X,ir=draw(S,rng,chunk,N,doubts=doubts,**k); g2=np.random.default_rng([seed,c,9]); ed=np.ceil(g2.exponential(1,(chunk,9))*365/RATE).astype(np.int64); on=np.r_[np.full(8,fail),doubts]; ed=np.where(on,ed,-1); R.append(go(X,ir,W,FL,ed,EL,n5,part))
     return np.concatenate(R,1)
 def losses(P,a=A,z=Z):
     """average loss of each candidate at each event, nothing back; broker: a tenth missing"""
