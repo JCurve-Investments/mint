@@ -15,9 +15,20 @@ out = {}
 W = L.W
 
 
+class Judge(F.Account):
+    """A closed contract as in the reviewer's ledger: no fee, opened again only when a rule trades (it matters in the first four days alone, before its coins arrive)."""
+
+    def hour(self, *x):
+        k = self.cost
+        super().hour(*x)
+        if self.bare:
+            self.dollars += self.cost - k
+            self.cost, self.bare = k, False
+
+
 def replay(fund, live=False):
     M, m, vb, (p, H, Lo) = L.J.world(fund)
-    a = F.Account(1.)
+    a = Judge(1.)
     n, R = M.n, []
     pg, dec, wg, wb = M.pg, M.dec, m["wg"], m["wb"]
     for i in range(24 * n + 1):
@@ -72,7 +83,7 @@ def bundle(k, scale=1., flat=False):
         if flat:
             q, hi, lo, g = [100.] * 25, [100.] * 24, [100.] * 24, [[x[0], 1., x[2]] for x in g]
         B.append(dict(day=str(F.START + timedelta(j)), best_mint=0., size=[0. if flat else float(x) for x in m["wb"][4 * d:4 * d + 4]], vol=[float(x) for x in vb[4 * d:4 * d + 4]], gap=[None] * 4,
-                      price=q, contract=q, high=hi, low=lo, funding=0. if flat else .03, bill=0. if flat else max(float(M.ir[d]), 0.), gold=g, funds=g, notes=[]))
+                      price=q, contract=q, high=hi, low=lo, funding=0. if flat else .03, bill=0. if flat else max(float(M.ir[d]), 0.), gold=g, funds=g, notes=[], fund_notes=[]))
     B[0]["gold_before"] = B[0]["funds_before"] = ["x", 1. if flat else float(M.pg[i0 - 1]), float(m["wg"][i0 - 1])]
     return B
 

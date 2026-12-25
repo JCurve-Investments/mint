@@ -9,12 +9,13 @@ Paper only: public prices and Best MINT's log in, rows out. No account, login or
   refined.py check    do the sources answer? nothing is saved
   refined.py freeze   once, before the first day
 Standard library only. An unknown price is never filled: the day waits. The first value saved stays."""
-import csv, hashlib, io, json, math, os, statistics, subprocess, sys, time, urllib.error, urllib.request
+import csv, fcntl, hashlib, io, json, math, os, statistics, subprocess, sys, time, urllib.error, urllib.request
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOG = f"{HERE}/log"
-UTC, ONE = timezone.utc, timedelta(days=1)
+UTC, NY, ONE = timezone.utc, ZoneInfo("America/New_York"), timedelta(days=1)
 START, MONEY = date(2027, 1, 1), 10000.
 V1 = dict(branch="claude/project-thread-1hg7pr", dir="research/ideal/forward/v14", rules="e5448aef620766fe", model="version 1", column="candidate")
 L2 = dict(branch="claude/project-thread-5ehhq1", dir="research/dd/forward200", rules="5fb8b12e68380db5", model="Best MINT", column="champion")
@@ -50,6 +51,7 @@ class Account:
         self.cx = self.ck = self.q = 0.          # coins at the exchanges, coins in funds, contract
         self.g = self.gpx = 0.                   # gold units and their last close
         self.want_gold = self.w = 0.             # sizes last traded
+        self.bare = False                        # closed by an exchange and not opened again yet
         self.due = None                          # hour number at which an ordered move arrives
         self.cost = 0.
         self.moves = self.closed = self.orders = 0
@@ -106,8 +108,8 @@ class Account:
             S = (self.cx + self.ck) * px
         X = .5 * w * E
         off = abs(S + self.q * px - tc - X) > p["zone_net"] * E
-        if w != self.w or tc or (midnight and off):
-            if tc and w == self.w and not off:
+        if w != self.w or tc or self.bare or (midnight and off):
+            if tc and w == self.w and not off and not self.bare:
                 X = S + self.q * px - tc                                      # only the pair changes, not the bet
             t = X - S - self.q * px
             net = t + tc
@@ -118,6 +120,7 @@ class Account:
             self.cost += k
             self.orders += abs(t) > 1e-9
             self.w = w
+            self.bare = False
 
     def check(self, hour, px, arrives):
         """Once a day: order a move when coins or dollars at the exchanges are out of range (C5)."""
@@ -155,8 +158,11 @@ class Account:
             self.low = min(self.low, cover)
             if cover < p["demand"]:                                           # the exchange closes the contract at the worst price of the hour
                 self.closed += 1
-                self.dollars += self.q * (x - m)
+                k = abs(self.q) * x * p["contract"]
+                self.dollars += self.q * (x - m) - k
+                self.cost += k
                 self.q = 0.
+                self.bare = True
         self.dollars += self.q * (mx - m) - self.q * m * fund / 8760
         self.cash += self.cash * bill / 24 - self.ck * px * p["coin_fund_fee"] / 8760 - self.g * self.gpx * p["gold_fee"] / 8760
         if self.dollars < 0:
@@ -257,13 +263,17 @@ def walk(inputs):
                 a.deliver(24 * i + h, p[h])
                 a.hour(p[h], p[h + 1], m[h], m[h + 1], r["high"][h], r["low"][h], r["bill"], r["funding"])
             old = a.gpx
-            for s, close, w in r["gold"] if b == BOOKS[0] else r["funds"]:
+            sessions = r["gold"] if b == BOOKS[0] else r["funds"]
+            for k, (s, close, w) in enumerate(sessions):
                 a.gpx = close
-                pending[b] = w
+                if k < len(sessions) - 1:                                    # Best MINT booked several sessions at once: each trades at its own close
+                    a.gold(p[24], w)
+                else:
+                    pending[b] = w                                           # the usual case: first work of the next day
             E = a.value(p[24])
             ret = E / last[b] - 1
             last[b] = E
-            note = list(r["notes"])
+            note = r["notes"] + (r["fund_notes"] if b == BOOKS[1] else [])
             if a.due is not None:
                 note.append("a move is on its way")
             if old and abs(a.gpx / old - 1) > .1:
@@ -281,23 +291,23 @@ def read_rows():
     if not os.path.exists(f):
         return []
     with open(f, newline="") as x:
-        return list(csv.DictReader(x))
+        s = x.read()
+    return list(csv.DictReader(io.StringIO(s[:s.rfind("\n") + 1])))           # a line cut off by a crash is worked out again
 
 
 def write_rows(old, rows):
-    """Adds the new rows; every old row must come out again exactly."""
+    """Every old row must come out again exactly; the file is replaced in one step."""
     if len(old) > len(rows) or any(a != b for a, b in zip(old, rows)):
         i = next((i for i, (a, b) in enumerate(zip(old, rows)) if a != b), len(rows))
         raise Halt(f"STOP: row {i + 2} of daily.csv does not follow from the saved inputs")
-    s = io.StringIO()
-    w = csv.DictWriter(s, COLUMNS, lineterminator="\n")
-    if not old:
+    f = f"{LOG}/daily.csv"
+    with open(f + ".new", "w", newline="") as x:
+        w = csv.DictWriter(x, COLUMNS, lineterminator="\n")
         w.writeheader()
-    w.writerows(rows[len(old):])
-    with open(f"{LOG}/daily.csv", "a", newline="") as f:
-        f.write(s.getvalue())
-        f.flush()
-        os.fsync(f.fileno())
+        w.writerows(rows)
+        x.flush()
+        os.fsync(x.fileno())
+    os.replace(f + ".new", f)
 
 
 # ------------------------------------------------------------------ sources
@@ -346,32 +356,39 @@ def stamp(d):
     return int(datetime(d.year, d.month, d.day, tzinfo=UTC).timestamp())
 
 
-def coin_prices(d):
-    """Coinbase, 25 marks from 00:00 to 00:00: last trade before each hour."""
+def coin_prices(d, patient=True):
+    """Coinbase, 25 marks from 00:00 to 00:00: last trade before each hour. Not patient (3 days on): a longer silence keeps the trade before it."""
     a = stamp(d)
     f = lambda t: datetime.fromtimestamp(t, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
-    r = web(f"https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start={f(a - 3600 * 7)}&end={f(a + 3600 * 24)}")
+    r = web(f"https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start={f(a - 3600 * 48)}&end={f(a + 3600 * 24)}")
     c = {x[0] + 3600: float(x[4]) for x in r}
     out = []
     for k in range(25):
-        v = next((c[a + 3600 * (k - j)] for j in range(4) if a + 3600 * (k - j) in c), None)       # an hour without a trade: the trade before it
+        v = next((c[a + 3600 * (k - j)] for j in range(4 if patient else 48) if a + 3600 * (k - j) in c), None)       # an hour without a trade: the trade before it
         if v is None:
             raise Late(f"Coinbase has no price for {d} {k}:00")
         out.append(v)
-    if a + 3600 * 24 not in c:
+    if patient and a + 3600 * 24 not in c:
         raise Late(f"Coinbase has not finished {d}")
     return out
 
 
-def contract_prices(d):
-    """Kraken Futures' own closing price (mark), hourly: 25 marks, highs and lows."""
+def contract_prices(d, coin=None):
+    """Kraken Futures' own closing price (mark), hourly: 25 marks, highs and lows, missing hours. With coin (3 days on): a missing hour follows the coin price."""
     a = stamp(d)
     r = web(f"https://futures.kraken.com/api/charts/v1/mark/PF_XBTUSD/1h?from={a - 3600}&to={a + 3600 * 24}")
     c = {x["time"] // 1000: x for x in r.get("candles", [])}
-    if any(a + 3600 * k not in c for k in range(-1, 24)):
+    gone = sum(a + 3600 * k not in c for k in range(-1, 24))
+    if gone and coin is None:
         raise Late(f"Kraken lacks an hour of {d}")
-    m = [float(c[a + 3600 * k]["close"]) for k in range(-1, 24)]
-    return m, [max(float(c[a + 3600 * k]["high"]), m[k], m[k + 1]) for k in range(24)], [min(float(c[a + 3600 * k]["low"]), m[k], m[k + 1]) for k in range(24)]
+    m, basis = [], 1.
+    for k in range(25):
+        x = c.get(a + 3600 * (k - 1))
+        m.append(float(x["close"]) if x else coin[k] * basis)
+        if coin:
+            basis = m[k] / coin[k]
+    edge = lambda k, n, f: f([float(c[a + 3600 * k][n])] if a + 3600 * k in c else [], m[k], m[k + 1])  # noqa: E731
+    return m, [edge(k, "high", lambda v, x, y: max(v + [x, y])) for k in range(24)], [edge(k, "low", lambda v, x, y: min(v + [x, y])) for k in range(24)], gone
 
 
 def funding(d):
@@ -381,9 +398,12 @@ def funding(d):
 
 
 def yahoo(sym):
-    r = web(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=3mo&interval=1d")["chart"]["result"][0]
-    z = r["meta"]["gmtoffset"]
-    return {str(datetime.fromtimestamp(t + z, UTC).date()): float(c) for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if c}
+    r = web(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=2y&interval=1d")
+    try:
+        r = r["chart"]["result"][0]
+        return {str(datetime.fromtimestamp(t, NY).date()): float(c) for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if c}
+    except (KeyError, TypeError, IndexError) as e:
+        raise Late(f"Yahoo has no prices for {sym}") from e
 
 
 def size_at(T, t):
@@ -408,16 +428,25 @@ def gold_at(T, s):
 def gather(d, old, tests, fund_px, bills, today):
     """Everything day d needs, or Late."""
     s, t0 = str(d), lambda h: f"{d}T{h:02d}:00:00Z"
-    A, B = tests
-    notes = []
+    notes, fund_notes, patient = [], [], (today - d).days < 3
     moved = bool(old and old[-1]["source"] == "FWD-LONG200")
-    if s in A["days"] and not moved:
-        T, source = A, "FWD-V1"
-    elif s in B["days"] and (moved or s > V1_END or (today - d).days > GIVEUP):
-        T, source = B, "FWD-LONG200"
+    T, source = None, "FWD-V1"
+    if not moved and s <= V1_END:
+        try:
+            T = tests(source)
+        except Late:
+            if (today - d).days <= GIVEUP:
+                raise
+        if T and s not in T["days"]:
+            if (today - d).days <= GIVEUP:
+                raise Late(f"Best MINT's result for {s} is not there yet")
+            T = None
+    if T is None:
+        source = "FWD-LONG200"
+        T = tests(source)
+        if s not in T["days"]:
+            raise Late(f"Best MINT's result for {s} is not there yet")
         notes.append("same rule read from FWD-LONG200")
-    else:
-        raise Late(f"Best MINT's result for {s} is not there yet")
     day = T["days"][s]
     if day["void"]:
         notes.append("Best MINT marks the day as incomplete")
@@ -425,27 +454,37 @@ def gather(d, old, tests, fund_px, bills, today):
     since = old[-1]["gold_to"] if old else (d - ONE).isoformat()
     f, n = funding(d)
     if f is None:
-        if (today - d).days < 3:
+        if patient:
             raise Late(f"only {n} hours of funding for {s}")
         f = 0.
         notes.append("no funding data")
     if not any(k <= s for k in bills):
         raise Late("no T-bill rate")
     bill = max(bills[max(k for k in bills if k <= s)] / 100 - .0025, 0.) / 365
-    price = coin_prices(d)
-    contract, high, low = contract_prices(d)
+    try:
+        price = coin_prices(d)
+    except Late:
+        if patient:
+            raise
+        price = coin_prices(d, False)
+        notes.append("hours without a Coinbase price")
+    contract, high, low, gone = contract_prices(d, None if patient else price)
+    if gone:
+        notes.append(f"{gone} hours without a Kraken price")
     L = [size_at(T, t0(h)) for h in (0, 6, 12, 18)]
     both = {k: tuple(fund_px[y][k] for y in FUNDS) for k in fund_px["GLDM"] if k in fund_px["IAUM"]}
     if nyse(d) and s not in both:
-        if (today - d).days < 5:
+        if patient:
             raise Late(f"no fund close for {s}")
-        notes.append("no fund close")
+        fund_notes.append("no fund close")
     base = old[0]["funds_base"] if old else None
     r = dict(day=s, source=source, source_hash=day["hash"], best_mint=float(day[T["column"]]), size=[x[0] for x in L], vol=[x[1] for x in L], gap=[x[2] for x in L],
              price=price, contract=contract, high=high, low=low, funding=f, bill=bill, gold_to=max(until, since),
-             gold=[[k, v, gold_at(T, k)] for k, v in sorted(T["gold"].items()) if since < k <= until], notes=notes)
+             gold=[[k, v, gold_at(T, k)] for k, v in sorted(T["gold"].items()) if since < k <= until], notes=notes, fund_notes=fund_notes)
     if not old:
-        k = max(k for k in both if k < s)
+        k = max((k for k in both if k < s), default=None)
+        if k is None:
+            raise Late("no fund close before the first day")
         base = r["funds_base"] = list(both[k])
         g = max(k for k in T["gold"] if k < s)
         r["gold_before"] = [g, T["gold"][g], gold_at(T, g)]
@@ -477,20 +516,44 @@ def run():
     if today <= START:
         print(f"NOTHING TO DO before {START + ONE}")
         return
+    lock = open(f"{LOG}/.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        print("ANOTHER RUN IS GOING ON, nothing done")
+        return
     old = read_inputs()
     d = START + len(old) * ONE
-    added = 0
+    added, loaded = 0, {}
+
+    def tests(name):
+        if name not in loaded:
+            loaded[name] = paper_test(dict([("FWD-V1", V1), ("FWD-LONG200", L2)])[name])
+        return loaded[name]
+
     try:
         if d < today:
-            tests = [paper_test(V1), paper_test(L2)]
-            by = {"FWD-V1": tests[0], "FWD-LONG200": tests[1]}
+            gone = set()
             for r in old:
-                x = by[r["source"]]["days"].get(r["day"])
+                if r["source"] in gone:
+                    continue
+                try:
+                    x = tests(r["source"])["days"].get(r["day"])
+                except Late as e:                                             # a test that has ended may disappear; one that still feeds this record may not
+                    if r["source"] == old[-1]["source"] and (today - d).days <= GIVEUP:
+                        raise
+                    print(f"NOTE: {r['source']} can't be read again: {e}")
+                    gone.add(r["source"])
+                    continue
                 if not x or x["hash"] != r["source_hash"]:
                     raise Halt(f"STOP: Best MINT's day {r['day']} was changed after it was read")
             fund_px = {}
             for y in FUNDS:
-                fund_px[y] = yahoo(y)
+                try:
+                    fund_px[y] = yahoo(y)
+                except Late as e:                                             # only the second account needs the funds
+                    print(f"NOTE: {e}")
+                    fund_px[y] = {}
                 time.sleep(2)
             bills = yahoo("%5EIRX")
         while d < today:
@@ -509,7 +572,7 @@ def run():
             print(f"TELL: on {r['day']} an exchange would have closed the bet against Bitcoin")
         if r["book"] == BOOKS[0] and float(r["one_exchange_loss"]) > 25:
             print(f"TELL: on {r['day']} one failing exchange could have cost {r['one_exchange_loss']} points, above the 25 planned")
-        if "contract over 3%" in r["note"] or "gold moved over" in r["note"]:
+        if r["book"] == BOOKS[0] and ("contract over 3%" in r["note"] or "gold moved over" in r["note"]):
             print(f"TELL: odd price on {r['day']} ({r['note']})")
     print(f"SAVED {added} days, last {old[-1]['day']}")
 
