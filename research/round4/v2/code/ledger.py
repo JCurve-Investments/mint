@@ -207,6 +207,7 @@ def start(M, x):
 one, nan, zero = np.ones(1), np.full(1, np.nan), np.zeros(1)
 def run(M, x=None, t0=24, t1=None, st=None, m=one, mk=one, hc=nan, blk=zero, noex=zero, rec=True):
     x = par() if x is None else x; t1 = len(M["P"]) - 1 if t1 is None else t1; st = start(M, x) if st is None else st.copy(); acc = np.zeros(len(AC)); out = np.full((t1 - t0 + 1, len(OUT)) if rec else (1, len(OUT)), np.nan)
+    L = max(map(len, (m, mk, hc, blk, noex))); ext = lambda a, v: np.r_[a, np.full(L - len(a), v)].astype(float); m, mk, hc, blk, noex = ext(m, m[-1]), ext(mk, 1.), ext(hc, np.nan), ext(blk, 0.), ext(noex, 0.)   # one length, so numba never reads past an end
     f = sim(M["P"], M["Hi"], M["Lo"], M["F"], M["I"], M["ny"], M["gp"], M["gdec"], M["wg"], t0, t1, st, x, m, mk, hc, blk, noex, acc, out, rec); return st, acc, out, f
 def frame(M, out, t0=24): return pd.DataFrame(out, M["ix"][t0:t0 + len(out)], OUT)
 W20, W15 = ("2020-01-01", "2025-06-26"), ("2015-10-01", "2025-06-30")

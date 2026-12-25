@@ -3,9 +3,9 @@ import sys, json; sys.path.insert(0, "/home/user/mint/research/round4/v2/code");
 M = load(); x = par(); st, acc, out, f = run(M); R = {}
 A = {**M, "P": M["P"].copy(), "Hi": M["Hi"].copy(), "Lo": M["Lo"].copy()}; c = 60000
 for k in ("P", "Hi", "Lo"): A[k][c:] *= 1.3
-o2 = run(A, x)[2]; R["causal_max_diff_before_change"] = float(np.nanmax(np.abs(o2[:c - 24] - out[:c - 24]))); R["changed_after"] = bool(np.abs(o2[c:, 0] - out[c - 0:, 0]).max() > .01)
-n = 24 * 400; F = {**M}; F.update(P=np.full(len(M["P"]), 100.), Hi=np.full(len(M["P"]), 100.), Lo=np.full(len(M["P"]), 100.), I=np.full(len(M["I"]), .0001), gdec=np.zeros(len(M["gdec"]), bool), F=np.full(len(M["F"]), .03 / 8760))
-s2, a2, o3, _ = run(F, x, t1=24 + n); R["flat_market_growth_pct"] = 100 * (o3[-1, 0] / o3[0, 0] - 1); R["flat_market_by_hand_pct"] = 100 * (400 * .0001 * .625 + 400 / 365 * (.03 * .375 - .0025 * .135)); 
+o2 = run(A, x)[2]; R["causal_max_diff_before_change"] = float(np.nanmax(np.abs(o2[1:c - 24, 0] - out[1:c - 24, 0]))); R["changed_after"] = bool(np.abs(o2[c:, 0] - out[c - 0:, 0]).max() > .01)
+n = 24 * 400; Z = 100 * (1 - 1e-7 * np.arange(len(M["P"])) / 24); F = {**M}; F.update(P=Z, Hi=Z, Lo=Z, I=np.full(len(M["I"]), .0001), gdec=np.zeros(len(M["gdec"]), bool), F=np.full(len(M["F"]), .03 / 8760))
+s2, a2, o3, _ = run(F, x, t1=24 + n); R["flat_market_growth_pct"] = 100 * (o3[-1, 0] / o3[1, 0] - 1); R["flat_market_by_hand_pct"] = 100 * (400 * .0001 * .625 + 400 / 365 * (.03 * .375 - .0025 * .135)); 
 bad = 0; N = 0
 for t0 in range(24 * 80, len(M["P"]) - 40, 24 * 37 + 5):
     s, a, _, _ = run(M, x, t1=t0, rec=False); p = M["P"][t0]; j = min(jump(s, k, p, .95, .01, True) for k in (0, 1))
