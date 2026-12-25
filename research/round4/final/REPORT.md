@@ -5,7 +5,7 @@ Simulated, never traded; nothing after 30 June 2025. Points = percent of the acc
 1. **No candidate is a proven improvement on the plain rival,** a smaller refined MINT with the 200-day rule. At the same planned typical fall GROWTH, full trend and CORE lead it by .7 to 1.0 points. This lead is the *assumed* half point from crash orders, plus the fund reserve in CORE. With crash orders and new contracts at zero, the leads are -.4 to +.3.
 2. **Full trend + crash orders: plan 12.0% (13.9 at the friendlier belief), typical worst fall 18 in 5.5 years, 21 in ten.** With all doubts and failing companies it is 10.6% and 20.
 3. **The corrected brake changes nothing you could notice** (+.2 planned, +.7 (.5) in the past). It is a repair of a fault, not a gain.
-4. **The fall floor gives no extra return at the same typical fall.** At the same one-in-20 fall it is worth 0 to .5 points at falls up to 10%, or .5 to .9 if it steers the trend only. It also has a trap: after one shock deeper than the floor the size stays at zero, and the account waits.
+4. **The fall floor gives no extra return at the same typical fall.** At the same one-in-20 fall it is worth -.2 to +.4 points, or .5 to .8 at falls of 5 to 10% if it steers the trend only. It also has a trap: after one shock deeper than the floor the size stays at zero, and the account waits.
 5. **30% a year with a fall of 1% has a chance of 0 in 20,000 for every candidate.** A typical fall of 1% buys 3.3%, 5% buys 6.0%, 10% buys 8.3%.
 
 ## 1. Candidates (all of AP's items, with ranges, are in `out/candidates.csv`)
@@ -31,7 +31,7 @@ Simulated, never traded; nothing after 30 June 2025. Points = percent of the acc
 | Smallest account | $10,000 | $56,000 | $50,000 | $56,000 | $56,000 | $56,000 | $100,000 (my guess) | $56,000 | $100,000 |
 | Capacity | $70 million | $70 million | $10 million | $10 million | $10 million | $10 million | $10 million | $1 to 2 million (my guess) | $70 million |
 
-*Costs of the reserve and of the new contracts are inside their series. All forms made money in 5 of 6 years. Planned share of years up: 73 to 81%. **Stressed fall:** worst past day plus (A) a Bitcoin -50% hour; (B) also gold -15%, the full crash book halved and one exchange lost. New contracts have no marks inside the day. The planned falls stand for belief 12%; belief 14% takes off 1 to 1.5.
+*Costs of the reserve and of the new contracts are inside their series. All forms made money in 5 of 6 years. Planned share of years up: 73 to 81%. **Stressed fall:** worst past day plus (A) a Bitcoin -50% hour; (B) also gold -15%, the full crash book halved and one exchange lost. New contracts have no marks inside the day. The planned falls stand for belief 12%; belief 14% makes them 6 to 8% smaller. CORE's fall inside the day counts the crash book's marks; the older 6.7 did not.
 - **Evidence.** Trend: supported by independent historical evidence, level unconfirmed. Cheaper form: arithmetic. 200-day rule: cannot tell. Crash orders and reserve: promising but unconfirmed. New contracts: promising but unconfirmed (corrected p .14); their past lead of 2.0 (.7) at equal swing was measured on the very data that found them. **Forward evidence:** too new for the original MINT, CORE and GROWTH, none for the rest.
 - **Feasibility.** All but CORE and a fund form of 9 need two exchanges that take Bitcoin as security; nobody has confirmed AP may use them. A floor means resizing every leg daily; nobody has run it.
 
@@ -57,7 +57,7 @@ I count the 200-day rule as a smaller size, as fulltrend advised. Without their 
 | Mix at 12%, 5.5 years: trend / crash dollars | 9 / 4 | 17 / 8 | 23 / 10 | 34 / 10 | 47 / 10 | 60 / 10 |
 | **Fall that only 1 in 20 exceeds,** 12%, 5.5 years, constant / floor | 3.0 / 2.8 | 3.6 / 3.4 | 4.1 / 3.9 | 4.8 / 4.8 | 5.6 / 5.8 | 6.3 / 6.7 |
 
-**Why less than round4/partials found.** They compared floors on MINT alone. I get their gain back (1.8 at the same bad fall) with their record. It shrinks to 1.0 for candidate 5, and to .5 against a rival that keeps all crash dollars. T-bills make up 2.6 points of every figure here.
+**Why less than round4/partials found.** They compared floors on MINT alone. I get their gain back (1.8 at the same bad fall) with their record. It shrinks to 1.0 for candidate 5, and to .5 against a rival that keeps all crash dollars. T-bills alone make about 2.1 points of every figure here.
 
 ## 4. Chances over 5.5 years (12%, companies may fail; `out/chances.csv`)
 | % | 30/1 | 20/10 | 15/10 | 10/5 | Losing money | A fall over 30 |
@@ -84,9 +84,9 @@ At 14% the chance of 15/10 is 14 for CORE and the 15% floor and 3 for full trend
 | 3 years, Bitcoin ends 60% down | 0 / 16 | 1 / 15 | 2 / 7 | 2 / 11 | 2 / 12 | 2 / 5; 2 / 8 | 2 / 7 |
 | Trend dead for 5.5 years | 1 / 31 | 2 / 31 | 2 / 16 | 2 / 25 | 2 / 28 | 2 / 8; 2 / 12 | 2 / 16 |
 
-- The short was never closed in these runs. Corrected brake and new contracts are within 2 points of full trend. **The largest single danger is Bitcoin and an exchange failing together,** because then the short's winnings sit at the failed exchange. Holding .30 coins (5b) takes 2 points off.
+- The short was never closed in these runs. The corrected brake stays within 3 points of full trend. **The largest single danger is Bitcoin and an exchange failing together,** because then the short's winnings sit at the failed exchange. Holding .30 coins (5b, also used in 8) takes 2 points off with one exchange and 4 with both.
 - **The floor's trap.** One failed exchange costs a 10% floor 8 points at once and 12 after a year, because it stops investing. A person must decide when to start again. A freeze is worst for CORE: its Bitcoin fund cannot be sold.
-- **Who holds what, average / highest %:** one exchange 6 / 8 (refined MINT 6 / 8, original 50); all crash dollars 10 / 11; one coin keeper 3 / 4; one gold fund 7 / 11; everything at the broker 65 / 71 (refined MINT 75, CORE 90, rival 85). A broker with a tenth missing (assumed) costs 5 to 9.
+- **Who holds what, average / highest %:** one exchange 13 / 16 (the same for refined MINT, original 50); all crash dollars 10 / 11; one coin keeper 6 / 9; one gold fund 14 / 22; everything at the broker 65 / 71 (refined MINT 75, CORE 90, rival 85). A broker with a tenth missing (assumed) costs 5 to 9.
 - **Cash.** After a failed exchange candidate 5 could not pay the refill on 4% of days unless the crash dollars are called back; then always. With .30 coins always, at no cost at 3% funding and .9 at real past funding.
 
 ## 6. Do the parts pay together? (`out/parts.csv`)
@@ -126,7 +126,7 @@ Only a large, unrelated income moves the frontier, and ROUND4 found none that AP
 | Cycle | Hypothesis | Experiment | Result | Flaw found | Corrective action | Updated result |
 |---|---|---|---|---|---|---|
 | 1 | The added parts beat a smaller MINT | Rival at the same planned fall | +.7 to +1.7 | The lead is the level I typed in | Contested incomes at zero | -.4 to +.3 |
-| 2 | The floor bends the frontier | Floors 1 to 30% | Worse at the typical fall | It also shrinks the crash orders | Steer the trend only | Equal; +.5 to +.9 at the 1-in-20 fall |
+| 2 | The floor bends the frontier | Floors 1 to 30% | Worse at the typical fall | It also shrinks the crash orders | Steer the trend only | -.4 to 0 at typical falls of 3 to 10; +.5 to +.8 at 1-in-20 falls of 5 to 10 |
 | 3 | A floor caps the loss | One exchange fails | 8 at once, 12 after a year | Size stays zero under the floor | Restart by a person (rule not tested) | open |
 
 **My errors, mended:** a low inside the day read in the wrong unit; a frontier "with doubts" that at first left out the -50% day; a cash count that used the account before the loss (38% of days, correct 4%).
