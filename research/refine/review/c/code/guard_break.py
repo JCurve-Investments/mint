@@ -37,3 +37,9 @@ F = cp(); [F[150].update({k: F[150][k] * .8 for k in "ABC"})]; _, R = feed(F); o
 # 14 does it touch anything outside itself?
 src = open("/home/user/mint/research/refine/safe/guard/priceguard.py").read(); o["imports"] = [l for l in src.splitlines() if l.startswith(("import", "from"))]; o["opens_files_or_network"] = any(w in src for w in ("open(", "socket", "urllib", "requests", "os."))
 json.dump(o, open("/home/user/mint/research/refine/review/c/out/guard.json", "w"), indent=1); [print(k, v) for k, v in o.items()]
+# 15 gold deadlock with the repair the specification orders at every run (A's missed prices can be asked for again)
+F = cp(); [F[i].update(A=None) for i in range(148, 151)]; [F[i].update(B=None) for i in range(151, 200)]; g = Guard("move"); H = []
+for i in range(200):
+    if i > 151: g.repair({j: {k: (None if k == "B" and j > 150 else F0[j][k]) for k in "ABC"} for j in range(max(0, i - 40), i)})
+    H.append(g.update(i, F[i]).ok)
+o["gold_deadlock_with_backfill_repair_held"] = 49 - sum(H[151:]); print("backfill", o["gold_deadlock_with_backfill_repair_held"]); json.dump(o, open("/home/user/mint/research/refine/review/c/out/guard.json", "w"), indent=1)

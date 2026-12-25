@@ -1,5 +1,5 @@
 # REVIEW-C of REFINE-1: the safe form (25 December 2026)
-Simulated, never traded; prices end 30 June 2025. Points = percent of the account; 91-day errors in brackets. My hourly ledger came from REFINED_SPEC.md alone; its numbers were committed (6f3e193bbc) before I opened safe/REPORT.md or safe/code. I knew the claims from my task.
+Simulated, never traded; prices end 30 June 2025. Points = percent of the account; 91-day errors in brackets. My hourly ledger came from REFINED_SPEC.md alone; its numbers were committed (6f3e193bbc) before I opened safe/REPORT.md or safe/code, though my task had told me the claims.
 
 **Verdict.** The idea is right: coins are better margin than cash, and splitting them cuts one exchange failure from about 50 points to 8. "No forced closing" is **not** true of the specification as written; it depends on a step that is only in the code. With 24 points of coins at the exchanges instead of 16, no closing appeared under any terms I think realistic.
 
@@ -17,7 +17,7 @@ Simulated, never traded; prices end 30 June 2025. Points = percent of the accoun
 **Also ambiguous:** whether 5 points and .16 E count per exchange or together; how fund shares become coins at an exchange (sell, wire, buy: two fees and days); what pays for coins when no dollars stand there.
 
 ## Attack
-**(a) Terms** (search extracts; Kraken, Binance and Bybit pages would not open). Bitcoin counts 95 to 100% for small sums. Losses fall due in dollars. Kraken converts coins for a fee; Binance sells them past about -$5,000; Deribit charges .05% a day. Harshest set I tried (80% value, 5% demand, losses settled at once at .5%): **no closing, but .6 a year lost.** The dangerous set is low value *without* conversion:
+**(a) Terms** (search extracts; Kraken, Binance and Bybit pages would not open). Bitcoin counts 95 to 100% for small sums. Losses fall due in dollars. Kraken converts coins for a fee; Binance sells them past about -$5,000; Deribit charges .05% a day. Harshest set I tried (80% value, 5% demand, losses settled at once at .5%): **no closing, but .6 a year lost.** Low value *without* conversion is the danger:
 | Check hours with a closing, of 24 | 16 points | 18.75 | 24 |
 |---|---|---|---|
 | 95% value, 1% demand | 2 | 0 | 0 |
@@ -27,16 +27,9 @@ Simulated, never traded; prices end 30 June 2025. Points = percent of the accoun
 
 A US client may not be able to post Bitcoin at all yet; then this form does not exist.
 **(b) Blocked moves.** The report's "survives a 65% rise" is for a fresh account. In a state the rules allow (coins 30% low, dollars -5) a **19%** rise closes it; in the worst past state 28%. A 40% rise in 24 hours with nothing moved closes 1.5% of past short days (21% at the 80/5 terms), 72 hours or a week .8 and .7%. With 24 points: none, and .2% at 80/5. A 50% fall closes none, but winnings pile up: one failure then costs up to 21.
-**(c) Shared cause.** Two exchanges together: 22 on average, **33** at worst. Both coin funds at one custodian: 22, at most **29**; Coinbase keeps 80 to 84% of these funds' assets. If that company is also one of the exchanges: 33, at most **39**. Fund assets are held separately, so a total loss there is unlikely, but 17 is true only for unrelated companies.
+**(c) Shared cause.** Two exchanges together: 22 on average, **33** at worst. Both coin funds at one custodian: 22, at most **29**; Coinbase keeps 80 to 84% of these funds' assets. If that company is also one of the exchanges: 33, at most **39**. Fund assets are held separately, so losing all is unlikely; still, 17 holds only for unrelated companies.
 **(d) Funding** at 0 / -5 / -12% costs .6 / 1.6 / 3.0 points over a year against 3% (three months .15 / .4 / .8). It causes no closing. The short part then trails coins plus T-bills by .7 / 1.7 / 3.2 a year.
-**(e) Small accounts.** About 90 days a year with orders, four decision times a day, over 300 tickets, 24 to 32 moves.
-| Account | Median order per exchange | Moves at $5 / $15, points a year | Can a person do it? |
-|---|---|---|---|
-| $10,000 | $270 | 1.2 / 3.6 | No: eats the gain |
-| $25,000 | $680 | .5 / 1.4 | No |
-| $50,000 | $1,370 | .24 / .7 | Only with a program |
-| $100,000 | $2,730 | .12 / .4 | With a program, yes |
-
+**(e) Small accounts.** About 90 days a year with orders at four decision times a day, over 300 order tickets, 24 to 32 moves. At $5 / $15 a move that costs 1.2 / 3.6 points a year on $10,000 (median order $270 per exchange), .5 / 1.4 on $25,000, .24 / .7 on $50,000, .12 / .4 on $100,000 ($2,730). By hand: no, at any size. With a program: from $50,000, better $100,000.
 **(f) Ten years, nothing recovered, 25% fall while bare** (assumed chances, independent).
 | Chance a year | Expected loss, recorded / safe | Over 10 | Over 20 | Over 40 |
 |---|---|---|---|---|
@@ -44,17 +37,13 @@ A US client may not be able to post Bitcoin at all yet; then this form does not 
 | 1% | 5.4 / 2.4 | 10 / **14%** | 10 / 1.3% | 10 / 0% |
 | 3% | 15.4 / 6.6 | 26 / **35%** | 26 / 9% | 26 / .1% |
 
-Safe means **more frequent small losses** and almost no ruinous ones. If half of failures are shared, "over 20" at 1% rises from 1.3 to 3.8%.
+So: **more frequent small losses**, almost no ruinous ones. If half of failures are shared, "over 20" at 1% is 3.8%, not 1.3.
 
 ## Guard
-Its 13 tests pass. My faults:
-- Two sources wrong alike: stopped for 4 slots, **then believed** (16 of 20 slots used a price 20% low). The author built in the wait but does not report this result.
-- Asked again within one slot, as the specification orders, it believes the wrong pair on the fifth try.
-- Gold: one source returns as another dies, and it **never trades again** (49 of 49 sessions), though two sources are right.
-- History repaired after four missed slots accepts a wrong pair it refuses otherwise.
-- A restart has no memory and accepts two wrong sources, with an alarm.
-- A true 20% crash with one slow source: a day without trading.
-- Prices typed as numpy float32 or text: always held. All sources wrong alike: no alarm.
+Its 13 tests pass. Faults of mine that got through:
+- Two sources wrong alike: stopped for 4 slots, **then believed** (16 of 20 slots used a price 20% low). Asked again within one slot, as the specification orders, it believes them on the fifth try. After four missed slots the history repair accepts them too, and so does a restart, which has no memory.
+- Gold: one source returns as another dies, and it never trades again (49 of 49 sessions), unless the ordered repair can fetch its missed prices (then one session is lost).
+- A true 20% crash with one slow source costs a day without trading. All sources wrong alike: no alarm.
 
 **As a passive alarm beside the paper tests: yes.** It opens no file or connection. Run it as its own process with its own quotes and log, never feeding prices back. **As a gate on trades: not yet.**
 
@@ -67,7 +56,7 @@ About **+.4 a year** over the record (my judgment: REVIEW-A's +.5 less .1 for sa
 3. Two keepers with **different custodians, neither of them an exchange used**.
 4. A rule for venues that convert coins, and "no dollars there: buy in the funds".
 5. A rule for funding below T-bills for months: the short part is then a cost.
-6. Smallest account $100,000, or $50,000 fully automated.
+6. Smallest account $50,000, automated; better $100,000.
 7. Guard: no belief after 4 slots without a person; one judgment per slot; saved memory; gold restart rule.
 
-**Limits.** Spot highs, not mark prices; one price history; blocked moves are planted paths; failure chances are assumptions. My first run of the instant-settlement terms bought coins with dollars that were not there and spiralled; mended. Code `code/`, numbers `out/`, pages `SOURCES.md`.
+**Limits.** Spot highs, not mark prices; one price history; blocked moves are planted paths; failure chances are assumptions. My first run of the instant-settlement terms spiralled (coins bought with missing dollars); mended. Code `code/`, numbers `out/`, pages `SOURCES.md`.
