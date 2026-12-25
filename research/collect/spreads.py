@@ -14,7 +14,7 @@ What is saved
                          buying and of selling $1,000, $5,000 and $25,000 at once, in hundredths of a percent (bp) from
                          the middle price, before exchange fees. Empty = the visible book was too thin.
   <YYYY-MM>_binance.csv  Binance, the same coins. Binance's live service refuses this server's region and is not used.
-                         Its public archive (data.binance.vision) is read instead, one or two days later: the money
+                         Its public archive (data.binance.vision) is read instead, two or three days later: the money
                          waiting within .2% of the price (median and worst tenth of the day), and the gap between
                          buyers' and sellers' trades in the same second. The largest files are skipped (reason "large").
   <YYYY-MM>_runs.csv     one line for each run: coins, rows and errors.
@@ -163,7 +163,7 @@ def cmd_run():
     except Exception as e:  # noqa: BLE001
         print("FAILED: Binance's public list could not be read:", e)
         sys.exit(1)
-    failed, want = [], {}
+    failed = []
     for ex, fn in (("kucoin", kucoin), ("hyperliquid", hyperliquid)):
         if (day, ex) in ok:
             print(ex, "already saved today")
@@ -190,12 +190,14 @@ def cmd_run():
         print(f"{ex}: {len(coins)} coins, {len(rows)} rows, {len(errs)} errors")
         if not rows or len(errs) > len(rows) / 5:
             failed.append(ex)
-    # Binance archive: the live-book coins of two days ago (or of the first day after it, at the start), for that day
-    d2 = (now.date() - dt.timedelta(days=2)).isoformat()
-    if (d2, "binance") in ok or os.path.exists(os.path.join(OUT, f"{d2[:7]}_runs.csv")) and any(
-            r["date"] == d2 and r["exchange"] == "binance" and r["rows"] != "0" for r in csv.DictReader(open(os.path.join(OUT, f"{d2[:7]}_runs.csv")))):
-        print("binance", d2, "already saved")
-    else:
+    # Binance archive: every day from two to five days ago that is not saved yet, for the live-book coins of that day (or of
+    # the first day after it, at the start). A day is usually published about a day and a half after it ends.
+    for back in range(5, 1, -1):
+        d2 = (now.date() - dt.timedelta(days=back)).isoformat()
+        q = os.path.join(OUT, f"{d2[:7]}_runs.csv")
+        if d2 < "2026-12-22" or os.path.exists(q) and any(r["date"] == d2 and r["exchange"] == "binance" and r["rows"] != "0" for r in csv.DictReader(open(q))):
+            continue
+        want = {}
         for m in sorted({d2[:7], month}):
             q = os.path.join(OUT, f"{m}_book.csv")
             for r in csv.DictReader(open(q)) if os.path.exists(q) else []:
@@ -207,6 +209,11 @@ def cmd_run():
                 return dict(date=d2, saved_at=stamp(), coin=src[s], binance_symbol=s, **binance_day(s, d2)), None
             except Exception as e:  # noqa: BLE001
                 return None, f"{s}: {getattr(e, 'code', type(e).__name__)}"
+        if "BTCUSDT" in src and one("BTCUSDT")[1] == "BTCUSDT: 404":
+            print(f"binance {d2}: not published yet")
+            if back > 3:
+                failed.append(f"binance {d2}")
+            continue
         with cf.ThreadPoolExecutor(3) as ex_:
             res = list(ex_.map(one, sorted(src)))
         rows, errs = [r for r, _ in res if r], [e for _, e in res if e]
@@ -215,7 +222,7 @@ def cmd_run():
         append(f"{d2[:7]}_runs.csv", RUNS, [dict(date=d2, run_at=stamp(), exchange="binance", coins=len(src), rows=len(rows), errors="; ".join(errs[:20]))])
         print(f"binance {d2}: {len(src)} coins, {len(rows)} rows, {len(errs)} errors")
         if not rows:
-            failed.append("binance")
+            failed.append(f"binance {d2}")
     print("FAILED: " + ", ".join(failed) if failed else "all saved")
     sys.exit(1 if failed else 0)
 
