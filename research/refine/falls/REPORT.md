@@ -33,7 +33,7 @@ Main cause by number of MINT falls: large position turning 9, shock 8, false sta
 | Gold's days shifted against Bitcoin's | 15.3 (12.7 to 18.9) | |
 | **Planning level, 14% a year, 91-day blocks** | **26 (18 to 42)** | 165 |
 
-**The chain of causes.** Falls come from large positions; those come from rising markets; the same state brings the profit. So no rule on state separates the two. What remains is the ratio of profit to swing, 1.8. That ratio is low because there are one and a half bets, not many. **The cause ends in arithmetic.**
+**The chain of causes.** Falls come from large positions; those come from rising markets; the same state brings the profit. So no rule on state separates the two. What remains is the ratio of profit to swing, 1.8. It is that low because there is one large bet and one small one (swings of 13.6 and 4.7 points), not many. **The cause ends in arithmetic.**
 **Limit for every protection that only reshapes the days:** removing all clustering and all extreme days at the same Sharpe does not lower the fall (16.4 against 15.2).
 **More bets do work:** at MINT's return and skill, 3 unlinked bets fall 6.9 and 10 fall 2.5. With links of .3 it is 10.0 and 7.5. Nobody here has found such bets.
 
@@ -44,7 +44,7 @@ Main cause by number of MINT falls: large position turning 9, shock 8, false sta
 | GROWTH / CORE | 8.6 / 5.7 | 9.1 / 6.2 | 9.8 / 6.7 |
 
 Since 2015 the 200-day version falls 13.0 at hourly lows, not 11.1 (5 January 2017: 9.6 down inside the day). Lows of the crash orders themselves, up to 2.3 to 2.6 (crash team), are not included.
-- **Pair, fast rise.** A full short closes after a 32% rise. Cash needed in 99.9% of hours: 2.1 points within 1 hour, 3.7 within 4, 7.8 within a day (it holds 12.5). Refilled every midnight it never closed. If profits were taken out at the low of 13 March 2020, a 44% rise within a day would have closed it. **Rule: refill daily, never take cash out during a crash.** At 5 points of cash the short could have closed on 73 days.
+- **Pair, fast rise.** A full short closes after a 32% rise. Cash needed in 99.9% of hours: 2.1 points within 1 hour, 3.7 within 4, 7.8 within a day (it holds 12.5). Refilled every midnight it never closed. If profits were taken out at the low of 13 March 2020, a 44% rise within a day would have closed it. **Rule: refill daily, never take cash out during a crash.** At 5 points of cash the short could have closed on 75 days.
 - **Pair, crash.** If the exchange closes the short leg, up to 37.5 points of coins stand bare. On 12 March 2020, closed at -25%, that would have cost 9.7 at worst and 7.3 by midnight. On the other four such days it recovered or earned.
 - **Late fills:** 5 minutes 0 (.1), an hour .3 (.2), six hours 0 (.5) a year.
 - **Fund version:** the share market is shut 81% of the time. CORE's worst night cost 1.5 and its worst weekend or holiday 2.7 (3.6 at the low).
@@ -68,7 +68,7 @@ CORE and GROWTH at 60 and 40% are in `out/scenarios.csv`. The crash orders lose 
 | Cycle | Hypothesis | Experiment | Result | Flaw found | Corrective action | Updated result |
 |---|---|---|---|---|---|---|
 | 1 | Falls depend on the hour of decision | 24 books against 4; ten coins | Fall .1 *larger* (range -1.9 to +1.9); return -.3 (.5); 6 of 10 coins better | The books share one bet: their spread is 5% of the variance | None possible; use it to measure luck | MINT's four hours were the luckiest of six sets: 29.6% against 28.9% on average |
-| 2 | Calls instead of coins limit the loss | Same as coin plus put; 9 forms, real volatility | 30 days at the money: -4.4 (1.8) at equal swing | It pays for small dips MINT sells anyway | 90 days, 20% under the price, chosen after looking | -1.0 (.8); at equal fall -1.0 (-5.4 to 3.6); Ether -1.0 |
+| 2 | Calls instead of coins limit the loss | Same as coin plus put; 9 forms, real volatility | 30 days at the money: -4.4 (1.8) at equal swing | Pays back .74 per dollar; strike and term may be wrong | 90 days, 20% under the price, chosen after looking | -1.0 (.8); at equal fall -1.0 (-5.4 to 3.6); Ether -1.0 |
 | 3 | Dear options are the reason | Fair volatility, no spread | Pays back only .79 (30 days) and .92 (90 days) per dollar | A trend with skill holds coins while they rise (+.36% a day) | None | **The better the trend, the worse its insurance** |
 
 Holm p over the three mechanism tests: 1.0. M1 is **no** (too small to matter). M2 at the money is **no**; the far version **cannot tell**, leaning negative.
