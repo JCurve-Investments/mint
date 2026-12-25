@@ -18,14 +18,14 @@ def books(px, want, nb=.2, cap=.85, dd=.15, cut=.5):
             W[i] += w / 4
     return W
 @njit(cache=True)
-def acct(wb, wg, r6, rg, f6, irn, sb, sg, dec, mult, cb0, n):
+def acct(wb, wg, r6, rg, f6, irn, sb, sg, dec, mult, cb0, n, cg0=.0032):
     out = np.zeros(n); pb = 0.; pgw = 0.
     for d in range(n):
         e = 1.; R1 = 0.; wd = wb[4 * d]; pw = wg[d - 1] if d else 0.
         for q in range(4):
             i = 4 * d + q; w = wb[i]; c = (cb0 + .02 * sb[i]) * mult; s = .5 * w * r6[i] - .5 * abs(w - pb) * c + .5 * (-(w - .75) * f6[d] - .01 / 1460); R1 += r6[i]; pb = w
             if q == 3:
-                cg = (.0032 + .02 * sg[d]) * mult; R = .5 * wd * R1 + .5 * pw * rg[d]
+                cg = (cg0 + .02 * sg[d]) * mult; R = .5 * wd * R1 + .5 * pw * rg[d]
                 s += .5 * pw * rg[d] - .5 * abs(wg[d] - pgw) * cg + .5 * ((1 - pw) * irn[d] - pw * .004 / 365) - .5 * abs(wd * (R1 - R)) * (.0008 + .02 * sb[4 * d]) * mult - .5 * abs(pw * (rg[d] - R)) * cg * dec[d]; pgw = wg[d]
             e *= 1 + s
         out[d] = e - 1
@@ -51,13 +51,14 @@ class Sim:
         s.wg0 = gold_hold(M); s.wb0 = books(s.px, s.sig * s.size)
         s.cut = 0.
         if level is not None:
+            off = np.repeat(s.S, 4) & (s.sig == 0); k = s.sb / 2; a0 = s.M.r6 - off * k * (s.M.r6[off] / k[off]).mean(); go_ = s.S & np.r_[False, s.wg0[:-1] == 0] & s.M.dec; q = np.maximum(np.r_[s.sg[0], s.sg[:-1]], 1e-6); b0 = s.rg0 - go_ * q * (s.rg0[go_] / q[go_]).mean()     # no reward left outside MINT's own signals: a clue must not be paid for merely holding more
             on = s.sig * s.sb / 2; go = np.r_[0., (s.wg0[:-1] > 0) * s.sg[:-1]] * M.dec                # risk of 6 hours; risk of a session
-            def f(k): s.r6 = M.r6 - k * on; s.rg = s.rg0 - k * go; return cagr(s.run())
+            def f(k): s.r6 = a0 - k * on; s.rg = b0 - k * go; return cagr(s.run())
             lo, hi = 0., .5
             for _ in range(30): m = (lo + hi) / 2; lo, hi = (m, hi) if f(m) > level else (lo, m)
             f(lo); s.cut = lo
         s.base = s.run(); s.sd0 = s.base.std(); s.f0 = fallmed(s.base, s.cash, 1., s.st, 91, .015); s.g0 = cagr(s.base)
-    def run(s, wb=None, wg=None, mult=1., cb0=.0008): return acct(s.wb0 if wb is None else wb, s.wg0 if wg is None else wg, s.r6, s.rg, s.f6, s.irn, s.sb, s.sg, s.M.dec.astype(np.float64), mult, cb0, s.n)[s.S]
+    def run(s, wb=None, wg=None, mult=1., cb0=.0008): return acct(s.wb0 if wb is None else wb, s.wg0 if wg is None else wg, s.r6, s.rg, s.f6, s.irn, s.sb, s.sg, s.M.dec.astype(np.float64), mult, cb0, s.n, getattr(s, 'cg0', .0032))[s.S]
     def btc(s, want, b=.2): return books(s.px, np.clip(np.nan_to_num(want), 0, 1.5), b)
     def gold(s, want, b=.2): return gold_hold(s.M, sig=np.ones(s.n), size=np.nan_to_num(np.maximum(want, 0)), band=b)
     def size_for_fall(s, x, F, hi=3.):

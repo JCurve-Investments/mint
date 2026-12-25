@@ -49,7 +49,7 @@ def direction(H, lag=0, conf=1., gate=False, ask=None):
     return fn
 def golddir(H=7):
     def fn(s, rho, g):
-        if not hasattr(s, "zg"): l = np.log(np.cumprod(1 + s.rg)); y = np.full(s.n, np.nan); y[1:-H - 1] = l[H + 2:] - l[2:-H]; y = y[:s.n]; y[~s.S] = np.nan; s.zg = nrank(y / s.sg)       # starts after the one-session wait
+        if getattr(s, "Hg", 0) != H: s.Hg = H; l = np.log(np.cumprod(1 + s.rg)); y = np.full(s.n, np.nan); y[1:-H - 1] = l[H + 2:] - l[2:-H]; y = y[:s.n]; y[~s.S] = np.nan; s.zg = nrank(y / s.sg)       # starts after the one-session wait
         c = rho * s.zg + (1 - rho * rho) ** .5 * sticky(g, s.n, H); e = rho * c * (365 / H) ** .5; return [s.run(wg=s.gold((s.gsig + t * e / s.Gon) * .12 / (s.sg * 252 ** .5), b)) for t, b in TILT]
     return fn
 def both(H=5):
@@ -98,8 +98,9 @@ if __name__ == "__main__":
         for k in O: print(k, {q: (round(v["gain_fall"], 1) if isinstance(v, dict) else round(v, 2)) for q, v in O[k].items()})
         sys.exit()
     s = setup(.12 if mode == "plan" else None); O["base"] = dict(zip(COL, s.score(s.base))) | dict(Son=s.Son, Gon=s.Gon); print(O["base"]); C = {}
-    for nm, f in {"1 day": direction(1), "5 days": direction(5), "20 days": direction(20), "gold 7 days": golddir(), "both 5 days": both(), "trend persists": direction(20, gate=True, ask=5)}.items():
+    for nm, f in {"1 day": direction(1), "5 days": direction(5), "20 days": direction(20), "gold 7 days": golddir(), "gold 20 days": golddir(20), "both 5 days": both(), "trend persists": direction(20, gate=True, ask=5)}.items():
         C[nm] = table(s, f, RHO); O[nm] = dict(curve=C[nm], need=need(C[nm], s, RHO)); print(nm, {q: round(v["gain_fall"], 1) for q, v in C[nm].items()}, clean({k: v for k, v in O[nm]["need"].items() if k != "ceiling"}), round(time.time() - t0), flush=True)
+    s2 = setup(.12); s2.cg0 = .0005; s2.base = s2.run(); s2.sd0 = s2.base.std(); s2.f0 = fallmed(s2.base, s2.cash, 1., s2.st, 91, .015); s2.g0 = cagr(s2.base); T = table(s2, golddir(), RHO); O["gold 7 days, futures cost"] = dict(curve=T, need=need(T, s2, RHO)); print("gold cheap", {q: round(float(v["gain_fall"]), 1) for q, v in T.items()})
     O["auc of link"] = {str(r): auc(r * s.z[(5, 0)] + (1 - r * r) ** .5 * sticky(np.random.default_rng(3), len(s.sig), 20), s.z[(5, 0)]) for r in RHO}; O["auc formula"] = {str(r): float(2 * st.multivariate_normal([0, 0], [[1, r / 2 ** .5], [r / 2 ** .5, 1]]).cdf([0, 0])) if r < 1 else 1. for r in RHO}
     C2 = table(s, direction(5, conf=3.), RHO); O["5 days, three times too sure"] = C2; print("oversure", {q: round(v["gain_fall"], 1) for q, v in C2.items()})
     # a user who believes link .1 although it is 0
