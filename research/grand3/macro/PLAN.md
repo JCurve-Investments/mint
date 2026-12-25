@@ -55,3 +55,10 @@ First look, net Sharpe (error): A1 .46 (.31), A2 .55 (.27), A3 .67 (.39): gates 
 **Choices for the one final look, 2008 to June 2025:** C3a = target *direction*. C3b = the two risk targets together (mean of both sizes).
 **C3c (registered; row 7 of the map, no fitting).** A trend trade that starts when the mean of A1, A2, A3 for that market is above zero earns more (net R) than one that starts below zero in the same quarter. First look +.080 (.047). Statistic: mean over quarters, one-sided. Money line beside it: size 1.5 against .5.
 Registered tests are now 13. Shares (261, today's survivors) are a side check, not registered.
+
+## Amendment 4 (after the C3 and A6 final looks; before the numbers below)
+**Seen, 2008 to June 2025.** C3a +2.5 points (1.4), p .033. C3b -1.6 (.9). A6f passes (.0407, error .0112), A6m -.2 (.4). C3c +.058 R (.033), p .038; moved clues p .005; money +2.4 (1.0); shares since 2008 +2.0 (.8), but shares 2000 to 2007 -1.0 (.9).
+- **C3d (registered, one look).** C3c on trades that start 1988 to 1999, which no C3 run has opened (first look began in 2000), the 182 markets and the 261 shares together; same statistic, clues that did not exist yet count as zero. Power about 40% for the effect seen: a miss proves nothing, a clear minus would count.
+- **Remedy A5.** Cause suspected: the Treasury account moves the sum but is a tax calendar, not money. Only Fed assets, same years to 2016; opened later only if t is 1 or more.
+- **Remedy A6m.** Cause suspected: a better swing forecast changes the shape of losses, not the mean. Judge falls at the same swing, same books. For MINT: Bitcoin's size times (its present 20-day swing / forecast swing with VIX), limits .6 and 1.5, same average size.
+- **Descriptive only, no test counted:** Fed statement words (hard words added less removed, less the same for soft words) against the next 20 sessions; crypto rules in the Federal Register against Bitcoin's next-week swing.
