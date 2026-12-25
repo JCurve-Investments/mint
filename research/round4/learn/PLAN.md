@@ -28,3 +28,6 @@ Beside each curve: best link measured on unused markets in this project's ledger
 **Pass:** Holm p < .05, same sign at double cost, better than (b), (c) and (d).
 
 ## Amendments
+1. (Seen: part 1 first run; part 2 half A and made-up worlds only; no half B figure.) Part 1: two choices of no-trade band were added to the user's rule, because a user who trades on every small change loses to costs; what a wider band does without any clue is taken off, so only the information counts. The first run without this gave false gains at link .02.
+Part 2 settings now frozen: Q1 tau 1, memory all; Q2 (.03, .02, all); Q3 fixed share (.3, .002), Thompson .998, coin betting without setting; Q5 keep the largest 75% (level .25). In the made-up worlds the learners find a spread of 1 (+10 to +12 points), gain 1.2 to 1.6 at a spread of .3, and lose .2 to .7 when nothing is there; when all incomes die together they hardly notice in six years. Q2 finds planted coin differences of 2% a fill (+.5 (.25)).
+**Reading rule for Q3, fixed now:** the equal mix pays costs for signals that never paid (daily reversal: Sharpe -3.7), so any learner beats it by standing still. A win over (a) alone is therefore not a pass; it must also beat cash and the mix fitted once.
