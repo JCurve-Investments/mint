@@ -15,7 +15,7 @@ Simulated on past prices, never traded; nothing after 30 June 2025. Points = per
 
 | 6,000 planned ten-year histories | Return (90%) | Middle / bad fall | Ends below start | Ever 10% under start | Fall over 10% | Against a constant size: same middle fall | same bad fall |
 |---|---|---|---|---|---|---|---|
-| Full MINT | 13.8 (1.7 to 28) | 23 / 41 | 2.6% | 29% | 100% | | |
+| Full MINT | 13.8 (1.8 to 28) | 24 / 40 | 2.4% | 29% | 100% | | |
 | Constant 40% | 7.2 (2.5 to 12) | 8 / 14 | .4% | 2% | 28% | | |
 | Constant 30% | 6.1 (2.6 to 10) | 6 / 10 | .1% | .1% | 4% | | |
 | Half of every new high put away | 11.5 (2.4 to 20) | 17 / 34 | 1.8% | 26% | 96% | +.3 | -.5 |
@@ -44,7 +44,7 @@ Since October 2015 Bitcoin rose 10% or more 88 times. MINT caught over half of 1
 | Size held back by volatility | 33.6 | 22.2 | 11.4 | size from down days only | -.046 (.021) | -.003 |
 | Brake | 6.9 | 3.5 | 3.4 | halve less | +.031 (.013), Holm .055 | **+.029** |
 | Cap | 1.7 | .2 | 1.5 | none | .000 (.001) | .000 |
-| Band | -.6 | -.2 | -.3 | none | -.002 (.010) | -.003 |
+| Band | -.6 | -.2 | -.3 | none | -.002 (.009) | -.003 |
 | 200-day rule (its own version) | 3.8 | 3.0 | .8 | round4/fulltrend | | |
 
 A full half held always would have made 145 in the rises and lost 101 outside; MINT made 48 and lost 24. Net losses are not mistakes: a smaller size always "loses" in a market that rose. *Root cause:* a rise looks like any other rebound until it is about 10% old, and then catching it costs what it saves. **No.**
@@ -63,7 +63,7 @@ A full half held always would have made 145 in the rises and lost 101 outside; M
 | $10,000 | $485 | .5 / .5 / .5 / .5 | .01 |
 | $100,000 | $4,900 | .5 / .5 / .5 / .5 | .03 (.01 to .04) |
 | $1 million | $49,000 | .5 / .5 / .6 / 1.7 | .08 (.04 to .13) |
-| $10 million | $490,000 | 1.5 / 1.4 / 1.5 / 5.4 | .26 (.13 to .40) |
+| $10 million | $490,000 | 1.5 / 1.4 / 1.3 / 5.4 | .26 (.13 to .40) |
 | $100 million | $4.9 million | 4.8 / 4.4 / 5.2 / 17 | .83 (.42 to 1.25) |
 
 Costs are hundredths of a percent of the order, the dearer of eating the resting book and the square-root law. Kraken's own book is thinner: $1 million costs 3.4 normally, 10.8 in the worst 1% of hours and 137 once. The record already charges .71 a year beyond the fee, which covers impact up to about $70 million. One point a year is reached at $144 million (61 to 576), and near $35 million if everything had to go through Binance's coin market. Weekends are not thinner. Crash orders are not included (about $1 million).
@@ -83,6 +83,7 @@ Costs are hundredths of a percent of the order, the dearer of eating the resting
 "Less after its own fall" may be hurt by the measuring fault above. In made-up pairs whose rewards really wander, the belief scheme gains .044 (.007) over fixed weights, so the test can see it. *Root cause:* rewards of trend books do not wander enough to be learned. **No; keep 50/50.**
 
 ## 5 to 8
+(Aim, gap, reason it stopped, root cause and final word for all eight topics: `out/topics.csv`.)
 - **Six value measures.** Of 79 empty cells 63 cannot change a verdict and 16 are blocked (`out/value_measures.csv`). The one open ceiling: if an income dies at 5% a year, knowing at once is worth .2 a year if it then earns nothing and .7 if it goes on losing 2.5. One false year out of the market costs .8.
 - **Survivors.** 127 of 458 coin series ended (8% a year). The trend rule's Sharpe is .36 with dead coins, .34 without: no change. **Choosing by size today is what flatters:** .88 for the 50 largest survivors and .91 for the ten coins MINT studies quote (.68 (.15) for ten random coins listed before 2021). Trend less holding is .14 with the dead and .17 without. Exits, brake and allocation verdicts stand; levels quoted from the ten coins should be cut by about a quarter. For shares and funds no dead markets are available: not corrected.
 - **Registry.** 15 of 27 rows corrected or added: `out/registry.csv`.
@@ -91,7 +92,7 @@ Costs are hundredths of a percent of the order, the dearer of eating the resting
 ## Cycles
 | Cycle | Hypothesis | Experiment | Result | Flaw found | Corrective action | Updated result |
 |---|---|---|---|---|---|---|
-| 1 | Some path rule beats a constant size | 14 rules, planned histories | floors +1.4 to +1.8 at the same middle fall | income was taken off evenly, a false steady loss on idle days | take it off by risk | +.8 to +.9; full-size fall 23 instead of 26 |
+| 1 | Some path rule beats a constant size | 14 rules, planned histories | floors +1.4 to +1.8 at the same middle fall | income was taken off evenly, a false steady loss on idle days | take it off by risk | +.8 to +.9; full-size fall 24 instead of 26 |
 | 2 | The rest comes from memory in trend books | 185 markets, shuffled copies | shuffled days also gave a "result" | comparing on one finished history is biased | subtract the shuffled copies | +.64 (.28) on 547 markets; the brake's cost vanishes |
 | 3 | Real frictions kill the floor | jumps, late and rare checks, lower income | +1.0 to +1.8 at the same bad fall | a halving day jumps the floor | state the bad fall as 11, not 8 | useful, not safe |
 | 4 | Dead coins change the panels | 458 coins | basket Sharpe .59 instead of 1.20 | relaunched coins (LUNA and five others) read as gains | cut the series there, run topics 1, 2, 4, 6 again | 1.10; no verdict changed |
