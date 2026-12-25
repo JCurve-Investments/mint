@@ -71,7 +71,7 @@ Averages of 100, 150, 200, 250, 300 days at half size: falls 9.3, 9.2, 9.5, 11.7
 *Size solved again in every history. The other errors in that column keep the size fixed and are too small. **It is GROWTH held larger, nothing better.**
 
 ## 6. Falls
-**Inside the day, all parts marked by the hour: 11.2** (5 August 2024), against 13.7 for refined MINT; old figure 10.9. Since 2015: 12.3, or 14.4 with one odd print of 1 March 2017. My own rebuild of the crash orders on 30 days made 7.5 points against 6.5 in the old series; 18 days agree within .05. The book's worst moment was -2.6 (19 May 2021), when the trend held almost nothing.
+**Inside the day, all parts marked by the hour: 11.2** (5 August 2024), against 13.7 for refined MINT; old figure 10.9. Since 2015, with only Bitcoin marked at its lows: 12.3, or 14.4 with one odd print of 1 March 2017. My own rebuild of the crash orders on 30 days made 7.5 points against 6.5 in the old series; 18 days agree within .05. The book's worst moment was -2.6 (19 May 2021), when the trend held almost nothing.
 | Stress, loss at the average / largest position | |
 |---|---|
 | Bitcoin -20 / -30 / -50% in a day | 3 / 9; 5 / 14; 8 / 23 |
