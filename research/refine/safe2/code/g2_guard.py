@@ -49,4 +49,5 @@ for L in (1, 4, 12, 28):
     for d_, h in zip(dates, hrs): i = 4 * d_ + h; o2 = okf.copy(); o2[i:i + L] = False; Z.append(dm(hold(gp, o2)[0], eb, d_))
     Z = np.array(Z); o["false stop"][f"{L} slots"] = dict(changed_anything=100 * float((np.abs(Z) > 1e-6).mean()), mean=float(Z.mean()), mean_error=float(Z.std() / 20), mean_size=float(np.abs(Z).mean()), worst=float(Z.min()), best=float(Z.max()), worst_twentieth=float(np.sort(Z)[:20].mean()))
     print(L, clean(o["false stop"][f"{L} slots"]))
-o["reviewer faults"] = rf; json.dump(clean(o), open(OUT + "guard.json", "w"), indent=1, default=str)
+o["reviewer faults"] = json.load(open(OUT + "guard_reviewer_faults.json"));   # not `rf`: the star import above reuses that name
+json.dump(clean(o), open(OUT + "guard.json", "w"), indent=1, default=str)
