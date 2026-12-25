@@ -19,4 +19,10 @@ Base rate: hourly closes of 10 coins 2019-2025, share of coin-days followed by a
 Version 2 from my ledger; "full trend + crash orders" and "GROWTH" from their definitions in refine/final and grand3/portfolio, rebuilt on the same ledger with their extra parts placed. Mean and worst share by place. Loss = share lost x (1 - recovery) + the hole left (bare coins or missed trades) on past data at every start day; freezes 7, 30, 182 days; joint failures.
 Parameters that are assumptions, not facts: recovery, broker shortfall, chance of failure.
 Power: arithmetic; no significance claims except paired cost of fixes, where an effect under about 2 errors is called "cannot tell".
-Amendments: none yet.
+Amendments (after results began)
+- Window since 2015 ends 26 June 2025, as section H does (found when tracing a .13 gap). First blind run kept in git.
+- R1 to R3 (fund shares first, rebuy after the refill, floor .20) were chosen after looking at the first boundary table.
+- "Refill before rebuying" acts only after a failure; a version acting always was dropped because on one day it closed at once at 50% coin value.
+- Added after looking: an exchange opens more contract only against 5% own money (otherwise a ruined account could trade on); a false low of six cents on 15 April 2017 is removed; freezes are measured in % of the undisturbed account.
+- "Pairing off in storms" was tested as a smaller coin holding (.25) while daily volatility is over 5%. Longer check reach was not tested.
+

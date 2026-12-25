@@ -198,7 +198,7 @@ L_ = .5 ** (1 / 20)
 def load(gold="future", fund=.03):
     p = pd.read_parquet(f"{RAW}/trend/btc1h.parquet").c; ix = pd.date_range(T0, END, freq="h"); q = pd.read_parquet(f"{RAW}/dd/btc6.parquet").px
     p = p.reindex(ix); p.iloc[-1] = q.iloc[-1]; P = p.ffill().values; assert ix[-1] == END
-    o = pd.read_parquet(f"{RAW}/trend/btc_ohlc.parquet").reindex(ix); Hi = np.fmax(o.h.values, P); Lo = np.fmin(o.l.values, P)
+    o = pd.read_parquet(f"{RAW}/trend/btc_ohlc.parquet").reindex(ix); Hi = np.fmax(o.h.values, P); Lo = np.fmin(o.l.values, P); pv = np.minimum(np.r_[P[0], P[:-1]], P); Lo = np.where(Lo < .6 * pv, pv, Lo)   # one false print (six cents, 15 April 2017)
     d = pd.date_range("2014-06-02", END); g = pd.read_parquet(f"{RAW}/dd/gold_day.parquet")
     if gold == "future": px, dec = g.px.reindex(d).ffill(), g.dec.reindex(d).eq(True)
     else:
