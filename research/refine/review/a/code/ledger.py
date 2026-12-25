@@ -7,15 +7,16 @@ CUT = pd.Timestamp("2025-07-01"); OUT = "/home/user/mint/research/refine/review/
 W = {"2020": ("2020-01-01", "2025-06-26"), "2022": ("2022-01-01", "2025-06-26")}
 
 @njit(cache=False)
-def run(p, wb, sb, f6, pg, wg, sg, dec, ir, coinfee, perpfee, sa, sv, slip_all, goldfee, gslip, ter, band, pair, dead, bspread, earn, upkeep, disc):
+def run(p, wb, sb, f6, pg, wg, sg, dec, ir, coinfee, perpfee, sa, sv, slip_all, goldfee, gslip, ter, band, pair, dead, bspread, earn, upkeep, disc, nband=-1.):
     """dead: share of the account earning nothing. disc: yearly loss on dollars held (stablecoin). Returns end-of-day equity, 6-hour state, yearly cost buckets."""
     n = len(pg); eq = np.zeros(n); st = np.zeros((4 * n, 5)); B = np.zeros((n, 8))   # buckets: coin fee, perp fee, slippage, gold trade, gold ter, interest, funding, borrow
+    zb = band if nband < 0 else nband   # added after step 1: own zone for net Bitcoin (checked once a day) and gold; default unchanged
     K = 1.; C = 0.; S = 0.; G = 0.; last = -1.; traded = np.zeros(4)
     for t in range(4 * n):
         d = t // 4; E = K + C - 0. + G; tc = .5 * pair * E; tn = .5 * wb[t] * E; net = C - S; dC = 0.
         if abs(C - tc) > band * E or t == 0: dC = tc - C
         sl = sa + sv * sb[t]; trend = wb[t] != last; newnet = net
-        if trend or abs(net - tn) > band * E: newnet = tn
+        if trend or (abs(net - tn) > zb * E and (nband < 0 or t % 4 == 0)): newnet = tn
         nS = C + dC - newnet; dS = nS - S; c1 = abs(dC) * coinfee; c2 = abs(dS) * perpfee
         c3 = (abs(newnet - net) if trend else 0.) * sl
         if slip_all: c3 = (abs(dS) + abs(dC)) * sl
@@ -27,12 +28,12 @@ def run(p, wb, sb, f6, pg, wg, sg, dec, ir, coinfee, perpfee, sa, sv, slip_all, 
             E = K + C + G; fee = G * ter / 365; G -= fee; ec = K - dead * E
             i = (ec * max(ir[d], 0.) * earn if ec > 0 else 0.) - (0. if K > 0 else -K * (max(ir[d], 0.) + bspread / 365)) - max(K, 0.) * disc / 365
             K += i; B[d, 4] -= fee / E; B[d, 5] += i / E; tg = .5 * wg[d] * E; tr = d > 0 and wg[d] != wg[d - 1]
-            if dec[d] and (tr or abs(G - tg) > band * E):
+            if dec[d] and (tr or abs(G - tg) > zb * E):
                 q = abs(tg - G); c = q * goldfee + (q * (sa + sv * sg[d]) if (gslip and (tr or slip_all)) else 0.); K -= tg - G + c; G = tg; B[d, 3] -= c / E; traded[2] += q / E
             eq[d] = K + C + G
     return eq, st, B, traded
 
-BASE = dict(coinfee=.001, perpfee=.0005, sa=.0003, sv=.02, slip_all=False, goldfee=.0005, gslip=True, ter=.001, band=.02, pair=.75, dead=.025, bspread=.015, earn=1., upkeep=0., disc=0.)
+BASE = dict(coinfee=.001, perpfee=.0005, sa=.0003, sv=.02, slip_all=False, goldfee=.0005, gslip=True, ter=.001, band=.02, pair=.75, dead=.025, bspread=.015, earn=1., upkeep=0., disc=0., nband=-1.)
 OWN = dict(dead=.125)
 def refined(M, c, mult=1., **k):
     a = {**BASE, **k}
