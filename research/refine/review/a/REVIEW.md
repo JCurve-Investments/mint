@@ -54,7 +54,7 @@ With the 2% zone, refined is worse than recorded above a coin fee of .87% (own c
 |---|---|---|---|---|---|---|
 | 1 | +1.2 is a saving | true-cost original | record .76 too strict | wrong yardstick | compare with true costs | +.5 / +.2 |
 | 2 | .7 at .80% fee | my ledger | +.12 | unreported 3.75% zone | same zone | +.72 |
-| 3 | 12.5% margin is enough | hourly highs since 2015 | closed in 2017 | tested on 2020 onward, daily | 20% margin | never closed |
+| 3 | 12.5% margin is enough | hourly highs since 2015 | closed in 2017 | their test measures rises from a day's opening price, not from the low where the refill fell due | 20% margin | never closed |
 
 **My faults.** The first coins + T-bills comparison forgot that coins use up cash; mended before writing. A settings change to the ledger after step 1 left step 1's file identical. Code: `code/`, numbers: `out/`, web pages: `SOURCES.md`.
 
