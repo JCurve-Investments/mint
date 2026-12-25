@@ -2,7 +2,7 @@
 from p1 import *; import glob
 from scipy.stats import norm
 D=pd.concat([pd.read_parquet(f) for f in sorted(glob.glob(f"{RAW}/refine_cost/k1/*.parquet"))]); T0=int(pd.Timestamp("2020-01-01").timestamp()//60); T1=int(END.timestamp()//60); D=D[(D.t>=T0)&(D.t<T1)].drop_duplicates("t").set_index("t").reindex(np.arange(T0,T1)); assert len(D)==T1-T0
-miss=D.o.isna().mean(); vol=D.q.fillna(0).values; D["c"]=D.c.ffill(); [D.__setitem__(x,D[x].fillna(D.c)) for x in "ohl"]; o=np.r_[D.o.values,D.c.values[-1]]; h,l,cl=D.h.values,D.l.values,D.c.values; O=dict(missing_minutes=miss)
+miss=D.o.isna().mean(); vol=D.q.fillna(0).values; D["c"]=D.c.ffill(); D["o"]=D.o.fillna(D.c); D["h"]=D.h.fillna(D.c); D["l"]=D.l.fillna(D.c); assert not D[list("ohlc")].isna().any().any(); o=np.r_[D.o.values,D.c.values[-1]]; h,l,cl=D.h.values,D.l.values,D.c.values; O=dict(missing_minutes=miss)
 M=real(.03); c=mint(M); wb=c["wb"]; m=((M.t6[:-1]-pd.Timestamp("1970-01-01"))//pd.Timedelta("1min")).values.astype(int)-T0; dw=np.diff(wb,prepend=0); on=btc_sig(M)>0; ok=(m>=60)&(m<len(cl)-120); mk,dq,sig=m[ok],dw[ok],on[ok]; y=len(cl)/525600; day=mk//1440
 cs=np.r_[0,np.cumsum(o)]
 def px(m,kind,n): return o[m+n] if kind=="late" else (cs[m+n]-cs[m])/n

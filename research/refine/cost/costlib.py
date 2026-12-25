@@ -8,16 +8,21 @@ from numba import njit
 from dd import btc_vol, gold_vol
 VENUE = {  # one side, taker, entry level: perpetual fee, coin fee
  "recorded": (.0005, 0.), "binance": (.0005, .0010), "deribit": (.00035, .0005), "kraken40": (.0005, .0040), "kraken80": (.0005, .0080), "broker": (.0005, .0018)}
-DEFAULT = dict(design="A", venue="recorded", upkeep=None, reset=0., cal=0, edge=False, gold_side=.0032, gold_vol_slip=.02, gold_fee=.004, margin=1/3, pair_margin=.125, pair_band=.0375, switch=(.10, 7), pair=None, mult=1.)
+DEFAULT = dict(design="A", venue="recorded", upkeep=None, reset=0., cal=0, edge=False, gold_side=.0032, gold_vol_slip=.02, gold_fee=.004, margin=1/3, pair_margin=.125, pair_band=.0375, switch=(.10, 7), coins_outside=False, pair=None, mult=1.)
 VARIANTS = {
  "recorded": dict(),                                                         # MINT as recorded: the bench within .1 point a year
  "pair_real": dict(venue="binance"),                                         # same, the pair's own trades charged instead of 1% a year
  "resets": dict(reset=.02), "gold": dict(gold_side=.0005, gold_vol_slip=0., gold_fee=.001),
  "coins": dict(design="B", venue="binance"), "contracts": dict(design="C"),
  "switch": dict(design="DC", venue="binance"),
- "best": dict(design="DC", venue="binance", reset=.02, gold_side=.0005, gold_vol_slip=0., gold_fee=.001),   # the planned combination
- "simple": dict(design="C", reset=.02, gold_side=.0005, gold_vol_slip=0., gold_fee=.001),                     # no pair at all: contracts + T-bills
- "broker": dict(design="B", venue="broker", reset=.02, gold_side=.0005, gold_vol_slip=0., gold_fee=.001)}      # coins at a US broker + T-bills
+ "planned": dict(design="DC", venue="binance", reset=.02, gold_side=.0005, gold_vol_slip=0., gold_fee=.001),   # the combination planned before results
+ "best": dict(design="A", venue="binance", pair_margin=.025, reset=.02, gold_side=.0005, gold_vol_slip=0., gold_fee=.001),   # pair with its coins as collateral, reset zone, cheap gold fund: chosen after part 1
+ "best_outside": dict(design="A", venue="binance", reset=.02, gold_side=.0005, gold_vol_slip=0., gold_fee=.001, coins_outside=True),   # same, coins in own custody, only the cash margin on the exchange
+ "best_kraken": dict(design="A", venue="kraken40", pair_margin=.025, reset=.02, gold_side=.0005, gold_vol_slip=0., gold_fee=.001),
+ "simple": dict(design="C", reset=.02, gold_side=.0005, gold_vol_slip=0., gold_fee=.001),                     # no pair: contracts for the trend, T-bills behind, 6% of the account on an exchange
+ "coins_tbills": dict(design="B", venue="binance", reset=.02, gold_side=.0005, gold_vol_slip=0., gold_fee=.001),
+ "broker": dict(design="B", venue="broker", reset=.02, gold_side=.0005, gold_vol_slip=0., gold_fee=.001),      # coins at a US broker + T-bills
+ "sure": dict(reset=.02, gold_side=.0005, gold_vol_slip=0., gold_fee=.001)}      # only the two savings that need no exchange: gold fund and reset zone
 def switch(M, enter=.10, days=7):
     """Frozen rule of FWD-RESERVE: on when the funding of the last 7 complete days is above 10% a year and above T-bills, off when below T-bills. Known at 00:00."""
     f = pd.Series(M.fund).rolling(days).mean().shift(1).values; t = np.r_[0, np.maximum(M.ir[:-1] * 365 + .0025, 0)]; o = np.zeros(M.n); on = 0
@@ -68,7 +73,9 @@ def ledger(M, wb, wg, variant="best", extra=None, f6=None):
     cal = np.ones(M.n, bool) if not o["cal"] else (M.days.dayofweek == 0) if o["cal"] == 7 else (M.days.day == 1)
     f = np.repeat(M.fund, 4) / 1460 if f6 is None else f6; rg = np.r_[0., M.pg[1:] / M.pg[:-1] - 1]; x = np.zeros(M.n) if extra is None else np.nan_to_num(np.asarray(extra, float))
     a = _run(M.r6, wb, cs, on > 0, wg, rg, M.dec, np.maximum(M.ir, 0), f, np.nan_to_num(btc_vol(M), nan=.04), np.nan_to_num(gold_vol(M), nan=.01), np.asarray(cal), up, float(o["reset"]), bool(o["edge"]), fp, fs, o["gold_side"], o["gold_vol_slip"], o["gold_fee"], o["margin"], o["pair_band"], float(o["mult"]), x, float(o["pair_margin"]))
-    return pd.DataFrame(a, M.days, COLS)
+    L = pd.DataFrame(a, M.days, COLS)
+    if o["coins_outside"]: L["exchange"] = L.margin
+    return L
 def cheaper(M, wb, wg, variant="best", start="2015-10-01", end=None, extra=None):
     """Daily returns of the whole account with the same holdings wb, wg, run the cheaper way."""
     return ledger(M, wb, wg, variant, extra).total[start:end]
