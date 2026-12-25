@@ -31,26 +31,21 @@ Frozen rule with the lock-out repaired; coins and others half and half; Sharpe a
 
 - **None passes.** By my own rule the look was exploratory for gains, because only .03 to .09 was there to be had. It turned out sharper than planned and is informative both ways: a gain of .05 is excluded.
 - **Learning itself adds nothing:** the mixture less its own start mix, which never learns, -.004 (.004); forgetting against remembering .000 (.002). Own against foreign evidence: yearly +.009 (.011), pulled +.013 (.006). The last is a trace of knowledge, too small to use.
-- 14 neighbours lie between -.020 and +.006. On MINT's own history (used) the learners range from -.10 to .00 for Bitcoin and lose .03 to .07 for gold.
+- The 14 neighbours lie between -.020 and +.006. On MINT's own history (used) the learners range from -.10 to .00 for Bitcoin and lose .03 to .07 for gold.
 
 ## 3. Worlds with known truth (12 draws of 40 linked markets, 12 years; gain in Sharpe over frozen, errors .01 to .02 unless shown)
 | World | Yearly | Pulled | Pooled, graded | Mixture | Forgets | Roll-back | Stay out | Cost learner |
 |---|---|---|---|---|---|---|---|---|
 | Steady | .03 | .03 | .02 | .03 | .02 | .01 | **-.06** | .00 |
 | Another setting is right (perfect: .11) | .06 | .04 | .03 | .05 | .04 | .05 | -.01 | .01 |
-| Fast and slow regimes in turn | .01 | .03 | .01 | .04 | .03 | .01 | -.05 | .00 |
-| Fading | .02 | .02 | .01 | .02 | .02 | .00 | -.05 | .00 |
 | **Reversing** | .30 | .15 | .17 (.04) | .19 | .14 | .26 | **.43 (.05)** | .02 |
 | Stops two years, returns | .02 | .02 | .01 | .02 | .02 | .02 | -.06 | .00 |
 | Misleading start | -.02 | .01 | .00 | .02 | .03 | -.01 | -.03 | .00 |
-| Crashes | .00 | .00 | .00 | .00 | .00 | .00 | -.09 | .00 |
 | Costs x 10 for two years | .05 | .03 | .04 | .04 | .02 | .03 | -.04 | **.08** (.43 in those years) |
-| False prices | .02 | .02 | .02 | .03 | .02 | .01 | -.17 (.04) | .00 |
-| Fast and slow markets mixed | .02 | .03 | .02 | .04 | .03 | .02 | -.04 | .00 |
 | No income | .01 | .00 | .00 | -.01 | -.01 | .01 | .01 (.04) | .00 |
-| Reward but no trend | .02 | .02 | .01 | .04 | .03 | .02 | -.05 | .00 |
 | False changes in ten years | .2 to .9 | 0 to .3 | 0 to .1 | 0 to .7 | 0 to .2 | .3 to 1.6 | 0 to 1.7 | 0 to .9 |
 
+The other worlds (changing, fading, crashes, false prices, mixed markets, reward without trend) look like "steady", except false prices: staying out loses .17 (.04). Full table: `out/WORLDS.md`.
 - Gains of .02 to .03 appear even where nothing can be learned; they come from slower settings and from holding several. That part did not carry over to real coins.
 - **Time to adapt:** 23 months (yearly) to 94 (mixture) when a better setting exists, at once for costs. Most learners never notice an income that pauses for two years.
 - **Old knowledge:** when slow trends came back, the remembering mixture gained .035 in the first year, the forgetting one .024. The frozen core protects more than either.
@@ -85,7 +80,7 @@ Start: yearly Sharpe above T-bills .77 (.41). If the truth never changes, the be
 ## Limits and faults
 - The new markets were used by decide/ for exits and the brake, not for settings. Many resemble one another; most non-coins are survivors. Coins have only seven years.
 - Not tested: cost learning on real fills (none exist), the meter on real trend deaths, intraday settings, learning from causes for each market.
-- Own faults, fixed: Sharpe units first ignored that the rule is out half the time; the first "misleading" world did not mislead; a lower Sharpe was first taken from idle days too, which made bad years 4 points too bad; the ten-coin meter first assumed too loose a link (.40, real .65). Its first mark would have shown a false alarm. The last two repairs, and the comparisons with start mix and foreign evidence on new markets, came after looking.
+- Own faults, fixed: Sharpe units first ignored that the rule is out half the time; the first "misleading" world did not mislead; a lower Sharpe was first taken from idle days too, which made bad years 4 points too bad; the ten-coin meter first assumed too loose a link (.40, real .65). Its first mark was too low and would have given an alarm in June 2025. The last two repairs, and the comparisons with start mix and foreign evidence on new markets, came after looking.
 - Checks: my engine equals the one of decide/ exactly; changed later prices move no earlier holding.
 
 **Recommendation:** change no setting. Close "self-tuning" for MINT. Worth building: the price guard, the cost record and the cause meter. All 468 results: `LEDGER.csv`.
