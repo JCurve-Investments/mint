@@ -47,11 +47,11 @@ With the 38 tests of Round II counted too, P5, P6 and P8 stand; **P9 does not (.
 ## What a survivor would add to MINT
 | | On its own | Half effect, 10% of the account | Link with MINT | Danger |
 |---|---|---|---|---|
-| Dollar coins (P8) | .2 since 2020, .1 since 2022 | **.05 to .1** | -.06 | A coin that really breaks. Since 2020: 23 coin-years on Binance, none broke, so up to 13% a year cannot be excluded; **1 to 2% a coin a year already ends the income.** UST, left out by the rule, cost 75% on one fill |
+| Dollar coins (P8) | .2 since 2020, .1 since 2022 (points, with 10% of the account ready) | **.05 to .1** | -.06 | A coin that really breaks. Since 2020: 23 coin-years on Binance, none broke, so up to 13% a year cannot be excluded; **1 to 2% a coin a year already ends the income.** UST, left out by the rule, cost 75% on one fill |
 | Closed-end funds (P6), hedged | +2.1 (2.1) on its money | .1 | -.06 | Fall of 31% on its money; needs short sales |
-| Thin pairs (P9), 50 pairs, $200 each | 1.0% (.4) a month on waiting money since 2023; 5 to 21% in 2020-21 | **.6 at most; I plan .2** | -.05 | Worst day -.8% of the waiting money; -$2,039 with all 600 pairs served. August 2024 lost, February 2025 lost on all pairs |
+| Thin pairs (P9), 50 pairs, $200 each | 1.0% (.4) a month on waiting money since 2023; 3 to 21% in 2020-21 | **.6 at most; I plan .2** | -.05 | Worst day -.8% of the waiting money; -$2,039 with all 600 pairs served. August 2024 lost, February 2025 lost on all pairs |
 
-Best MINT 24.9% with a fall of 12.6% becomes 25.0% with dollar coins and 25.1% with funds, CORE 18.5% becomes 18.6 and 18.7%: inside the noise. The coin incomes can share the ready dollars of the crash orders only if the money can be switched in seconds, because both want it when coins fall. That clash is not measured.
+Best MINT 24.9% with a fall of 12.6% becomes 25.0% with dollar coins and 25.1% with funds, CORE as recorded 18.5% becomes 18.6 and 18.7%: inside the noise. Interest lost on ready dollars (about .3) is not taken off; it is already charged to the crash orders, and without them these coin incomes would have to carry it. The coin incomes can share the ready dollars of the crash orders only if the money can be switched in seconds, because both want it when coins fall. That clash is not measured.
 
 **Next step I recommend:** a live paper record of P9 with fast repricing beside the crash recorder. No money before that.
 
@@ -66,4 +66,4 @@ Best MINT 24.9% with a fall of 12.6% becomes 25.0% with dollar coins and 25.1% w
 - Mended: price steps in P9 (found in the design part); interest on short sales forgotten in the hedged fund book (it first showed .2 instead of 2.1). Yahoo's bond futures carry wrong dates on part of the days and were thrown out.
 - I knew the stories of USDC and UST before P5. Funds that closed are missing at Yahoo. Fund asset values are taken as published the same evening. P9 used 12 of 66 months; its bids in BTC, ETH and BNB need those coins in stock, hedged.
 - Treasury sites, Wikipedia, DefiLlama and Binance's announcements are refused here. Auction dates come from copies on GitHub, three of which agree. Kraken gives no minute history.
-- Not tested: 19 of the 27 settings, tax, access, real cancels.
+- Not tested: 21 of the 27 settings (two of them, month-end and volatility funds, were closed by earlier rounds), tax, access, real cancels.
