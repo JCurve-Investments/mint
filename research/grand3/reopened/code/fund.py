@@ -9,7 +9,7 @@ def pairs():
     ok=c.notna()&s.notna();rp=c.pct_change(fill_method=None);rs=s.pct_change(fill_method=None);hi=(h/c.shift(1)-1).where(~gap).fillna(rp);liq=(sv.rolling(30,min_periods=20).median().shift(1)>=1e6)
     hb=d['cost'].pivot(index='m',columns='sym',values='half_bp').reindex(columns=cols);hb.index=pd.to_datetime(hb.index);hb=hb.reindex(ix,method='ffill');hb=hb.T.fillna(hb.median(axis=1)).T.fillna(1.)/1e4
     return dict(c=c,s=s,rp=rp,rs=rs,hi=hi,F=d['F'][cols],ok=ok,mem=mem[cols],liq=liq,hb=hb,rank=None,U=d['U'])
-def coin(x,k,enter,leave,late=1,kc=1.,band=.10,ff=1.,sig=None):
+def coin(x,k,enter,leave,late=1,kc=1.,band=.10,ff=1.,sig=None,sz=.75):
     """one account for one coin: 75% coin, same amount sold as contract, 25% margin in dollars without interest. Extra over T-bills a day, state"""
     rs,rp,hi,f=[x[a][k].values for a in('rs','rp','hi','F')];tb=TB.reindex(x['c'].index).values;r7=pd.Series(f if sig is None else sig[k].values).rolling(7,min_periods=7).mean().values*365;can=(x['mem'][k]&x['ok'][k]&x['liq'][k]).values;ok=x['ok'][k].values;f=np.nan_to_num(f)*ff;cst=(.0015+2.5*x['hb'][k].values)*kc
     n=len(rs);o=np.zeros(n);on=np.zeros(n);hit=np.zeros(n);q=0.;m=0.;st_=False;f7=r7*ff
@@ -22,7 +22,7 @@ def coin(x,k,enter,leave,late=1,kc=1.,band=.10,ff=1.,sig=None):
             if q: o[t]-=q*cst[t-1];q=0.
             continue
         if q and not st_: fee+=q*cst[t-1];q=0.
-        elif st_ and (q==0 or abs(q/.75-1)>band): fee+=abs(.75-q)*cst[t-1];q=.75;m=.25
+        elif st_ and (q==0 or abs(q/sz-1)>band): fee+=abs(sz-q)*cst[t-1];q=sz;m=1-sz
         if q:
             on[t]=1;w=q+m;lim=m/q-.025                                                   # the contract is closed by the exchange when the margin is down to 2.5% of its size
             if hi[t]>=lim: g=q*(rs[t]-lim+f[t])-q*(.005+cst[t]);hit[t]=1;q=0.
