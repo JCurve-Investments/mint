@@ -105,4 +105,12 @@ def nameless(y, a, b): return {d: (c * (.5 if y == "IBIT" and d >= q else 1), dv
 def named(y, a, b): return {d: (c * (.5 if y == "IBIT" and d >= q else 1), dv, 2. if y == "IBIT" and d == q else s) for d, (c, dv, s) in KEEP(y, a, b).items()}
 M.yahoo = nameless; o = go(q + ONE); check("a halved price without a split waits", rows()[-1]["day"] == str(q - ONE) and "names no split" in o); M.yahoo = named; go(end); check("and is right when the split is named", max(abs(a / b - 1) for a, b in zip(eq(rows(), "CORE"), I["CORE"])) < 2e-3); M.yahoo = KEEP
 fresh("ended"); line_ = L; L = []; prev = "0" * 64; line(type="run", ok=True, to_minute=mk("2027-01-20T01:00")); go(date(2027, 1, 30)); check("a crash record that ended: one wait, then zero at once", rows()[-1]["day"] == "2027-01-29" and not any(map(M.counted, rows())))
+# ---- added with AP's change of the judged form: the insurance fund cannot stop or change the judged account
+fresh("nofund"); REFUSE.add("SHRIX"); go(date(2027, 1, 9)); check("without the insurance fund the first session waits a week", rows()[-1]["day"] == "2027-01-03")
+go(end); R = rows(); check("then the record goes on", R[-1]["day"] >= str(end - timedelta(9)))
+check("every account without the fund is the same as in a normal run", all(eq(R, b) == I[b][:len(eq(R, b))] for b in M.BOOKS if b != "CORE"))
+check("the days without it are said", sum("no close at the source for SHRIX" in r["note"] for r in R) > 100); quiet(M.verify)
+REFUSE.clear(); go(end + ONE); check("the fund's return does not alter written days", rows()[:len(R)] == R)
+check("a missing close of any other fund still counts", M.counted({"note": "no close at the source for GLDM SHRIX"}) and M.counted({"note": "payout of IBIT from 2027-01-20 booked late"}))
+check("two questions, CORE with the fund and SPREAD for information", tuple(M.judge(one)) == ("CORE without SHRIX", "GROWTH", "CORE", "SPREAD") and M.JUDGED == ("CORE without SHRIX", "GROWTH") and M.SCALE["CORE without SHRIX"] == M.SCALE["CORE"] == .613 and M.PASS == .05 / 6)
 M.LOG = f"{T}/many/log"; check("the report prints", "GROWTH" in quiet(M.report)); shutil.rmtree(T); print(n, "tests passed")

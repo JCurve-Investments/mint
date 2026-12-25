@@ -15,13 +15,15 @@ H = os.path.dirname(os.path.abspath(__file__)); LOG = f"{H}/log"; CRASHLOG = f"{
 START = date(2027, 1, 1); MONEY = 10000.; WARM = 330                      # days of Bitcoin prices before the first day, for the averages only
 V1 = dict(branch="claude/project-thread-1hg7pr", dir="research/ideal/forward/v14/log", rules="e5448aef620766fe", mint="version 1")
 L2 = dict(branch="claude/project-thread-5ehhq1", dir="research/dd/forward200/log", rules="5fb8b12e68380db5", mint="Best MINT", new="200-day rule")
-FUNDS = ("IBIT", "FBTC", "BITI", "GLDM", "PHYS", "SHRIX"); SYMS = FUNDS + ("BTC=F",); COINS6 = ("00", "06", "12", "18"); LOOKS = (15, 30, 60, 120)
+FUNDS = ("IBIT", "FBTC", "BITI", "GLDM", "PHYS", "SHRIX"); SYMS = FUNDS[:-1] + ("BTC=F", "SHRIX"); COINS6 = ("00", "06", "12", "18"); LOOKS = (15, 30, 60, 120)
 COMPANY = {"IBIT": "Coinbase (keeps IBIT's coins)", "FBTC": "Fidelity (FBTC)", "BITI": "ProShares (BITI)", "GLDM": "JPMorgan (keeps GLDM's gold)", "PHYS": "Royal Canadian Mint (keeps PHYS's gold)", "SHRIX": "Stone Ridge (SHRIX)"}
 BOOKS = ("Best MINT", "MINT + 200-day", "60% Best MINT + T-bills", "GROWTH", "CORE", "CORE without SHRIX", "SPREAD")
 # account weights. btc: trend in the Bitcoin fund, idle money in the reserve; gold; res: fund reserve; cat: catastrophe fund; crash: ready dollars; ex: coins on an exchange; fb: trend at four speeds in two funds; bill: T-bills
 MIX = {"CORE": dict(btc=.30, gold=.30, res=.20, cat=.10, crash=.10), "CORE without SHRIX": dict(btc=.30, gold=.30, res=.20, bill=.10, crash=.10), "SPREAD": dict(ex=.25, fb=.25, gold2=.50)}
 SHARE = {"GROWTH": ("MINT + 200-day", .90), "60% Best MINT + T-bills": ("Best MINT", .60)}
-SWING = {"CORE": 8.7, "GROWTH": 12.3, "SPREAD": 12.8, "Best MINT": 14.2}; SCALE = {k: round(SWING[k] / SWING["Best MINT"], 3) for k in ("CORE", "GROWTH", "SPREAD")}       # planned yearly swings, fixed here
+SWING = {"CORE without SHRIX": 8.7, "CORE": 8.7, "GROWTH": 12.3, "SPREAD": 12.8, "Best MINT": 14.2}; SCALE = {k: round(SWING[k] / SWING["Best MINT"], 3) for k in ("CORE without SHRIX", "GROWTH", "CORE", "SPREAD")}       # planned yearly swings, fixed here
+JUDGED = ("CORE without SHRIX", "GROWTH")                                  # AP, 25 December 2026: the form an ordinary account can hold is judged; CORE with the insurance fund runs beside it for comparison
+NEED = {b: FUNDS if "cat" in w else tuple(y for y in FUNDS if y != "SHRIX") for b, w in MIX.items()}      # closes a monthly reset waits for
 STOP = {"CORE": (.10, .15), "CORE without SHRIX": (.10, .15), "GROWTH": (.15, .20), "SPREAD": (.15, .18)}; LIMITS = (.25, .10, .05); LOOK = (12, 24, 36); PASS = .05 / 6
 TB_FEE = .001; COIN_FUND = .0005; COIN_EX = .0008; GOLD = .0032; PAIR = .0005; ENTER = .10; GIVEUP = 7; V1_END = "2027-12-22"      # last of FWD-V1's 365 days
 IN = ["kind", "key", "sym", "value", "extra", "seen", "prev", "hash"]
@@ -191,7 +193,7 @@ def walk(K, start=START, stop=None, session=nyse, whole=True, books=None, warm=N
         if session(d) and K.num("px", d, "BTC=F") and K.has("ny", d, "16"): res.session(d, K.num("px", d, "BTC=F"), K.num("ny", d, "16"), bill(K, d))
         d += ONE
     if warm is None: res.on = res.act = False
-    d = start; month = None; gmonth = None
+    d = start; month = None; gmonth = dict.fromkeys(F)
     while (stop is None or d <= stop) and not missing(K, d, session):
         rb = (bill(K, d) - TB_FEE) / 365; note = []; new_month = month is not None and d.month != month; month = d.month; row = {}; s = str(d); t0 = mark(d, "00")
         r1, r2 = K.num("v1", d), K.num("l2", d); x1, x2 = K.ex("v1", d), K.ex("l2", d); crash = sum(booked.get(s, []))
@@ -227,11 +229,11 @@ def walk(K, start=START, stop=None, session=nyse, whole=True, books=None, warm=N
             for y in FUNDS:
                 if K.ex("px", d, y).get("late"): note.append(f"payout of {y} from {', '.join(K.ex('px', d, y)['late'])} booked late")
             if len(open_) < len(FUNDS): note.append("no close at the source for " + " ".join(y for y in FUNDS if y not in open_))
-            g = next((z for z in reversed(golds) if z[0] <= s and z[1] < s), None); wg, vg = (g[2], g[3]) if g else (0., .01); first = gmonth != (d.year, d.month); vb = swing(p15[-300:])
-            if len(open_) == len(FUNDS): gmonth = (d.year, d.month)
+            g = next((z for z in reversed(golds) if z[0] <= s and z[1] < s), None); wg, vg = (g[2], g[3]) if g else (0., .01); vb = swing(p15[-300:])
             for b, f in F.items():
                 for y in open_: z = K.ex("px", d, y); f.close(y, K.num("px", d, y), z.get("div", 0.), z.get("split", 1.))
-                full = first and len(open_) == len(FUNDS)
+                full = gmonth[b] != (d.year, d.month) and set(NEED[b]) <= set(open_)
+                if full: gmonth[b] = (d.year, d.month)
                 if "ex" in f.w: keep = f.cpx; f.cpx = K.num("cb", mark(d, "18"))
                 account(f, vb, fb[30].h, sum(x.h for x in fb.values()) / 4, wg, vg, res.act, open_, full)
                 if "ex" in f.w: f.cpx = keep
@@ -329,7 +331,10 @@ def from_yahoo(K, today):
         while a < today and not nyse(a): a += ONE
         if a >= today: continue
         try: X = yahoo(y, max(a - timedelta(20), START) if y != "BTC=F" else a, today - ONE)
-        except Late as e: said.append(str(e)); break                    # refused or down: no further request in this run
+        except Late as e:
+            said.append(str(e))
+            if y != "SHRIX": break                                      # refused or down: no further request in this run
+            X = {}                                                      # the insurance fund, asked last, is in no judged account: after a week without it the others go on
         d = a
         while d < today:
             if nyse(d):
@@ -339,7 +344,7 @@ def from_yahoo(K, today):
                     for q in sorted(X):                                     # payouts the source named only after their day was saved: booked now, once
                         if y in FUNDS and q < d and X[q][1] and K.has("px", q, y) and not K.ex("px", q, y).get("div") and not any(str(q) in K.ex("px", z, y).get("late", []) for z in X): late.append(str(q)); div += X[q][1] / math.prod(X[z][2] for z in X if q < z <= d)
                     K.add("px", d, y, float(c), **({"div": div} if div else {}), **({"split": sp} if sp != 1 else {}), **({"late": late} if late else {}))
-                elif any(z > d for z in X) and (today - d).days > 5: K.add("px", d, y, None)       # the source has later days but not this one: no close exists, nothing is traded in it
+                elif any(z > d for z in X) and (today - d).days > 5 or y == "SHRIX" and (today - d).days > GIVEUP and K.num("px", d, "IBIT"): K.add("px", d, y, None)       # the source has later days but not this one: no close exists, nothing is traded in it
                 else: break                                             # not there yet: later days wait too, so that the order stays
             d += ONE
         time.sleep(3)
@@ -402,8 +407,8 @@ def run():
     for b, w, m in marks(R):
         if (b, m) not in told: print(f"{m}: {b} stands or stood {100 * w:.1f}% under its best")
 def counted(r):
-    """a remark that counts toward the 5%: not the same rule read from FWD-LONG200, not a silent crash record (booked as zero, never in favour of CORE or GROWTH)"""
-    return any(x and not x.endswith("the same rule in FWD-LONG200") and x != "no crash record" for x in r["note"].split("; "))
+    """a remark that counts toward the 5%: not the same rule read from FWD-LONG200, not a silent crash record (booked as zero, never in favour of CORE or GROWTH), not the insurance fund, which no judged account holds"""
+    return any(x and not x.endswith("the same rule in FWD-LONG200") and x not in ("no crash record", "no close at the source for SHRIX") and not x.startswith("payout of SHRIX ") for x in r["note"].split("; "))
 def marks(R):
     for b, (a, z) in STOP.items():
         pk = MONEY; w = 0.
@@ -431,7 +436,7 @@ def judge(O, n=None):
     X = {}
     for r in O: X.setdefault(r["book"], []).append((r["day"], float(r["return"]), float(r["tbill"])))
     res = {}
-    for b in ("CORE", "GROWTH", "SPREAD"):
+    for b in SCALE:
         M = {}
         for (d, m, t), (_, c, _) in zip(X["Best MINT"], X[b]): k = SCALE[b]; M[d[:7]] = M.get(d[:7], 0.) + c - k * m - (1 - k) * t
         v = [M[k] for k in sorted(M)][:n]; se = statistics.stdev(v) / len(v) ** .5; p = tail(statistics.mean(v) / se, len(v) - 1); res[b] = dict(months=len(v), gain=1200 * statistics.mean(v), se=1200 * se, p=p)
@@ -441,7 +446,7 @@ def look():
     if n < LOOK[0]: raise Halt(f"{n} months are complete; looks are allowed after 12, 24 and 36")
     verify(); m = max(x for x in LOOK if x <= n); T = [r for r in O if r["book"] == "Best MINT" and (int(r["day"][:4]) - START.year) * 12 + int(r["day"][5:7]) - START.month < m]; bad = sum(map(counted, T))
     if bad > max(3, .05 * len(T)): return print(f"NO VERDICT: {bad} of {len(T)} days carry a remark that counts, more than 5%")
-    for b, r in judge(O, m).items(): print(f"{b} less Best MINT held at {SCALE[b]:.3f} with T-bills, first {m} months: {r['gain']:+.2f} points a year (error {r['se']:.2f}), p {r['p']:.4f}: " + ("for information only" if b == "SPREAD" else "PASS" if r["p"] < PASS else "WORSE: stop" if 1 - r["p"] < PASS else "NOT PROVEN, end" if m == LOOK[-1] else "not proven, go on"))
+    for b, r in judge(O, m).items(): print(f"{b} less Best MINT held at {SCALE[b]:.3f} with T-bills, first {m} months: {r['gain']:+.2f} points a year (error {r['se']:.2f}), p {r['p']:.4f}: " + ("for information only" if b not in JUDGED else "PASS" if r["p"] < PASS else "WORSE: stop" if 1 - r["p"] < PASS else "NOT PROVEN, end" if m == LOOK[-1] else "not proven, go on"))
 def check():
     now = clock(); today = now.date(); a = today - timedelta(7); bad = 0
     def t(n, f):

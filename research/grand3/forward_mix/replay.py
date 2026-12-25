@@ -39,10 +39,10 @@ if __name__ == "__main__":
     M.TB_FEE = 0.; g = M.GOLD; W2, F2, _ = frame(K, live, warm=date(2018, 7, 1), whole=False); compare("CORE, parts of shares, no T-bill fee", F2["CORE"], old["CORE"]); M.TB_FEE = tb0
     _, F3, _ = frame(K, live); compare("CORE, books start in cash on the first day (as live)", F3["CORE"], old["CORE"]); compare("SPREAD, books start in cash", F3["SPREAD"], D5["D5 (SPREAD)"])
     KC, live = inputs("C", .5 / 100 / 365 / 1); _, F4, D4 = frame(inputs("C", 1.)[0], live, warm=date(2018, 7, 1)); compare("SPREAD, form C as recorded in Round III", F4["SPREAD"], D5["D5 (SPREAD)"])
-    zero = inputs()[0]; zero.d["crash"] = {}; _, F5, D_ = frame(zero, live, warm=date(2018, 7, 1)); [compare(f"{b}, crash orders earn nothing", F5[b], old[b]) for b in ("CORE", "GROWTH")]; compare("SPREAD, crash orders earn nothing", F5["SPREAD"], D5["D5 (SPREAD)"])
+    zero = inputs()[0]; zero.d["crash"] = {}; _, F5, D_ = frame(zero, live, warm=date(2018, 7, 1)); [compare(f"{b}, crash orders earn nothing", F5[b], old[b.replace(" without SHRIX", "")]) for b in ("CORE without SHRIX", "CORE", "GROWTH")]; compare("SPREAD, crash orders earn nothing", F5["SPREAD"], D5["D5 (SPREAD)"])
     t = X.tbill().reindex(F.index); O["swing"] = {b: round(float((F5[b] - t).std() * 1910.5), 1) for b in F5}; O["link with MINT"] = {b: round(float((F5[b] - t).corr(F5["Best MINT"] - t)), 2) for b in F5}; print(O["swing"], O["link with MINT"])
     # power of the registered comparison, from the replay's own months
-    for b in ("CORE", "GROWTH", "SPREAD"):
+    for b in ("CORE without SHRIX", "GROWTH", "CORE", "SPREAD"):
         k = O["swing"][b] / O["swing"]["Best MINT"]; x = F5[b] - t - k * (F5["Best MINT"] - t); m = x.groupby(x.index.to_period("M")).sum(); sd = float(m.std()); from scipy import stats as Q; o = {}
         for gain in (1, 2, 3, 5):
             o[f"{gain} points a year"] = {n: round(float(1 - Q.nct.cdf(Q.t.ppf(1 - M.PASS, n - 1), n - 1, gain / 1200 / sd * n ** .5)), 2) for n in (12, 24, 36)}
