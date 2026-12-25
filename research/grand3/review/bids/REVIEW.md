@@ -18,8 +18,8 @@ I found no lookahead: bars end before the bid is written, and fills need a print
 2. **Results are lost for good** if time runs out while settling: 100 were struck off the open list, none written.
 3. **False cancellations.** A contract with over 30,000 prints in the window reads old trades as "gone", which can trigger the early stop or the fail mark.
 4. **The chain does not protect enough.** A changed file, window or "void" mark goes unnoticed; a torn last line stops the program for ever.
-5. **The state file is not "only a cache".** Without it, open fills are never settled. Now rebuilt from the log.
-6. (Read in code.) After a four hour gap the first-come order disappears: the same contracts would always be left unpriced. Jumps in hours without a bid were hidden. A failed contract list stopped scoring too.
+5. **The state file is not "only a cache".** Without it, open fills never settle. Now rebuilt from the log.
+6. (Read in code.) After a four hour gap the first-come order disappears: the same contracts would always be left unpriced. Jumps in hours without a bid were hidden.
 7. The machine's clock was never checked. Now a gap over 5 seconds to the exchange's clock voids the bids.
 
 **Every four hours.** Prices and scoring survive the gap, but only 18% to 36% of the fills remain (349 to 702 of 1,968 in the year to June 2025, depending on the start). **Remedy, tested on the old tape: let each list of bids stand four hours.** Slot 0 is rule N ("fresh"); hours 2 to 4 are a separate line ("held"). With first windows at 01, 05, 09, 13, 17, 21 UTC:
@@ -28,19 +28,17 @@ I found no lookahead: bars end before the bid is written, and fills need a print
 |---|---|---|---|
 | Fresh hour | 781 | +16.9 (1.7) | +8.4 (2.3) |
 | Hours 2 to 4 | 1,742 | +16.3 (1.5) | +6.6 (1.9) |
-| All, second quarter of 2025 only | 798 in the quarter | +12.2 (2.4) | +5.3 (2.5) |
+| All, April to June 2025 | 798 in the quarter | +12.2 (2.4) | +5.3 (2.5) |
 
-**Sample.** Sport is 75% of today's bids, has the deepest books and gave 14% of the old dollars. I take all events outside sport and an eighth of sport.
+**Sample.** Sport is 75% of today's bids, has the deepest books and gave 14% of the old dollars. The copy takes every event outside sport and an eighth of sport.
 
-**Verdict rules to change.** (a) Run at about minute 35 of 00, 04, 08, 12, 16, 20 UTC with `--budget 1100`, in the background; commit the bids before the hour. (b) End after 16 weeks (672 runs), or after 8 weeks once 250 fills are in; "80% of hours" becomes 80% of runs. (c) Test fresh and held together by count at p < .01, needing 128 fills for +16.5 cents and 243 for +12; show each alone. (d) By size stays a sign only. (e) Replace "under 100 fills means gone" by dollars: under $1,000 a year for the whole exchange at 100 contracts means too small, whatever a fill earns. (f) My guess is 300 to 450 fills; the unmended program at six hours a day would give about 20 to 40. Both scale the old fill rate by today's volume in thin books and are rough.
+**Verdict rules to change.** (a) Run at about minute 35 of 00, 04, 08, 12, 16, 20 UTC with `--budget 1100`, in the background; commit the bids before the hour. (b) End after 16 weeks (672 runs), or after 8 weeks once 250 fills are in; "80% of hours" becomes 80% of runs. (c) Test fresh and held together by count at p < .01, needing 128 fills for +16.5 cents and 243 for +12; show each alone. (d) Replace "under 100 fills means gone" by dollars: under $1,000 a year for the whole exchange at 100 contracts means too small, whatever a fill earns. (e) My guess is 300 to 450 fills; the unmended program at six hours a day would give about 20 to 40. Both are rough.
 
 ## B and C. The rebuild and the attacks
 Own date parser, own word list, own engine: 1,434 of their 1,438 fills are the same.
-- **Tape.** Each row is one resting order hit; the taker's own summary row is left out, so nothing is counted twice. Within a buying transaction prices fall in 0.2% of steps, so sweeps run in book order. One transaction instead of one block: +12.0 (3.6) at cap 1,000. Prices 15 minutes old: +17.8 (1.4).
-- **Would we have been hit?** Yes: the buyer paid more than our price.
+- **Tape.** Usable: nothing is counted twice, sweeps run in book order, and each buyer paid more than our price. One transaction instead of one block: +12.0 (3.6) at cap 1,000. Prices 15 minutes old: +17.8 (1.4).
 - **Leaks.** All fills came before settlement. Markets open on 30 June 2025 are missing; for "by date" questions that leaves out No results, which works against the rule.
-- **Wash trades.** No wallet on both sides. Without pairs that also traded the other way: +22.6 (1.5).
-- **One fill an event:** +18.0 (1.7). **Prints over 50 cents away void:** +20.9 (1.8). **New York temperature out:** +17.5 (1.6).
+- **By count without** wallet pairs that also traded the other way +22.6 (1.5); prints over 50 cents away +20.9 (1.8); New York temperature +17.5 (1.6). One fill an event: +18.0 (1.7).
 - **Weak spots.** What people say: -2.1 (5.6) by size. Without the hours that snapped back: -13.2 (2.0) by size, so a venue that cancels such trades ends the income.
 - **Leaving after a minute** cuts 11.2 cents to 4.9 at cap 1,000, and 13.2 to 10.1 at 100.
 
