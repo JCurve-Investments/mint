@@ -14,7 +14,7 @@ def load():
     U = used(); tb = pd.read_csv("/tmp/ext/dtb3.csv", index_col=0, parse_dates=True).iloc[:, 0]; tb = pd.to_numeric(tb, errors="coerce").dropna(); tb = tb[tb.index < END] / 100; assert tb.max() > .01; O = {}; drop = []
     for f in sorted(glob.glob(f"{D}/y/*.json")):
         n = os.path.basename(f)[:-5]; key = n.replace("I_", "").replace("-", "").upper()
-        if key in U: drop.append(n); continue
+        if key in U | {"SGOL"}: drop.append(n); continue
         z = json.load(open(f))["chart"]["result"]
         if not z or not z[0].get("timestamp"): continue
         z = z[0]; off = z["meta"].get("gmtoffset", 0); ix = pd.to_datetime(np.array(z["timestamp"]) + off, unit="s").normalize(); q = z["indicators"]; s = pd.Series((q.get("adjclose") or [{}])[0].get("adjclose") or q["quote"][0]["close"], ix, dtype=float); s = s[~s.index.duplicated()].dropna(); s = s[(s > 0) & (s.index < END)]; coin = n.endswith("-USD"); fx = n.endswith("-X")
