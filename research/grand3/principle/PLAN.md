@@ -17,3 +17,8 @@
 **Reading.** P1: split into gap closing, asset value change and payouts. P2: before and after 2013, before-auction and after-auction legs apart; since May 2020 the 20-year auction falls inside the after leg, so I expect less there. P4: also to the next close. The published effects: P1 (1990s), P2 (sample to 2008), P4 (2009 on) are therefore scored after publication by construction of the confirm part.
 **MINT.** Survivors are added to Best MINT and CORE of grand2/challenger/out/daily.csv at half effect.
 **Registered here: 5** (more only by dated amendment).
+
+## Amendment 1 (25 Dec): P5 markets, see FROZEN.md. Amendment 2: P6, remedy for P1's turnover on unread funds, see FROZEN.md
+## Amendment 3 (25 Dec, before any price of these windows was read): P7, settlement windows (F11, seventh in the list)
+Payer: option and future hedgers whose settlement price is an average over a fixed window must trade inside it. Windows: Deribit Friday 07:30 to 08:00 UTC; CME bitcoin and ether months, last Friday 15:00 to 16:00 London. Rule: if the move inside the window is at least one spread of the same clock window over the last 60 days, take the other side at the opening of the second minute after it, out 60 minutes later. BTC and ETH, Binance minutes. Cost .1% round trip. Design 2020 to 2022, confirm 2023 to June 2025, error by day. Assumed spread of an hour .6%, about 60 active days in each part: error .08, finds .2. Placebo: the same clock windows on other weekdays. Beside it: 15:00 to 16:00 New York on share-market days since 11 January 2024 (fund creations). Reserve F06 (index deletions) is not run: the free prices hold only shares that survived, which would flatter it.
+**Registered: 7** (P1 to P7).
