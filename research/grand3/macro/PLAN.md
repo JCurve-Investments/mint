@@ -49,3 +49,9 @@ First look, net Sharpe (error): A1 .46 (.31), A2 .55 (.27), A3 .67 (.39): gates 
 - *Costs a side, higher then:* Treasuries 3bp, currencies 5bp, shares 25bp.
 - *Statistic:* MIX3 as the mean of the books that exist in that month, each class at 10% swing; blocks of 12 months; one-sided p below .05 passes alone, Holm over all registered (now 12) decides. Power for a true Sharpe of .4: about 60%.
 **NEWB (registered, one look).** A2 on markets never used: ten-year government bonds of 17 countries outside the US, 1965 to June 2025, from OECD monthly average yields (average t+1 to average t+2, duration of a par bond, yield less short rate), clue minus the 12-month change of the local three-month rate, 3bp a side.
+
+## Amendment 3 (after OLD and NEWB; before any 2008-2025 number of parts C3 and A6)
+**Seen.** OLD: .25 (.24), p .14, cannot tell. NEWB: .54 (.17), p .0006, passes; since 1988 .28, and half of it is price trend. C3 first look, 2000 to 2007: no target beats taking all; the least bad is *direction* (-.4 points). Length, largest loss and swing are predictable (links .19, .11, .11), profit is not (-.03).
+**Choices for the one final look, 2008 to June 2025:** C3a = target *direction*. C3b = the two risk targets together (mean of both sizes).
+**C3c (registered; row 7 of the map, no fitting).** A trend trade that starts when the mean of A1, A2, A3 for that market is above zero earns more (net R) than one that starts below zero in the same quarter. First look +.080 (.047). Statistic: mean over quarters, one-sided. Money line beside it: size 1.5 against .5.
+Registered tests are now 13. Shares (261, today's survivors) are a side check, not registered.
