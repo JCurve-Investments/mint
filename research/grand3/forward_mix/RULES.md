@@ -34,7 +34,7 @@ A day is a UTC day. Coins are valued at its end, funds at that day's New York cl
 Two primary questions: **CORE, and GROWTH, each against Best MINT held together with T-bills at the same planned swing.** Planned swings a year (past test, crash orders at zero): Best MINT 14.2, CORE 8.7, GROWTH 12.3, SPREAD 12.8. So CORE is compared with .613 Best MINT + .387 T-bills, GROWTH with .866 + .134. The shares never change.
 Looks after 12, 24 and 36 complete months only (`mix.py look`). Monthly differences, one-sided Student p. Pass: below .0083 (5% over two questions and three looks). Worse with the same certainty: stop. After 36 months: "not proven" and end. SPREAD and CORE without SHRIX are shown, never judged. Totals may be reported at any time, a gain over the benchmark only at a look.
 
-**Power, honestly.** The link with MINT over a day is .75 for CORE and .98 for GROWTH. The error of a year's comparison is about 3 points.
+**Power, honestly.** The link with MINT over a day is .75 for CORE (its funds stand still at weekends) and .98 for GROWTH. The error of a year's comparison is about 3 points.
 | If the true gain is | CORE passes by 36 months | GROWTH passes by 36 months | Years for four chances in five, CORE / GROWTH |
 |---|---|---|---|
 | 1 point a year | 3% | 3% | 106 / 89 |
@@ -42,7 +42,7 @@ Looks after 12, 24 and 36 complete months only (`mix.py look`). Monthly differen
 | 3 points | 20% | 25% | 12 / 10 |
 | 5 points | 59% | 67% | - |
 
-The reviewed past gain is 2.4 (2.5) for CORE and 1.5 (1.4) for GROWTH with crash orders at half. **"Not proven" is the expected end.** What the accounts can show earlier: real costs, whole shares, how often sources fail, real falls and shares at one company.
+The reviewed past gain is 2.4 (2.5) for CORE and 1.5 (1.4) for GROWTH with crash orders at half, both at Best MINT's own swing; at CORE's swing that is about 1.5. **"Not proven" is the expected end.** What the accounts can show earlier: real costs, whole shares, how often sources fail, real falls and shares at one company.
 
 **Early marks, checked at each run.** Under the best value: CORE 10% review, 15% stop; GROWTH 15% and 20%; SPREAD 15% and 18% (review only by its own specification). A stop mark ends the claim that the account can be used; the record goes on.
 

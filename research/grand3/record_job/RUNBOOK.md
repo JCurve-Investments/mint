@@ -36,4 +36,4 @@
 | new in the store | 107 KB bids + 105 KB state + 10 KB crash | 68 KB + 8 KB |
 | new in git | 1.9 KB | 1.7 KB |
 
-The clone takes 1 to 2 seconds and 1 MB. On a crash day the crash step may take 15 minutes; form C's whole lines add about 1.7 KB for each fill. Expect about 0.5 MB a day in the store and 10 KB a day in git. `test_job.py`: 17 of 17 with a made-up server and made-up programs. Not tried: a push to the real branch.
+Both runs lay minutes apart, so no finished hour had to be scored. The reviewer's run after a staged four-hour gap wrote its bids after 327 seconds and ended after 470; his cold run took 783 (../review/bids/REVIEW.md). **So start the very first run by hand at about minute 20.** The clone takes 1 to 2 seconds and 1 MB. On a crash day the crash step may take 15 minutes; form C's whole lines add about 1.7 KB for each fill. Expect about 0.5 MB a day in the store and 10 KB a day in git. `test_job.py`: 17 of 17 with a made-up server and made-up programs. Not tried: a push to the real branch.
