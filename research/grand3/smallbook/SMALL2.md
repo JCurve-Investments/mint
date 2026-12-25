@@ -8,7 +8,7 @@
 | Coin pot, one coin (USDC) | $1,000 | **Gate shut:** 20 thin orders of $50, 5% under the COIN/USDT value, USDC pairs only, rule of thinpairs/FROZEN.md. **Gate open** (25% of the top 100 coins down over 2% in 15 minutes): cancel these, place form C in the same USDC pairs: ten orders of $50 at 8%, ten at 16% under the last 5-minute close of COIN/USDT. Coin sold in COIN/USDT, changed back to USDC | $125 (20 to 230) |
 | Event bids | $1,000 | Rule N, 100 contracts a bid, withdrawn after the first order that runs through; bids ranked by yesterday's volume / bid price until the $1,000 is used | $1,220 (0 to 3,050); **about $300** if today's books are as crowded as they look |
 
-**What this adds up to at the planning level (5.5 years, profits stay in):** 14.7% a year (5% to 25%), worst fall 4.4% (12% in the bad twentieth). With today's crowded books 8.2 / 3.7. Without event income 5.4 / 2.3. Chance of 20% with a fall under 5%: 15%, or 0 with crowded books. Of 30% under 5%: under 1%. A fall under 1%: 0.
+**What this adds up to at the planning level (5.5 years, profits stay in):** 14.7% a year (6% to 25%), worst fall 4.4% (12% in the bad twentieth). With today's crowded books 8.2 / 3.7. Without event income 5.4 / 2.3. Chance of 20% with a fall under 5%: 15%, or 0 with crowded books. Of 30% under 5%: under 1%. A fall under 1%: 0.
 
 **Limits per company.** Coin exchange 10%, Kalshi 10%, each fund keeper 10%; none above 25%. One broker holds the other 80%. Fund shares and bills belong to the client, but if the broker is counted too, four brokers are needed. Profits are not left at Kalshi or the exchange: on the first of each month anything above $1,000 each goes to bills. No borrowing. Nothing is refilled after a loss at a venue without a review.
 
