@@ -1,0 +1,34 @@
+ok   sweep in a thin pair is one fill, no second within 5 minutes
+ok   bid is 5% under the value read elsewhere
+ok   dollars under the bid: only prints at least one step lower in that second
+ok   sold at the busy pair, cost .40
+ok   coin falls 8% in a second: the two-second-old bid is hit and loses
+ok   pair listed three days ago is left out
+ok   pair with 90% of the busy volume is left out
+ok   day line counts
+ok   second run adds nothing
+2024-05-12 not written yet: files not published
+ok   next day added, the unpublished day waits and asks for another run
+2024-05-10 not written yet: refused: {"absent":0,"absent_names":[],"lost":3,"lost_names":["BBBUSDT-1m-2024-05-10","AAAUSDC-1m-2024-05-10","AAAUSDT-1m-2024-05-10"],"ok":false}
+ok   too many unreadable files: day refused, nothing booked
+ok   and repeated later with the same result
+altered or missing lines [2] - nothing written; put back the last committed log
+ok   altered line is refused
+altered or missing lines [4] - nothing written; put back the last committed log
+ok   removed line is refused
+ok   run broken off in the middle: half line passed over, old lines void, day written again
+other program or other kind of log - nothing written
+ok   replay log refuses a live run
+ok   live: starts today, no past day, waits until 06:00 UTC of the next day
+ok   no better than T-bills: false pass in 4% of 300 trials (at most 7%)
+ok   2% a month: passes in 100%
+ok   fresh log is running
+ok   fills of a broken run are not counted a second time after the repeat
+ok   half a file: program goes on, file named, coin counted as unreadable
+2024-05-10 not written yet: refused: {"absent":4,"absent_names":["BTCUSDC","BBBUSDC","AAAUSDC","AAAUSDT"],"lost":0,"lost_names":[],"ok":false}
+ok   newest day with many files not there: waits; a day later booked, names written
+2024-05-10 not written yet: refused: {"absent":0,"absent_names":[],"lost":4,"lost_names":["BBBUSDC-1m-2024-05-10","AAAUSDT-1m-2024-05-10","BBBUSDT-1m-2024-05-10","AAAUSDC-1m-2024-05-10"],"ok":false}
+ok   a day that can never be read becomes a gap after 5 days and the record goes on
+ok   busy pair halted for over a minute: no order there
+ok   no look before the last day of the month is in
+passed 26 failed 0
