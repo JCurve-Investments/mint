@@ -1,4 +1,6 @@
 # What intelligence would be enough, and can learning pay? (ROUND4 learn, 25 December 2026)
+
+> **Corrected after review (25 December 2026).** "With a fall of 1, even a perfect 5-day forecast is not enough" (answer 2) holds only for the simple rule used here. A perfect forecast renewed every six hours would be enough. What stands: no accuracy ever measured here comes close.
 Simulated on past prices, never traded; nothing after 30 June 2025. Points = percent of the account a year; errors in brackets (91-day blocks). Earlier rounds registered 218 tests, about 616 on real markets. MINT is planned here at 12% a year with a typical worst fall of 21 in 5.5 years.
 
 ## Answer

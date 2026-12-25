@@ -6,7 +6,7 @@ Simulated, never traded; nothing after 30 June 2025. Points = percent of the acc
 2. **Full trend + crash orders: plan 12.0% (13.9 at the friendlier belief), typical worst fall 18 in 5.5 years, 21 in ten.** With all doubts and failing companies it is 10.6% and 20.
 3. **The corrected brake changes nothing you could notice** (+.2 planned, +.7 (.5) in the past). It is a repair of a fault, not a gain.
 4. **The fall floor gives no extra return at the same typical fall.** At the same one-in-20 fall it is worth -.2 to +.4 points, or .5 to .8 at falls of 5 to 10% if it steers the trend only. It also has a trap: after one shock deeper than the floor the size stays at zero, and the account waits.
-5. **30% a year with a fall of 1% has a chance of 0 in 20,000 for every candidate.** A typical fall of 1% buys 3.3%, 5% buys 6.0%, 10% buys 8.3%.
+5. **30% a year with a fall of 1% has a chance of 0 in 20,000 for every candidate** (in this simulator, whose income levels are assumed). A typical fall of 1% buys 3.3%, 5% buys 6.0%, 10% buys 8.3%.
 
 ## 1. Candidates (all of AP's items, with ranges, are in `out/candidates.csv`)
 | | 1 MINT original | 2 MINT refined | 3 CORE, no insurance fund (with it) | 4 GROWTH | 5 Full trend + crash orders | 6 the same, corrected brake | 7 Floor 10% / 15% | 8 with new contracts (lead) | 9 Rival, 58% of refined MINT + 200-day |
@@ -32,7 +32,7 @@ Simulated, never traded; nothing after 30 June 2025. Points = percent of the acc
 | Capacity | $70 million | $70 million | $10 million | $10 million | $10 million | $10 million | $10 million | $1 to 2 million (my guess) | $70 million |
 
 *Costs of the reserve and of the new contracts are inside their series. All forms made money in 5 of 6 years. Planned share of years up: 73 to 81%. **Stressed fall:** worst past day plus (A) a Bitcoin -50% hour; (B) also gold -15%, the full crash book halved and one exchange lost. New contracts have no marks inside the day. The planned falls stand for belief 12%; belief 14% makes them 6 to 8% smaller. CORE's fall inside the day counts the crash book's marks; the older 6.7 did not.
-- **Evidence.** Trend: supported by independent historical evidence, level unconfirmed. Cheaper form: arithmetic. 200-day rule: cannot tell. Crash orders and reserve: promising but unconfirmed. New contracts: promising but unconfirmed (corrected p .14); their past lead of 2.0 (.7) at equal swing was measured on the very data that found them. **Forward evidence:** too new for the original MINT, CORE and GROWTH, none for the rest.
+- **Evidence.** Trend: the direction is supported by gold before 2015 (Sharpe .58 (.26)); other coins are weak (.39 (.28)) and 58 futures since 2012 show almost nothing (.11 (.28)). Its level is unconfirmed. Cheaper form: arithmetic. 200-day rule: cannot tell. Crash orders and reserve: promising but unconfirmed. New contracts: promising but unconfirmed (corrected p .14 in its team, .65 or more over the round; two other venues gave no support; plan 12.6 instead of 12.8, and 11.8 until access is confirmed); their past lead of 2.0 (.7) at equal swing was measured on the very data that found them. **Forward evidence:** too new for the original MINT, CORE and GROWTH, none for the rest.
 - **Feasibility.** All but CORE and a fund form of 9 need two exchanges that take Bitcoin as security; nobody has confirmed AP may use them. A floor means resizing every leg daily; nobody has run it.
 
 ## 2. Switches for the reviewed inputs (`out/switches.csv`; planned at 12% / typical 5.5-year fall)
@@ -84,6 +84,7 @@ At 14% the chance of 15/10 is 14 for CORE and the 15% floor and 3 for full trend
 | 3 years, Bitcoin ends 60% down | 0 / 16 | 1 / 15 | 2 / 7 | 2 / 11 | 2 / 12 | 2 / 5; 2 / 8 | 2 / 7 |
 | Trend dead for 5.5 years | 1 / 31 | 2 / 31 | 2 / 16 | 2 / 25 | 2 / 28 | 2 / 8; 2 / 12 | 2 / 16 |
 
+- **Every shock above is a fall or a failure. A sudden rise is a separate danger:** a jump of 75% within an hour (45% the day after one exchange failed) could close the short on the worst past day, and version 2 as first written lost about 24 to 31 points when a jump of 60 to 80% reversed. The paper version was repaired on 25 December.
 - The short was never closed in these runs. The corrected brake stays within 3 points of full trend. **The largest single danger is Bitcoin and an exchange failing together,** because then the short's winnings sit at the failed exchange. Holding .30 coins (5b, also used in 8) takes 2 points off with one exchange and 4 with both.
 - **The floor's trap.** One failed exchange costs a 10% floor 8 points at once and 12 after a year, because it stops investing. A person must decide when to start again. A freeze is worst for CORE: its Bitcoin fund cannot be sold.
 - **Who holds what, average / highest %:** one exchange 13 / 16 (the same for refined MINT, original 50); all crash dollars 10 / 11; one coin keeper 6 / 9; one gold fund 14 / 22; everything at the broker 65 / 71 (refined MINT 75, CORE 90, rival 85). A broker with a tenth missing (assumed) costs 5 to 9.
@@ -118,7 +119,7 @@ Yes, but thinly. The links between the incomes lie between -.2 and .1, and the f
 | Plain shares (Sharpe .35) | +.3 | +.7 |
 | Floor on the trend | -.1 | -.4 |
 
-Only a large, unrelated income moves the frontier, and ROUND4 found none that AP can buy. Among things in hand, proof of real crash-order fills is worth most.
+Only a large, unrelated income moves the frontier, and ROUND4 found none that AP can buy. Among things in hand: if real fills showed crash orders at 1.0 instead of the assumed .5, the plan would rise by .7 to .8. Proof alone adds nothing.
 
 ## 8. Checks and cycles
 **Taken over:** crash orders (level set at .5 by reviewers), their marks, reserve, insurance fund, new contracts. All else is my own code. **Switch-off case:** past figures agree with fulltrend within .02 (full trend 26.7 / 9.5), with refine/final within .2. Planned at 14% with the rule at MINT's level: MINT 14.2 / 18.8, GROWTH 13.5 / 14.4, full trend 14.7 / 16.1; plan team 14.2 / 18.8, 13.6 / 14.3, 14.9 / 16.0. My base for full trend is .8 lower than that because I give the 200-day rule no skill; fulltrend, which does the same, has 13.7 and 11.9 against my 13.9 and 12.0. Planted Brownian accounts return the same fall as plain arithmetic (13.5). Later prices move no earlier size.
@@ -130,4 +131,4 @@ Only a large, unrelated income moves the frontier, and ROUND4 found none that AP
 | 3 | A floor caps the loss | One exchange fails | 8 at once, 12 after a year | Size stays zero under the floor | Restart by a person (rule not tested) | open |
 
 **My errors, mended:** a low inside the day read in the wrong unit; a frontier "with doubts" that at first left out the -50% day; a cash count that used the account before the loss (38% of days, correct 4%).
-**Limits.** Beliefs, failure rates and shortfalls are assumed. Crash income enters as a level, so its small error is not evidence. Scenario starts are 2020 to mid-2024 only; the v2 team, starting in 2015, saw a frozen broker cost up to 33. Tax is not in these figures. One author, no rebuild yet.
+**Limits.** Beliefs, failure rates and shortfalls are assumed. Crash income enters as a level, so its small error is not evidence. Scenario starts are 2020 to mid-2024 only; the v2 team, starting in 2015, saw a frozen broker cost up to 33. Tax is not in these figures. Refined MINT, full trend, CORE and the rival were rebuilt by the final auditor (final_audit/); GROWTH, the corrected brake, floors, new contracts and scenarios were not.

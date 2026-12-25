@@ -1,4 +1,6 @@
 # A substantial income unrelated to Bitcoin's trend (ROUND4, 25 December 2026)
+
+> **Corrected after review (25 December 2026).** Professional managers earn a Sharpe of .59 (.25) once the source and survivors are corrected, not 1.11 (.25), and .18 since 2013. After correction for all tests of the round this does not pass.
 Paper research, data to 30 June 2025. Sharpe = yearly reward for risk above T-bills. Errors in brackets, 91-day or 3-month blocks. Before this round 218 tests were registered on about the same years.
 
 ## Answer

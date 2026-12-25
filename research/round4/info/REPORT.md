@@ -1,4 +1,6 @@
 # Do the new sources help a decision? (ROUND4 info, 25 December 2026)
+
+> **Corrected after review (25 December 2026).** Option prices: read "cannot tell" instead of "no". Atlanta Fed estimates and regulatory documents were tested later, in info2/.
 Simulated on past prices, never traded; nothing after 30 June 2025. Errors in brackets, grouped by day or month. "Swing" = the usual daily movement of that market. Earlier rounds registered 218 tests, about 616 on real markets; this round adds six.
 
 ## Answer

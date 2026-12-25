@@ -1,4 +1,6 @@
 # Independent crypto income: who pays, and is it enough? (25 December 2026)
+
+> **Corrected after review (25 December 2026).** The worst new contract rose 348% without the buy-back rule, not 154%. The trading vault's +56% is about 16% per dollar put in. New contracts: plan .7 points a year at a quarter percent each, and 0 until access to Binance listings is confirmed.
 Paper only. All prices end on 30 June 2025. Points are a year on the whole account unless a line says otherwise; errors in brackets. Nobody has confirmed that AP may use Hyperliquid, Deribit, Binance contracts or staking services.
 
 ## Answer in short
