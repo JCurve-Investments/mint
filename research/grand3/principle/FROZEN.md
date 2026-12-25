@@ -1,2 +1,3 @@
 # Frozen before each confirm part was opened
 **P2 (25 Dec 2026).** Design 2005-13: +.94% (.32) an auction month on TLT, FRED yields agree (30-year yield +3.9 bp before, -3.7 after). The Yahoo futures series are dated wrongly on part of the days (link with TLT only .4, half of it one day later) and are thrown out, not used as evidence either way. The rule is frozen exactly as in PLAN.md. Run: `python3 code/p2.py confirm`. Secondary, same run: IEF, legs apart, years, 200 shifts.
+**P3 (25 Dec 2026).** Design 2020-22: net -.12% (.23) a trade, so by the plan it can no longer pass. The confirm part is opened once with the unchanged rule only to describe 2023-25: is the fall in the first minute (-.94%) larger than the payment itself?
