@@ -8,6 +8,9 @@ def carry(c):
 class Tape:
     def finish(s,C):
         s.V=np.isfinite(C);s.L,s.age=carry(C);r=np.zeros_like(s.L);r[:,1:]=np.log(s.L[:,1:]/s.L[:,:-1]);s.sq=np.cumsum(np.nan_to_num(r)**2,1);s.n,s.T=C.shape
+    def quote(s,t):
+        """as known one full minute before t: reference, reference / last price, movement, usable"""
+        j=((t-1)//5)*5-1;ref=s.L[:,j];return ref,ref/s.L[:,t-2],np.sqrt((s.sq[:,t-2]-s.sq[:,t-62])/60)+1e-5,(s.age[:,j]<=15)&(s.age[:,t-2]<=14)
 class Bars(Tape):
     thr=.001;extra=0.
     def __init__(s,Z,b0): s.Z=Z;s.b0=b0;s.dead=np.zeros(Z.shape[1],bool);s.finish(Z[:,:,3].astype('f8'))
@@ -21,13 +24,18 @@ class Bars(Tape):
         return ((t+k[0])*60.,float(s.Z[i,t+k[0],0]),0.) if len(k) else (t*60.,float(s.L[i,-1]),0.)
 class Trades(Tape):
     """x: list of (t seconds from b0, p, q, seller is taker) by coin"""
-    def __init__(s,x,T,b0,btc,usedead=True):
-        s.x=x;s.b0=b0;C=np.full((len(x),T),np.nan)
+    def __init__(s,x,T,b0,btc,usedead=True,have=None,other=None):
+        """have: coin x minute, Kraken's trades were fetched. other: the same coins on Binance (Bars, same minutes), for the movement and for the place of pairs not fetched"""
+        s.x=x;s.b0=b0;s.have=have;s.o=other;C=np.full((len(x),T),np.nan)
         for i,(t,p,q,a) in enumerate(x):
             m=(t//60).astype(int);last=np.r_[m[1:]!=m[:-1],True] if len(m) else m.astype(bool);C[i,m[last]]=p[last]
         s.finish(C);v=np.zeros(T,bool)
         if btc is not None: v[np.unique((btc//60).astype(int))]=1
         s.novol=~v;s.dead=np.r_[False,~v[:-1]] if usedead else np.zeros(T,bool)
+    def quote(s,t):
+        ref,rq,sd,ok=Tape.quote(s,t)
+        if s.o is None: return ref,rq,sd,ok
+        r2,q2,sd,ok2=s.o.quote(t);sd=np.where(ok2,sd,np.nan);sd=np.where(ok2,sd,np.nanmedian(sd) if ok2.any() else .002);h=s.have[:,t];return np.where(h,ref,np.nan),np.where(h,rq,q2),sd,np.where(h,ok,ok2)
     def fill(s,i,t,P,new):
         T,p,q,a=s.x[i];b=np.searchsorted(T,(t+1)*60.);j=np.searchsorted(T,t*60.+(2. if new else 0.))
         if j>=b: return None
@@ -70,17 +78,17 @@ def run(tp,gate,down,forms=FORMS,shift=None):
                 if not tp.dead[t]:
                     P=np.full(tp.n,np.nan)
                     if gate[t] and t>65:
-                        slots=int(np.floor((cap-w*len(held))/w+1e-6));j=((t-1)//5)*5-1;ref=tp.L[:,j];q=tp.L[:,t-2];sd=np.sqrt((tp.sq[:,t-2]-tp.sq[:,t-62])/60)+1e-5
-                        ok=(tp.age[:,j]<=15)&(tp.age[:,t-2]<=14)&~down[:,t]
+                        slots=int(np.floor((cap-w*len(held))/w+1e-6));ref,rq,sd,ok=tp.quote(t);ok=ok&~down[:,t]
                         for i in held: ok[i]=False
-                        N=np.where(ok,(ref*(1-dep)/q-1)/sd,np.nan);z=np.flatnonzero(ok&np.isfinite(N));R=(N[z][:,None]<=N[z][None]).sum(1);keep=z[R<=slots];P[keep]=ref[keep]*(1-dep);rk[z]=R;refs=np.where(np.isfinite(P),ref,refs)
+                        N=np.where(ok,(rq*(1-dep)-1)/sd,np.nan);z=np.flatnonzero(ok&np.isfinite(N));R=(N[z][:,None]<=N[z][None]).sum(1);keep=z[R<=slots];P[keep]=ref[keep]*(1-dep);rk[z]=R;refs=np.where(np.isfinite(P),ref,refs)
                     new=np.isfinite(P)&~(P==st);st=P
                 for i in np.flatnonzero(np.isfinite(st)):
                     if not tp.V[i,t]: continue
                     y=tp.fill(i,t,st[i],new[i])
                     if y is None: continue
-                    r=dict(form=f,leg=lg,i=int(i),m=t,te=y[0],e=y[1],P=float(st[i]),ref=float(refs[i]),taker=bool(y[2]),below=y[3][0],rank=int(rk[i]),w=w,depth=dep,sig=False,free=None,goal=y[1]+reg*(refs[i]-y[1]),low=0.,tx=np.nan,px=np.nan,exusd=np.nan,standing=bool(tp.dead[t]));held[i]=r;out.append(r);st[i]=np.nan
+                    r=dict(form=f,leg=lg,i=int(i),m=t,te=y[0],e=y[1],P=float(st[i]),ref=float(refs[i]),taker=bool(y[2]),below=y[3][0],rank=int(rk[i]),w=w,depth=dep,sig=False,free=None,goal=y[1]+reg*(refs[i]-y[1]),low=0.,tx=np.nan,px=np.nan,exusd=np.nan,standing=bool(tp.dead[t]),path=[]);held[i]=r;out.append(r);st[i]=np.nan
                 for i,r in held.items():
+                    if r['free'] is None: r['path'].append(round(float(tp.L[i,t]/r['e']-1),5))
                     if tp.V[i,t] and r['free'] is None:
                         c=tp.L[i,t];r['low']=min(r['low'],c/r['e']-1)
                         if t>r['m'] and c>=r['goal']: r['sig']=True
