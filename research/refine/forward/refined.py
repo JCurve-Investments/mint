@@ -25,8 +25,8 @@ FUNDS = ("GLDM", "IAUM")
 CHECK_HOUR = 16                                  # UTC, New York is open all year
 LOOKS, PASS, OVERCHARGE = (12, 24, 36), .05 / 6, .38      # points a year by which Best MINT's log trails the same rules at true costs: .76 (review A) less .38 that the log leaves out
 
-# Version 2 (../safe2/SPEC_V2.md). Shares of the account unless said otherwise.
-P = dict(coins=.375, at_ex=.24, zone_coins=.0375, zone_net=.02, zone_gold=.02, zone_dollars=.05, zone_ex=.30,
+# Version 2 with the repairs of 25 December (../safe2/SPEC_V2.md, section K). Shares of the account unless said otherwise.
+P = dict(coins=.375, at_ex=.24, zone_coins=.0375, zone_net=.02, zone_gold=.02, zone_dollars=.05, ex_low=.20, ex_high=.312, funds_first=True,
          value=.95, demand=.01,                                          # what an exchange counts a coin for, and what it asks for behind a contract
          contract=.0005, slip=.0003, slip_vol=.02, coin_ex=.0010, coin_fund=.0005, both=.0002,
          coin_fund_fee=.0025, gold_fee=.001, gold_trade=.0005, debt=.05)
@@ -93,7 +93,12 @@ class Account:
         if midnight and abs(S - p["coins"] * E) > p["zone_coins"] * E:
             tc = p["coins"] * E - S
             k = abs(tc) * (p["coin_ex"] + p["both"])
-            fb = max(tc - max(self.dollars, 0.), 0.) if tc > 0 else 0.       # what the dollars there do not cover is bought in the funds
+            if tc > 0:
+                fb = max(tc - max(self.dollars, 0.), 0.)                      # what the dollars there do not cover is bought in the funds
+            elif p["funds_first"]:                                            # the exchanges give up only what stands above their usual coins: they secure the short
+                fb = -min(-tc - min(-tc, max(self.cx * px - p["at_ex"] * E, 0.)), self.ck * px)
+            else:
+                fb = 0.
             self.dollars -= tc - fb + k
             self.cx += (tc - fb) / px
             self.ck += fb / px
@@ -125,7 +130,7 @@ class Account:
     def check(self, hour, px, arrives):
         """Once a day: order a move when coins or dollars at the exchanges are out of range (C5)."""
         p, E = self.p, self.value(px)
-        out = abs(self.dollars) > p["zone_dollars"] * E or abs(self.cx * px - p["at_ex"] * E) > p["zone_ex"] * p["at_ex"] * E
+        out = abs(self.dollars) > p["zone_dollars"] * E or not p["ex_low"] * E <= self.cx * px <= p["ex_high"] * E
         if out and self.due is None:
             self.due = arrives
 
@@ -138,7 +143,7 @@ class Account:
             self.cash += self.dollars
             self.dollars = 0.
             self.moves += 1
-        if abs(self.cx * px - p["at_ex"] * E) > p["zone_ex"] * p["at_ex"] * E:
+        if not p["ex_low"] * E <= self.cx * px <= p["ex_high"] * E:
             t = min(p["at_ex"] * E / px - self.cx, self.ck)
             k = abs(t) * px * (p["coin_ex"] + p["coin_fund"])
             self.cx += t
@@ -167,6 +172,8 @@ class Account:
         self.cash += self.cash * bill / 24 - self.ck * px * p["coin_fund_fee"] / 8760 - self.g * self.gpx * p["gold_fee"] / 8760
         if self.dollars < 0:
             self.dollars += self.dollars * (bill / 24 + p["debt"] / 8760)
+        if self.cash < 0:                                                     # only after a jump far beyond the past: money owed at the broker costs the same
+            self.cash += self.cash * p["debt"] / 8760
 
     def exchange_loss(self, px, m):
         """Points lost if one of the two exchanges fails whole and the price falls 25% while its half of the short is bare."""

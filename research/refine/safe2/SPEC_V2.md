@@ -83,3 +83,16 @@ By hand is a different test: one execution a day changed the result by -.5 to +.
 10. Today's funding against T-bills, and whether AP wants option E.
 11. Tax on each leg: taxing every win without relief ruins a hedged pair.
 12. Who acts within 24 hours when AP is away?
+
+## K. Repairs after Round IV (25 December 2026). They replace the lines named
+Round IV rebuilt sections A to H without the code (`research/round4/v2` on its branch): every figure of H within .13 points, no forced closing on past prices. The tables in H stay as they were, for the rules above. The repairs were chosen after looking at past prices.
+1. **C4, too many coins:** the exchanges sell only what stands there above .24 E; the rest is sold from the coin funds, dollars to T-bills. Only if the funds are empty do the exchanges sell more.
+2. **C4 with D1:** after an exchange has failed, coins are bought again only after the refill has arrived.
+3. **C5a:** refill under .20 E instead of .168 E.
+   1 to 3 together cost nothing (+.03 (.01) a year in Round IV's ledger, +.00 to +.02 (.01) in ours) and move the first one-hour jump that closes the short from 50 to 75%, and from 20 to 45% on the day after one exchange failed (Round IV).
+4. **C6, venues that lend:** check the limit against **10** points of the account per exchange, not 2.5. Past debt reached 4.8, with the repairs 5.4; a sudden rise of 20% can need 9.4. Otherwise use C7.
+5. **E, low funding:** with all contracts on dollars, a fall of 56% closes them, of 27% if one exchange carries everything. The option stays off.
+6. **H, largest loss from one company:** the 25 covers an exchange, a keeper or a gold fund. It **leaves out the broker**, which holds 76% on average and 87% at worst by the old rules, 75% and 84% with the repairs. Fund shares and T-bills there are assumed to stay the client's property; if a tenth were missing after insurance, the loss would be about 8 points on average.
+7. **A closing at the top of a spike that reverses within the hour** costs 24 points at +60% and 31 at +80% by the old rules. With the repairs it takes a larger spike, and that costs 37 to 54.
+8. **Not said before:** the figures in H end on 26 June 2025, and the gold signal uses the fund's raw price.
+9. **Planned return and planned fall in H come from different lengths:** the 14.4% rests on ten-year histories, the fall of 18 to 19 on 5.5 years.
