@@ -61,13 +61,15 @@ Not found or not usable: Two Sigma, Point72, PDT, TGS and Man AHL falls. Jane St
 | Trader positions (CFTC) | True release times since September 2022 | Reports were up to 51 days late in 2025 |
 | Gold fund holdings | GLD ounces since 2004 | Checked through value only |
 | Exchange flows | Loaded, not usable for past tests | The provider recalculated 2020 to 2025 in April 2026 |
-| Regulator announcements, forecaster survey | Missing | Their sites are not on our network list |
+| Forecaster survey (Philadelphia Fed) | 140 surveys, 1990 to May 2025 | Day known, minute not. 220 values and 22 dates match the bank's own pages |
+| Growth estimate (Atlanta Fed GDPNow) | 1,697 estimates since July 2014 | Day known, minute not. 10 of 732 differ from the second copy, which held an older estimate each time |
+| Regulator documents on crypto | 815 official documents since 2009 | The regulator's own announcement is often days earlier. The press pages of the two US regulators refuse automated reading |
 
 **How much is new?** 18 weekly market series behave like about 13 separate ones. Funding on different exchanges is mostly one signal. New does not mean profitable: no profit was tested.
 **This does not reopen trading on releases.** Round II found that the move is over within a minute.
 **Fault found:** from January 2024 most Binance open-interest files are not in time order. Three earlier studies read the wrong line. On 5 March 2024 the error was 16%. It adds noise, never future knowledge. Those studies were not rerun.
 
-**Roadmap:** (1) free now: ordered open interest, CFTC times, Kraken funding, which seems to be kept only one year; (2) after adding hosts: cftc.gov, philadelphiafed.org, atlantafed.org, federalregister.gov, sec.gov; (3) waiting: exactly stamped forecasts, about 8 years for 100 monthly events; (4) paid, not bought: exact past forecasts, order books.
+**Roadmap:** (1) free now: ordered open interest, CFTC times, Kraken funding, which seems to be kept only one year; (2) done on 25 December: forecaster survey, GDPNow history, Federal Register. Still missing: press releases of the CFTC and SEC, whose sites refuse automated reading; (3) waiting: exactly stamped forecasts, about 8 years for 100 monthly events; (4) paid, not bought: exact past forecasts, order books.
 
 ## Independent check (section 13)
 | Claim | Published | Rebuilt | Result |

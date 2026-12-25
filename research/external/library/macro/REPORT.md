@@ -50,12 +50,22 @@ In bits, the consensus is worth about 1.4 for CPI, 1.2 for retail sales, 0.9 for
 - The minute of 81 Fed statements matches the printed page in every case. The other 74 of 213 statements carry the usual hour, marked "inferred".
 - Kalshi's settled value matches in 158 of 159 cases. One core PCE event (November 2024) differs.
 - Revisions matter: since 2019 the first payroll figure typically (median) differs by 58,000 from the one known in June 2025.
-- Not verified by a second source, so not "verified" under our rule: GDPNow, St. Louis nowcast, Michigan, yields and breakevens, speeches, minutes, press releases as a whole. Old Cleveland values could not be compared with a copy of their time; only 302 recent ones were. Its file starts in August 2013, but the public page opened on 20 May 2014, so earlier rows are not used.
+- Not verified by a second source, so not "verified" under our rule: Federal Register dates, St. Louis nowcast, Michigan, yields and breakevens, speeches, minutes, press releases as a whole. Old Cleveland values could not be compared with a copy of their time; only 302 recent ones were. Its file starts in August 2013, but the public page opened on 20 May 2014, so earlier rows are not used.
+
+## Added on 25 December, after AP allowed five more hosts
+| Source | Loaded | Check |
+|---|---|---|
+| Survey of Professional Forecasters | 6,858 forecasts from 140 surveys, August 1990 to May 2025, day stamp | 220 values and 22 release dates against the bank's own release pages (2020 on): none differ |
+| GDPNow, the Atlanta Fed's archive | 1,697 estimates since July 2014, day stamp | 732 compared with ALFRED, 10 differ. In all 10 ALFRED holds an earlier estimate from the archive, so the archive is the better copy |
+| Federal Register, crypto documents | 815 since March 2009: 73 rules, 96 proposals, 639 notices, 7 presidential | No second source reached. The agency's own announcement is often days earlier |
+
+First GDP estimate, 34 quarters from late 2014 without 2020 and 2021, average miss in points: GDPNow .53, forecaster survey 1.10, repeating the last figure 1.35. The survey is made months before the release and GDPNow just before it, so this is no fair contest of skill. No trading value was tested. Code: `sources2.py`, `sources2_verify.py`.
 
 ## Roadmap
 | | What |
 |---|---|
 | Free now | Use the consensus for surprise studies with the "inferred" warning. Save both calendars ourselves twice a day: this gives an exact stamp from today, if their terms allow it. Add Kalshi GDP and the rest of core PCE (hosts are open, the rate limit is slow). Retry Yahoo fed funds futures, which answered "too many requests" three times. |
-| Needs one host allowed | philadelphiafed.org (forecaster survey), atlantafed.org (GDPNow 2014 to 2016 and exact minutes), cftc.gov (crypto rulings), sec.gov and federalregister.gov (rules), api.fiscaldata.treasury.gov (auctions). |
+| Needs one host allowed | api.fiscaldata.treasury.gov (auctions), bls.gov. |
+| Refuses automated reading | Press releases of cftc.gov and sec.gov. Both hosts are allowed since 25 December, but the sites answer 403. We did not work around it. |
 | Needs waiting | An exactly stamped consensus for 100 monthly releases takes over 8 years; for weekly claims about 2 years. Kalshi gains about 12 events a year for each release. |
 | Paid, not bought | ISM figures at the source, and professional consensus archives with a time for each forecast. Prices were not looked up. |
