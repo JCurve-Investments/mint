@@ -21,10 +21,10 @@
 | C3 what to predict | in depth | nine targets, calibration, abstaining; crash and bid fills too |
 | C4 faster validation | in depth | audit/ section 4: no running test gets faster |
 | Round II audit, reopened ideas | **partly** | four chosen; two (DIR-H1, V2-V3) never run |
-| Cycles, reviews, 10% checking | met | 4 to 5 cycles a team; five reviews and one rebuild. **No second agent saw** smallbook, forward_mix, Kraken H3, A6f, NEWB, B3 |
+| Cycles, reviews, 10% checking | met | 4 to 5 cycles a team; five reviews and one rebuild. **No second agent checked** smallbook, forward_mix, Kraken H3, A6f, NEWB, B3, B5 |
 
 ## 2. Honesty
-**20 numbers drawn at random from 68** (`draw.py`), most recomputed from daily series (`trace.py`): 19 agree. B3's p is .0017 in the file and .003 in the report (against itself). The 61% of crash fills in five minutes was printed, not saved.
+**20 numbers drawn at random from 68** (`draw.py`): 6 recomputed from saved series (`trace.py`), 13 traced to out files. 18 agree. B3's p is .0017 in the file and .003 in the report (against itself). The 61% of crash fills in five minutes was printed, not saved, so I could not trace it.
 **Found**
 1. **Errors by day are too small for two headlines:** H1 .26 by month, not .12; form C .58, not .50. Both still stand.
 2. **Not told:** 34 of P8's 438 fills were marked more than 10% under our price before the sale, the worst 93% (single prints). The report says "almost no loss".
@@ -41,7 +41,7 @@
 | Round III, reviewers' p | **B1, B5, P6, H1, H3, crash A, A6f, NEWB, X1 (9)** |
 | Both rounds, reviewers' p | the same without X1, plus Round II's T1, T2, N, R3b (12) |
 
-Standing is not income: of these only crash orders and event bids are planned above zero. Crash A, H3, A6f, NEWB and X1 stand on the author's own p. Round II's p outside its best nine were not published; I set them above .05.
+Standing is not income: of these only crash orders and event bids are planned above zero. B5, crash A, H3, A6f, NEWB and X1 stand on the author's own p. Round II's p outside its best nine were not published; I set them above .05.
 
 ## 3. Final figures
 Crash orders **.5 a year (0 to 1)**. Kalshi **$2,000 (0 to 5,000), zero until access is cleared**; with Polymarket $2,500. Thin pairs, coins under a dollar, closed-end funds, slow clues, learner: **0**. MINT 24.8 / 12.6, CORE 16.2 / 5.7, GROWTH 22.7 / 8.6, SPREAD 23.6 / 8.8. Under a 1% fall: 6.6 past, 4.7 planning.
