@@ -3,14 +3,14 @@ from lib import *
 P = 365; M = 40; YRS = 12; VOL = .75; A = P ** .5
 @njit(cache=True)
 def gen(nc, no, lv, dc, do, H, s, prem, rev, jump, mis):
-    """returns [T, M]. H, s, prem, rev by day (and market for H). drift: common part (half) + own part. rev: drift = -rev x sign of the last 30 days, yearly Sharpe units"""
-    T, M = no.shape; r = np.zeros((T, M)); a = 365 ** .5; c = np.zeros(M)
+    """returns [T, M]. H, s, prem, rev by day (and market for H). drift: common part (half) + own part. rev: drift = -rev x sign of the last 30 days, yearly Sharpe units. mis > 0: share of noise and drift common to all coins"""
+    T, M = no.shape; r = np.zeros((T, M)); a = 365 ** .5; c = np.zeros(M); un = mis if mis > 0 else .4; ud = mis if mis > 0 else .5
     d = np.zeros(M); p = np.zeros((T + 1, M))
     for t in range(T):
         for i in range(M):
-            f = .5 ** (1 / H[t, i]); q = (1 - f * f) ** .5; c[i] = f * c[i] + q * dc[t]; d[i] = f * d[i] + q * do[t, i]; D = prem[t] + s[t] * (.5 ** .5 * c[i] + .5 ** .5 * d[i])
+            f = .5 ** (1 / H[t, i]); q = (1 - f * f) ** .5; c[i] = f * c[i] + q * dc[t]; d[i] = f * d[i] + q * do[t, i]; D = prem[t] + s[t] * (ud ** .5 * c[i] + (1 - ud) ** .5 * d[i])
             if rev[t] > 0 and t > 30: D += -rev[t] * np.sign(p[t, i] - p[t - 30, i])
-            v = .75 / a * np.exp(lv[t, i]); x = v * ((.4 ** .5 * nc[t] + .6 ** .5 * no[t, i]) + D / a) + jump[t]; r[t, i] = max(-.8, min(1.5, x)); p[t + 1, i] = p[t, i] + np.log(1 + r[t, i])
+            v = .75 / a * np.exp(lv[t, i]); x = v * ((un ** .5 * nc[t] + (1 - un) ** .5 * no[t, i]) + D / a) + jump[t]; r[t, i] = max(-.8, min(1.5, x)); p[t + 1, i] = p[t, i] + np.log(1 + r[t, i])
     return r
 def world(name, seed):
     rng = np.random.default_rng([seed, 77]); T = YRS * P; y = np.arange(T) / P; t4 = lambda *n: rng.standard_t(4, n) / 2 ** .5; H = np.full((T, M), 40.); s = np.full(T, 1.5); prem = np.full(T, .3); rev = np.zeros(T); jump = np.zeros(T); cost = None; seen = None; reg = np.zeros(T, int)
@@ -27,7 +27,7 @@ def world(name, seed):
     if name == "premium only": s[:] = 0; prem[:] = .6
     lv = np.zeros((T, M)); f = .5 ** (1 / 60); z = rng.normal(size=(T, M)) * .8 + rng.normal(size=(T, 1)) * .6; lv[0] = .45 * z[0]
     for t in range(1, T): lv[t] = f * lv[t - 1] + .45 * (1 - f * f) ** .5 * z[t]
-    r = gen(t4(T), t4(T, M), lv - .2, rng.normal(size=T), rng.normal(size=(T, M)), H, s, prem, rev, jump, 0)
+    r = gen(t4(T), t4(T, M), lv - .2, rng.normal(size=T), rng.normal(size=(T, M)), H, s, prem, rev, jump, 0.)
     if name.startswith("corrupted data"):      # a false price for one day: seen return is wrong, next day's undoes it
         k = rng.random((T, M)) < .01; e = np.where(k, rng.choice([-1, 1], (T, M)) * rng.uniform(.1, .5, (T, M)), 0); p = np.cumprod(1 + r, 0) * (1 + e); seen = np.vstack([p[:1] - 1, p[1:] / p[:-1] - 1]); 
     return r, seen, cost, reg
