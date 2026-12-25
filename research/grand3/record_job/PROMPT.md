@@ -10,5 +10,5 @@ Paper records only, public prices, no orders. You know nothing about this projec
 3. If the clone fails, try step 1 once more after a minute. If `start` fails, do not start it again.
 
 Never edit, repair or delete a file, never commit or push yourself, never go around a refused source.
-**What to say:** if there is no line starting with TELL, say nothing: end without a message. If there is one, write that one sentence in plain English and nothing else. If the clone failed twice, write "The record job could not reach GitHub." Never report results, prices, profits or losses.
+**What to say:** if there is no line starting with TELL, say nothing: end without a message and mark your thread resolved. If there is one, write that one sentence in plain English and nothing else. If the clone failed twice, write "The record job could not reach GitHub." Never report results, prices, profits or losses.
 ---

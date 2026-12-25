@@ -22,7 +22,7 @@
 | `python3 -B bids/record_fixed.py`, `crash/record_fixed.py --verify --log <store>/crash/crash_record.jsonl` | never run the first by hand; the second only reads |
 | `job.py start --dry --records <other folder>` | trial: own store, commits stay in the clone, no push |
 
-**Switch on the thin pairs** after their review: copy the program to `thin/record_thin.py`, write its SHA-256 into `thin/ON`, commit.
+**Thin pairs:** switched on, 25 December 2026, with the reviewer's mended copy (`thin/record_thin.py` = ../review/thinpairs/record_fixed.py; SHA-256 in `thin/ON`). How everything is judged: RECORD_RULES.md.
 **Stop the bids:** put an empty file `STOP` into the store's `bids` folder. They end by themselves on 18 April 2027 (last reading 10 May).
 **If the store is lost:** the record programs begin again only with an empty `log/bids` and `log/crash`; that is a new record and needs a decision.
 
