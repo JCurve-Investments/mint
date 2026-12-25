@@ -1,5 +1,7 @@
 import json, numpy as np, csv
-O = json.load(open("../out/map_plan.json")); E = json.load(open("../out/early.json")); R = []; A = O["auc of link"]; F = O["auc formula"]; print("auc", A, "hit", F)
+O = json.load(open("../out/map_plan.json")); E = json.load(open("../out/early.json")); R = []; A = O["auc of link"]; F = O["auc formula"]; g_ = np.random.default_rng(1); y_ = g_.standard_normal(400000); e_ = g_.standard_normal(400000)
+def au(r): c = r * y_ + (1 - r * r) ** .5 * e_; o = np.empty(len(c)); o[np.argsort(c)] = np.arange(len(c)); h = y_ > 0; return float((o[h].mean() - (h.sum() - 1) / 2) / (~h).sum())
+A = {k: round(au(float(k)), 4) for k in A}; print("auc", A, "hit", F)
 asks = {"1 day": 365, "5 days": 73, "20 days": 18, "gold 7 days": 52, "gold 20 days": 18, "gold 7 days, futures cost": 52, "both 5 days": 146, "trend persists": 18 * .55, "new trends fail, ev": 13}
 def last(y, x, L):                                   # last crossing from below: small wobbles near zero do not count
     i = np.flatnonzero(np.array(y) < L)
