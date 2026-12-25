@@ -1,6 +1,6 @@
 """Q2: resting orders far below the open, every coin every day; does a pulled memory per coin and state pay? q2.py A | B | plant"""
 from pan import *
-mode = sys.argv[1]
+mode = sys.argv[1] if len(sys.argv) > 1 else "x"
 def events(T, k):
     o, l, c, r, q = (T[x][k] for x in ("o", "l", "c", "r", "qv")); s = vol(r).shift(1); d = (3 * s).clip(.10, .30); b = T["c"]["ETHUSDT"]; mk = pd.read_parquet(f"{RAW}/dd/btc6.parquet").px; mk = mk[mk.index.hour == 0].reindex(r.index); up = (mk > mk.shift(30)).astype(int)
     qv = q.rolling(30, min_periods=5).mean().shift(1); live = s.notna() & o.notna() & qv.gt(1e5) & (r.notna().cumsum() > 30); fill = live & (l <= o * (1 - d) * .999); ret = (c / (o * (1 - d)) - 1 - .003).where(fill); assert (T["r"].index < END).all()

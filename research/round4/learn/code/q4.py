@@ -87,7 +87,7 @@ elif mode == "world":
                     L, fa, yr = [], 0, 0.
                     for k in S: A = np.flatnonzero(S[k] > th); pre = A[A < D[k]]; fa += len(pre) > 0; yr += D[k] / 365; po = A[A >= D[k]]; L.append((po[0] - D[k]) if len(po) else 3650 - D[k])
                     return np.median(L) / 30.4, fa / yr
-                v = np.concatenate([x[::50] for x in S.values()]); R = [jd(t) for t in np.unique(np.quantile(v[v > 0], np.linspace(.3, .999, 60)))]; ok = [a for a, f in R if f <= .05]; out[nm] = float(min(ok)) if ok else None
+                R = [jd(t) for t in np.geomspace(.3, max(x.max() for x in S.values()), 60)]; ok = [a for a, f in R if f <= .05]; out[nm] = float(min(ok)) if ok else None
             RES[f"Sharpe {s}, cause explains {r2}"] = out; print(s, r2, clean(out), flush=True)
     save("q4_world", RES)
 else:

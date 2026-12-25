@@ -1,7 +1,7 @@
 """Q1: pulled estimates of each market's trend reward as weights of a wide trend book. q1.py A | B | plant"""
 from pan import *
 from dd import _book
-mode = sys.argv[1]
+mode = sys.argv[1] if len(sys.argv) > 1 else "x"
 def trend_books(R, ppy, coin):
     """holding in force per unit of a 1% daily risk target; MINT's rule with band, cap, brake"""
     H = {}
