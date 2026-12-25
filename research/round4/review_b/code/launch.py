@@ -11,7 +11,7 @@ f=f[~f.s.isin(BAD)].copy(); f['day']=(f.t-pd.Timedelta(hours=1)).dt.normalize() 
 F=f.groupby(['day','s']).f.sum().unstack().reindex(C.index).fillna(0).reindex(columns=C.columns).fillna(0)
 age=pd.DataFrame({s:(C.index-D0[s]).days for s in C.columns},index=C.index)
 ret=C.pct_change(fill_method=None); ret=ret.where(C.notna()&C.shift().notna())
-old=(age.shift()>365); g=ret.where(old); cap=g.clip(upper=3); BK=cap.mean(axis=1); BF=F.where(old&ret.notna()).mean(axis=1)
+old=(age.shift()>365); g=ret.where(old); cap=g.clip(upper=3); BK=cap.mean(axis=1); BF=F.where(old&ret.notna()).mean(axis=1).fillna(0)
 RB=ret['BTCUSDT'];FB=F['BTCUSDT']
 def leg(s,a,b):
     """units short from close of day a to close of day b (age); returns price profit, funding received, days, exit"""
