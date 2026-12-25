@@ -22,10 +22,15 @@ def screen(m,K,b0,T):
 def dead_table(ch,X,K,g,b0):
     t=X[[i for i,k in enumerate(K) if NM[k]=='XBT/USD'][0]][0];v=np.zeros(len(g),bool);v[np.unique((t//60).astype(int))]=1;r=[]
     for d in ch:
-        q=np.array(J['gate'][d])-b0;n=~v[q];run=0;best=0
+        q=np.array(J['gate'][d])-b0;w=BL[BL.day==d];ok=np.zeros(len(g),bool)
+        for a,b,z in zip(w.groupby('block').a.first(),w.groupby('block').b.first(),w.groupby('block').dip.apply(lambda y:((y<=-.04)|y.isna()).any())):
+            if z or v[a-b0-1:b-b0+7].any(): ok[a-b0:b-b0+1]=1   # minutes for which Bitcoin was asked
+        allg=len(q);q=q[ok[q]]
+        if not len(q): continue
+        n=~v[q];run=0;best=0
         for a,b in zip(q,n):
             run=run+1 if b else 0;best=max(best,run)
-        r.append(dict(day=d,gate=len(q),dead=int(n.sum()),longest=best,trades=int(((t>=q.min()*60)&(t<q.max()*60+60)).sum()),mins=[int(z)+b0 for z in q[n]]))
+        r.append(dict(day=d,gate=len(q),all_gate=allg,dead=int(n.sum()),longest=best,trades=int(((t>=q.min()*60)&(t<q.max()*60+60)).sum()),mins=[int(z)+b0 for z in q[n]]))
     return r
 if __name__=='__main__':
     use='nodead' not in sys.argv;R=[];DT=[];have=[d for d in J['order'] if os.path.exists(D+f't/{d}.parquet')]
