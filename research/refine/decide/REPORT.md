@@ -43,7 +43,7 @@ Points a year MINT gains over the plain alternative, both at the same daily risk
 ## 3. Giving profit back
 **Proof.** An exit that uses only the past changes expected profit by minus (holding cut) x (sum of expected drift after the trigger). With no drift, every point saved costs exactly one point of missed winners, whatever the exit. With upward drift it costs more than one. A trend rule earns the squared long move minus the sum of squared daily moves, which is a straddle; give-back is its premium. An exit helps only if it *predicts* a drift below the rule's own average.
 
-**Data.** 24 exits of 7 families. Cost = winners missed per point of give-back saved.
+**Data.** 25 exits of 7 families. Cost = winners missed per point of give-back saved.
 
 | | Cost over the exits | Break-even cost |
 |---|---|---|
@@ -51,10 +51,14 @@ Points a year MINT gains over the plain alternative, both at the same daily risk
 | World like Bitcoin | 2.2 to 6.0 | 1.6 to 3.7 |
 | 279 coins | .95 to 2.7 | 1.3 to 2.2 |
 | 175 other markets | .62 to 1.4 | 1.1 to 1.4 |
-| Bitcoin's own trades | mostly 1.4 to 60, errors as large | 1.1 to 37 |
+| New coins (unused and fresh) | 1.7 to 3.1 | 1.4 to 2.5 |
+| New other markets (unused and fresh) | 1.3 to 2.5 | 1.2 to 2.1 |
+| Bitcoin's own trades | mostly 1.4 to 60, errors as large; one exit at 0 | 1.1 to 37 |
 
-- Winners give back 40% of their best profit in coins, 40% in other markets and 43% in worlds with no trend at all. Bitcoin's 21 to 26% is better than normal, not worse.
-- No exit is favourable on the old markets after correction (lowest p .07). The unused-market half of this test was therefore not run. Half exits have the same cost as full ones by arithmetic. **Verdict: structurally unsuitable.** There is no free exit without a forecast.
+- Winners give back 36 to 40% of their best profit in coins and other markets, old and new, and 43% in worlds with no trend at all. Bitcoin's 21 to 26% is better than normal, not worse.
+- **No exit is favourable.** The lowest p is .07 on the old markets and .50 on the new ones, over 25 exits each. The exits that looked cheap on old markets (time limit, volatility jump) were not cheap on new ones. Half exits have the same cost as full ones by arithmetic.
+- The proof leaves one door open: an exit that predicts. In a world where the drift switches, one of 25 exits (a new 20-day low) beat break-even by a hair (1.94 against 2.05). Real markets do not show it.
+- **Verdict: structurally unsuitable.** There is no free exit without a forecast.
 
 ## 4. Corrections and root causes
 Main number: Sharpe at equal risk, coins and others half and half.

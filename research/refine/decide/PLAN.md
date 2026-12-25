@@ -43,3 +43,4 @@ Holm: PLANNER, FLOOR and NO BRAKE count as one family of three.
 - **BRAKE COST (main):** MINT's rule with the lock-out fixed, without brake, against the same with brake. Expected +.06 Sharpe (old .060 (.020), unused .060 (.025)).
 - **ENTRY FIX:** a first purchase always trades, against MINT's rule. Expected +.02 to +.07.
 Same main number, costs and errors as before; one-sided; Holm over these two; whole family of five shown. Even if BRAKE COST passes, the brake is also there to limit falls, so the fall at equal risk is shown beside it, on markets and in worlds.
+5. (Everything above seen.) Added after looking and marked so in the report: corrections against the repaired rule without brake; the merged halves; the repair against MINT with the same average holding; the planner on MINT's own history. The registered exit test on new markets (part 3) was run last, on unused and fresh markets together.

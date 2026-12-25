@@ -10,7 +10,7 @@ for k, v in J("fitcheck").items(): add("control", f"fit check {k}: best (half-li
 for k, v in J("headroom").items(): add("model", f"headroom {k}: best planner minus MINT's rule, Sharpe", f(v["best_minus_mint"][0]), f(v["best_minus_mint"][1]), "", "model result", f"planner without knowing the truth {v['ignorant_minus_mint']:.3f}")
 for g, T in J("planner").items():
     for t in T: add("model", f"planner study {g}: {t['rule']} minus MINT, Sharpe", f(t["over_mint"]), f(t["se"]), "", "model result", "settings taken from the middle of the plateau")
-for g, T in J("giveback")["cells"].items():
+for g, T in {**J("giveback")["cells"], **J("giveback_new")["cells"]}.items():
     for k, v in T.items(): add("paired choice", f"exit on {g}: {k}; winners missed per point saved (break-even {v['breakeven']:.2f})", f(v["rate"][0]), f(v["rate"][1]), f(v["p"]), "structurally unsuitable", "not below break-even after correction")
 for nm in ("old", "unused_A", "unused_B", "unused_all"):
     for k, v in J("test_" + nm).items():
