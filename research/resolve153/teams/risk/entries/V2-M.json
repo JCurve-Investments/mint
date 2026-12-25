@@ -1,0 +1,179 @@
+{
+ "code": "V2-M",
+ "team": "risk",
+ "own": {
+  "eq_pp": 0.0,
+  "se": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "p": 1.0,
+  "note": "The gate never opened, so MINT is unchanged.",
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "share_of_days_acting": 0.0
+ },
+ "cause": "too little data or power",
+ "fault": "neither, too little data",
+ "diagnosis": "A big release day is followed by bigger moves, but current volatility already says nearly all of it.",
+ "correction": "29 new markets.",
+ "methods": [
+  "Pokemon",
+  "Observation Haki"
+ ],
+ "test": "Release-day move and type added to the five-day forecast, release days only.",
+ "new_data": "29 currencies, rate futures, metals, sector and small-company funds around US inflation, jobs and Fed releases, 2000 to June 2025",
+ "result": "Loss falls by .0013 (error .0011, p .13), better in 16 of 29 markets, positive since 2010. Bitcoin and gold gave -.0078 (error .0090).",
+ "new_evidence": [
+  {
+   "what": "29 currencies, rate futures, metals, sector and small-company funds around US inflation, jobs and Fed releases, 2000 to June 2025",
+   "sr": null,
+   "measure": "lower forecast loss, new minus old",
+   "link": 0.00125,
+   "se": 0.0011,
+   "p": 0.12755,
+   "n": 722,
+   "markets": 29,
+   "better": 16,
+   "periods": [
+    {
+     "name": "2002-2009",
+     "value": -0.00102,
+     "se": 0.00154
+    },
+    {
+     "name": "2010-2017",
+     "value": 0.00194,
+     "se": 0.00207
+    },
+    {
+     "name": "2018-2025",
+     "value": 0.00281,
+     "se": 0.00194
+    }
+   ],
+   "groups": null,
+   "new": true,
+   "net": false
+  }
+ ],
+ "forecast": {
+  "value": 0.00125,
+  "se": 0.0011,
+  "p": 0.12755,
+  "periods": [
+   {
+    "name": "2002-2009",
+    "value": -0.00102,
+    "se": 0.00154
+   },
+   {
+    "name": "2010-2017",
+    "value": 0.00194,
+    "se": 0.00207
+   },
+   {
+    "name": "2018-2025",
+    "value": 0.00281,
+    "se": 0.00194
+   }
+  ],
+  "markets": 29,
+  "better": 16
+ },
+ "risk": {
+  "worst_fall": -13.45907,
+  "twin_worst_fall": -13.56658,
+  "tail": -2.05218,
+  "twin_tail": -2.05256,
+  "p": 0.44322,
+  "tail_p": 0.44322,
+  "fall_p": 0.11064,
+  "unit": "monthly spreads, average of the new markets, same average holding, sized on the old forecast",
+  "against_constant": {
+   "tail_gain": 0.41872,
+   "tail_p": 0.00144,
+   "fall_gain": 1.39418,
+   "fall_p": 0.12465
+  },
+  "other_markets_agree": 0.44828,
+  "MINT": {
+   "worst_fall": -16.32991,
+   "twin_worst_fall": -16.12197,
+   "tail": -4.82513,
+   "twin_tail": -4.86874,
+   "p": 0.86137,
+   "tail_p": 0.29551,
+   "fall_p": 0.86137
+  }
+ },
+ "equivalence": {
+  "edge": 0.0011,
+  "se": 0.00097,
+  "hi": 0.0027,
+  "needed": 0.05889,
+  "below": true,
+  "p_below": 0.0,
+  "power": 1.0,
+  "unit": "points a year; value of the forecast gain at the ceiling of Project 226 (.38 + one error), against the yearly cost of the resizing"
+ },
+ "missing_evidence": "About five times as many release days. As profit it cannot matter: the upper end is worth about .003 points a year against .06 of cost.",
+ "next_step": "None for MINT. Close unless other countries' releases become available free.",
+ "class_proposed": 5,
+ "class_reason": "Its use as a risk forecast is positive but unproven. Its use for profit is ruled out by the equivalence test.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -0.11079,
+   "se": 0.15751,
+   "lo": -0.36368,
+   "hi": 0.16207,
+   "doubled_cost": -0.16968,
+   "by_market": {
+    "bull": -0.36,
+    "bear": 0.04,
+    "sideways": 0.08,
+    "calm": 0.03,
+    "stormy": -0.26
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -16.32991
+  }
+ ],
+ "btc": {
+  "gain": -0.12974,
+  "se": 0.15551,
+  "lo": -0.37942,
+  "hi": 0.13909,
+  "doubled_cost": -0.17553,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -16.34168,
+   "twin_worst_fall": -16.12197,
+   "tail": -4.84367,
+   "twin_tail": -4.86867,
+   "p": 0.87525,
+   "tail_p": 0.36478,
+   "fall_p": 0.87525
+  }
+ },
+ "gold": {
+  "gain": 0.01897,
+  "se": 0.02948,
+  "lo": -0.03157,
+  "hi": 0.06595,
+  "doubled_cost": 0.00581,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -16.01742,
+   "twin_worst_fall": -16.0126,
+   "tail": -4.81903,
+   "twin_tail": -4.83681,
+   "p": 0.39729,
+   "tail_p": 0.06255,
+   "fall_p": 0.39729
+  }
+ }
+}

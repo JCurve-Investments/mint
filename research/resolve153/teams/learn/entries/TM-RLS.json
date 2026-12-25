@@ -1,0 +1,169 @@
+{
+ "code": "TM-RLS",
+ "team": "learn",
+ "cause": "overfitting or unsuitable learner",
+ "fault": "the idea",
+ "diagnosis": "Constant re-weighting chases noise. In made-up markets it was worse than a simple monthly refit even when a real clue of .08 or .12 was there. Shadow Clones: on 20 linked made-up markets this kind of learner began to pay at a weekly link of 0.055 and was seen 4 times in 5 only at 0.115; on two markets it needs 0.074 to pay.",
+ "correction": "Weekly instead of daily trading, and 388 more markets for the comparison.",
+ "methods": [
+  "Shadow Clones"
+ ],
+ "test": "Own-market recursive learner (memory .99 a week) minus the same model frozen, weekly books; and the book on Bitcoin and gold.",
+ "new_data": "355 large foreign shares and 33 gold and silver miners that no earlier study used, 2005 to June 2025",
+ "result": "New markets: -0.69 (error 0.50), upper end +0.13, points for a book at 20% of MINT's risk. Miners alone: -1.14 (error 0.65). Second share set: -0.32 (error 0.84). MINT with the weekly book: -1.64 (error 0.83), range -2.95 to -0.24; original use -3.03 (error 1.05).",
+ "missing_evidence": "None for these clues.",
+ "next_step": "Closed for these clues.",
+ "class_proposed": 4,
+ "class_reason": "Rule 4a: the upper end is below zero in the original use and in the separate weekly book.",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -0.53645,
+  "raw_se": 0.85103,
+  "eq_pp": -1.644,
+  "se": 0.82947,
+  "lo": -2.95347,
+  "hi": -0.24462,
+  "p": 0.973,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -18.58239,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.7816,
+  "by_year": {
+   "2015": -0.25,
+   "2016": -1.03,
+   "2017": -3.89,
+   "2018": -0.95,
+   "2019": -3.32,
+   "2020": -6.24,
+   "2021": -0.89,
+   "2022": 1.9,
+   "2023": -0.86,
+   "2024": -1.62,
+   "2025": 1.05
+  },
+  "without_best_year_pp": -2.06899,
+  "by_market": {
+   "bull": -3.09,
+   "bear": -1.13,
+   "sideways": -0.21,
+   "calm": -1.45,
+   "stormy": -1.84
+  },
+  "kept_best_months": 96.14973,
+  "turnover_per_year": null,
+  "capital_share": 0.27068,
+  "chance_of_seeing": {
+   "+0.1": 0.064,
+   "+0.5": 0.149,
+   "+1": 0.33,
+   "+2": 0.778,
+   "+3": 0.976,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -1.8289,
+  "gross_pp": -1.45922,
+  "own": {
+   "sr": -0.01061,
+   "se": 0.36674,
+   "p": 0.51154,
+   "lo": -0.6139,
+   "hi": 0.59267,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "link_with_mint": 0.17884,
+  "worth_if_perfectly_sized": 0.0
+ },
+ "btc": {
+  "gain": -1.44488,
+  "se": 0.73582,
+  "lo": -2.62121,
+  "hi": -0.21138,
+  "doubled_costs": -1.51104
+ },
+ "gold": {
+  "gain": -1.6366,
+  "se": 1.088,
+  "lo": -3.29254,
+  "hi": 0.27813,
+  "doubled_costs": -1.86862
+ },
+ "new_evidence": [
+  {
+   "what": "recursive learner's book, 388 markets",
+   "sr": 0.11922,
+   "se": 0.18046,
+   "p": 0.25442,
+   "n": 1613,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "recursive learner",
+   "link": -0.00071,
+   "se": 0.00685,
+   "p": 0.54119,
+   "n": 358841,
+   "new": true,
+   "net": false
+  }
+ ],
+ "comparison": {
+  "gain": -0.68891,
+  "se": 0.49819,
+  "lo": -1.50844,
+  "hi": 0.13062,
+  "p": 0.91664,
+  "gross": -0.66154,
+  "doubled_costs": -0.7164,
+  "before_and_after_2015": [
+   [
+    -0.608,
+    0.564
+   ],
+   [
+    -0.334,
+    0.975
+   ]
+  ],
+  "pooled_with_spread": {
+   "gain": -0.93437,
+   "se": 0.60098,
+   "lo": -1.92298,
+   "hi": 0.05424,
+   "p": 0.94
+  }
+ },
+ "original_use": {
+  "gain": -3.02943,
+  "se": 1.04696,
+  "lo": -4.71475,
+  "hi": -1.29637,
+  "doubled_costs": -3.46758
+ },
+ "translations": {
+  "T2": {
+   "share_of_days_open": {
+    "btc": 0.0,
+    "gold": 0.0
+   },
+   "eq_pp": 0.0
+  },
+  "T3": {
+   "eq_pp": -1.18144,
+   "se": 0.66718,
+   "lo": -2.208,
+   "hi": -0.02235,
+   "x2cost_pp": -1.27422
+  }
+ },
+ "primary_test": {
+  "p": 0.91664,
+  "holm_within_team": 1
+ }
+}

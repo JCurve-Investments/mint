@@ -1,0 +1,370 @@
+{
+ "code": "LIQUIDITY-BTC",
+ "team": "info",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the testing method",
+ "diagnosis": "Project 226 let the clue resize MINT and got -1.89 points. The same clue in a separate book gives +0.66. So changing the use and the holding time moves the result by +2.55 points, without any change of the clue. The clue moves over months but was traded every day and judged on five days.",
+ "correction": "Held 63 days, rebalanced every 21 days. Tested with three central banks on their own share markets.",
+ "methods": [
+  "First principles",
+  "Byakugan"
+ ],
+ "test": "Separate long and short book sized by the clue, 63 days, 13-week growth of central bank money, on Bitcoin; the same rule with US money and the S&P 500 1960 to 2002, the ECB and German shares, the Bank of Japan and the Nikkei.",
+ "new_data": "US money base 1959 to 2002, ECB and Bank of Japan balance sheets with their share markets. Never used in MINT.",
+ "result": "As a separate book beside MINT it changes the yearly return by +0.66 points (error 0.64, 90% range -0.40 to +1.69); before costs +0.69, at doubled costs +0.63. New evidence (three central banks, own share market; 3 markets, 1960 to 2025): reward for risk of the whole basket after costs +0.11 (error 0.14, p 0.21); the forecast link is +0.043 (error 0.035), 2 of 3 markets lean the right way. This rests on about 190 separate stretches of time, not on 23,536 independent cases. All evidence together gives one market a reward for risk of +0.23 after costs (90% range -0.05 to +0.52). Neighbours on Bitcoin: 4 weeks -0.39, 8 weeks +0.39, 26 weeks -0.23, 52 weeks +1.12 points. Without its best year the gain is +0.18. The book is not hidden Bitcoin holding (link with Bitcoin near zero).",
+ "missing_evidence": "Bitcoin gives only about 40 separate quarters. With the 13-week growth moved to wrong dates, 7% of 60 random shifts did as well. About 58 years of Bitcoin alone would be needed at the size seen, so other countries' liquidity against Bitcoin or Ether is the faster way.",
+ "next_step": "Freeze this exact rule and record it on paper every week. No change to MINT now.",
+ "class_proposed": 2,
+ "class_reason": "Gain above zero, also at doubled costs; all three new markets have the same sign; the pooled chance of being above zero is about 91% before shrinking. Weak point: neighbouring settings disagree (4 and 26 weeks lose), so the shrunken chance may fall below 80%, and then it belongs in class 5.",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": 0.97059,
+  "raw_se": 0.88769,
+  "eq_pp": 0.6594,
+  "se": 0.63943,
+  "lo": -0.40152,
+  "hi": 1.68942,
+  "p": 0.14875,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -13.99064,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.94277,
+  "by_year": {
+   "2015": 0.73,
+   "2016": -4.09,
+   "2017": 3.86,
+   "2018": 4.27,
+   "2019": 0.18,
+   "2020": 1.14,
+   "2021": -2.32,
+   "2022": 1.18,
+   "2023": 2.12,
+   "2024": -1.28,
+   "2025": 0.67
+  },
+  "without_best_year_pp": 0.18101,
+  "by_market": {
+   "bull": 0.03,
+   "bear": 1.65,
+   "sideways": 0.59,
+   "calm": 0.91,
+   "stormy": 0.42
+  },
+  "kept_best_months": 101.4555,
+  "turnover_per_year": null,
+  "capital_share": 0.22212,
+  "chance_of_seeing": {
+   "+0.1": 0.068,
+   "+0.5": 0.194,
+   "+1": 0.468,
+   "+2": 0.931,
+   "+3": 0.999,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.27,
+  "x2cost_pp": 0.62672,
+  "late_pp": 0.70063,
+  "gross_pp": 0.69206,
+  "own": {
+   "sr": 0.7149,
+   "se": 0.37164,
+   "p": 0.0272,
+   "lo": 0.10355,
+   "hi": 1.32626,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "link_with_mint": 0.04037,
+  "worth_if_perfectly_sized": 1.48119,
+  "own_gross": {
+   "sr": 0.72861,
+   "se": 0.37439,
+   "p": 0.02582,
+   "lo": 0.11274,
+   "hi": 1.34448,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "own_net": {
+   "sr": 0.7149,
+   "se": 0.3745,
+   "p": 0.02813,
+   "lo": 0.09886,
+   "hi": 1.33095,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "cost_in_sr": 0.01371
+ },
+ "btc": {
+  "gain": 0.6594,
+  "se": 0.63943
+ },
+ "gold": "not applicable",
+ "new_evidence": [
+  {
+   "what": "three central banks, own share market, book after costs",
+   "sr": 0.1148,
+   "se": 0.14033,
+   "p": 0.20666,
+   "n": 3,
+   "new": true,
+   "net": true,
+   "average_one_market": {
+    "sr": 0.10241,
+    "se": 0.12668
+   },
+   "doubled_cost": 0.096,
+   "halves": [
+    0.10833,
+    0.0965
+   ]
+  },
+  {
+   "what": "three central banks, own share market, rank link",
+   "link": 0.04288,
+   "se": 0.03518,
+   "p": 0.11139,
+   "n": 23536,
+   "new": true,
+   "net": false
+  }
+ ],
+ "pooled": {
+  "sr": 0.23446,
+  "se": 0.17389,
+  "p": 0.08877,
+  "lo": -0.05158,
+  "hi": 0.5205,
+  "disagree_p": 0.14748,
+  "parts": [
+   {
+    "sr": 0.7149,
+    "se": 0.3745,
+    "own": true
+   },
+   {
+    "sr": 0.10241,
+    "se": 0.12668,
+    "own": false
+   }
+  ]
+ },
+ "pooled_before_costs": {
+  "sr": 0.25063,
+  "se": 0.17387,
+  "p": 0.07473,
+  "lo": -0.03539,
+  "hi": 0.53665,
+  "disagree_p": 0.14942,
+  "parts": [
+   {
+    "sr": 0.72861,
+    "se": 0.37439,
+    "own": true
+   },
+   {
+    "sr": 0.11919,
+    "se": 0.12667,
+    "own": false
+   }
+  ]
+ },
+ "equivalence": {
+  "edge": 0.25063,
+  "se": 0.17387,
+  "hi": 0.53665,
+  "needed": 0.01371,
+  "below": false,
+  "p_below": 0.9135,
+  "power": 0.05867
+ },
+ "stand_in": null,
+ "secondary": [
+  {
+   "use": "T2, acts only on proof",
+   "gain": 0.28484,
+   "se": 0.27922,
+   "active_share": 0.06442
+  },
+  {
+   "use": "T3, only the outer tenths",
+   "gain": 0.08288,
+   "se": 0.70492,
+   "doubled_cost": -0.02915,
+   "over_twin": 0.42261,
+   "over_twin_se": 0.72318
+  }
+ ],
+ "after_looking": [
+  {
+   "what": "neighbouring settings and shifted clue",
+   "numbers": {
+    "4 weeks": {
+     "gain": -0.39436,
+     "se": 0.53767,
+     "x2": -0.45793,
+     "alone": -0.06237,
+     "alone_se": 0.26698,
+     "link_with_mint": -0.04742,
+     "bitcoin_link": null
+    },
+    "8 weeks": {
+     "gain": 0.38623,
+     "se": 0.66172,
+     "x2": 0.33739,
+     "alone": 0.41556,
+     "alone_se": 0.314,
+     "link_with_mint": 0.01483,
+     "bitcoin_link": null
+    },
+    "13 weeks": {
+     "gain": 0.6594,
+     "se": 0.63943,
+     "x2": 0.62672,
+     "alone": 0.7149,
+     "alone_se": 0.3745,
+     "link_with_mint": 0.04037,
+     "bitcoin_link": null
+    },
+    "26 weeks": {
+     "gain": -0.23481,
+     "se": 0.74253,
+     "x2": -0.26519,
+     "alone": 0.1152,
+     "alone_se": 0.45232,
+     "link_with_mint": -0.05727,
+     "bitcoin_link": null
+    },
+    "52 weeks": {
+     "gain": 1.12172,
+     "se": 0.71645,
+     "x2": 1.10207,
+     "alone": 0.64219,
+     "alone_se": 0.41834,
+     "link_with_mint": 0.03819,
+     "bitcoin_link": null
+    },
+    "held 21 days": {
+     "gain": 0.1286,
+     "se": 0.60584,
+     "x2": 0.06554,
+     "alone": 0.49803,
+     "alone_se": 0.31722,
+     "link_with_mint": 0.04288,
+     "bitcoin_link": null
+    },
+    "moved in time": {
+     "average": -0.5659,
+     "sd": 0.73099,
+     "share_as_good": 0.06667,
+     "share_as_good_alone": 0.0
+    },
+    "by_year": {
+     "2015": 0.73,
+     "2016": -4.09,
+     "2017": 3.86,
+     "2018": 4.27,
+     "2019": 0.18,
+     "2020": 1.14,
+     "2021": -2.32,
+     "2022": 1.18,
+     "2023": 2.12,
+     "2024": -1.28,
+     "2025": 0.67
+    },
+    "without_best_year": 0.18101,
+    "by_market": {
+     "US money base and S&P 500, 1960 to 2002": 0.07,
+     "Euro area and German shares": 0.03,
+     "Japan and Nikkei": 0.34
+    },
+    "worst_fall": [
+     -16.0126,
+     -13.99064
+    ],
+    "share of the book that is just holding Bitcoin": {
+     "beta": -0.00951,
+     "rest": {
+      "sr": 0.64462,
+      "se": 0.3395,
+      "p": 0.0288,
+      "lo": 0.08613,
+      "hi": 1.2031,
+      "n": 3834,
+      "years": 10.50411
+     }
+    }
+   }
+  },
+  {
+   "what": "position truly held for the horizon (a mean of the last h daily clues) instead of reset every few days",
+   "gain": 0.59368,
+   "se": 0.62117,
+   "doubled_cost": 0.56967,
+   "pooled_gross": {
+    "sr": 0.25421,
+    "se": 0.16967,
+    "p": 0.06704,
+    "lo": -0.0249,
+    "hi": 0.53332,
+    "disagree_p": 0.11243,
+    "parts": [
+     {
+      "sr": 0.78763,
+      "se": 0.37645,
+      "own": true
+     },
+     {
+      "sr": 0.11822,
+      "se": 0.11674,
+      "own": false
+     }
+    ]
+   },
+   "pooled_net": {
+    "sr": 0.2404,
+    "se": 0.16966,
+    "p": 0.07826,
+    "lo": -0.0387,
+    "hi": 0.5195,
+    "disagree_p": 0.11011,
+    "parts": [
+     {
+      "sr": 0.77728,
+      "se": 0.37643,
+      "own": true
+     },
+     {
+      "sr": 0.10353,
+      "se": 0.11672,
+      "own": false
+     }
+    ]
+   },
+   "cost": 0.01036,
+   "new_basket_net": {
+    "sr": 0.11687,
+    "se": 0.131,
+    "p": 0.18615,
+    "lo": -0.09862,
+    "hi": 0.33237,
+    "n": 16693,
+    "years": 63.95785
+   }
+  }
+ ],
+ "confirm": {
+  "frozen_rule": "Separate long and short book sized by the clue, 63 days, 13-week growth of central bank money, on Bitcoin; the same rule with US money and the S&P 500 1960 to 2002, the ECB and German shares, the Bank of Japan and the Nikkei.",
+  "data": "three central banks, own share market",
+  "net": 0.1148,
+  "se": 0.14033,
+  "p": 0.20666
+ },
+ "smallest_gain_seen": 1.58993,
+ "years_needed_for_1_point": 24.74539
+}

@@ -1,0 +1,338 @@
+{
+ "code": "FUNDING-PARK",
+ "team": "micro",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the testing method",
+ "methods": [
+  "Byakugan",
+  "Shikamaru",
+  "First principles"
+ ],
+ "diagnosis": "The sign depended on one assumption: MINT counts only 35.4% of Bitcoin's funding. That cut is caution about the future (it gives 4.7% a year against 13.3% paid), not a measured loss.",
+ "correction": "T-bills are credited to the same 75% of the money on both sides, and the share of funding received is moved from 35.4% to 100% to find where the answer changes.",
+ "test": "MINT with its funding part held only while the 7-day rate x .75 beats T-bills, checked weekly, against MINT always collecting. Then the same rule on other coins and places.",
+ "new_data": "Funding of 285 other coins (first 50 by turnover each day), of 48 coin-margined contracts and of Ethereum on Deribit from 2019: never used for this question. The Deribit Bitcoin years were seen by another idea.",
+ "result": "The answer is a condition. At 35.4% received the rule earns +0.44 (0.23) points; at 60% to 70% it earns nothing (+0.04, +0.03); at 100% it costs -0.25 (0.15). Deribit paid 62% of Binance's Bitcoin rate, right at the border, and gives +0.28 (0.32). On 285 other coins parking earned +4.69 (1.29) % a year more, because their funding often turns negative; on large coin-margined contracts it lost -1.26 (0.32).",
+ "missing_evidence": "The funding really paid at the place where MINT would trade (Kraken shows only the last year free of charge). In MINT's own history the smallest gain seen in 8 of 10 cases is 0.6 points a year; a true gain of 1 point needs about 2 years like these.",
+ "next_step": "Record Kraken's paid funding live for a year. Use the rule only if less than about 65% of Binance's rate arrives.",
+ "class_proposed": 5,
+ "class_reason": "Above 0 with MINT's own cut, below 0 on funding paid in full, and new places disagree in sign. The break-even share, about 65%, is known.",
+ "own": {
+  "window": [
+   "2020-07-01",
+   "2025-06-30"
+  ],
+  "days": 1826,
+  "raw_pp": 0.37603,
+  "raw_se": 0.2354,
+  "eq_pp": 0.43698,
+  "se": 0.22808,
+  "lo": 0.067,
+  "hi": 0.81086,
+  "p": 0.02725,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -10.61529,
+  "sharpe_mint": 1.75822,
+  "sharpe_new": 1.78959,
+  "by_year": {
+   "2020": -0.19,
+   "2021": -0.28,
+   "2022": -0.06,
+   "2023": 1.44,
+   "2024": 0.51,
+   "2025": 0.77
+  },
+  "without_best_year_pp": 0.19936,
+  "by_market": {
+   "bull": 0.24,
+   "bear": 0.81,
+   "sideways": 0.33,
+   "calm": 0.99,
+   "stormy": -0.11
+  },
+  "kept_best_months": 100.2354,
+  "turnover_per_year": null,
+  "capital_share": 0.375,
+  "chance_of_seeing": {
+   "+0.1": 0.114,
+   "+0.5": 0.708,
+   "+1": 0.997,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.607,
+  "x2cost_pp": 0.06792,
+  "late_pp": 0.39513,
+  "gross_pp": 0.80327
+ },
+ "new_evidence": [
+  {
+   "what": "285 other coins, parking against always",
+   "value": 4.68579,
+   "se": 1.28802,
+   "p": 0.00014,
+   "n": 1826,
+   "unit": "% a year of the money in funding",
+   "new": true,
+   "net": true,
+   "x2": 2.78993
+  },
+  {
+   "what": "48 coin-margined contracts",
+   "value": -1.25718,
+   "se": 0.32084,
+   "p": 0.99996,
+   "n": 1096,
+   "unit": "% a year of the money in funding",
+   "new": true,
+   "net": true,
+   "x2": -4.39678
+  },
+  {
+   "what": "Ethereum on Deribit",
+   "value": 0.54898,
+   "se": 1.34294,
+   "p": 0.34135,
+   "n": 2222,
+   "unit": "% a year of the money in funding",
+   "new": true,
+   "net": true,
+   "x2": -2.45709
+  }
+ ],
+ "smallest_gain_seen": 0.56712,
+ "years_for_one_point": 1.60898,
+ "secondary": [
+  {
+   "what": "points by share received",
+   "values": {
+    "0.354": {
+     "gain": 0.43698,
+     "se": 0.22808,
+     "p": 0.02725,
+     "lo": 0.067,
+     "hi": 0.81086,
+     "x2": 0.06792,
+     "late": 0.39513,
+     "like_for_like": 0.35734,
+     "held": 0.39376
+    },
+    "0.5": {
+     "gain": 0.18541,
+     "se": 0.217,
+     "p": 0.192,
+     "lo": -0.16764,
+     "hi": 0.54885,
+     "x2": -0.25183,
+     "late": 0.15267,
+     "like_for_like": 0.15589,
+     "held": 0.44359
+    },
+    "0.6": {
+     "gain": 0.04163,
+     "se": 0.18387,
+     "p": 0.4085,
+     "lo": -0.26228,
+     "hi": 0.34573,
+     "x2": -0.45362,
+     "late": 0.01998,
+     "like_for_like": -0.00696,
+     "held": 0.51643
+    },
+    "0.7": {
+     "gain": 0.03095,
+     "se": 0.15436,
+     "p": 0.41975,
+     "lo": -0.22642,
+     "hi": 0.28728,
+     "x2": -0.41574,
+     "late": 0.01692,
+     "like_for_like": -0.16004,
+     "held": 0.58927
+    },
+    "0.8": {
+     "gain": -0.12295,
+     "se": 0.14114,
+     "p": 0.801,
+     "lo": -0.35446,
+     "hi": 0.11368,
+     "x2": -0.61875,
+     "late": -0.13436,
+     "like_for_like": -0.20102,
+     "held": 0.6391
+    },
+    "0.9": {
+     "gain": -0.22995,
+     "se": 0.14395,
+     "p": 0.943,
+     "lo": -0.46784,
+     "hi": 0.01028,
+     "x2": -0.77202,
+     "late": -0.24548,
+     "like_for_like": -0.42115,
+     "held": 0.67744
+    },
+    "1.0": {
+     "gain": -0.24657,
+     "se": 0.14596,
+     "p": 0.95175,
+     "lo": -0.48534,
+     "hi": -0.00426,
+     "x2": -0.76773,
+     "late": -0.25878,
+     "like_for_like": -0.4429,
+     "held": 0.6966
+    }
+   }
+  },
+  {
+   "what": "next 30 days above T-bills by today's 7-day rate minus T-bills",
+   "values": {
+    "(-9.0, -0.1]": {
+     "value": -21.36044,
+     "se": 2.87597,
+     "lo": -26.09141,
+     "hi": -16.62947,
+     "p": 1.0,
+     "n": 13263,
+     "periods": 22
+    },
+    "(-0.1, -0.05]": {
+     "value": -6.19056,
+     "se": 1.1508,
+     "lo": -8.08362,
+     "hi": -4.2975,
+     "p": 1.0,
+     "n": 4837,
+     "periods": 22
+    },
+    "(-0.05, 0.0]": {
+     "value": -3.02825,
+     "se": 1.18298,
+     "lo": -4.97426,
+     "hi": -1.08225,
+     "p": 0.99476,
+     "n": 9551,
+     "periods": 22
+    },
+    "(0.0, 0.05]": {
+     "value": 0.22428,
+     "se": 0.89702,
+     "lo": -1.25132,
+     "hi": 1.69989,
+     "p": 0.40128,
+     "n": 16367,
+     "periods": 22
+    },
+    "(0.05, 0.1]": {
+     "value": 6.17145,
+     "se": 1.87989,
+     "lo": 3.07904,
+     "hi": 9.26387,
+     "p": 0.00051,
+     "n": 15411,
+     "periods": 22
+    },
+    "(0.1, 0.2]": {
+     "value": 16.37928,
+     "se": 2.63451,
+     "lo": 12.04551,
+     "hi": 20.71305,
+     "p": 0.0,
+     "n": 12281,
+     "periods": 19
+    },
+    "(0.2, 0.4]": {
+     "value": 29.0746,
+     "se": 6.61733,
+     "lo": 18.18909,
+     "hi": 39.9601,
+     "p": 1e-05,
+     "n": 6965,
+     "periods": 14
+    },
+    "(0.4, 99.0]": {
+     "value": 55.67585,
+     "se": 16.4308,
+     "lo": 28.64718,
+     "hi": 82.70453,
+     "p": 0.00035,
+     "n": 9325,
+     "periods": 12
+    }
+   }
+  },
+  {
+   "what": "funding paid by place and year",
+   "values": {
+    "binance_usdt": {
+     "2020": 17.23,
+     "2021": 30.6,
+     "2022": 4.16,
+     "2023": 7.89,
+     "2024": 11.9,
+     "2025": 4.36
+    },
+    "binance_coin": {
+     "2022": 1.73,
+     "2023": 7.23,
+     "2024": 11.67,
+     "2025": 4.23
+    },
+    "deribit_btc": {
+     "2019": 14.73,
+     "2020": 9.23,
+     "2021": 16.51,
+     "2022": -2.26,
+     "2023": 6.88,
+     "2024": 10.27,
+     "2025": 4.29
+    },
+    "deribit_eth": {
+     "2019": 10.02,
+     "2020": 6.26,
+     "2021": 17.3,
+     "2022": -6.08,
+     "2023": 7.92,
+     "2024": 8.38,
+     "2025": -0.29
+    },
+    "binance_eth": {
+     "2020": 27.44,
+     "2021": 37.51,
+     "2022": 0.79,
+     "2023": 8.28,
+     "2024": 12.94,
+     "2025": 4.68
+    },
+    "tbills": {
+     "2020": 0.36,
+     "2021": 0.05,
+     "2022": 2.02,
+     "2023": 5.06,
+     "2024": 4.97,
+     "2025": 4.22
+    }
+   }
+  }
+ ],
+ "comparison": {
+  "gain": 0.43698,
+  "se": 0.22808,
+  "lo": 0.067,
+  "hi": 0.81086,
+  "p": 0.02725
+ },
+ "confirm": {
+  "frozen_rule": "park weekly when 7-day funding x .75 is below T-bills",
+  "data": "coin-margined contracts and Deribit Ethereum",
+  "net": -1.25718,
+  "p": 0.99996
+ },
+ "btc": {
+  "gain": 0.43698,
+  "se": 0.22808
+ },
+ "gold": "not applicable: Bitcoin or coins only"
+}

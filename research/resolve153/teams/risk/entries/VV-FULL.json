@@ -1,0 +1,252 @@
+{
+ "code": "VV-FULL",
+ "team": "risk",
+ "own": {
+  "eq_pp": 0.0,
+  "se": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "p": 1.0,
+  "note": "The gate never opened, so MINT is unchanged.",
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "share_of_days_acting": 0.0
+ },
+ "cause": "forecast not turned into profit",
+ "fault": "the testing method",
+ "diagnosis": "23 markets were too few to pass the correction for many tests, and positions of traders added noise. The useful input is one: the share fear index.",
+ "correction": "200 markets outside the old 23, from 1991; then a run with every outside input a day later and one without the fear index.",
+ "methods": [
+  "Pokemon",
+  "Observation Haki",
+  "Return by Death"
+ ],
+ "test": "Own past ranges alone against the same plus fear index and its change, share and dollar volatility, own volume, release tomorrow.",
+ "new_data": "134 funds, indexes, futures and currencies and 66 shares, 1991 to 2025; trader positions left out",
+ "result": "The full model is better in 181 of 200 markets: loss down .0099 (error .0016), positive in all four periods. A day later it still gains .0062 (.0013). Without the fear index nothing is left (-.0008, .0008). On gold it gains .0116 (.0037); on Bitcoin nothing (-.0025, .0082). Bad months on other markets get 2% smaller (p .002), the worst fall does not change. In MINT it earns nothing (-.67, error .25, in this version).",
+ "new_evidence": [
+  {
+   "what": "200 markets",
+   "sr": null,
+   "measure": "lower forecast loss, new minus old",
+   "link": 0.00989,
+   "se": 0.00164,
+   "p": 0.0,
+   "n": 8733,
+   "markets": 200,
+   "better": 181,
+   "periods": [
+    {
+     "name": "1991-2004",
+     "value": 0.00245,
+     "se": 0.00161
+    },
+    {
+     "name": "2005-2012",
+     "value": 0.0047,
+     "se": 0.00338
+    },
+    {
+     "name": "2013-2018",
+     "value": 0.02301,
+     "se": 0.0027
+    },
+    {
+     "name": "2019-2025",
+     "value": 0.01904,
+     "se": 0.00513
+    }
+   ],
+   "groups": {
+    "funds_and_futures": {
+     "gain": 0.00975,
+     "se": 0.00192,
+     "p": 0.0,
+     "n": 8731,
+     "markets": 134,
+     "better": 117,
+     "periods": [
+      {
+       "name": "1992-2004",
+       "value": 0.00207,
+       "se": 0.00265
+      },
+      {
+       "name": "2005-2012",
+       "value": 0.00337,
+       "se": 0.00377
+      },
+      {
+       "name": "2013-2018",
+       "value": 0.0249,
+       "se": 0.00307
+      },
+      {
+       "name": "2019-2025",
+       "value": 0.01899,
+       "se": 0.00526
+      }
+     ]
+    },
+    "shares": {
+     "gain": 0.00963,
+     "se": 0.00151,
+     "p": 0.0,
+     "n": 8433,
+     "markets": 66,
+     "better": 64,
+     "periods": [
+      {
+       "name": "1991-2004",
+       "value": 0.00184,
+       "se": 0.00128
+      },
+      {
+       "name": "2005-2012",
+       "value": 0.00766,
+       "se": 0.00301
+      },
+      {
+       "name": "2013-2018",
+       "value": 0.01899,
+       "se": 0.00223
+      },
+      {
+       "name": "2019-2025",
+       "value": 0.01907,
+       "se": 0.00531
+      }
+     ]
+    }
+   },
+   "new": true,
+   "net": false
+  }
+ ],
+ "forecast": {
+  "value": 0.00989,
+  "se": 0.00164,
+  "p": 0.0,
+  "periods": [
+   {
+    "name": "1991-2004",
+    "value": 0.00245,
+    "se": 0.00161
+   },
+   {
+    "name": "2005-2012",
+    "value": 0.0047,
+    "se": 0.00338
+   },
+   {
+    "name": "2013-2018",
+    "value": 0.02301,
+    "se": 0.0027
+   },
+   {
+    "name": "2019-2025",
+    "value": 0.01904,
+    "se": 0.00513
+   }
+  ],
+  "markets": 200,
+  "better": 181
+ },
+ "risk": {
+  "worst_fall": -11.07506,
+  "twin_worst_fall": -11.06896,
+  "tail": -1.97476,
+  "twin_tail": -2.01243,
+  "p": 0.51156,
+  "tail_p": 0.00161,
+  "fall_p": 0.51156,
+  "unit": "monthly spreads, average of the new markets, same average holding, sized on the old forecast",
+  "against_constant": {
+   "tail_gain": 0.40326,
+   "tail_p": 0.00079,
+   "fall_gain": 1.34635,
+   "fall_p": 0.0881
+  },
+  "other_markets_agree": 0.795,
+  "MINT": {
+   "worst_fall": -15.80889,
+   "twin_worst_fall": -16.17657,
+   "tail": -5.21894,
+   "twin_tail": -5.09092,
+   "p": 0.81466,
+   "tail_p": 0.81466,
+   "fall_p": 0.63377
+  }
+ },
+ "confirm": {
+  "frozen_rule": "inputs fixed in PLAN.md, yearly walk forward",
+  "data": "200 markets outside the old 23",
+  "net": false,
+  "p": 0.0
+ },
+ "after_looking": [
+  "All inputs a day later: +.0062 (.0013), 176 of 200 markets.",
+  "Without the fear index: -.0008 (.0008).",
+  "Gold's loss-limit score: +.005 (.011), not provable."
+ ],
+ "missing_evidence": "None for the forecast. The gain in gold's loss limits is not proven (+.005, error .011); the gold option index (MAG-GVZ) does the same job better.",
+ "next_step": "Add the share fear index to gold's risk forecast used for loss limits, not to its size.",
+ "class_proposed": 3,
+ "class_reason": "A risk forecast better than its baseline on new markets, all periods agreeing (p below .0001). It holds for gold, not for Bitcoin, and brings no profit.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -0.12175,
+   "se": 0.17149,
+   "lo": -0.40209,
+   "hi": 0.16142,
+   "doubled_cost": -0.19495,
+   "by_market": {
+    "bull": -0.21,
+    "bear": -0.09,
+    "sideways": -0.03,
+    "calm": -0.37,
+    "stormy": 0.13
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -16.28039
+  }
+ ],
+ "btc": {
+  "gain": -0.49058,
+  "se": 0.21152,
+  "lo": -0.83149,
+  "hi": -0.14356,
+  "doubled_cost": -0.65542,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -15.64884,
+   "twin_worst_fall": -16.17657,
+   "tail": -5.2049,
+   "twin_tail": -5.08871,
+   "p": 0.77924,
+   "tail_p": 0.77924,
+   "fall_p": 0.64909
+  }
+ },
+ "gold": {
+  "gain": -0.17888,
+  "se": 0.13197,
+  "lo": -0.39351,
+  "hi": 0.03432,
+  "doubled_cost": -0.32234,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -16.18442,
+   "twin_worst_fall": -16.0126,
+   "tail": -5.0508,
+   "twin_tail": -5.04137,
+   "p": 0.6527,
+   "tail_p": 0.6527,
+   "fall_p": 0.51885
+  }
+ }
+}

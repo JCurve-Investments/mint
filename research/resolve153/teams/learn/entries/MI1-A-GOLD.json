@@ -1,0 +1,114 @@
+{
+ "code": "MI1-A-GOLD",
+ "team": "learn",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the idea",
+ "diagnosis": "The formula drops a trade only when its expected value is negative. Trend trades have a positive expected value nearly always, so it does nothing. When it did drop trades, those did better (+0.18) than the kept ones (+0.10).",
+ "correction": "Counted on 388 new markets, and forced the filter to act by keeping only the better half.",
+ "methods": [
+  "Observation Haki",
+  "Shikamaru"
+ ],
+ "test": "50/200 trend trades kept when chance times gain exceeds loss and costs, minus all trades.",
+ "new_data": "355 large foreign shares and 33 gold and silver miners that no earlier study used, 2005 to June 2025",
+ "result": "-0.0015 points (error 0.0006, upper end -0.0004); no trade dropped since 2015. Keeping only the better half: -0.86 (error 0.36), upper end -0.26. Gold itself (Project 226): -.04 (error .04).",
+ "missing_evidence": "None.",
+ "next_step": "Closed. Do not filter gold trades with this formula.",
+ "class_proposed": 4,
+ "class_reason": "Rule 4c: the filter's comparison lies wholly below zero, although by almost nothing, and a stricter filter loses clearly.",
+ "own": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -0.06423,
+  "raw_se": 0.04887,
+  "eq_pp": -0.03907,
+  "se": 0.0355,
+  "lo": -0.08571,
+  "hi": 0.02573,
+  "p": 0.86575,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.0126,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.87845,
+  "by_year": {
+   "2015": 0.02,
+   "2016": 0.04,
+   "2017": -0.2,
+   "2018": -0.01,
+   "2019": 0.03,
+   "2020": 0.05,
+   "2021": -0.38,
+   "2022": -0.01,
+   "2023": 0.03,
+   "2024": 0.03,
+   "2025": 0.01
+  },
+  "without_best_year_pp": -0.04492,
+  "by_market": {
+   "bull": -0.09,
+   "bear": -0.0,
+   "sideways": -0.01,
+   "calm": 0.03,
+   "stormy": -0.11
+  },
+  "kept_best_months": 99.97934,
+  "turnover_per_year": 0.5119,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.879,
+   "+0.5": 1.0,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.06482,
+  "reused": "Project 226's saved account, unchanged"
+ },
+ "btc": "Not applicable: the idea is about the other market.",
+ "gold": {
+  "gain": -0.03907,
+  "se": 0.0355
+ },
+ "new_evidence": [
+  {
+   "what": "filtered minus all, in reward for risk",
+   "sr": -0.00052,
+   "se": 0.00022,
+   "p": 0.99034,
+   "n": 1068,
+   "new": true,
+   "net": true
+  }
+ ],
+ "comparison": {
+  "gain": -0.00147,
+  "se": 0.00063,
+  "lo": -0.0025,
+  "hi": -0.00044,
+  "p": 0.99034,
+  "gross": -0.00059,
+  "doubled_costs": -0.00235,
+  "before_and_after_2015": [
+   [
+    -0.003,
+    0.001
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "after_looking": [
+  "Keeping the better half was added as a check that the filter can act."
+ ],
+ "primary_test": {
+  "p": 0.99034,
+  "holm_within_team": 1
+ }
+}

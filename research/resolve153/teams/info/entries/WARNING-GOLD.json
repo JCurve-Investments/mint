@@ -1,0 +1,156 @@
+{
+ "code": "WARNING-GOLD",
+ "team": "info",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the idea",
+ "diagnosis": "Project 226 tested one clue instead of all. The older study fitted 22 clues on one market's few falls. Both weaknesses are repaired here, and the warning still knows nothing.",
+ "correction": "Changes of 11 clues learned on all other futures together, then read on gold and on 21 futures kept out of the learning.",
+ "methods": [
+  "Observation Haki"
+ ],
+ "test": "Chance of a fall beyond one usual 10-day move: price-only model against the same plus 5-day changes of 11 clues, refitted yearly on the past. MINT's gold halved when the added risk is in its top tenth.",
+ "new_data": "21 futures never used in this question and kept out of the learning; 41 markets as teachers for gold.",
+ "result": "Added clues made the forecast slightly worse on the 21 unused futures (p .95) and on gold (p .63). After an alarm a big fall came 11.6% of the time, otherwise 12.8%. MINT with it: -0.13 points (error 0.29).",
+ "missing_evidence": "None for this method. A different kind of information would be a new idea.",
+ "next_step": "Close it.",
+ "class_proposed": 4,
+ "class_reason": "Rule (b), in units of what follows an alarm: halving gold pays only if the ten days after an alarm are -0.24 of a usual move worse than other days. Measured on gold and 21 other futures they are +0.04 (error 0.05), which excludes that. Gold alone gives -0.02 (error 0.09).",
+ "own": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -0.25994,
+  "raw_se": 0.26572,
+  "eq_pp": -0.13496,
+  "se": 0.28558,
+  "lo": -0.62824,
+  "hi": 0.32205,
+  "p": 0.67125,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.42918,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.87168,
+  "by_year": {
+   "2015": 0.12,
+   "2016": 0.27,
+   "2017": 0.12,
+   "2018": -0.49,
+   "2019": -0.19,
+   "2020": 1.4,
+   "2021": 0.08,
+   "2022": -0.23,
+   "2023": -0.35,
+   "2024": -0.64,
+   "2025": -1.42
+  },
+  "without_best_year_pp": -0.34593,
+  "by_market": {
+   "bull": -0.29,
+   "bear": 0.09,
+   "sideways": -0.15,
+   "calm": -0.17,
+   "stormy": -0.1
+  },
+  "kept_best_months": 100.12214,
+  "turnover_per_year": null,
+  "capital_share": null,
+  "chance_of_seeing": {
+   "+0.1": 0.098,
+   "+0.5": 0.542,
+   "+1": 0.968,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -0.0857,
+  "x2cost_pp": -0.24747,
+  "late_pp": -0.30967,
+  "over_twin": {
+   "gain": -0.0857,
+   "se": 0.27736,
+   "p": 0.60175,
+   "lo": -0.57283,
+   "hi": 0.34421
+  }
+ },
+ "btc": "not applicable",
+ "gold": {
+  "gain": -0.13496,
+  "se": 0.28558
+ },
+ "new_evidence": [
+  {
+   "what": "21 unused futures, forecast loss saved",
+   "loss": -0.00081,
+   "se": 0.00049,
+   "p": 0.9514,
+   "n": 4389,
+   "new": true,
+   "net": false
+  }
+ ],
+ "pooled": null,
+ "pooled_before_costs": null,
+ "equivalence": {
+  "edge": -0.03753,
+  "se": 0.04801,
+  "hi": 0.04145,
+  "needed": 0.236,
+  "below": true,
+  "unit": "usual 10-day moves; in this record positive = alarms are right"
+ },
+ "stand_in": "11 clues instead of 22: option prices, miners and tips exist only for gold and were left out so that other futures could teach.",
+ "secondary": [],
+ "after_looking": [],
+ "forecast": {
+  "value": -0.00034,
+  "se": 0.00106,
+  "p": 0.62597,
+  "periods": [
+   {
+    "name": "2008-2013",
+    "value": 0.00095,
+    "se": 0.00208,
+    "p": 0.32477,
+    "days": 1511,
+    "baseline_loss": 0.39809,
+    "share_of_loss": 0.00237
+   },
+   {
+    "name": "2014-2019",
+    "value": -0.00186,
+    "se": 0.00182,
+    "p": 0.84707,
+    "days": 1507,
+    "baseline_loss": 0.41012,
+    "share_of_loss": -0.00454
+   },
+   {
+    "name": "2020-2025",
+    "value": -9e-05,
+    "se": 0.00116,
+    "p": 0.53028,
+    "days": 1370,
+    "baseline_loss": 0.32723,
+    "share_of_loss": -0.00027
+   }
+  ]
+ },
+ "risk": {
+  "worst_fall": -16.42918,
+  "twin_worst_fall": -16.02702,
+  "tail": -4.80076,
+  "twin_tail": -4.7915
+ },
+ "confirm": {
+  "frozen_rule": "11 clue changes added to the price-only model",
+  "data": "21 futures never used",
+  "net": -0.00081,
+  "p": 0.9514
+ },
+ "smallest_gain_seen": 0.71009,
+ "years_needed_for_1_point": 5.02014
+}

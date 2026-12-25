@@ -1,0 +1,430 @@
+{
+ "code": "MI1-CAUSE-FORCED",
+ "team": "micro",
+ "cause": "trading costs",
+ "fault": "the idea",
+ "methods": [
+  "Byakugan"
+ ],
+ "diagnosis": "Moves with falling open interest do not turn back more than other moves of the same size. The sign of force adds nothing.",
+ "correction": "The frozen rule was run on coins never in any earlier hourly set, and moves of the same size without forced closing were the control.",
+ "test": "Hourly move beyond 3 usual moves with open interest in its lowest 5% and takers on the same side, traded against for 24 hours with a Bitcoin hedge.",
+ "new_data": "39 small coins never used, December 2021 to June 2025, 1,101 cases. Same years as before.",
+ "result": "New coins: -0.38 (0.50) % a trade before costs, against +.27 (.26) on the old ones. Together +0.13 (0.28), with a cost of 0.56% (two legs). Moves of the same size of any kind gave -0.17 (0.22). As a book beside MINT the new coins give -2.7 (1.2) points, the old ones -3.7 (1.2).",
+ "missing_evidence": "None for this rule. Marked forced sales are a sharper sign and are treated under LIQUIDATION. In MINT's own history the smallest gain seen in 8 of 10 cases is 3.1 points a year; a true gain of 1 point needs about 32 years like these.",
+ "next_step": "Close.",
+ "class_proposed": 4,
+ "class_reason": "The old test and the same rule on new coins both have ranges fully below 0 after costs. (Before costs the joined range only just reaches the cost: 0.59% against 0.56%.)",
+ "own": {
+  "window": [
+   "2022-03-14",
+   "2025-06-30"
+  ],
+  "days": 1205,
+  "raw_pp": -3.21125,
+  "raw_se": 1.27595,
+  "eq_pp": -3.67131,
+  "se": 1.24547,
+  "lo": -5.65887,
+  "hi": -1.56153,
+  "p": 0.998,
+  "worst_fall_mint": -10.57353,
+  "worst_fall_new": -10.22657,
+  "sharpe_mint": 1.54056,
+  "sharpe_new": 1.2588,
+  "by_year": {
+   "2022": -2.56,
+   "2023": -2.67,
+   "2024": -4.94,
+   "2025": -1.96
+  },
+  "without_best_year_pp": -3.58101,
+  "by_market": {
+   "bull": -4.24,
+   "bear": -4.83,
+   "sideways": -0.76,
+   "calm": -5.34,
+   "stormy": -1.05
+  },
+  "kept_best_months": 96.72459,
+  "turnover_per_year": null,
+  "capital_share": 0.08497,
+  "chance_of_seeing": {
+   "+0.1": 0.059,
+   "+0.5": 0.107,
+   "+1": 0.2,
+   "+2": 0.484,
+   "+3": 0.778,
+   "+5": 0.991
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -8.03044,
+  "late_pp": -4.13986,
+  "alone": {
+   "first": "2022-01-12",
+   "per_year_pct": -32.28984,
+   "risk_pct": 31.86541,
+   "sharpe": -1.01372,
+   "se": 0.45053,
+   "p": 0.98725,
+   "since_2018": {
+    "sharpe": -1.01372,
+    "se": 0.45053,
+    "p": 0.98725
+   },
+   "link_daily": -0.00074,
+   "link_monthly": 0.13563,
+   "pct_a_month_when_mint_worst_at_10pct_risk": -1.71119,
+   "pct_a_month_otherwise": -0.59837,
+   "worst_fall_pct": -73.20231,
+   "by_year": {
+    "2022": -41.78,
+    "2023": -20.44,
+    "2024": -26.91,
+    "2025": -22.87
+   },
+   "halves": [
+    -1.40663,
+    -0.72619
+   ]
+  },
+  "poker_of_versions": {
+   "4 h": {
+    "trades": 4553,
+    "won": 0.43685,
+    "avg_win_pct": 1.89027,
+    "avg_loss_pct": -2.33675,
+    "ev_pct": -0.49016,
+    "ev_se_pct": 0.07525,
+    "gross_pct": 0.0582,
+    "week_error": 0.12417
+   },
+   "72 h": {
+    "trades": 3695,
+    "won": 0.44953,
+    "avg_win_pct": 7.37644,
+    "avg_loss_pct": -6.58694,
+    "ev_pct": -0.31003,
+    "ev_se_pct": 0.17421,
+    "gross_pct": 0.23959,
+    "week_error": 0.36625
+   },
+   "2.5 sigma": {
+    "trades": 6429,
+    "won": 0.46601,
+    "avg_win_pct": 4.3314,
+    "avg_loss_pct": -4.31404,
+    "ev_pct": -0.28515,
+    "ev_se_pct": 0.08477,
+    "gross_pct": 0.26478,
+    "week_error": 0.19916
+   },
+   "4 sigma": {
+    "trades": 2501,
+    "won": 0.48301,
+    "avg_win_pct": 4.92318,
+    "avg_loss_pct": -4.80656,
+    "ev_pct": -0.10703,
+    "ev_se_pct": 0.15125,
+    "gross_pct": 0.43924,
+    "week_error": 0.38548
+   },
+   "not hedged": {
+    "trades": 4549,
+    "won": 0.5133,
+    "avg_win_pct": 5.49645,
+    "avg_loss_pct": -5.49424,
+    "ev_pct": 0.14728,
+    "ev_se_pct": 0.1256,
+    "gross_pct": 0.44728,
+    "week_error": 0.35748
+   },
+   "resting orders, not hedged": {
+    "trades": 4409,
+    "won": 0.52892,
+    "avg_win_pct": 5.5419,
+    "avg_loss_pct": -5.49294,
+    "ev_pct": 0.34359,
+    "ev_se_pct": 0.12837,
+    "gross_pct": 0.41359,
+    "week_error": 0.36174
+   },
+   "after rises only": {
+    "trades": 1027,
+    "won": 0.49562,
+    "avg_win_pct": 4.46999,
+    "avg_loss_pct": -6.17082,
+    "ev_pct": -0.89704,
+    "ev_se_pct": 0.26523,
+    "gross_pct": -0.33201,
+    "week_error": 0.41295
+   }
+  },
+  "source": "Project 226, reused"
+ },
+ "new_evidence": [
+  {
+   "what": "39 new coins, a trade before costs",
+   "value": -0.38249,
+   "se": 0.49517,
+   "p": 0.78007,
+   "n": 1101,
+   "unit": "% a trade",
+   "new": true,
+   "net": false
+  },
+  {
+   "what": "the same after costs",
+   "value": -0.94023,
+   "se": 0.49616,
+   "p": 0.97095,
+   "n": 1101,
+   "unit": "% a trade",
+   "new": true,
+   "net": true
+  }
+ ],
+ "smallest_gain_seen": 3.09683,
+ "years_for_one_point": 31.66131,
+ "equivalence": {
+  "edge": 0.12899,
+  "se": 0.28213,
+  "hi": 0.5931,
+  "needed": 0.55774,
+  "below": false,
+  "p_below": 0.0643,
+  "power": 0.63006
+ },
+ "secondary": [
+  {
+   "what": "book of the new coins beside MINT",
+   "values": {
+    "eq_pp": -2.72037,
+    "se": 1.18501,
+    "lo": -4.62818,
+    "hi": -0.64325,
+    "x2cost_pp": -4.29585,
+    "gross_pp": -1.15055,
+    "worst_fall_new": -10.39091,
+    "capital_share": 0.155
+   }
+  },
+  {
+   "what": "other settings",
+   "values": {
+    "4 h": {
+     "gross_pct": {
+      "value": -0.18064,
+      "se": 0.24802,
+      "lo": -0.58863,
+      "hi": 0.22735,
+      "p": 0.76679,
+      "n": 1101,
+      "periods": 133
+     },
+     "net_pct": {
+      "value": -0.73838,
+      "se": 0.25028,
+      "lo": -1.15009,
+      "hi": -0.32667,
+      "p": 0.99841,
+      "n": 1101,
+      "periods": 133
+     },
+     "x2_pct": -1.29612,
+     "usual_moves": {
+      "value": 0.00014,
+      "se": 0.11441,
+      "lo": -0.18806,
+      "hi": 0.18834,
+      "p": 0.49952,
+      "n": 1101,
+      "periods": 133
+     }
+    },
+    "72 h": {
+     "gross_pct": {
+      "value": 0.26481,
+      "se": 0.80565,
+      "lo": -1.06049,
+      "hi": 1.5901,
+      "p": 0.3712,
+      "n": 920,
+      "periods": 133
+     },
+     "net_pct": {
+      "value": -0.29453,
+      "se": 0.80686,
+      "lo": -1.62182,
+      "hi": 1.03275,
+      "p": 0.64246,
+      "n": 920,
+      "periods": 133
+     },
+     "x2_pct": -0.85387,
+     "usual_moves": {
+      "value": -0.02975,
+      "se": 0.07997,
+      "lo": -0.1613,
+      "hi": 0.1018,
+      "p": 0.64506,
+      "n": 920,
+      "periods": 133
+     }
+    },
+    "4 usual": {
+     "gross_pct": {
+      "value": -0.6956,
+      "se": 0.59233,
+      "lo": -1.66998,
+      "hi": 0.27879,
+      "p": 0.87987,
+      "n": 635,
+      "periods": 108
+     },
+     "net_pct": {
+      "value": -1.25165,
+      "se": 0.5936,
+      "lo": -2.22813,
+      "hi": -0.27517,
+      "p": 0.98251,
+      "n": 635,
+      "periods": 108
+     },
+     "x2_pct": -1.8077,
+     "usual_moves": {
+      "value": -0.08703,
+      "se": 0.11114,
+      "lo": -0.26987,
+      "hi": 0.0958,
+      "p": 0.78321,
+      "n": 635,
+      "periods": 108
+     }
+    },
+    "not hedged": {
+     "gross_pct": {
+      "value": 0.19994,
+      "se": 0.54501,
+      "lo": -0.6966,
+      "hi": 1.09647,
+      "p": 0.35687,
+      "n": 1101,
+      "periods": 133
+     },
+     "net_pct": {
+      "value": -0.10006,
+      "se": 0.54501,
+      "lo": -0.9966,
+      "hi": 0.79647,
+      "p": 0.57284,
+      "n": 1101,
+      "periods": 133
+     },
+     "x2_pct": -0.40006,
+     "usual_moves": {
+      "value": 0.09202,
+      "se": 0.10079,
+      "lo": -0.07378,
+      "hi": 0.25783,
+      "p": 0.18061,
+      "n": 1101,
+      "periods": 133
+     }
+    },
+    "resting, not hedged": {
+     "gross_pct": {
+      "value": 0.06032,
+      "se": 0.54106,
+      "lo": -0.82972,
+      "hi": 0.95036,
+      "p": 0.45562,
+      "n": 1069,
+      "periods": 129
+     },
+     "net_pct": {
+      "value": -0.00968,
+      "se": 0.54106,
+      "lo": -0.89972,
+      "hi": 0.88036,
+      "p": 0.50714,
+      "n": 1069,
+      "periods": 129
+     },
+     "x2_pct": -0.07968,
+     "usual_moves": {
+      "value": 0.06301,
+      "se": 0.10107,
+      "lo": -0.10325,
+      "hi": 0.22927,
+      "p": 0.2665,
+      "n": 1069,
+      "periods": 129
+     }
+    },
+    "after rises": {
+     "gross_pct": {
+      "value": -1.20153,
+      "se": 0.98964,
+      "lo": -2.82949,
+      "hi": 0.42643,
+      "p": 0.88765,
+      "n": 275,
+      "periods": 90
+     },
+     "net_pct": {
+      "value": -1.7652,
+      "se": 0.98945,
+      "lo": -3.39284,
+      "hi": -0.13756,
+      "p": 0.96279,
+      "n": 275,
+      "periods": 90
+     },
+     "x2_pct": -2.32887,
+     "usual_moves": {
+      "value": 0.09814,
+      "se": 0.1301,
+      "lo": -0.11587,
+      "hi": 0.31215,
+      "p": 0.22532,
+      "n": 275,
+      "periods": 90
+     }
+    },
+    "after falls": {
+     "gross_pct": {
+      "value": -0.04731,
+      "se": 0.58195,
+      "lo": -1.00462,
+      "hi": 0.91,
+      "p": 0.5324,
+      "n": 926,
+      "periods": 127
+     },
+     "net_pct": {
+      "value": -0.60367,
+      "se": 0.58333,
+      "lo": -1.56324,
+      "hi": 0.35591,
+      "p": 0.84963,
+      "n": 926,
+      "periods": 127
+     },
+     "x2_pct": -1.16002,
+     "usual_moves": {
+      "value": -0.07468,
+      "se": 0.09733,
+      "lo": -0.23479,
+      "hi": 0.08543,
+      "p": 0.77853,
+      "n": 926,
+      "periods": 127
+     }
+    }
+   }
+  }
+ ],
+ "btc": "not applicable: a book of other coins",
+ "gold": "not applicable: Bitcoin or coins only"
+}

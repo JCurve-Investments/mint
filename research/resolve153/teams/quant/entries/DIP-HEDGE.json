@@ -1,0 +1,201 @@
+{
+ "code": "DIP-HEDGE",
+ "team": "quant",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the idea",
+ "diagnosis": "Both lose in the same stretches: a market that keeps falling hurts the dip buyer and ends the trend.",
+ "correction": "The rule on new indexes over up to 96 years, in months when a trend rule on the same markets loses.",
+ "methods": [
+  "Byakugan",
+  "Pokemon"
+ ],
+ "test": "Separate book at up to 20% of MINT's risk (T1), the registered rule unchanged on new markets, after costs. The question asked: does it earn in months when trend loses?",
+ "new_data": "33 share indexes never used for it, from 1929; 525 months in which the trend rule lost.",
+ "result": "In months when trend lost, dips made -0.94% (error 0.17); in the other months +0.46% (0.12). Project 226 saw the same on MINT: -0.39% (0.33). As a 20% book beside MINT: +0.06 points a year (error 1.18), -0.12 at doubled costs. Project 226's version gave +0.08 (1.17).",
+ "missing_evidence": "None for the hedge. As plain income it stays open under the other dip ideas.",
+ "next_step": "Drop it as a hedge.",
+ "class_proposed": 4,
+ "class_reason": "Rule 4(b): the idea needs a gain in trend's losing months, and the whole range there is far below zero. MINT's own number agrees. As plain income its range includes zero.",
+ "own": {
+  "eq_pp": 0.0611,
+  "se": 1.17838,
+  "lo": -1.62048,
+  "hi": 2.21983,
+  "p": 0.51825,
+  "x2cost_pp": -0.11698,
+  "late_pp": 0.05833,
+  "gross_pp": 0.23926,
+  "raw_pp": 0.59007,
+  "without_best_year_pp": -0.31152,
+  "by_year": {
+   "2015": -0.29,
+   "2016": -0.81,
+   "2017": 2.12,
+   "2018": -0.83,
+   "2019": 0.61,
+   "2020": -6.31,
+   "2021": 3.15,
+   "2022": -0.17,
+   "2023": 0.18,
+   "2024": 1.81,
+   "2025": 1.15
+  },
+  "by_market": {
+   "bull": 0.81,
+   "bear": -1.32,
+   "sideways": 0.32,
+   "calm": 0.29,
+   "stormy": -0.17
+  },
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.54798,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.90091,
+  "kept_best_months": 100.70273,
+  "chance_of_seeing": {
+   "+0.1": 0.059,
+   "+0.5": 0.111,
+   "+1": 0.213,
+   "+2": 0.521,
+   "+3": 0.816,
+   "+5": 0.995
+  },
+  "capital_share": 0.53159,
+  "own": {
+   "sr": 0.31,
+   "se": 0.40537,
+   "p": 0.22222,
+   "lo": -0.35684,
+   "hi": 0.97683,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "link_with_mint": 0.0331,
+  "worth_if_perfectly_sized": 0.22784,
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ]
+ },
+ "btc": "not applicable",
+ "gold": "not applicable",
+ "new_evidence": [
+  {
+   "what": "book on new markets, 1929 to 2025",
+   "sr": -0.21828,
+   "se": 0.11805,
+   "p": 0.96778,
+   "n": 33,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, doubled costs",
+   "sr": -0.278,
+   "se": 0.11661,
+   "p": 0.99144,
+   "n": null,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, before costs",
+   "sr": -0.15846,
+   "se": 0.11953,
+   "p": 0.90754,
+   "n": null,
+   "new": true,
+   "net": false
+  }
+ ],
+ "pooled": {
+  "sr": 0.08089,
+  "se": 0.14125,
+  "p": 0.28342,
+  "lo": -0.15146,
+  "hi": 0.31325,
+  "disagree_p": 0.0198,
+  "parts": [
+   {
+    "what": "Project 226's book",
+    "sr": 0.443,
+    "se": 0.21,
+    "own": true
+   },
+   {
+    "what": "new markets",
+    "sr": -0.21828,
+    "se": 0.11805
+   }
+  ],
+  "worth_points_if_perfectly_sized": 0.02435,
+  "worth_points_upper_end": 0.36286
+ },
+ "stand_in": null,
+ "numbers": {
+  "smallest_gain_seen_80pct": 2.93001,
+  "years_needed_for_1_point": 84.99122,
+  "chance_of_plus_half": 0.11113,
+  "chance_of_plus_one": 0.21295
+ },
+ "p226_original": {
+  "gain": 0.08091,
+  "se": 1.17494,
+  "lo": -1.75042,
+  "hi": 2.10589,
+  "doubled": -0.11947
+ },
+ "periods": {
+  "to_2014": {
+   "sr": -0.26857,
+   "se": 0.12377,
+   "p": 0.985,
+   "lo": -0.47217,
+   "hi": -0.06497,
+   "n": 31118,
+   "years": 85.25479
+  },
+  "from_2015": {
+   "sr": 0.30575,
+   "se": 0.3721,
+   "p": 0.20563,
+   "lo": -0.30636,
+   "hi": 0.91786,
+   "n": 3834,
+   "years": 10.50411
+  }
+ },
+ "equivalence": {
+  "edge": -0.94143,
+  "se": 0.16619,
+  "hi": -0.66805,
+  "needed": 0.0,
+  "below": true,
+  "p_below": 0.0,
+  "power": 0.05
+ },
+ "secondary": [
+  {
+   "what": "months split",
+   "value": {
+    "in_months_trend_loses": {
+     "value": -0.94143,
+     "se": 0.16619,
+     "months": 525
+    },
+    "in_other_months": {
+     "value": 0.45554,
+     "se": 0.1212,
+     "months": 624
+    },
+    "difference": {
+     "value": -1.39697,
+     "se": 0.20569,
+     "p": 1.0
+    },
+    "monthly_link": 0.2703,
+    "unit": "% a month at 10% risk"
+   }
+  }
+ ]
+}

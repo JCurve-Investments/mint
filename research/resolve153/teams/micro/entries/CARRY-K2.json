@@ -1,0 +1,145 @@
+{
+ "code": "CARRY-K2",
+ "team": "micro",
+ "cause": "wrong implementation or assumptions",
+ "fault": "both",
+ "methods": [
+  "Byakugan",
+  "First principles"
+ ],
+ "diagnosis": "A quarterly future pays a fixed premium instead of funding. The question is only which of the two pays more.",
+ "correction": "The premium of 205 real contracts was compared with the funding paid over the same 83 days, with the cost of the roll.",
+ "test": "Quarterly future held from 90 to 7 days before expiry minus funding paid on the same coin and days.",
+ "new_data": "168 quarterly contracts on ten coins other than Bitcoin, never used. Same years.",
+ "result": "Quarterly futures paid less. Ten other coins: -1.53 (1.09) % for each 83 days; Bitcoin -0.75 (0.51). The gap comes from 2020 and 2021. Since 2022 the two pay the same: +0.19 (0.50). Taking the future only when it looks dearer did not help (-0.64 (1.01)). In MINT: -0.23 (.11), or +0.03 (0.29) on funding paid in full.",
+ "missing_evidence": "More quarters: quarterly contracts give four results a year. With today's spread, seeing a gain of half a percent a quarter needs about 87 quarters; 14 exist since 2022. In MINT's own history the smallest gain seen in 8 of 10 cases is 0.3 points a year; a true gain of 1 point needs about 0 years like these.",
+ "next_step": "Leave out. Look again only if premiums stay above funding for a year.",
+ "class_proposed": 5,
+ "class_reason": "Every estimate over all years is negative, but the ranges on funding paid still reach above 0, and since 2022 both pay the same.",
+ "own": {
+  "window": [
+   "2020-07-01",
+   "2025-06-30"
+  ],
+  "days": 1826,
+  "raw_pp": -0.32379,
+  "raw_se": 0.12221,
+  "eq_pp": -0.23119,
+  "se": 0.1052,
+  "lo": -0.40348,
+  "hi": -0.05789,
+  "p": 0.98675,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -10.59123,
+  "sharpe_mint": 1.75822,
+  "sharpe_new": 1.74163,
+  "by_year": {
+   "2020": -0.18,
+   "2021": -0.37,
+   "2022": -0.03,
+   "2023": -0.25,
+   "2024": -0.36,
+   "2025": 0.03
+  },
+  "without_best_year_pp": -0.26609,
+  "by_market": {
+   "bull": -0.56,
+   "bear": 0.05,
+   "sideways": -0.07,
+   "calm": -0.4,
+   "stormy": -0.07
+  },
+  "kept_best_months": 99.43529,
+  "turnover_per_year": null,
+  "capital_share": 0.375,
+  "chance_of_seeing": {
+   "+0.1": 0.244,
+   "+0.5": 0.999,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.205,
+  "paid_funding": {
+   "gain": 0.02854,
+   "se": 0.29431,
+   "p": 0.45675,
+   "lo": -0.47507,
+   "hi": 0.50019,
+   "x2cost": -0.5474,
+   "since_2022": {
+    "gain": 0.06993,
+    "se": 0.35401,
+    "p": 0.40775,
+    "lo": -0.52841,
+    "hi": 0.63883
+   },
+   "by_year": {
+    "2020": -1.04,
+    "2021": 0.34,
+    "2022": -0.38,
+    "2023": -0.59,
+    "2024": -0.38,
+    "2025": 0.8
+   }
+  },
+  "premium_not_cut": {
+   "gain": 2.05163,
+   "se": 0.88252,
+   "p": 0.00825,
+   "lo": 0.63295,
+   "hi": 3.54133
+  },
+  "source": "Project 226, reused"
+ },
+ "new_evidence": [
+  {
+   "what": "ten other coins, quarterly minus funding",
+   "value": -1.52966,
+   "se": 1.08964,
+   "p": 0.91981,
+   "n": 168,
+   "unit": "% for 83 days",
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "the same since 2022",
+   "value": 0.2096,
+   "se": 0.52383,
+   "p": 0.34453,
+   "n": 129,
+   "unit": "% for 83 days",
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "Bitcoin, real premiums",
+   "value": -0.75476,
+   "se": 0.50627,
+   "p": 0.93199,
+   "n": 37,
+   "unit": "% for 83 days",
+   "new": false,
+   "net": true
+  }
+ ],
+ "smallest_gain_seen": 0.26158,
+ "years_for_one_point": 0.3423,
+ "comparison": {
+  "gain": -0.2304,
+  "se": 0.105,
+  "lo": -0.4026,
+  "hi": -0.05787,
+  "p": 0.98675,
+  "x2": -0.20628,
+  "gross": 0.30055
+ },
+ "btc": {
+  "gain": -0.23119,
+  "se": 0.1052
+ },
+ "gold": "not applicable: Bitcoin or coins only"
+}

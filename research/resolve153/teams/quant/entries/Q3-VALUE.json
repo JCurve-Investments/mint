@@ -1,0 +1,224 @@
+{
+ "code": "Q3-VALUE",
+ "team": "quant",
+ "cause": "wrong implementation or assumptions",
+ "fault": "both",
+ "diagnosis": "Two clues were tied together. One works and one works against it.",
+ "correction": "The same rule on new markets, with each half shown alone.",
+ "methods": [
+  "Pokemon"
+ ],
+ "test": "Separate book at up to 20% of MINT's risk (T1), the registered rule unchanged on new markets, after costs.",
+ "new_data": "Foreign shares ranked inside each country, new indexes, nine exchange rates from 1973 to 2000.",
+ "result": "Reward for risk +0.33 (0.14), but all of it is strength: strength alone +0.70 (0.16), cheapness alone -0.40 (0.16). Cheapness lost on new markets and earned nothing on the old ones. As a 20% book beside MINT: +0.26 points a year (error 0.68), +0.08 at doubled costs. Project 226's version gave -1.05 (0.96).",
+ "missing_evidence": "Real value figures (earnings, book value) with dead shares. A five-year price fall is a weak substitute.",
+ "next_step": "Use the strength half only, which is FUND-MOMENTUM. Do not count both.",
+ "class_proposed": 5,
+ "class_reason": "The small gain belongs to another idea. The value half itself is negative with this stand-in, and real value was never tested.",
+ "own": {
+  "eq_pp": 0.25822,
+  "se": 0.68259,
+  "lo": -0.85302,
+  "hi": 1.40794,
+  "p": 0.355,
+  "x2cost_pp": 0.08405,
+  "late_pp": 0.32314,
+  "gross_pp": 0.43204,
+  "raw_pp": 0.81044,
+  "without_best_year_pp": -0.10729,
+  "by_year": {
+   "2015": -0.53,
+   "2016": 0.39,
+   "2017": -0.51,
+   "2018": 0.79,
+   "2019": -0.12,
+   "2020": 0.68,
+   "2021": 3.62,
+   "2022": 1.01,
+   "2023": -2.31,
+   "2024": -0.19,
+   "2025": -0.3
+  },
+  "by_market": {
+   "bull": -0.01,
+   "bear": 1.0,
+   "sideways": -0.07,
+   "calm": -0.36,
+   "stormy": 0.88
+  },
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -14.9783,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.9147,
+  "kept_best_months": 98.55884,
+  "chance_of_seeing": {
+   "+0.1": 0.067,
+   "+0.5": 0.181,
+   "+1": 0.429,
+   "+2": 0.901,
+   "+3": 0.997,
+   "+5": 1.0
+  },
+  "capital_share": 0.54309,
+  "own": {
+   "sr": 0.1845,
+   "se": 0.27072,
+   "p": 0.24777,
+   "lo": -0.26083,
+   "hi": 0.62983,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "link_with_mint": 0.02399,
+  "worth_if_perfectly_sized": 0.0723,
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ]
+ },
+ "btc": "not applicable",
+ "gold": "not applicable",
+ "new_evidence": [
+  {
+   "what": "book on new markets, 1973 to 2025",
+   "sr": 0.32657,
+   "se": 0.14138,
+   "p": 0.01045,
+   "n": null,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, doubled costs",
+   "sr": 0.2707,
+   "se": 0.14038,
+   "p": 0.02691,
+   "n": null,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, before costs",
+   "sr": 0.46344,
+   "se": 0.13571,
+   "p": 0.00032,
+   "n": null,
+   "new": true,
+   "net": false
+  }
+ ],
+ "pooled": {
+  "sr": 0.24221,
+  "se": 0.13429,
+  "p": 0.03564,
+  "lo": 0.02131,
+  "hi": 0.46311,
+  "disagree_p": 0.58956,
+  "parts": [
+   {
+    "what": "Project 226's book",
+    "sr": 0.18,
+    "se": 0.177,
+    "own": true
+   },
+   {
+    "what": "new markets",
+    "sr": 0.32657,
+    "se": 0.14138
+   }
+  ],
+  "worth_points_if_perfectly_sized": 0.21753,
+  "worth_points_upper_end": 0.78679
+ },
+ "stand_in": "The price of five years ago stands in for value.",
+ "numbers": {
+  "smallest_gain_seen_80pct": 1.69724,
+  "years_needed_for_1_point": 28.51827,
+  "chance_of_plus_half": 0.18079,
+  "chance_of_plus_one": 0.42864
+ },
+ "p226_original": {
+  "gain": -1.05051,
+  "se": 0.9555,
+  "lo": -2.58581,
+  "hi": 0.55624,
+  "doubled": -1.40563
+ },
+ "periods": {
+  "to_2014": {
+   "sr": 0.36981,
+   "se": 0.16317,
+   "p": 0.01171,
+   "lo": 0.10141,
+   "hi": 0.63822,
+   "n": 15311,
+   "years": 41.94795
+  },
+  "from_2015": {
+   "sr": 0.09759,
+   "se": 0.25945,
+   "p": 0.3534,
+   "lo": -0.3292,
+   "hi": 0.52438,
+   "n": 3834,
+   "years": 10.50411
+  }
+ },
+ "secondary": [
+  {
+   "what": "halves and groups",
+   "value": {
+    "by_group": {
+     "shares": {
+      "sr": 0.3944,
+      "se": 0.15527,
+      "p": 0.00554,
+      "lo": 0.13898,
+      "hi": 0.64982,
+      "n": 15800,
+      "years": 43.28767
+     },
+     "indexes": {
+      "sr": 0.47301,
+      "se": 0.14436,
+      "p": 0.00053,
+      "lo": 0.23554,
+      "hi": 0.71048,
+      "n": 14428,
+      "years": 39.52877
+     },
+     "money": {
+      "sr": -0.1141,
+      "se": 0.17279,
+      "p": 0.74549,
+      "lo": -0.39834,
+      "hi": 0.17014,
+      "n": 10196,
+      "years": 27.93425
+     }
+    },
+    "value_alone": {
+     "sr": -0.39861,
+     "se": 0.1557,
+     "p": 0.99477,
+     "lo": -0.65475,
+     "hi": -0.14248,
+     "n": 17686,
+     "years": 48.45479
+    },
+    "strength_alone": {
+     "sr": 0.69763,
+     "se": 0.16074,
+     "p": 1e-05,
+     "lo": 0.43321,
+     "hi": 0.96205,
+     "n": 19145,
+     "years": 52.45205
+    }
+   }
+  }
+ ],
+ "shares_test_with": [
+  "FUND-MOMENTUM"
+ ]
+}

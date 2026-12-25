@@ -1,0 +1,228 @@
+{
+ "code": "MI1-E-LEARN",
+ "team": "risk",
+ "own": {
+  "eq_pp": 0.0,
+  "se": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "p": 1.0,
+  "note": "The gate never opened, so MINT is unchanged.",
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "share_of_days_acting": 0.0
+ },
+ "cause": "weak but possibly real signal",
+ "fault": "neither, too little data",
+ "diagnosis": "Learning which memory length works helps where weights drift for decades, as in shares. On two markets with short histories it chases noise.",
+ "correction": "261 shares and 288 coins.",
+ "methods": [
+  "Pokemon",
+  "Observation Haki"
+ ],
+ "test": "Weights over four memory lengths learned from the last half year of scores, against weights frozen after 750 days.",
+ "new_data": "261 shares 1988 to 2025, 288 coins 2020 to 2025",
+ "result": "On shares learning wins: loss down .0042 (error .0008), 186 of 261. On coins it is not proven (+.0028, .0026) and only 112 of 288 improve. On Bitcoin (-.0075, .0051) and gold (-.0021, .0019) it is worse, as in Project 226.",
+ "new_evidence": [
+  {
+   "what": "shares and coins",
+   "sr": null,
+   "measure": "lower forecast loss, new minus old",
+   "link": 0.00385,
+   "se": 0.00073,
+   "p": 0.0,
+   "n": 9996,
+   "markets": 549,
+   "better": 298,
+   "periods": [
+    {
+     "name": "1988-1999",
+     "value": 0.00111,
+     "se": 0.00049
+    },
+    {
+     "name": "2000-2009",
+     "value": 0.00429,
+     "se": 0.00151
+    },
+    {
+     "name": "2010-2019",
+     "value": 0.00382,
+     "se": 0.00118
+    },
+    {
+     "name": "2020-2025",
+     "value": 0.00735,
+     "se": 0.00254
+    }
+   ],
+   "groups": {
+    "shares": {
+     "gain": 0.00419,
+     "se": 0.00083,
+     "p": 0.0,
+     "n": 9359,
+     "markets": 261,
+     "better": 186,
+     "periods": [
+      {
+       "name": "1988-1999",
+       "value": 0.00111,
+       "se": 0.00049
+      },
+      {
+       "name": "2000-2009",
+       "value": 0.00429,
+       "se": 0.00151
+      },
+      {
+       "name": "2010-2019",
+       "value": 0.00366,
+       "se": 0.0012
+      },
+      {
+       "name": "2020-2025",
+       "value": 0.01156,
+       "se": 0.00398
+      }
+     ]
+    },
+    "coins": {
+     "gain": 0.0028,
+     "se": 0.00263,
+     "p": 0.14329,
+     "n": 2032,
+     "markets": 288,
+     "better": 112,
+     "periods": [
+      {
+       "name": "2020-2025",
+       "value": 0.00267,
+       "se": 0.00265
+      }
+     ]
+    }
+   },
+   "new": true,
+   "net": false
+  }
+ ],
+ "forecast": {
+  "value": 0.00385,
+  "se": 0.00073,
+  "p": 0.0,
+  "periods": [
+   {
+    "name": "1988-1999",
+    "value": 0.00111,
+    "se": 0.00049
+   },
+   {
+    "name": "2000-2009",
+    "value": 0.00429,
+    "se": 0.00151
+   },
+   {
+    "name": "2010-2019",
+    "value": 0.00382,
+    "se": 0.00118
+   },
+   {
+    "name": "2020-2025",
+    "value": 0.00735,
+    "se": 0.00254
+   }
+  ],
+  "markets": 549,
+  "better": 298
+ },
+ "risk": {
+  "worst_fall": -9.59239,
+  "twin_worst_fall": -9.60958,
+  "tail": -1.97354,
+  "twin_tail": -1.97802,
+  "p": 0.30745,
+  "tail_p": 0.04936,
+  "fall_p": 0.30745,
+  "unit": "monthly spreads, average of the new markets, same average holding, sized on the old forecast",
+  "against_constant": {
+   "tail_gain": 0.2854,
+   "tail_p": 0.00021,
+   "fall_gain": 1.70959,
+   "fall_p": 0.00293
+  },
+  "other_markets_agree": 0.54392,
+  "MINT": {
+   "worst_fall": -16.04489,
+   "twin_worst_fall": -16.18044,
+   "tail": -4.6772,
+   "twin_tail": -4.72266,
+   "p": 0.17792,
+   "tail_p": 0.00171,
+   "fall_p": 0.17792
+  }
+ },
+ "after_looking": [
+  "Against plain equal weights learning wins in 513 of 549 markets (+.0198, .0033)."
+ ],
+ "missing_evidence": "A reason why MINT's own two markets differ from shares.",
+ "next_step": "Keep frozen weights in MINT.",
+ "class_proposed": 5,
+ "class_reason": "The joint new test passes (p below .0001), but it comes from shares; most coins, Bitcoin and gold do not agree, so calling it a risk aid for MINT would mislead.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -0.25601,
+   "se": 0.59753,
+   "lo": -1.22207,
+   "hi": 0.74838,
+   "doubled_cost": -0.36896,
+   "by_market": {
+    "bull": -1.52,
+    "bear": -0.24,
+    "sideways": 1.42,
+    "calm": -0.96,
+    "stormy": 0.45
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -17.46726
+  }
+ ],
+ "btc": {
+  "gain": -0.10471,
+  "se": 0.09117,
+  "lo": -0.24767,
+  "hi": 0.05104,
+  "doubled_cost": -0.13139,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -16.03616,
+   "twin_worst_fall": -16.18044,
+   "tail": -4.68363,
+   "twin_tail": -4.72208,
+   "p": 0.15769,
+   "tail_p": 0.01213,
+   "fall_p": 0.15769
+  }
+ },
+ "gold": {
+  "gain": -0.03888,
+  "se": 0.04208,
+  "lo": -0.10844,
+  "hi": 0.03069,
+  "doubled_cost": -0.05296,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -16.02132,
+   "twin_worst_fall": -16.0126,
+   "tail": -4.66525,
+   "twin_tail": -4.67226,
+   "p": 0.47872,
+   "tail_p": 0.15778,
+   "fall_p": 0.47872
+  }
+ }
+}

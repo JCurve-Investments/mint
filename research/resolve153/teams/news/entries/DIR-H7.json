@@ -1,0 +1,121 @@
+{
+ "code": "DIR-H7",
+ "team": "news",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-29"
+  ],
+  "days": 3572,
+  "raw_pp": -0.67737,
+  "raw_se": 0.98049,
+  "eq_pp": -1.32108,
+  "se": 0.98288,
+  "lo": -2.97744,
+  "hi": 0.26386,
+  "p": 0.9135,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -20.09721,
+  "sharpe_mint": 1.8969,
+  "sharpe_new": 1.80448,
+  "by_year": {
+   "2015": -1.12,
+   "2016": -2.03,
+   "2017": -3.3,
+   "2018": -2.78,
+   "2019": 0.41,
+   "2020": -4.04,
+   "2021": -2.71,
+   "2022": 3.01,
+   "2023": 1.71,
+   "2024": -2.67,
+   "2025": 0.59
+  },
+  "without_best_year_pp": -1.84466,
+  "by_market": {
+   "bull": -2.76,
+   "bear": -0.31,
+   "sideways": -0.34,
+   "calm": -2.71,
+   "stormy": 0.06
+  },
+  "kept_best_months": 97.13125,
+  "turnover_per_year": 9.46005,
+  "capital_share": 0.3285,
+  "chance_of_seeing": {
+   "+0.1": 0.061,
+   "+0.5": 0.128,
+   "+1": 0.265,
+   "+2": 0.652,
+   "+3": 0.92,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -1.81364,
+  "late_pp": -1.60571,
+  "alone_sharpe": -0.13165,
+  "alone_pct_a_year": -1.24486
+ },
+ "cause": "wrong implementation or assumptions",
+ "fault": "the idea",
+ "methods": [
+  "Byakugan",
+  "First principles"
+ ],
+ "diagnosis": "The index comes out about 13 days late. By then the price has moved.",
+ "correction": "Four related metals and miners, and the franc, back to 1985, with the true delay.",
+ "test": "War-risk index as published, next session.",
+ "new_data": "Silver, platinum and palladium from 2000, the franc and gold miners from 1985.",
+ "result": "New markets -0.010 (error 0.007); gold -0.005 (error 0.012). Pooled -0.008 (error 0.008), upper end 0.005. This slow clue needs only 0.012. Money, reused: -1.32 (error 0.98).",
+ "missing_evidence": "None for the index as published. A same-day war-news feed would be another idea.",
+ "next_step": "Drop.",
+ "class_proposed": 4,
+ "class_reason": "Rule 4(b): the pooled link ends at 0.005, below the 0.012 needed even for this slow clue.",
+ "pooled": {
+  "link": -0.00784,
+  "se": 0.00791,
+  "lo": -0.02085,
+  "hi": 0.00518,
+  "p": 0.83912,
+  "disagree_p": 0.77975,
+  "parts": [
+   {
+    "what": "Project 226's own number for Bitcoin or gold",
+    "link": -0.00544,
+    "se": 0.01167,
+    "own": true
+   },
+   {
+    "what": "silver, platinum, palladium, franc, gold miners",
+    "link": -0.00988,
+    "se": 0.00736,
+    "own": false
+   }
+  ]
+ },
+ "equivalence": {
+  "edge": -0.00784,
+  "se": 0.00791,
+  "hi": 0.00518,
+  "needed": 0.01152,
+  "below": true,
+  "p_below": 0.00721,
+  "power": 0.4251
+ },
+ "new_evidence": [
+  {
+   "what": "five related markets",
+   "link": -0.00988,
+   "se": 0.00736,
+   "p": 0.91024,
+   "n": 38658,
+   "new": true,
+   "net": false
+  }
+ ],
+ "gold": "not applicable: MINT's news calls were replayed on Bitcoin only",
+ "btc": {
+  "gain": -1.32108,
+  "se": 0.98288
+ }
+}

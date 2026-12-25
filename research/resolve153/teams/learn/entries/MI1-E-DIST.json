@@ -1,0 +1,155 @@
+{
+ "code": "MI1-E-DIST",
+ "team": "learn",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the idea",
+ "diagnosis": "Growth sizing needs the reward of each trend state. It must be guessed from the same short past, and it keeps holding part of the position when the trend is off.",
+ "correction": "Same rule, unchanged, on the 40 longest coins and 32 miners.",
+ "methods": [
+  "First principles",
+  "Shikamaru"
+ ],
+ "test": "Holding chosen from the whole range of outcomes minus trend times volatility sizing, equal risk.",
+ "new_data": "40 coins with the longest history; 32 new miners",
+ "result": "Coins: -0.84 (error 0.45), upper end -0.11, points for a book at 20% of MINT's risk. Miners: +0.03 (error 0.24), upper end +0.42. All with extra uncertainty: -0.37 (error 0.37), upper end +0.25. MINT with the overlay: -0.56 (error 0.67); Bitcoin -0.94, gold +0.31 (errors .7).",
+ "missing_evidence": "For gold: about four times the evidence to separate two nearly equal rules.",
+ "next_step": "Drop it for Bitcoin. No reason to build it for gold.",
+ "class_proposed": 5,
+ "class_reason": "Answered with no for Bitcoin-like markets, open for gold-like ones, where the two rules are equal.",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -0.9667,
+  "raw_se": 0.64244,
+  "eq_pp": -0.56493,
+  "se": 0.66733,
+  "lo": -1.62665,
+  "hi": 0.54709,
+  "p": 0.80875,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -17.59788,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.85711,
+  "by_year": {
+   "2015": -1.02,
+   "2016": 0.55,
+   "2017": 1.49,
+   "2018": -2.57,
+   "2019": -0.7,
+   "2020": -3.33,
+   "2021": -0.89,
+   "2022": -0.66,
+   "2023": 1.46,
+   "2024": 0.35,
+   "2025": -0.22
+  },
+  "without_best_year_pp": -0.96092,
+  "by_market": {
+   "bull": -0.41,
+   "bear": -2.43,
+   "sideways": 0.93,
+   "calm": -1.01,
+   "stormy": -0.12
+  },
+  "kept_best_months": 99.74815,
+  "turnover_per_year": null,
+  "capital_share": 0.34867,
+  "chance_of_seeing": {
+   "+0.1": 0.067,
+   "+0.5": 0.185,
+   "+1": 0.442,
+   "+2": 0.912,
+   "+3": 0.998,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.74413,
+  "gross_pp": -0.38583,
+  "own": {
+   "sr": -0.48454,
+   "se": 0.27335,
+   "p": 0.96185,
+   "lo": -0.9342,
+   "hi": -0.03487,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "link_with_mint": -0.20182,
+  "worth_if_perfectly_sized": 0.0
+ },
+ "btc": {
+  "gain": -0.93533,
+  "se": 0.66622,
+  "lo": -2.00126,
+  "hi": 0.19288,
+  "doubled_costs": -1.11037
+ },
+ "gold": {
+  "gain": 0.30523,
+  "se": 0.70428,
+  "lo": -0.86045,
+  "hi": 1.4352,
+  "doubled_costs": 0.25542
+ },
+ "new_evidence": [
+  {
+   "what": "idea minus rule, coins",
+   "sr": -0.30173,
+   "se": 0.16003,
+   "p": 0.97032,
+   "n": 409,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "idea minus rule, miners",
+   "sr": 0.01056,
+   "se": 0.08544,
+   "p": 0.45081,
+   "n": 1590,
+   "new": true,
+   "net": true
+  }
+ ],
+ "comparison": {
+  "gain": -0.84485,
+  "se": 0.44808,
+  "lo": -1.58194,
+  "hi": -0.10776,
+  "p": 0.97032,
+  "gross": -1.08565,
+  "doubled_costs": -0.60447,
+  "before_and_after_2015": [
+   [
+    -0.845,
+    0.448
+   ]
+  ],
+  "pooled_with_spread": {
+   "gain": -0.36699,
+   "se": 0.37316,
+   "lo": -0.98083,
+   "hi": 0.24685,
+   "p": 0.83731
+  },
+  "meaning": "Coins only"
+ },
+ "secondary": [
+  "Best holding differs by market type: coins against, miners neutral."
+ ],
+ "original_use": {
+  "gain": -3.6488,
+  "se": 2.24778,
+  "lo": -7.26225,
+  "hi": 0.10734,
+  "doubled_costs": -3.6528
+ },
+ "translations": {},
+ "primary_test": {
+  "p": 0.78893,
+  "holm_within_team": 1
+ }
+}

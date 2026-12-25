@@ -1,0 +1,187 @@
+{
+ "code": "COIN-DIPS",
+ "team": "quant",
+ "cause": "wrong implementation or assumptions",
+ "fault": "both",
+ "diagnosis": "Project 226 took Bitcoin's move out, which changed the question. Put back, the dips earn only what holding coins in an up-trend earns.",
+ "correction": "The original rule, not hedged, on coins ranked 41 to 150 by trading, against ordinary up-trend days of the same coins.",
+ "methods": [
+  "First principles",
+  "Return by Death"
+ ],
+ "test": "Separate book at up to 20% of MINT's risk (T1), the registered rule unchanged on new markets, after costs.",
+ "new_data": "Coins ranked 41 to 150, dead ones included, from February 2020; never opened for this rule.",
+ "result": "Reward for risk +0.40 (0.24). But a dip trade is -0.36% (error 0.82) against an ordinary five days in an up-trend. Dips add nothing to being in the trend. As a 20% book beside MINT: -0.51 points a year (error 0.72), -0.65 at doubled costs. Project 226's version gave -2.56 (1.06).",
+ "missing_evidence": "Many more separate coin falls. There were 62 months.",
+ "next_step": "Leave it out. MINT already owns coin up-trends through Bitcoin.",
+ "class_proposed": 5,
+ "class_reason": "The book has a positive reward but lowers MINT, because it repeats Bitcoin's trend. The dip clue itself is not shown.",
+ "own": {
+  "eq_pp": -0.51454,
+  "se": 0.71808,
+  "lo": -1.70835,
+  "hi": 0.64018,
+  "p": 0.7595,
+  "x2cost_pp": -0.64938,
+  "late_pp": 0.36415,
+  "gross_pp": -0.37975,
+  "raw_pp": 0.78922,
+  "without_best_year_pp": -1.19178,
+  "by_year": {
+   "2018": 0.43,
+   "2019": -1.86,
+   "2020": -3.58,
+   "2021": 4.55,
+   "2022": 0.36,
+   "2023": -1.69,
+   "2024": -0.85,
+   "2025": -0.92
+  },
+  "by_market": {
+   "bull": -1.33,
+   "bear": -0.19,
+   "sideways": 0.16,
+   "calm": -1.2,
+   "stormy": 0.13
+  },
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -10.88287,
+  "sharpe_mint": 1.65605,
+  "sharpe_new": 1.61828,
+  "kept_best_months": 97.74336,
+  "chance_of_seeing": {
+   "+0.1": 0.066,
+   "+0.5": 0.171,
+   "+1": 0.4,
+   "+2": 0.873,
+   "+3": 0.994,
+   "+5": 1.0
+  },
+  "capital_share": 0.61479,
+  "own": {
+   "sr": 0.34873,
+   "se": 0.21652,
+   "p": 0.05363,
+   "lo": -0.00745,
+   "hi": 0.70491,
+   "n": 2526,
+   "years": 6.92055
+  },
+  "link_with_mint": 0.17346,
+  "worth_if_perfectly_sized": 0.00197,
+  "window": [
+   "2018-08-01",
+   "2025-06-30"
+  ]
+ },
+ "btc": "not applicable",
+ "gold": "not applicable",
+ "new_evidence": [
+  {
+   "what": "book on new markets, 2020 to 2025",
+   "sr": 0.39582,
+   "se": 0.23808,
+   "p": 0.0482,
+   "n": null,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, doubled costs",
+   "sr": 0.34245,
+   "se": 0.23796,
+   "p": 0.07505,
+   "n": null,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, before costs",
+   "sr": 0.44913,
+   "se": 0.23886,
+   "p": 0.03003,
+   "n": null,
+   "new": true,
+   "net": false
+  }
+ ],
+ "pooled": {
+  "sr": 0.42655,
+  "se": 0.23377,
+  "p": 0.03403,
+  "lo": 0.04199,
+  "hi": 0.81111,
+  "disagree_p": 0.84447,
+  "parts": [
+   {
+    "what": "Project 226's book",
+    "sr": 0.495,
+    "se": 0.42,
+    "own": true
+   },
+   {
+    "what": "new markets",
+    "sr": 0.39582,
+    "se": 0.23808
+   }
+  ],
+  "worth_points_if_perfectly_sized": 0.66894,
+  "worth_points_upper_end": 2.34513
+ },
+ "stand_in": null,
+ "numbers": {
+  "smallest_gain_seen_80pct": 1.78549,
+  "years_needed_for_1_point": 31.56087,
+  "chance_of_plus_half": 0.17142,
+  "chance_of_plus_one": 0.40042
+ },
+ "p226_original": {
+  "gain": -2.55506,
+  "se": 1.06408,
+  "lo": -4.23857,
+  "hi": -0.75011,
+  "doubled": -3.11554
+ },
+ "periods": {
+  "to_2014": null,
+  "from_2015": {
+   "sr": 0.39582,
+   "se": 0.23808,
+   "p": 0.0482,
+   "lo": 0.00417,
+   "hi": 0.78746,
+   "n": 1961,
+   "years": 5.3726
+  }
+ },
+ "secondary": [
+  {
+   "what": "dips less ordinary up-trend days",
+   "value": {
+    "value": -0.36073,
+    "se": 0.82075,
+    "p": 0.66986,
+    "n": 1549,
+    "periods": 62,
+    "unit": "% a trade above an ordinary up-trend 5 days of the same coin",
+    "net_pct_a_trade": 0.59363,
+    "up_trend_holding": {
+     "sr": 0.55029,
+     "se": 0.58267,
+     "p": 0.17248,
+     "lo": -0.40821,
+     "hi": 1.50878,
+     "n": 2587,
+     "years": 7.08767
+    },
+    "dips_against_up_trend_holding": {
+     "gain": -5.45442,
+     "se": 12.28117,
+     "p": 0.68625,
+     "lo": -24.36971,
+     "hi": 16.09715
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "code": "MI1-E-REGIME",
+ "team": "risk",
+ "own": {
+  "eq_pp": 0.0,
+  "se": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "p": 1.0,
+  "note": "The gate never opened, so MINT is unchanged.",
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "share_of_days_acting": 0.0
+ },
+ "cause": "wrong implementation or assumptions",
+ "fault": "both",
+ "diagnosis": "The old comparison mixed two things: holding less, and holding less at the right time. MINT already sizes by volatility, so halving again counts the storm twice.",
+ "correction": "535 new markets against a twin with the same average holding.",
+ "methods": [
+  "Pokemon",
+  "Shikamaru",
+  "First principles"
+ ],
+ "test": "Half size while 20-day volatility is above its one-year median, against a constant size.",
+ "new_data": "261 shares 1985 to 2025 and 274 coins",
+ "result": "No risk benefit: worst months -1.84 against -1.83 monthly spreads, worst fall -8.09 against -7.89 (p .73); reward for risk +.002 (.018). On books already sized by volatility, as MINT's are, it makes bad months 10% worse (p for benefit 1.00) and reward -.030 (.015). MINT's worst fall drops from 16.0 to 11.2%, but a twin that simply holds less gets 12.9%, so most of the drop is lower holdings (p .57).",
+ "new_evidence": [
+  {
+   "what": "535 markets, against constant size",
+   "sr": 0.0016,
+   "se": 0.0177,
+   "p": 0.46399,
+   "n": 535,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "482 markets already sized by volatility (not in the plan)",
+   "sr": -0.0301,
+   "se": 0.01548,
+   "p": 0.97,
+   "n": 482,
+   "new": true,
+   "net": true
+  }
+ ],
+ "risk": {
+  "worst_fall": -8.08806,
+  "twin_worst_fall": -7.89487,
+  "tail": -1.8429,
+  "twin_tail": -1.82636,
+  "p": 0.73487,
+  "unit": "monthly spreads, average of new markets, same average holding",
+  "other_markets_agree": 0.46729,
+  "MINT": {
+   "worst_fall": -11.1734,
+   "twin_worst_fall": -12.92145,
+   "tail": -3.93636,
+   "twin_tail": -3.87277,
+   "p": 0.57396,
+   "tail_p": 0.57396,
+   "fall_p": 0.4362
+  }
+ },
+ "after_looking": [
+  "The comparison on volatility-sized books was run together with the planned one but was not in the plan."
+ ],
+ "missing_evidence": "The planned test alone leaves room for at most +.4 points a year. A planned test on volatility-sized books in years not used yet would close it.",
+ "next_step": "Do not use. If less risk is wanted, lower all holdings.",
+ "class_proposed": 5,
+ "class_reason": "Its use for risk is answered: no. For profit the planned range is -.4 to +.4 points; only the unplanned, more fitting comparison is wholly negative, and that may not decide a verdict.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -0.70732,
+   "se": 1.52262,
+   "lo": -3.26391,
+   "hi": 1.80654,
+   "doubled_cost": -1.06997,
+   "by_market": {
+    "bull": -3.82,
+    "bear": 0.55,
+    "sideways": 2.21,
+    "calm": 2.84,
+    "stormy": -4.26
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -11.1734
+  }
+ ],
+ "btc": {
+  "gain": -0.49434,
+  "se": 1.58542,
+  "lo": -3.14614,
+  "hi": 2.1571,
+  "doubled_cost": -0.76727,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -11.65139,
+   "twin_worst_fall": -13.05538,
+   "tail": -3.85416,
+   "twin_tail": -3.95659,
+   "p": 0.48893,
+   "tail_p": 0.39673,
+   "fall_p": 0.48893
+  }
+ },
+ "gold": {
+  "gain": -0.31563,
+  "se": 0.43264,
+  "lo": -1.02273,
+  "hi": 0.39526,
+  "doubled_cost": -0.37846,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -15.71222,
+   "twin_worst_fall": -16.09925,
+   "tail": -4.88568,
+   "twin_tail": -4.82527,
+   "p": 0.70856,
+   "tail_p": 0.70856,
+   "fall_p": 0.39767
+  }
+ }
+}

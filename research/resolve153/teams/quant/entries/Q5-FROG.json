@@ -1,0 +1,167 @@
+{
+ "code": "Q5-FROG",
+ "team": "quant",
+ "cause": "wrong implementation or assumptions",
+ "fault": "neither, too little data",
+ "diagnosis": "The published effect is in all shares, dead and small ones included. We only have large survivors.",
+ "correction": "The same rule on shares of 17 country groups and on coins with dead ones.",
+ "methods": [
+  "First principles"
+ ],
+ "test": "Separate book at up to 20% of MINT's risk (T1), the registered rule unchanged on new markets, after costs.",
+ "new_data": "204 shares never used for it, and 315 coins.",
+ "result": "Reward for risk +0.07 (0.18). Coins, dead ones included, 90 days: -0.25 (0.32). The old US shares gave -0.46 (0.17). As a 20% book beside MINT: -0.90 points a year (error 0.98), -1.10 at doubled costs. Project 226's version gave -2.07 (0.93).",
+ "missing_evidence": "A share file with dead and small shares. The free one (French library) is blocked here.",
+ "next_step": "Get that file, or drop it.",
+ "class_proposed": 5,
+ "class_reason": "On shares we can buy it earns nothing, but the published version was never tested here, so class 4 would only cover the stand-in.",
+ "own": {
+  "eq_pp": -0.8977,
+  "se": 0.97627,
+  "lo": -2.49088,
+  "hi": 0.73268,
+  "p": 0.82525,
+  "x2cost_pp": -1.10258,
+  "late_pp": -1.04864,
+  "gross_pp": -0.69331,
+  "raw_pp": -0.69343,
+  "without_best_year_pp": -1.17906,
+  "by_year": {
+   "2015": 1.47,
+   "2016": -4.33,
+   "2017": 1.68,
+   "2018": -1.6,
+   "2019": -0.81,
+   "2020": -1.95,
+   "2021": -4.78,
+   "2022": 0.14,
+   "2023": 0.58,
+   "2024": 1.18,
+   "2025": -0.36
+  },
+  "by_market": {
+   "bull": -1.38,
+   "bear": 1.66,
+   "sideways": -2.58,
+   "calm": 0.3,
+   "stormy": -2.1
+  },
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -17.86743,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.83382,
+  "kept_best_months": 96.97744,
+  "chance_of_seeing": {
+   "+0.1": 0.061,
+   "+0.5": 0.129,
+   "+1": 0.267,
+   "+2": 0.657,
+   "+3": 0.923,
+   "+5": 1.0
+  },
+  "capital_share": 0.23371,
+  "own": {
+   "sr": -0.18321,
+   "se": 0.33708,
+   "p": 0.70661,
+   "lo": -0.73772,
+   "hi": 0.37129,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "link_with_mint": -0.05237,
+  "worth_if_perfectly_sized": 0.0,
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ]
+ },
+ "btc": "not applicable",
+ "gold": "not applicable",
+ "new_evidence": [
+  {
+   "what": "book on new markets, 1996 to 2025",
+   "sr": 0.06931,
+   "se": 0.18086,
+   "p": 0.35076,
+   "n": 204,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, doubled costs",
+   "sr": 0.00325,
+   "se": 0.181,
+   "p": 0.49283,
+   "n": null,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, before costs",
+   "sr": 0.13538,
+   "se": 0.18069,
+   "p": 0.22685,
+   "n": null,
+   "new": true,
+   "net": false
+  }
+ ],
+ "pooled": {
+  "sr": -0.28452,
+  "se": 0.13503,
+  "p": 0.98244,
+  "lo": -0.50665,
+  "hi": -0.06239,
+  "disagree_p": 0.06576,
+  "parts": [
+   {
+    "what": "Project 226's book",
+    "sr": -0.459,
+    "se": 0.165,
+    "own": true
+   },
+   {
+    "what": "new markets",
+    "sr": 0.06931,
+    "se": 0.18086
+   }
+  ],
+  "worth_points_if_perfectly_sized": 0.0,
+  "worth_points_upper_end": 0.0
+ },
+ "stand_in": "Large surviving shares stand in for all shares.",
+ "numbers": {
+  "smallest_gain_seen_80pct": 2.42747,
+  "years_needed_for_1_point": 58.33688,
+  "chance_of_plus_half": 0.12867,
+  "chance_of_plus_one": 0.26745
+ },
+ "p226_original": {
+  "gain": -2.07047,
+  "se": 0.93089,
+  "lo": -3.63427,
+  "hi": -0.59223,
+  "doubled": -2.45947
+ },
+ "periods": {
+  "to_2014": {
+   "sr": 0.12353,
+   "se": 0.21477,
+   "p": 0.28259,
+   "lo": -0.22976,
+   "hi": 0.47682,
+   "n": 6848,
+   "years": 18.76164
+  },
+  "from_2015": {
+   "sr": -0.05895,
+   "se": 0.32948,
+   "p": 0.571,
+   "lo": -0.60094,
+   "hi": 0.48303,
+   "n": 3834,
+   "years": 10.50411
+  }
+ }
+}

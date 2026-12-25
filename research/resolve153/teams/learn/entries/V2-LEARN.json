@@ -1,0 +1,169 @@
+{
+ "code": "V2-LEARN",
+ "team": "learn",
+ "cause": "overfitting or unsuitable learner",
+ "fault": "the idea",
+ "diagnosis": "One market gives a learner about 52 lessons a year. Its forecasts on new weeks had a link of +0.0001 (error 0.0053): nothing. Shadow Clones: on 20 linked made-up markets this kind of learner began to pay at a weekly link of 0.043 and was seen 4 times in 5 only at 0.100; on two markets it needs 0.045 to pay.",
+ "correction": "The same design, each market learning from its own past, on 388 markets instead of two.",
+ "methods": [
+  "Shadow Clones"
+ ],
+ "test": "Own-market ridge refitted every month minus the same model frozen after 8 years, weekly books.",
+ "new_data": "355 large foreign shares and 33 gold and silver miners that no earlier study used, each from its ninth year to June 2025",
+ "result": "-0.10 (error 0.22), upper end +0.27, points for a book at 20% of MINT's risk. Second share set: -0.01 (error 0.30). Coins: +0.04 (error 1.02). MINT with the learning book: -1.11 (error 0.77). So monthly refits can be worth at most about a quarter of a point in such a book.",
+ "missing_evidence": "Nothing that would change a decision. A formal no needs an error about a third smaller.",
+ "next_step": "Refit once a year or never; it makes no difference.",
+ "class_proposed": 5,
+ "class_reason": "Refitting and staying frozen are equal within a quarter of a point; the upper end is small but above zero.",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -0.265,
+  "raw_se": 0.74535,
+  "eq_pp": -1.11177,
+  "se": 0.77206,
+  "lo": -2.40184,
+  "hi": 0.17902,
+  "p": 0.91825,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -17.06311,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.81884,
+  "by_year": {
+   "2015": 0.78,
+   "2016": -8.54,
+   "2017": 0.9,
+   "2018": -1.2,
+   "2019": -3.06,
+   "2020": -3.44,
+   "2021": 0.57,
+   "2022": 3.0,
+   "2023": 1.59,
+   "2024": -2.8,
+   "2025": 1.31
+  },
+  "without_best_year_pp": -1.61445,
+  "by_market": {
+   "bull": -2.02,
+   "bear": 0.04,
+   "sideways": -0.96,
+   "calm": -0.71,
+   "stormy": -1.52
+  },
+  "kept_best_months": 97.70989,
+  "turnover_per_year": null,
+  "capital_share": 0.29331,
+  "chance_of_seeing": {
+   "+0.1": 0.065,
+   "+0.5": 0.159,
+   "+1": 0.363,
+   "+2": 0.828,
+   "+3": 0.987,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -1.33592,
+  "gross_pp": -0.88779,
+  "own": {
+   "sr": -0.01276,
+   "se": 0.33219,
+   "p": 0.51532,
+   "lo": -0.55922,
+   "hi": 0.5337,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "link_with_mint": 0.12603,
+  "worth_if_perfectly_sized": 0.0
+ },
+ "btc": {
+  "gain": -0.7797,
+  "se": 0.71898,
+  "lo": -1.96803,
+  "hi": 0.38971,
+  "doubled_costs": -0.83896
+ },
+ "gold": {
+  "gain": -0.90176,
+  "se": 0.88562,
+  "lo": -2.34995,
+  "hi": 0.59781,
+  "doubled_costs": -1.18957
+ },
+ "new_evidence": [
+  {
+   "what": "monthly own-market learner, 388 markets",
+   "sr": 0.3303,
+   "se": 0.16958,
+   "p": 0.02572,
+   "n": 1613,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "monthly own-market learner",
+   "link": 0.00014,
+   "se": 0.00532,
+   "p": 0.48979,
+   "n": 358841,
+   "new": true,
+   "net": false
+  }
+ ],
+ "comparison": {
+  "gain": -0.09788,
+  "se": 0.22369,
+  "lo": -0.46585,
+  "hi": 0.27009,
+  "p": 0.66915,
+  "gross": -0.0807,
+  "doubled_costs": -0.11506,
+  "before_and_after_2015": [
+   [
+    0.043,
+    0.231
+   ],
+   [
+    -0.296,
+    0.489
+   ]
+  ],
+  "pooled_with_spread": {
+   "gain": -0.48702,
+   "se": 0.40341,
+   "lo": -1.15063,
+   "hi": 0.17659,
+   "p": 0.88633
+  }
+ },
+ "original_use": {
+  "gain": -2.65094,
+  "se": 1.41349,
+  "lo": -4.95227,
+  "hi": -0.25449,
+  "doubled_costs": -3.45113
+ },
+ "translations": {
+  "T2": {
+   "share_of_days_open": {
+    "btc": 0.0,
+    "gold": 0.0
+   },
+   "eq_pp": 0.0
+  },
+  "T3": {
+   "eq_pp": -0.38045,
+   "se": 0.70249,
+   "lo": -1.5552,
+   "hi": 0.73704,
+   "x2cost_pp": -0.52283
+  }
+ },
+ "primary_test": {
+  "p": 0.66915,
+  "holm_within_team": 1
+ }
+}

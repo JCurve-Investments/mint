@@ -1,0 +1,122 @@
+{
+ "code": "VO-EWMA",
+ "team": "risk",
+ "own": {
+  "window": [
+   "2020-03-04",
+   "2025-06-30"
+  ],
+  "days": 1945,
+  "raw_pp": -3.08657,
+  "raw_se": 0.92431,
+  "eq_pp": -3.42546,
+  "se": 0.90337,
+  "lo": -4.92842,
+  "hi": -1.98432,
+  "p": 1.0,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -14.71398,
+  "sharpe_mint": 1.72846,
+  "sharpe_new": 1.47891,
+  "by_year": {
+   "2020": -2.31,
+   "2021": -2.15,
+   "2022": -2.57,
+   "2023": -4.58,
+   "2024": -3.69,
+   "2025": -2.95
+  },
+  "without_best_year_pp": -3.72403,
+  "by_market": {
+   "bull": -4.89,
+   "bear": -2.34,
+   "sideways": -2.37,
+   "calm": -5.64,
+   "stormy": -1.57
+  },
+  "kept_best_months": 94.53395,
+  "turnover_per_year": null,
+  "capital_share": 0.09201,
+  "chance_of_seeing": {
+   "+0.1": 0.062,
+   "+0.5": 0.138,
+   "+1": 0.295,
+   "+2": 0.715,
+   "+3": 0.953,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -4.77853,
+  "late_pp": -3.32083,
+  "gross_pp": -2.07307,
+  "own": {
+   "sr": -1.59555,
+   "se": 0.42632,
+   "p": 0.99991,
+   "lo": -2.29684,
+   "hi": -0.89426,
+   "n": 1945,
+   "years": 5.32877
+  },
+  "link_with_mint": 0.0045,
+  "worth_if_perfectly_sized": 0.0
+ },
+ "cause": "trading costs",
+ "fault": "the idea",
+ "diagnosis": "Sellers of one-day cover are paid for it. A better gate buys fewer days and so loses less; it does not find cheap options.",
+ "correction": "Real traded prices in place of a formula, and Ethereum added.",
+ "methods": [
+  "First principles",
+  "Byakugan"
+ ],
+ "test": "Buy the one-day pair when the forecast is above the option's own; better forecast against slow average.",
+ "new_data": "traded one-day option prices of Bitcoin and Ethereum, 2020 to June 2025, for this question",
+ "result": "The better gate loses 43% of notional a year (error 11), the slow gate 73% (16), buying every day 140% (20). The better gate is ahead by 30% (14, p .02), mostly because it buys a third fewer days. For Bitcoin its trades are no better (-.38% against -.32%). In MINT -3.43 (error 0.90).",
+ "new_evidence": [
+  {
+   "what": "Ethereum, better gate minus slow gate, % of notional a year",
+   "link": 46.38292,
+   "se": 17.87751,
+   "p": 0.00474,
+   "new": true,
+   "net": true
+  }
+ ],
+ "comparison": {
+  "gain": 30.35372,
+  "se": 14.38173,
+  "lo": 6.69577,
+  "hi": 54.01167,
+  "p": 0.0174,
+  "unit": "% of notional a year, better gate against slow gate"
+ },
+ "btc": "Better gate, Bitcoin: -.38% a trade (.09).",
+ "gold": "Not applicable.",
+ "tail": {
+  "note": "A buyer can lose only the price paid; the loss is slow, not sudden."
+ },
+ "stand_in": "Headline counts were left out; in Project 226 they removed nothing.",
+ "missing_evidence": "None.",
+ "next_step": "Never buy one-day options. Use the forecast only as a stop sign for a seller.",
+ "class_proposed": 4,
+ "class_reason": "The upper end is below zero in the original use (-5.7) and as a separate book on real prices (-2.0). The gate is better than the old one, but both lose.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -7.54193,
+   "se": 1.05081,
+   "lo": -9.21345,
+   "hi": -5.71063,
+   "doubled_cost": -10.49634,
+   "by_market": {
+    "bull": -9.4,
+    "bear": -6.51,
+    "sideways": -6.19,
+    "calm": -8.31,
+    "stormy": -6.85
+   },
+   "worst_fall_mint": -10.58512,
+   "worst_fall_new": -18.60556
+  }
+ ]
+}

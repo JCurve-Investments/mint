@@ -1,0 +1,268 @@
+{
+ "code": "TM-CARRY",
+ "team": "micro",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the testing method",
+ "methods": [
+  "Byakugan",
+  "Pokemon",
+  "First principles"
+ ],
+ "diagnosis": "It was compared with MINT's own funding part, which is nearly the same thing. As an income above T-bills it had never been checked on other places.",
+ "correction": "Measured as a separate book above T-bills, with both legs charged, and repeated unchanged on places never used.",
+ "test": "In when 7-day funding is above 5% a year, out below 0, .10% a side on each leg, T-bills taken off; added at up to 20% of MINT's risk.",
+ "new_data": "48 coin-margined contracts (July 2022 on) and Ethereum on Deribit (2019 on): never used. The 285 other coins are partly seen (an earlier study held a weekly top ten).",
+ "result": "Funding pays above T-bills, but mostly in 2020 and 2021. New places: +5.29 (2.24) % a year, one-sided p 0.009; at doubled costs +2.7; since 2022 +1.42 (1.31). Beside MINT with its cut: +4.0 (2.7) points, but -0.2 without 2021, using twice the account. Clear condition on all coins: when the 7-day rate is 5 to 10 points above T-bills, the next month pays +6.2 (1.9) above T-bills; at 0 to 5 points it pays +0.2 (0.9), which does not cover the trade.",
+ "missing_evidence": "Proof that income above T-bills continues after 2021, and the price of an exchange failure, which no price file contains. In MINT's own history the smallest gain seen in 8 of 10 cases is 6.8 points a year; a true gain of 1 point needs about 221 years like these.",
+ "next_step": "Forward record of the 7-day rate minus T-bills. Enter only at 5 points or more above T-bills.",
+ "class_proposed": 2,
+ "class_reason": "Above 0 at normal and doubled costs, and the same sign on places never used. But MINT already holds a funding part, so little of it is extra, and since 2022 it is near 0.",
+ "own": {
+  "window": [
+   "2020-08-31",
+   "2025-06-30"
+  ],
+  "days": 1765,
+  "raw_pp": 4.08124,
+  "raw_se": 2.7799,
+  "eq_pp": 3.98922,
+  "se": 2.71755,
+  "lo": -0.93835,
+  "hi": 7.98277,
+  "p": 0.0835,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -11.64252,
+  "sharpe_mint": 1.67699,
+  "sharpe_new": 1.96551,
+  "by_year": {
+   "2020": 2.13,
+   "2021": 20.42,
+   "2022": -0.01,
+   "2023": -0.32,
+   "2024": -0.89,
+   "2025": -2.03
+  },
+  "without_best_year_pp": -0.22459,
+  "by_market": {
+   "bull": 7.14,
+   "bear": 1.76,
+   "sideways": 1.77,
+   "calm": -0.76,
+   "stormy": 8.64
+  },
+  "kept_best_months": 110.17717,
+  "turnover_per_year": null,
+  "capital_share": 2.0,
+  "chance_of_seeing": {
+   "+0.1": 0.054,
+   "+0.5": 0.072,
+   "+1": 0.101,
+   "+2": 0.182,
+   "+3": 0.294,
+   "+5": 0.577
+  },
+  "chance_of_seeing_own_size": 0.43,
+  "x2cost_pp": 3.17618,
+  "gross_pp": 4.76364,
+  "own": {
+   "sr": 3.96303,
+   "se": 2.01248,
+   "p": 0.02446,
+   "lo": 0.6525,
+   "hi": 7.27355,
+   "n": 1765,
+   "years": 4.83562
+  },
+  "link_with_mint": 0.00829,
+  "worth_if_perfectly_sized": 34.89332,
+  "alone": {
+   "value": 2.27463,
+   "se": 1.31803,
+   "lo": 0.10646,
+   "hi": 4.44279,
+   "p": 0.04219,
+   "n": 1826,
+   "x2": 1.91482,
+   "since_2022": {
+    "value": -0.43665,
+    "se": 0.33615,
+    "lo": -0.98961,
+    "hi": 0.11631,
+    "p": 0.90303,
+    "n": 1277
+   },
+   "by_year": {
+    "2020": 2.63,
+    "2021": 10.28,
+    "2022": -0.02,
+    "2023": -0.1,
+    "2024": -0.4,
+    "2025": -1.01
+   }
+  }
+ },
+ "new_evidence": [
+  {
+   "what": "coin-margined contracts and Deribit Ethereum, original rule above T-bills",
+   "value": 5.29371,
+   "se": 2.2421,
+   "p": 0.00911,
+   "n": 2222,
+   "unit": "% a year of the money in funding",
+   "new": true,
+   "net": true,
+   "x2": 2.73808
+  },
+  {
+   "what": "285 other coins (partly seen)",
+   "value": 9.42595,
+   "se": 4.84563,
+   "p": 0.02587,
+   "n": 1826,
+   "unit": "% a year of the money in funding",
+   "new": false,
+   "net": true
+  },
+  {
+   "what": "the same since 2022",
+   "value": -0.39747,
+   "se": 1.84973,
+   "p": 0.58507,
+   "n": 1277,
+   "unit": "% a year of the money in funding",
+   "new": false,
+   "net": true
+  }
+ ],
+ "smallest_gain_seen": 6.75712,
+ "years_for_one_point": 220.7878,
+ "confirm": {
+  "frozen_rule": "in above 5% a year, out below 0",
+  "data": "coin-margined contracts and Deribit Ethereum",
+  "net": 5.29371,
+  "p": 0.00911
+ },
+ "secondary": [
+  {
+   "what": "with funding paid in full",
+   "values": {
+    "value": 9.7199,
+    "se": 3.50574,
+    "lo": 3.95296,
+    "hi": 15.48684,
+    "p": 0.00278,
+    "n": 1826,
+    "x2": 8.76043,
+    "since_2022": {
+     "value": 2.75633,
+     "se": 1.29786,
+     "lo": 0.62135,
+     "hi": 4.89132,
+     "p": 0.01685,
+     "n": 1277
+    },
+    "by_year": {
+     "2020": 8.51,
+     "2021": 30.47,
+     "2022": -0.12,
+     "2023": 2.88,
+     "2024": 7.08,
+     "2025": -0.2
+    }
+   }
+  },
+  {
+   "what": "as an exchange of MINT's own part, T-bills alike",
+   "values": {
+    "gain": 0.12698,
+    "se": 0.21176,
+    "lo": -0.22419,
+    "hi": 0.47547,
+    "p": 0.277,
+    "x2": -0.62819
+   }
+  },
+  {
+   "what": "when it pays",
+   "values": {
+    "(-9.0, -0.1]": {
+     "value": -21.36044,
+     "se": 2.87597,
+     "lo": -26.09141,
+     "hi": -16.62947,
+     "p": 1.0,
+     "n": 13263,
+     "periods": 22
+    },
+    "(-0.1, -0.05]": {
+     "value": -6.19056,
+     "se": 1.1508,
+     "lo": -8.08362,
+     "hi": -4.2975,
+     "p": 1.0,
+     "n": 4837,
+     "periods": 22
+    },
+    "(-0.05, 0.0]": {
+     "value": -3.02825,
+     "se": 1.18298,
+     "lo": -4.97426,
+     "hi": -1.08225,
+     "p": 0.99476,
+     "n": 9551,
+     "periods": 22
+    },
+    "(0.0, 0.05]": {
+     "value": 0.22428,
+     "se": 0.89702,
+     "lo": -1.25132,
+     "hi": 1.69989,
+     "p": 0.40128,
+     "n": 16367,
+     "periods": 22
+    },
+    "(0.05, 0.1]": {
+     "value": 6.17145,
+     "se": 1.87989,
+     "lo": 3.07904,
+     "hi": 9.26387,
+     "p": 0.00051,
+     "n": 15411,
+     "periods": 22
+    },
+    "(0.1, 0.2]": {
+     "value": 16.37928,
+     "se": 2.63451,
+     "lo": 12.04551,
+     "hi": 20.71305,
+     "p": 0.0,
+     "n": 12281,
+     "periods": 19
+    },
+    "(0.2, 0.4]": {
+     "value": 29.0746,
+     "se": 6.61733,
+     "lo": 18.18909,
+     "hi": 39.9601,
+     "p": 1e-05,
+     "n": 6965,
+     "periods": 14
+    },
+    "(0.4, 99.0]": {
+     "value": 55.67585,
+     "se": 16.4308,
+     "lo": 28.64718,
+     "hi": 82.70453,
+     "p": 0.00035,
+     "n": 9325,
+     "periods": 12
+    }
+   }
+  }
+ ],
+ "btc": {
+  "gain": 3.98922,
+  "se": 2.71755
+ },
+ "gold": "not applicable: Bitcoin or coins only"
+}

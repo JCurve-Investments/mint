@@ -1,0 +1,170 @@
+{
+ "code": "SLOW-DRIFT",
+ "team": "quant",
+ "cause": "wrong implementation or assumptions",
+ "fault": "neither, too little data",
+ "diagnosis": "The model was fitted on eight coins and judged on one. Its slow fit suits slow markets.",
+ "correction": "The fitted models of Project 226, frozen, on new markets and coins.",
+ "methods": [
+  "Pokemon",
+  "First principles"
+ ],
+ "test": "Original use (replacement of MINT's rule), compared with MINT's rule on the same prices, after costs, on markets never used for it.",
+ "new_data": "204 foreign and extra US shares, 207 US shares, 33 share indexes (S&P 500 from 1928), raw materials, eight exchange rates from 1971 and 274 coins, none used for this rule before.",
+ "result": "MINT's own history: -5.02 points a year (error 4.27), reused from Project 226. New: 204 foreign and extra US shares, 207 US shares, 33 share indexes (S&P 500 from 1928), raw materials, eight exchange rates from 1971 and 274 coins, none used for this rule before. The new rule's reward for risk differs from the old rule's by +0.048 a year (error 0.026) on 736 markets never used for it. With earlier evidence from other markets that is +0.64 points for MINT, at most +1.21. In the fixed state of stormy, strongly moving markets it is -0.109 (0.089). On coins it is worse by 0.25 (0.10), on shares better by 0.08 (0.02).",
+ "missing_evidence": "Bitcoin-like markets with other years than 2018 to 2025.",
+ "next_step": "Leave Bitcoin on 30 days.",
+ "class_proposed": 5,
+ "class_reason": "Bitcoin and the coins both say worse, shares say slightly better. Coins alone would give class 4, but choosing them after looking is not allowed.",
+ "own": {
+  "eq_pp": -5.01567,
+  "se": 4.27124,
+  "lo": -11.73564,
+  "hi": 2.27336,
+  "p": 0.87425,
+  "x2cost_pp": -4.38202,
+  "late_pp": -4.99208,
+  "raw_pp": -6.47046,
+  "without_best_year_pp": -7.87909,
+  "by_year": {
+   "2019": -18.86,
+   "2020": -9.68,
+   "2021": -8.29,
+   "2022": 9.22,
+   "2023": -11.84,
+   "2024": 8.73,
+   "2025": -1.89
+  },
+  "by_market": {
+   "bull": -9.88,
+   "bear": -4.58,
+   "sideways": 1.37,
+   "calm": -4.8,
+   "stormy": -5.11
+  },
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -15.57177,
+  "sharpe_mint": 1.79928,
+  "sharpe_new": 1.44104,
+  "kept_best_months": 79.15123,
+  "chance_of_seeing": {
+   "+0.1": 0.052,
+   "+0.5": 0.063,
+   "+1": 0.079,
+   "+2": 0.12,
+   "+3": 0.173,
+   "+5": 0.318
+  },
+  "capital_share": 0.0,
+  "window": [
+   "2019-01-01",
+   "2025-06-30"
+  ]
+ },
+ "new_evidence": [
+  {
+   "what": "736 markets never used for this question",
+   "sr": 0.04768,
+   "se": 0.02572,
+   "p": 0.03188,
+   "n": 736,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, doubled costs",
+   "sr": 0.09926,
+   "se": 0.02623,
+   "p": 8e-05,
+   "n": 736,
+   "new": true,
+   "net": true
+  }
+ ],
+ "pooled": {
+  "sr": -0.031,
+  "se": 0.13719,
+  "p": 0.58939,
+  "lo": -0.25667,
+  "hi": 0.19467,
+  "disagree_p": 0.23241,
+  "parts": [
+   {
+    "what": "MINT itself, July 2015 to June 2025",
+    "sr": -0.3721,
+    "se": 0.31687,
+    "own": true
+   },
+   {
+    "what": "736 markets never used for this question",
+    "sr": 0.04768,
+    "se": 0.02572,
+    "own": false
+   }
+  ],
+  "points": -0.41789,
+  "points_hi": 2.62402
+ },
+ "comparison": {
+  "what": "new rule less old rule on other markets, yearly reward for risk; points = what it would mean for MINT",
+  "gain": 0.04768,
+  "se": 0.02572,
+  "lo": 0.00537,
+  "hi": 0.08999,
+  "p": 0.03188,
+  "points": 0.64269,
+  "points_se": 0.34669,
+  "points_hi": 1.213
+ },
+ "risk": null,
+ "secondary": [
+  {
+   "what": "by class of market (difference, error, markets)",
+   "value": {
+    "shares": [
+     0.082,
+     0.023,
+     411
+    ],
+    "index": [
+     0.003,
+     0.048,
+     33
+    ],
+    "raw": [
+     -0.012,
+     0.068,
+     10
+    ],
+    "money": [
+     0.028,
+     0.076,
+     8
+    ],
+    "coins": [
+     -0.245,
+     0.103,
+     274
+    ]
+   }
+  },
+  {
+   "what": "stormy and strongly moving days",
+   "value": [
+    -0.10857,
+    0.08906
+   ]
+  }
+ ],
+ "numbers": {
+  "smallest_gain_seen_80pct": 10.62033,
+  "years_needed_for_1_point": 1116.63514,
+  "chance_of_plus_half": 0.06328,
+  "chance_of_plus_one": 0.07916
+ },
+ "btc": {
+  "gain": -5.01567,
+  "se": 4.27124
+ },
+ "gold": "not applicable, only the Bitcoin half changes"
+}

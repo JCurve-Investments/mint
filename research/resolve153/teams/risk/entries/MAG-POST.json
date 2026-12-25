@@ -1,0 +1,225 @@
+{
+ "code": "MAG-POST",
+ "team": "risk",
+ "own": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": 0.29472,
+  "raw_se": 0.27113,
+  "eq_pp": -0.12786,
+  "se": 0.14764,
+  "lo": -0.37947,
+  "hi": 0.09424,
+  "p": 0.815,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.16786,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.87218,
+  "by_year": {
+   "2015": -0.39,
+   "2016": -0.61,
+   "2017": -0.44,
+   "2018": 0.0,
+   "2019": 1.87,
+   "2020": -0.5,
+   "2021": -0.49,
+   "2022": -0.32,
+   "2023": -0.24,
+   "2024": -0.12,
+   "2025": -0.04
+  },
+  "without_best_year_pp": -0.20309,
+  "by_market": {
+   "bull": -0.03,
+   "bear": -0.48,
+   "sideways": 0.09,
+   "calm": -0.33,
+   "stormy": 0.07
+  },
+  "kept_best_months": 100.34942,
+  "turnover_per_year": null,
+  "capital_share": null,
+  "chance_of_seeing": {
+   "+0.1": 0.167,
+   "+0.5": 0.959,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "share_of_days_acting": 0.79334
+ },
+ "cause": "wrong implementation or assumptions",
+ "fault": "the idea",
+ "diagnosis": "Today's risk forecast already contains the aftershock, so widening again counts it twice.",
+ "correction": "Same rule on 29 new markets.",
+ "methods": [
+  "Pokemon",
+  "First principles"
+ ],
+ "test": "Range error on days one to five after a release, widened against plain.",
+ "new_data": "29 currencies, rate futures, metals, sector and small-company funds around US inflation, jobs and Fed releases, 2000 to June 2025",
+ "result": "Widening makes the ranges worse: error up .20% (error .08%), worse in 20 of 29 markets, in all three periods. Bitcoin and gold said the same (-.04%, error .07%).",
+ "new_evidence": [
+  {
+   "what": "29 currencies, rate futures, metals, sector and small-company funds around US inflation, jobs and Fed releases, 2000 to June 2025",
+   "sr": null,
+   "measure": "lower forecast loss, new minus old",
+   "link": -0.00196,
+   "se": 0.00075,
+   "p": 0.99547,
+   "n": 3265,
+   "markets": 29,
+   "better": 9,
+   "periods": [
+    {
+     "name": "2000-2009",
+     "value": -0.00302,
+     "se": 0.00173
+    },
+    {
+     "name": "2010-2017",
+     "value": -0.00017,
+     "se": 0.0007
+    },
+    {
+     "name": "2018-2025",
+     "value": -0.00258,
+     "se": 0.00056
+    }
+   ],
+   "groups": null,
+   "new": true,
+   "net": false
+  }
+ ],
+ "forecast": {
+  "value": -0.00196,
+  "se": 0.00075,
+  "p": 0.99547,
+  "periods": [
+   {
+    "name": "2000-2009",
+    "value": -0.00302,
+    "se": 0.00173
+   },
+   {
+    "name": "2010-2017",
+    "value": -0.00017,
+    "se": 0.0007
+   },
+   {
+    "name": "2018-2025",
+    "value": -0.00258,
+    "se": 0.00056
+   }
+  ],
+  "markets": 29,
+  "better": 9
+ },
+ "risk": {
+  "worst_fall": -13.71489,
+  "twin_worst_fall": -13.59567,
+  "tail": -2.05768,
+  "twin_tail": -2.0469,
+  "p": 0.94521,
+  "tail_p": 0.94521,
+  "fall_p": 0.78131,
+  "unit": "monthly spreads, average of the new markets, same average holding, sized on the old forecast",
+  "against_constant": {
+   "tail_gain": 0.41719,
+   "tail_p": 0.00151,
+   "fall_gain": 1.20882,
+   "fall_p": 0.17413
+  },
+  "other_markets_agree": 0.55172,
+  "MINT": {
+   "worst_fall": -16.16786,
+   "twin_worst_fall": -16.33013,
+   "tail": -4.92892,
+   "twin_tail": -4.93005,
+   "p": 0.49031,
+   "tail_p": 0.49031,
+   "fall_p": 0.18899
+  }
+ },
+ "comparison": {
+  "gain": -0.00196,
+  "se": 0.00075,
+  "lo": -0.0032,
+  "hi": -0.00073,
+  "p": 0.99547,
+  "unit": "share of the range error, wide against plain"
+ },
+ "equivalence": {
+  "edge": -0.00173,
+  "se": 0.00066,
+  "hi": -0.00064,
+  "needed": 0.06435,
+  "below": true,
+  "p_below": 0.0,
+  "power": 1.0,
+  "unit": "points a year; value of the forecast gain at the ceiling of Project 226 (.38 + one error), against the yearly cost of the resizing"
+ },
+ "missing_evidence": "None needed.",
+ "next_step": "Leave out.",
+ "class_proposed": 4,
+ "class_reason": "Comparison of two versions: the upper end for the wider range is below zero on new markets.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -0.03246,
+   "se": 0.16956,
+   "lo": -0.32532,
+   "hi": 0.22945,
+   "doubled_cost": -0.09681,
+   "by_market": {
+    "bull": 0.21,
+    "bear": -0.47,
+    "sideways": 0.07,
+    "calm": -0.18,
+    "stormy": 0.11
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -16.16786
+  }
+ ],
+ "btc": {
+  "gain": 0.00225,
+  "se": 0.16798,
+  "lo": -0.28708,
+  "hi": 0.25836,
+  "doubled_cost": -0.04982,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -16.16786,
+   "twin_worst_fall": -16.33013,
+   "tail": -4.92702,
+   "twin_tail": -4.92816,
+   "p": 0.49061,
+   "tail_p": 0.49061,
+   "fall_p": 0.19192
+  }
+ },
+ "gold": {
+  "gain": -0.03575,
+  "se": 0.02868,
+  "lo": -0.08156,
+  "hi": 0.0134,
+  "doubled_cost": -0.04829,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -16.0126,
+   "twin_worst_fall": -16.0126,
+   "tail": -4.83863,
+   "twin_tail": -4.83862,
+   "p": 0.50134,
+   "tail_p": 0.50134,
+   "fall_p": 0.5
+  }
+ }
+}

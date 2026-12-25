@@ -1,0 +1,99 @@
+{
+ "code": "C5-DIPS",
+ "team": "learn",
+ "cause": "forecast not turned into profit",
+ "fault": "both",
+ "diagnosis": "The score has a weak real link with a dip's result (+0.037, error 0.019; in training .100, so two thirds was memory). It prefers dips when many shares fall together, so its trades come in clusters and the risk rises with the profit.",
+ "correction": "Original five clues, trained to 2004, on 23,641 dips of new markets instead of 64 funds.",
+ "methods": [
+  "Shadow Clones",
+  "Return by Death",
+  "Shikamaru"
+ ],
+ "test": "Better half of dips minus all dips, buy at the next open, 5 sessions, after costs.",
+ "new_data": "355 large foreign shares and 33 gold and silver miners that no earlier study used, 2005 to June 2025",
+ "result": "Better half +0.106, all +0.077 of a normal move; difference +0.028 (error 0.026), p 0.13. For its risk: -0.32 (error 0.31) points. Dips as such still paid in these shares (+0.077 after costs), half as much since 2015 as before; surviving shares flatter this. MINT with the old book -.40 (error 1.11).",
+ "missing_evidence": "Dead shares in the sample, and about three times as many separate dip waves.",
+ "next_step": "Buy all dips or none; do not choose among them. Plain dips belong to the income teams.",
+ "class_proposed": 5,
+ "class_reason": "The better half of dips earned a little more per trade but less for its risk; neither difference is certain.",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": 0.16319,
+  "raw_se": 0.98439,
+  "eq_pp": -0.39669,
+  "se": 1.11257,
+  "lo": -2.13504,
+  "hi": 1.50111,
+  "p": 0.649,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -23.03179,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.86888,
+  "by_year": {
+   "2015": 0.17,
+   "2016": 2.56,
+   "2017": 3.04,
+   "2018": -8.14,
+   "2019": -0.82,
+   "2020": -0.11,
+   "2021": 4.04,
+   "2022": -0.53,
+   "2023": -3.67,
+   "2024": 0.36,
+   "2025": -0.78
+  },
+  "without_best_year_pp": -0.92624,
+  "by_market": {
+   "bull": 0.47,
+   "bear": -3.27,
+   "sideways": 1.07,
+   "calm": -0.87,
+   "stormy": 0.08
+  },
+  "kept_best_months": 100.05656,
+  "turnover_per_year": 7.49689,
+  "capital_share": 1.02697,
+  "chance_of_seeing": {
+   "+0.1": 0.06,
+   "+0.5": 0.116,
+   "+1": 0.228,
+   "+2": 0.561,
+   "+3": 0.854,
+   "+5": 0.998
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.60254,
+  "reused": "Project 226's saved account, rescaled to 20% of MINT's risk"
+ },
+ "btc": "Not split: Project 226 saved one book over many markets.",
+ "gold": "Not split: Project 226 saved one book over many markets.",
+ "new_evidence": [
+  {
+   "what": "dip score, 23,641 dips",
+   "link": 0.0368,
+   "se": 0.01949,
+   "p": 0.02948,
+   "n": 23641,
+   "new": true,
+   "net": false
+  }
+ ],
+ "comparison": {
+  "gain": -0.32286,
+  "se": 0.30732,
+  "lo": -0.8284,
+  "hi": 0.18268,
+  "p": 0.85327,
+  "doubled_costs": -0.02266,
+  "meaning": "Reward for risk, better half against all dips."
+ },
+ "primary_test": {
+  "p": 0.1345,
+  "holm_within_team": 1
+ }
+}

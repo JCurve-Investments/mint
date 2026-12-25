@@ -1,0 +1,311 @@
+{
+ "code": "ORDERS-PATIENT",
+ "team": "micro",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the testing method",
+ "methods": [
+  "Shikamaru",
+  "Byakugan"
+ ],
+ "diagnosis": "Two unlike things were mixed: the fee saved by a resting order and the price lost when it is not filled.",
+ "correction": "They were separated. The result is the fee gap a resting order needs.",
+ "test": "At each change of the trend the order rests 30 minutes at the price of the decision; if the price does not trade .01% through it, it goes at the market price.",
+ "new_data": "21,269 orders on 40 coins never used in minutes.",
+ "result": "Before fees a resting order loses 0.014% (0.005) on Bitcoin and 0.031% (0.002) on coins: 5% are not filled, and those prices run away. So it pays only if the fee for resting is lower by more than 0.014% on Bitcoin (range 0.006 to 0.023) or 0.033% on coins. At a gap of .02% MINT gains nothing (+.00, error .04); at .03% about +.07 (.04) points a year; each further .01% adds about the same again.",
+ "missing_evidence": "The fee list of the exchange and the account's level. Bars cannot show the place in the queue. In MINT's own history the smallest gain seen in 8 of 10 cases is 0.1 points a year; a true gain of 1 point needs about 0 years like these.",
+ "next_step": "Use resting orders for Bitcoin wherever the fee gap is .03% or more. It changes execution, not decisions.",
+ "class_proposed": 5,
+ "class_reason": "The answer is a price condition, now known within .01%. At the .02% assumed before, the range includes 0.",
+ "own": {
+  "window": [
+   "2017-09-01",
+   "2025-06-30"
+  ],
+  "days": 2860,
+  "raw_pp": 0.00321,
+  "raw_se": 0.04077,
+  "eq_pp": 0.00259,
+  "se": 0.04287,
+  "lo": -0.05807,
+  "hi": 0.0792,
+  "p": 0.5295,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.03843,
+  "sharpe_mint": 1.62135,
+  "sharpe_new": 1.62154,
+  "by_year": {
+   "2017": -0.01,
+   "2018": -0.03,
+   "2019": -0.01,
+   "2020": -0.03,
+   "2021": 0.04,
+   "2022": 0.15,
+   "2023": -0.24,
+   "2024": 0.12,
+   "2025": 0.03
+  },
+  "without_best_year_pp": -0.01934,
+  "by_market": {
+   "bull": 0.05,
+   "bear": -0.01,
+   "sideways": -0.03,
+   "calm": -0.02,
+   "stormy": 0.02
+  },
+  "kept_best_months": 99.93859,
+  "turnover_per_year": null,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.754,
+   "+0.5": 1.0,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.057,
+  "x2cost_pp": -0.13408,
+  "late_pp": -0.11772,
+  "orders": 991,
+  "orders_a_year": 126.5645,
+  "filled": 0.94652,
+  "saved_a_order_pct": 0.00091,
+  "saved_a_order_se_pct": 0.00437,
+  "note": "x2cost here = no saving from resting; late = the order goes in 5 minutes later",
+  "source": "Project 226, reused"
+ },
+ "new_evidence": [
+  {
+   "what": "40 new coins, saving before fees",
+   "value": -0.03121,
+   "se": 0.00189,
+   "p": 1.0,
+   "n": 21269,
+   "unit": "% of an order",
+   "new": true,
+   "net": false
+  },
+  {
+   "what": "Bitcoin with a fee gap of .03%",
+   "value": 0.01475,
+   "se": 0.00522,
+   "p": 0.00237,
+   "n": 586,
+   "unit": "% of an order",
+   "new": false,
+   "net": true
+  }
+ ],
+ "smallest_gain_seen": 0.1066,
+ "years_for_one_point": 0.08903,
+ "comparison": {
+  "gain": 0.00259,
+  "se": 0.04287,
+  "lo": -0.05807,
+  "hi": 0.0792
+ },
+ "secondary": [
+  {
+   "what": "by market",
+   "values": {
+    "coins40": {
+     "orders": 21269,
+     "filled": 0.95674,
+     "saving_before_fees_pct": {
+      "value": -0.03121,
+      "se": 0.00189,
+      "lo": -0.03432,
+      "hi": -0.0281,
+      "p": 1.0,
+      "n": 21269,
+      "periods": 270
+     },
+     "with_002": {
+      "value": -0.01208,
+      "se": 0.00192,
+      "lo": -0.01523,
+      "hi": -0.00892,
+      "p": 1.0,
+      "n": 21269,
+      "periods": 270
+     },
+     "with_003": {
+      "value": -0.00251,
+      "se": 0.00193,
+      "lo": -0.00569,
+      "hi": 0.00067,
+      "p": 0.9029,
+      "n": 21269,
+      "periods": 270
+     },
+     "fee_gap_needed_pct": 0.03262,
+     "fee_gap_needed_range": [
+      0.02937,
+      0.03587
+     ],
+     "drift_if_all_wait": {
+      "value": -0.00706,
+      "se": 0.0181,
+      "lo": -0.03684,
+      "hi": 0.02272,
+      "p": 0.65176,
+      "n": 21269,
+      "periods": 270
+     },
+     "unfilled_cost": -0.72154,
+     "buys": {
+      "value": -0.03105,
+      "se": 0.00242,
+      "lo": -0.03503,
+      "hi": -0.02706,
+      "p": 1.0,
+      "n": 10657,
+      "periods": 265
+     },
+     "sells": {
+      "value": -0.03138,
+      "se": 0.00272,
+      "lo": -0.03586,
+      "hi": -0.02689,
+      "p": 1.0,
+      "n": 10612,
+      "periods": 264
+     }
+    },
+    "BTC": {
+     "orders": 586,
+     "filled": 0.95051,
+     "saving_before_fees_pct": {
+      "value": -0.01376,
+      "se": 0.00509,
+      "lo": -0.02213,
+      "hi": -0.00539,
+      "p": 0.99659,
+      "n": 586,
+      "periods": 100
+     },
+     "with_002": {
+      "value": 0.00525,
+      "se": 0.00518,
+      "lo": -0.00327,
+      "hi": 0.01376,
+      "p": 0.15541,
+      "n": 586,
+      "periods": 100
+     },
+     "with_003": {
+      "value": 0.01475,
+      "se": 0.00522,
+      "lo": 0.00616,
+      "hi": 0.02335,
+      "p": 0.00237,
+      "n": 586,
+      "periods": 100
+     },
+     "fee_gap_needed_pct": 0.01448,
+     "fee_gap_needed_range": [
+      0.00567,
+      0.02329
+     ],
+     "drift_if_all_wait": {
+      "value": -0.01714,
+      "se": 0.02238,
+      "lo": -0.05396,
+      "hi": 0.01967,
+      "p": 0.77816,
+      "n": 586,
+      "periods": 100
+     },
+     "unfilled_cost": -0.27812,
+     "buys": {
+      "value": -0.0178,
+      "se": 0.00959,
+      "lo": -0.03357,
+      "hi": -0.00203,
+      "p": 0.96835,
+      "n": 293,
+      "periods": 81
+     },
+     "sells": {
+      "value": -0.00972,
+      "se": 0.00369,
+      "lo": -0.0158,
+      "hi": -0.00365,
+      "p": 0.99576,
+      "n": 293,
+      "periods": 77
+     }
+    },
+    "ETH": {
+     "orders": 550,
+     "filled": 0.94364,
+     "saving_before_fees_pct": {
+      "value": -0.02441,
+      "se": 0.00587,
+      "lo": -0.03407,
+      "hi": -0.01475,
+      "p": 0.99998,
+      "n": 550,
+      "periods": 96
+     },
+     "with_002": {
+      "value": -0.00554,
+      "se": 0.00599,
+      "lo": -0.0154,
+      "hi": 0.00432,
+      "p": 0.82226,
+      "n": 550,
+      "periods": 96
+     },
+     "with_003": {
+      "value": 0.0039,
+      "se": 0.00606,
+      "lo": -0.00607,
+      "hi": 0.01386,
+      "p": 0.25998,
+      "n": 550,
+      "periods": 96
+     },
+     "fee_gap_needed_pct": 0.02587,
+     "fee_gap_needed_range": [
+      0.01564,
+      0.0361
+     ],
+     "drift_if_all_wait": {
+      "value": -0.02788,
+      "se": 0.03149,
+      "lo": -0.07969,
+      "hi": 0.02392,
+      "p": 0.81202,
+      "n": 550,
+      "periods": 96
+     },
+     "unfilled_cost": -0.43311,
+     "buys": {
+      "value": -0.0423,
+      "se": 0.0114,
+      "lo": -0.06106,
+      "hi": -0.02354,
+      "p": 0.9999,
+      "n": 273,
+      "periods": 80
+     },
+     "sells": {
+      "value": -0.00678,
+      "se": 0.00234,
+      "lo": -0.01064,
+      "hi": -0.00292,
+      "p": 0.99809,
+      "n": 277,
+      "periods": 78
+     }
+    }
+   }
+  }
+ ],
+ "btc": {
+  "gain": 0.00259,
+  "se": 0.04287
+ },
+ "gold": "not applicable: Bitcoin or coins only"
+}

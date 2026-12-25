@@ -1,0 +1,34 @@
+{
+ "code": "FG-XFUND",
+ "status": "awaiting",
+ "why_open": "costs",
+ "why_open_text": "The old tests used Bitcoin, Ethereum and Binance's own two contract types, and charged .40 to .60% for a round trip. On those pairs the gap closed after 2021. Nobody had looked at smaller coins on a second exchange, or at what the trade costs with the fee of a perpetual future.",
+ "new_work": "The frozen rule (in at a 7-day gap of 10% a year, out at 2%) was run on 86 new pairs: Binance contracts in BUSD and USDC, and 16 Deribit contracts in USDC. Then two faults were removed: contracts nobody trades, and the missing price gap between the two contracts. Real trades were used to measure Deribit's spread.",
+ "new_data": "Binance BUSD and USDC funding 2021 to 2025, Deribit funding and prices of 16 coins from March 2022, 150,000 Deribit trades on seven days.",
+ "result": "At first sight a trade earned 1.40% (.27) against a cost of .59%. That was false: most of it came from Deribit contracts that traded less than $100,000 a day (one traded $32). With only contracts above $500,000 a day and price gaps counted, the Deribit pairs earned .32% (.11) before costs, which fails at the registered cost of .58%. The real cost is lower: the fee is .05% a side and the measured spread adds 0 to .025%. At .06% a side the Deribit book makes 2.9% (1.0) a year, or +.59 (.22) points for MINT with a fifth of the account on each exchange, and +.16 (.21) at doubled costs. All 14 other settings at this cost are above zero, but a one-day delay halves it, Bitcoin and Ethereum give nothing, three coins (Solana, Dogecoin, Avalanche) give most, and the last 12 months gave 1.4% (1.2). The low cost and the volume limit were chosen after seeing the first result, so the 99% chance is too high by an unknown amount.",
+ "est": 0.59,
+ "se": 0.22,
+ "x2": 0.16,
+ "est_from": "new test (after looking: cost and volume limit)",
+ "upper95": 0.952,
+ "chance": 0.991,
+ "chance_to_settle_in_5_years": 0.96,
+ "confirm_p": 0.998,
+ "confirm_what": "Registered test, corrected for contracts that do not trade: Deribit pairs above $500,000 a day, gain a trade above the registered cost of .40 to .60% (gain .32, error .11). The uncorrected registered number passed (p .001) and is void.",
+ "years_to_settle": 1,
+ "missing": "The same frozen rule (volume above $500,000 a day, .06% a side) on funding and prices of the same coins at one more exchange up to June 2025 (OKX, Hyperliquid, Bitfinex or KuCoin have free history), about 10 coins and 2 to 3 years, some 100 trades. Supported if the gain after .24% a round trip is above zero with p below .05; rejected if its upper end is below .24%.",
+ "why_not_now": "This machine may not reach those exchanges. Bybit refuses our country. Kraken's free answer cannot be cut at June 2025. Tardis has used up its free amount until mid January 2027.",
+ "reopen_if": "Permission to reach one of those exchanges, or the opening of the locked months.",
+ "next_step": "Ask for access to one more exchange's public funding history and run the frozen rule once. Paper only.",
+ "mechanism": "Traders on the smaller exchange pay more to hold a popular coin because few firms move money there.",
+ "methods": [
+  "Byakugan",
+  "Shikamaru",
+  "First principles"
+ ],
+ "changed_from_before": [
+  true,
+  "New pairs still paid after 2022 where money moves slowly, and the true cost is less than half of what was charged."
+ ],
+ "rule_says": "open"
+}

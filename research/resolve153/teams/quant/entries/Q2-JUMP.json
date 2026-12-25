@@ -1,0 +1,185 @@
+{
+ "code": "Q2-JUMP",
+ "team": "quant",
+ "cause": "overfitting or unsuitable learner",
+ "fault": "the idea",
+ "diagnosis": "The switch is late: it leaves after falls and returns after rises.",
+ "correction": "The same code on up to 40 new markets in each class.",
+ "methods": [
+  "Pokemon"
+ ],
+ "test": "Original use (replacement of MINT's rule), compared with MINT's rule on the same prices, after costs, on markets never used for it.",
+ "new_data": "171 of the new markets (40 names a class at most).",
+ "result": "MINT's own history: -3.31 points a year (error 2.15), reused from Project 226. New: 171 of the new markets (40 names a class at most). The new rule's reward for risk differs from the old rule's by -0.059 a year (error 0.028) on 164 markets never used for it. With earlier evidence from other markets that is -1.06 points for MINT, at most -0.36. In the fixed state of stormy, strongly moving markets it is -0.141 (0.077). ",
+ "missing_evidence": "None needed.",
+ "next_step": "Drop it.",
+ "class_proposed": 4,
+ "class_reason": "Rule 4(c): the whole range on new markets is below zero, and MINT's own result has the same sign. The strict pooled range still includes zero.",
+ "own": {
+  "eq_pp": -3.30906,
+  "se": 2.15073,
+  "lo": -6.86528,
+  "hi": 0.23359,
+  "p": 0.93875,
+  "x2cost_pp": -2.99663,
+  "late_pp": -3.04253,
+  "raw_pp": -6.19236,
+  "without_best_year_pp": -4.85686,
+  "by_year": {
+   "2015": 3.55,
+   "2016": 4.21,
+   "2017": 6.87,
+   "2018": 5.39,
+   "2019": -3.51,
+   "2020": -14.38,
+   "2021": -9.61,
+   "2022": 7.7,
+   "2023": -22.81,
+   "2024": -8.88,
+   "2025": -1.48
+  },
+  "by_market": {
+   "bull": -8.29,
+   "bear": 1.63,
+   "sideways": -1.52,
+   "calm": -5.54,
+   "stormy": -1.09
+  },
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -12.01447,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.64772,
+  "kept_best_months": 84.8441,
+  "chance_of_seeing": {
+   "+0.1": 0.055,
+   "+0.5": 0.079,
+   "+1": 0.119,
+   "+2": 0.237,
+   "+3": 0.401,
+   "+5": 0.752
+  },
+  "capital_share": 0.0,
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ]
+ },
+ "new_evidence": [
+  {
+   "what": "164 markets never used for this question",
+   "sr": -0.05881,
+   "se": 0.02784,
+   "p": 0.98268,
+   "n": 164,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, doubled costs",
+   "sr": -0.04541,
+   "se": 0.02803,
+   "p": 0.94738,
+   "n": 164,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "Project 226's other markets, reused",
+   "sr": -0.058,
+   "se": 0.04456,
+   "p": 0.90349,
+   "n": null,
+   "new": false,
+   "net": true
+  }
+ ],
+ "pooled": {
+  "sr": -0.13555,
+  "se": 0.09349,
+  "p": 0.92646,
+  "lo": -0.28933,
+  "hi": 0.01824,
+  "disagree_p": 0.52008,
+  "parts": [
+   {
+    "what": "MINT itself, July 2015 to June 2025",
+    "sr": -0.18253,
+    "se": 0.11864,
+    "own": true
+   },
+   {
+    "what": "all other markets",
+    "sr": -0.05858,
+    "se": 0.02361,
+    "own": false
+   }
+  ],
+  "points": -2.45736,
+  "points_hi": 0.33058
+ },
+ "comparison": {
+  "what": "new rule less old rule on other markets, yearly reward for risk; points = what it would mean for MINT",
+  "gain": -0.05858,
+  "se": 0.02361,
+  "lo": -0.09742,
+  "hi": -0.01974,
+  "p": 0.99345,
+  "points": -1.06206,
+  "points_se": 0.42804,
+  "points_hi": -0.35794
+ },
+ "risk": null,
+ "secondary": [
+  {
+   "what": "by class of market (difference, error, markets)",
+   "value": {
+    "shares": [
+     -0.074,
+     0.026,
+     80
+    ],
+    "index": [
+     -0.062,
+     0.046,
+     33
+    ],
+    "raw": [
+     0.011,
+     0.078,
+     10
+    ],
+    "money": [
+     0.027,
+     0.085,
+     8
+    ],
+    "coins": [
+     -0.056,
+     0.063,
+     33
+    ]
+   }
+  },
+  {
+   "what": "stormy and strongly moving days",
+   "value": [
+    -0.14108,
+    0.07747
+   ]
+  }
+ ],
+ "numbers": {
+  "smallest_gain_seen_80pct": 5.34774,
+  "years_needed_for_1_point": 283.12298,
+  "chance_of_plus_half": 0.07892,
+  "chance_of_plus_one": 0.11902
+ },
+ "btc": {
+  "gain": -1.99677,
+  "se": 2.1125
+ },
+ "gold": {
+  "gain": -1.15757,
+  "se": 0.52824
+ }
+}

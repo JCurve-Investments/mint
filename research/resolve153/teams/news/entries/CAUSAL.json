@@ -1,0 +1,160 @@
+{
+ "code": "CAUSAL",
+ "team": "news",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": 0.39199,
+  "raw_se": 1.09707,
+  "eq_pp": -0.12615,
+  "se": 1.08092,
+  "lo": -1.91245,
+  "hi": 1.6152,
+  "p": 0.5535,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -18.19032,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.88781,
+  "by_year": {
+   "2015": -0.84,
+   "2016": -4.65,
+   "2017": 2.39,
+   "2018": -2.03,
+   "2019": 2.09,
+   "2020": -1.93,
+   "2021": 3.86,
+   "2022": 3.44,
+   "2023": -5.48,
+   "2024": -0.84,
+   "2025": 2.75
+  },
+  "without_best_year_pp": -0.57376,
+  "by_market": {
+   "bull": -2.56,
+   "bear": 1.48,
+   "sideways": 1.64,
+   "calm": -1.73,
+   "stormy": 1.47
+  },
+  "kept_best_months": 96.87677,
+  "turnover_per_year": null,
+  "capital_share": 0.72499,
+  "chance_of_seeing": {
+   "+0.1": 0.06,
+   "+0.5": 0.119,
+   "+1": 0.236,
+   "+2": 0.581,
+   "+3": 0.871,
+   "+5": 0.999
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.56563,
+  "late_pp": -0.34496,
+  "alone_sharpe": -0.07162,
+  "alone_pct_a_year": -0.29598,
+  "poker": {
+   "trades": 139,
+   "won": 0.48201,
+   "avg_win_pct": 1.68619,
+   "avg_loss_pct": -1.878,
+   "ev_pct": -0.16001,
+   "ev_se_pct": 0.19794
+  },
+  "meetings": 139,
+  "hit": 0.5036,
+  "always_up_hit": 0.53237,
+  "brier": {
+   "market": 0.25267,
+   "raw": 0.26015,
+   "split": 0.25877,
+   "base": 0.24975
+  },
+  "split_minus_market": [
+   -0.0061,
+   0.00508
+  ],
+  "net_per_trade_pct": [
+   -0.16001,
+   0.19794
+  ],
+  "other_holds_net_pct": {
+   "3": -0.20398,
+   "4": -0.17662,
+   "6": -0.16313,
+   "7": -0.20135,
+   "10": 0.18359
+  }
+ },
+ "cause": "too little data or power",
+ "fault": "neither, too little data",
+ "methods": [
+  "Byakugan",
+  "Shadow Clones"
+ ],
+ "diagnosis": "Only eight meetings a year. More markets help little, because they all react to the same meetings.",
+ "correction": "Same split model, refitted yearly, on 13 markets and from 1995.",
+ "test": "Forecast for the five sessions after each Fed meeting.",
+ "new_data": "Silver, platinum, palladium, gold miners, the dollar, six currencies and two Treasury series, 243 meetings.",
+ "result": "All markets +0.017 (error 0.023); metals and miners -0.004 (error 0.035). Pooled +0.012 (error 0.026), upper end 0.056 against 0.047 needed on gold. Adding the split made the forecast slightly worse than the market model: -0.0026 (error 0.0015). Money, reused: -0.13 (error 1.08).",
+ "missing_evidence": "More Fed meetings than will happen in ten years, or minute prices of gold around old meetings.",
+ "next_step": "Low priority.",
+ "class_proposed": 5,
+ "class_reason": "The pooled range still reaches gold's need. The split itself looks useless on other markets, but that comparison was secondary.",
+ "pooled": {
+  "link": 0.01233,
+  "se": 0.02628,
+  "lo": -0.0309,
+  "hi": 0.05555,
+  "p": 0.31949,
+  "disagree_p": 0.68004,
+  "parts": [
+   {
+    "what": "Project 226's own number for Bitcoin or gold",
+    "link": -0.0109,
+    "se": 0.06215,
+    "own": true
+   },
+   {
+    "what": "13 unused markets 1995 to 2025",
+    "link": 0.01738,
+    "se": 0.02308,
+    "own": false
+   }
+  ]
+ },
+ "equivalence": {
+  "edge": 0.01233,
+  "se": 0.02628,
+  "hi": 0.05555,
+  "needed": 0.04682,
+  "below": false,
+  "p_below": 0.09468,
+  "power": 0.55439
+ },
+ "new_evidence": [
+  {
+   "what": "13 unused markets",
+   "link": 0.01738,
+   "se": 0.02308,
+   "p": 0.22564,
+   "n": 2903,
+   "new": true,
+   "net": false
+  }
+ ],
+ "secondary": [
+  {
+   "what": "forecast error removed by the split, other markets",
+   "gain": -0.00257,
+   "se": 0.00152
+  }
+ ],
+ "gold": "not applicable: MINT's news calls were replayed on Bitcoin only",
+ "btc": {
+  "gain": -0.12615,
+  "se": 1.08092
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "code": "VIX-ROLL",
+ "team": "risk",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -0.69605,
+  "raw_se": 1.09843,
+  "eq_pp": -1.43071,
+  "se": 1.16865,
+  "lo": -3.19888,
+  "hi": 0.60395,
+  "p": 0.88425,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -22.98429,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.79653,
+  "by_year": {
+   "2015": -1.32,
+   "2016": 1.04,
+   "2017": 2.06,
+   "2018": -7.92,
+   "2019": -0.59,
+   "2020": 0.11,
+   "2021": 0.14,
+   "2022": 1.61,
+   "2023": 0.96,
+   "2024": -9.65,
+   "2025": -0.46
+  },
+  "without_best_year_pp": -1.8693,
+  "by_market": {
+   "bull": -2.48,
+   "bear": -1.02,
+   "sideways": -0.41,
+   "calm": -1.35,
+   "stormy": -1.51
+  },
+  "kept_best_months": 97.7254,
+  "turnover_per_year": null,
+  "capital_share": 0.28777,
+  "chance_of_seeing": {
+   "+0.1": 0.059,
+   "+0.5": 0.112,
+   "+1": 0.215,
+   "+2": 0.527,
+   "+3": 0.822,
+   "+5": 0.996
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -1.47945,
+  "late_pp": -1.12304,
+  "gross_pp": -1.38198,
+  "own": {
+   "sr": -0.25861,
+   "se": 0.34602,
+   "p": 0.77258,
+   "lo": -0.82782,
+   "hi": 0.3106,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "link_with_mint": 0.04694,
+  "worth_if_perfectly_sized": 0.0
+ },
+ "cause": "wrong implementation or assumptions",
+ "fault": "the idea",
+ "diagnosis": "Most of what the short earns is ordinary share-market risk. What is left after removing it is below zero.",
+ "correction": "The listed short fund with its real costs, the later part of the curve, and 2006 to 2010 rebuilt from two fear indexes (link .95 with the real fund on later days).",
+ "methods": [
+  "First principles",
+  "Pokemon",
+  "Return by Death"
+ ],
+ "test": "Short fear index in calm curves, share part removed, up to 20% of MINT's risk.",
+ "new_data": "September 2006 to December 2010 (rebuilt), SVXY and VIXM",
+ "result": "Share part removed: 2006 to 2010 +.3% a year (error 4.9), the short fund since 2011 -1.9% (2.7), later part of the curve -.8% (1.8). With the share part kept: +3.2% (2.6) over 19 years. In MINT -1.43 (error 1.17), and the worst fall deepens from 16.0 to 23.0%.",
+ "new_evidence": [
+  {
+   "what": "2006 to 2010 rebuilt, share part removed",
+   "sr": 0.02671,
+   "se": 0.50149,
+   "p": 0.47877,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "VIXM, share part removed",
+   "sr": -0.12428,
+   "se": 0.28268,
+   "p": 0.6699,
+   "new": true,
+   "net": true
+  }
+ ],
+ "pooled": {
+  "sr": -0.15229,
+  "se": 0.26252,
+  "p": 0.71909,
+  "lo": -0.58414,
+  "hi": 0.27955,
+  "disagree_p": 0.69263,
+  "parts": [
+   {
+    "sr": -0.21245,
+    "se": 0.30344,
+    "own": true
+   },
+   {
+    "sr": 0.02671,
+    "se": 0.50149
+   }
+  ]
+ },
+ "btc": "Not applicable.",
+ "gold": "Not applicable.",
+ "stand_in": "2006 to 2010 is rebuilt from indexes; its roll was set from later years, which can only be roughly right.",
+ "tail": {
+  "worst_month_of_the_book_pct": -18.59216,
+  "worst_fall_of_the_book": -42.47889,
+  "february_2018": "The fund lost 88% in two days. The rule was out on the second, worst day only because the two indexes had crossed two sessions earlier. A full hit at the size held then (28% of the book, 29% of the account in the book) would cost the account about 7%.",
+  "repeat_of_october_1987": "A short fear-index fund would be wiped out: about 7% of the account at this size."
+ },
+ "missing_evidence": "Real futures prices of 2004 to 2010 (blocked).",
+ "next_step": "Leave out. It adds crash risk that MINT does not have.",
+ "class_proposed": 5,
+ "class_reason": "Every version without share risk is at or below zero, but the errors are too wide to exclude +.6.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -0.50713,
+   "se": 1.11137,
+   "lo": -2.29935,
+   "hi": 1.2804,
+   "doubled_cost": -0.55511,
+   "by_market": {
+    "bull": -0.72,
+    "bear": -2.5,
+    "sideways": 1.58,
+    "calm": -0.59,
+    "stormy": -0.43
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -22.10054
+  }
+ ]
+}

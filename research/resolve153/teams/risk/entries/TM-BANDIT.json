@@ -1,0 +1,128 @@
+{
+ "code": "TM-BANDIT",
+ "team": "risk",
+ "own": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": 9.31176,
+  "raw_se": 4.21632,
+  "eq_pp": -2.02643,
+  "se": 1.77943,
+  "lo": -4.91684,
+  "hi": 0.85346,
+  "p": 0.8755,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -20.40444,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.73822,
+  "by_year": {
+   "2015": -7.93,
+   "2016": -12.17,
+   "2017": 0.97,
+   "2018": 4.3,
+   "2019": -0.23,
+   "2020": 0.71,
+   "2021": 3.81,
+   "2022": 5.34,
+   "2023": -6.62,
+   "2024": -1.44,
+   "2025": -6.9
+  },
+  "without_best_year_pp": -3.03358,
+  "by_market": {
+   "bull": -5.54,
+   "bear": -1.81,
+   "sideways": 2.45,
+   "calm": -6.13,
+   "stormy": 2.07
+  },
+  "kept_best_months": 99.40608,
+  "turnover_per_year": null,
+  "capital_share": null,
+  "chance_of_seeing": {
+   "+0.1": 0.056,
+   "+0.5": 0.086,
+   "+1": 0.139,
+   "+2": 0.301,
+   "+3": 0.516,
+   "+5": 0.878
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "share_of_days_acting": 0.79802
+ },
+ "cause": "overfitting or unsuitable learner",
+ "fault": "the idea",
+ "diagnosis": "Ninety days of results are almost all luck, so the learner chases noise.",
+ "correction": "246 new pairs, twin with the same average weights.",
+ "methods": [
+  "Pokemon",
+  "First principles"
+ ],
+ "test": "Weights follow the last 90 days' results (rate 10), daily.",
+ "new_data": "24 trend books (metals, gas, grains, softs, meat, currencies, foreign shares, coins) in 246 pairs, none used in the old test",
+ "result": "It loses: reward for risk -.048 (error .029), about -.68 points a year at MINT's risk; -.096 (.029) at doubled cost; worse in 86% of pairs; with coins -.17 (.06). Bad months get 23% larger.",
+ "risk": {
+  "worst_fall": -14.11853,
+  "twin_worst_fall": -10.70781,
+  "tail": -2.32512,
+  "twin_tail": -1.88425,
+  "p": 1.0,
+  "other_markets_agree": 0.00813
+ },
+ "missing_evidence": "None of weight; the upper end is only just below zero at single cost.",
+ "next_step": "Leave out.",
+ "class_proposed": 4,
+ "class_reason": "Comparison of two versions: the upper end (-.0003) is just below zero, clearly so at doubled cost (-.047); MINT's own number (-2.2, error 1.7) agrees.",
+ "new_evidence": [
+  {
+   "what": "246 pairs of trend books from different groups, 1998 to 2025",
+   "sr": -0.04838,
+   "se": 0.02921,
+   "p": 0.95115,
+   "n": 246,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, doubled cost",
+   "sr": -0.09554,
+   "se": 0.02926,
+   "p": 0.99945,
+   "new": true,
+   "net": true
+  }
+ ],
+ "comparison": {
+  "gain": -0.04838,
+  "se": 0.02921,
+  "lo": -0.09644,
+  "hi": -0.00032,
+  "p": 0.95115,
+  "unit": "reward for risk, new split against old split",
+  "points_a_year_at_MINT_risk": -0.67734
+ },
+ "btc": "Not applicable: the idea moves money between Bitcoin and gold.",
+ "gold": "Not applicable: same reason.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -2.20374,
+   "se": 1.68478,
+   "lo": -4.98099,
+   "hi": 0.5991,
+   "doubled_cost": -2.49254,
+   "by_market": {
+    "bull": -5.53,
+    "bear": -1.08,
+    "sideways": 1.13,
+    "calm": -3.92,
+    "stormy": -0.5
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -21.00183
+  }
+ ]
+}

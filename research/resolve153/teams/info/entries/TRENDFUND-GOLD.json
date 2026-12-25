@@ -1,0 +1,360 @@
+{
+ "code": "TRENDFUND-GOLD",
+ "team": "info",
+ "cause": "trading costs",
+ "fault": "the testing method",
+ "diagnosis": "The flow is real. On the 12 largest futures the forecast link is .028 (error .008). But the effect is about as large as the assumed trading cost, so whether it pays depends on how patiently and cheaply it is traded.",
+ "correction": "42 futures instead of one, so that a small effect can be measured.",
+ "methods": [
+  "Byakugan",
+  "First principles",
+  "Shikamaru"
+ ],
+ "test": "Separate long and short book sized by the clue, 5 sessions, expected trades of trend funds, on gold; the same on 42 other futures.",
+ "new_data": "42 futures, never used for this question.",
+ "result": "As a separate book beside MINT it changes the yearly return by +0.29 points (error 1.03, 90% range -1.42 to +1.96); before costs +1.51, at doubled costs -0.93. New evidence (42 futures without gold; 42 markets, 1999 to 2025): reward for risk of the whole basket after costs -1.29 (error 0.21, p 1.00); the forecast link is +0.009 (error 0.006), 26 of 42 markets lean the right way. This rests on about 106 separate stretches of time, not on 239,803 independent cases. All evidence together gives one market a reward for risk of -0.35 after costs (90% range -0.59 to -0.10). Held properly (after looking): +0.47 points in MINT (error 1.05, doubled costs -0.17); the 12 largest futures give a reward for risk of +0.60 (error 0.22) before costs and +0.01 after .04% a side. The list of 12 stood in the code before the first run, but not in the plan.",
+ "missing_evidence": "The true cost of trading large futures. At .04% a side the 12-market book earns nothing; before costs its reward for risk is about .6. Quotes or real fees near .01 to .02% a side would decide it.",
+ "next_step": "Freeze the rule on the 12 largest futures, held five sessions, and record it on paper with real bid and ask prices.",
+ "class_proposed": 5,
+ "class_reason": "As registered (position reset every day) it met rule (b) for unprofitable. We do not use that: when the position is really held five days, costs halve and the range reaches above them. A wrong burial was the larger risk.",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": 0.5036,
+  "raw_se": 1.02956,
+  "eq_pp": 0.28893,
+  "se": 1.02811,
+  "lo": -1.41983,
+  "hi": 1.96087,
+  "p": 0.383,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -13.08273,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.91685,
+  "by_year": {
+   "2015": 1.05,
+   "2016": 4.06,
+   "2017": 4.29,
+   "2018": 2.52,
+   "2019": -0.88,
+   "2020": -2.98,
+   "2021": 1.28,
+   "2022": 0.81,
+   "2023": -1.05,
+   "2024": -2.3,
+   "2025": -3.97
+  },
+  "without_best_year_pp": -0.16482,
+  "by_market": {
+   "bull": 1.85,
+   "bear": 0.51,
+   "sideways": -1.97,
+   "calm": 0.06,
+   "stormy": 0.52
+  },
+  "kept_best_months": 100.21077,
+  "turnover_per_year": null,
+  "capital_share": 0.3265,
+  "chance_of_seeing": {
+   "+0.1": 0.061,
+   "+0.5": 0.123,
+   "+1": 0.251,
+   "+2": 0.618,
+   "+3": 0.899,
+   "+5": 0.999
+  },
+  "chance_of_seeing_own_size": 0.086,
+  "x2cost_pp": -0.93386,
+  "late_pp": 0.19209,
+  "gross_pp": 1.51076,
+  "own": {
+   "sr": 0.14667,
+   "se": 0.37256,
+   "p": 0.34691,
+   "lo": -0.46619,
+   "hi": 0.75952,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "link_with_mint": -0.0502,
+  "worth_if_perfectly_sized": 0.21599,
+  "own_gross": {
+   "sr": 0.62865,
+   "se": 0.37065,
+   "p": 0.04494,
+   "lo": 0.01893,
+   "hi": 1.23837,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "own_net": {
+   "sr": 0.14667,
+   "se": 0.37256,
+   "p": 0.34691,
+   "lo": -0.46619,
+   "hi": 0.75952,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "cost_in_sr": 0.4817
+ },
+ "btc": "not applicable",
+ "gold": {
+  "gain": 0.28893,
+  "se": 1.02811
+ },
+ "new_evidence": [
+  {
+   "what": "42 futures without gold, book after costs",
+   "sr": -1.29108,
+   "se": 0.21351,
+   "p": 1.0,
+   "n": 42,
+   "new": true,
+   "net": true,
+   "average_one_market": {
+    "sr": -0.43951,
+    "se": 0.0624
+   },
+   "doubled_cost": -2.44508,
+   "halves": [
+    -0.40948,
+    -0.46954
+   ]
+  },
+  {
+   "what": "42 futures without gold, rank link",
+   "link": 0.00913,
+   "se": 0.0059,
+   "p": 0.0609,
+   "n": 239803,
+   "new": true,
+   "net": false
+  },
+  {
+   "what": "of these, with the largest markets only, book after costs",
+   "sr": -1.02834,
+   "se": 0.22365,
+   "p": 1.0,
+   "n": 12,
+   "new": true,
+   "net": true,
+   "average_one_market": {
+    "sr": -0.39866,
+    "se": 0.08504
+   },
+   "doubled_cost": -2.08618,
+   "halves": [
+    -0.33451,
+    -0.46282
+   ]
+  },
+  {
+   "what": "of these, with the largest markets only, rank link",
+   "link": 0.0278,
+   "se": 0.00829,
+   "p": 0.0004,
+   "n": 70562,
+   "new": true,
+   "net": false
+  }
+ ],
+ "pooled": {
+  "sr": -0.34585,
+  "se": 0.14892,
+  "p": 0.98989,
+  "lo": -0.59082,
+  "hi": -0.10088,
+  "disagree_p": 0.14924,
+  "parts": [
+   {
+    "sr": 0.14667,
+    "se": 0.37256,
+    "own": true
+   },
+   {
+    "sr": -0.43951,
+    "se": 0.0624,
+    "own": false
+   }
+  ]
+ },
+ "pooled_before_costs": {
+  "sr": 0.06321,
+  "se": 0.14836,
+  "p": 0.33505,
+  "lo": -0.18085,
+  "hi": 0.30726,
+  "disagree_p": 0.09597,
+  "parts": [
+   {
+    "sr": 0.62865,
+    "se": 0.37065,
+    "own": true
+   },
+   {
+    "sr": -0.04468,
+    "se": 0.06092,
+    "own": false
+   }
+  ]
+ },
+ "equivalence": {
+  "edge": 0.06321,
+  "se": 0.14836,
+  "hi": 0.30726,
+  "needed": 0.4817,
+  "below": true,
+  "p_below": 0.0024,
+  "power": 0.94542
+ },
+ "stand_in": null,
+ "secondary": [
+  {
+   "use": "T2, acts only on proof",
+   "gain": -0.03784,
+   "se": 0.99194,
+   "active_share": 0.21283
+  },
+  {
+   "use": "T3, only the outer tenths",
+   "gain": 0.00299,
+   "se": 0.30388,
+   "doubled_cost": -0.21208,
+   "over_twin": 0.02009,
+   "over_twin_se": 0.29428
+  }
+ ],
+ "after_looking": [
+  {
+   "what": "position truly held for the horizon (a mean of the last h daily clues) instead of reset every few days",
+   "gain": 0.46881,
+   "se": 1.04597,
+   "doubled_cost": -0.16648,
+   "pooled_gross": {
+    "sr": 0.12047,
+    "se": 0.15114,
+    "p": 0.21271,
+    "lo": -0.12816,
+    "hi": 0.3691,
+    "disagree_p": 0.29758,
+    "parts": [
+     {
+      "sr": 0.49352,
+      "se": 0.38873,
+      "own": true
+     },
+     {
+      "sr": 0.05403,
+      "se": 0.06643,
+      "own": false
+     }
+    ]
+   },
+   "pooled_net": {
+    "sr": -0.11435,
+    "se": 0.15119,
+    "p": 0.77528,
+    "lo": -0.36306,
+    "hi": 0.13436,
+    "disagree_p": 0.32665,
+    "parts": [
+     {
+      "sr": 0.23583,
+      "se": 0.3877,
+      "own": true
+     },
+     {
+      "sr": -0.17715,
+      "se": 0.06677,
+      "own": false
+     }
+    ]
+   },
+   "cost": 0.25763,
+   "new_basket_net": {
+    "sr": -0.50278,
+    "se": 0.19467,
+    "p": 0.9951,
+    "lo": -0.82302,
+    "hi": -0.18254,
+    "n": 6644,
+    "years": 25.45594
+   }
+  },
+  {
+   "what": "12 largest futures, held five days",
+   "before_costs": {
+    "sr": 0.60009,
+    "se": 0.21595,
+    "p": 0.00273,
+    "lo": 0.24486,
+    "hi": 0.95532,
+    "n": 5932,
+    "years": 22.72797
+   },
+   "after_costs": {
+    "sr": 0.00504,
+    "se": 0.2182,
+    "p": 0.49079,
+    "lo": -0.3539,
+    "hi": 0.36398,
+    "n": 5932,
+    "years": 22.72797
+   },
+   "by_market": {
+    "CL": 0.52,
+    "ES": -0.17,
+    "NQ": -0.06,
+    "ZN": 0.45,
+    "ZB": 0.41,
+    "6E": 0.02,
+    "6J": 0.49,
+    "6B": 0.08,
+    "ZC": 0.36,
+    "ZS": 0.12,
+    "HG": 0.21,
+    "SI": 0.46
+   }
+  },
+  {
+   "what": "held 15 and 30 days",
+   "numbers": {
+    "TRENDFUND-GOLD held 15 days": {
+     "gain": -0.3778,
+     "se": 0.92212,
+     "hi": 1.19954,
+     "pooled_gross": 0.03173,
+     "gross_hi": 0.27748,
+     "cost": 0.18933,
+     "net": -0.13267,
+     "net_hi": 0.11268,
+     "below": false
+    },
+    "TRENDFUND-GOLD held 30 days": {
+     "gain": -1.91308,
+     "se": 0.94132,
+     "hi": -0.35625,
+     "pooled_gross": -0.18335,
+     "gross_hi": 0.05663,
+     "cost": 0.10648,
+     "net": -0.27901,
+     "net_hi": -0.03939,
+     "below": true
+    }
+   }
+  }
+ ],
+ "confirm": {
+  "frozen_rule": "Separate long and short book sized by the clue, 5 sessions, expected trades of trend funds, on gold; the same on 42 other futures.",
+  "data": "42 futures without gold",
+  "net": -1.29108,
+  "se": 0.21351,
+  "p": 1.0
+ },
+ "smallest_gain_seen": 2.55637,
+ "years_needed_for_1_point": 63.97164
+}

@@ -1,0 +1,172 @@
+{
+ "code": "REV1-STATE",
+ "team": "quant",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the testing method",
+ "diagnosis": "Project 226 judged start days by a trade with a wide trailing exit that runs for months. Such a trade blurs the difference between good and bad days.",
+ "correction": "Compare the next day's result, in units of the market's own volatility, on trend-on and trend-off days.",
+ "methods": [
+  "Pokemon",
+  "First principles"
+ ],
+ "test": "Next-day result on trend-on days less trend-off days, yearly, before costs, for both of MINT's trend rules.",
+ "new_data": "204 foreign and extra US shares, 207 US shares, 33 share indexes (S&P 500 from 1928), raw materials, eight exchange rates from 1971 and 274 coins, none used for this rule before.",
+ "result": "One-month rule: +0.12 a year in units of risk (error 0.07) on 736 new markets; 50/200 rule: +0.10 (0.08). The coins carry it: +1.26 (0.38) on 274 coins and +1.28 (0.48, p 0.004) on 86 coins opened once at the end. The old US shares lean the other way. MINT with against without the rule: +4.36 (2.89).",
+ "missing_evidence": "Coin years outside 2018 to 2025. The coins share the same few bull and bear markets.",
+ "next_step": "Keep the state as it is used now.",
+ "class_proposed": 2,
+ "class_reason": "Above zero in MINT and on open and reserve coins. On all markets together the error is still too large for a proof.",
+ "own": {
+  "eq_pp": 0.0,
+  "se": 0.0,
+  "lo": -0.0,
+  "hi": -0.0,
+  "p": 1.0,
+  "raw_pp": 0.0,
+  "without_best_year_pp": 0.0,
+  "by_year": {
+   "2015": 0.0,
+   "2016": 0.0,
+   "2017": 0.0,
+   "2018": 0.0,
+   "2019": 0.0,
+   "2020": 0.0,
+   "2021": 0.0,
+   "2022": 0.0,
+   "2023": 0.0,
+   "2024": 0.0,
+   "2025": 0.0
+  },
+  "by_market": {
+   "bull": 0.0,
+   "bear": 0.0,
+   "sideways": 0.0,
+   "calm": 0.0,
+   "stormy": 0.0
+  },
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.0126,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.8812,
+  "kept_best_months": 100.0,
+  "chance_of_seeing": {
+   "+0.1": 1.0,
+   "+0.5": 1.0,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "ablation": {
+   "what": "both halves always held, sized to the same risk targets",
+   "gain_pp": 4.35913,
+   "se": 2.89496,
+   "lo": -0.45855,
+   "hi": 9.13258,
+   "p": 0.06775,
+   "by_year": {
+    "2015": 14.59,
+    "2016": 5.63,
+    "2017": -12.58,
+    "2018": 1.63,
+    "2019": 15.99,
+    "2020": 7.79,
+    "2021": 6.05,
+    "2022": 1.1,
+    "2023": 12.43,
+    "2024": -6.66,
+    "2025": -2.58
+   },
+   "without_best_year_pp": 3.55034,
+   "sharpe_without": 1.60857,
+   "sharpe_mint": 1.8812,
+   "worst_fall_without": -20.83701,
+   "worst_fall_mint": -16.0126,
+   "raw_pp": 0.94256
+  }
+ },
+ "btc": {
+  "gain": 4.35913,
+  "se": 2.89496
+ },
+ "gold": "part of the same measure; gold's own rule adds 0.01 (0.95)",
+ "new_evidence": [
+  {
+   "what": "all new markets, one-month rule, before costs",
+   "sr": 0.12138,
+   "se": 0.07365,
+   "p": 0.04966,
+   "n": 736,
+   "new": true,
+   "net": false
+  },
+  {
+   "what": "coins, one-month rule, before costs",
+   "sr": 1.25753,
+   "se": 0.38479,
+   "p": 0.00054,
+   "n": 274,
+   "new": true,
+   "net": false
+  }
+ ],
+ "comparison": {
+  "what": "MINT with less MINT without the part, points",
+  "gain": 4.35913,
+  "se": 2.89496,
+  "lo": -0.45855,
+  "hi": 9.13258,
+  "p": 0.06775
+ },
+ "confirm": {
+  "frozen_rule": "one-month trend-on less trend-off days",
+  "data": "86 reserve coins",
+  "net": 1.28311,
+  "p": 0.00391,
+  "note": "before costs"
+ },
+ "secondary": [
+  {
+   "what": "by class",
+   "value": {
+    "shares": [
+     0.09,
+     0.09
+    ],
+    "index": [
+     0.57,
+     0.14
+    ],
+    "raw": [
+     0.06,
+     0.2
+    ],
+    "money": [
+     1.97,
+     0.24
+    ],
+    "ushares": [
+     -0.22,
+     0.08
+    ],
+    "coins": [
+     1.26,
+     0.38
+    ]
+   }
+  }
+ ],
+ "shares_test_with": [
+  "TM-BTC1M"
+ ],
+ "numbers": {
+  "smallest_gain_seen_80pct": 7.19825,
+  "years_needed_for_1_point": 512.96588,
+  "chance_of_plus_half": 0.07049,
+  "chance_of_plus_one": 0.0969
+ }
+}

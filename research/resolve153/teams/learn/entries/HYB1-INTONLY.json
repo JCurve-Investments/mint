@@ -1,0 +1,170 @@
+{
+ "code": "HYB1-INTONLY",
+ "team": "learn",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the idea",
+ "diagnosis": "Dollar, fear, shares and rates are public within seconds and are in the price. The own-market forecast pointed the wrong way in new markets (link -0.026, error 0.005), part of which is a known small-sample effect.",
+ "correction": "Tested as a 20% book instead of as the whole account.",
+ "methods": [
+  "First principles",
+  "Observation Haki"
+ ],
+ "test": "Own-market monthly ridge on four economic clues, held or not held, minus the 50/200 trend rule (coins: 30-day rule).",
+ "new_data": "355 large foreign shares and 33 gold and silver miners that no earlier study used, 2005 to June 2025; coins",
+ "result": "388 markets: +0.04 (error 0.25), upper end +0.46, points for a book at 20% of MINT's risk; there it simply held most of the time, like always holding (+0.04 (error 0.16)). Coins, closest to Bitcoin: -1.92 (error 0.99). MINT with the small book: -1.43 (error 0.60), range -2.40 to -0.40; original use -9.5 (error 4.1).",
+ "missing_evidence": "None for these four public clues.",
+ "next_step": "Closed. Economic news needs a surprise measure or speed, not levels.",
+ "class_proposed": 4,
+ "class_reason": "Rule 4a: the upper end is below zero both when it runs the account and as a small separate book.",
+ "own": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -0.96726,
+  "raw_se": 0.59233,
+  "eq_pp": -1.43127,
+  "se": 0.59998,
+  "lo": -2.39725,
+  "hi": -0.40176,
+  "p": 0.98875,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.3783,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.79649,
+  "by_year": {
+   "2015": 0.39,
+   "2016": -6.78,
+   "2017": -1.15,
+   "2018": 0.57,
+   "2019": -3.87,
+   "2020": -1.99,
+   "2021": 0.59,
+   "2022": 0.64,
+   "2023": -0.87,
+   "2024": -2.1,
+   "2025": 0.56
+  },
+  "without_best_year_pp": -1.70993,
+  "by_market": {
+   "bull": -3.22,
+   "bear": 0.5,
+   "sideways": -0.82,
+   "calm": -1.56,
+   "stormy": -1.31
+  },
+  "kept_best_months": 96.11993,
+  "turnover_per_year": null,
+  "capital_share": 0.27399,
+  "chance_of_seeing": {
+   "+0.1": 0.07,
+   "+0.5": 0.209,
+   "+1": 0.509,
+   "+2": 0.954,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -1.54734,
+  "gross_pp": -1.31527,
+  "own": {
+   "sr": -0.45603,
+   "se": 0.26918,
+   "p": 0.95488,
+   "lo": -0.89883,
+   "hi": -0.01323,
+   "n": 3573,
+   "years": 9.78904
+  },
+  "link_with_mint": 0.02976,
+  "worth_if_perfectly_sized": 0.0
+ },
+ "btc": {
+  "gain": -0.45979,
+  "se": 0.78731,
+  "lo": -1.73423,
+  "hi": 0.84541,
+  "doubled_costs": -0.51462
+ },
+ "gold": {
+  "gain": -1.73078,
+  "se": 0.76327,
+  "lo": -2.97144,
+  "hi": -0.44981,
+  "doubled_costs": -1.85583
+ },
+ "new_evidence": [
+  {
+   "what": "economic long and short book, 388 markets",
+   "sr": -0.04738,
+   "se": 0.19133,
+   "p": 0.59779,
+   "n": 1528,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "economic long and short book, coins",
+   "sr": -0.73948,
+   "se": 0.55963,
+   "p": 0.90681,
+   "n": 232,
+   "new": true,
+   "net": true
+  }
+ ],
+ "comparison": {
+  "gain": 0.03986,
+  "se": 0.25298,
+  "lo": -0.37629,
+  "hi": 0.45601,
+  "p": 0.4374,
+  "gross": 0.07841,
+  "doubled_costs": 0.0013,
+  "before_and_after_2015": [
+   [
+    0.006,
+    0.36
+   ],
+   [
+    0.11,
+    0.329
+   ]
+  ],
+  "pooled_with_spread": {
+   "gain": -0.06684,
+   "se": 0.48725,
+   "lo": -0.86836,
+   "hi": 0.73468,
+   "p": 0.55456
+  }
+ },
+ "original_use": {
+  "gain": -9.47243,
+  "se": 4.07428,
+  "lo": -16.05081,
+  "hi": -2.56989,
+  "doubled_costs": -9.38733
+ },
+ "translations": {
+  "T2": {
+   "share_of_days_open": {
+    "btc": 0.0,
+    "gold": 0.0
+   },
+   "eq_pp": 0.0
+  },
+  "T3": {
+   "eq_pp": -0.51356,
+   "se": 0.74153,
+   "lo": -1.67816,
+   "hi": 0.75829,
+   "x2cost_pp": -0.6301
+  }
+ },
+ "primary_test": {
+  "p": 0.4374,
+  "holm_within_team": 1
+ }
+}

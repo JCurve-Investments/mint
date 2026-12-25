@@ -1,0 +1,91 @@
+{
+ "code": "RISK-SPLIT",
+ "team": "risk",
+ "own": {
+  "eq_pp": 0.0,
+  "se": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "p": 1.0,
+  "note": "The gate never opened, so MINT is unchanged.",
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "share_of_days_acting": 0.0
+ },
+ "cause": "too little data or power",
+ "fault": "neither, too little data",
+ "diagnosis": "One pair of markets is one draw: the old error (2.3) was larger than any plausible gain.",
+ "correction": "246 new pairs.",
+ "methods": [
+  "Pokemon",
+  "Shikamaru"
+ ],
+ "test": "Monthly weights by one over 60-day volatility, 20 to 80%, against half and half.",
+ "new_data": "24 trend books (metals, gas, grains, softs, meat, currencies, foreign shares, coins) in 246 pairs, none used in the old test",
+ "result": "No gain: reward for risk +.003 (error .024), or +.04 points a year at MINT's risk; -.14 at doubled cost. Where one side is at least twice as wild, as Bitcoin is to gold: -.019 (.034). Against a twin with the same average weights, bad months are 1.5% smaller (p .28) and the worst fall 3% smaller (p .22): not proven.",
+ "risk": {
+  "worst_fall": -10.93278,
+  "twin_worst_fall": -11.28958,
+  "tail": -1.88063,
+  "twin_tail": -1.9082,
+  "p": 0.27826,
+  "other_markets_agree": 0.57317,
+  "unit": "monthly spreads, 246 pairs"
+ },
+ "missing_evidence": "The range is now -.5 to +.6 points a year. Narrowing it to +-.2 needs about seven times as many independent pairs or years.",
+ "next_step": "Keep the present split.",
+ "class_proposed": 5,
+ "class_reason": "Centred on zero, with a range that still includes half a point either way.",
+ "new_evidence": [
+  {
+   "what": "246 pairs of trend books from different groups, 1998 to 2025",
+   "sr": 0.00263,
+   "se": 0.02376,
+   "p": 0.45592,
+   "n": 246,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, doubled cost",
+   "sr": -0.01027,
+   "se": 0.02378,
+   "p": 0.66712,
+   "new": true,
+   "net": true
+  }
+ ],
+ "comparison": {
+  "gain": 0.00263,
+  "se": 0.02376,
+  "lo": -0.03645,
+  "hi": 0.04171,
+  "p": 0.45592,
+  "unit": "reward for risk, new split against old split",
+  "points_a_year_at_MINT_risk": 0.03682
+ },
+ "btc": "Not applicable: the idea moves money between Bitcoin and gold.",
+ "gold": "Not applicable: same reason.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -1.88913,
+   "se": 2.30855,
+   "lo": -5.53361,
+   "hi": 2.01421,
+   "doubled_cost": -2.14789,
+   "by_market": {
+    "bull": -9.78,
+    "bear": 6.66,
+    "sideways": 0.24,
+    "calm": -3.25,
+    "stormy": -0.53
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -11.629
+  }
+ ]
+}

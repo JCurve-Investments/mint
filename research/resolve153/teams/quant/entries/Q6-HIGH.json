@@ -1,0 +1,199 @@
+{
+ "code": "Q6-HIGH",
+ "team": "quant",
+ "cause": "wrong implementation or assumptions",
+ "fault": "the idea",
+ "diagnosis": "It is only another slow trend rule, not a new clue.",
+ "correction": "The same code on hundreds of new markets, joined with the 162 old ones.",
+ "methods": [
+  "Pokemon"
+ ],
+ "test": "Original use (replacement of MINT's rule), compared with MINT's rule on the same prices, after costs, on markets never used for it.",
+ "new_data": "204 foreign and extra US shares, 207 US shares, 33 share indexes (S&P 500 from 1928), raw materials, eight exchange rates from 1971 and 274 coins, none used for this rule before.",
+ "result": "MINT's own history: -5.39 points a year (error 3.33), reused from Project 226. New: 204 foreign and extra US shares, 207 US shares, 33 share indexes (S&P 500 from 1928), raw materials, eight exchange rates from 1971 and 274 coins, none used for this rule before. The new rule's reward for risk differs from the old rule's by -0.032 a year (error 0.021) on 736 markets never used for it. With earlier evidence from other markets that is -0.83 points for MINT, at most -0.24. In the fixed state of stormy, strongly moving markets it is -0.123 (0.078). At the same average holding it makes the worst months 29% worse.",
+ "missing_evidence": "None needed.",
+ "next_step": "Drop it.",
+ "class_proposed": 4,
+ "class_reason": "Rule 4(c): on all other markets together the whole range is below zero, and MINT's own result has the same sign. On the new markets alone the upper end is +0.002. The strict pooled range still includes zero.",
+ "own": {
+  "eq_pp": -5.39272,
+  "se": 3.32698,
+  "lo": -10.76643,
+  "hi": 0.14446,
+  "p": 0.945,
+  "x2cost_pp": -5.76004,
+  "late_pp": -5.23052,
+  "raw_pp": -6.26906,
+  "without_best_year_pp": -7.45505,
+  "by_year": {
+   "2015": 1.08,
+   "2016": -11.38,
+   "2017": 8.96,
+   "2018": 6.35,
+   "2019": -28.72,
+   "2020": -6.92,
+   "2021": -13.05,
+   "2022": 11.05,
+   "2023": -28.1,
+   "2024": 6.0,
+   "2025": 1.03
+  },
+  "by_market": {
+   "bull": -12.46,
+   "bear": -2.8,
+   "sideways": 1.49,
+   "calm": -5.31,
+   "stormy": -5.5
+  },
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -17.37596,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.5007,
+  "kept_best_months": 83.81848,
+  "chance_of_seeing": {
+   "+0.1": 0.053,
+   "+0.5": 0.068,
+   "+1": 0.089,
+   "+2": 0.148,
+   "+3": 0.229,
+   "+5": 0.444
+  },
+  "capital_share": 0.0,
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ]
+ },
+ "new_evidence": [
+  {
+   "what": "736 markets never used for this question",
+   "sr": -0.03195,
+   "se": 0.02091,
+   "p": 0.93675,
+   "n": 736,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "same, doubled costs",
+   "sr": -0.01733,
+   "se": 0.02108,
+   "p": 0.79447,
+   "n": 736,
+   "new": true,
+   "net": true
+  },
+  {
+   "what": "Project 226's other markets, reused",
+   "sr": -0.15718,
+   "se": 0.0594,
+   "p": 0.99593,
+   "n": null,
+   "new": false,
+   "net": true
+  }
+ ],
+ "pooled": {
+  "sr": -0.1476,
+  "se": 0.11674,
+  "p": 0.89696,
+  "lo": -0.33964,
+  "hi": 0.04443,
+  "disagree_p": 0.28991,
+  "parts": [
+   {
+    "what": "MINT itself, July 2015 to June 2025",
+    "sr": -0.29747,
+    "se": 0.18352,
+    "own": true
+   },
+   {
+    "what": "all other markets",
+    "sr": -0.04576,
+    "se": 0.01972,
+    "own": false
+   }
+  ],
+  "points": -2.67591,
+  "points_hi": 0.80541
+ },
+ "comparison": {
+  "what": "new rule less old rule on other markets, yearly reward for risk; points = what it would mean for MINT",
+  "gain": -0.04576,
+  "se": 0.01972,
+  "lo": -0.0782,
+  "hi": -0.01331,
+  "p": 0.98982,
+  "points": -0.8295,
+  "points_se": 0.35757,
+  "points_hi": -0.2413
+ },
+ "risk": {
+  "worst_fall": null,
+  "twin_worst_fall": null,
+  "tail": null,
+  "twin_tail": null,
+  "p": null,
+  "other_markets_agree": false,
+  "other_markets": {
+   "tail_change_pct": 29.18395,
+   "tail_p": 1.0,
+   "fall_change_pct": 12.00039,
+   "fall_p": 0.99868
+  },
+  "note": "against MINT's rule at the same average holding; added after the plan"
+ },
+ "secondary": [
+  {
+   "what": "by class of market (difference, error, markets)",
+   "value": {
+    "shares": [
+     -0.042,
+     0.019,
+     411
+    ],
+    "index": [
+     -0.01,
+     0.04,
+     33
+    ],
+    "raw": [
+     -0.012,
+     0.066,
+     10
+    ],
+    "money": [
+     0.053,
+     0.069,
+     8
+    ],
+    "coins": [
+     -0.179,
+     0.141,
+     274
+    ]
+   }
+  },
+  {
+   "what": "stormy and strongly moving days",
+   "value": [
+    -0.12305,
+    0.07753
+   ]
+  }
+ ],
+ "numbers": {
+  "smallest_gain_seen_80pct": 8.27245,
+  "years_needed_for_1_point": 677.4913,
+  "chance_of_plus_half": 0.06751,
+  "chance_of_plus_one": 0.08943
+ },
+ "btc": {
+  "gain": -3.3457,
+  "se": 3.02658
+ },
+ "gold": {
+  "gain": -1.89486,
+  "se": 0.77755
+ }
+}

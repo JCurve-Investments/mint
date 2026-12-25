@@ -1,0 +1,123 @@
+{
+ "code": "MI1-E-CONF",
+ "team": "risk",
+ "own": {
+  "eq_pp": 0.0,
+  "se": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "p": 1.0,
+  "note": "The gate never opened, so MINT is unchanged.",
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "share_of_days_acting": 0.0
+ },
+ "cause": "wrong implementation or assumptions",
+ "fault": "the idea",
+ "diagnosis": "The learned loss mark moves slowly and mostly adds a larger position. Volatility already carries the information.",
+ "correction": "483 new markets, same average holding.",
+ "methods": [
+  "Pokemon",
+  "Shikamaru"
+ ],
+ "test": "Size from the self-correcting 5% loss mark against plain volatility sizing.",
+ "new_data": "261 shares and 222 coins",
+ "result": "No better: worst months -1.86 against -1.83 monthly spreads (p .90), worst fall -8.13 against -7.91 (p .87), reward for risk -.009 (error .010) after costs. At best about +.1 point a year.",
+ "new_evidence": [
+  {
+   "what": "483 markets, against volatility sizing",
+   "sr": -0.00867,
+   "se": 0.01004,
+   "p": 0.80608,
+   "n": 483,
+   "new": true,
+   "net": true
+  }
+ ],
+ "risk": {
+  "worst_fall": -8.12809,
+  "twin_worst_fall": -7.91003,
+  "tail": -1.85518,
+  "twin_tail": -1.83139,
+  "p": 0.90494,
+  "unit": "monthly spreads, average of new markets, same average holding",
+  "other_markets_agree": 0.4472,
+  "MINT": {
+   "worst_fall": -18.15818,
+   "twin_worst_fall": -17.98959,
+   "tail": -4.8263,
+   "twin_tail": -5.33807,
+   "p": 0.18122,
+   "tail_p": 0.12949,
+   "fall_p": 0.18122
+  }
+ },
+ "comparison": {
+  "gain": -0.00867,
+  "se": 0.01004,
+  "lo": -0.02519,
+  "hi": 0.00785,
+  "p": 0.81,
+  "unit": "reward for risk"
+ },
+ "missing_evidence": "The upper end is +.008 of reward for risk. About four times as many market years would push it below zero, if the average holds.",
+ "next_step": "Leave out.",
+ "class_proposed": 5,
+ "class_reason": "Both risk numbers and the reward are slightly worse, but the upper end is still just above zero, so the rule for class 4 is not met.",
+ "secondary": [
+  {
+   "what": "original use, reused from Project 226",
+   "gain": -1.56633,
+   "se": 0.93554,
+   "lo": -3.04736,
+   "hi": 0.04513,
+   "doubled_cost": -1.70212,
+   "by_market": {
+    "bull": -3.97,
+    "bear": -0.68,
+    "sideways": 0.77,
+    "calm": -3.1,
+    "stormy": -0.04
+   },
+   "worst_fall_mint": -16.0126,
+   "worst_fall_new": -18.15818
+  }
+ ],
+ "btc": {
+  "gain": -1.53101,
+  "se": 0.91513,
+  "lo": -2.97846,
+  "hi": 0.0401,
+  "doubled_cost": -1.64364,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -18.15817,
+   "twin_worst_fall": -17.98959,
+   "tail": -4.90871,
+   "twin_tail": -5.33608,
+   "p": 0.1781,
+   "tail_p": 0.16634,
+   "fall_p": 0.1781
+  }
+ },
+ "gold": {
+  "gain": -0.04771,
+  "se": 0.16765,
+  "lo": -0.32414,
+  "hi": 0.23213,
+  "doubled_cost": -0.07381,
+  "use": "original sizing",
+  "risk": {
+   "worst_fall": -16.01261,
+   "twin_worst_fall": -16.0126,
+   "tail": -4.75432,
+   "twin_tail": -4.83872,
+   "p": 0.50001,
+   "tail_p": 0.04901,
+   "fall_p": 0.50001
+  }
+ }
+}

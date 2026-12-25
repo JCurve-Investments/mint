@@ -1,0 +1,117 @@
+{
+ "code": "NEWS-LIB",
+ "team": "news",
+ "own": {
+  "window": [
+   "2020-04-29",
+   "2025-02-01"
+  ],
+  "days": 1740,
+  "raw_pp": -1.11294,
+  "raw_se": 1.33928,
+  "eq_pp": -2.27645,
+  "se": 1.11098,
+  "lo": -4.11986,
+  "hi": -0.43611,
+  "p": 0.97775,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -14.7589,
+  "sharpe_mint": 1.7269,
+  "sharpe_new": 1.56464,
+  "by_year": {
+   "2020": 0.48,
+   "2021": 1.98,
+   "2022": -3.33,
+   "2023": -3.23,
+   "2024": -8.07,
+   "2025": 1.31
+  },
+  "without_best_year_pp": -3.0359,
+  "by_market": {
+   "bull": -5.07,
+   "bear": -0.71,
+   "sideways": -0.61,
+   "calm": -2.82,
+   "stormy": -1.72
+  },
+  "kept_best_months": 91.92307,
+  "turnover_per_year": 11.41158,
+  "capital_share": 1.04666,
+  "chance_of_seeing": {
+   "+0.1": 0.06,
+   "+0.5": 0.116,
+   "+1": 0.228,
+   "+2": 0.562,
+   "+3": 0.854,
+   "+5": 0.998
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -3.24355,
+  "late_pp": -3.06306,
+  "alone_sharpe": -0.61822,
+  "alone_pct_a_year": -1.88086
+ },
+ "cause": "too little data or power",
+ "fault": "the idea",
+ "methods": [
+  "Shadow Clones",
+  "Observation Haki"
+ ],
+ "diagnosis": "The library was small. With 15,863 headlines and up to 28,000 earlier ones, similar news still told nothing.",
+ "correction": "A much larger library.",
+ "test": "Mean result of the six most similar earlier headlines, next day.",
+ "new_data": "Company headlines 2009 to 2020 with next-day prices, never used here.",
+ "result": "Shares: link -0.000 (error 0.009) from 15863 company-days. Bitcoin (Project 226): +0.008 (error 0.023). Pooled +0.002 (error 0.011), upper end 0.019; costs need 0.034.  Money, reused from Project 226: -2.28 (error 1.11).",
+ "missing_evidence": "None.",
+ "next_step": "Drop the library as a direction source, and so MINT's veto that rests on it.",
+ "class_proposed": 4,
+ "class_reason": "Rule 4(b): the pooled link ends at 0.019, below the 0.034 Bitcoin's costs need, and Bitcoin's own number agrees.",
+ "pooled": {
+  "link": 0.00161,
+  "se": 0.01079,
+  "lo": -0.01614,
+  "hi": 0.01937,
+  "p": 0.44059,
+  "disagree_p": 0.76082,
+  "parts": [
+   {
+    "what": "Project 226's own number for Bitcoin or gold",
+    "link": 0.00793,
+    "se": 0.02339,
+    "own": true
+   },
+   {
+    "what": "company headlines",
+    "link": -0.0001,
+    "se": 0.00929,
+    "own": false
+   }
+  ]
+ },
+ "equivalence": {
+  "edge": 0.00161,
+  "se": 0.01079,
+  "hi": 0.01937,
+  "needed": 0.03389,
+  "below": true,
+  "p_below": 0.00139,
+  "power": 0.93262
+ },
+ "new_evidence": [
+  {
+   "what": "company headlines 2009 to 2020",
+   "link": -0.0001,
+   "se": 0.00929,
+   "p": 0.5041,
+   "n": 15863,
+   "new": true,
+   "net": false
+  }
+ ],
+ "limits": "Companies without a price today are missing; that hardly matters because each share is compared with the others on the same day.",
+ "gold": "not applicable: MINT's news calls were replayed on Bitcoin only",
+ "btc": {
+  "gain": -2.27645,
+  "se": 1.11098
+ }
+}

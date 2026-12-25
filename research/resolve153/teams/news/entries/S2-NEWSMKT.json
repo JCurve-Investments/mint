@@ -1,0 +1,123 @@
+{
+ "code": "S2-NEWSMKT",
+ "team": "news",
+ "own": {
+  "window": [
+   "2021-05-21",
+   "2025-02-01"
+  ],
+  "days": 1353,
+  "raw_pp": -2.84726,
+  "raw_se": 1.92011,
+  "eq_pp": -2.68562,
+  "se": 1.76728,
+  "lo": -5.49897,
+  "hi": 0.26169,
+  "p": 0.93125,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -12.33521,
+  "sharpe_mint": 1.31083,
+  "sharpe_new": 1.10223,
+  "by_year": {
+   "2021": -3.99,
+   "2022": -0.59,
+   "2023": -6.0,
+   "2024": 0.77,
+   "2025": -0.15
+  },
+  "without_best_year_pp": -3.55668,
+  "by_market": {
+   "bull": -7.84,
+   "bear": 2.57,
+   "sideways": -2.24,
+   "calm": -3.17,
+   "stormy": -2.4
+  },
+  "kept_best_months": 83.52404,
+  "turnover_per_year": 5.00988,
+  "capital_share": 0.47934,
+  "chance_of_seeing": {
+   "+0.1": 0.056,
+   "+0.5": 0.087,
+   "+1": 0.14,
+   "+2": 0.304,
+   "+3": 0.521,
+   "+5": 0.882
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -3.16456,
+  "late_pp": -1.92147,
+  "alone_sharpe": -1.13536,
+  "alone_pct_a_year": -7.62003
+ },
+ "cause": "too little data or power",
+ "fault": "the idea",
+ "methods": [
+  "Shadow Clones",
+  "Observation Haki"
+ ],
+ "diagnosis": "The old sample was 103 episodes. The larger one shows a small plus from news, far below costs.",
+ "correction": "Market model with and without news, refitted yearly on the past only.",
+ "test": "Both models, next day, 2012 to 2020.",
+ "new_data": "Company headlines 2009 to 2020 with next-day prices, never used here.",
+ "result": "Shares: link +0.012 (error 0.008) from 22911 company-days. Bitcoin (Project 226): -0.018 (error 0.027). Pooled +0.008 (error 0.010), upper end 0.024; costs need 0.029. News raised the link by +0.010 (error 0.007). Money, reused from Project 226: -2.69 (error 1.77).",
+ "missing_evidence": "None for trading. The small plus itself is not proven.",
+ "next_step": "Drop as a trade.",
+ "class_proposed": 4,
+ "class_reason": "Rule 4(b): the pooled link ends at 0.024, below the 0.029 Bitcoin's costs need, and Bitcoin's own number agrees.",
+ "pooled": {
+  "link": 0.00762,
+  "se": 0.01021,
+  "lo": -0.00916,
+  "hi": 0.02441,
+  "p": 0.2275,
+  "disagree_p": 0.31209,
+  "parts": [
+   {
+    "what": "Project 226's own number for Bitcoin or gold",
+    "link": -0.01785,
+    "se": 0.02719,
+    "own": true
+   },
+   {
+    "what": "company headlines",
+    "link": 0.0118,
+    "se": 0.00772,
+    "own": false
+   }
+  ]
+ },
+ "equivalence": {
+  "edge": 0.00762,
+  "se": 0.01021,
+  "hi": 0.02441,
+  "needed": 0.0294,
+  "below": true,
+  "p_below": 0.01644,
+  "power": 0.89173
+ },
+ "new_evidence": [
+  {
+   "what": "company headlines 2009 to 2020",
+   "link": 0.0118,
+   "se": 0.00772,
+   "p": 0.06315,
+   "n": 22911,
+   "new": true,
+   "net": false
+  }
+ ],
+ "comparison": {
+  "what": "link with news minus without",
+  "gain": 0.01015,
+  "se": 0.00716,
+  "lo": -0.00163,
+  "hi": 0.02192
+ },
+ "limits": "Companies without a price today are missing; that hardly matters because each share is compared with the others on the same day.",
+ "gold": "not applicable: MINT's news calls were replayed on Bitcoin only",
+ "btc": {
+  "gain": -2.68562,
+  "se": 1.76728
+ }
+}
