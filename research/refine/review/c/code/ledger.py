@@ -13,12 +13,12 @@ def hourly(M, venue="spliced"):
     p = np.r_[np.nan, c]; p[::6] = M.p6          # marks exactly as in the bench
     p = pd.Series(p).ffill().values; h = np.maximum(h, np.maximum(p[1:], p[:-1])); l = np.minimum(l, np.minimum(p[1:], p[:-1])); return p, h, l
 # parameters: name -> default
-P0 = dict(S=.375, X=.16, zc=.0375, zn=.02, zg=.02, hour=0, zd=.05, zx=.30, hair=.95, mm=.01, delay=0, cf=.0005, slip=.0003, sv=.02, coinx=.0010, coinf=.0005, both=.0002, ffee=.0025, gfee=.001, gcost=.0005, bor=.05, neglim=-9., negcost=.002, nochk=0, hyst=.10)
+P0 = dict(S=.375, X=.16, zc=.0375, zn=.02, zg=.02, hour=0, zd=.05, zx=.30, hair=.95, mm=.01, delay=0, cf=.0005, slip=.0003, sv=.02, coinx=.0010, coinf=.0005, both=.0002, ffee=.0025, gfee=.001, gcost=.0005, bor=.05, neglim=-9., negcost=.002, nochk=0, inst=0, mark6=0)
 KEYS = list(P0)
 @njit(cache=True)
 def run(p, H, L, wb, vb, wg, pg, dec, ir, fund, a):
     """All values are dollars, start 1. rec per day (00:00, after trades): E, coins at exchanges, dollars at exchanges, coins at keepers, contract, gold, cash; lowest cover of the day; moves; closings."""
-    (aS, aX, zc, zn, zg, hour, zd, zx, hair, mm, delay, cf, slip, sv, coinx, coinf, both, ffee, gfee, gcost, bor, neglim, negcost, nochk, hyst) = a
+    (aS, aX, zc, zn, zg, hour, zd, zx, hair, mm, delay, cf, slip, sv, coinx, coinf, both, ffee, gfee, gcost, bor, neglim, negcost, nochk, inst, mark6) = a
     n = len(pg); R = np.zeros((n + 1, 14)); cash = 1.; D = 0.; cx = 0.; ck = 0.; q = 0.; g = 0.; due = -1; lo = 9.; mv = 0.; cl = 0.; low = 9.; cost = 0.; conv = 0.
     for i in range(24 * n + 1):
         d = i // 24; h = i % 24; P = p[i]
@@ -28,10 +28,11 @@ def run(p, H, L, wb, vb, wg, pg, dec, ir, fund, a):
         if i % 6 == 0 and i < 24 * n:
             j = i // 6; G = g * pg[d - 1] if d else 0.; E = cash + D + (cx + ck) * P + G; S = (cx + ck) * P; tc = 0.
             if i == 0: k = aS * E * coinf; ck = aS * E / P; cash -= aS * E + k; S = aS * E; tr = True
-            if h == 0 and abs(S - aS * E) > zc * E:
+            if (h == 0 or mark6 > 0) and abs(S - aS * E) > zc * E:
                 tc = aS * E - S; k = abs(tc) * (coinx + both); D -= tc + k; cost += k; cx += tc / P
                 if cx < 0: ck += cx; cash += -cx * P; D -= -cx * P; cx = 0.
                 S = (cx + ck) * P
+                if inst > 0 and cx * P < (1 - zx) * aX * E: t = min(aX * E / P - cx, ck); cx += t; ck -= t; mv += 2      # their code: free top-up at the moment of a correction, not in the specification
             X = .5 * wb[j] * E; old = wb[j - 1] if j else 0.
             if wb[j] != old or tc != 0 or (h == 0 and abs(S + q * P - X) > zn * E):
                 if tc != 0 and wb[j] == old and not abs(S + q * P - tc - X) > zn * E: X = S + q * P - tc        # pair trade only: net unchanged
