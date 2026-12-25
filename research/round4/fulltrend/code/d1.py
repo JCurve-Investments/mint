@@ -2,7 +2,8 @@
 from base4 import *; from base4 import _raw; import io,zipfile,urllib.request,urllib.error,re,time
 from concurrent.futures import ThreadPoolExecutor
 M=world(.03); r=ret(go(M,W(M))); e=(1+r[A:Z]).cumprod(); lev=e/np.maximum(e.cummax(),1)-1; f=_raw[A:Z]; f=f[f!=0].index
-hr=(hh.l/hh.c.shift(1)-1); hr=hr.groupby(hr.index.floor('D')).min(); a=lev[f].sort_values().index[:15]; b=[d for d in hr.reindex(f).sort_values().index if d not in a][:15]; DAYS=sorted(list(a)+b); print(len(f),'crash days;',[str(d.date()) for d in DAYS])
+hr=(hh.l/hh.c.shift(1)-1); hr=hr.groupby(hr.index.floor('D')).min(); a=lev[f].sort_values().index[:15]; b=[d for d in hr.reindex(f).sort_values().index if d not in a][:15]; ADD=[pd.Timestamp(q) for q in('2024-03-05','2022-11-08','2024-04-12','2024-04-13','2024-12-09','2022-05-11','2020-12-23')]; DAYS=sorted(set(list(a)+b+ADD))   # ADD: after the first look, days where the assumed mark of the crash book would have set a figure
+print(len(f),'crash days;',[str(d.date()) for d in DAYS])
 STABLE=set('USDC BUSD TUSD PAX USDP USDS USDSB FDUSD DAI SUSD AEUR EURI XUSD USD1 BFUSD EUR GBP AUD BRL TRY RUB UAH NGN ZAR IDRT BIDR BKRW BVND VAI'.split()); ok=lambda s:s[:-4] not in STABLE and not(re.search(r'(UP|DOWN|BULL|BEAR)$',s[:-4]) and s[:-4] not in('JUP','SYRUP','SUPER'))
 c=pd.read_parquet(RAW+'/income/coins.parquet',columns=['s','date','qv']); c['date']=pd.to_datetime(c.date); c=c[c.date<END]; c['m']=c.date.dt.to_period('M'); g=c.groupby(['m','s']).agg(q=('qv','sum'),n=('qv','size')); g=g[g.n>=20].q; U={d:[s for s in g[(d.to_period('M')-1)].sort_values(ascending=False).index if s.isascii() and ok(s)][:100] for d in DAYS}
 need=sorted({(s,str((d+pd.Timedelta(days=k)).date())) for d in DAYS for s in U[d] for k in(-1,0,1) if d+pd.Timedelta(days=k)<END}); print(len(need),'files'); os.makedirs(ND+'m1',exist_ok=True)
