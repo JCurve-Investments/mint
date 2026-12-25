@@ -210,7 +210,7 @@ def run(M, x=None, t0=24, t1=None, st=None, m=one, mk=one, hc=nan, blk=zero, noe
     L = max(map(len, (m, mk, hc, blk, noex))); ext = lambda a, v: np.r_[a, np.full(L - len(a), v)].astype(float); m, mk, hc, blk, noex = ext(m, m[-1]), ext(mk, 1.), ext(hc, np.nan), ext(blk, 0.), ext(noex, 0.)   # one length, so numba never reads past an end
     f = sim(M["P"], M["Hi"], M["Lo"], M["F"], M["I"], M["ny"], M["gp"], M["gdec"], M["wg"], t0, t1, st, x, m, mk, hc, blk, noex, acc, out, rec); return st, acc, out, f
 def frame(M, out, t0=24): return pd.DataFrame(out, M["ix"][t0:t0 + len(out)], OUT)
-W20, W15 = ("2020-01-01", "2025-06-26"), ("2015-10-01", "2025-06-30")
+W20, W15 = ("2020-01-01", "2025-06-26"), ("2015-10-01", "2025-06-26")
 def gf(E, w):
     """growth and worst fall on daily closes; day d's close is the value at 00:00 of d+1."""
     e = E[E.index.hour == 0]; e = e[pd.Timestamp(w[0]):pd.Timestamp(w[1]) + pd.Timedelta(days=1)]; n = (e.index[-1] - e.index[0]).days; return 100 * ((e.iloc[-1] / e.iloc[0]) ** (365 / n) - 1), -100 * (e / e.cummax() - 1).min()
