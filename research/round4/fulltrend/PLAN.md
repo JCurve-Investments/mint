@@ -44,4 +44,5 @@ Resting limit orders for the trend's own trades were already settled (they pay o
 ## Method checks
 Made-up markets: (a) random walk with the coins' volatility: timing gain must be zero; (b) slow regimes with a drift below the average of -60% a year: must be found. Later prices changed: earlier holdings must not move.
 ## Amendments
-None yet.
+**A1 (after the first run of the market tests).** Three faults of mine. (1) The planted market had hidden regimes, not a drift that depends on the state of the average, as the plan says; the test missed it (.10 (.29)). It is now planted as written. (2) p came from 91-day blocks that leave out the first days while the points used all days, so signs could differ. Error now from 1,000 block draws, t = points / error, p from Student's t. (3) On other markets the band of .20 is as wide as the halved position, so the plain book often cannot enter and the twin's multiplier explodes (average 1.46). Beside the registered form I show a band of .05 for all markets and drop markets whose plain book holds under .05 on average. The registered form decides.
+**A2.** Question 1 is answered: the tenth is there on every day since 2020 (lowest free cash 12.4%), so the suspected fault does not exist. M2 stays as a stress and company question only.
