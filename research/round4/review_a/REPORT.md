@@ -37,7 +37,7 @@ Own programs from raw prices and the written rules; first numbers committed (49b
 - **Terminal wealth, honest form:** middle 6.1, mean 6.7, poor case 1.9 a year.
 - **Cash lock** is no problem while T-bills pay: size is under a tenth .4% of the time. With T-bills at 0 it is 17%.
 - **Real days.** From 457 weekly starts since 2015 it gained .4 on average at the same past fall and won 79% of the time. Over three-year windows it won 55%. For GROWTH the gains were .1 and -.2. Redrawn real days give +1.0 (1.0). The starts overlap, so this proves nothing.
-- **Floors of 5, 7.5, 10, 15%** (MINT at 12, halving day, trend may die; cushion multiple by belief), gain at the same bad / middle fall: MINT +.3/+.2, +.6/+.2, +.7/+.2, +1.0/.0. MINT + 200-day at 5 and 7.5%: +.4/.0, +.6/.0. GROWTH +.4/.0, +.7/.0, +.8/-.1, +1.2/-.5. CORE +.5/.0, +.7/-.1, +1.0/-.2, +1.6/.0. Full trend + crash +.4/+.1, +.7/.0, +.9/-.1, +1.2/-.4.
+- **Floors of 5, 7.5, 10, 15%** (MINT at 12, halving day, trend may die; cushion multiple by belief), gain at the same bad / middle fall: MINT +.3/+.2, +.6/+.2, +.7/+.2, +1.0/.0. MINT + 200-day +.4/.0, +.6/.0, +.8/-.1, +1.1/-.4. GROWTH +.4/.0, +.7/.0, +.8/-.1, +1.2/-.5. CORE +.5/.0, +.7/-.1, +1.0/-.2, +1.6/.0. Full trend + crash +.4/+.1, +.7/.0, +.9/-.1, +1.2/-.4.
 
 ## Claim 2: the level
 **Evidence, mine:** Bitcoin half 1.62 (.37) since 2015 but 1.31 (.55) since 2020; 385 coins .35 (.25), dead ones included; true spread between coins .33. Gold rule .60 (.32) before 2015.
