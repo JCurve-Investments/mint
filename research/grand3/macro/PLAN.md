@@ -1,0 +1,37 @@
+# Slow information and what to predict: plan (25 December 2026, before any outcome)
+MAP.md holds the hypotheses. Data to 30 June 2025. Code asserts it.
+**Seen before.** The market prices (Yahoo panel) were used in Rounds I and II with price clues. The macro clues below were never paired with them, except on gold and Bitcoin (inconclusive). Years are opened in two steps, so "unopened" means: this clue, these years.
+
+## Part A: clues
+**Markets (about 66).** US Treasuries 2, 5, 10, 30 years (returns built from constant-maturity yields: duration, plus yield less bill); 25 share indexes (price, +2.5% dividends, less the local three-month rate); 15 currencies against the dollar (FRED noon rates, plus rate gap where known); 22 raw materials (front futures, daily moves capped at 25%).
+**Book.** Clue in [-1, 1] x 10% / own past swing (40-day half-life). Mean over a class, class brought to 10% swing by its own past (250-day half-life), mean over classes. Sizes reset weekly (Friday). A clue public by 16:00 New York on day t trades at the close of t+1. Cost a side: notes 1bp, long bonds 2, currencies 2, shares 3, raw materials 5. Clues are divided by their own past-only spread (at least 3 years) and capped at 2, halved.
+**Signs are fixed by economics now.** G growth, I inflation, B bill rate; + is stronger, higher.
+
+| Test | Clue | Bonds | Shares | Foreign currency | Energy, base metals, platinum, palladium | Gold, silver | Farm goods | First look | One final look |
+|---|---|---|---|---|---|---|---|---|---|
+| A1 | Survey revisions: forecast for the same quarters now less last time | -(G+I)/2 | (G-I)/2 | -(G+I)/2 | (G+I)/2 | (I-B)/2 | 0 | to 2007 | 2008 to June 2025 |
+| A2 | Change over 12 months of the local three-month rate (month m used from the end of m+1); 2-year Treasury for US bonds, gold | -US | -local | local less US | 0 | -US | 0 | to 2007 | 2008 on |
+| A3 | First prints less an expectation made at home (first-order autoregression on what was known), divided by past misses, added up with a 30-day half-life, growth and inflation apart | -(G+I)/2 | (G-I)/2 | -(G+I)/2 | (G+I)/2 | -G | 0 | to 2007 | 2008 on |
+| A5 | 13-week change of net dollar liquidity | 0 | + | + | + | + | 0 | to 2016 | 2017 on |
+
+- **A4 spillover.** For each foreign index, day t+1's close to t+2's close, from the S&P 500 move and the 10-year yield move of day t (both known when the next foreign day opens) and the index's own move of t+1. One shrunken line for all indexes, refitted each year on the past only. Trade the forecast's sign and size, 3bp a side. First look to 2007, final 2008 on. The same day's open to close is shown as an upper bound only: index opens are stale.
+- **A6 risk.** 150 markets, each Friday, next week's swing. Base: own swing of 1 week, 1, 3 and 12 months. Added: VIX (level against its year, 1-week change), number of CPI, payrolls and Fed days in the week. Refit yearly, past only. *A6f*: lower forecast error (QLIKE) from 2008 on, errors by month. *A6m*: Sharpe of a plain trend book (mean sign of 1, 3, 12 months) sized by the new forecast less the same sized by the base forecast, 2008 on, after costs.
+- **Gate.** A1 to A5 go to the final look only if the first look's net Sharpe has t of 1 or more. A closed gate counts as a failed test. If two or more pass, their equal mix is one more test.
+- **Pass** in the final look: one-sided p below its Holm mark. **Fail:** upper 95% limit of the Sharpe below .3, or wrong sign. Otherwise cannot tell. Errors: blocks of 3 months, 4,000 draws.
+- **Value for MINT** only after a pass or a lead: Bitcoin takes the sign of foreign currencies (A5: +), gold its own. MINT's size times (1 + clue/2), same average size.
+- **Power** (one-sided 5%, 17.5 years): true Sharpe .5: 66%; .7: 90%. First look plus final together: .5: 80%.
+- **Controls.** Planted clue (true Sharpe 1 before costs) must be found; the real clues moved in time by random years (200 times) must give nothing.
+
+## Part C3: what to predict
+**Trades.** MINT's kind of rule on all non-share markets of the panel (about 150, long side; currencies both sides), 21-session rule: in when the close is above that of 21 sessions before, out when not, filled next close, cost as above. Separate check: 261 shares (today's survivors). One trade = one row; result in units of the swing expected at entry over 21 sessions (R).
+**Clues at entry, the same for all targets.** Swing, swing ratio, 5-, 63-, 126-, 252-day moves, distance from the year's high, time since the last trade, last result, share of markets in an up trend, VIX, VIX change, and the macro clues of A1, A2, A3, A5 with their sign for that market.
+**Model, the same for all.** Ridge line, clues as past ranks, penalty by past years only, refit each January on trades closed before it, first forecast 2000.
+**Targets.** 1 direction of the next 21 sessions; 2 chance of a profitable trade; 3 net profit in R; 4 best less worst point in the trade; 5 trend goes on (one swing up before one down); 6 length; 7 result above .5 R (reward exceeds cost and risk); 8 risk: largest loss inside the trade and swing in the trade.
+**Decision.** Each target's forecast is turned into its rank against past forecasts. Abstain on the lowest third, size 1 on the middle, 1.5 on the top; risk target the other way round. Compared with taking all at the same past-measured risk. Value = difference in points a year at a 10% swing, from daily books, out of time.
+**Oracle table first**: perfect knowledge of each target with the same decision rule; then knowledge mixed with noise to find the accuracy needed for 1 point a year, for many markets and for MINT's own Bitcoin and gold trades.
+**Calibration**: forecast fifths against what happened, for each target.
+**C3a (registered).** The profit-type target (1 to 7) that did best on 2000 to 2007 against taking all, 2008 to June 2025. **C3b (registered).** Risk target against taking all, same years.
+
+## Count
+Registered: A1, A2, A3, A4, A5, A6f, A6m, C3a, C3b = 9, plus a mix or a remedy test only if named in an amendment before its look. Holm over all of them; Round II's 38 stand beside.
+**Remedies.** After a failure: find the cause on first-look years only, change one thing aimed at it, write the amendment, then look once.
