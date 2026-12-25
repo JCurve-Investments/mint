@@ -25,3 +25,6 @@ Read promises, compare with code and outputs on disk, classify. No outcomes comp
 
 ## Task 3
 Own arithmetic from the series that v.py used: years = ((1.645 + .842) x yearly error / effect)^2; paired error^2 = s1^2 + s2^2 - 2 r s1 s2. Show the years as r goes .99, .95, .9, .8, .7, .5; unequal swings; block errors against daily errors; t with 5 degrees of freedom and bursts of volatility by simulation; months for the running paper tests at 1, 2, 3 points; three looks (O'Brien-Fleming) by simulation, with false alarms checked.
+
+## Amendment (25 December, after the first runs)
+Added: single-income histories, per-signal 90-day rule, switch against choice, averages removed per half-year in the placebos (with one average for all years the real rises and deaths stayed inside the blocks and the first run showed no cost of protection), fund reserve, crash orders and catastrophe fund among the incomes. The placebos and attacks use the team's formulas, retyped after reading learn.py; the main rebuild (own.py) was run before that. The verdict words were kept; the report says why the mark was too easy.

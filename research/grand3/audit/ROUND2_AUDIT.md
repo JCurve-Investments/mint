@@ -17,8 +17,8 @@
 | D1 to D4, four other incomes | **not independently reviewed**; D4 (convertible and arbitrage funds) kept +3.2 (1.7), 1.4 without its share-market link | the same on funds of the kind not looked at, dead ones counted | .1 to .2 at 10% of money | partly; dead funds are missing |
 | B, MINT without an exchange | fully executed and reviewed; cannot tell | | | |
 | E, why funding fell | partly investigated: basis against funds and hedged coins, "can't be told apart" | none that changes a decision | 0 | |
-| C1, C2, learner | **partly investigated**: one income that had died, no review, no test against simple stops or cash | in this folder, task 2 | 0 income; loss avoided only when an income dies | yes |
-| C4, faster answers | partly: "a prior that shrinks" was promised, never done; no review | task 3 | time, not income | yes |
+| C1, C2, learner | **partly investigated**: one income that had died, no review, no test against simple stops or cash | task 2 is done (REPORT.md); next: the same rules on many real deaths, such as trend on 17 currencies and 21 indexes after 2004 | 0 income; on MINT's own incomes it cost .2 to 1.3 on their money | yes |
+| C4, faster answers | partly: "a prior that shrinks" was promised, never done; no review | done, REPORT.md section 4 | time, not income | yes |
 | V1, V2, runaway orders elsewhere | fully executed; not reviewed; both failed | leave when selling lasts over a second, on another exchange or years before 2021 | under .3 | partly |
 | Challenger CORE, GROWTH | reviewed, **partly investigated**: the plan of the round said "weights by shrunken reward for risk"; the mix used hand-set weights | do what was promised: weights from shrunken figures, with a limit per exchange and company, Round I's exchange version in the race | .3 to 1 at equal risk | yes |
 | Closed-end funds bought at an unusual discount, hedged (Round II auditor's gap 5) | **promising but never tested**. No entry of the 338 covers it either | gap against its own year, weekly, matched bond or share funds sold | .3 to .8 if it works, 15% chance: about .1 | about 24 municipal funds with asset values on disk; others from Yahoo, slowly |
@@ -29,8 +29,7 @@
 2. **T1's test is mostly not new time.** 98% of its points fall in 2020 or later, on crash days the rule had seen in other coins. New markets: yes. New crashes: 24 episodes. 2024 alone gives 2.8 against .75 in 2023. The ten best days make 40%.
 3. **Rule 5 of the round asks for a skill-free copy of everything.** The learner has none, and it was compared only with a book known to have lost.
 4. The learner's plan and code were committed at 18:10, its results at 18:12. The plan itself says the income "then lost". So the sign of the test was known when it was written.
-5. The planning figure for CORE was made without the 1% exchange failure its plan names (the reviewer found it).
-6. Three limits are venue facts, not research: which markets the owner may use, Kalshi's cancellation practice, US funds.
+5. The planning figure for CORE left out the 1% exchange failure its plan names (found by the reviewer).
 
 ## The 91 open ideas of earlier rounds, by why they should pay (`group.py`)
 | Mechanism | Open | Above zero, of those with a figure | Reading |
@@ -44,10 +43,10 @@
 | Learners, clue mixes | 12 | 2 of 2 | nothing to learn from |
 | Sizing, stops, exits | 13 | 10 of 12, median .3 | leftovers of a large search |
 
-Many are "above zero" because they were chosen for it. **Worth reopening, four, not five:**
+**Worth reopening, four, not five:**
 1. **CARRY-K6 / FUNDING-PARK, a different hypothesis:** hold funding by the rate printed on the screen, not by its past average. Round II's learner failed exactly here (it dropped the reserve). .3 at most since 2022.
 2. **V2-V3, a different use:** the option forecast of volatility is 13 to 17% better, confirmed on ether. As sizing it lost. Try it as the size of the crash orders' depth, or as the fall forecast in the portfolio. .1 to .3.
-3. **DIR-H1, a better experiment:** weekly trend on coins other than Bitcoin, .83 (.36), was the best of 25, on coin prices with no funding paid. Round II's contract panel has dead contracts, funding and spreads. Prior is low (it lost in 2023): .1 to .3.
+3. **DIR-H1, a better experiment:** weekly trend on coins other than Bitcoin, .83 (.36), was the best single clue of 25. Round II's contract panel now has dead contracts, funding and spreads in one place (whether the old test charged funding I could not check). Prior is low (it lost in 2023): .1 to .3.
 4. **LIQUIDATION, new information:** Round II found that market-wide falls pay and lone ones do not. Liquidation data as the gate instead of prices. Blocked until the free days reopen, by their own answer about mid January 2027.
 
 I would not reopen anything on headlines, chart rules or more learners.
