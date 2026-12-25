@@ -1,4 +1,4 @@
-# Crash orders on Kraken: the income is there, and the real fee takes about a fifteenth of it
+# Crash orders on Kraken: the income is there, and the real fee takes about a seventh of it
 **Registered test: PASSED, on 32 of the 60 planned days.** Kraken's one call a second did not allow more; the days are the first 32 of an order drawn at random beforehand, and no result was read before the download ended. **Status: the venue is supported by historical evidence; the timing is not new** (same crash days as all earlier studies). "Points" are a year on the whole account, errors in brackets, by crash episode. Data to June 2025, paper only.
 
 ## Fees
@@ -12,7 +12,7 @@ Kraken's own pages are refused here. A search summary of [Kraken's July 2026 fee
 | Rival R1: 8%, 1% each | 145 | 4.1% | 4.72 / 4.21% (1.0) | .0003 / .0003 | 2.4 (.6) | .86 |
 | Beside, unregistered: 8%, 1% each, full regain | 124 | 5.3% | 5.49 / 5.06% | .001 / .001 | 3.4 (1.0) | 1.03 |
 
-- C was up in 12 episodes, down in 1 (by .003%), no fill in 5. Without its best three episodes: 2.2% instead of 5.2%, t 2.9. It lost most on UNI (-12% on one order, .06% of the account); one order stood 48% down for a minute.
+- C was up in 12 episodes, down in 1 (by .003%), no fill in 5. Without its best three episodes: 2.2% instead of 5.2%, t 2.9. It lost most on UNI (-12% on one order, .06% of the account); one order was marked 48% down at a minute's close.
 - **The column "all crash days" rests on Binance:** the same rule on the same coins there earned 2.8 times as much on all days as on these 32. The error leaves out the error of that factor.
 - With .80% for orders that were taker at entry: 5.14%, no change.
 - **C is not proven better than R1:** +.95% (1.02) on these days, p .20.
@@ -73,13 +73,13 @@ At equal size C and R1 earn the same on Binance (+.06, error .37). **C is a litt
 | 1 | Engine is right | Same months as the reviewer's rebuild; 7 hand-made tapes | Same 265 fills | Theirs gave newly ranked orders the limit although the market was already below | Mine buys at the market there | Slightly better entries on Binance |
 | 2 | Test finds what is there and nothing else | Random-sign tapes | Nothing planted: no pass. 3% planted: found in size (3.4%), **not significant (p .10 to .13)** | Whole-minute steps jump past the order; episodes are few | 20 steps a minute | 6% planted: C p .023 / .026, R1 .006 / .007 |
 | 3 | 60 days can be fetched | One call a second | One day needs up to 950 calls | Trades far from any order | Fetch only where Binance fell 4% (amendments 1, 2) | 32 days |
-| 4 | Kraken pays after fees | Registered test | Pass | Lists lack pairs Kraken took down | Same coins on Binance | 9.1% a fill against 8.0% for ours: no sign of flattery |
+| 4 | Kraken pays after fees | Registered test | Pass | Lists lack pairs Kraken took down | Same coins on Binance | C 9.1% a fill (28 fills) against 8.0% for ours, R1 2.9% (22) against 4.5%: C not flattered, R1 perhaps a little |
 
 ## Faults and limits
 - **32, not 60 days; 20 of them in 2021**, one in 2025.
 - **Changed after the plan, before any result:** pairs were skipped where Binance fell under 4%. In a random 161 of these 10,464 pair-blocks Kraken never came near an order; up to 2% could still hide some.
 - **The positive control failed as I had written it** (3% planted "must pass"). The pass is no weaker for it; smaller effects would have been missed.
-- Two of my programs called Kraken at once for about 80 seconds, against the brief; no refusal followed. My first download program saved nothing and cost four minutes; a day without any needed pair stopped it once for up to nine minutes.
+- Two of my programs called Kraken at once for about 80 seconds, against the brief; no refusal followed. My first download program saved nothing and cost four minutes; a day without any needed pair stopped it once for six minutes.
 - .03% of the trades are missing, mostly same-second trades at page ends. 300 fills of C and R1 were looked up again in the raw trades: none wrong.
 - The list of pairs taken down (EOS, MATIC, FTM, MKR, WAVES, REP, ANT, UST, RNDR) is from memory. The 30 pairs are ranked by 15-day bars, up to 15 days old.
 - **Untested:** real queue and refusals, API access in a crash, our own price effect, days after June 2025, tax, failure of the exchange. Nobody has reviewed this.
