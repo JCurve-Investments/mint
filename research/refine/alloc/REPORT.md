@@ -43,10 +43,10 @@ The Bitcoin half swings 27% on its own money and the gold half 9%; their link is
 | Same bets, no stacking | 0 | 0 | 0 | 0 | 0 | -21 | -40 |
 
 - Before resizing, S-A gains .6 and S-B 1.1. A 1% yearly chance of exchange failure takes .1 of that.
-- **Stress:** no forced sale on the exchange even at Bitcoin -70% or +100%. The gold buffer of .15 holds a 25% drop at today's margins times two, and breaks at -20% if margins go to 20% of value. S-C breaks if Bitcoin margins go to 100%. Stacking makes a crash worse by 5.5 points, because the crash orders fill. An insurance loss of 30% on the same day would bring S-B to -33.
+- **Stress:** no forced sale on the exchange even at Bitcoin -70% or +100%. The gold buffer of .15 holds a 25% drop at today's margins times two, and breaks at -20% if margins go to 20% of value. S-C breaks if Bitcoin margins go to 100%. Stacking makes a crash worse by 5.5 points, because the crash orders fill. Bitcoin -40%, gold -15% and an insurance loss of 30% together cost S-B 34.
 - **Event bids** (labelled scenario, access not cleared): $2,000 a year would add 8 points at $25,000, 2 at $100,000 and .8 at $250,000. I count 0.
 
-## 3. Frontier (planning level, without insurance fund; with it +.2 to +.5)
+## 3. Frontier (planning level, without insurance fund; with it 0 to +.5)
 | Worst fall wanted | Best past return / fall | Its planned chance to stay under, 5.5 years | **Planned mix: trend share** | **Planned return** (90%) | Typical fall 5.5 / 10 years | Chance to stay under, 5.5 / 10 years | 80% sure: trend, return | Bitcoin -50% / exchange fails | Missing to 30% |
 |---|---|---|---|---|---|---|---|---|---|
 | 1% | 6.2 / .9 | 16% | 10% | **4.3** (2.5 to 6.0) | .8 / .9 | 76 / 62% | 8%, 4.0 | -4 / -8 | 25.7 |
@@ -83,12 +83,12 @@ Sharpe and Sortino are above T-bills. At equal swing the refinement is worth 1.1
 | Cycle | Hypothesis | Experiment | Result | Flaw found | Corrective action | Updated result |
 |---|---|---|---|---|---|---|
 | 1 | The large Bitcoin swing is a mistake of placing | Five beliefs, nine schemes, 174 other markets | Equal risk loses 1.0 to 1.1 at my beliefs | Equal risk assumes equal Sharpes. Near the best split a mistake costs only its square, so refinement cannot pay | None possible | Keep 50/50. Closed by arithmetic |
-| 2 | Futures free money for other jobs | S-C | -1.5 at real funding | The future's price holds the interest the trend pays | Coins at a broker, no pair (S-C2) | -1.4: giving up the pair costs as much. Closed as income; it buys safety from the exchange (10% there instead of 40) |
+| 2 | Futures free money for other jobs | S-C | -1.5 at real funding | The future's price holds the interest the trend pays | Coins at a broker, no pair (S-C2) | -1.4: giving up the pair costs as much. Closed as income; it buys safety from the exchange (10% there instead of 40, but up to 43% at the coin broker) |
 | 3 | Free the rest instead | S-A taken apart | Gold futures + reserve add .1, the crash dollars .5 | Free dollars are not scarce; unlinked incomes are | Keep only the one useful double job | Same crash income, less complexity, exchange 51% |
 
 ## Kinds, faults, limits
 - **Kinds:** refined costs are *arithmetic*. The split is a *choice under uncertainty*. Stacking is *arithmetic on assumed incomes*. Nothing here is new skill or confirmed.
 - **Faults:** a gold download showed me averages for April to November 2026; the file was cut at once and nothing uses them. A name clash once started cost/p2.py; its output is unchanged. The first plan had S-C with the known CME fault, repaired in cycle 2.
 - **Not verified:** exchange, CME and broker pages cannot be opened from here (refused by the network rules), so margins, haircuts and fund minimums are extracts. Not found: a broker's margin on Bitcoin funds and T-bill haircuts at CME. AP's country and access are not assumed. Tax is left out.
-- **Weak points:** the beliefs are mine; the half weight of the record matters most. The gold futures spread is assumed (0 to .8 moves S-A by +.1 to -.1). Crash income since 2022 is near zero at the planned level, because its days lie in 2020 and 2021. Forced-sale tests are arithmetic at single moments, not live rules of an exchange. No independent rebuild yet.
+- **Weak points:** the beliefs are mine; the half weight of the record matters most. The gold futures spread is assumed (0 to .8 moves S-A by +.1 to -.1). Crash income since 2022 is about zero or slightly below at the planned level, because its days lie in 2020 and 2021. Forced-sale tests are arithmetic at single moments, not live rules of an exchange. No independent rebuild yet.
 Code: `code/p1.py` to `p4.py`, `check.py`. Numbers: `out/`, with `frontier.csv` (with and without the insurance fund), `candidates_daily.csv`, `candidates_long_daily.csv`.
