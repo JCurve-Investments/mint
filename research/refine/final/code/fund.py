@@ -34,3 +34,16 @@ def dp(phi,mu,sd,c,b=B,n=601,span=8.):
         if np.abs(Dn-D).max()<1e-9: break
         D=Dn
     q=x/365+P@D; return float(x[np.argmax(q>-c)]),float(x[np.argmax(q>=c)])                    # leave below the first, return above the second (x = f - T - b)
+@njit(cache=True)
+def _sum(x,K):
+    o=np.ones(len(x)); on=1.; s=0.; e=0.
+    for i in range(len(x)):
+        o[i]=on                                  # held during day i, known before it
+        if x[i]==x[i]:
+            s+=x[i]; e=max(e,s) if on else min(e,s)
+            if on and s<e-K: on=0.; e=s
+            elif not on and s>e+K: on=1.; e=s
+    return o
+def rule2(f,T,K,b=B): return pd.Series(_sum(((f-T.reindex(f.index)-b)/365).values,K),f.index)
+def panel2():
+    d=pd.read_parquet(RAW+'/income/funding.parquet',columns=['s','t']); d=d[(d.t<1751328000)&(d.s!='BTCUSDT')]; o=d.groupby('s').t.min().sort_values(kind='stable').index; f=panel(60); return f[[c for c in f if c in set(o[30:60])]]
