@@ -35,3 +35,7 @@ MAP.md holds the hypotheses. Data to 30 June 2025. Code asserts it.
 ## Count
 Registered: A1, A2, A3, A4, A5, A6f, A6m, C3a, C3b = 9, plus a mix or a remedy test only if named in an amendment before its look. Holm over all of them; Round II's 38 stand beside.
 **Remedies.** After a failure: find the cause on first-look years only, change one thing aimed at it, write the amendment, then look once.
+
+## Amendment 1 (after the first look, before any final look)
+First look, net Sharpe (error): A1 .46 (.31), A2 .55 (.27), A3 .67 (.39): gates open. A5 .11 (.34): closed. A4 as written .99 (.29), but all of it comes from each index's own move of the day before: indexes hold stale prices (link .05), while the same countries' funds in New York have a link of -.06. The part that comes from US moves makes -.03 before costs. A4 is therefore closed as failed; the profit is not tradable.
+**Final look, one time:** A1, A2, A3 and MIX3 = the mean of the three books (each as built). Same settings, 2008 to June 2025. Registered tests are now 10. Beside the block error, a placebo p: the clue moved by random years (200 times).
