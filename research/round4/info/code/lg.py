@@ -25,6 +25,6 @@ def book(x,P,ret,cut=.8,cost=.001):
     lim=pd.Series(P,x.index).groupby(x.d).quantile(cut).rolling(365,min_periods=60).median().shift(1);s=np.where(P>lim.reindex(x.d).values,.5,1.);s=np.where(np.isfinite(P),s,np.nan);q=x.assign(sz=s,w=s*x[ret]/x.sdu);q=q[np.isfinite(q.w)].sort_values(['s','d']);q['ds']=q.groupby('s').sz.diff().abs().fillna(0);q['w']-=q.ds*cost/q.sdu
     return q.groupby('d').w.mean(),float(q.sz.mean())
 def money(x,P0,P1,ret,cost=.001):
-    a,sa=book(x,P1,ret,cost=cost);b,sb=book(x,P0,ret,cost=cost);c=(x[ret]/x.sdu)[np.isfinite(P0)].groupby(x.d[np.isfinite(P0)]).mean();q=pd.concat([a,b,c],axis=1,keys='abc').dropna();q=q/q.std()*.1/365**.5;yr=len(q)/365.25 if len(q)/(q.index.max()-q.index.min()+1)>.9 else (q.index.max()-q.index.min())/365.25;n=len(q)/yr;q=q*(365/n)**.5
+    a,sa=book(x,P1,ret,cost=cost);b,sb=book(x,P0,ret,cost=cost);c=(x[ret]/x.sdu)[np.isfinite(P0)].groupby(x.d[np.isfinite(P0)]).mean();q=pd.concat([a,b,c],axis=1,keys=list('abc')).dropna();q=q/q.std()*.1/365**.5;yr=len(q)/365.25 if len(q)/(q.index.max()-q.index.min()+1)>.9 else (q.index.max()-q.index.min())/365.25;n=len(q)/yr;q=q*(365/n)**.5
     def pt(u,v): d=(u-v).values;B=np.add.reduceat(d,np.arange(0,len(d),63));return [float(d.sum()/yr*100),float(B.std()*len(B)**.5/yr*100)]
     return dict(with_clue_less_baseline=pt(q.a,q.b),with_clue_less_constant=pt(q.a,q.c),baseline_less_constant=pt(q.b,q.c),average_size=[sa,sb],years=yr)

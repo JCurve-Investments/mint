@@ -30,3 +30,10 @@ Outcome: worst close over the next 5 days under -2 swings x root 5, only while p
 
 ## Part 3. Why it failed
 For each failure: (a) information: is there any link at zero delay, or with the revised, clairvoyant value? (b) timing: how the link fades with delay; (c) target: another outcome (risk, recovery); (d) implementation: money before costs; (e) mechanism: does the clue do what the reason says (do liquidations mark deeper falls that rebound)? Planted effects and shuffled clues run through the same programs.
+
+# Amendments (25 December 2026, after the outcomes)
+1. Q1: when the power was computed only half of the Kraken files had arrived. The final set has 10,533 falls in 85 new coins, 8,078 of them with Kraken trades in that hour. The rule was not changed.
+2. Q2: the outcome uses the lowest price inside the day, so big losses are 10% of days, not a few percent. Rule unchanged.
+3. Q3: moving the clue in time shows that the printed error is too small by 1.3. The report uses .17 instead of .13.
+4. Q5: the plan did not fix the direction. The two-sided p is used.
+5. Second cycles (q1b, q2b, q4b) were written after the first look and are descriptions, not tests.
