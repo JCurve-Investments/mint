@@ -25,11 +25,11 @@ Truth was mixed with noise and used by a user who knows how good the clue is. Ga
 
 *Not reliable: the curve is flat there. With a fall of 1, a next-day link of .58 is needed; the others never reach it. Keeping 12% with a fall of 10 needs a 5-day link of .17, with 5 .31, with 1 .74.
 
-- **A warning of falls has the greatest value per correct call.** Bitcoin fell 10% within five days about 13 times a year. Catching a quarter of these with 6 false alarms a year (35% right) gives +4.1; half, with 24 false alarms (21% right), +5.8. For a 20% fall, a quarter caught with 6 false alarms gives +2.6. But today's best alarm, MINT's own volatility, is right 40% of the time (17% caught) and gains only .3, because wild days also hold the big rises. It must tell falls from rises, which is direction again.
+- **A warning of falls has the greatest value per correct call.** Bitcoin fell 10% within five days about 13 times a year. Catching a quarter of these with 6 false alarms a year (35% right) gives +4.1; half, with 24 false alarms (21% right), +5.8. For a 20% fall, a quarter caught with 6 false alarms gives +2.6. But today's best alarm, MINT's own volatility, is right on 40% of its days (17% caught) and gains only .3, because wild days also hold the big rises. It must tell falls from rises, which is direction again.
 - **Early or late.** For +5 the link needed is .11 on time, .12 at 6 hours late, .14 at 1 day, .19 at 2, .30 at 3. If news enters the price with a half-life of 6 hours, a day's delay needs 16 times the accuracy. Earlier rounds found headlines arriving after most of the move, and releases priced in seconds. MINT's own orders filled 1 hour earlier would add 1.0, 6 hours earlier 8.3: that is foresight, not speed. MINT 6 hours or a day late loses about 0, three days 2.0.
 - **False confidence is dear.** Three times too sure turns +.7 into -1.6 at link .05. Believing .1 when the truth is 0 costs 4.2. A user who skips every trend "more likely to fail" loses 12, because most trends fail and few pay.
 - **Death of an income.** At a chance of 5% a year, knowing at once is worth .2 if the dead income then earns nothing, 1.8 if it keeps losing (Sharpe -.5); a year late .15 and 1.5. One false year out per decade costs about .7.
-- **Made-up Bitcoins,** with and without trends, need the same links within about a fifth for +5.
+- **Made-up Bitcoins,** with and without trends, need links for +5 that lie within about a third of these.
 - **Published work.** Returns of 97 published share anomalies were 26% lower out of sample and 58% lower after publication (McLean and Pontiff 2016). Industries up 100% in two years crashed in 54% of cases, against 19% after 50% (Greenwood, Shleifer and You, working paper). Both come from search extracts: the papers' sites were refused here. I quote no published link, because I could not check one.
 
 **Conclusion.** Most value per unit of accuracy: direction over one to five days. Data in hand can't support it. The only kind they support is cost, worth tenths.
@@ -56,7 +56,7 @@ Settings were chosen on half the markets, then one look at the other half. Point
 | .05 | 41 / 244 |
 | .10 | 10 / 61 |
 
-MINT's Bitcoin half makes 13 trades a year. Proof would still take 60 and 10 years. Choosing among rules is harder: lasting Sharpe differences of .3 that halve in a year need about 20 independent rules for +1 and 118 for +5, before costs. Measured differences between markets are about .35 over neighbouring half-years and fade within one to two years. The formula matches simulation (link .998). **Learning would pay with several hundred unlinked bets a year at a link of .05 after costs, about ten times what we have.** Event bids and crash orders have the counts, but their fills fall together or are capped in dollars.
+MINT's Bitcoin half makes 13 trades a year. Proof would still take 60 and 10 years. Choosing among rules is harder: lasting Sharpe differences of .3 that halve in a year need about 20 independent rules for +1 and 118 for +5, before costs. Measured differences between markets are about .35 over neighbouring half-years and fade within one to two years. The formula matches simulation (link .998). **Learning would pay with several hundred unlinked bets a year at a link of .05 after costs. MINT's Bitcoin half has 13.** Event bids and crash orders have the counts, but their fills fall together or are capped in dollars.
 
 ## Cycles
 | Cycle | Hypothesis | Experiment | Result | Flaw found | Corrective action | Updated result |
