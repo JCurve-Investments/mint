@@ -9,5 +9,5 @@ def load(ms): return pd.concat([pd.read_parquet(f"{D}p9_{m}.parquet") for m in m
 if __name__=="__main__":
     X=load(sys.argv[1:]); r=X[X.kind=="real"]
     for d in (.02,.03,.05):
-        x=r[r.d==d]; print(d,"real",cl(x)); print("   gap before within 1%",cl(x[x.gap.abs()<1])); print("   and over $50 traded",cl(x[(x.gap.abs()<1)&(x.usd>50)])); o=X[(X.kind=="old")&(X.d==d)]; print("   old fair",cl(o[o.gap.abs()<1]))
+        x=r[r.d==d]; print(d,"real",cl(x)); print("   gap before within 1%",cl(x[x.gap.abs()<1])); print("   and over $50 traded",cl(x[(x.gap.abs()<1)&(x.usd>50)])); o=X[(X.kind=="old")&(X.d==d)]; print("   old fair",cl(o[o.gap.abs()<1])) if len(o) else 0; ks=[x.move>-.5,(x.move<=-.5)&(x.move>-2),x.move<=-2]; print("   by coin's own move in the minute: over -.5, -.5 to -2, under -2",[cl(x[k]).get("net") for k in ks],[int(k.sum()) for k in ks])
         for q,g in x[x.gap.abs()<1].groupby("q"): print("      ",q,cl(g))

@@ -45,7 +45,7 @@ def month(m,ds=(.02,.03,.05)):
                 x=parse(r,t0,n); tk=step(r); u=U[b]; w=qd[q]; info["pairs"]+=1
                 F=ff(u[2])/ff(w[2]); own=ff(x[2])
                 if not tk/np.nanmedian(own)<=.005: info['coarse']=info.get('coarse',0)+1; continue
-                 sell=pd.Series(u[0]).bfill(limit=3).values/ff(w[2]); ushare=np.nansum(u[3])/n
+                sell=pd.Series(u[0]).bfill(limit=3).values/ff(w[2]); ushare=np.nansum(u[3])/n
                 liq=np.nansum(x[3]*ff(w[2]))/(n/1440)
                 for lag,tag in ((0,"real"),(1440,"old")):
                     f=F if lag==0 else np.r_[np.full(lag,np.nan),F[:-lag]]
