@@ -1,0 +1,252 @@
+{
+ "code": "V2-SIGNALS",
+ "team": "mind",
+ "aim": "Six clue types on 21 futures should beat trend votes.",
+ "why_unresolved": "The link was about the size that only just pays.",
+ "method_was_ok": "yes",
+ "missing": "Independent history.",
+ "fixable": "yes",
+ "fix": "Positioning data from 1986, clean contract changes, 2004-2025, and a small stream beside MINT.",
+ "alternative": "More markets with positioning data.",
+ "methods": [
+  "Shadow Clone",
+  "Byakugan",
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Shared panel: 21 futures with contract jumps removed, gold and Bitcoin, ten clues (trend 1, 3 and 12 months, one week, speculators' position and its change, hedgers, volatility, dollar, fear index), next 5 sessions, only finished outcomes. Fixed vote: trend up, one-week move down, speculators' level up, their change down; weekly, long and short.",
+ "best_use": "opportunity identification",
+ "goal": "find the clue",
+ "blocker": "Clue too weak.",
+ "unblocks": "None.",
+ "previous_estimate": "Link .014, 5.2 points a year over trend votes (p .11); own Sharpe .20.",
+ "previous_uncertainty": "error 0.0118 rank link, weekly; 90% range -0.005 to +0.034 rank link, weekly. Chance of finding a useful +0.021: 55%.",
+ "shares_test_with": null,
+ "corrected_result": "MINT with it: +0.04 points a year at equal risk (error 0.78, 90% range -1.3 to +1.3, 2015-2025). Against plain trend votes: +0.31 (error 0.46, p 0.25). The old link of .014 shrinks to .003 (error .010) on 21 years, and the vote adds nothing to MINT.",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": 0.87072,
+  "raw_se": 0.83363,
+  "eq_pp": 0.04141,
+  "se": 0.77766,
+  "lo": -1.28017,
+  "hi": 1.29759,
+  "p": 0.4695,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -15.34719,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.89953,
+  "by_year": {
+   "2015": -0.86,
+   "2016": -2.07,
+   "2017": -0.71,
+   "2018": 0.98,
+   "2019": -1.36,
+   "2020": 3.45,
+   "2021": 2.32,
+   "2022": 2.95,
+   "2023": -1.2,
+   "2024": -2.65,
+   "2025": -0.44
+  },
+  "without_best_year_pp": -0.27971,
+  "by_market": {
+   "bull": -1.95,
+   "bear": 1.58,
+   "sideways": 1.28,
+   "calm": -1.26,
+   "stormy": 1.35
+  },
+  "kept_best_months": 100.71492,
+  "turnover_per_year": 16.91964,
+  "capital_share": 0.28607,
+  "chance_of_seeing": {
+   "+0.1": 0.065,
+   "+0.5": 0.158,
+   "+1": 0.36,
+   "+2": 0.823,
+   "+3": 0.987,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.056,
+  "x2cost_pp": -0.66723,
+  "late_pp": -0.15692,
+  "stream_alone": {
+   "per_year_pct": 1.38309,
+   "se": 2.12924,
+   "sharpe": 0.13454,
+   "from_": "2004-01-02",
+   "since_2015": 2.35496,
+   "sharpe_2015": 0.2321
+  },
+  "over_frozen": {
+   "gain": 0.31315,
+   "se": 0.45639,
+   "p": 0.24725,
+   "lo": -0.44187,
+   "hi": 1.06293
+  },
+  "twin_alone": {
+   "per_year_pct": 2.50955,
+   "se": 2.09199,
+   "sharpe": 0.2437,
+   "from_": "2004-01-02",
+   "since_2015": 1.39449,
+   "sharpe_2015": 0.13592
+  },
+  "twin_eq_pp": -0.26279,
+  "detail": {
+   "halves": [
+    {
+     "per_year_pct": 1.20343,
+     "se": 3.31891,
+     "sharpe": 0.11643,
+     "from_": "2005-01-03",
+     "since_2015": null,
+     "sharpe_2015": 0.0
+    },
+    {
+     "per_year_pct": 1.86289,
+     "se": 2.6556,
+     "sharpe": 0.18347,
+     "from_": "2015-01-02",
+     "since_2015": 2.35496,
+     "sharpe_2015": 0.2321
+    }
+   ],
+   "plain_trend_link": {
+    "link": -0.00485,
+    "se": 0.01,
+    "p": 0.68639,
+    "n": 113497,
+    "days": 5411
+   }
+  },
+  "neighbours": {
+   "hold 4 weeks": 0.68679,
+   "daily": -1.10702,
+   "without 5-day reversal": -0.07447
+  }
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 5,
+  "clue_halflife": 5,
+  "active_share": 1.0,
+  "markets": 20,
+  "extra_late": 0,
+  "worlds": 60,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.38,
+    "se": 0.13,
+    "worlds_better": 0.1,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "weak": {
+    "gain": 1.2,
+    "se": 0.13,
+    "worlds_better": 0.88,
+    "found": 0.42,
+    "kept_best_months": 100.0
+   },
+   "moderate": {
+    "gain": 5.14,
+    "se": 0.12,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "strong": {
+    "gain": 12.44,
+    "se": 0.17,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 111.0
+   },
+   "as_measured": {
+    "gain": -1.16,
+    "se": 0.14,
+    "worlds_better": 0.17,
+    "found": 0.0,
+    "kept_best_months": 97.0
+   },
+   "misleading": {
+    "gain": -5.29,
+    "se": 0.16,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 93.0
+   },
+   "fading": {
+    "gain": 1.4,
+    "se": 0.12,
+    "worlds_better": 0.95,
+    "found": 0.32,
+    "kept_best_months": 100.0
+   },
+   "strong_late": {
+    "gain": 10.72,
+    "se": 0.14,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 109.0
+   },
+   "strong_double_cost": {
+    "gain": 11.03,
+    "se": 0.17,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 108.0
+   },
+   "strong_in_crashes": {
+    "gain": 12.21,
+    "se": 0.16,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 110.0
+   }
+  }
+ },
+ "forecast": {
+  "kind": "link of the vote with the next 5 sessions, 21 futures, 2004-2025",
+  "link": 0.00314,
+  "se": 0.00968,
+  "p": 0.37264,
+  "n": 113497,
+  "periods": [
+   {
+    "name": "2005-2012",
+    "link": 0.00112,
+    "se": 0.01834,
+    "value": 0.00112
+   },
+   {
+    "name": "2013-2018",
+    "link": -0.03037,
+    "se": 0.0129,
+    "value": -0.03037
+   },
+   {
+    "name": "2019-2025",
+    "link": 0.01185,
+    "se": 0.0159,
+    "value": 0.01185
+   }
+  ],
+  "kind_note": "ranks; error from redrawn blocks of days"
+ },
+ "uses_checked": {
+  "opportunity identification": 0.04141
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 37 years of days like these (9.8 used). To prove the measured +0.04: about 21390 years.",
+ "evidence_level": "estimated"
+}

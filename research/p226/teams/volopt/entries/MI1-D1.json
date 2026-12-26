@@ -1,0 +1,162 @@
+{
+ "code": "MI1-D1",
+ "team": "volopt",
+ "aim": "Does selling covered one-month Bitcoin volatility earn a premium?",
+ "why_unresolved": "The premium shrank after 2021, and the cost was a guess.",
+ "method_was_ok": "partly: the cost guess was 2 to 5 times too harsh.",
+ "missing": "The true trading cost.",
+ "fixable": "partly",
+ "fix": "Costs measured on side-marked trades.",
+ "alternative": "Real quotes.",
+ "methods": [
+  "Poker",
+  "L",
+  "Pokemon"
+ ],
+ "previous_estimate": "+0.64% a cycle; 0.00% since March 2021.",
+ "previous_uncertainty": "Range -0.58 to +0.59 since 2021.",
+ "test_kind": "corrected retest",
+ "test": "Every month, sell the at-the-money Bitcoin pair with protection, hedged daily, 2018-25. All option results are ESTIMATES: hourly traded prices, no bid or ask quotes exist for free. Costs come from 222 days of side-marked trades (Nov 2024 to June 2025), and earlier years get the same cost by assumption.",
+ "corrected_result": "It earns 1.05% a cycle (error 0.38, 87 cycles, 62% won) and has little link with MINT. But since 2023 only 0.04% (0.32), and Ethereum loses 0.47% a cycle (0.61) with one month of -27%. In MINT: +1.48 points a year at equal risk (error 0.88, 90% range -0.00 to +2.91); +0.50 at double cost, +1.90 one day late, +0.39 without the best year.",
+ "real": {
+  "window": [
+   "2018-05-31",
+   "2025-06-30"
+  ],
+  "days": 2588,
+  "raw_pp": 2.31139,
+  "raw_se": 0.85649,
+  "eq_pp": 1.48427,
+  "se": 0.88328,
+  "lo": -0.00135,
+  "hi": 2.9097,
+  "p": 0.05025,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -10.81781,
+  "sharpe_mint": 1.65603,
+  "sharpe_new": 1.76598,
+  "by_year": {
+   "2018": 2.47,
+   "2019": 7.43,
+   "2020": -2.3,
+   "2021": 2.1,
+   "2022": 1.04,
+   "2023": -2.4,
+   "2024": 1.69,
+   "2025": 0.48
+  },
+  "without_best_year_pp": 0.39144,
+  "by_market": {
+   "bull": -0.12,
+   "bear": 2.67,
+   "sideways": 1.96,
+   "calm": 2.92,
+   "stormy": 0.0
+  },
+  "kept_best_months": 96.19606,
+  "turnover_per_year": null,
+  "capital_share": 0.23209,
+  "chance_of_seeing": {
+   "+0.1": 0.063,
+   "+0.5": 0.14,
+   "+1": 0.304,
+   "+2": 0.732,
+   "+3": 0.96,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.514,
+  "x2cost_pp": 0.50081,
+  "late_pp": 1.89784,
+  "poker": {
+   "trades": 87,
+   "won": 0.62069,
+   "avg_win_pct": 3.07099,
+   "avg_loss_pct": -2.24923,
+   "ev_pct": 1.05298,
+   "ev_se_pct": 0.36295
+  }
+ },
+ "lab": {
+  "format": "covered option selling on made-up markets with an option price that is too dear by a known amount (team extension)",
+  "results": {
+   "format": "stream (covered one-month option selling at a known mispricing; LO, team extension)",
+   "asset": "btc",
+   "horizon_days": 30,
+   "worlds": 150,
+   "maker": "wild/shock (final exam)",
+   "seed": 7000001,
+   "results": {
+    "fair price": {
+     "gain": 1.56,
+     "se": 0.1,
+     "worlds_better": 0.91,
+     "found": 0.24,
+     "premium_book_pct_a_year": 14.1
+    },
+    "5% dear": {
+     "gain": 2.45,
+     "se": 0.11,
+     "worlds_better": 0.99,
+     "found": 0.49,
+     "premium_book_pct_a_year": 20.1
+    },
+    "10% dear": {
+     "gain": 3.38,
+     "se": 0.12,
+     "worlds_better": 0.99,
+     "found": 0.73,
+     "premium_book_pct_a_year": 26.3
+    },
+    "20% dear": {
+     "gain": 5.33,
+     "se": 0.14,
+     "worlds_better": 1.0,
+     "found": 0.95,
+     "premium_book_pct_a_year": 39.1
+    },
+    "30% dear": {
+     "gain": 7.36,
+     "se": 0.16,
+     "worlds_better": 1.0,
+     "found": 0.99,
+     "premium_book_pct_a_year": 52.1
+    },
+    "20% dear_late": {
+     "gain": 5.35,
+     "se": 0.14,
+     "worlds_better": 1.0,
+     "found": 0.96,
+     "premium_book_pct_a_year": 39.4
+    },
+    "20% dear_double_cost": {
+     "gain": 4.74,
+     "se": 0.13,
+     "worlds_better": 1.0,
+     "found": 0.93,
+     "premium_book_pct_a_year": 35.3
+    },
+    "20% dear_in_crashes": {
+     "gain": 5.34,
+     "se": 0.13,
+     "worlds_better": 1.0,
+     "found": 0.98,
+     "premium_book_pct_a_year": 41.4
+    },
+    "20% dear, bought instead": {
+     "gain": -7.2,
+     "se": 0.15,
+     "worlds_better": 0.0,
+     "found": 0.0,
+     "premium_book_pct_a_year": -46.6
+    }
+   }
+  }
+ },
+ "best_use": "non-directional income",
+ "goal": "stay in cash",
+ "evidence_level": "estimated",
+ "evidence_needed": "The money test had 7.1 years. At this error, a true +1 point a year needs about 34 years to show (80% chance), and an effect of its own size about 16 years. Recorded bid and ask quotes, day by day through a crash, would settle the true cost. Free recording can start today; paid archives (Tardis, Deribit order book data) hold the past.",
+ "uses_checked": {
+  "non-directional income": 1.48427
+ }
+}

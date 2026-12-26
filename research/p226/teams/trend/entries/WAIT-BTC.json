@@ -1,0 +1,224 @@
+{
+ "code": "WAIT-BTC",
+ "team": "trend",
+ "aim": "Wait half a day before buying Bitcoin, to avoid false starts.",
+ "why_unresolved": "The error was larger than the likely effect.",
+ "method_was_ok": "yes: a fair rule.",
+ "missing": "Other coins.",
+ "fixable": "yes",
+ "fix": "MINT's own trades with the real rule, and ten coins.",
+ "alternative": "None needed.",
+ "methods": [
+  "Return by Death",
+  "Shikamaru",
+  "Poker"
+ ],
+ "test_kind": "corrected retest",
+ "test": "A purchase waits at least 12 hours, and then until the price is at or above the signal price with the signal still on. Sales do not change.",
+ "best_use": "entry and exit",
+ "goal": "stay in cash",
+ "corrected_result": "-0.02 points a year at equal risk (error 0.59, 90% range -1.03 to +0.94); +0.23 with doubled cost of the change, -0.16 when late, -0.25 without its best year. Forecast or other markets: -0.80 (error 0.98); measured as waiting 12 h against buying at once on ten other coins. It skips 153 of 527 trades and saves on losers. The later price on the other trades costs the same amount.",
+ "previous_estimate": "First study: 0.0 points a year: skips 108 losers but pays more on the rest. This audit: Extra link -.002 (.014), p .55.",
+ "previous_uncertainty": "1.178 points a year",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -0.54671,
+  "raw_se": 0.54987,
+  "eq_pp": -0.02314,
+  "se": 0.59007,
+  "lo": -1.03119,
+  "hi": 0.93792,
+  "p": 0.50475,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.05501,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.87957,
+  "by_year": {
+   "2015": -0.55,
+   "2016": -1.4,
+   "2017": 0.5,
+   "2018": 0.05,
+   "2019": 1.37,
+   "2020": 1.86,
+   "2021": -0.78,
+   "2022": 0.87,
+   "2023": -1.54,
+   "2024": -2.32,
+   "2025": 1.71
+  },
+  "without_best_year_pp": -0.25034,
+  "by_market": {
+   "bull": -0.45,
+   "bear": 0.97,
+   "sideways": -0.44,
+   "calm": -0.1,
+   "stormy": 0.05
+  },
+  "kept_best_months": 99.93183,
+  "turnover_per_year": null,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.07,
+   "+0.5": 0.213,
+   "+1": 0.52,
+   "+2": 0.959,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": 0.23064,
+  "late_pp": -0.15575,
+  "neighbours": {
+   "6 h": {
+    "eq_pp": -0.09,
+    "se": 0.49
+   },
+   "24 h": {
+    "eq_pp": -0.06,
+    "se": 0.8
+   },
+   "48 h": {
+    "eq_pp": -0.52,
+    "se": 0.99
+   },
+   "72 h": {
+    "eq_pp": -0.65,
+    "se": 1.18
+   }
+  },
+  "poker": {
+   "bitcoin": {
+    "rule": {
+     "trades": 527,
+     "won": 0.27894,
+     "avg_win_pct": 15.16063,
+     "avg_loss_pct": -1.33172,
+     "ev_pct": 3.26861,
+     "ev_se_pct": 0.5868
+    },
+    "mint": {
+     "trades": 527,
+     "won": 0.39658,
+     "avg_win_pct": 11.3409,
+     "avg_loss_pct": -1.87972,
+     "ev_pct": 3.36338,
+     "ev_se_pct": 0.59648
+    },
+    "ten_worst": {
+     "n": 10,
+     "change_pct_a_trade": 2.4844,
+     "se": 1.57955
+    },
+    "other_losers": {
+     "n": 308,
+     "change_pct_a_trade": 0.27572,
+     "se": 0.0759
+    },
+    "winners": {
+     "n": 209,
+     "change_pct_a_trade": -0.76414,
+     "se": 0.06382
+    },
+    "profit_kept_on_best_tenth_pct": 97.76952,
+    "trades_skipped": 153
+   }
+  }
+ },
+ "lab": {
+  "mode": "replace",
+  "asset": "btc",
+  "worlds": 40,
+  "seed": 7700001,
+  "maker": "team trend's hourly made-up market (the bench has daily bars only)",
+  "results": {
+   "noise": {
+    "gain": -0.07,
+    "se": 0.09,
+    "worlds_better": 0.42
+   },
+   "wild": {
+    "gain": 0.05,
+    "se": 0.09,
+    "worlds_better": 0.53
+   },
+   "trending": {
+    "gain": 0.03,
+    "se": 0.07,
+    "worlds_better": 0.5
+   },
+   "reverting": {
+    "gain": 0.06,
+    "se": 0.07,
+    "worlds_better": 0.6
+   }
+  }
+ },
+ "forecast": {
+  "measure": "waiting 12 h against buying at once on ten other coins, points a year at equal risk (basket)",
+  "improvement": -0.79766,
+  "se": 0.97681,
+  "p": 0.7975,
+  "n": 10,
+  "periods": [
+   {
+    "name": "ETH",
+    "value": -2.44187,
+    "se": 1.38275
+   },
+   {
+    "name": "SOL",
+    "value": -0.92164,
+    "se": 1.8109
+   },
+   {
+    "name": "XRP",
+    "value": 2.18039,
+    "se": 1.79182
+   },
+   {
+    "name": "DOGE",
+    "value": 0.65774,
+    "se": 2.38038
+   },
+   {
+    "name": "ADA",
+    "value": 2.08547,
+    "se": 1.91254
+   },
+   {
+    "name": "LTC",
+    "value": 3.95825,
+    "se": 2.47666
+   },
+   {
+    "name": "LINK",
+    "value": 3.60679,
+    "se": 2.7237
+   },
+   {
+    "name": "BCH",
+    "value": -0.62969,
+    "se": 2.52324
+   },
+   {
+    "name": "AVAX",
+    "value": -0.08993,
+    "se": 1.98434
+   },
+   {
+    "name": "DOT",
+    "value": 0.81337,
+    "se": 2.18737
+   }
+  ]
+ },
+ "uses_checked": {},
+ "evidence_needed": "The window had 9.9 years and an error of 0.59 points. To see a true effect of 1 point a year in 8 cases out of 10 this needs about 21 years. The estimate is not above zero, so more years are not worth waiting for.",
+ "blocker": null,
+ "unblocks": null,
+ "evidence_level": "estimated"
+}

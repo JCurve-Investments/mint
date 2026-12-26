@@ -1,0 +1,446 @@
+{
+ "code": "TM-BANDIT",
+ "team": "mind",
+ "aim": "Moving money to whichever strategy did best should beat equal shares.",
+ "why_unresolved": "The old arms were nearly the same strategy.",
+ "method_was_ok": "no: the arms were copies of each other",
+ "missing": "Strategies whose good spells last.",
+ "fixable": "yes",
+ "fix": "Use truly different arms: MINT's Bitcoin half and gold half.",
+ "alternative": "Weights by risk instead of past profit.",
+ "methods": [
+  "Shadow Clone",
+  "Shikamaru"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Weights follow the last 90 days' results of the two halves (rate 10), sum kept the same; twin with the same average weights.",
+ "best_use": "capital allocation",
+ "goal": "win more than lose",
+ "blocker": "Good spells of 90 days do not last reliably.",
+ "unblocks": "About four times more history.",
+ "previous_estimate": "Bitcoin +1.8, gold -1.0% a year",
+ "previous_uncertainty": "error 4.5 % a year, Bitcoin; 90% range -5.5 to 9.3 % a year, Bitcoin; 8% chance of finding a useful 1. Gold's upper end is 0.0, so gold is rejected.",
+ "shares_test_with": null,
+ "corrected_result": "MINT with it: -2.20 points a year at equal risk (error 1.68, 90% range -5.0 to +0.6, 2015-2025). The better half of the last 90 days did not reliably stay better (link .113, error .086), and chasing it lost money.",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": 13.46165,
+  "raw_se": 4.43989,
+  "eq_pp": -2.20374,
+  "se": 1.68478,
+  "lo": -4.98099,
+  "hi": 0.5991,
+  "p": 0.9085,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -21.00183,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.72571,
+  "by_year": {
+   "2015": 0.1,
+   "2016": -5.83,
+   "2017": 1.56,
+   "2018": 4.97,
+   "2019": -3.87,
+   "2020": -4.75,
+   "2021": 1.44,
+   "2022": 5.7,
+   "2023": -9.91,
+   "2024": -4.27,
+   "2025": -7.08
+  },
+  "without_best_year_pp": -3.30646,
+  "by_market": {
+   "bull": -5.53,
+   "bear": -1.08,
+   "sideways": 1.13,
+   "calm": -3.92,
+   "stormy": -0.5
+  },
+  "kept_best_months": 95.62035,
+  "turnover_per_year": 6.84413,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.056,
+   "+0.5": 0.089,
+   "+1": 0.147,
+   "+2": 0.324,
+   "+3": 0.554,
+   "+5": 0.907
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -1.71887,
+  "x2cost_pp": -2.49254,
+  "late_pp": -2.42822,
+  "over_twin": {
+   "gain": -1.71887,
+   "se": 1.93625,
+   "p": 0.817,
+   "lo": -4.97715,
+   "hi": 1.38581
+  },
+  "average_weights": {
+   "btc": 0.60741,
+   "gold": 0.39259
+  },
+  "neighbours": {
+   "eta5 look90": -2.36522,
+   "eta20 look90": -1.79186,
+   "eta10 look30": -2.11775,
+   "eta10 look250": -3.07918
+  }
+ },
+ "lab": {
+  "format": "size",
+  "asset": "btc",
+  "horizon_days": 5,
+  "clue_halflife": 5,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 100,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.52,
+    "se": 0.21,
+    "worlds_better": 0.2,
+    "found": 0.02,
+    "kept_best_months": 91.0
+   },
+   "weak": {
+    "gain": -0.53,
+    "se": 0.17,
+    "worlds_better": 0.39,
+    "found": 0.02,
+    "kept_best_months": 94.0
+   },
+   "moderate": {
+    "gain": 0.74,
+    "se": 0.2,
+    "worlds_better": 0.68,
+    "found": 0.1,
+    "kept_best_months": 95.0
+   },
+   "strong": {
+    "gain": 4.4,
+    "se": 0.2,
+    "worlds_better": 0.99,
+    "found": 0.76,
+    "kept_best_months": 104.0
+   },
+   "misleading": {
+    "gain": -3.37,
+    "se": 0.19,
+    "worlds_better": 0.04,
+    "found": 0.0,
+    "kept_best_months": 87.0
+   },
+   "fading": {
+    "gain": -0.57,
+    "se": 0.19,
+    "worlds_better": 0.41,
+    "found": 0.02,
+    "kept_best_months": 93.0
+   },
+   "strong_late": {
+    "gain": 3.13,
+    "se": 0.19,
+    "worlds_better": 0.95,
+    "found": 0.53,
+    "kept_best_months": 101.0
+   },
+   "strong_double_cost": {
+    "gain": 3.4,
+    "se": 0.2,
+    "worlds_better": 0.97,
+    "found": 0.54,
+    "kept_best_months": 101.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.2,
+    "se": 0.18,
+    "worlds_better": 0.99,
+    "found": 0.76,
+    "kept_best_months": 103.0
+   }
+  },
+  "learner_exam": {
+   "note": "Shadow Clone exam: eight clues, one real or none; settings frozen after practice on another world maker. Gains in points a year against MINT's rule in the same worlds; months_to_halve 43.6 = not within the world.",
+   "learner": "bandit",
+   "this_learner": {
+    "1 market": {
+     "strong": {
+      "gain": -0.64671,
+      "se": 0.21632,
+      "looks_significant": 0.04,
+      "bet_on_useless_clues": 0.8471,
+      "after_the_change": -0.49212
+     },
+     "moderate": {
+      "gain": -1.25388,
+      "se": 0.22105,
+      "looks_significant": 0.04,
+      "bet_on_useless_clues": 0.87013,
+      "after_the_change": -1.18141
+     },
+     "weak": {
+      "gain": -1.27,
+      "se": 0.20524,
+      "looks_significant": 0.02,
+      "bet_on_useless_clues": 0.87449,
+      "after_the_change": -1.33662
+     },
+     "none": {
+      "gain": -1.53788,
+      "se": 0.23539,
+      "looks_significant": 0.02,
+      "bet_on_useless_clues": 1.0,
+      "after_the_change": -1.43069
+     },
+     "reversing": {
+      "gain": -0.56968,
+      "se": 0.22118,
+      "looks_significant": 0.03,
+      "bet_on_useless_clues": 0.84589,
+      "months_to_halve": 0.98684,
+      "after_the_change": -0.62526
+     },
+     "fading": {
+      "gain": -1.11213,
+      "se": 0.19377,
+      "looks_significant": 0.03,
+      "bet_on_useless_clues": 0.86465,
+      "after_the_change": -1.4426
+     },
+     "dies": {
+      "gain": -0.64427,
+      "se": 0.22299,
+      "looks_significant": 0.02,
+      "bet_on_useless_clues": 0.85619,
+      "months_to_halve": 1.01974,
+      "after_the_change": -1.54443
+     },
+     "strong in crashes": {
+      "gain": -0.12293,
+      "se": 0.21098,
+      "looks_significant": 0.05,
+      "bet_on_useless_clues": 0.84261,
+      "after_the_change": -0.4469
+     }
+    },
+    "12 markets": {
+     "strong": {
+      "gain": 8.3668,
+      "se": 0.23679,
+      "looks_significant": 1.0,
+      "bet_on_useless_clues": 0.40562,
+      "after_the_change": 8.35452
+     },
+     "moderate": {
+      "gain": 1.02512,
+      "se": 0.17761,
+      "looks_significant": 0.23333,
+      "bet_on_useless_clues": 0.74549,
+      "after_the_change": 1.09289
+     },
+     "weak": {
+      "gain": -1.13811,
+      "se": 0.16318,
+      "looks_significant": 0.01667,
+      "bet_on_useless_clues": 0.85144,
+      "after_the_change": -1.1493
+     },
+     "none": {
+      "gain": -1.21899,
+      "se": 0.13168,
+      "looks_significant": 0.0,
+      "bet_on_useless_clues": 1.0,
+      "after_the_change": -1.07491
+     },
+     "reversing": {
+      "gain": 8.03598,
+      "se": 0.1859,
+      "looks_significant": 1.0,
+      "bet_on_useless_clues": 0.4141,
+      "months_to_halve": 0.625,
+      "after_the_change": 7.74547
+     },
+     "fading": {
+      "gain": 2.15068,
+      "se": 0.15717,
+      "looks_significant": 0.45,
+      "bet_on_useless_clues": 0.69549,
+      "after_the_change": -0.47224
+     },
+     "dies": {
+      "gain": 4.07319,
+      "se": 0.17419,
+      "looks_significant": 0.88333,
+      "bet_on_useless_clues": 0.61996,
+      "months_to_halve": 0.98684,
+      "after_the_change": -0.7384
+     },
+     "strong in crashes": {
+      "gain": 7.99678,
+      "se": 0.23181,
+      "looks_significant": 1.0,
+      "bet_on_useless_clues": 0.41243,
+      "after_the_change": 8.17441
+     }
+    }
+   },
+   "frozen_control": {
+    "1 market": {
+     "strong": {
+      "gain": 1.75203,
+      "se": 0.24598,
+      "looks_significant": 0.24,
+      "bet_on_useless_clues": 0.69791,
+      "after_the_change": 1.66374
+     },
+     "moderate": {
+      "gain": -0.41301,
+      "se": 0.23098,
+      "looks_significant": 0.05,
+      "bet_on_useless_clues": 0.80452,
+      "after_the_change": -0.36202
+     },
+     "weak": {
+      "gain": -1.62953,
+      "se": 0.19751,
+      "looks_significant": 0.01,
+      "bet_on_useless_clues": 0.86818,
+      "after_the_change": -1.86494
+     },
+     "none": {
+      "gain": -1.55665,
+      "se": 0.23643,
+      "looks_significant": 0.0,
+      "bet_on_useless_clues": 1.0,
+      "after_the_change": -1.52237
+     },
+     "reversing": {
+      "gain": -1.70071,
+      "se": 0.24056,
+      "looks_significant": 0.0,
+      "bet_on_useless_clues": 0.70963,
+      "months_to_halve": 43.58553,
+      "after_the_change": -5.61675
+     },
+     "fading": {
+      "gain": 0.21451,
+      "se": 0.21047,
+      "looks_significant": 0.06,
+      "bet_on_useless_clues": 0.71658,
+      "after_the_change": -0.41942
+     },
+     "dies": {
+      "gain": 0.48364,
+      "se": 0.21028,
+      "looks_significant": 0.05,
+      "bet_on_useless_clues": 0.69342,
+      "months_to_halve": 43.58553,
+      "after_the_change": -1.5886
+     },
+     "strong in crashes": {
+      "gain": 2.47523,
+      "se": 0.25393,
+      "looks_significant": 0.32,
+      "bet_on_useless_clues": 0.70187,
+      "after_the_change": 2.14981
+     }
+    },
+    "12 markets": {
+     "strong": {
+      "gain": 11.45245,
+      "se": 0.19081,
+      "looks_significant": 1.0,
+      "bet_on_useless_clues": 0.38894,
+      "after_the_change": 11.47504
+     },
+     "moderate": {
+      "gain": 3.72972,
+      "se": 0.17979,
+      "looks_significant": 0.91667,
+      "bet_on_useless_clues": 0.57865,
+      "after_the_change": 3.84214
+     },
+     "weak": {
+      "gain": 0.33314,
+      "se": 0.16716,
+      "looks_significant": 0.08333,
+      "bet_on_useless_clues": 0.74266,
+      "after_the_change": 0.22375
+     },
+     "none": {
+      "gain": -1.28656,
+      "se": 0.163,
+      "looks_significant": 0.0,
+      "bet_on_useless_clues": 1.0,
+      "after_the_change": -1.23721
+     },
+     "reversing": {
+      "gain": -1.48015,
+      "se": 0.15441,
+      "looks_significant": 0.0,
+      "bet_on_useless_clues": 0.39887,
+      "months_to_halve": 43.58553,
+      "after_the_change": -14.2107
+     },
+     "fading": {
+      "gain": 4.88619,
+      "se": 0.1592,
+      "looks_significant": 1.0,
+      "bet_on_useless_clues": 0.40672,
+      "after_the_change": 1.79639
+     },
+     "dies": {
+      "gain": 5.17378,
+      "se": 0.15444,
+      "looks_significant": 0.98333,
+      "bet_on_useless_clues": 0.40343,
+      "months_to_halve": 43.58553,
+      "after_the_change": -1.36341
+     },
+     "strong in crashes": {
+      "gain": 11.3633,
+      "se": 0.19708,
+      "looks_significant": 1.0,
+      "bet_on_useless_clues": 0.4063,
+      "after_the_change": 11.49037
+     }
+    }
+   }
+  }
+ },
+ "forecast": {
+  "kind": "does the better half of the last 90 days do better in the next 30",
+  "link": 0.11296,
+  "se": 0.08557,
+  "p": 0.0934,
+  "n": 3514,
+  "periods": [
+   {
+    "name": "2015-2019",
+    "value": 0.04791,
+    "se": 0.11628
+   },
+   {
+    "name": "2020-2025",
+    "value": 0.09637,
+    "se": 0.13294
+   }
+  ],
+  "kind_note": "ranks; error from redrawn blocks of days"
+ },
+ "uses_checked": {
+  "capital allocation": -2.20374
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 175 years of days like these (9.9 used). The measured effect is not positive, so more data would be spent on showing how much it costs.",
+ "evidence_level": "estimated"
+}

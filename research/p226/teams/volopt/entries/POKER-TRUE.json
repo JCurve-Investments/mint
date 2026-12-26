@@ -1,0 +1,197 @@
+{
+ "code": "POKER-TRUE",
+ "team": "volopt",
+ "aim": "Do the same clues, judged together, pick true Bitcoin breakouts?",
+ "why_unresolved": "Too few breakouts, and options start in 2019.",
+ "method_was_ok": "partly: 43 missing price hours wrongly removed 64 breakouts.",
+ "missing": "More breakouts and a second market.",
+ "fixable": "yes",
+ "fix": "Gaps filled (365 breakouts, not 301) and 362 Ethereum breakouts added.",
+ "alternative": "More option markets.",
+ "methods": [
+  "Poker",
+  "Byakugan",
+  "Shadow Clone"
+ ],
+ "previous_estimate": "Link +0.044; ranking score 0.527.",
+ "previous_uncertainty": "27% chance of seeing 0.07.",
+ "test_kind": "corrected retest",
+ "test": "The frozen recipe scores each breakout with a model of the other years, and sizes MINT's Bitcoin for the breakout's life. Ethereum has only the skew and buying clues.",
+ "corrected_result": "Not found: Bitcoin link 0.027 (0.065), Ethereum -0.006 (0.045), both 0.004 (0.037). A Bitcoin-trained model moved to Ethereum gave 0.093 (0.049); that is one of three looks. In MINT: -1.41 points a year at equal risk (error 1.77, 90% range -4.19 to +1.56); -1.87 at double cost, -1.87 one day late, -2.64 without the best year.",
+ "real": {
+  "window": [
+   "2019-06-01",
+   "2025-06-30"
+  ],
+  "days": 2222,
+  "raw_pp": -1.86803,
+  "raw_se": 2.0404,
+  "eq_pp": -1.40695,
+  "se": 1.77389,
+  "lo": -4.1856,
+  "hi": 1.55838,
+  "p": 0.79275,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -13.22321,
+  "sharpe_mint": 1.64801,
+  "sharpe_new": 1.54661,
+  "by_year": {
+   "2019": -0.83,
+   "2020": -4.38,
+   "2021": 2.89,
+   "2022": -3.75,
+   "2023": -6.02,
+   "2024": 4.14,
+   "2025": -0.62
+  },
+  "without_best_year_pp": -2.6401,
+  "by_market": {
+   "bull": -2.78,
+   "bear": -1.46,
+   "sideways": 0.81,
+   "calm": -4.06,
+   "stormy": 1.25
+  },
+  "kept_best_months": 89.14552,
+  "turnover_per_year": 2.75275,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.056,
+   "+0.5": 0.086,
+   "+1": 0.14,
+   "+2": 0.302,
+   "+3": 0.518,
+   "+5": 0.88
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -1.44891,
+  "x2cost_pp": -1.86743,
+  "late_pp": -1.86942,
+  "over_twin": {
+   "gain": -1.44891,
+   "se": 1.73362,
+   "p": 0.8055,
+   "lo": -4.15763,
+   "hi": 1.44906
+  },
+  "average_multiple": {
+   "mb": 0.97623
+  }
+ },
+ "lab": {
+  "format": "size",
+  "asset": "btc",
+  "horizon_days": 5,
+  "clue_halflife": 5,
+  "active_share": 0.5333,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.84,
+    "se": 0.11,
+    "worlds_better": 0.24,
+    "found": 0.03,
+    "kept_best_months": 96.0
+   },
+   "weak": {
+    "gain": -0.06,
+    "se": 0.12,
+    "worlds_better": 0.52,
+    "found": 0.06,
+    "kept_best_months": 97.0
+   },
+   "moderate": {
+    "gain": 1.06,
+    "se": 0.1,
+    "worlds_better": 0.81,
+    "found": 0.21,
+    "kept_best_months": 99.0
+   },
+   "strong": {
+    "gain": 3.01,
+    "se": 0.12,
+    "worlds_better": 0.99,
+    "found": 0.7,
+    "kept_best_months": 102.0
+   },
+   "as_measured": {
+    "gain": -0.13,
+    "se": 0.11,
+    "worlds_better": 0.43,
+    "found": 0.06,
+    "kept_best_months": 97.0
+   },
+   "misleading": {
+    "gain": -2.24,
+    "se": 0.12,
+    "worlds_better": 0.06,
+    "found": 0.0,
+    "kept_best_months": 93.0
+   },
+   "fading": {
+    "gain": 0.11,
+    "se": 0.11,
+    "worlds_better": 0.53,
+    "found": 0.05,
+    "kept_best_months": 97.0
+   },
+   "strong_late": {
+    "gain": 2.24,
+    "se": 0.12,
+    "worlds_better": 0.93,
+    "found": 0.5,
+    "kept_best_months": 101.0
+   },
+   "strong_double_cost": {
+    "gain": 2.67,
+    "se": 0.12,
+    "worlds_better": 0.98,
+    "found": 0.62,
+    "kept_best_months": 102.0
+   },
+   "strong_in_crashes": {
+    "gain": 3.26,
+    "se": 0.12,
+    "worlds_better": 0.98,
+    "found": 0.75,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "best_use": "opportunity identification",
+ "goal": "win more than lose",
+ "evidence_level": "none",
+ "evidence_needed": "The money test had 6.1 years. At this error, a true +1 point a year needs more than 100 years to show (80% chance), and an effect of its own size about 60 years.",
+ "uses_checked": {
+  "opportunity identification": -1.40695
+ },
+ "forecast": {
+  "link": 0.02684,
+  "se": 0.06519,
+  "p": 0.34029,
+  "n": 365,
+  "lo": -0.0804,
+  "hi": 0.13407,
+  "periods": [
+   {
+    "name": "2019-2021",
+    "value": -0.06499,
+    "se": 0.1289
+   },
+   {
+    "name": "2022-2025",
+    "value": 0.07971,
+    "se": 0.06689
+   },
+   {
+    "name": "Ethereum",
+    "value": -0.00636,
+    "se": 0.04493
+   }
+  ]
+ }
+}

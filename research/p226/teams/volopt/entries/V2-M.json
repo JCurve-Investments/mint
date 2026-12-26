@@ -1,0 +1,216 @@
+{
+ "code": "V2-M",
+ "team": "volopt",
+ "aim": "Does the type or size of a shock tell how big the next moves are?",
+ "why_unresolved": "No error was printed, and gold's Fed days were mistimed.",
+ "method_was_ok": "partly: right question, wrong gold close.",
+ "missing": "Correct gold timing and an error range.",
+ "fixable": "yes",
+ "fix": "Event-day move and release type added to the forecast for the five days after.",
+ "alternative": "Minute-level aftershock models.",
+ "methods": [
+  "Observation Haki",
+  "L"
+ ],
+ "previous_estimate": "0 of 4 tests passed.",
+ "previous_uncertainty": "Not reported.",
+ "test_kind": "corrected retest",
+ "test": "On release days only, the event-day move against normal and the release type were added to the 5-day forecast. Money acts for the five days after. Hourly prices for Bitcoin and gold's New York close (after the Fed's 14:00 statement) were used, forecasts were refitted only on the past, and clues act after they are public.",
+ "corrected_result": "No gain: loss change -0.008 (error 0.009). A big release day in Bitcoin is followed by bigger moves (link 0.26), but current volatility already says so; what is left is 0.09 (0.06). In MINT: -0.11 points a year at equal risk (error 0.16, 90% range -0.36 to +0.16); -0.17 at double cost, -0.07 one day late, -0.17 without the best year.",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": 0.01113,
+  "raw_se": 0.16049,
+  "eq_pp": -0.11079,
+  "se": 0.15751,
+  "lo": -0.36368,
+  "hi": 0.16207,
+  "p": 0.7655,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.32991,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.87339,
+  "by_year": {
+   "2015": -0.12,
+   "2016": -0.09,
+   "2017": -0.3,
+   "2018": -0.35,
+   "2019": 0.19,
+   "2020": -0.75,
+   "2021": 0.19,
+   "2022": -0.36,
+   "2023": -0.24,
+   "2024": 0.4,
+   "2025": 0.33
+  },
+  "without_best_year_pp": -0.17108,
+  "by_market": {
+   "bull": -0.36,
+   "bear": 0.04,
+   "sideways": 0.08,
+   "calm": 0.03,
+   "stormy": -0.26
+  },
+  "kept_best_months": 99.65875,
+  "turnover_per_year": 0.72081,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.156,
+   "+0.5": 0.937,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -0.0583,
+  "x2cost_pp": -0.16968,
+  "late_pp": -0.0719,
+  "over_twin": {
+   "gain": -0.0583,
+   "se": 0.1611,
+   "p": 0.64775,
+   "lo": -0.31629,
+   "hi": 0.22084
+  },
+  "average_multiple": {
+   "mb": 1.00658,
+   "mg": 1.00078
+  }
+ },
+ "lab": {
+  "format": "size (hidden volatility clue; LV, team extension of lab_clue)",
+  "asset": "btc and gold",
+  "horizon_days": 1,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.0,
+    "se": 0.0,
+    "worlds_better": 0.27,
+    "found": 0.0,
+    "kept_best_months": 100.0,
+    "qlike_gain": -0.0
+   },
+   "weak": {
+    "gain": 0.16,
+    "se": 0.02,
+    "worlds_better": 0.77,
+    "found": 0.17,
+    "kept_best_months": 101.0,
+    "qlike_gain": 0.0996
+   },
+   "moderate": {
+    "gain": 0.32,
+    "se": 0.04,
+    "worlds_better": 0.73,
+    "found": 0.13,
+    "kept_best_months": 101.0,
+    "qlike_gain": 0.2315
+   },
+   "strong": {
+    "gain": 0.44,
+    "se": 0.08,
+    "worlds_better": 0.67,
+    "found": 0.11,
+    "kept_best_months": 101.0,
+    "qlike_gain": 0.4027
+   },
+   "perfect": {
+    "gain": 0.38,
+    "se": 0.15,
+    "worlds_better": 0.56,
+    "found": 0.07,
+    "kept_best_months": 98.0,
+    "qlike_gain": 0.5462
+   },
+   "perfect_late": {
+    "gain": 0.23,
+    "se": 0.14,
+    "worlds_better": 0.53,
+    "found": 0.07,
+    "kept_best_months": 98.0,
+    "qlike_gain": 0.4943
+   },
+   "perfect_double_cost": {
+    "gain": -1.37,
+    "se": 0.15,
+    "worlds_better": 0.25,
+    "found": 0.01,
+    "kept_best_months": 96.0,
+    "qlike_gain": 0.5462
+   },
+   "perfect_in_crashes": {
+    "gain": -0.31,
+    "se": 0.16,
+    "worlds_better": 0.41,
+    "found": 0.05,
+    "kept_best_months": 97.0,
+    "qlike_gain": 0.5636
+   },
+   "as_measured": {
+    "gain": 0.0,
+    "note": "read off between tested strengths, not simulated"
+   }
+  }
+ },
+ "best_use": "magnitude",
+ "goal": "find the clue",
+ "evidence_level": "none",
+ "evidence_needed": "The money test had 10.0 years. At this error, a true +1 point a year needs about 2 years to show (80% chance), and an effect of its own size more than 100 years.",
+ "uses_checked": {
+  "magnitude": -0.11079
+ },
+ "forecast": {
+  "link": null,
+  "loss_improvement": -0.00775,
+  "se": 0.00899,
+  "p": 0.80562,
+  "n": 821,
+  "periods": [
+   {
+    "name": "Bitcoin 2017-2020",
+    "value": -0.05363,
+    "se": 0.03191
+   },
+   {
+    "name": "Bitcoin 2020-2022",
+    "value": -0.00259,
+    "se": 0.01047
+   },
+   {
+    "name": "Bitcoin 2022-2025",
+    "value": 0.01003,
+    "se": 0.00898
+   },
+   {
+    "name": "gold 2006-2013",
+    "value": 0.00147,
+    "se": 0.00395
+   },
+   {
+    "name": "gold 2013-2019",
+    "value": 0.00106,
+    "se": 0.00299
+   },
+   {
+    "name": "gold 2019-2025",
+    "value": -0.00343,
+    "se": 0.00344
+   }
+  ],
+  "other_markets": {
+   "gain": 0.00059,
+   "se": 0.00131,
+   "p": 0.32804,
+   "n": 714,
+   "better": 3
+  }
+ }
+}

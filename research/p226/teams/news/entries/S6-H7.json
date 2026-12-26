@@ -1,0 +1,248 @@
+{
+ "code": "S6-H7",
+ "team": "news",
+ "aim": "To find out if this is true: Extreme news tone predicts direction (fear is bought).",
+ "why_unresolved": "Few independent extremes, 59 gold trades.",
+ "method_was_ok": "partly: daily average tone is crude",
+ "missing": "Tone of single events rather than of a day's average.",
+ "fixable": "yes",
+ "fix": "Eight and a half years of news tone (Bitcoin) and of war-news volume (gold).",
+ "alternative": "A reader that scores single events (READER-R1).",
+ "methods": [
+  "L",
+  "Observation Haki"
+ ],
+ "test_kind": "corrected retest",
+ "test": "World news database, 2017 to June 2025. Bitcoin follows unusual tone (sign as registered); gold is bought when war news is unusually heavy, sold when light; beyond one normal deviation, five days, half each. Stand-in: war-news volume instead of the war-risk index.",
+ "corrected_result": "-0.79 points a year at equal risk (error 1.01; 90% range -2.4 to +0.8). Bitcoin link -0.021 (error .024), gold +0.019 (error .027).",
+ "best_use": "direction",
+ "goal": "find the clue",
+ "shares_test_with": null,
+ "blocker": null,
+ "unblocks": null,
+ "previous_estimate": "p 0.76 and 0.58; rules -21 and +17 bp a trade",
+ "previous_uncertainty": "18% chance of seeing a useful 20",
+ "real": {
+  "window": [
+   "2017-05-02",
+   "2025-06-14"
+  ],
+  "days": 2966,
+  "raw_pp": -0.50174,
+  "raw_se": 1.10544,
+  "eq_pp": -0.79349,
+  "se": 1.01411,
+  "lo": -2.44866,
+  "hi": 0.84375,
+  "p": 0.77925,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -21.2574,
+  "sharpe_mint": 1.81168,
+  "sharpe_new": 1.75446,
+  "by_year": {
+   "2017": 0.0,
+   "2018": -4.7,
+   "2019": -5.92,
+   "2020": 1.17,
+   "2021": 3.62,
+   "2022": 0.67,
+   "2023": 2.44,
+   "2024": -4.34,
+   "2025": 0.61
+  },
+  "without_best_year_pp": -1.2994,
+  "by_market": {
+   "bull": -1.55,
+   "bear": 1.03,
+   "sideways": -1.98,
+   "calm": 0.21,
+   "stormy": -1.8
+  },
+  "kept_best_months": 99.46171,
+  "turnover_per_year": null,
+  "capital_share": 0.86791,
+  "chance_of_seeing": {
+   "+0.1": 0.061,
+   "+0.5": 0.125,
+   "+1": 0.255,
+   "+2": 0.628,
+   "+3": 0.905,
+   "+5": 0.999
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -1.5116,
+  "late_pp": -0.69606,
+  "alone_sharpe": -0.16941,
+  "alone_pct_a_year": -0.58396
+ },
+ "lab": {
+  "format": "direction",
+  "asset": "btc",
+  "horizon_days": 5,
+  "clue_halflife": 2,
+  "active_share": 0.5,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.69,
+    "se": 0.07,
+    "worlds_better": 0.21,
+    "found": 0.0,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": 0.02,
+    "se": 0.08,
+    "worlds_better": 0.53,
+    "found": 0.05,
+    "kept_best_months": 98.0
+   },
+   "moderate": {
+    "gain": 1.55,
+    "se": 0.08,
+    "worlds_better": 0.96,
+    "found": 0.47,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 3.96,
+    "se": 0.07,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "as_measured": {
+    "gain": -0.73,
+    "se": 0.09,
+    "worlds_better": 0.26,
+    "found": 0.01,
+    "kept_best_months": 98.0
+   },
+   "misleading": {
+    "gain": -2.05,
+    "se": 0.08,
+    "worlds_better": 0.03,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.25,
+    "se": 0.08,
+    "worlds_better": 0.62,
+    "found": 0.07,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 2.18,
+    "se": 0.09,
+    "worlds_better": 0.99,
+    "found": 0.67,
+    "kept_best_months": 101.0
+   },
+   "strong_double_cost": {
+    "gain": 3.27,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.93,
+    "kept_best_months": 102.0
+   },
+   "strong_in_crashes": {
+    "gain": 3.85,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.95,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "forecast": {
+  "link": -0.00134,
+  "se": 0.01839,
+  "p": 0.52912,
+  "n": 6079,
+  "lo": -0.03159,
+  "hi": 0.0289,
+  "periods": [
+   {
+    "name": "Bitcoin tone",
+    "value": -0.02116,
+    "se": 0.02386,
+    "n": 3059
+   },
+   {
+    "name": "gold, war news",
+    "value": 0.01871,
+    "se": 0.02668,
+    "n": 3020
+   }
+  ]
+ },
+ "uses_checked": {
+  "btc: direction": {
+   "eq_pp": -1.16581,
+   "se": 1.00015,
+   "over_twin": null,
+   "secondary": true
+  },
+  "btc: size": {
+   "eq_pp": -4.20491,
+   "se": 1.36758,
+   "over_twin": -4.1122,
+   "secondary": true
+  },
+  "btc: filter": {
+   "eq_pp": -1.45708,
+   "se": 1.84919,
+   "over_twin": -1.48782,
+   "secondary": true
+  },
+  "btc: derisk": {
+   "eq_pp": -0.27547,
+   "se": 0.74358,
+   "over_twin": -0.37221,
+   "secondary": true
+  },
+  "btc: boost": {
+   "eq_pp": -1.07333,
+   "se": 0.53554,
+   "over_twin": -0.77754,
+   "secondary": true
+  },
+  "gold: direction": {
+   "eq_pp": -0.9904,
+   "se": 0.93258,
+   "over_twin": null,
+   "secondary": true
+  },
+  "gold: size": {
+   "eq_pp": -1.8707,
+   "se": 0.577,
+   "over_twin": -1.8794,
+   "secondary": true
+  },
+  "gold: filter": {
+   "eq_pp": -2.47333,
+   "se": 0.74875,
+   "over_twin": -2.10837,
+   "secondary": true
+  },
+  "gold: derisk": {
+   "eq_pp": -0.75365,
+   "se": 0.32588,
+   "over_twin": -0.63747,
+   "secondary": true
+  },
+  "gold: boost": {
+   "eq_pp": -0.11538,
+   "se": 0.12847,
+   "over_twin": -0.15814,
+   "secondary": true
+  }
+ },
+ "evidence_needed": "To see a true gain of 1 point a year four times out of five: about 52 years like these (error now 1.01 on 8.1 years); for 3 points: 6. In forecast terms, a link of .05 needs about 5,098 cases (now 6,079).",
+ "evidence_level": "estimated"
+}

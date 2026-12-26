@@ -1,0 +1,197 @@
+{
+ "code": "MARKETS1-COMPANY",
+ "team": "early",
+ "previous_estimate": "Coins +4.9 points (Holm .25), other markets +3.9 (.36). Buys without the sign still made money.",
+ "previous_uncertainty": "3.37 points of fade rate",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -0.34335,
+  "raw_se": 0.81278,
+  "eq_pp": -1.36772,
+  "se": 0.89652,
+  "lo": -2.72989,
+  "hi": 0.16605,
+  "p": 0.9285,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.65127,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.7847,
+  "by_year": {
+   "2015": -0.98,
+   "2016": -1.32,
+   "2017": -1.89,
+   "2018": -0.06,
+   "2019": -1.0,
+   "2020": -7.59,
+   "2021": -0.72,
+   "2022": 0.05,
+   "2023": -1.67,
+   "2024": 1.1,
+   "2025": 0.47
+  },
+  "without_best_year_pp": -1.68036,
+  "by_market": {
+   "bull": -3.38,
+   "bear": -0.4,
+   "sideways": 0.37,
+   "calm": -2.66,
+   "stormy": -0.08
+  },
+  "kept_best_months": 94.53258,
+  "turnover_per_year": 3.7338,
+  "capital_share": null,
+  "chance_of_seeing": {
+   "+0.1": 0.063,
+   "+0.5": 0.138,
+   "+1": 0.298,
+   "+2": 0.721,
+   "+3": 0.956,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -1.08612,
+  "x2cost_pp": -1.66204,
+  "late_pp": -1.19674,
+  "over_twin": {
+   "gain": -1.08612,
+   "se": 0.88968,
+   "p": 0.88425,
+   "lo": -2.46399,
+   "hi": 0.44093
+  }
+ },
+ "forecast": {
+  "link": 0.05607,
+  "se": 0.0361,
+  "p": 0.0602,
+  "n": 28885,
+  "markets": 67,
+  "markets_right": 45,
+  "periods": [
+   {
+    "name": "first half",
+    "value": 0.00468,
+    "se": 0.05105
+   },
+   {
+    "name": "second half",
+    "value": 0.1073,
+    "se": 0.05105
+   }
+  ],
+  "note": "error of each half taken as 1.4 times the whole"
+ },
+ "lab": {
+  "format": "size",
+  "asset": "btc",
+  "horizon_days": 30,
+  "clue_halflife": 15,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.16,
+    "se": 0.17,
+    "worlds_better": 0.29,
+    "found": 0.02,
+    "kept_best_months": 92.0
+   },
+   "weak": {
+    "gain": -0.77,
+    "se": 0.16,
+    "worlds_better": 0.33,
+    "found": 0.02,
+    "kept_best_months": 93.0
+   },
+   "moderate": {
+    "gain": 0.36,
+    "se": 0.16,
+    "worlds_better": 0.59,
+    "found": 0.09,
+    "kept_best_months": 96.0
+   },
+   "strong": {
+    "gain": 1.96,
+    "se": 0.16,
+    "worlds_better": 0.85,
+    "found": 0.29,
+    "kept_best_months": 99.0
+   },
+   "as_measured": {
+    "gain": 0.14,
+    "se": 0.17,
+    "worlds_better": 0.53,
+    "found": 0.06,
+    "kept_best_months": 95.0
+   },
+   "misleading": {
+    "gain": -2.27,
+    "se": 0.17,
+    "worlds_better": 0.1,
+    "found": 0.0,
+    "kept_best_months": 89.0
+   },
+   "fading": {
+    "gain": -0.23,
+    "se": 0.16,
+    "worlds_better": 0.42,
+    "found": 0.06,
+    "kept_best_months": 94.0
+   },
+   "strong_late": {
+    "gain": 1.69,
+    "se": 0.16,
+    "worlds_better": 0.81,
+    "found": 0.22,
+    "kept_best_months": 99.0
+   },
+   "strong_double_cost": {
+    "gain": 1.51,
+    "se": 0.16,
+    "worlds_better": 0.77,
+    "found": 0.19,
+    "kept_best_months": 99.0
+   },
+   "strong_in_crashes": {
+    "gain": 2.11,
+    "se": 0.16,
+    "worlds_better": 0.83,
+    "found": 0.34,
+    "kept_best_months": 100.0
+   }
+  }
+ },
+ "uses_checked": {
+  "position sizing": {
+   "eq_pp": -1.36772,
+   "se": 0.89652,
+   "secondary": false
+  }
+ },
+ "aim": "Learn whether a rise lasts longer when the group rises too.",
+ "why_unresolved": "Skipping weak rises threw away profit even if the clue is real.",
+ "method_was_ok": "partly: skipping was the wrong use",
+ "missing": "A tilt of size against a fair twin",
+ "fixable": "yes",
+ "fix": "Tilted MINT's size by a quarter, and tested 67 coins while rising.",
+ "alternative": "Choose among coins, not size of Bitcoin",
+ "methods": [
+  "Shikamaru",
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Bitcoin x1.25 when at least half of 30 coins rise over 30 days, otherwise x0.75. Gold the same with other metals. Against a twin.",
+ "corrected_result": "No help for Bitcoin or gold. On 67 rising coins the link leans right (.056, error .036), mostly in the second half. The clue is about small coins, which MINT does not hold. Money: -1.37 points a year at equal risk, error 0.90, 90% range -2.73 to +0.17.",
+ "best_use": "position sizing",
+ "evidence_needed": "For coins: about 11 more years at this link. For MINT's two markets there is nothing to wait for. Error 0.90 points a year over 10 years. To see +1 point: about 49 years like these; to see its own size (-1.37): about 26 years.",
+ "goal": "find the clue",
+ "evidence_level": "none"
+}

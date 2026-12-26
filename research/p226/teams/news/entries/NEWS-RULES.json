@@ -1,0 +1,208 @@
+{
+ "code": "NEWS-RULES",
+ "team": "news",
+ "aim": "To find out if this is true: Hand-written event rules know which way a story pushes the price.",
+ "why_unresolved": "92 news episodes in one falling market; always saying down scored as well.",
+ "method_was_ok": "partly: fixed signs cannot know what was expected",
+ "missing": "A measure of surprise for each headline.",
+ "fixable": "partly",
+ "fix": "Five years of dated headlines instead of 5.5 weeks, with the rule itself unchanged. The missing surprise itself cannot be rebuilt for free text.",
+ "alternative": "A reader that states what was expected beforehand, or using the news only to know that something happened, not which way.",
+ "methods": [
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Replay of MINT's own code on 229,109 dated headlines (Nov 2019 to Feb 2025), Bitcoin minute prices, costs .10% a side and funding, late by a random delay with MINT's measured spread. Stand-ins, plainly: the order-book vote and the AI vote could not be rebuilt and are left out; stops and targets are seen at minute closes. The call of the hand-written rules alone for 8,573 news events, averaged by day, usual lean removed, held long or short Bitcoin the next day.",
+ "corrected_result": "-0.86 points a year at equal risk (error 1.36; 90% range -2.9 to +1.5). The calls were 49.2% right (error 1.0) against 48.6% for the same mix of ups and downs by chance. Next-day link +0.025 (error .028).",
+ "best_use": "direction",
+ "goal": "find the clue",
+ "shares_test_with": null,
+ "blocker": null,
+ "unblocks": null,
+ "previous_estimate": "49.4% right against 54.3%",
+ "previous_uncertainty": "With 92 episodes the error is about 5 points, so only a gross failure would show.",
+ "real": {
+  "window": [
+   "2020-04-27",
+   "2025-02-01"
+  ],
+  "days": 1742,
+  "raw_pp": 0.71331,
+  "raw_se": 1.82608,
+  "eq_pp": -0.86057,
+  "se": 1.35654,
+  "lo": -2.90556,
+  "hi": 1.49367,
+  "p": 0.7485,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -11.6199,
+  "sharpe_mint": 1.72406,
+  "sharpe_new": 1.66269,
+  "by_year": {
+   "2020": -2.49,
+   "2021": -7.35,
+   "2022": 2.97,
+   "2023": 2.56,
+   "2024": 0.46,
+   "2025": -0.25
+  },
+  "without_best_year_pp": -1.98976,
+  "by_market": {
+   "bull": -1.34,
+   "bear": -0.48,
+   "sideways": -0.65,
+   "calm": 0.51,
+   "stormy": -2.16
+  },
+  "kept_best_months": 103.31442,
+  "turnover_per_year": 9.28882,
+  "capital_share": 1.13223,
+  "chance_of_seeing": {
+   "+0.1": 0.058,
+   "+0.5": 0.101,
+   "+1": 0.182,
+   "+2": 0.432,
+   "+3": 0.715,
+   "+5": 0.979
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -1.48473,
+  "late_pp": -0.40912,
+  "alone_sharpe": 0.82667,
+  "alone_pct_a_year": 3.88737
+ },
+ "lab": {
+  "format": "direction",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 0.5,
+  "active_share": 0.63,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.01,
+    "se": 0.07,
+    "worlds_better": 0.13,
+    "found": 0.0,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": -0.23,
+    "se": 0.08,
+    "worlds_better": 0.4,
+    "found": 0.02,
+    "kept_best_months": 98.0
+   },
+   "moderate": {
+    "gain": 1.58,
+    "se": 0.08,
+    "worlds_better": 0.94,
+    "found": 0.48,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 4.35,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "as_measured": {
+    "gain": -0.04,
+    "se": 0.08,
+    "worlds_better": 0.45,
+    "found": 0.05,
+    "kept_best_months": 98.0
+   },
+   "misleading": {
+    "gain": -2.51,
+    "se": 0.08,
+    "worlds_better": 0.01,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.06,
+    "se": 0.08,
+    "worlds_better": 0.56,
+    "found": 0.05,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 0.13,
+    "se": 0.09,
+    "worlds_better": 0.48,
+    "found": 0.09,
+    "kept_best_months": 99.0
+   },
+   "strong_double_cost": {
+    "gain": 3.39,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.97,
+    "kept_best_months": 102.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.29,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.98,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "forecast": {
+  "link": 0.02457,
+  "se": 0.02807,
+  "p": 0.19073,
+  "n": 1803,
+  "lo": -0.02161,
+  "hi": 0.07074,
+  "periods": [
+   {
+    "name": "old years",
+    "value": 0.05362,
+    "se": 0.03147,
+    "n": 1405
+   },
+   {
+    "name": "2024 on",
+    "value": -0.0176,
+    "se": 0.05829,
+    "n": 398
+   }
+  ]
+ },
+ "uses_checked": {
+  "size": {
+   "eq_pp": -0.57801,
+   "se": 1.38131,
+   "over_twin": -0.17827,
+   "secondary": true
+  },
+  "filter": {
+   "eq_pp": 1.25053,
+   "se": 1.32826,
+   "over_twin": 1.18348,
+   "secondary": true
+  },
+  "derisk": {
+   "eq_pp": 0.94088,
+   "se": 0.7168,
+   "over_twin": 0.91631,
+   "secondary": true
+  },
+  "boost": {
+   "eq_pp": -0.54092,
+   "se": 0.54403,
+   "over_twin": -0.15385,
+   "secondary": true
+  }
+ },
+ "evidence_needed": "To see a true gain of 1 point a year four times out of five: about 54 years like these (error now 1.36 on 4.8 years); for 3 points: 6. In forecast terms, a link of .05 needs about 3,523 cases (now 1,803).",
+ "evidence_level": "estimated"
+}

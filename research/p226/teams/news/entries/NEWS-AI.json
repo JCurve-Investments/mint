@@ -1,0 +1,207 @@
+{
+ "code": "NEWS-AI",
+ "team": "news",
+ "aim": "To find out if this is true: A language model forced to pick a direction adds skill.",
+ "why_unresolved": "92 news episodes in one falling market; always saying down scored as well.",
+ "method_was_ok": "no: a forced answer hides doubt",
+ "missing": "A model that does not already know the history; Claude recognised some of the cards.",
+ "fixable": "partly",
+ "fix": "Stored answers of Claude on 670 dated headline cards, 2019 to 2024, instead of a few weeks.",
+ "alternative": "Only a forward test with a frozen reader is clean.",
+ "methods": [
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Stored readings by Claude of 670 Bitcoin headline cards (2019 to 2024). Forced choice: good cause = up, everything else = down; lean removed; next day's Bitcoin. Risk: the model may remember history, which flatters it.",
+ "corrected_result": "-1.17 points a year at equal risk (error 1.51; 90% range -3.5 to +1.5). Next-day link +0.019 (error .024). Even with a possible memory advantage, a forced call does not pay.",
+ "best_use": "direction",
+ "goal": "find the clue",
+ "shares_test_with": null,
+ "blocker": null,
+ "unblocks": null,
+ "previous_estimate": "55.2% right, level with the constant call",
+ "previous_uncertainty": "Error near 5 points.",
+ "real": {
+  "window": [
+   "2020-04-04",
+   "2024-12-11"
+  ],
+  "days": 1713,
+  "raw_pp": 0.42761,
+  "raw_se": 1.58656,
+  "eq_pp": -1.17192,
+  "se": 1.51383,
+  "lo": -3.52473,
+  "hi": 1.45078,
+  "p": 0.787,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -15.12696,
+  "sharpe_mint": 1.87089,
+  "sharpe_new": 1.78696,
+  "by_year": {
+   "2020": -4.83,
+   "2021": -2.72,
+   "2022": -1.1,
+   "2023": 2.57,
+   "2024": 0.57
+  },
+  "without_best_year_pp": -2.28427,
+  "by_market": {
+   "bull": -2.31,
+   "bear": -0.93,
+   "sideways": 0.09,
+   "calm": -1.33,
+   "stormy": -0.97
+  },
+  "kept_best_months": 95.49346,
+  "turnover_per_year": 6.73916,
+  "capital_share": 1.15026,
+  "chance_of_seeing": {
+   "+0.1": 0.057,
+   "+0.5": 0.094,
+   "+1": 0.162,
+   "+2": 0.373,
+   "+3": 0.632,
+   "+5": 0.951
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -1.76479,
+  "late_pp": -1.57969,
+  "alone_sharpe": 0.03156,
+  "alone_pct_a_year": 0.0886
+ },
+ "lab": {
+  "format": "direction",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 0.5,
+  "active_share": 0.31,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.91,
+    "se": 0.08,
+    "worlds_better": 0.19,
+    "found": 0.0,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": -0.0,
+    "se": 0.08,
+    "worlds_better": 0.52,
+    "found": 0.06,
+    "kept_best_months": 98.0
+   },
+   "moderate": {
+    "gain": 1.8,
+    "se": 0.08,
+    "worlds_better": 0.97,
+    "found": 0.56,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 4.48,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "as_measured": {
+    "gain": -0.05,
+    "se": 0.08,
+    "worlds_better": 0.51,
+    "found": 0.05,
+    "kept_best_months": 98.0
+   },
+   "misleading": {
+    "gain": -2.36,
+    "se": 0.08,
+    "worlds_better": 0.01,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.25,
+    "se": 0.07,
+    "worlds_better": 0.55,
+    "found": 0.09,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 0.16,
+    "se": 0.08,
+    "worlds_better": 0.57,
+    "found": 0.07,
+    "kept_best_months": 99.0
+   },
+   "strong_double_cost": {
+    "gain": 3.68,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 102.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.46,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "forecast": {
+  "link": 0.01908,
+  "se": 0.02438,
+  "p": 0.21698,
+  "n": 1774,
+  "lo": -0.02103,
+  "hi": 0.05919,
+  "periods": [
+   {
+    "name": "old years",
+    "value": 0.02148,
+    "se": 0.02484,
+    "n": 1428
+   },
+   {
+    "name": "2024 on",
+    "value": 0.00956,
+    "se": 0.05385,
+    "n": 346
+   }
+  ]
+ },
+ "uses_checked": {
+  "size": {
+   "eq_pp": -1.28461,
+   "se": 0.67701,
+   "over_twin": -1.11991,
+   "secondary": true
+  },
+  "filter": {
+   "eq_pp": 0.0,
+   "se": 0.0,
+   "over_twin": 0.0,
+   "secondary": true
+  },
+  "derisk": {
+   "eq_pp": 0.0,
+   "se": 0.0,
+   "over_twin": 0.0,
+   "secondary": true
+  },
+  "boost": {
+   "eq_pp": -0.63484,
+   "se": 0.32891,
+   "over_twin": -0.41942,
+   "secondary": true
+  }
+ },
+ "evidence_needed": "To see a true gain of 1 point a year four times out of five: about 67 years like these (error now 1.51 on 4.7 years); for 3 points: 7. In forecast terms, a link of .05 needs about 2,616 cases (now 1,774).",
+ "evidence_level": "estimated"
+}

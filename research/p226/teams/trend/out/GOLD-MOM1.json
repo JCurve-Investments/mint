@@ -1,0 +1,191 @@
+{
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -5.16966,
+  "raw_se": 1.12855,
+  "eq_pp": -5.0526,
+  "se": 1.10865,
+  "lo": -6.8778,
+  "hi": -3.19171,
+  "p": 1.0,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -19.35123,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.5247,
+  "by_year": {
+   "2015": -4.08,
+   "2016": -4.99,
+   "2017": -0.93,
+   "2018": -3.74,
+   "2019": -3.0,
+   "2020": -10.06,
+   "2021": -3.2,
+   "2022": -5.5,
+   "2023": -2.39,
+   "2024": -8.56,
+   "2025": -3.85
+  },
+  "without_best_year_pp": -5.50812,
+  "by_market": {
+   "bull": -7.88,
+   "bear": -5.27,
+   "sideways": -1.06,
+   "calm": -7.62,
+   "stormy": -2.51
+  },
+  "kept_best_months": 96.23166,
+  "turnover_per_year": null,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.06,
+   "+0.5": 0.116,
+   "+1": 0.229,
+   "+2": 0.563,
+   "+3": 0.856,
+   "+5": 0.998
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -4.74583,
+  "x2cost_pp": -8.24586,
+  "late_pp": -5.35215,
+  "over_twin": {
+   "gain": -4.74583,
+   "se": 1.09401,
+   "p": 1.0,
+   "lo": -6.52621,
+   "hi": -2.91698
+  },
+  "holding_against_mint": {
+   "gold": 0.82725
+  },
+  "neighbours": {
+   "14 sessions": {
+    "eq_pp": -4.22,
+    "se": 1.08
+   },
+   "31 sessions": {
+    "eq_pp": -3.48,
+    "se": 1.17
+   }
+  },
+  "poker": {
+   "gold": {
+    "rule": {
+     "trades": 11,
+     "won": 0.27273,
+     "avg_win_pct": 6.63946,
+     "avg_loss_pct": -4.25492,
+     "ev_pct": -1.28373,
+     "ev_se_pct": 1.83253
+    },
+    "mint": {
+     "trades": 11,
+     "won": 0.63636,
+     "avg_win_pct": 12.02646,
+     "avg_loss_pct": -2.60472,
+     "ev_pct": 6.70603,
+     "ev_se_pct": 4.09828
+    },
+    "ten_worst": {
+     "n": 10,
+     "change_pct_a_trade": -6.18656,
+     "se": 2.40273
+    },
+    "other_losers": null,
+    "winners": {
+     "n": 7,
+     "change_pct_a_trade": -11.71128,
+     "se": 3.67613
+    },
+    "profit_kept_on_best_tenth_pct": 26.70346
+   }
+  }
+ },
+ "forecast": {
+  "measure": "gain of the rule over MINT's rule on other markets, points a year at 10% risk, pooled by precision (segments of the same years are not fully independent)",
+  "improvement": -3.39618,
+  "se": 1.00141,
+  "p": 0.99965,
+  "n": 305,
+  "periods": [
+   {
+    "name": "gold futures 2001 to mid-2015",
+    "value": -2.12808,
+    "se": 2.06167,
+    "p": 0.8477,
+    "markets": 1
+   },
+   {
+    "name": "practice markets 2001-2014",
+    "value": -3.79662,
+    "se": 1.77086,
+    "p": 0.9843,
+    "markets": 54
+   },
+   {
+    "name": "practice markets 2015-2025",
+    "value": -2.99565,
+    "se": 2.75199,
+    "p": 0.862,
+    "markets": 54
+   },
+   {
+    "name": "exam markets 2001-2014",
+    "value": -4.50835,
+    "se": 2.33365,
+    "p": 0.9723,
+    "markets": 98
+   },
+   {
+    "name": "exam markets 2015-2025",
+    "value": -3.54782,
+    "se": 2.80199,
+    "p": 0.8952,
+    "markets": 98
+   }
+  ]
+ },
+ "lab": {
+  "mode": "replace",
+  "asset": "gold",
+  "worlds": 150,
+  "seed": 7500001,
+  "results": {
+   "noise": {
+    "gain": -0.65,
+    "se": 0.14,
+    "worlds_better": 0.35
+   },
+   "blocks": {
+    "gain": -0.92,
+    "se": 0.1,
+    "worlds_better": 0.23
+   },
+   "wild": {
+    "gain": -0.9,
+    "se": 0.11,
+    "worlds_better": 0.23
+   },
+   "shock": {
+    "gain": -0.82,
+    "se": 0.11,
+    "worlds_better": 0.27
+   },
+   "trending": {
+    "gain": 0.56,
+    "se": 0.11,
+    "worlds_better": 0.67
+   },
+   "reverting": {
+    "gain": -2.15,
+    "se": 0.1,
+    "worlds_better": 0.05
+   }
+  },
+  "rule_code": "the same rule code as on real prices, on daily bars"
+ }
+}

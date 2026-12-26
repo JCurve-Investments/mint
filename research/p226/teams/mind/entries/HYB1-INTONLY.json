@@ -1,0 +1,219 @@
+{
+ "code": "HYB1-INTONLY",
+ "team": "mind",
+ "aim": "The economic clues alone, without trend, should be able to run the account.",
+ "why_unresolved": "Its forecast was slightly below zero.",
+ "method_was_ok": "yes",
+ "missing": "Economic clues with a delay.",
+ "fixable": "partly",
+ "fix": "Refit monthly on longer data with only four economic clues, war risk and release dates.",
+ "alternative": "None.",
+ "methods": [
+  "L",
+  "Shikamaru"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Monthly ridge on shares, fear, dollar, real yield, war risk and coming releases decides whether each half is held; replaces both halves.",
+ "best_use": "direction",
+ "goal": "find the clue",
+ "blocker": "Economic news is priced in fast.",
+ "unblocks": "None.",
+ "previous_estimate": "-2.6% a year; versions 0 and 1 -11.7 and -11.5",
+ "previous_uncertainty": "error 4.4 % a year, Bitcoin; 90% range -10 to 4.5 % a year, Bitcoin; 8% chance of finding a useful 1.",
+ "shares_test_with": null,
+ "corrected_result": "MINT with it: -9.47 points a year at equal risk (error 4.07, 90% range -16.1 to -2.6, 2015-2025). Against MINT's plain trend rule rebuilt the same way: -8.54 (error 4.37, p 0.97). Clearly worse than the trend rule, although its gold link is slightly positive (.027, error .026).",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -3.01,
+  "raw_se": 5.24587,
+  "eq_pp": -9.47243,
+  "se": 4.07428,
+  "lo": -16.05081,
+  "hi": -2.56989,
+  "p": 0.9875,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -36.68305,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.21284,
+  "by_year": {
+   "2015": -25.15,
+   "2016": -10.96,
+   "2017": 4.71,
+   "2018": -9.52,
+   "2019": -8.78,
+   "2020": -22.35,
+   "2021": -5.89,
+   "2022": -12.33,
+   "2023": -14.34,
+   "2024": 7.66,
+   "2025": 2.64
+  },
+  "without_best_year_pp": -11.61806,
+  "by_market": {
+   "bull": -19.39,
+   "bear": -12.62,
+   "sideways": 6.87,
+   "calm": -12.0,
+   "stormy": -6.96
+  },
+  "kept_best_months": 78.48266,
+  "turnover_per_year": 7.61422,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.053,
+   "+0.5": 0.064,
+   "+1": 0.081,
+   "+2": 0.124,
+   "+3": 0.182,
+   "+5": 0.338
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -8.54238,
+  "x2cost_pp": -9.38733,
+  "late_pp": -9.09293,
+  "over_twin": {
+   "gain": -8.54238,
+   "se": 4.36984,
+   "p": 0.969,
+   "lo": -15.77886,
+   "hi": -1.17146
+  },
+  "average_holding_new_and_mint": {
+   "btc": [
+    0.54998,
+    0.32924
+   ],
+   "gold": [
+    0.68191,
+    0.51767
+   ]
+  },
+  "over_frozen": {
+   "gain": -8.54238,
+   "se": 4.36984,
+   "p": 0.969,
+   "lo": -15.77886,
+   "hi": -1.17146
+  },
+  "twin_eq_pp": -1.76405,
+  "detail": {
+   "btc_only": -9.29083,
+   "gold_only": -0.46364,
+   "alone_sharpe": 1.21284
+  },
+  "neighbours": null
+ },
+ "lab": {
+  "format": "direction",
+  "asset": "btc",
+  "horizon_days": 5,
+  "clue_halflife": 5,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 100,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.69,
+    "se": 0.09,
+    "worlds_better": 0.2,
+    "found": 0.02,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": 0.14,
+    "se": 0.09,
+    "worlds_better": 0.55,
+    "found": 0.04,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 1.14,
+    "se": 0.1,
+    "worlds_better": 0.88,
+    "found": 0.3,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 3.26,
+    "se": 0.1,
+    "worlds_better": 0.99,
+    "found": 0.94,
+    "kept_best_months": 103.0
+   },
+   "as_measured": {
+    "gain": 0.08,
+    "se": 0.1,
+    "worlds_better": 0.56,
+    "found": 0.07,
+    "kept_best_months": 98.0
+   },
+   "misleading": {
+    "gain": -1.74,
+    "se": 0.1,
+    "worlds_better": 0.03,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.19,
+    "se": 0.09,
+    "worlds_better": 0.55,
+    "found": 0.06,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 2.71,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.88,
+    "kept_best_months": 102.0
+   },
+   "strong_double_cost": {
+    "gain": 2.87,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.92,
+    "kept_best_months": 102.0
+   },
+   "strong_in_crashes": {
+    "gain": 3.18,
+    "se": 0.1,
+    "worlds_better": 1.0,
+    "found": 0.93,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "forecast": {
+  "kind": "link of the economic model with gold's next 5 sessions, 2005 on",
+  "link": 0.0265,
+  "se": 0.02566,
+  "p": 0.15085,
+  "n": 5144,
+  "periods": [
+   {
+    "name": "btc",
+    "value": -0.01343,
+    "se": 0.03854
+   },
+   {
+    "name": "gold",
+    "value": 0.00048,
+    "se": 0.03483
+   }
+  ],
+  "kind_note": "ranks; error from redrawn blocks of days"
+ },
+ "uses_checked": {
+  "direction": -9.47243
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 1024 years of days like these (9.9 used). The measured effect is not positive, so more data would be spent on showing how much it costs.",
+ "evidence_level": "estimated"
+}

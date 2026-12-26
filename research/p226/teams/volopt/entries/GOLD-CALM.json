@@ -1,0 +1,130 @@
+{
+ "code": "GOLD-CALM",
+ "team": "volopt",
+ "aim": "Does holding gold only in calm periods improve returns?",
+ "why_unresolved": "Losses against holding were small beside the error.",
+ "method_was_ok": "yes: the rule was tested fairly, only with little power.",
+ "missing": "More markets.",
+ "fixable": "yes",
+ "fix": "Same rule on MINT's gold half and on 160 markets.",
+ "alternative": "None better; many markets is the strongest test.",
+ "methods": [
+  "Pokemon",
+  "Shadow Clone"
+ ],
+ "previous_estimate": "-0.6 and -1.8% a year.",
+ "previous_uncertainty": "14% chance of seeing 1 point.",
+ "test_kind": "corrected retest",
+ "test": "MINT's gold half is out when 20-day volatility is at or above its one-year median (rule G6). The same filter was applied to holding 160 markets.",
+ "corrected_result": "Against holding the same average amount, the filter gives -0.16 (0.62) points. On other markets it lowers return per unit of risk by 0.12 (0.055), and only 41 of 160 gain. Made-up markets are also negative in every state. Calm gold is not better gold. In MINT: -1.09 points a year at equal risk (error 0.88, 90% range -2.53 to +0.36); -1.21 at double cost, -1.16 one day late, -1.32 without the best year.",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -1.90241,
+  "raw_se": 0.87529,
+  "eq_pp": -1.08537,
+  "se": 0.87613,
+  "lo": -2.52821,
+  "hi": 0.35942,
+  "p": 0.89225,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -15.42163,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.80462,
+  "by_year": {
+   "2015": 0.83,
+   "2016": -2.64,
+   "2017": 2.47,
+   "2018": 0.35,
+   "2019": -1.27,
+   "2020": 1.45,
+   "2021": 0.59,
+   "2022": -0.13,
+   "2023": -3.31,
+   "2024": -3.8,
+   "2025": -5.36
+  },
+  "without_best_year_pp": -1.32441,
+  "by_market": {
+   "bull": -0.5,
+   "bear": -0.74,
+   "sideways": -2.2,
+   "calm": -1.51,
+   "stormy": -0.67
+  },
+  "kept_best_months": 102.36972,
+  "turnover_per_year": 2.44776,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.063,
+   "+0.5": 0.141,
+   "+1": 0.307,
+   "+2": 0.738,
+   "+3": 0.962,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -0.15935,
+  "x2cost_pp": -1.21254,
+  "late_pp": -1.15528,
+  "over_twin": {
+   "gain": -0.15935,
+   "se": 0.62009,
+   "p": 0.606,
+   "lo": -1.19513,
+   "hi": 0.86002
+  },
+  "average_multiple": {
+   "mg": 0.49669
+  }
+ },
+ "lab": {
+  "mode": "replace",
+  "asset": "gold",
+  "worlds": 150,
+  "seed": 7500001,
+  "results": {
+   "noise": {
+    "gain": -0.61,
+    "se": 0.11,
+    "worlds_better": 0.37
+   },
+   "blocks": {
+    "gain": -0.2,
+    "se": 0.07,
+    "worlds_better": 0.46
+   },
+   "wild": {
+    "gain": -1.0,
+    "se": 0.13,
+    "worlds_better": 0.31
+   },
+   "shock": {
+    "gain": -0.84,
+    "se": 0.11,
+    "worlds_better": 0.28
+   },
+   "trending": {
+    "gain": -2.11,
+    "se": 0.17,
+    "worlds_better": 0.18
+   },
+   "reverting": {
+    "gain": -0.76,
+    "se": 0.1,
+    "worlds_better": 0.3
+   }
+  },
+  "note": "MINT's own rule on made-up prices is the baseline; this rule changes only its size"
+ },
+ "best_use": "loss reduction",
+ "goal": "survive",
+ "evidence_level": "none",
+ "evidence_needed": "The money test had 10.0 years. At this error, a true +1 point a year needs about 47 years to show (80% chance), and an effect of its own size about 40 years.",
+ "uses_checked": {
+  "loss reduction": -1.08537
+ }
+}

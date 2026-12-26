@@ -1,0 +1,411 @@
+{
+ "code": "BIGWIN-HOME",
+ "team": "income",
+ "aim": "Use a score learned on other markets to rank Bitcoin's and gold's trades.",
+ "why_unresolved": "Few own trades, and a high score means wide outcomes in both directions.",
+ "method_was_ok": "partly",
+ "missing": "A score that finds large gains without also finding large losses.",
+ "fixable": "partly",
+ "fix": "Rebuilt on 59,381 trades of 529 markets, and refitted each January.",
+ "alternative": "Use the score inside a book of many funds and futures.",
+ "methods": [
+  "Observation Haki",
+  "Poker",
+  "L"
+ ],
+ "previous_estimate": "First study: Bitcoin ranking .41, gold .60; results fall with the score in both. This audit: Extra link: win .013 (.013), big win -.001 (.013), hold .017 (.014). Big loss .094, which past return and volume explain.",
+ "previous_uncertainty": "0.069 rank link with result",
+ "test_kind": "corrected retest",
+ "shares_test_with": null,
+ "test": "The chance of a top-tenth result sets sizes of .75, 1 or 1.5 on MINT's own holdings. The history of last results was left out of the clues.",
+ "corrected_result": "MINT's yearly return at equal risk changes by -1.60 points (error 0.91, 90% range -3.04 to -0.01; at doubled costs -1.71; one day late -1.84). The score loses money on MINT, mostly on Bitcoin (-1.8, error .8; gold +.16, .25). It ranks Bitcoin's own 93 trades the wrong way round (-.14, error .10) and gold's 283 too (-.10, .06). On other markets it does find big winners (.62 on funds and futures, where .5 is chance), and the best third earned .050 of a usual month's move more than the worst third (error .020). High scores also lose more often, so the simple rank link is -.070 (.009).",
+ "real": {
+  "window": [
+   "2016-02-15",
+   "2025-06-30"
+  ],
+  "days": 3424,
+  "raw_pp": -0.94994,
+  "raw_se": 1.32033,
+  "eq_pp": -1.59612,
+  "se": 0.90968,
+  "lo": -3.04049,
+  "hi": -0.01035,
+  "p": 0.9505,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.0126,
+  "sharpe_mint": 1.80596,
+  "sharpe_new": 1.69345,
+  "by_year": {
+   "2016": -0.47,
+   "2017": -1.26,
+   "2018": 0.27,
+   "2019": -0.87,
+   "2020": -7.6,
+   "2021": 4.3,
+   "2022": -3.06,
+   "2023": -3.74,
+   "2024": -4.59,
+   "2025": 2.07
+  },
+  "without_best_year_pp": -1.86079,
+  "by_market": {
+   "bull": -4.02,
+   "bear": -0.25,
+   "sideways": 0.27,
+   "calm": -2.66,
+   "stormy": -0.52
+  },
+  "kept_best_months": 91.73598,
+  "turnover_per_year": 1.14089,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.062,
+   "+0.5": 0.137,
+   "+1": 0.293,
+   "+2": 0.71,
+   "+3": 0.951,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -1.30291,
+  "x2cost_pp": -1.70525,
+  "late_pp": -1.83612,
+  "over_twin": {
+   "gain": -1.30291,
+   "se": 0.96634,
+   "p": 0.90575,
+   "lo": -2.79549,
+   "hi": 0.36829
+  },
+  "neighbours": null,
+  "poker": {
+   "trades": 49072,
+   "won": 0.36398,
+   "avg_win_pct": 4.57845,
+   "avg_loss_pct": -2.41994,
+   "ev_pct": 0.1273,
+   "ev_se_pct": 0.03752
+  },
+  "poker_top_third": {
+   "trades": 15620,
+   "won": 0.3646,
+   "avg_win_pct": 5.12099,
+   "avg_loss_pct": -2.6112,
+   "ev_pct": 0.20793,
+   "ev_se_pct": 0.0683
+  },
+  "bitcoin_and_gold_apart": {
+   "btc": {
+    "gain": -1.77277,
+    "se": 0.82939,
+    "p": 0.97775,
+    "lo": -3.08461,
+    "hi": -0.34987
+   },
+   "gold": {
+    "gain": 0.16258,
+    "se": 0.24589,
+    "p": 0.2545,
+    "lo": -0.245,
+    "hi": 0.55907
+   }
+  }
+ },
+ "lab": {
+  "format": "size",
+  "asset": "btc",
+  "horizon_days": 30,
+  "clue_halflife": 30,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.02,
+    "se": 0.17,
+    "worlds_better": 0.35,
+    "found": 0.03,
+    "kept_best_months": 93.0
+   },
+   "weak": {
+    "gain": -0.78,
+    "se": 0.16,
+    "worlds_better": 0.35,
+    "found": 0.02,
+    "kept_best_months": 93.0
+   },
+   "moderate": {
+    "gain": 0.23,
+    "se": 0.16,
+    "worlds_better": 0.55,
+    "found": 0.08,
+    "kept_best_months": 96.0
+   },
+   "strong": {
+    "gain": 1.39,
+    "se": 0.16,
+    "worlds_better": 0.75,
+    "found": 0.16,
+    "kept_best_months": 98.0
+   },
+   "as_measured": {
+    "gain": -2.14,
+    "se": 0.19,
+    "worlds_better": 0.17,
+    "found": 0.01,
+    "kept_best_months": 90.0
+   },
+   "misleading": {
+    "gain": -1.91,
+    "se": 0.18,
+    "worlds_better": 0.17,
+    "found": 0.0,
+    "kept_best_months": 90.0
+   },
+   "fading": {
+    "gain": -0.26,
+    "se": 0.15,
+    "worlds_better": 0.47,
+    "found": 0.05,
+    "kept_best_months": 94.0
+   },
+   "strong_late": {
+    "gain": 1.08,
+    "se": 0.16,
+    "worlds_better": 0.71,
+    "found": 0.13,
+    "kept_best_months": 97.0
+   },
+   "strong_double_cost": {
+    "gain": 0.92,
+    "se": 0.16,
+    "worlds_better": 0.65,
+    "found": 0.13,
+    "kept_best_months": 97.0
+   },
+   "strong_in_crashes": {
+    "gain": 1.45,
+    "se": 0.16,
+    "worlds_better": 0.76,
+    "found": 0.2,
+    "kept_best_months": 98.0
+   }
+  }
+ },
+ "forecast": {
+  "link": -0.06988,
+  "se": 0.00929,
+  "p": 1.0,
+  "n": 49072,
+  "quarters": 82,
+  "periods": [
+   {
+    "name": "funds, futures and others 2005-2012",
+    "value": -0.08655,
+    "se": 0.01817,
+    "n": 15915
+   },
+   {
+    "name": "funds, futures and others 2013-2018",
+    "value": -0.05503,
+    "se": 0.01811,
+    "n": 13493
+   },
+   {
+    "name": "funds, futures and others 2019-2025",
+    "value": -0.06719,
+    "se": 0.01693,
+    "n": 13933
+   },
+   {
+    "name": "coins 2019-2025",
+    "value": -0.06507,
+    "se": 0.02042,
+    "n": 5731
+   }
+  ],
+  "big_winner_auc": {
+   "coin": 0.56265,
+   "other": 0.61901
+  },
+  "third_low_mid_high": {
+   "coin": [
+    0.03021,
+    0.04393,
+    0.02031
+   ],
+   "other": [
+    -0.00423,
+    0.01017,
+    0.04542
+   ]
+  },
+  "big_winner_profit_kept": 1.11041,
+  "pooled_reward_for_risk_before_after": [
+   0.33709,
+   0.39347
+  ],
+  "payoff": {
+   "funds and futures, plain, best minus worst third": {
+    "value": 0.04965,
+    "se": 0.01969
+   },
+   "funds and futures, largest results cut at 6, best minus worst third": {
+    "value": 0.04073,
+    "se": 0.01886
+   },
+   "funds and futures, reward for risk gained by sizing": {
+    "value": 0.06742,
+    "se": 0.02983,
+    "before": 0.29605,
+    "big_profit_kept": 1.11814
+   },
+   "coins, plain, best minus worst third": {
+    "value": -0.0099,
+    "se": 0.03164
+   },
+   "coins, largest results cut at 6, best minus worst third": {
+    "value": -0.01993,
+    "se": 0.02966
+   },
+   "coins, reward for risk gained by sizing": {
+    "value": -0.0376,
+    "se": 0.04056,
+    "before": 0.35448,
+    "big_profit_kept": 1.05128
+   },
+   "funds and futures to 2012, plain, best minus worst third": {
+    "value": 0.06767,
+    "se": 0.03492
+   },
+   "funds and futures to 2012, largest results cut at 6, best minus worst third": {
+    "value": 0.06181,
+    "se": 0.0336
+   },
+   "funds and futures to 2012, reward for risk gained by sizing": {
+    "value": 0.06282,
+    "se": 0.04415,
+    "before": 0.59929,
+    "big_profit_kept": 1.12619
+   },
+   "funds and futures 2013-18, plain, best minus worst third": {
+    "value": 0.02979,
+    "se": 0.03176
+   },
+   "funds and futures 2013-18, largest results cut at 6, best minus worst third": {
+    "value": 0.02699,
+    "se": 0.03142
+   },
+   "funds and futures 2013-18, reward for risk gained by sizing": {
+    "value": 0.10743,
+    "se": 0.06901,
+    "before": -0.18874,
+    "big_profit_kept": 1.11389
+   },
+   "funds and futures 2019-25, plain, best minus worst third": {
+    "value": 0.04728,
+    "se": 0.03387
+   },
+   "funds and futures 2019-25, largest results cut at 6, best minus worst third": {
+    "value": 0.02896,
+    "se": 0.03124
+   },
+   "funds and futures 2019-25, reward for risk gained by sizing": {
+    "value": 0.06066,
+    "se": 0.05119,
+    "before": 0.25325,
+    "big_profit_kept": 1.11446
+   }
+  },
+  "on_mints_own_trades": {
+   "btc, chance of a big winner": {
+    "trades": 93,
+    "rank_link": -0.14403,
+    "se": 0.10426,
+    "big_winner_auc": 0.46988
+   },
+   "gold, chance of a big winner": {
+    "trades": 283,
+    "rank_link": -0.10468,
+    "se": 0.05955,
+    "big_winner_auc": 0.6454
+   }
+  },
+  "check_on_buyable_markets": {
+   "all": {
+    "trades": 43341,
+    "plain": [
+     0.0407,
+     0.0189
+    ],
+    "inside a market": [
+     0.0419,
+     0.0189
+    ],
+    "inside a month": [
+     0.016,
+     0.0134
+    ]
+   },
+   "tradable only": {
+    "trades": 36377,
+    "plain": [
+     0.0412,
+     0.0188
+    ],
+    "inside a market": [
+     0.0389,
+     0.0187
+    ],
+    "inside a month": [
+     0.0205,
+     0.0142
+    ]
+   },
+   "tradable only, trained on the other half of the markets": {
+    "trades": 36377,
+    "plain": [
+     0.0375,
+     0.0183
+    ],
+    "inside a market": [
+     0.0375,
+     0.0182
+    ],
+    "inside a month": [
+     0.0165,
+     0.0141
+    ]
+   },
+   "price indexes only": {
+    "trades": 6964,
+    "plain": [
+     0.0848,
+     0.0306
+    ],
+    "inside a market": [
+     0.0505,
+     0.0303
+    ],
+    "inside a month": [
+     0.0505,
+     0.0225
+    ]
+   }
+  },
+  "note": "best minus worst third was chosen as a measure after looking"
+ },
+ "best_use": "winner retention",
+ "uses_checked": {
+  "primary use": -1.59612
+ },
+ "evidence_needed": "At this error, seeing a true gain of 1 point needs about 48 years of the same kind of data.",
+ "blocker": null,
+ "unblocks": null,
+ "goal": "win more than lose",
+ "evidence_level": "none"
+}

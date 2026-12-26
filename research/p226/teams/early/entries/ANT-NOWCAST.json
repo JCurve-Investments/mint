@@ -1,0 +1,56 @@
+{
+ "code": "ANT-NOWCAST",
+ "team": "early",
+ "previous_estimate": "Inflation 0.000; core +0.007 (p 0.34); payrolls +0.043 (raw p 0.21)",
+ "previous_uncertainty": "0.051 score units, payrolls",
+ "forecast": {
+  "loss_improvement": 0.00608,
+  "unit": "share of the nowcast's average error",
+  "se": 0.00343,
+  "p": 0.03808,
+  "n": 118,
+  "periods": [
+   {
+    "name": "first half",
+    "value": -0.00261,
+    "se": 0.00507
+   },
+   {
+    "name": "second half",
+    "value": 0.01478,
+    "se": 0.00437
+   }
+  ]
+ },
+ "lab": {
+  "note": "no trade, so nothing to simulate"
+ },
+ "uses_checked": {
+  "confidence calibration": {
+   "eq_pp": null,
+   "se": null,
+   "secondary": false,
+   "note": "forecast only, no trade"
+  }
+ },
+ "aim": "Learn whether a public inflation estimate can be improved by mixing.",
+ "why_unresolved": "Only two or three years of market odds exist.",
+ "method_was_ok": "yes",
+ "missing": "A longer history without the odds",
+ "fixable": "partly",
+ "fix": "Mixed the Cleveland estimate with a 12-month average, 118 releases from 2015. The mix weight comes from the past only.",
+ "alternative": "Published survey forecasts",
+ "methods": [
+  "Pokemon",
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Forecast error of the mix against the public estimate alone, for inflation and core inflation. No trade is involved.",
+ "corrected_result": "For inflation the public estimate can't be improved. For core inflation a simple 12-month average is as good or slightly better (error falls from .112 to .110). The gain is far too small to matter for prices.",
+ "best_use": "confidence calibration",
+ "evidence_needed": "Survey forecasts back to 2003. No free source was found.",
+ "goal": "find the clue",
+ "evidence_level": "none",
+ "blocker": "Market odds start in 2022; survey forecasts are paid",
+ "unblocks": "Survey forecasts for each release"
+}

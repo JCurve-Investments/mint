@@ -1,0 +1,204 @@
+{
+ "code": "FOLLOW-R4",
+ "team": "news",
+ "aim": "To find out if this is true: Trading only when MINT reverses its call, held to the end, earns more.",
+ "why_unresolved": "The only cell of ten that was positive in both halves for gold, so probably picked by luck. Also, the code does not test a changed mind: 'reversal' there means a call against the last 24 hours.",
+ "method_was_ok": "no: best of ten, and the name does not match the code",
+ "missing": "A reason why gold should follow a call against its last day.",
+ "fixable": "yes",
+ "fix": "The rule as coded, on 15 years of gold.",
+ "alternative": "Calls WITH the last day are the natural rival (shown).",
+ "methods": [
+  "Return by Death",
+  "L",
+  "Poker"
+ ],
+ "test_kind": "corrected retest",
+ "test": "MINT's gold calls rebuilt on 10,570 dated gold headlines (2000 to 2019, day only), GLD fund daily bars, entry at the next open, held to the window's end, only calls against the last day, cost .05% a side. Stand-in: daily bars and dates, not minutes; money counts July 2015 to Feb 2019 only.",
+ "corrected_result": "-5.97 points a year at equal risk (error 2.58; 90% range -10.4 to -2). 856 trades since 2005: -0.14% each after costs (error .03), -0.04% before. Calls WITH the last day did better: +0.05% before costs (+0.11%, error .04, in 2015 to 2019). On Bitcoin the same rule gave -4.78 (error 1.50).",
+ "best_use": "direction",
+ "goal": "win more than lose",
+ "shares_test_with": null,
+ "blocker": null,
+ "unblocks": null,
+ "previous_estimate": "Reversals +1.05 and +0.21% by half; gold fresh reversals +0.97 and +0.64",
+ "previous_uncertainty": "Error not reported or not computable",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2019-02-07"
+  ],
+  "days": 1238,
+  "raw_pp": -5.43414,
+  "raw_se": 2.67813,
+  "eq_pp": -5.96843,
+  "se": 2.57551,
+  "lo": -10.37594,
+  "hi": -1.97075,
+  "p": 0.9955,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -25.19686,
+  "sharpe_mint": 2.05097,
+  "sharpe_new": 1.64363,
+  "by_year": {
+   "2015": -0.14,
+   "2016": -7.26,
+   "2017": -2.61,
+   "2018": -10.24,
+   "2019": 0.01
+  },
+  "without_best_year_pp": -6.16337,
+  "by_market": {
+   "bull": -3.86,
+   "bear": -14.41,
+   "sideways": -5.22,
+   "calm": -7.03,
+   "stormy": -4.99
+  },
+  "kept_best_months": 91.15665,
+  "turnover_per_year": null,
+  "capital_share": 1.4883,
+  "chance_of_seeing": {
+   "+0.1": 0.054,
+   "+0.5": 0.073,
+   "+1": 0.104,
+   "+2": 0.193,
+   "+3": 0.316,
+   "+5": 0.617
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -3.56494,
+  "x2cost_pp": -9.71025,
+  "late_pp": -5.1609,
+  "over_twin": {
+   "gain": -3.56494,
+   "se": 1.88223,
+   "p": 0.97175,
+   "lo": -6.6001,
+   "hi": -0.48853
+  },
+  "alone_sharpe": -2.11258,
+  "alone_pct_a_year": -9.12562,
+  "poker": {
+   "trades": 856,
+   "won": 0.40421,
+   "avg_win_pct": 0.61744,
+   "avg_loss_pct": -0.65459,
+   "ev_pct": -0.14043,
+   "ev_se_pct": 0.0304
+  },
+  "random_side": {
+   "per_trade_mean": -0.09486,
+   "beaten_pct": 6.0
+  }
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "gold",
+  "horizon_days": 1,
+  "clue_halflife": 0.5,
+  "active_share": 0.37,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.81,
+    "se": 0.08,
+    "worlds_better": 0.03,
+    "found": 0.0,
+    "kept_best_months": 97.0
+   },
+   "weak": {
+    "gain": -0.67,
+    "se": 0.08,
+    "worlds_better": 0.25,
+    "found": 0.01,
+    "kept_best_months": 97.0
+   },
+   "moderate": {
+    "gain": 0.96,
+    "se": 0.08,
+    "worlds_better": 0.82,
+    "found": 0.28,
+    "kept_best_months": 99.0
+   },
+   "strong": {
+    "gain": 3.75,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 102.0
+   },
+   "as_measured": {
+    "gain": -3.71,
+    "se": 0.08,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 94.0
+   },
+   "misleading": {
+    "gain": -3.31,
+    "se": 0.09,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 95.0
+   },
+   "fading": {
+    "gain": -0.56,
+    "se": 0.08,
+    "worlds_better": 0.29,
+    "found": 0.01,
+    "kept_best_months": 98.0
+   },
+   "strong_late": {
+    "gain": -0.45,
+    "se": 0.09,
+    "worlds_better": 0.31,
+    "found": 0.02,
+    "kept_best_months": 98.0
+   },
+   "strong_double_cost": {
+    "gain": 2.2,
+    "se": 0.08,
+    "worlds_better": 0.98,
+    "found": 0.73,
+    "kept_best_months": 101.0
+   },
+   "strong_in_crashes": {
+    "gain": 3.79,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.98,
+    "kept_best_months": 102.0
+   }
+  }
+ },
+ "forecast": {
+  "link": -0.05716,
+  "se": 0.04684,
+  "p": 0.88884,
+  "n": 856,
+  "lo": -0.1342,
+  "hi": 0.01989,
+  "periods": [
+   {
+    "name": "2005 to 2011",
+    "value": -0.04684,
+    "se": 0.0772,
+    "n": 131
+   },
+   {
+    "name": "2012 to 2019",
+    "value": -0.0585,
+    "se": 0.05123,
+    "n": 725
+   }
+  ]
+ },
+ "uses_checked": {},
+ "evidence_needed": "To see a true gain of 1 point a year four times out of five: about 139 years like these (error now 2.58 on 3.4 years); for 3 points: 15. In forecast terms, a link of .05 needs about 4,657 cases (now 856).",
+ "evidence_level": "estimated"
+}

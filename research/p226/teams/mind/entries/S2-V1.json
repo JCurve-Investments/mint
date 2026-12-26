@@ -1,0 +1,163 @@
+{
+ "code": "S2-V1",
+ "team": "mind",
+ "aim": "Version 1 (cheaper gold, hedged Bitcoin, wider band, cap) should be better than the rule it replaced.",
+ "why_unresolved": "Three of five marks tested trend itself, not the changes.",
+ "method_was_ok": "no: wrong marks",
+ "missing": "A gain measured on the same days with the same costs.",
+ "fixable": "yes",
+ "fix": "Measure version 1 against the rule it replaced, also with equal financing assumptions.",
+ "alternative": "Real broker invoices.",
+ "methods": [
+  "L",
+  "Shikamaru"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Both rules rebuilt with the original code, 2015-2025. Compared with the OLD rule, not with best MINT, which already contains version 1; so there is no series for the combined test.",
+ "best_use": "execution cost",
+ "goal": "win more than lose",
+ "blocker": "Fees and financing are assumptions.",
+ "unblocks": "Real fees and financing for a year.",
+ "previous_estimate": "Survives in 95.2% of flat years, higher typical year in 10 of 10 worlds; fails on top-three share (70.2%), cash days and flat years.",
+ "previous_uncertainty": "Error of the gain was not reported. With equal interest and 1.8% gold funding the edge is only +0.6 to +0.9 points a year.",
+ "shares_test_with": null,
+ "corrected_result": "Version 1 against the rule it replaced: +2.92 points a year at equal risk (error 0.71, 90% range +1.8 to +4.1). Most of the gain is cheaper financing that was assumed. With the same financing on both sides +0.90 (error .68) is left.",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-29"
+  ],
+  "days": 3633,
+  "raw_pp": 2.81411,
+  "raw_se": 0.70225,
+  "eq_pp": 2.92074,
+  "se": 0.70587,
+  "lo": 1.8075,
+  "hi": 4.12556,
+  "p": 0.0,
+  "worst_fall_mint": -17.34666,
+  "worst_fall_new": -13.95413,
+  "sharpe_mint": 1.57582,
+  "sharpe_new": 1.76851,
+  "by_year": {
+   "2015": 1.31,
+   "2016": 1.25,
+   "2017": 2.61,
+   "2018": 5.76,
+   "2019": 4.81,
+   "2020": 1.9,
+   "2021": 1.28,
+   "2022": 2.22,
+   "2023": 2.67,
+   "2024": 3.8,
+   "2025": 1.45
+  },
+  "without_best_year_pp": 2.62442,
+  "by_market": {
+   "bull": 1.79,
+   "bear": 3.98,
+   "sideways": 3.39,
+   "calm": 2.09,
+   "stormy": 3.76
+  },
+  "kept_best_months": 99.49904,
+  "turnover_per_year": null,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.066,
+   "+0.5": 0.175,
+   "+1": 0.41,
+   "+2": 0.883,
+   "+3": 0.995,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.994,
+  "x2cost_pp": 2.77734,
+  "compared_with": "the rule version 1 replaced, NOT best MINT (which already contains version 1)",
+  "detail": {
+   "today -> v1": {
+    "raw_pp": 2.81411,
+    "eq_pp": 2.92074,
+    "se": 0.70587,
+    "lo": 1.8075,
+    "hi": 4.12556,
+    "p": 0.0,
+    "worst_fall_mint": -17.34666,
+    "worst_fall_new": -13.95413
+   },
+   "today -> v1_low": {
+    "raw_pp": 1.87271,
+    "eq_pp": 1.96986,
+    "se": 0.68338,
+    "lo": 0.9018,
+    "hi": 3.13549,
+    "p": 0.0005,
+    "worst_fall_mint": -17.34666,
+    "worst_fall_new": -15.26871
+   },
+   "today_low -> v1_low": {
+    "raw_pp": 0.7927,
+    "eq_pp": 0.89909,
+    "se": 0.6759,
+    "lo": -0.16194,
+    "hi": 2.06661,
+    "p": 0.084,
+    "worst_fall_mint": -17.06927,
+    "worst_fall_new": -15.26871
+   },
+   "best MINT over version 1 alone": {
+    "gain": 2.65218,
+    "se": 1.3175,
+    "p": 0.0225,
+    "lo": 0.4673,
+    "hi": 4.81966
+   }
+  },
+  "neighbours": null
+ },
+ "lab": {
+  "mode": "replace",
+  "asset": "btc",
+  "worlds": 100,
+  "seed": 7500001,
+  "results": {
+   "noise": {
+    "gain": 0.0,
+    "se": 0.07,
+    "worlds_better": 0.47
+   },
+   "blocks": {
+    "gain": -0.97,
+    "se": 0.07,
+    "worlds_better": 0.08
+   },
+   "wild": {
+    "gain": -0.43,
+    "se": 0.09,
+    "worlds_better": 0.29
+   },
+   "shock": {
+    "gain": -0.08,
+    "se": 0.08,
+    "worlds_better": 0.48
+   },
+   "trending": {
+    "gain": -0.72,
+    "se": 0.11,
+    "worlds_better": 0.26
+   },
+   "reverting": {
+    "gain": -0.01,
+    "se": 0.07,
+    "worlds_better": 0.5
+   }
+  },
+  "note": "Only the wider band is in these worlds; financing cannot be simulated."
+ },
+ "forecast": {},
+ "uses_checked": {
+  "execution cost": 2.92074
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 31 years of days like these (9.9 used). To prove the measured +2.92: about 4 years.",
+ "evidence_level": "estimated"
+}

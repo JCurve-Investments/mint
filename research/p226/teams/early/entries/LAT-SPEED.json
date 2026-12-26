@@ -1,0 +1,184 @@
+{
+ "code": "LAT-SPEED",
+ "team": "early",
+ "previous_estimate": "Bitcoin 92% left at 9 minutes, gold 67% at 137 minutes over 24 hours",
+ "previous_uncertainty": "not reported",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -0.11433,
+  "raw_se": 0.15177,
+  "eq_pp": -0.08933,
+  "se": 0.14765,
+  "lo": -0.33882,
+  "hi": 0.14783,
+  "p": 0.728,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -15.7898,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.8749,
+  "by_year": {
+   "2015": -0.0,
+   "2016": -0.36,
+   "2017": -0.01,
+   "2018": 0.25,
+   "2019": 0.43,
+   "2020": -0.05,
+   "2021": -0.06,
+   "2022": -0.24,
+   "2023": -0.8,
+   "2024": -0.68,
+   "2025": 0.64
+  },
+  "without_best_year_pp": -0.15574,
+  "by_market": {
+   "bull": -0.07,
+   "bear": 0.21,
+   "sideways": -0.42,
+   "calm": -0.33,
+   "stormy": 0.15
+  },
+  "kept_best_months": 99.8664,
+  "turnover_per_year": 0.51446,
+  "capital_share": null,
+  "chance_of_seeing": {
+   "+0.1": 0.167,
+   "+0.5": 0.959,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -0.09729,
+  "x2cost_pp": -0.13992,
+  "over_twin": {
+   "gain": -0.09729,
+   "se": 0.14554,
+   "p": 0.749,
+   "lo": -0.3429,
+   "hi": 0.13572
+  }
+ },
+ "forecast": {
+  "link": 0.02533,
+  "se": 0.1644,
+  "p": 0.43878,
+  "n": 37,
+  "unit": "first day after other buys minus first day after release-day buys, in usual swings",
+  "periods": []
+ },
+ "lab": {
+  "format": "derisk",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 1,
+  "active_share": 0.1,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.07,
+    "se": 0.03,
+    "worlds_better": 0.35,
+    "found": 0.04,
+    "kept_best_months": 100.0
+   },
+   "weak": {
+    "gain": 0.16,
+    "se": 0.03,
+    "worlds_better": 0.7,
+    "found": 0.18,
+    "kept_best_months": 100.0
+   },
+   "moderate": {
+    "gain": 0.46,
+    "se": 0.03,
+    "worlds_better": 0.95,
+    "found": 0.43,
+    "kept_best_months": 101.0
+   },
+   "strong": {
+    "gain": 0.94,
+    "se": 0.03,
+    "worlds_better": 0.99,
+    "found": 0.93,
+    "kept_best_months": 101.0
+   },
+   "as_measured": {
+    "gain": -0.06,
+    "se": 0.02,
+    "worlds_better": 0.4,
+    "found": 0.02,
+    "kept_best_months": 100.0
+   },
+   "misleading": {
+    "gain": -0.39,
+    "se": 0.03,
+    "worlds_better": 0.12,
+    "found": 0.0,
+    "kept_best_months": 99.0
+   },
+   "fading": {
+    "gain": 0.14,
+    "se": 0.03,
+    "worlds_better": 0.67,
+    "found": 0.15,
+    "kept_best_months": 100.0
+   },
+   "strong_late": {
+    "gain": 0.31,
+    "se": 0.02,
+    "worlds_better": 0.84,
+    "found": 0.33,
+    "kept_best_months": 100.0
+   },
+   "strong_double_cost": {
+    "gain": 0.94,
+    "se": 0.03,
+    "worlds_better": 1.0,
+    "found": 0.89,
+    "kept_best_months": 101.0
+   },
+   "strong_in_crashes": {
+    "gain": 0.91,
+    "se": 0.03,
+    "worlds_better": 1.0,
+    "found": 0.88,
+    "kept_best_months": 101.0
+   }
+  },
+  "note": "Clue acts on few days. The lab counts a link over all days, so its strengths weak, moderate and strong are very strong on the active days. as_measured uses our active-day link times the root of the active share."
+ },
+ "uses_checked": {
+  "entry and exit": {
+   "eq_pp": -0.08933,
+   "se": 0.14765,
+   "secondary": false
+  }
+ },
+ "aim": "Learn whether seeing events sooner has money value.",
+ "why_unresolved": "The old pass was close to automatic: seeing sooner always leaves more risk ahead.",
+ "method_was_ok": "no: the measure could hardly fail",
+ "missing": "A decision that uses the knowledge, with money",
+ "fixable": "yes",
+ "fix": "Turned it into a rule: no new buy on a release day; wait one day.",
+ "alternative": "Widen or narrow limit orders around releases",
+ "methods": [
+  "Observation Haki",
+  "Byakugan"
+ ],
+ "test_kind": "corrected retest",
+ "test": "On release days a new buy waits one day, compared with the same number of random waits. About 37 Bitcoin buys moved and no gold buy.",
+ "corrected_result": "Waiting changes nothing. MINT decides once a day and its buys rarely meet a release. Speed has no value for a daily system. Money: -0.09 points a year at equal risk, error 0.15, 90% range -0.34 to +0.15.",
+ "best_use": "entry and exit",
+ "evidence_needed": "None for MINT as it is. The question returns only if MINT trades within the day. Error 0.15 points a year over 10 years. To see +1 point: about 1 years like these; to see its own size (-0.09): about 134 years.",
+ "goal": "survive",
+ "evidence_level": "none"
+}

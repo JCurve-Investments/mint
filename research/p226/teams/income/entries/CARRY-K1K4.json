@@ -1,0 +1,193 @@
+{
+ "code": "CARRY-K1K4",
+ "team": "income",
+ "aim": "Lift carry income with fewer switches, interest on idle cash and resting orders.",
+ "why_unresolved": "The three parts were tested alone, never against the carry MINT already has.",
+ "method_was_ok": "yes",
+ "missing": "Proof of filled resting orders in live trading.",
+ "fixable": "partly",
+ "fix": "The three parts were put together in MINT's own carry part.",
+ "alternative": "A forward paper test that logs real queue positions.",
+ "methods": [
+  "Shikamaru",
+  "L"
+ ],
+ "previous_estimate": "First study: +1.6, +0.4 and +1.4% a year This audit: Alone Sharpe .79 (.29), .49 since 2018.",
+ "previous_uncertainty": "0.47 % a year, K1",
+ "test_kind": "corrected retest",
+ "shares_test_with": null,
+ "test": "All years are July 2020 to June 2025. Carry here means buying Bitcoin and selling its future to collect funding. MINT's own carry part (half the account) was exchanged for this version. Both use funding cut to 35.4%, MINT's own safety assumption; funding as actually paid is shown as a second figure. Cost-aware switching, T-bills on idle cash, resting orders. The laboratory run is shared with TM-CARRY.",
+ "corrected_result": "MINT's yearly return at equal risk changes by +0.27 points (error 0.04, 90% range +0.20 to +0.35; at doubled costs -0.05). A small and steady gain on both funding assumptions (+.28, error .08, on funding paid). It disappears when costs are doubled (-.05), because it depends on resting orders being filled.",
+ "real": {
+  "window": [
+   "2020-07-01",
+   "2025-06-30"
+  ],
+  "days": 1826,
+  "raw_pp": 0.1813,
+  "raw_se": 0.04971,
+  "eq_pp": 0.27497,
+  "se": 0.04475,
+  "lo": 0.20241,
+  "hi": 0.34923,
+  "p": 0.0,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -10.51035,
+  "sharpe_mint": 1.75822,
+  "sharpe_new": 1.77796,
+  "by_year": {
+   "2020": 0.09,
+   "2021": 0.1,
+   "2022": 0.15,
+   "2023": 0.45,
+   "2024": 0.37,
+   "2025": 0.22
+  },
+  "without_best_year_pp": 0.2342,
+  "by_market": {
+   "bull": 0.35,
+   "bear": 0.26,
+   "sideways": 0.19,
+   "calm": 0.42,
+   "stormy": 0.18
+  },
+  "kept_best_months": 100.07363,
+  "turnover_per_year": null,
+  "capital_share": 0.375,
+  "chance_of_seeing": {
+   "+0.1": 0.722,
+   "+0.5": 1.0,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 1.0,
+  "x2cost_pp": -0.04631,
+  "neighbours": null,
+  "paid_funding": {
+   "gain": 0.27929,
+   "se": 0.07752,
+   "p": 0.0,
+   "lo": 0.15542,
+   "hi": 0.41109,
+   "x2cost": -0.06243,
+   "since_2022": {
+    "gain": 0.30133,
+    "se": 0.04406,
+    "p": 0.0,
+    "lo": 0.22925,
+    "hi": 0.3742
+   },
+   "by_year": {
+    "2020": 0.03,
+    "2021": -0.05,
+    "2022": 0.12,
+    "2023": 0.3,
+    "2024": 0.29,
+    "2025": 0.18
+   }
+  },
+  "each_part_against_original": {
+   "switch_less": {
+    "paid": 1.62763,
+    "safety": 0.84544
+   },
+   "cash_interest": {
+    "paid": 0.41794,
+    "safety": 1.5149
+   },
+   "resting_orders": {
+    "paid": 1.35792,
+    "safety": 0.6811
+   }
+  }
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 30,
+  "clue_halflife": 30,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.36,
+    "se": 0.08,
+    "worlds_better": 0.34,
+    "found": 0.01,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": -0.19,
+    "se": 0.08,
+    "worlds_better": 0.43,
+    "found": 0.03,
+    "kept_best_months": 98.0
+   },
+   "moderate": {
+    "gain": 0.5,
+    "se": 0.07,
+    "worlds_better": 0.69,
+    "found": 0.12,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 1.33,
+    "se": 0.08,
+    "worlds_better": 0.91,
+    "found": 0.39,
+    "kept_best_months": 101.0
+   },
+   "misleading": {
+    "gain": -0.8,
+    "se": 0.09,
+    "worlds_better": 0.24,
+    "found": 0.01,
+    "kept_best_months": 97.0
+   },
+   "fading": {
+    "gain": -0.04,
+    "se": 0.09,
+    "worlds_better": 0.49,
+    "found": 0.05,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 1.34,
+    "se": 0.07,
+    "worlds_better": 0.96,
+    "found": 0.29,
+    "kept_best_months": 101.0
+   },
+   "strong_double_cost": {
+    "gain": 1.15,
+    "se": 0.07,
+    "worlds_better": 0.89,
+    "found": 0.27,
+    "kept_best_months": 100.0
+   },
+   "strong_in_crashes": {
+    "gain": 1.12,
+    "se": 0.08,
+    "worlds_better": 0.86,
+    "found": 0.27,
+    "kept_best_months": 101.0
+   }
+  }
+ },
+ "forecast": null,
+ "best_use": "execution cost",
+ "uses_checked": {
+  "primary use": 0.27497
+ },
+ "evidence_needed": "At this error, seeing a true gain of 1 point needs about 5 years of the same kind of data. Seeing the measured gain needs about 5 years.",
+ "blocker": null,
+ "unblocks": null,
+ "goal": "win more than lose",
+ "evidence_level": "estimated"
+}

@@ -1,0 +1,201 @@
+{
+ "code": "S6-H1",
+ "team": "news",
+ "aim": "To find out if this is true: Release surprises drift for five days.",
+ "why_unresolved": "43 events can only see a very large drift.",
+ "method_was_ok": "yes, but too few events",
+ "missing": "Many markets and years: done.",
+ "fixable": "yes",
+ "fix": "751 release days and 37 markets instead of 43 events in two.",
+ "alternative": "None needed at this horizon: the error is now small.",
+ "methods": [
+  "L",
+  "Pokemon"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Each market is held for five days in the direction it usually moved on past release days when the 2-year yield moved that way (learned from its past only), starting one session late, equal risk, .05% a side. Stand-in: yield change instead of odds.",
+ "corrected_result": "-2.94 points a year at equal risk (error 1.17; 90% range -4.8 to -1). Pooled link -0.002 (error .013) on 25,862 market-events; Bitcoin +0.018 (error .057), gold +0.01 (error .031). A drift large enough to matter is ruled out.",
+ "best_use": "direction",
+ "goal": "find the clue",
+ "shares_test_with": null,
+ "blocker": null,
+ "unblocks": null,
+ "previous_estimate": "p 0.40 Bitcoin, 0.985 gold; rules -16 and -135 bp a trade",
+ "previous_uncertainty": "13% chance of seeing a useful 50",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -2.33663,
+  "raw_se": 1.14058,
+  "eq_pp": -2.942,
+  "se": 1.16501,
+  "lo": -4.80321,
+  "hi": -0.98616,
+  "p": 0.99025,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.71289,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.69078,
+  "by_year": {
+   "2015": -0.04,
+   "2016": -1.95,
+   "2017": -2.52,
+   "2018": 1.18,
+   "2019": -5.39,
+   "2020": -8.76,
+   "2021": -0.83,
+   "2022": -4.14,
+   "2023": -3.08,
+   "2024": -1.29,
+   "2025": -1.96
+  },
+  "without_best_year_pp": -3.37158,
+  "by_market": {
+   "bull": -2.67,
+   "bear": -5.22,
+   "sideways": -1.24,
+   "calm": -3.24,
+   "stormy": -2.65
+  },
+  "kept_best_months": 95.04828,
+  "turnover_per_year": null,
+  "capital_share": 0.37937,
+  "chance_of_seeing": {
+   "+0.1": 0.059,
+   "+0.5": 0.112,
+   "+1": 0.216,
+   "+2": 0.529,
+   "+3": 0.824,
+   "+5": 0.996
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -4.80856,
+  "late_pp": -2.91766,
+  "alone_sharpe": -0.57883,
+  "alone_pct_a_year": -4.87694,
+  "bitcoin_and_gold_links": {
+   "BTC": [
+    0.01842,
+    0.05725,
+    305
+   ],
+   "GC=F": [
+    0.00988,
+    0.0314,
+    716
+   ]
+  },
+  "markets": 37,
+  "release_days": 751
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 5,
+  "clue_halflife": 2.5,
+  "active_share": 0.4,
+  "markets": 12,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -4.21,
+    "se": 0.09,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 94.0
+   },
+   "weak": {
+    "gain": -1.05,
+    "se": 0.08,
+    "worlds_better": 0.15,
+    "found": 0.0,
+    "kept_best_months": 98.0
+   },
+   "moderate": {
+    "gain": 3.02,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.93,
+    "kept_best_months": 101.0
+   },
+   "strong": {
+    "gain": 11.0,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 109.0
+   },
+   "as_measured": {
+    "gain": -4.23,
+    "se": 0.09,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 94.0
+   },
+   "misleading": {
+    "gain": -8.34,
+    "se": 0.09,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 90.0
+   },
+   "fading": {
+    "gain": -0.99,
+    "se": 0.08,
+    "worlds_better": 0.15,
+    "found": 0.0,
+    "kept_best_months": 97.0
+   },
+   "strong_late": {
+    "gain": 5.83,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 104.0
+   },
+   "strong_double_cost": {
+    "gain": 6.97,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 105.0
+   },
+   "strong_in_crashes": {
+    "gain": 10.94,
+    "se": 0.11,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 110.0
+   }
+  }
+ },
+ "forecast": {
+  "link": -0.00159,
+  "se": 0.01269,
+  "p": 0.54978,
+  "n": 25862,
+  "periods": [
+   {
+    "name": "to 2014",
+    "value": -0.00382,
+    "se": 0.01519,
+    "n": 13989
+   },
+   {
+    "name": "2015 on",
+    "value": 0.00105,
+    "se": 0.02105,
+    "n": 11873
+   }
+  ]
+ },
+ "uses_checked": {},
+ "evidence_needed": "To see a true gain of 1 point a year four times out of five: about 82 years like these (error now 1.17 on 9.8 years); for 3 points: 9. In forecast terms, a link of .05 needs about 10,323 cases (now 25,862).",
+ "evidence_level": "estimated"
+}

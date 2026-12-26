@@ -1,0 +1,173 @@
+{
+ "code": "VIX-ROLL",
+ "team": "volopt",
+ "aim": "Does selling fear-index futures in calm markets earn the roll?",
+ "why_unresolved": "Much of it is share-market risk, and the error is wide.",
+ "method_was_ok": "partly: the share risk was not removed in money.",
+ "missing": "A share hedge and more years.",
+ "fixable": "yes",
+ "fix": "Real fund prices 2011-25, frozen rule, with and without a share hedge.",
+ "alternative": "Futures from 2004, which the free source refused us.",
+ "methods": [
+  "Poker",
+  "L",
+  "Pokemon"
+ ],
+ "previous_estimate": "Return per unit of risk 0.30; +0.97 points a year daily.",
+ "previous_uncertainty": "Error 1.45; 21% chance of seeing 1 point.",
+ "test_kind": "corrected retest",
+ "test": "Sell VIXY when the VIX is below its 3-month index, held at 20% of MINT's risk. VIXY stands in for the futures.",
+ "corrected_result": "Alone 3.2% a year (3.0): 8.4 (3.2) to 2017, then -1.4 (4.4). With the share part hedged it is -2.6 (2.6). MINT's worst fall deepens from 16.0 to 22.1%. In MINT: -0.51 points a year at equal risk (error 1.11, 90% range -2.30 to +1.28); -0.56 at double cost, -0.27 one day late, -1.28 without the best year.",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": 0.48637,
+  "raw_se": 1.08001,
+  "eq_pp": -0.50713,
+  "se": 1.11137,
+  "lo": -2.29935,
+  "hi": 1.2804,
+  "p": 0.68175,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -22.10054,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.86115,
+  "by_year": {
+   "2015": -1.32,
+   "2016": 1.42,
+   "2017": 5.86,
+   "2018": -6.99,
+   "2019": 0.91,
+   "2020": -2.16,
+   "2021": 2.38,
+   "2022": -0.35,
+   "2023": 1.83,
+   "2024": -4.86,
+   "2025": -1.68
+  },
+  "without_best_year_pp": -1.28453,
+  "by_market": {
+   "bull": -0.72,
+   "bear": -2.5,
+   "sideways": 1.58,
+   "calm": -0.59,
+   "stormy": -0.43
+  },
+  "kept_best_months": 100.29121,
+  "turnover_per_year": null,
+  "capital_share": 0.16361,
+  "chance_of_seeing": {
+   "+0.1": 0.06,
+   "+0.5": 0.116,
+   "+1": 0.228,
+   "+2": 0.561,
+   "+3": 0.854,
+   "+5": 0.998
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.55511,
+  "late_pp": -0.27283,
+  "poker": {
+   "trades": 3343,
+   "won": 0.56955,
+   "avg_win_pct": 0.40592,
+   "avg_loss_pct": -0.50617,
+   "ev_pct": 0.01331,
+   "ev_se_pct": 0.0119
+  }
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "gold",
+  "horizon_days": 1,
+  "clue_halflife": 20,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.73,
+    "se": 0.08,
+    "worlds_better": 0.24,
+    "found": 0.02,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": 0.84,
+    "se": 0.08,
+    "worlds_better": 0.8,
+    "found": 0.21,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 2.9,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.85,
+    "kept_best_months": 101.0
+   },
+   "strong": {
+    "gain": 6.71,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 106.0
+   },
+   "as_measured": {
+    "gain": 0.35,
+    "se": 0.09,
+    "worlds_better": 0.63,
+    "found": 0.09,
+    "kept_best_months": 99.0
+   },
+   "misleading": {
+    "gain": -2.49,
+    "se": 0.1,
+    "worlds_better": 0.03,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.91,
+    "se": 0.09,
+    "worlds_better": 0.81,
+    "found": 0.22,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 6.49,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 106.0
+   },
+   "strong_double_cost": {
+    "gain": 6.11,
+    "se": 0.1,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 106.0
+   },
+   "strong_in_crashes": {
+    "gain": 6.82,
+    "se": 0.11,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 107.0
+   }
+  }
+ },
+ "best_use": "non-directional income",
+ "goal": "stay in cash",
+ "evidence_level": "none",
+ "evidence_needed": "The money test had 9.8 years. At this error, a true +1 point a year needs about 75 years to show (80% chance), and an effect of its own size more than 100 years.",
+ "uses_checked": {
+  "non-directional income": -0.50713
+ }
+}

@@ -1,0 +1,269 @@
+{
+ "code": "GOLD-MA",
+ "team": "trend",
+ "aim": "Use moving averages to decide when to hold gold.",
+ "why_unresolved": "An error of 2 points a year on one market.",
+ "method_was_ok": "yes: the rule was fair, the sample was one market.",
+ "missing": "A test on more markets than gold.",
+ "fixable": "partly",
+ "fix": "Measure what MINT loses without the rule, and run it on 152 other markets.",
+ "alternative": "Only more markets or decades can settle it.",
+ "methods": [
+  "Return by Death",
+  "Shikamaru",
+  "Poker",
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Already inside MINT, 0 extra. The ablation replaces the 50 and 200 day rule by holding gold always, at the same risk target.",
+ "best_use": "loss reduction",
+ "goal": "survive",
+ "corrected_result": "Already inside MINT, 0 extra. MINT is +0.01 points a year against MINT without this part (error 0.95, 90% range -1.54 to +1.57). Forecast or other markets: +0.19 (error 0.80); measured as MINT's trend rule over always holding (same risk sizing). On return for risk the gold rule adds nothing we can see over always holding gold. The 10-month average is worse.",
+ "previous_estimate": "First study: 50/200 cross +1.3 and +3.0% a year; 10-month +0.4 and -4.8; worst fall 44% against 56%",
+ "previous_uncertainty": "2.1 % a year",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": 0.0,
+  "raw_se": 0.0,
+  "eq_pp": 0.0,
+  "se": 0.0,
+  "lo": -0.0,
+  "hi": -0.0,
+  "p": 1.0,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.0126,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.8812,
+  "by_year": {
+   "2015": 0.0,
+   "2016": 0.0,
+   "2017": 0.0,
+   "2018": 0.0,
+   "2019": 0.0,
+   "2020": 0.0,
+   "2021": 0.0,
+   "2022": 0.0,
+   "2023": 0.0,
+   "2024": 0.0,
+   "2025": 0.0
+  },
+  "without_best_year_pp": 0.0,
+  "by_market": {
+   "bull": 0.0,
+   "bear": 0.0,
+   "sideways": 0.0,
+   "calm": 0.0,
+   "stormy": 0.0
+  },
+  "kept_best_months": 100.0,
+  "turnover_per_year": null,
+  "capital_share": null,
+  "chance_of_seeing": {
+   "+0.1": 1.0,
+   "+0.5": 1.0,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "already_inside_mint": true,
+  "note": "This part already is in best MINT, so it adds 0 extra points. The ablation shows what MINT would lose without it.",
+  "ablation": {
+   "what": "gold always held, sized to the same risk target, in place of the 50/200-day rule",
+   "gain_pp": 0.00654,
+   "se": 0.95085,
+   "lo": -1.53547,
+   "hi": 1.57289,
+   "p": 0.499,
+   "by_year": {
+    "2015": 3.68,
+    "2016": -0.98,
+    "2017": -6.43,
+    "2018": 0.94,
+    "2019": 1.07,
+    "2020": -0.49,
+    "2021": -0.77,
+    "2022": 2.39,
+    "2023": -0.3,
+    "2024": 1.03,
+    "2025": -0.07
+   },
+   "without_best_year_pp": -0.39847,
+   "sharpe_without": 1.88075,
+   "sharpe_mint": 1.8812,
+   "worst_fall_without": -16.83989,
+   "worst_fall_mint": -16.0126,
+   "raw_pp": -0.17267
+  },
+  "neighbours": {
+   "10-month average in place of 50/200, against MINT": {
+    "eq_pp": -1.66,
+    "se": 0.7
+   },
+   "10-month average on other markets": [
+    -0.82,
+    0.51
+   ]
+  },
+  "poker": {
+   "bitcoin": {
+    "rule": {
+     "trades": 527,
+     "won": 0.51803,
+     "avg_win_pct": 8.54698,
+     "avg_loss_pct": -1.73556,
+     "ev_pct": 3.59107,
+     "ev_se_pct": 0.5649
+    },
+    "mint": {
+     "trades": 527,
+     "won": 0.39658,
+     "avg_win_pct": 11.3409,
+     "avg_loss_pct": -1.87972,
+     "ev_pct": 3.36338,
+     "ev_se_pct": 0.59648
+    },
+    "ten_worst": {
+     "n": 10,
+     "change_pct_a_trade": 3.73297,
+     "se": 0.69657
+    },
+    "other_losers": {
+     "n": 308,
+     "change_pct_a_trade": 0.706,
+     "se": 0.08911
+    },
+    "winners": {
+     "n": 209,
+     "change_pct_a_trade": -0.64489,
+     "se": 0.36362
+    },
+    "profit_kept_on_best_tenth_pct": 92.48656
+   },
+   "gold": {
+    "rule": {
+     "trades": 11,
+     "won": 0.54545,
+     "avg_win_pct": 13.32987,
+     "avg_loss_pct": -1.3151,
+     "ev_pct": 6.67306,
+     "ev_se_pct": 3.83173
+    },
+    "mint": {
+     "trades": 11,
+     "won": 0.63636,
+     "avg_win_pct": 12.02646,
+     "avg_loss_pct": -2.60472,
+     "ev_pct": 6.70603,
+     "ev_se_pct": 4.09828
+    },
+    "ten_worst": {
+     "n": 10,
+     "change_pct_a_trade": 0.13669,
+     "se": 0.34715
+    },
+    "other_losers": null,
+    "winners": {
+     "n": 7,
+     "change_pct_a_trade": -0.60163,
+     "se": 0.41736
+    },
+    "profit_kept_on_best_tenth_pct": 95.80589
+   }
+  },
+  "note_for_verdict": "Do not read 0 extra as a rejection. Judge the ablation."
+ },
+ "lab": {
+  "mode": "replace",
+  "asset": "gold",
+  "worlds": 150,
+  "seed": 7500001,
+  "results": {
+   "noise": {
+    "gain": -0.68,
+    "se": 0.13,
+    "worlds_better": 0.33
+   },
+   "blocks": {
+    "gain": -0.6,
+    "se": 0.09,
+    "worlds_better": 0.27
+   },
+   "wild": {
+    "gain": 0.32,
+    "se": 0.12,
+    "worlds_better": 0.54
+   },
+   "shock": {
+    "gain": 0.72,
+    "se": 0.12,
+    "worlds_better": 0.67
+   },
+   "trending": {
+    "gain": 1.65,
+    "se": 0.18,
+    "worlds_better": 0.73
+   },
+   "reverting": {
+    "gain": -0.44,
+    "se": 0.09,
+    "worlds_better": 0.32
+   }
+  },
+  "note": "gain = the trend rule over always holding at the same risk sizing"
+ },
+ "forecast": {
+  "measure": "MINT's trend rule over always holding (same risk sizing), other markets, points a year at 10% risk",
+  "improvement": 0.18704,
+  "se": 0.80274,
+  "p": 0.40788,
+  "n": 315,
+  "periods": [
+   {
+    "name": "gold futures 2001 to mid-2015",
+    "value": 0.06397,
+    "se": 1.55263,
+    "p": null,
+    "markets": 1
+   },
+   {
+    "name": "practice markets 2001-2014",
+    "value": 0.67393,
+    "se": 1.86244,
+    "p": null,
+    "markets": 54
+   },
+   {
+    "name": "practice markets 2015-2025",
+    "value": -0.31998,
+    "se": 2.24849,
+    "p": null,
+    "markets": 54
+   },
+   {
+    "name": "exam markets 2001-2014",
+    "value": -0.00271,
+    "se": 2.43916,
+    "p": null,
+    "markets": 98
+   },
+   {
+    "name": "exam markets 2015-2025",
+    "value": -3.53581,
+    "se": 2.42893,
+    "p": null,
+    "markets": 98
+   }
+  ]
+ },
+ "uses_checked": {},
+ "evidence_needed": "The window had 9.9 years and an error of 0.95 points. To see a true effect of 1 point a year in 8 cases out of 10 this needs about 56 years. The estimate is not above zero, so more years are not worth waiting for.",
+ "blocker": null,
+ "unblocks": null,
+ "evidence_level": "estimated"
+}

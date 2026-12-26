@@ -1,0 +1,228 @@
+{
+ "code": "S6-H8",
+ "team": "mind",
+ "aim": "Weeks that look like past weeks should end alike.",
+ "why_unresolved": "With one market almost no past day is truly similar, so neighbours were noise.",
+ "method_was_ok": "partly: idea fair, far too few cases",
+ "missing": "A clue about direction; similarity only finds calm or wild weeks.",
+ "fixable": "yes",
+ "fix": "Search neighbours in 23 markets instead of one.",
+ "alternative": "Use neighbours for the size of the move, not its direction.",
+ "methods": [
+  "L",
+  "Shikamaru",
+  "Observation Haki"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Shared panel: 21 futures with contract jumps removed, gold and Bitcoin, ten clues (trend 1, 3 and 12 months, one week, speculators' position and its change, hedgers, volatility, dollar, fear index), next 5 sessions, only finished outcomes. For each week the 100 nearest past weeks in all markets; their average result sizes both halves.",
+ "best_use": "magnitude",
+ "goal": "find the clue",
+ "blocker": "Direction clue missing.",
+ "unblocks": "None in this data; the range now excludes a useful gain.",
+ "previous_estimate": "Direction p 0.69 and 0.94; size p 0.15 (Bitcoin +11%) and 0.61",
+ "previous_uncertainty": "Error not reported or not computable. No range reported.",
+ "shares_test_with": null,
+ "corrected_result": "MINT with it: -2.94 points a year at equal risk (error 1.65, 90% range -5.5 to -0.1, 2016-2025). Neighbours do not know direction, but they do know how big the next move will be: link .066 (error .009). Recent volatility alone gives .083, so MINT already has that information.",
+ "real": {
+  "window": [
+   "2016-03-19",
+   "2025-06-30"
+  ],
+  "days": 3391,
+  "raw_pp": -2.25961,
+  "raw_se": 1.61469,
+  "eq_pp": -2.93729,
+  "se": 1.65475,
+  "lo": -5.5273,
+  "hi": -0.1035,
+  "p": 0.95625,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -15.65549,
+  "sharpe_mint": 1.8087,
+  "sharpe_new": 1.60194,
+  "by_year": {
+   "2016": -7.27,
+   "2017": -4.78,
+   "2018": 2.27,
+   "2019": -8.81,
+   "2020": -1.24,
+   "2021": -3.33,
+   "2022": 2.17,
+   "2023": -8.04,
+   "2024": -2.11,
+   "2025": 3.86
+  },
+  "without_best_year_pp": -3.62377,
+  "by_market": {
+   "bull": -8.78,
+   "bear": 3.92,
+   "sideways": -1.84,
+   "calm": -2.05,
+   "stormy": -3.82
+  },
+  "kept_best_months": 91.90694,
+  "turnover_per_year": 8.22397,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.057,
+   "+0.5": 0.09,
+   "+1": 0.149,
+   "+2": 0.331,
+   "+3": 0.567,
+   "+5": 0.916
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -2.92076,
+  "x2cost_pp": -3.58876,
+  "late_pp": -3.44536,
+  "over_twin": {
+   "gain": -2.92076,
+   "se": 1.65779,
+   "p": 0.95475,
+   "lo": -5.53739,
+   "hi": -0.07212
+  },
+  "average_multiple": {
+   "btc": 1.00774,
+   "gold": 1.07607
+  },
+  "detail": {
+   "size_of_move_link": {
+    "link": 0.06606,
+    "se": 0.00909,
+    "p": 0.0,
+    "n": 19131,
+    "days": 913
+   },
+   "size_link_of_recent_volatility": {
+    "link": 0.08262,
+    "se": 0.01248,
+    "p": 0.0,
+    "n": 19131,
+    "days": 913
+   },
+   "btc_gold_link": {
+    "link": 0.01994,
+    "se": 0.02537,
+    "p": 0.21592,
+    "n": 1159,
+    "days": 652
+   }
+  },
+  "neighbours": {
+   "50": -6.07264,
+   "200": -4.99762
+  }
+ },
+ "lab": {
+  "format": "size",
+  "asset": "btc",
+  "horizon_days": 5,
+  "clue_halflife": 5,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 100,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.52,
+    "se": 0.21,
+    "worlds_better": 0.2,
+    "found": 0.02,
+    "kept_best_months": 91.0
+   },
+   "weak": {
+    "gain": -0.53,
+    "se": 0.17,
+    "worlds_better": 0.39,
+    "found": 0.02,
+    "kept_best_months": 94.0
+   },
+   "moderate": {
+    "gain": 0.74,
+    "se": 0.2,
+    "worlds_better": 0.68,
+    "found": 0.1,
+    "kept_best_months": 95.0
+   },
+   "strong": {
+    "gain": 4.4,
+    "se": 0.2,
+    "worlds_better": 0.99,
+    "found": 0.76,
+    "kept_best_months": 104.0
+   },
+   "as_measured": {
+    "gain": -2.11,
+    "se": 0.17,
+    "worlds_better": 0.11,
+    "found": 0.0,
+    "kept_best_months": 90.0
+   },
+   "misleading": {
+    "gain": -3.78,
+    "se": 0.21,
+    "worlds_better": 0.03,
+    "found": 0.0,
+    "kept_best_months": 87.0
+   },
+   "fading": {
+    "gain": -0.26,
+    "se": 0.19,
+    "worlds_better": 0.48,
+    "found": 0.03,
+    "kept_best_months": 94.0
+   },
+   "strong_late": {
+    "gain": 3.2,
+    "se": 0.21,
+    "worlds_better": 0.95,
+    "found": 0.51,
+    "kept_best_months": 101.0
+   },
+   "strong_double_cost": {
+    "gain": 3.62,
+    "se": 0.18,
+    "worlds_better": 0.98,
+    "found": 0.64,
+    "kept_best_months": 102.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.2,
+    "se": 0.21,
+    "worlds_better": 0.99,
+    "found": 0.68,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "forecast": {
+  "kind": "link of similar past weeks with the next 5 days, 21 futures",
+  "link": -0.01452,
+  "se": 0.00838,
+  "p": 0.95832,
+  "n": 19131,
+  "periods": [
+   {
+    "name": "2008-2016",
+    "link": -0.0187,
+    "se": 0.0098,
+    "value": -0.0187
+   },
+   {
+    "name": "2017-2025",
+    "link": -0.00803,
+    "se": 0.00969,
+    "value": -0.00803
+   }
+  ],
+  "kind_note": "ranks; error from redrawn blocks of days"
+ },
+ "uses_checked": {
+  "magnitude": -2.93729
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 158 years of days like these (9.3 used). The measured effect is not positive, so more data would be spent on showing how much it costs.",
+ "evidence_level": "estimated"
+}

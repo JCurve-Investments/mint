@@ -1,0 +1,176 @@
+{
+ "code": "COIN-DIPS",
+ "team": "income",
+ "aim": "Buy short falls of other coins.",
+ "why_unresolved": "Half of the old profit was Bitcoin's own dips.",
+ "method_was_ok": "partly: Bitcoin's move had not been taken out",
+ "missing": "A reason for a coin to recover that is not simply Bitcoin recovering.",
+ "fixable": "no",
+ "fix": "Bitcoin's move was removed by a short position in Bitcoin.",
+ "alternative": "None for this rule.",
+ "methods": [
+  "L",
+  "Shikamaru"
+ ],
+ "previous_estimate": "First study: Sharpe 0.30, half of it Bitcoin's own dips. This audit: Real before 2018, 0.0 (1.0) since. Shares falling together bounce more: +0.44% (.13).",
+ "previous_uncertainty": "0.256 yearly Sharpe",
+ "test_kind": "corrected retest",
+ "shares_test_with": null,
+ "test": "Added to MINT as an income stream at 20% of MINT's risk, above T-bills and after costs. The frozen dip rule on the 40 most traded coins, dead ones included, with Bitcoin's part hedged, 2018 on, .15% and .10% a side. The laboratory run is shared with BTC-DIPS.",
+ "corrected_result": "MINT's yearly return at equal risk changes by -3.47 points (error 1.40, 90% range -5.68 to -1.12; at doubled costs -4.20; one day late -3.69). Alone the stream's reward for risk is -0.54 (error 0.42), since 2018 -0.54; its monthly link with MINT is -0.26. In MINT's worst months it made -0.23% a month at 10% risk. Without Bitcoin's own moves the rule loses, also before costs. So the old coin result was Bitcoin's.",
+ "real": {
+  "window": [
+   "2018-08-01",
+   "2025-06-30"
+  ],
+  "days": 2526,
+  "raw_pp": -3.16638,
+  "raw_se": 1.41466,
+  "eq_pp": -3.47043,
+  "se": 1.39608,
+  "lo": -5.67519,
+  "hi": -1.11644,
+  "p": 0.99125,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -14.24291,
+  "sharpe_mint": 1.65605,
+  "sharpe_new": 1.40129,
+  "by_year": {
+   "2018": 0.12,
+   "2019": -9.12,
+   "2020": -5.84,
+   "2021": 2.79,
+   "2022": -3.23,
+   "2023": -3.06,
+   "2024": -4.67,
+   "2025": -1.0
+  },
+  "without_best_year_pp": -4.53828,
+  "by_market": {
+   "bull": -6.63,
+   "bear": -1.58,
+   "sideways": -1.85,
+   "calm": -3.59,
+   "stormy": -3.39
+  },
+  "kept_best_months": 85.01993,
+  "turnover_per_year": null,
+  "capital_share": 0.52475,
+  "chance_of_seeing": {
+   "+0.1": 0.058,
+   "+0.5": 0.099,
+   "+1": 0.177,
+   "+2": 0.416,
+   "+3": 0.693,
+   "+5": 0.974
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -4.2007,
+  "late_pp": -3.6889,
+  "neighbours": {
+   "fall_3d": {
+    "eq_pp": -2.77972,
+    "sharpe": -0.44093
+   },
+   "fall_10d": {
+    "eq_pp": -3.64457,
+    "sharpe": -0.633
+   },
+   "hold_10": {
+    "eq_pp": -3.17259,
+    "sharpe": -0.40897
+   },
+   "dip_in_own_price_hedged": {
+    "eq_pp": -1.33716,
+    "sharpe": 0.2039
+   },
+   "not_hedged": {
+    "eq_pp": -1.72008,
+    "sharpe": 0.49544
+   },
+   "before_costs": {
+    "eq_pp": -2.73607,
+    "sharpe": -0.316
+   }
+  },
+  "alone": {
+   "first": "2019-02-12",
+   "per_year_pct": -7.05665,
+   "risk_pct": 13.15543,
+   "sharpe": -0.53652,
+   "se": 0.4215,
+   "p": 0.8945,
+   "since_2018": {
+    "sharpe": -0.53652,
+    "se": 0.4215,
+    "p": 0.8945
+   },
+   "link_daily": -0.07089,
+   "link_monthly": -0.25843,
+   "pct_a_month_when_mint_worst_at_10pct_risk": -0.23221,
+   "pct_a_month_otherwise": -0.50067,
+   "worst_fall_pct": -40.85364,
+   "by_year": {
+    "2019": -14.91,
+    "2020": -26.06,
+    "2021": 19.7,
+    "2022": -7.03,
+    "2023": -7.65,
+    "2024": -4.64,
+    "2025": -4.48
+   },
+   "halves": [
+    -0.49901,
+    -0.603
+   ]
+  }
+ },
+ "lab": {
+  "mode": "add",
+  "asset": "btc",
+  "worlds": 150,
+  "seed": 7500001,
+  "results": {
+   "noise": {
+    "gain": 0.08,
+    "se": 0.09,
+    "worlds_better": 0.49
+   },
+   "blocks": {
+    "gain": -1.11,
+    "se": 0.06,
+    "worlds_better": 0.07
+   },
+   "wild": {
+    "gain": -0.08,
+    "se": 0.07,
+    "worlds_better": 0.43
+   },
+   "shock": {
+    "gain": -0.16,
+    "se": 0.08,
+    "worlds_better": 0.43
+   },
+   "trending": {
+    "gain": -1.06,
+    "se": 0.07,
+    "worlds_better": 0.11
+   },
+   "reverting": {
+    "gain": 0.48,
+    "se": 0.07,
+    "worlds_better": 0.73
+   }
+  }
+ },
+ "forecast": null,
+ "best_use": "opportunity identification",
+ "uses_checked": {
+  "primary use": -3.47043
+ },
+ "evidence_needed": "At this error, seeing a true gain of 1 point needs about 84 years of the same kind of data.",
+ "blocker": null,
+ "unblocks": null,
+ "goal": "stay in cash",
+ "evidence_level": "none"
+}

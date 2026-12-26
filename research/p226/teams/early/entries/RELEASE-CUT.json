@@ -1,0 +1,195 @@
+{
+ "code": "RELEASE-CUT",
+ "team": "early",
+ "previous_estimate": "Bitcoin -5.3, gold -2.1 points a year.",
+ "previous_uncertainty": "0.932 points a year",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -3.0181,
+  "raw_se": 0.878,
+  "eq_pp": -2.01715,
+  "se": 0.78017,
+  "lo": -3.30921,
+  "hi": -0.72798,
+  "p": 0.996,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.91596,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.73888,
+  "by_year": {
+   "2015": 0.18,
+   "2016": -4.55,
+   "2017": 3.31,
+   "2018": -1.61,
+   "2019": -1.4,
+   "2020": -4.48,
+   "2021": -3.54,
+   "2022": -1.45,
+   "2023": -3.19,
+   "2024": -1.75,
+   "2025": -1.6
+  },
+  "without_best_year_pp": -2.6418,
+  "by_market": {
+   "bull": -3.88,
+   "bear": -1.96,
+   "sideways": 0.41,
+   "calm": -1.76,
+   "stormy": -2.28
+  },
+  "kept_best_months": 96.29014,
+  "turnover_per_year": 12.72618,
+  "capital_share": null,
+  "chance_of_seeing": {
+   "+0.1": 0.065,
+   "+0.5": 0.158,
+   "+1": 0.358,
+   "+2": 0.821,
+   "+3": 0.986,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -1.93647,
+  "x2cost_pp": -2.93886,
+  "over_twin": {
+   "gain": -1.93647,
+   "se": 0.74679,
+   "p": 0.9965,
+   "lo": -3.17118,
+   "hi": -0.69861
+  }
+ },
+ "forecast": {
+  "link": -0.0763,
+  "se": 0.07071,
+  "p": 0.85971,
+  "n": 200,
+  "unit": "release days against other days, in usual swings; minus means releases paid MORE",
+  "periods": [
+   {
+    "name": "Bitcoin",
+    "value": -0.0763,
+    "se": 0.07071
+   },
+   {
+    "name": "gold",
+    "value": -0.10487,
+    "se": 0.06901
+   }
+  ]
+ },
+ "lab": {
+  "format": "derisk",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 1,
+  "active_share": 0.1,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.07,
+    "se": 0.03,
+    "worlds_better": 0.35,
+    "found": 0.04,
+    "kept_best_months": 100.0
+   },
+   "weak": {
+    "gain": 0.16,
+    "se": 0.03,
+    "worlds_better": 0.7,
+    "found": 0.18,
+    "kept_best_months": 100.0
+   },
+   "moderate": {
+    "gain": 0.46,
+    "se": 0.03,
+    "worlds_better": 0.95,
+    "found": 0.43,
+    "kept_best_months": 101.0
+   },
+   "strong": {
+    "gain": 0.94,
+    "se": 0.03,
+    "worlds_better": 0.99,
+    "found": 0.93,
+    "kept_best_months": 101.0
+   },
+   "as_measured": {
+    "gain": -0.06,
+    "se": 0.02,
+    "worlds_better": 0.4,
+    "found": 0.02,
+    "kept_best_months": 100.0
+   },
+   "misleading": {
+    "gain": -0.39,
+    "se": 0.03,
+    "worlds_better": 0.12,
+    "found": 0.0,
+    "kept_best_months": 99.0
+   },
+   "fading": {
+    "gain": 0.14,
+    "se": 0.03,
+    "worlds_better": 0.67,
+    "found": 0.15,
+    "kept_best_months": 100.0
+   },
+   "strong_late": {
+    "gain": 0.31,
+    "se": 0.02,
+    "worlds_better": 0.84,
+    "found": 0.33,
+    "kept_best_months": 100.0
+   },
+   "strong_double_cost": {
+    "gain": 0.94,
+    "se": 0.03,
+    "worlds_better": 1.0,
+    "found": 0.89,
+    "kept_best_months": 101.0
+   },
+   "strong_in_crashes": {
+    "gain": 0.91,
+    "se": 0.03,
+    "worlds_better": 1.0,
+    "found": 0.88,
+    "kept_best_months": 101.0
+   }
+  },
+  "note": "Clue acts on few days. The lab counts a link over all days, so its strengths weak, moderate and strong are very strong on the active days. as_measured uses our active-day link times the root of the active share."
+ },
+ "uses_checked": {
+  "winner retention": {
+   "eq_pp": -2.01715,
+   "se": 0.78017,
+   "secondary": false
+  }
+ },
+ "aim": "Learn whether halving before US releases protects.",
+ "why_unresolved": "It was harmful, but the reason was not shown.",
+ "method_was_ok": "yes",
+ "missing": "The split between cost and missed profit",
+ "fixable": "yes",
+ "fix": "Split the loss into costs and missed profit, and compared with random days.",
+ "alternative": "Hold more, not less, on release days",
+ "methods": [
+  "Byakugan",
+  "Observation Haki"
+ ],
+ "test_kind": "corrected retest",
+ "test": "MINT's holdings are halved on days of inflation, jobs and Fed news, against a twin with the same average holding.",
+ "corrected_result": "Harmful. Half the loss is trading cost. The rest is missed profit: while MINT holds, release days paid 33 against 17 hundredths of a percent on Bitcoin, and 9 against 2 on gold, with only 15% more risk. Money: -2.02 points a year at equal risk, error 0.78, 90% range -3.31 to -0.73.",
+ "best_use": "winner retention",
+ "evidence_needed": "The opposite is the finding: do not cut before releases. That is already MINT's rule, so nothing is needed. Error 0.78 points a year over 10 years. To see +1 point: about 37 years like these; to see its own size (-2.02): about 9 years.",
+ "goal": "win more than lose",
+ "evidence_level": "none"
+}

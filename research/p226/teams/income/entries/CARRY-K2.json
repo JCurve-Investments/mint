@@ -1,0 +1,185 @@
+{
+ "code": "CARRY-K2",
+ "team": "income",
+ "aim": "Lift carry income by also using quarterly futures.",
+ "why_unresolved": "Error larger than the effect.",
+ "method_was_ok": "partly",
+ "missing": "A premium on dated contracts that is larger than ordinary funding.",
+ "fixable": "no",
+ "fix": "The dated premium is now cut by the same safety factor. Uncut it would look like +2.1 points, which is false.",
+ "alternative": "None at this size.",
+ "methods": [
+  "L"
+ ],
+ "previous_estimate": "First study: -0.6% a year (p 0.80)",
+ "previous_uncertainty": "0.67 % a year",
+ "test_kind": "corrected retest",
+ "shares_test_with": null,
+ "test": "All years are July 2020 to June 2025. Carry here means buying Bitcoin and selling its future to collect funding. MINT plus half the difference between carry with and without quarterly futures. The laboratory run is shared with TM-CARRY.",
+ "corrected_result": "MINT's yearly return at equal risk changes by -0.23 points (error 0.11, 90% range -0.40 to -0.06; at doubled costs -0.20). Quarterly futures cost a little under the safety factor and add nothing on funding paid (+.03, error .29).",
+ "real": {
+  "window": [
+   "2020-07-01",
+   "2025-06-30"
+  ],
+  "days": 1826,
+  "raw_pp": -0.32379,
+  "raw_se": 0.12221,
+  "eq_pp": -0.23119,
+  "se": 0.1052,
+  "lo": -0.40348,
+  "hi": -0.05789,
+  "p": 0.98675,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -10.59123,
+  "sharpe_mint": 1.75822,
+  "sharpe_new": 1.74163,
+  "by_year": {
+   "2020": -0.18,
+   "2021": -0.37,
+   "2022": -0.03,
+   "2023": -0.25,
+   "2024": -0.36,
+   "2025": 0.03
+  },
+  "without_best_year_pp": -0.26609,
+  "by_market": {
+   "bull": -0.56,
+   "bear": 0.05,
+   "sideways": -0.07,
+   "calm": -0.4,
+   "stormy": -0.07
+  },
+  "kept_best_months": 99.43529,
+  "turnover_per_year": null,
+  "capital_share": 0.375,
+  "chance_of_seeing": {
+   "+0.1": 0.244,
+   "+0.5": 0.999,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -0.205,
+  "neighbours": null,
+  "paid_funding": {
+   "gain": 0.02854,
+   "se": 0.29431,
+   "p": 0.45675,
+   "lo": -0.47507,
+   "hi": 0.50019,
+   "x2cost": -0.5474,
+   "since_2022": {
+    "gain": 0.06993,
+    "se": 0.35401,
+    "p": 0.40775,
+    "lo": -0.52841,
+    "hi": 0.63883
+   },
+   "by_year": {
+    "2020": -1.04,
+    "2021": 0.34,
+    "2022": -0.38,
+    "2023": -0.59,
+    "2024": -0.38,
+    "2025": 0.8
+   }
+  },
+  "premium_not_cut": {
+   "gain": 2.05163,
+   "se": 0.88252,
+   "p": 0.00825,
+   "lo": 0.63295,
+   "hi": 3.54133
+  }
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 30,
+  "clue_halflife": 30,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.36,
+    "se": 0.08,
+    "worlds_better": 0.34,
+    "found": 0.01,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": -0.19,
+    "se": 0.08,
+    "worlds_better": 0.43,
+    "found": 0.03,
+    "kept_best_months": 98.0
+   },
+   "moderate": {
+    "gain": 0.5,
+    "se": 0.07,
+    "worlds_better": 0.69,
+    "found": 0.12,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 1.33,
+    "se": 0.08,
+    "worlds_better": 0.91,
+    "found": 0.39,
+    "kept_best_months": 101.0
+   },
+   "misleading": {
+    "gain": -0.8,
+    "se": 0.09,
+    "worlds_better": 0.24,
+    "found": 0.01,
+    "kept_best_months": 97.0
+   },
+   "fading": {
+    "gain": -0.04,
+    "se": 0.09,
+    "worlds_better": 0.49,
+    "found": 0.05,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 1.34,
+    "se": 0.07,
+    "worlds_better": 0.96,
+    "found": 0.29,
+    "kept_best_months": 101.0
+   },
+   "strong_double_cost": {
+    "gain": 1.15,
+    "se": 0.07,
+    "worlds_better": 0.89,
+    "found": 0.27,
+    "kept_best_months": 100.0
+   },
+   "strong_in_crashes": {
+    "gain": 1.12,
+    "se": 0.08,
+    "worlds_better": 0.86,
+    "found": 0.27,
+    "kept_best_months": 101.0
+   }
+  }
+ },
+ "forecast": null,
+ "best_use": "non-directional income",
+ "uses_checked": {
+  "primary use": -0.23119
+ },
+ "evidence_needed": "At this error, seeing a true gain of 1 point needs about 5 years of the same kind of data.",
+ "blocker": null,
+ "unblocks": null,
+ "goal": "stay in cash",
+ "evidence_level": "none"
+}

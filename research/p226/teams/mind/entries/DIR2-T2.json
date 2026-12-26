@@ -1,0 +1,239 @@
+{
+ "code": "DIR2-T2",
+ "team": "mind",
+ "aim": "Bonds, the yen and the franc should rise the day after shares fall.",
+ "why_unresolved": "The old test could not quite exclude one point.",
+ "method_was_ok": "yes",
+ "missing": "A delay between the fall and the flight.",
+ "fixable": "no",
+ "fix": "Longer data and a money test, with a check of when the move happens.",
+ "alternative": "Minutes after a share fall.",
+ "methods": [
+  "L",
+  "Byakugan",
+  "Pokemon"
+ ],
+ "test_kind": "corrected retest",
+ "test": "The same calls on 10- and 30-year Treasuries, yen and franc 2004-2025, filled at the next close; also the same day and the next open.",
+ "best_use": "direction",
+ "goal": "find the clue",
+ "blocker": "The move is over at the close.",
+ "unblocks": "Trading within the hour.",
+ "previous_estimate": "-0.94 points",
+ "previous_uncertainty": "error 0.77 points over base rate; 90% range -2.21 to 0.327 points over base rate; 36% chance of finding a useful 1. Error backed out of p.",
+ "shares_test_with": null,
+ "corrected_result": "MINT with it: -2.60 points a year at equal risk (error 0.92, 90% range -4.1 to -1.1, 2015-2025). The flight is real on the same day (link +.075, error .021) and slightly reversed the day after (-.028, error .015). Buying havens the day after loses.",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -2.05283,
+  "raw_se": 0.95439,
+  "eq_pp": -2.59677,
+  "se": 0.91688,
+  "lo": -4.07046,
+  "hi": -1.0787,
+  "p": 0.99675,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -17.73463,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.71494,
+  "by_year": {
+   "2015": -0.55,
+   "2016": -1.05,
+   "2017": -6.19,
+   "2018": -1.25,
+   "2019": -1.5,
+   "2020": -0.09,
+   "2021": -11.13,
+   "2022": -0.14,
+   "2023": -2.78,
+   "2024": -2.04,
+   "2025": 1.3
+  },
+  "without_best_year_pp": -2.85344,
+  "by_market": {
+   "bull": -5.25,
+   "bear": 1.07,
+   "sideways": -2.42,
+   "calm": -0.72,
+   "stormy": -4.49
+  },
+  "kept_best_months": 97.27537,
+  "turnover_per_year": 65.97217,
+  "capital_share": 0.28723,
+  "chance_of_seeing": {
+   "+0.1": 0.062,
+   "+0.5": 0.136,
+   "+1": 0.29,
+   "+2": 0.704,
+   "+3": 0.948,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -5.08639,
+  "late_pp": -3.0394,
+  "stream_alone": {
+   "per_year_pct": -10.3222,
+   "se": 2.07788,
+   "sharpe": -0.97556,
+   "from_": "2004-01-08",
+   "since_2015": -7.12175,
+   "sharpe_2015": -0.6903
+  },
+  "poker": {
+   "trades": 10505,
+   "won": 0.41761,
+   "avg_win_pct": 0.40509,
+   "avg_loss_pct": -0.4445,
+   "ev_pct": -0.0897,
+   "ev_se_pct": 0.00576
+  },
+  "detail": {
+   "calls": 2789,
+   "same_day_link": {
+    "link": 0.07547,
+    "se": 0.02089,
+    "p": 0.00015,
+    "n": 10502,
+    "days": 5422
+   },
+   "next_session_from_the_open": {
+    "link": -0.03518,
+    "se": 0.01461,
+    "p": 0.99199,
+    "n": 10750,
+    "days": 5422
+   },
+   "next_session_from_the_close": {
+    "link": -0.02825,
+    "se": 0.01494,
+    "p": 0.97063,
+    "n": 10494,
+    "days": 5422
+   },
+   "hit_points_over_half": -0.91527,
+   "filled_at_once_not_possible_for_bonds": -3.81545
+  },
+  "neighbours": null
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 2,
+  "active_share": 1.0,
+  "markets": 4,
+  "extra_late": 0,
+  "worlds": 60,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -1.39,
+    "se": 0.12,
+    "worlds_better": 0.03,
+    "found": 0.0,
+    "kept_best_months": 97.0
+   },
+   "weak": {
+    "gain": 1.05,
+    "se": 0.13,
+    "worlds_better": 0.85,
+    "found": 0.37,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 4.59,
+    "se": 0.11,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "strong": {
+    "gain": 11.03,
+    "se": 0.16,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 109.0
+   },
+   "as_measured": {
+    "gain": -2.78,
+    "se": 0.14,
+    "worlds_better": 0.02,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "misleading": {
+    "gain": -4.68,
+    "se": 0.12,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 94.0
+   },
+   "fading": {
+    "gain": 1.36,
+    "se": 0.12,
+    "worlds_better": 0.97,
+    "found": 0.33,
+    "kept_best_months": 100.0
+   },
+   "strong_late": {
+    "gain": 7.4,
+    "se": 0.13,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 106.0
+   },
+   "strong_double_cost": {
+    "gain": 9.97,
+    "se": 0.16,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 108.0
+   },
+   "strong_in_crashes": {
+    "gain": 11.02,
+    "se": 0.17,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 110.0
+   }
+  }
+ },
+ "forecast": {
+  "kind": "link of the call with the first session after a realistic fill, 4 havens",
+  "link": -0.01665,
+  "se": 0.01375,
+  "p": 0.88695,
+  "n": 10505,
+  "periods": [
+   {
+    "name": "2005-2012",
+    "link": -0.04083,
+    "se": 0.02203,
+    "value": -0.04083
+   },
+   {
+    "name": "2013-2018",
+    "link": 0.00235,
+    "se": 0.02868,
+    "value": 0.00235
+   },
+   {
+    "name": "2019-2025",
+    "link": -0.00565,
+    "se": 0.02598,
+    "value": -0.00565
+   }
+  ],
+  "kind_note": "ranks; error from redrawn blocks of days"
+ },
+ "uses_checked": {
+  "direction": -2.59677
+ },
+ "evidence_needed": "To see a gain of 1 point a year with 80% chance: about 51 years of days like these (9.8 used). The measured effect is not positive, so more data would be spent on showing how much it costs.",
+ "evidence_level": "estimated"
+}

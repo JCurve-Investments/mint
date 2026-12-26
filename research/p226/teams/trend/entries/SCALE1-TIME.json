@@ -1,0 +1,307 @@
+{
+ "code": "SCALE1-TIME",
+ "team": "trend",
+ "aim": "Make false starts cheaper by starting at half size.",
+ "why_unresolved": "The error was larger than the likely effect.",
+ "method_was_ok": "yes: a fair rule with a wide error.",
+ "missing": "More trades.",
+ "fixable": "yes",
+ "fix": "MINT's own trades and 162 other markets and coins.",
+ "alternative": "None needed.",
+ "methods": [
+  "Return by Death",
+  "Shikamaru",
+  "Poker"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Both halves hold half size for the first ten daily decisions of a trade.",
+ "best_use": "loss reduction",
+ "goal": "survive",
+ "corrected_result": "-0.25 points a year at equal risk (error 0.93, 90% range -1.80 to +1.25); +0.06 with doubled cost of the change, -0.44 when late, -0.75 without its best year. Forecast or other markets: -0.0906 (error 0.1303); measured as gain of the rule over MINT's rule on other markets. On Bitcoin it saves on the losing trades and gives the same amount back on the winners. In made-up trending markets it does help, but real markets did not show that.",
+ "previous_estimate": "First study: Coins +0.40, funds -0.02 (error 0.09). This audit: Extra link -.002 (.014), p .55.",
+ "previous_uncertainty": "1.24 points a year",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -1.97303,
+  "raw_se": 1.12229,
+  "eq_pp": -0.25326,
+  "se": 0.92778,
+  "lo": -1.79657,
+  "hi": 1.24629,
+  "p": 0.61175,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -14.20871,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.86333,
+  "by_year": {
+   "2015": -2.19,
+   "2016": -2.31,
+   "2017": -1.7,
+   "2018": 1.6,
+   "2019": -1.84,
+   "2020": 1.87,
+   "2021": -1.29,
+   "2022": 1.92,
+   "2023": -6.0,
+   "2024": 4.65,
+   "2025": 2.76
+  },
+  "without_best_year_pp": -0.75153,
+  "by_market": {
+   "bull": -1.63,
+   "bear": 1.35,
+   "sideways": 0.01,
+   "calm": -0.4,
+   "stormy": -0.11
+  },
+  "kept_best_months": 96.37107,
+  "turnover_per_year": null,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.062,
+   "+0.5": 0.134,
+   "+1": 0.285,
+   "+2": 0.695,
+   "+3": 0.944,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -0.35162,
+  "x2cost_pp": 0.06355,
+  "late_pp": -0.4373,
+  "over_twin": {
+   "gain": -0.35162,
+   "se": 0.79358,
+   "p": 0.671,
+   "lo": -1.67415,
+   "hi": 0.96902
+  },
+  "holding_against_mint": {
+   "btc": 0.86121,
+   "gold": 0.99323
+  },
+  "by_half": {
+   "bitcoin": {
+    "eq_pp": -0.15658,
+    "se": 0.87287,
+    "lo": -1.58944,
+    "hi": 1.28899,
+    "p": 0.57425
+   },
+   "gold": {
+    "eq_pp": -0.08931,
+    "se": 0.15614,
+    "lo": -0.35347,
+    "hi": 0.15694,
+    "p": 0.71275
+   }
+  },
+  "neighbours": {
+   "5 decisions": {
+    "eq_pp": -0.4,
+    "se": 0.74
+   },
+   "20 decisions": {
+    "eq_pp": -1.74,
+    "se": 1.59
+   }
+  },
+  "poker": {
+   "bitcoin": {
+    "rule": {
+     "trades": 527,
+     "won": 0.3871,
+     "avg_win_pct": 9.99798,
+     "avg_loss_pct": -1.30303,
+     "ev_pct": 3.07156,
+     "ev_se_pct": 0.54955
+    },
+    "mint": {
+     "trades": 527,
+     "won": 0.39658,
+     "avg_win_pct": 11.3409,
+     "avg_loss_pct": -1.87972,
+     "ev_pct": 3.36338,
+     "ev_se_pct": 0.59648
+    },
+    "ten_worst": {
+     "n": 10,
+     "change_pct_a_trade": 3.22462,
+     "se": 0.66927
+    },
+    "other_losers": {
+     "n": 308,
+     "change_pct_a_trade": 0.49778,
+     "se": 0.06217
+    },
+    "winners": {
+     "n": 209,
+     "change_pct_a_trade": -1.62369,
+     "se": 0.18618
+    },
+    "profit_kept_on_best_tenth_pct": 90.35776
+   },
+   "gold": {
+    "rule": {
+     "trades": 11,
+     "won": 0.63636,
+     "avg_win_pct": 11.90164,
+     "avg_loss_pct": -2.81506,
+     "ev_pct": 6.55011,
+     "ev_se_pct": 4.23682
+    },
+    "mint": {
+     "trades": 11,
+     "won": 0.63636,
+     "avg_win_pct": 12.02646,
+     "avg_loss_pct": -2.60472,
+     "ev_pct": 6.70603,
+     "ev_se_pct": 4.09828
+    },
+    "ten_worst": {
+     "n": 10,
+     "change_pct_a_trade": -0.40884,
+     "se": 0.18916
+    },
+    "other_losers": null,
+    "winners": {
+     "n": 7,
+     "change_pct_a_trade": -0.12483,
+     "se": 0.4195
+    },
+    "profit_kept_on_best_tenth_pct": 100.28798
+   }
+  }
+ },
+ "lab": {
+  "mode": "replace",
+  "asset": "btc",
+  "worlds": 150,
+  "seed": 7500001,
+  "results": {
+   "noise": {
+    "gain": -0.14,
+    "se": 0.12,
+    "worlds_better": 0.45
+   },
+   "blocks": {
+    "gain": -0.17,
+    "se": 0.11,
+    "worlds_better": 0.45
+   },
+   "wild": {
+    "gain": 0.29,
+    "se": 0.12,
+    "worlds_better": 0.61
+   },
+   "shock": {
+    "gain": 0.21,
+    "se": 0.12,
+    "worlds_better": 0.57
+   },
+   "trending": {
+    "gain": 1.14,
+    "se": 0.12,
+    "worlds_better": 0.75
+   },
+   "reverting": {
+    "gain": 0.29,
+    "se": 0.11,
+    "worlds_better": 0.61
+   }
+  },
+  "gold": {
+   "noise": {
+    "gain": -0.04,
+    "se": 0.02,
+    "worlds_better": 0.39
+   },
+   "blocks": {
+    "gain": -0.0,
+    "se": 0.01,
+    "worlds_better": 0.45
+   },
+   "wild": {
+    "gain": -0.02,
+    "se": 0.01,
+    "worlds_better": 0.47
+   },
+   "shock": {
+    "gain": -0.01,
+    "se": 0.01,
+    "worlds_better": 0.43
+   },
+   "trending": {
+    "gain": -0.05,
+    "se": 0.01,
+    "worlds_better": 0.35
+   },
+   "reverting": {
+    "gain": 0.04,
+    "se": 0.01,
+    "worlds_better": 0.58
+   }
+  },
+  "rule_code": "the same rule code as on real prices, on daily bars"
+ },
+ "forecast": {
+  "measure": "gain of the rule over MINT's rule on other markets, points a year at 10% risk, pooled by precision (segments of the same years are not fully independent)",
+  "improvement": -0.09059,
+  "se": 0.1303,
+  "p": 0.75656,
+  "n": 315,
+  "periods": [
+   {
+    "name": "gold futures 2001 to mid-2015",
+    "value": 0.50838,
+    "se": 0.35483,
+    "p": 0.0756,
+    "markets": 1
+   },
+   {
+    "name": "practice markets 2001-2014",
+    "value": -0.09781,
+    "se": 0.24054,
+    "p": 0.6581,
+    "markets": 54
+   },
+   {
+    "name": "practice markets 2015-2025",
+    "value": -0.2753,
+    "se": 0.31052,
+    "p": 0.8097,
+    "markets": 54
+   },
+   {
+    "name": "exam markets 2001-2014",
+    "value": -0.1387,
+    "se": 0.25294,
+    "p": 0.7059,
+    "markets": 98
+   },
+   {
+    "name": "exam markets 2015-2025",
+    "value": 0.03533,
+    "se": 0.42569,
+    "p": 0.4637,
+    "markets": 98
+   },
+   {
+    "name": "ten big coins 2018-2025",
+    "value": -1.32291,
+    "se": 0.68065,
+    "p": 0.9778,
+    "markets": 10
+   }
+  ]
+ },
+ "uses_checked": {},
+ "evidence_needed": "The window had 9.9 years and an error of 0.93 points. To see a true effect of 1 point a year in 8 cases out of 10 this needs about 53 years. The estimate is not above zero, so more years are not worth waiting for.",
+ "blocker": null,
+ "unblocks": null,
+ "evidence_level": "estimated"
+}

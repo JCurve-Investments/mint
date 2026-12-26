@@ -1,0 +1,164 @@
+{
+ "code": "MI1-D4",
+ "team": "volopt",
+ "aim": "Does selling gold volatility earn a premium?",
+ "why_unresolved": "An index was used, not options, so the cost was unknown.",
+ "method_was_ok": "partly: index level is not a tradable price.",
+ "missing": "Gold option quotes.",
+ "fixable": "partly",
+ "fix": "A covered, hedged GLD sale priced from the index, with explicit costs.",
+ "alternative": "Real GLD option quotes.",
+ "methods": [
+  "Poker",
+  "L"
+ ],
+ "previous_estimate": "+1.15 volatility points a window after a 1-point cost.",
+ "previous_uncertainty": "Corrected p 0.15; -0.06 since 2023.",
+ "test_kind": "corrected retest",
+ "test": "ESTIMATE from an index, not from option prices: GLD at-the-money volatility is taken as 0.95 times the gold option index, protection at twice the pair's price, daily hedge, 1 volatility point cost a leg, 2008-25.",
+ "corrected_result": "At a 1-point cost it loses 1.0% a year (0.8); at half that cost it earns 1.1 (0.8); without cost 3.1 (0.8). The assumed cost and index discount decide the answer. Sixteen other indexes give -0.5 (0.4). At a full 1-point cost MINT is hurt. In MINT: -3.61 points a year at equal risk (error 1.00, 90% range -5.20 to -1.97); -8.69 at double cost, -3.78 one day late, -4.10 without the best year.",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -3.10457,
+  "raw_se": 0.96485,
+  "eq_pp": -3.61213,
+  "se": 0.99908,
+  "lo": -5.19575,
+  "hi": -1.96946,
+  "p": 0.99975,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -20.78209,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.6439,
+  "by_year": {
+   "2015": -1.84,
+   "2016": -3.09,
+   "2017": -4.73,
+   "2018": -4.83,
+   "2019": -3.89,
+   "2020": -2.42,
+   "2021": -0.95,
+   "2022": 0.83,
+   "2023": -3.11,
+   "2024": -6.49,
+   "2025": -4.86
+  },
+  "without_best_year_pp": -4.09969,
+  "by_market": {
+   "bull": -5.42,
+   "bear": -5.64,
+   "sideways": 0.62,
+   "calm": -3.74,
+   "stormy": -3.49
+  },
+  "kept_best_months": 95.26922,
+  "turnover_per_year": null,
+  "capital_share": 1.30407,
+  "chance_of_seeing": {
+   "+0.1": 0.061,
+   "+0.5": 0.126,
+   "+1": 0.26,
+   "+2": 0.639,
+   "+3": 0.913,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -8.68931,
+  "late_pp": -3.77819,
+  "poker": {
+   "trades": 204,
+   "won": 0.42647,
+   "avg_win_pct": 0.79267,
+   "avg_loss_pct": -0.70316,
+   "ev_pct": -0.06523,
+   "ev_se_pct": 0.0764
+  }
+ },
+ "lab": {
+  "format": "covered option selling on made-up markets with an option price that is too dear by a known amount (team extension)",
+  "results": {
+   "format": "stream (covered one-month option selling at a known mispricing; LO, team extension)",
+   "asset": "btc",
+   "horizon_days": 30,
+   "worlds": 150,
+   "maker": "wild/shock (final exam)",
+   "seed": 7000001,
+   "results": {
+    "fair price": {
+     "gain": 1.56,
+     "se": 0.1,
+     "worlds_better": 0.91,
+     "found": 0.24,
+     "premium_book_pct_a_year": 14.1
+    },
+    "5% dear": {
+     "gain": 2.45,
+     "se": 0.11,
+     "worlds_better": 0.99,
+     "found": 0.49,
+     "premium_book_pct_a_year": 20.1
+    },
+    "10% dear": {
+     "gain": 3.38,
+     "se": 0.12,
+     "worlds_better": 0.99,
+     "found": 0.73,
+     "premium_book_pct_a_year": 26.3
+    },
+    "20% dear": {
+     "gain": 5.33,
+     "se": 0.14,
+     "worlds_better": 1.0,
+     "found": 0.95,
+     "premium_book_pct_a_year": 39.1
+    },
+    "30% dear": {
+     "gain": 7.36,
+     "se": 0.16,
+     "worlds_better": 1.0,
+     "found": 0.99,
+     "premium_book_pct_a_year": 52.1
+    },
+    "20% dear_late": {
+     "gain": 5.35,
+     "se": 0.14,
+     "worlds_better": 1.0,
+     "found": 0.96,
+     "premium_book_pct_a_year": 39.4
+    },
+    "20% dear_double_cost": {
+     "gain": 4.74,
+     "se": 0.13,
+     "worlds_better": 1.0,
+     "found": 0.93,
+     "premium_book_pct_a_year": 35.3
+    },
+    "20% dear_in_crashes": {
+     "gain": 5.34,
+     "se": 0.13,
+     "worlds_better": 1.0,
+     "found": 0.98,
+     "premium_book_pct_a_year": 41.4
+    },
+    "20% dear, bought instead": {
+     "gain": -7.2,
+     "se": 0.15,
+     "worlds_better": 0.0,
+     "found": 0.0,
+     "premium_book_pct_a_year": -46.6
+    }
+   }
+  }
+ },
+ "best_use": "non-directional income",
+ "goal": "stay in cash",
+ "evidence_level": "none",
+ "evidence_needed": "The money test had 9.8 years. At this error, a true +1 point a year needs about 61 years to show (80% chance), and an effect of its own size about 5 years. GLD end-of-day option quotes (paid: CBOE DataShop, OptionMetrics) or a few months of free recorded quotes would settle the cost.",
+ "uses_checked": {
+  "non-directional income": -3.61213
+ }
+}

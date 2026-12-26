@@ -1,0 +1,54 @@
+{
+ "code": "READER-R1",
+ "team": "news",
+ "aim": "To find out if this is true: A language model reads events reliably enough to use.",
+ "why_unresolved": "Missed one gate by 1.5 points; graded only against labels made by people or models.",
+ "method_was_ok": "partly: agreeing with labels is not the same as reading what moves the price",
+ "missing": "A reader without memory of the history.",
+ "fixable": "yes",
+ "fix": "Checked against the market's own reaction, which needs no labels.",
+ "alternative": "Forward log with a frozen reader.",
+ "methods": [
+  "L",
+  "Observation Haki"
+ ],
+ "test_kind": "new test",
+ "test": "670 stored headline cards read by Claude. Does its up/down reading agree with the Bitcoin move over the same 24 hours, and better than a fixed word list? No money is possible: the move is already over. Risk of memory: events it recognised are also taken out.",
+ "corrected_result": "Reading works: link with the same-day move +0.164 (error .036), +0.171 on cards it did not recognise, against +0.062 for the word list (difference +0.102, error .048). With the NEXT day: +0.044 (error .035), not proven.",
+ "best_use": "opportunity identification",
+ "goal": "find the clue",
+ "shares_test_with": "READER-R2",
+ "blocker": "Money needs readings made before the outcome, by a frozen reader.",
+ "unblocks": "At least two years of forward readings.",
+ "previous_estimate": "Type 94%, novelty 88.5%; mechanism 84% against 35% for the old rules",
+ "previous_uncertainty": "Error not reported or not computable",
+ "real": {},
+ "lab": {
+  "not_applicable": "a reading check, no bet"
+ },
+ "forecast": {
+  "link": 0.04399,
+  "se": 0.03511,
+  "p": 0.1051,
+  "n": 670,
+  "lo": -0.01376,
+  "hi": 0.10173,
+  "periods": [
+   {
+    "name": "first half",
+    "value": 0.06928,
+    "se": 0.05853,
+    "n": 335
+   },
+   {
+    "name": "second half",
+    "value": 0.0209,
+    "se": 0.03977,
+    "n": 335
+   }
+  ]
+ },
+ "uses_checked": {},
+ "evidence_needed": "To see a next-day link of .05 four times out of five: about 2,048 cards (now 670).",
+ "evidence_level": "estimated"
+}

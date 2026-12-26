@@ -1,0 +1,7 @@
+"""Master list and team assignments from the audit's spreadsheet. usage: split.py <matrix.xlsx>"""
+import json, os, sys, pandas as pd
+H = os.path.dirname(os.path.abspath(__file__)); a, b = (pd.read_excel(sys.argv[1], sheet_name=i) for i in (0, 1)); u = a[a["Final verdict"].isin(["inconclusive", "promising but unconfirmed"])]
+T = {"News intelligence": "news", "Public attention": "news", "Volatility": "volopt", "Options": "volopt", "Technical analysis": "trend", "Trade management": "trend", "Execution": "trend", "Mean reversion": "income", "Market-neutral income": "income", "Big-winner identification": "income", "Early information": "early", "Market structure": "early", "Anticipation": "early", "Unified intelligence": "mind", "Self-learning": "mind", "Multi-market learning": "mind", "Other": "mind"}
+u = u.assign(team=u.Family.map(T)); assert len(u) == 226 and u.team.notna().all() and u.Code.is_unique; u[["Code", "Study", "Family", "Investigation", "Final verdict", "team"]].to_csv(f"{H}/out/master.csv", index=False); I = b.set_index("Code")
+for t, g in u.groupby("team"):
+    os.makedirs(f"{H}/teams/{t}/entries", exist_ok=True); json.dump([{k: (None if pd.isna(v) else v) for k, v in {**r, **{"inventory: " + k: v for k, v in I.loc[r["Code"]].items() if k not in ("Study", "Family", "Original objective")}}.items()} for r in g.to_dict("records")], open(f"{H}/teams/{t}/assignment.json", "w"), indent=1, default=str); print(t, len(g))

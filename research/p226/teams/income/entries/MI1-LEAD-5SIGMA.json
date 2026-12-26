@@ -1,0 +1,320 @@
+{
+ "code": "MI1-LEAD-5SIGMA",
+ "team": "income",
+ "aim": "Trade against extreme moves made on thin volume.",
+ "why_unresolved": "Such moves are rare, so the old test had 270 cases.",
+ "method_was_ok": "partly",
+ "missing": "Many more extreme cases.",
+ "fixable": "partly",
+ "fix": "Tried on coins 41 to 100 by trading, 122 of which had such a move, with the rule fixed first.",
+ "alternative": "Pool many exchanges and years, and keep the rule unchanged.",
+ "methods": [
+  "Poker",
+  "Byakugan",
+  "Shikamaru"
+ ],
+ "previous_estimate": "First study: 0.32 back at five normal moves (p .003), 270 cases; fading +0.20% after costs (range -0.58 to 0.97).",
+ "previous_uncertainty": "0.47 % a trade after costs",
+ "test_kind": "new test",
+ "shares_test_with": null,
+ "test": "Added to MINT as an income stream at 20% of MINT's risk, above T-bills and after costs. December 2021 to June 2025: moves beyond 5 usual moves on volume below usual, faded 24 hours with a Bitcoin hedge. The laboratory run is shared with MI1-CAUSE-FORCED.",
+ "corrected_result": "MINT's yearly return at equal risk changes by +0.50 points (error 2.00, 90% range -3.00 to +3.46; at doubled costs -0.89; one day late +1.06). Alone the stream's reward for risk is 0.33 (error 0.63), since 2018 0.33; its monthly link with MINT is -0.05. In MINT's worst months it made +0.92% a month at 10% risk. 209 trades earned +.90% after costs (error 1.16). The neighbours at 4 and 6 usual moves lost, so nothing can be concluded.",
+ "real": {
+  "window": [
+   "2022-03-17",
+   "2025-06-23"
+  ],
+  "days": 1195,
+  "raw_pp": 2.0761,
+  "raw_se": 2.93036,
+  "eq_pp": 0.49681,
+  "se": 2.00162,
+  "lo": -2.99697,
+  "hi": 3.46353,
+  "p": 0.3645,
+  "worst_fall_mint": -10.57353,
+  "worst_fall_new": -10.48907,
+  "sharpe_mint": 1.58375,
+  "sharpe_new": 1.62176,
+  "by_year": {
+   "2022": -1.02,
+   "2023": -2.55,
+   "2024": -1.14,
+   "2025": 6.33
+  },
+  "without_best_year_pp": -0.83565,
+  "by_market": {
+   "bull": -2.56,
+   "bear": 5.56,
+   "sideways": -2.72,
+   "calm": 1.91,
+   "stormy": -0.77
+  },
+  "kept_best_months": 90.43979,
+  "turnover_per_year": null,
+  "capital_share": 0.77457,
+  "chance_of_seeing": {
+   "+0.1": 0.055,
+   "+0.5": 0.081,
+   "+1": 0.126,
+   "+2": 0.259,
+   "+3": 0.442,
+   "+5": 0.803
+  },
+  "chance_of_seeing_own_size": 0.081,
+  "x2cost_pp": -0.89098,
+  "late_pp": 1.06273,
+  "neighbours": {
+   "4 sigma": {
+    "eq_pp": -2.5939,
+    "sharpe": -0.81869
+   },
+   "6 sigma": {
+    "eq_pp": -1.10936,
+    "sharpe": -0.41095
+   },
+   "4 h": {
+    "eq_pp": -3.83752,
+    "sharpe": -1.09328
+   },
+   "thinner volume (0.7)": {
+    "eq_pp": -1.43875,
+    "sharpe": 0.19482
+   },
+   "not hedged": {
+    "eq_pp": 0.14552,
+    "sharpe": 0.33824
+   },
+   "resting orders, not hedged": {
+    "eq_pp": 0.50115,
+    "sharpe": 0.40723
+   }
+  },
+  "alone": {
+   "first": "2022-01-15",
+   "per_year_pct": 2.3714,
+   "risk_pct": 7.22037,
+   "sharpe": 0.32856,
+   "se": 0.63418,
+   "p": 0.3435,
+   "since_2018": {
+    "sharpe": 0.32856,
+    "se": 0.63418,
+    "p": 0.3435
+   },
+   "link_daily": -0.01291,
+   "link_monthly": -0.05279,
+   "pct_a_month_when_mint_worst_at_10pct_risk": 0.92017,
+   "pct_a_month_otherwise": 0.09152,
+   "worst_fall_pct": -10.75528,
+   "by_year": {
+    "2022": -1.58,
+    "2023": -0.01,
+    "2024": 1.56,
+    "2025": 8.2
+   },
+   "halves": [
+    -0.16662,
+    0.77868
+   ]
+  },
+  "poker": {
+   "trades": 209,
+   "won": 0.51675,
+   "avg_win_pct": 5.1259,
+   "avg_loss_pct": -3.62023,
+   "ev_pct": 0.89931,
+   "ev_se_pct": 0.49043
+  },
+  "poker_of_versions": {
+   "4 sigma": {
+    "trades": 1006,
+    "won": 0.47813,
+    "avg_win_pct": 4.00018,
+    "avg_loss_pct": -4.12912,
+    "ev_pct": -0.24225,
+    "ev_se_pct": 0.18964,
+    "gross_pct": 0.32086,
+    "week_error": 0.49404
+   },
+   "6 sigma": {
+    "trades": 39,
+    "won": 0.38462,
+    "avg_win_pct": 5.59497,
+    "avg_loss_pct": -5.85175,
+    "ev_pct": -1.44916,
+    "ev_se_pct": 1.36505,
+    "gross_pct": -0.8669,
+    "week_error": 1.94848
+   },
+   "4 h": {
+    "trades": 209,
+    "won": 0.40191,
+    "avg_win_pct": 1.65625,
+    "avg_loss_pct": -2.4222,
+    "ev_pct": -0.78301,
+    "ev_se_pct": 0.19062,
+    "gross_pct": -0.20282,
+    "week_error": 0.34577
+   },
+   "thinner volume (0.7)": {
+    "trades": 74,
+    "won": 0.54054,
+    "avg_win_pct": 5.04667,
+    "avg_loss_pct": -3.10242,
+    "ev_pct": 1.30249,
+    "ev_se_pct": 0.63244,
+    "gross_pct": 1.88316,
+    "week_error": 1.72788
+   },
+   "not hedged": {
+    "trades": 209,
+    "won": 0.55024,
+    "avg_win_pct": 6.5236,
+    "avg_loss_pct": -5.24627,
+    "ev_pct": 1.22998,
+    "ev_se_pct": 0.57718,
+    "gross_pct": 1.52998,
+    "week_error": 1.28795
+   },
+   "resting orders, not hedged": {
+    "trades": 202,
+    "won": 0.54455,
+    "avg_win_pct": 6.88807,
+    "avg_loss_pct": -5.10529,
+    "ev_pct": 1.42575,
+    "ev_se_pct": 0.59535,
+    "gross_pct": 1.49575,
+    "week_error": 1.33614
+   }
+  }
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 1,
+  "active_share": 0.05,
+  "markets": 12,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -2.31,
+    "se": 0.09,
+    "worlds_better": 0.01,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "weak": {
+    "gain": 1.44,
+    "se": 0.07,
+    "worlds_better": 0.95,
+    "found": 0.44,
+    "kept_best_months": 100.0
+   },
+   "moderate": {
+    "gain": 6.36,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 104.0
+   },
+   "strong": {
+    "gain": 13.71,
+    "se": 0.1,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 112.0
+   },
+   "misleading": {
+    "gain": -6.85,
+    "se": 0.1,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 92.0
+   },
+   "fading": {
+    "gain": 1.52,
+    "se": 0.08,
+    "worlds_better": 0.93,
+    "found": 0.29,
+    "kept_best_months": 100.0
+   },
+   "strong_late": {
+    "gain": 4.77,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "strong_double_cost": {
+    "gain": 12.13,
+    "se": 0.11,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 110.0
+   },
+   "strong_in_crashes": {
+    "gain": 13.46,
+    "se": 0.12,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 112.0
+   }
+  }
+ },
+ "forecast": {
+  "link": 1.4795,
+  "se": 1.16877,
+  "p": 0.10278,
+  "n": 209,
+  "weeks": 58,
+  "unit": "% a trade before costs",
+  "in_normal_moves": {
+   "mean": 0.36225,
+   "se": 0.29602,
+   "p": 0.11053,
+   "n": 209,
+   "periods": 58
+  },
+  "periods": [
+   {
+    "name": "2022",
+    "value": 0.11414,
+    "se": 1.38193,
+    "n": 78
+   },
+   {
+    "name": "2023",
+    "value": 0.52602,
+    "se": 0.67695,
+    "n": 49
+   },
+   {
+    "name": "2024-25",
+    "value": 3.34802,
+    "se": 2.04588,
+    "n": 82
+   }
+  ],
+  "same_size_moves_of_any_kind": {
+   "mean": 0.4855,
+   "se": 0.26331,
+   "p": 0.03261,
+   "n": 4445,
+   "periods": 182
+  }
+ },
+ "best_use": "opportunity identification",
+ "uses_checked": {
+  "primary use": 0.49681
+ },
+ "evidence_needed": "About 2,100 such events to prove +.9% a trade.",
+ "blocker": null,
+ "unblocks": null,
+ "goal": "find the clue",
+ "evidence_level": "none"
+}

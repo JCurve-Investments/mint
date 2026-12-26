@@ -1,0 +1,230 @@
+{
+ "code": "VV-AVG",
+ "team": "volopt",
+ "aim": "Does averaging volatility models beat the best single one?",
+ "why_unresolved": "One unstable model spoiled the first average.",
+ "method_was_ok": "no: a broken model was in the average.",
+ "missing": "A sound set of models and more markets.",
+ "fixable": "yes",
+ "fix": "Four stable models, averaged on the log scale, against the best one so far.",
+ "alternative": "None needed.",
+ "methods": [
+  "Shadow Clone",
+  "Pokemon"
+ ],
+ "previous_estimate": "Bitcoin -0.172; gold +0.003.",
+ "previous_uncertainty": "Bitcoin p 1.00; gold p 0.38.",
+ "test_kind": "corrected retest",
+ "test": "Today's average, a 5-day average, and two regression forecasts were averaged and compared with the best past one, on Bitcoin, gold and 159 markets.",
+ "corrected_result": "A small gain of 0.008 (0.005, p 0.06). It held for gold in 3 of 3 periods, but faded for Bitcoin. On 159 markets the average gain is 0.016 (0.002), yet only 70 markets improve, so it mainly avoids bad misses. In MINT: -0.27 points a year at equal risk (error 0.70, 90% range -1.46 to +0.83); -0.70 at double cost, -0.27 one day late, -0.71 without the best year.",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -0.48622,
+  "raw_se": 0.57592,
+  "eq_pp": -0.26782,
+  "se": 0.69916,
+  "lo": -1.4633,
+  "hi": 0.82634,
+  "p": 0.6315,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -15.67468,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.86231,
+  "by_year": {
+   "2015": 0.21,
+   "2016": -0.76,
+   "2017": 1.1,
+   "2018": 0.11,
+   "2019": -2.15,
+   "2020": -0.2,
+   "2021": 0.67,
+   "2022": -0.21,
+   "2023": 0.87,
+   "2024": -1.53,
+   "2025": -0.78
+  },
+  "without_best_year_pp": -0.70637,
+  "by_market": {
+   "bull": -1.28,
+   "bear": -0.33,
+   "sideways": 1.15,
+   "calm": -0.8,
+   "stormy": 0.26
+  },
+  "kept_best_months": 96.08903,
+  "turnover_per_year": 4.81679,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.067,
+   "+0.5": 0.176,
+   "+1": 0.415,
+   "+2": 0.888,
+   "+3": 0.996,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -0.2775,
+  "x2cost_pp": -0.69924,
+  "late_pp": -0.27171,
+  "over_twin": {
+   "gain": -0.2775,
+   "se": 0.69264,
+   "p": 0.64075,
+   "lo": -1.45865,
+   "hi": 0.80748
+  },
+  "average_multiple": {
+   "mb": 0.9855,
+   "mg": 0.99665
+  }
+ },
+ "lab": {
+  "format": "size (hidden volatility clue; LV, team extension of lab_clue)",
+  "asset": "btc and gold",
+  "horizon_days": 1,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.0,
+    "se": 0.0,
+    "worlds_better": 0.27,
+    "found": 0.0,
+    "kept_best_months": 100.0,
+    "qlike_gain": -0.0
+   },
+   "weak": {
+    "gain": 0.16,
+    "se": 0.02,
+    "worlds_better": 0.77,
+    "found": 0.17,
+    "kept_best_months": 101.0,
+    "qlike_gain": 0.0996
+   },
+   "moderate": {
+    "gain": 0.32,
+    "se": 0.04,
+    "worlds_better": 0.73,
+    "found": 0.13,
+    "kept_best_months": 101.0,
+    "qlike_gain": 0.2315
+   },
+   "strong": {
+    "gain": 0.44,
+    "se": 0.08,
+    "worlds_better": 0.67,
+    "found": 0.11,
+    "kept_best_months": 101.0,
+    "qlike_gain": 0.4027
+   },
+   "perfect": {
+    "gain": 0.38,
+    "se": 0.15,
+    "worlds_better": 0.56,
+    "found": 0.07,
+    "kept_best_months": 98.0,
+    "qlike_gain": 0.5462
+   },
+   "perfect_late": {
+    "gain": 0.23,
+    "se": 0.14,
+    "worlds_better": 0.53,
+    "found": 0.07,
+    "kept_best_months": 98.0,
+    "qlike_gain": 0.4943
+   },
+   "perfect_double_cost": {
+    "gain": -1.37,
+    "se": 0.15,
+    "worlds_better": 0.25,
+    "found": 0.01,
+    "kept_best_months": 96.0,
+    "qlike_gain": 0.5462
+   },
+   "perfect_in_crashes": {
+    "gain": -0.31,
+    "se": 0.16,
+    "worlds_better": 0.41,
+    "found": 0.05,
+    "kept_best_months": 97.0,
+    "qlike_gain": 0.5636
+   },
+   "as_measured": {
+    "gain": 0.013,
+    "note": "read off between tested strengths, not simulated"
+   }
+  }
+ },
+ "best_use": "confidence calibration",
+ "goal": "survive",
+ "evidence_level": "estimated",
+ "evidence_needed": "The money test had 10.0 years. At this error, a true +1 point a year needs about 30 years to show (80% chance), and an effect of its own size more than 100 years.",
+ "uses_checked": {
+  "confidence calibration": -0.26782
+ },
+ "forecast": {
+  "link": null,
+  "loss_improvement": 0.00808,
+  "se": 0.00521,
+  "p": 0.06042,
+  "n": 7772,
+  "periods": [
+   {
+    "name": "Bitcoin 2016-2019",
+    "value": 0.05447,
+    "se": 0.02336
+   },
+   {
+    "name": "Bitcoin 2020-2025",
+    "value": -0.01171,
+    "se": 0.00901
+   },
+   {
+    "name": "gold 2006-2015",
+    "value": 0.00584,
+    "se": 0.00346
+   },
+   {
+    "name": "gold 2016-2019",
+    "value": 0.00126,
+    "se": 0.00339
+   },
+   {
+    "name": "gold 2020-2025",
+    "value": 0.00434,
+    "se": 0.00311
+   }
+  ],
+  "other_markets": {
+   "gain": 0.01612,
+   "se": 0.00183,
+   "p": 0.0,
+   "n": 10033,
+   "markets": 159,
+   "better": 70,
+   "periods": {
+    "1988-1999": [
+     0.01175,
+     0.00212
+    ],
+    "2000-2009": [
+     -0.00366,
+     0.00327
+    ],
+    "2010-2019": [
+     0.0328,
+     0.00238
+    ],
+    "2020-2025": [
+     0.02663,
+     0.00403
+    ]
+   }
+  }
+ }
+}

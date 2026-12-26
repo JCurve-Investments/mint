@@ -1,0 +1,196 @@
+{
+ "code": "S3-SPEED",
+ "team": "early",
+ "previous_estimate": "Best case with zero delay, 60 minutes: -18 to -21 bp net, about -3 bp before costs; AI at 15 minutes -22",
+ "previous_uncertainty": "3.9 bp a trade net",
+ "real": {
+  "window": [
+   "2020-04-12",
+   "2025-06-30"
+  ],
+  "days": 1906,
+  "raw_pp": -9.20874,
+  "raw_se": 1.86572,
+  "eq_pp": -9.51809,
+  "se": 1.93383,
+  "lo": -12.63587,
+  "hi": -6.28501,
+  "p": 1.0,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -24.62443,
+  "sharpe_mint": 1.73376,
+  "sharpe_new": 1.04277,
+  "by_year": {
+   "2020": -7.99,
+   "2021": -10.59,
+   "2022": -12.07,
+   "2023": -18.29,
+   "2024": -0.57,
+   "2025": -0.18
+  },
+  "without_best_year_pp": -10.49976,
+  "by_market": {
+   "bull": -12.81,
+   "bear": -5.17,
+   "sideways": -8.99,
+   "calm": -9.45,
+   "stormy": -9.68
+  },
+  "kept_best_months": 84.91473,
+  "turnover_per_year": null,
+  "capital_share": 1.54692,
+  "chance_of_seeing": {
+   "+0.1": 0.056,
+   "+0.5": 0.083,
+   "+1": 0.13,
+   "+2": 0.271,
+   "+3": 0.463,
+   "+5": 0.827
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -17.01548,
+  "late_pp": -9.50878,
+  "alone": {
+   "per_year_pct": -10.00462,
+   "sharpe": -5.27807,
+   "sharpe_all_years": -5.21727,
+   "first": "2020-02-11",
+   "link_with_mint": 0.05077
+  },
+  "poker": {
+   "trades": 2595,
+   "won": 0.31291,
+   "avg_win_pct": 0.53309,
+   "avg_loss_pct": -0.50338,
+   "ev_pct": -0.17906,
+   "ev_se_pct": 0.01541
+  }
+ },
+ "forecast": {
+  "link": 0.01667,
+  "se": 0.02272,
+  "p": 0.23161,
+  "n": 2595,
+  "periods": [
+   {
+    "name": "2020-02-11 to 2022-09-07",
+    "value": -0.00725,
+    "se": 0.03299
+   },
+   {
+    "name": "2022-09-07 to 2023-12-31",
+    "value": 0.04896,
+    "se": 0.02848
+   }
+  ]
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 1,
+  "active_share": 1.0,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.89,
+    "se": 0.07,
+    "worlds_better": 0.15,
+    "found": 0.0,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": -0.0,
+    "se": 0.08,
+    "worlds_better": 0.5,
+    "found": 0.05,
+    "kept_best_months": 98.0
+   },
+   "moderate": {
+    "gain": 1.79,
+    "se": 0.08,
+    "worlds_better": 0.96,
+    "found": 0.58,
+    "kept_best_months": 101.0
+   },
+   "strong": {
+    "gain": 4.69,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 103.0
+   },
+   "as_measured": {
+    "gain": -0.23,
+    "se": 0.08,
+    "worlds_better": 0.38,
+    "found": 0.05,
+    "kept_best_months": 98.0
+   },
+   "misleading": {
+    "gain": -2.56,
+    "se": 0.08,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 95.0
+   },
+   "fading": {
+    "gain": 0.21,
+    "se": 0.08,
+    "worlds_better": 0.58,
+    "found": 0.07,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 1.88,
+    "se": 0.08,
+    "worlds_better": 0.99,
+    "found": 0.58,
+    "kept_best_months": 101.0
+   },
+   "strong_double_cost": {
+    "gain": 3.82,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 103.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.65,
+    "se": 0.1,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "uses_checked": {
+  "direction": {
+   "eq_pp": -9.51809,
+   "se": 1.93383,
+   "secondary": false
+  }
+ },
+ "aim": "Learn whether trading news at once earns more than costs.",
+ "why_unresolved": "The original news falls after June 2025 and is locked, so it cannot be run again.",
+ "method_was_ok": "yes",
+ "missing": "Older news with minute prices",
+ "fixable": "partly",
+ "fix": "Stand-in: 2,595 Bitcoin headlines from 2020 to 2023, with direction from a fixed word list, at four delays.",
+ "alternative": "Use news for size of risk, not direction",
+ "methods": [
+  "L",
+  "Byakugan"
+ ],
+ "test_kind": "new test",
+ "test": "Enter the minute after a headline in the direction of its words, hold 60 minutes, cost .10% a side. Delays 0, 5, 15 and 60 minutes. A word list stands in for the AI reader.",
+ "corrected_result": "Before costs a trade earns 2 hundredths of a percent (error 1.5), and the trip costs 20. The delay makes no difference. A perfect reader would earn 47, so the limit is what headlines know, not speed. Money: -9.52 points a year at equal risk, error 1.93, 90% range -12.64 to -6.29.",
+ "best_use": "direction",
+ "evidence_needed": "None at this cost. The upper end of the range is a quarter of the cost. Error 1.93 points a year over 5 years. To see +1 point: about 121 years like these; to see its own size (-9.52): about 1 years.",
+ "goal": "find the clue",
+ "evidence_level": "none"
+}

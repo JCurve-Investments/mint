@@ -1,0 +1,38 @@
+"""Index-based option selling (MI1-D4), the fear-index roll (VIX-ROLL) and the option-selling laboratory LO. usage: income.py d4 vix lab"""
+from opt import *
+import lab_vol as LV
+def fly(d, iv, H=21, cost=(.5, 1.), atm=.95, wv=1.05, wing=2., hc=.0005, side=-1, hedge=True):
+    """ESTIMATE from an option index: at every close sell a 21-session at-the-money pair at atm x index and buy wings `wing` pair-prices away at wv x index; delta hedged at each close; 1/H of the book each day. Daily result as a share of the fund's price."""
+    x = pd.DataFrame(dict(c=d.c, iv=iv.reindex(d.index).ffill(limit=3))).dropna(); S, v = x.c.values, x.iv.values; n = len(x); I = np.arange(n - H); K = S[I]; T = H / 252; v0 = v[I] * atm; pr_ = bs(K, K, T, v0, "C")[0] * 2; ks = np.c_[K, K, K + wing * pr_, K - wing * pr_]; cp = np.array(["C", "P", "C", "P"]); q = np.array([side, side, -side, -side], float) if wing else np.array([side, side, 0, 0.]); ve = np.c_[v0, v0, v[I] * wv, v[I] * wv]; p0, _, vg = bs(K[:, None], ks, T, ve, cp); c0 = (vg * np.array([cost[0], cost[0], cost[1], cost[1]]) * (q != 0)).sum(1) + .0001 * K * (q != 0).sum(); P = np.zeros(n); prev = -c0; pos = np.zeros(len(I)); hp = np.zeros(len(I)); tot = None
+    for a in range(0, H + 1):
+        s = S[I + a]; hp += pos * (s - (S[I + a - 1] if a else s)); tau = max((H - a) / 252, 1e-9); vt = np.clip(ve * (v[I + a] / v[I])[:, None], .02, 5); y = bs(s[:, None], ks, tau, vt, cp)[0] if a < H else np.maximum(np.where(cp == "C", 1, -1) * (s[:, None] - ks), 0); new = -(q * bs(s[:, None], ks, tau, ve, cp)[1]).sum(1) if (a < H and hedge) else np.zeros(len(I)); hp -= hc * np.abs(new - pos) * s; pos = new; val = (q * (y - p0)).sum(1) - c0 + hp; np.add.at(P, I + a, (val - (prev if a else 0)) / K / H); prev = val
+    ds = pd.Series(P, x.index); one = pd.Series(val / K, x.index[I]); return ds.reindex(pd.date_range(ds.index[0], "2025-06-30")).fillna(0), one
+def d4():
+    g = lambda c=(.5, 1.), h=.0005, **k: fly(G_, implied("GLD"), cost=c, hc=h, **k)[0]; G_ = gold(); s = g(); r, n = stream(s, g((1., 2.), .001), s.shift(1).fillna(0)); one = fly(G_, implied("GLD"))[1]; r["poker"] = b.expected_value(one[::21]); n.to_frame("r").to_parquet(f"{OUT}/MI1-D4.parquet"); O = {}
+    for m in IV:
+        if m != "GLD": O[m] = fly(anymkt(m), implied(m))[0]
+    X = pd.DataFrame(O); e = describe(X.mean(axis=1).dropna()); each = {m: [round(36500 * float(v.mean()), 2), round(b.sharpe(v), 2)] for m, v in O.items()}
+    pr("MI1-D4", dict(real=r, alone=describe(s), half_cost=describe(g((.25, .5), .00025)), no_cost=describe(g((0, 0), 0)), others={"16 other indexes, average": e, "gold to 2018": describe(s[:"2018"]), "gold from 2019": describe(s["2019":]), "gold, pair at the full index level": describe(g(atm=1.)), "gold, pair at .90 of the index": describe(g(atm=.9)), "gold without wings": describe(fly(G_, implied("GLD"), wing=0)[0])}, each=each, cost_break_even="see costs"))
+def vix():
+    x, a = yj(f"{VR}/y_VIXY.json"), implied("SPY"); c = pd.read_csv(f"{VR}/iv/VXVCLS.csv", index_col=0, parse_dates=True).iloc[:, 0]; c = pd.to_numeric(c, errors="coerce").dropna() / 100; r = np.expm1(x.r); v = r.rolling(60, min_periods=40).std().shift(1) * 252 ** .5
+    def f(th=1., cm=1., lag=2, always=False): on = ((a / c).reindex(x.index).ffill(limit=2) < th).astype(float); w = (.1 / v).clip(upper=.3) * (1. if always else on); h = w.shift(lag).fillna(0); p = -h * r.fillna(0) - h.diff().abs().fillna(0) * .001 * cm - h * .03 / 252; return p.reindex(pd.date_range(p.index[0], "2025-06-30")).fillna(0)["2011-06-01":]
+    s = f(); sp = np.expm1(mkt("SPY").r).reindex(s.index).fillna(0); beta = (s.rolling(365, min_periods=120).cov(sp) / sp.rolling(365, min_periods=120).var()).shift(2).fillna(0); hd = s - beta * sp - beta.diff().abs().fillna(0) * .0003; A = np.c_[np.ones(len(sp)), sp]; q = np.linalg.lstsq(A, s.values, rcond=None)[0]; e = mean_se(s - q[1] * sp, 60)
+    real, n = stream(s, f(cm=2.), f(lag=3), ref=f(always=True)); real["poker"] = b.expected_value(s[s != 0]); n.to_frame("r").to_parquet(f"{OUT}/VIX-ROLL.parquet"); hr = stream(hd, ref=f(always=True))[0]; b_ = b.mint().best
+    wk = {}
+    for k in ("W", "ME"): u, w = n.resample(k).sum(), b_.reindex(n.index).resample(k).sum(); g = b.gain(w, u, ppy=52 if k == "W" else 12, L=13 if k == "W" else 3); wk[k] = [g["gain"], g["se"]]
+    pr("VIX-ROLL", dict(real=real, alone=describe(s), others={"share part hedged with SPY": describe(hd), "ratio below .95": describe(f(.95)), "ratio below 1.05": describe(f(1.05)), "always short": describe(f(always=True)), "to 2017": describe(s[:"2017"]), "from 2018": describe(s["2018":])}, share_beta=float(q[1]), beyond_shares_pct_a_year=[36500 * e["gain"], 36500 * e["se"], e["p"]], hedged_in_account=[hr["eq_pp"], hr["se"]], measured_weekly_and_monthly=wk))
+def lab():
+    """LO: on the exam worlds, every 30 days sell the covered pair at volatility = today's 20-day average x (1 + premium), hedged daily, costs as measured; added to MINT's rule at 20% of its risk."""
+    def book(r, s, prem, cm=1., H=30, side=-1, late=0):
+        v = np.sqrt(LV._ew(r) * 365); n, N = r.shape; P = np.zeros((n, N)); px = np.exp(np.cumsum(np.log1p(r), 1)); cp = np.array(["C", "P", "C", "P"]); q = np.array([side, side, -side, -side], float); T = H / 365
+        for t in range(b.WARM - 60, N - H - 1, H):
+            K = px[:, t - 1]; v0 = np.clip(v[:, max(t - late, 1)] * (1 + prem), .05, 4); pp = 2 * bs(K, K, T, v0, "C")[0]; ks = np.c_[K, K, K + 2 * pp, np.maximum(K - 2 * pp, .05 * K)]; ve = np.c_[v0, v0, v0 * 1.05, v0 * 1.05]; p0, dl, vg = bs(K[:, None], ks, T, ve, cp); c0 = cm * ((vg * np.array([.12, .12, .25, .25])).sum(1) + (K[:, None] * np.minimum(.0003, .125 * p0 / K[:, None])).sum(1)); prev = np.zeros(n); pos = -(q * dl).sum(1); hp = -cm * .0005 * np.abs(pos) * K - c0; last = K
+            for a in range(H):
+                s_ = px[:, t + a]; hp = hp + pos * (s_ - last); tau = max((H - a - 1) / 365, 1e-9); y, dl, _ = bs(s_[:, None], ks, tau, ve, cp); new = -(q * dl).sum(1) if a < H - 1 else 0 * pos; hp = hp - cm * .0005 * np.abs(new - pos) * s_; pos, last = new, s_; val = (q * (y - p0)).sum(1) + hp; P[:, t + a] = (val - prev) / K; prev = val
+        return P
+    n, sd = 150, 7000001; O = {}; O2 = {}
+    for nm, prem, kw in (("fair price", 0., {}), ("5% dear", .05, {}), ("10% dear", .1, {}), ("20% dear", .2, {}), ("30% dear", .3, {}), ("20% dear_late", .2, dict(late=1)), ("20% dear_double_cost", .2, dict(cm=2.)), ("20% dear_in_crashes", .2, dict(shock=True)), ("20% dear, bought instead", .2, dict(side=1))):
+        kw = dict(kw); (rb, rg), (sb, sg) = LV.make(n, sd, kw.pop("shock", False)); hb, hg = b.rule(rb, rg); t_ = lambda h: np.abs(np.diff(h, axis=1, prepend=0)); base = .5 * (hb * rb - t_(hb) * .001) + .5 * (hg * rg - t_(hg) * .0005); P = book(rb, sb, prem, **kw); base, P = base[:, b.WARM:], P[:, b.WARM:]; k = .2 * base.std(1, keepdims=True) / P.std(1, keepdims=True); new = base + k * P; G = 36500 * (new.mean(1) / new.std(1) * base.std(1) - base.mean(1)); d = new * (base.std(1) / new.std(1))[:, None] - base; bl = d[:, :3640].reshape(n, -1, 91).mean(2); tt = bl.mean(1) / bl.std(1) * bl.shape[1] ** .5; O[nm] = dict(gain=round(float(G.mean()), 2), se=round(float(G.std() / n ** .5), 2), worlds_better=round(float((G > 0).mean()), 2), found=round(float((tt > 1.67).mean()), 2), premium_book_pct_a_year=round(36500 * float(P.mean()), 1)); print(nm, O[nm], flush=True)
+    save("lab_opt", dict(format="stream (covered one-month option selling at a known mispricing; LO, team extension)", asset="btc", horizon_days=30, worlds=n, maker="wild/shock (final exam)", seed=sd, results=O))
+if __name__ == "__main__":
+    for a in sys.argv[1:]: globals()[a]()

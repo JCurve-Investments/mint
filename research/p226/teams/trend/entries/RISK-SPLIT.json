@@ -1,0 +1,170 @@
+{
+ "code": "RISK-SPLIT",
+ "team": "trend",
+ "aim": "Split money between Bitcoin and gold by risk.",
+ "why_unresolved": "One pair of markets is one draw.",
+ "method_was_ok": "yes: fair, but one pair.",
+ "missing": "Other pairs of markets.",
+ "fixable": "yes",
+ "fix": "The same rule on 15 pairs of six other markets, with one leg three times as volatile.",
+ "alternative": "None needed.",
+ "methods": [
+  "Pokemon",
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Each month the two halves are weighted by one over their 60-day volatility, between 20% and 80%.",
+ "best_use": "capital allocation",
+ "goal": "survive",
+ "corrected_result": "-1.89 points a year at equal risk (error 2.31, 90% range -5.53 to +2.01); -2.15 with doubled cost of the change, -1.45 when late, -2.65 without its best year. Forecast or other markets: -0.0138 (error 0.3142); measured as weights by 1/volatility against half and half. The old study's reading was that Bitcoin is calm before big rises, so too little is held then. We did not test that reading again. On 15 other pairs the effect is zero.",
+ "previous_estimate": "First study: -3.0; with option forecasts 0.0.",
+ "previous_uncertainty": "2.957 points a year",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -8.56775,
+  "raw_se": 3.08673,
+  "eq_pp": -1.88913,
+  "se": 2.30855,
+  "lo": -5.53361,
+  "hi": 2.01421,
+  "p": 0.8,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -11.629,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.74791,
+  "by_year": {
+   "2015": 9.29,
+   "2016": -6.39,
+   "2017": -21.32,
+   "2018": 6.05,
+   "2019": 1.42,
+   "2020": -6.93,
+   "2021": -3.31,
+   "2022": -4.01,
+   "2023": -4.11,
+   "2024": 0.44,
+   "2025": 10.04
+  },
+  "without_best_year_pp": -2.65091,
+  "by_market": {
+   "bull": -9.78,
+   "bear": 6.66,
+   "sideways": 0.24,
+   "calm": -3.25,
+   "stormy": -0.53
+  },
+  "kept_best_months": 77.76733,
+  "turnover_per_year": 1.87891,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.055,
+   "+0.5": 0.077,
+   "+1": 0.113,
+   "+2": 0.218,
+   "+3": 0.365,
+   "+5": 0.699
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -2.14789,
+  "late_pp": -1.45164,
+  "average_bitcoin_share": 0.32542,
+  "neighbours": {
+   "30 days": {
+    "eq_pp": -1.45,
+    "se": 2.38
+   },
+   "120 days": {
+    "eq_pp": -0.77,
+    "se": 1.94
+   },
+   "fixed share equal to its average": {
+    "eq_pp": 0.14,
+    "se": 1.23
+   },
+   "2015 to June 2020": {
+    "eq_pp": -0.47,
+    "se": 2.99
+   },
+   "July 2020 on": {
+    "eq_pp": -3.1,
+    "se": 3.35
+   }
+  },
+  "over_twin": {
+   "gain": -1.53374,
+   "se": 1.45588,
+   "p": 0.856,
+   "lo": -3.77788,
+   "hi": 0.94902
+  },
+  "twin_pp": -1.53374,
+  "poker": {
+   "months_changed": {
+    "trades": 120,
+    "won": 0.41667,
+    "avg_win_pct": 0.89339,
+    "avg_loss_pct": -1.85673,
+    "ev_pct": -0.71085,
+    "ev_se_pct": 0.20851
+   },
+   "note": "monthly difference against MINT"
+  }
+ },
+ "lab": {
+  "mode": "capital between the halves",
+  "asset": "both",
+  "worlds": 150,
+  "seed": 7500001,
+  "maker": "bench worlds",
+  "results": {
+   "noise": {
+    "gain": -0.79,
+    "se": 0.24,
+    "worlds_better": 0.39
+   },
+   "blocks": {
+    "gain": -3.51,
+    "se": 0.22,
+    "worlds_better": 0.13
+   },
+   "wild": {
+    "gain": -1.06,
+    "se": 0.23,
+    "worlds_better": 0.36
+   },
+   "shock": {
+    "gain": -0.78,
+    "se": 0.21,
+    "worlds_better": 0.44
+   }
+  }
+ },
+ "forecast": {
+  "measure": "weights by 1/volatility against half and half, one leg made three times as volatile (as Bitcoin is to gold), points a year at equal risk",
+  "improvement": -0.01377,
+  "se": 0.31425,
+  "p": 0.51747,
+  "n": 15,
+  "periods": [
+   {
+    "name": "15 pairs of six other sleeves 2001-2012",
+    "value": -0.0241,
+    "se": 0.5257
+   },
+   {
+    "name": "15 pairs of six other sleeves 2013-2025",
+    "value": -0.00802,
+    "se": 0.392
+   }
+  ]
+ },
+ "uses_checked": {},
+ "evidence_needed": "The window had 9.9 years and an error of 2.31 points. To see a true effect of 1 point a year in 8 cases out of 10 this needs about 328 years. The estimate is not above zero, so more years are not worth waiting for.",
+ "blocker": null,
+ "unblocks": null,
+ "evidence_level": "estimated"
+}

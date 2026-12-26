@@ -1,0 +1,195 @@
+{
+ "code": "CAUSES-COINS",
+ "team": "early",
+ "previous_estimate": "+0.121, p .063, both halves positive.",
+ "previous_uncertainty": "0.077 forecast times result",
+ "real": {
+  "window": [
+   "2023-03-03",
+   "2025-06-30"
+  ],
+  "days": 851,
+  "raw_pp": 0.86387,
+  "raw_se": 2.67927,
+  "eq_pp": 2.03154,
+  "se": 2.16541,
+  "lo": -1.26736,
+  "hi": 5.87832,
+  "p": 0.18325,
+  "worst_fall_mint": -10.57353,
+  "worst_fall_new": -10.25321,
+  "sharpe_mint": 1.89622,
+  "sharpe_new": 2.0366,
+  "by_year": {
+   "2023": -1.34,
+   "2024": 3.23,
+   "2025": 2.85
+  },
+  "without_best_year_pp": 0.91975,
+  "by_market": {
+   "bull": -2.48,
+   "bear": 6.0,
+   "sideways": 5.85,
+   "calm": 0.31,
+   "stormy": 3.66
+  },
+  "kept_best_months": 98.19899,
+  "turnover_per_year": null,
+  "capital_share": 0.04133,
+  "chance_of_seeing": {
+   "+0.1": 0.055,
+   "+0.5": 0.079,
+   "+1": 0.118,
+   "+2": 0.235,
+   "+3": 0.398,
+   "+5": 0.747
+  },
+  "chance_of_seeing_own_size": 0.24,
+  "x2cost_pp": 1.44107,
+  "late_pp": 1.97514,
+  "alone": {
+   "per_year_pct": 18.68904,
+   "sharpe": 0.24242,
+   "sharpe_all_years": -0.05734,
+   "first": "2023-01-01",
+   "link_with_mint": -0.32332
+  },
+  "alone_before_costs_pct": 9.13436
+ },
+ "forecast": {
+  "link": 0.01734,
+  "se": 0.04226,
+  "p": 0.34077,
+  "n": 17808,
+  "markets": 20,
+  "markets_right": 10,
+  "periods": [
+   {
+    "name": "first half",
+    "value": -0.03146,
+    "se": 0.05976
+   },
+   {
+    "name": "second half",
+    "value": 0.06611,
+    "se": 0.05976
+   }
+  ],
+  "note": "error of each half taken as 1.4 times the whole"
+ },
+ "lab": {
+  "format": "direction",
+  "asset": "btc",
+  "horizon_days": 5,
+  "clue_halflife": 4,
+  "active_share": 1.0,
+  "markets": 5,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -2.07,
+    "se": 0.09,
+    "worlds_better": 0.02,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "weak": {
+    "gain": -0.32,
+    "se": 0.08,
+    "worlds_better": 0.37,
+    "found": 0.01,
+    "kept_best_months": 98.0
+   },
+   "moderate": {
+    "gain": 2.26,
+    "se": 0.08,
+    "worlds_better": 0.99,
+    "found": 0.73,
+    "kept_best_months": 101.0
+   },
+   "strong": {
+    "gain": 7.1,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 105.0
+   },
+   "as_measured": {
+    "gain": -0.9,
+    "se": 0.08,
+    "worlds_better": 0.19,
+    "found": 0.01,
+    "kept_best_months": 97.0
+   },
+   "misleading": {
+    "gain": -4.71,
+    "se": 0.09,
+    "worlds_better": 0.0,
+    "found": 0.0,
+    "kept_best_months": 94.0
+   },
+   "fading": {
+    "gain": -0.22,
+    "se": 0.09,
+    "worlds_better": 0.45,
+    "found": 0.03,
+    "kept_best_months": 98.0
+   },
+   "strong_late": {
+    "gain": 5.64,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 104.0
+   },
+   "strong_double_cost": {
+    "gain": 5.04,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 104.0
+   },
+   "strong_in_crashes": {
+    "gain": 6.95,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 106.0
+   }
+  }
+ },
+ "uses_checked": {
+  "direction": {
+   "eq_pp": 2.03154,
+   "se": 2.16541,
+   "secondary": false
+  },
+  "diversification": {
+   "eq_pp": 2.16738,
+   "se": 1.43809,
+   "secondary": true,
+   "note": "neutral book, added after seeing"
+  }
+ },
+ "aim": "Learn whether splitting a coin's move by its cause foretells the next days.",
+ "why_unresolved": "Only 2.5 years, and coins move together.",
+ "method_was_ok": "partly: 9 coins",
+ "missing": "20 coins that were not used",
+ "fixable": "partly",
+ "fix": "The same model, trained on Bitcoin and Ether only, judged on 20 new coins. Stand-in: buying share from futures records, not spot minutes.",
+ "alternative": "Forecast each coin against the others, not alone",
+ "methods": [
+  "Shadow Clone",
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Daily book of 20 coins, 5-day views, cost .15% a side. Income stream beside MINT. Short coins' borrowing cost is not counted.",
+ "corrected_result": "The old link of .12 fell to .02 on new coins, and half of them lean wrong. Part of the gain is a lean towards short coins, which offsets MINT's own risk. Without that lean, +2.2 points (error 1.4); this version was added after seeing. Money: +2.03 points a year at equal risk, error 2.17, 90% range -1.27 to +5.88.",
+ "best_use": "direction",
+ "evidence_needed": "About 14 more years at this size. The neutral book, fixed now and run on paper, would need about 4. Error 2.17 points a year over 2 years. To see +1 point: about 68 years like these; to see its own size (+2.03): about 16 years.",
+ "goal": "find the clue",
+ "evidence_level": "estimated"
+}

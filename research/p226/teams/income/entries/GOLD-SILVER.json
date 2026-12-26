@@ -1,0 +1,232 @@
+{
+ "code": "GOLD-SILVER",
+ "team": "income",
+ "aim": "Earn when two linked prices return to their usual ratio.",
+ "why_unresolved": "One pair gives only a handful of independent cycles.",
+ "method_was_ok": "partly",
+ "missing": "Clean futures prices for each delivery month.",
+ "fixable": "partly",
+ "fix": "16 linked pairs instead of one, and days when a futures contract changes were removed.",
+ "alternative": "Use prices of single delivery months, or funds only.",
+ "methods": [
+  "Pokemon",
+  "L"
+ ],
+ "previous_estimate": "First study: Sharpe 0.01; worst fall 56%. This audit: Alone Sharpe .79 (.29), .49 since 2018.",
+ "previous_uncertainty": "1.262 points a year",
+ "test_kind": "corrected retest",
+ "shares_test_with": null,
+ "test": "Added to MINT as an income stream at 20% of MINT's risk, above T-bills and after costs. Ratio against its 250-day average on 16 pairs, equal risk, since 2001.",
+ "corrected_result": "MINT's yearly return at equal risk changes by -1.74 points (error 0.94, 90% range -3.24 to -0.17; at doubled costs -2.89; one day late -2.17). Alone the stream's reward for risk is -0.58 (error 0.20), since 2018 -0.67; its monthly link with MINT is +0.08. In MINT's worst months it made -0.78% a month at 10% risk. As planned, the pairs seemed to earn +.95 with a reward for risk of .64. That profit came from Yahoo's jumps when one futures month replaces another. Without those days the idea loses. Gold against silver alone is about zero (.06, error .21).",
+ "real": {
+  "window": [
+   "2015-09-19",
+   "2025-06-30"
+  ],
+  "days": 3573,
+  "raw_pp": -1.11499,
+  "raw_se": 0.95536,
+  "eq_pp": -1.74396,
+  "se": 0.93979,
+  "lo": -3.23615,
+  "hi": -0.17223,
+  "p": 0.963,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -17.73963,
+  "sharpe_mint": 1.89663,
+  "sharpe_new": 1.77461,
+  "by_year": {
+   "2015": -1.27,
+   "2016": 2.36,
+   "2017": 1.31,
+   "2018": -2.49,
+   "2019": -1.49,
+   "2020": 2.92,
+   "2021": -9.2,
+   "2022": 0.58,
+   "2023": -4.4,
+   "2024": -5.09,
+   "2025": -0.31
+  },
+  "without_best_year_pp": -2.2546,
+  "by_market": {
+   "bull": -2.59,
+   "bear": -1.28,
+   "sideways": -1.05,
+   "calm": -1.71,
+   "stormy": -1.79
+  },
+  "kept_best_months": 94.33522,
+  "turnover_per_year": null,
+  "capital_share": 1.51382,
+  "chance_of_seeing": {
+   "+0.1": 0.062,
+   "+0.5": 0.133,
+   "+1": 0.281,
+   "+2": 0.686,
+   "+3": 0.939,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -2.89113,
+  "late_pp": -2.17414,
+  "neighbours": {
+   "125 days": {
+    "eq_pp": -1.49423,
+    "sharpe": -0.56178
+   },
+   "500 days": {
+    "eq_pp": -1.41782,
+    "sharpe": -0.6006
+   },
+   "before costs": {
+    "eq_pp": -0.58966,
+    "sharpe": -0.20051
+   },
+   "as planned, contract changes left in": {
+    "eq_pp": 0.9461,
+    "sharpe": 0.64446
+   },
+   "contract changes left in the signal and out of the profit": {
+    "eq_pp": -0.34531,
+    "sharpe": -0.11178
+   }
+  },
+  "alone": {
+   "first": "2001-06-01",
+   "per_year_pct": -1.10334,
+   "risk_pct": 1.91728,
+   "sharpe": -0.5755,
+   "se": 0.20304,
+   "p": 0.99825,
+   "since_2018": {
+    "sharpe": -0.66715,
+    "se": 0.38455,
+    "p": 0.953
+   },
+   "link_daily": 0.01501,
+   "link_monthly": 0.07793,
+   "pct_a_month_when_mint_worst_at_10pct_risk": -0.77714,
+   "pct_a_month_otherwise": -0.15497,
+   "worst_fall_pct": -24.1642,
+   "by_year": {
+    "2001": -0.69,
+    "2002": -1.59,
+    "2003": -3.23,
+    "2004": 0.57,
+    "2005": -0.63,
+    "2006": 0.49,
+    "2007": -2.34,
+    "2008": -3.18,
+    "2009": -2.0,
+    "2010": -3.16,
+    "2011": -2.97,
+    "2012": 1.02,
+    "2013": -3.62,
+    "2014": -0.23,
+    "2015": 1.64,
+    "2016": 1.89,
+    "2017": 1.31,
+    "2018": -2.07,
+    "2019": -0.62,
+    "2020": 2.86,
+    "2021": -4.55,
+    "2022": 0.25,
+    "2023": -3.27,
+    "2024": -2.44,
+    "2025": -0.0
+   },
+   "halves": [
+    -0.82791,
+    -0.31333
+   ]
+  }
+ },
+ "lab": {
+  "format": "stream",
+  "asset": "gold",
+  "horizon_days": 30,
+  "clue_halflife": 60,
+  "active_share": 1.0,
+  "markets": 12,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.74,
+    "se": 0.1,
+    "worlds_better": 0.31,
+    "found": 0.01,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": 0.23,
+    "se": 0.1,
+    "worlds_better": 0.57,
+    "found": 0.1,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 2.09,
+    "se": 0.09,
+    "worlds_better": 0.97,
+    "found": 0.61,
+    "kept_best_months": 101.0
+   },
+   "strong": {
+    "gain": 4.75,
+    "se": 0.1,
+    "worlds_better": 1.0,
+    "found": 1.0,
+    "kept_best_months": 103.0
+   },
+   "misleading": {
+    "gain": -2.37,
+    "se": 0.1,
+    "worlds_better": 0.01,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.38,
+    "se": 0.1,
+    "worlds_better": 0.59,
+    "found": 0.12,
+    "kept_best_months": 98.0
+   },
+   "strong_late": {
+    "gain": 4.7,
+    "se": 0.11,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 103.0
+   },
+   "strong_double_cost": {
+    "gain": 4.61,
+    "se": 0.1,
+    "worlds_better": 1.0,
+    "found": 0.98,
+    "kept_best_months": 103.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.74,
+    "se": 0.1,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 103.0
+   }
+  }
+ },
+ "forecast": null,
+ "best_use": "diversification",
+ "uses_checked": {
+  "primary use": -1.74396
+ },
+ "evidence_needed": "At this error, seeing a true gain of 1 point needs about 54 years of the same kind of data.",
+ "blocker": null,
+ "unblocks": null,
+ "goal": "stay in cash",
+ "evidence_level": "none"
+}

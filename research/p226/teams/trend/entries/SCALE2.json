@@ -1,0 +1,246 @@
+{
+ "code": "SCALE2",
+ "team": "trend",
+ "aim": "Buy in thirds with steps set by the option market, and with an early stop.",
+ "why_unresolved": "Six years, one market, and three good years out of six.",
+ "method_was_ok": "partly: the gain came mostly from holding less.",
+ "missing": "Comparison at equal risk, and other markets.",
+ "fixable": "partly",
+ "fix": "Equal-risk comparison from 2015 and the same rule with past volatility on 162 other markets and coins.",
+ "alternative": "More years of option prices. There are only six.",
+ "methods": [
+  "Return by Death",
+  "Shikamaru",
+  "Poker",
+  "L"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Bitcoin is bought in thirds at 0, 0.5 and 1 normal move, with a stop at half a move and break-even once full. The move is the option market's from June 2019 and past volatility before that.",
+ "best_use": "loss reduction",
+ "goal": "survive",
+ "corrected_result": "+0.63 points a year at equal risk (error 1.47, 90% range -1.81 to +3.00); +1.02 with doubled cost of the change, -0.23 when late, -0.45 without its best year. Forecast or other markets: -0.46 (error 0.44); measured as gain of the rule over MINT's rule on other markets. The option price is not what matters: past volatility gives nearly the same. The rule cuts the ten worst trades most and lowers the worst fall to 12.0%, but without its best year it loses.",
+ "previous_estimate": "First study: +4.55; 3 of 6 years better; +0.82 without the best year. Past volatility did the same (+4.50). This audit: Extra link -.002 (.014), p .55.",
+ "previous_uncertainty": "4.72 points a year",
+ "real": {
+  "window": [
+   "2015-07-20",
+   "2025-06-30"
+  ],
+  "days": 3634,
+  "raw_pp": -0.95135,
+  "raw_se": 1.50512,
+  "eq_pp": 0.62622,
+  "se": 1.46823,
+  "lo": -1.80975,
+  "hi": 2.99585,
+  "p": 0.32525,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -11.97806,
+  "sharpe_mint": 1.8812,
+  "sharpe_new": 1.92539,
+  "by_year": {
+   "2015": -3.34,
+   "2016": -3.81,
+   "2017": -6.2,
+   "2018": 4.68,
+   "2019": 2.09,
+   "2020": 6.49,
+   "2021": -4.51,
+   "2022": 2.45,
+   "2023": -5.78,
+   "2024": 10.21,
+   "2025": 3.96
+  },
+  "without_best_year_pp": -0.44846,
+  "by_market": {
+   "bull": -1.76,
+   "bear": 3.26,
+   "sideways": 1.22,
+   "calm": 1.78,
+   "stormy": -0.53
+  },
+  "kept_best_months": 95.31722,
+  "turnover_per_year": null,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.057,
+   "+0.5": 0.096,
+   "+1": 0.168,
+   "+2": 0.389,
+   "+3": 0.655,
+   "+5": 0.961
+  },
+  "chance_of_seeing_own_size": 0.112,
+  "twin_pp": 0.39493,
+  "x2cost_pp": 1.02362,
+  "late_pp": -0.23287,
+  "over_twin": {
+   "gain": 0.39493,
+   "se": 1.20181,
+   "p": 0.36525,
+   "lo": -1.58937,
+   "hi": 2.31876
+  },
+  "holding_against_mint": {
+   "btc": 0.84574
+  },
+  "neighbours": {
+   "past volatility only": {
+    "eq_pp": 0.51,
+    "se": 1.43
+   },
+   "no stop": {
+    "eq_pp": 0.43,
+    "se": 1.18
+   },
+   "7-day move": {
+    "eq_pp": 0.61,
+    "se": 1.49
+   },
+   "14-day move": {
+    "eq_pp": 0.42,
+    "se": 1.43
+   },
+   "option years only (June 2019 on)": {
+    "eq_pp": 2.57,
+    "se": 2.04
+   },
+   "years of the first study (June 2020 on)": {
+    "eq_pp": 2.47,
+    "se": 2.37
+   }
+  },
+  "poker": {
+   "bitcoin": {
+    "rule": {
+     "trades": 527,
+     "won": 0.37192,
+     "avg_win_pct": 10.2841,
+     "avg_loss_pct": -0.97529,
+     "ev_pct": 3.21227,
+     "ev_se_pct": 0.54419
+    },
+    "mint": {
+     "trades": 527,
+     "won": 0.39658,
+     "avg_win_pct": 11.3409,
+     "avg_loss_pct": -1.87972,
+     "ev_pct": 3.36338,
+     "ev_se_pct": 0.59648
+    },
+    "ten_worst": {
+     "n": 10,
+     "change_pct_a_trade": 10.30401,
+     "se": 1.33939
+    },
+    "other_losers": {
+     "n": 308,
+     "change_pct_a_trade": 0.63467,
+     "se": 0.08654
+    },
+    "winners": {
+     "n": 209,
+     "change_pct_a_trade": -1.80935,
+     "se": 0.19431
+    },
+    "profit_kept_on_best_tenth_pct": 90.7844
+   }
+  }
+ },
+ "lab": {
+  "mode": "replace",
+  "asset": "btc",
+  "worlds": 150,
+  "seed": 7500001,
+  "results": {
+   "noise": {
+    "gain": -0.43,
+    "se": 0.21,
+    "worlds_better": 0.43
+   },
+   "blocks": {
+    "gain": -0.4,
+    "se": 0.15,
+    "worlds_better": 0.38
+   },
+   "wild": {
+    "gain": 0.13,
+    "se": 0.18,
+    "worlds_better": 0.51
+   },
+   "shock": {
+    "gain": 0.09,
+    "se": 0.19,
+    "worlds_better": 0.53
+   },
+   "trending": {
+    "gain": 1.17,
+    "se": 0.15,
+    "worlds_better": 0.75
+   },
+   "reverting": {
+    "gain": -0.26,
+    "se": 0.19,
+    "worlds_better": 0.45
+   }
+  }
+ },
+ "forecast": {
+  "measure": "gain of the rule over MINT's rule on other markets, points a year at 10% risk, pooled by precision (segments of the same years are not fully independent)",
+  "improvement": -0.46316,
+  "se": 0.43922,
+  "p": 0.85418,
+  "n": 315,
+  "periods": [
+   {
+    "name": "gold futures 2001 to mid-2015",
+    "value": -0.59052,
+    "se": 1.12439,
+    "p": 0.6983,
+    "markets": 1
+   },
+   {
+    "name": "practice markets 2001-2014",
+    "value": -0.96477,
+    "se": 0.83649,
+    "p": 0.8748,
+    "markets": 54
+   },
+   {
+    "name": "practice markets 2015-2025",
+    "value": 0.89532,
+    "se": 1.53239,
+    "p": 0.2739,
+    "markets": 54
+   },
+   {
+    "name": "exam markets 2001-2014",
+    "value": -0.19135,
+    "se": 0.98278,
+    "p": 0.5627,
+    "markets": 98
+   },
+   {
+    "name": "exam markets 2015-2025",
+    "value": 0.94281,
+    "se": 1.25958,
+    "p": 0.2227,
+    "markets": 98
+   },
+   {
+    "name": "ten big coins 2018-2025",
+    "value": -1.5278,
+    "se": 1.0708,
+    "p": 0.9253,
+    "markets": 10
+   }
+  ]
+ },
+ "uses_checked": {
+  "loss reduction": 0.63
+ },
+ "evidence_needed": "The window had 9.9 years and an error of 1.47 points. To see a true effect of 1 point a year in 8 cases out of 10 this needs about 133 years. To see an effect as large as the one found (+0.63) it needs about 338 years.",
+ "blocker": null,
+ "unblocks": null,
+ "evidence_level": "estimated"
+}

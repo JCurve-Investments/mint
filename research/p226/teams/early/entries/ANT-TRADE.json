@@ -1,0 +1,199 @@
+{
+ "code": "ANT-TRADE",
+ "team": "early",
+ "previous_estimate": "0 trades in 25; gap to return +0.12 (p 0.19) and +0.19 (p 0.086)",
+ "previous_uncertainty": "0.14 correlation, gold",
+ "real": {
+  "window": [
+   "2022-03-03",
+   "2025-06-30"
+  ],
+  "days": 1216,
+  "raw_pp": -0.12797,
+  "raw_se": 1.59737,
+  "eq_pp": -0.37271,
+  "se": 1.5322,
+  "lo": -2.96338,
+  "hi": 2.07897,
+  "p": 0.57375,
+  "worst_fall_mint": -10.57353,
+  "worst_fall_new": -9.25633,
+  "sharpe_mint": 1.48485,
+  "sharpe_new": 1.45629,
+  "by_year": {
+   "2022": 1.78,
+   "2023": -4.1,
+   "2024": 1.06,
+   "2025": 0.01
+  },
+  "without_best_year_pp": -0.98408,
+  "by_market": {
+   "bull": -2.89,
+   "bear": -1.73,
+   "sideways": 5.44,
+   "calm": -4.5,
+   "stormy": 3.75
+  },
+  "kept_best_months": 96.96328,
+  "turnover_per_year": null,
+  "capital_share": 1.44251,
+  "chance_of_seeing": {
+   "+0.1": 0.057,
+   "+0.5": 0.094,
+   "+1": 0.161,
+   "+2": 0.367,
+   "+3": 0.623,
+   "+5": 0.947
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "x2cost_pp": -1.25607,
+  "alone": {
+   "per_year_pct": -0.95486,
+   "sharpe": -0.46525,
+   "sharpe_all_years": -0.454,
+   "first": "2022-01-01",
+   "link_with_mint": -0.07759
+  },
+  "poker": {
+   "trades": 110,
+   "won": 0.47273,
+   "avg_win_pct": 0.35058,
+   "avg_loss_pct": -0.42401,
+   "ev_pct": -0.05784,
+   "ev_se_pct": 0.05876
+  }
+ },
+ "forecast": {
+  "link": 0.20047,
+  "se": 0.16487,
+  "p": 0.11201,
+  "n": 55,
+  "periods": [
+   {
+    "name": "Bitcoin",
+    "value": 0.20047,
+    "se": 0.16487
+   },
+   {
+    "name": "gold",
+    "value": 0.15754,
+    "se": 0.12321
+   }
+  ],
+  "gold": 0.15754,
+  "gold_se": 0.12321,
+  "note": "Too few days to split into periods. Bitcoin and gold are the two markets."
+ },
+ "lab": {
+  "format": "direction",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 1,
+  "active_share": 0.06,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.52,
+    "se": 0.08,
+    "worlds_better": 0.25,
+    "found": 0.03,
+    "kept_best_months": 98.0
+   },
+   "weak": {
+    "gain": 0.59,
+    "se": 0.08,
+    "worlds_better": 0.73,
+    "found": 0.16,
+    "kept_best_months": 99.0
+   },
+   "moderate": {
+    "gain": 2.13,
+    "se": 0.08,
+    "worlds_better": 0.99,
+    "found": 0.7,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 4.21,
+    "se": 0.07,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 103.0
+   },
+   "as_measured": {
+    "gain": 1.42,
+    "se": 0.07,
+    "worlds_better": 0.94,
+    "found": 0.41,
+    "kept_best_months": 100.0
+   },
+   "misleading": {
+    "gain": -1.97,
+    "se": 0.09,
+    "worlds_better": 0.04,
+    "found": 0.0,
+    "kept_best_months": 96.0
+   },
+   "fading": {
+    "gain": 0.64,
+    "se": 0.08,
+    "worlds_better": 0.76,
+    "found": 0.13,
+    "kept_best_months": 99.0
+   },
+   "strong_late": {
+    "gain": 1.4,
+    "se": 0.08,
+    "worlds_better": 0.92,
+    "found": 0.41,
+    "kept_best_months": 100.0
+   },
+   "strong_double_cost": {
+    "gain": 3.82,
+    "se": 0.08,
+    "worlds_better": 1.0,
+    "found": 0.98,
+    "kept_best_months": 103.0
+   },
+   "strong_in_crashes": {
+    "gain": 4.24,
+    "se": 0.09,
+    "worlds_better": 1.0,
+    "found": 0.99,
+    "kept_best_months": 103.0
+   }
+  },
+  "note": "Clue acts on few days. The lab counts a link over all days, so its strengths weak, moderate and strong are very strong on the active days. as_measured uses our active-day link times the root of the active share."
+ },
+ "uses_checked": {
+  "direction": {
+   "eq_pp": -0.37271,
+   "se": 1.5322,
+   "secondary": false
+  }
+ },
+ "aim": "Learn whether trading Bitcoin or gold ahead of the expected surprise pays.",
+ "why_unresolved": "The old threshold was never met, so no trade was made.",
+ "method_was_ok": "no: the rule could not act",
+ "missing": "A rule that acts on every release",
+ "fixable": "yes",
+ "fix": "No threshold: size follows the gap, on every release.",
+ "alternative": "Trade the odds contract itself (entry ANT-GAP)",
+ "methods": [
+  "Poker",
+  "Byakugan"
+ ],
+ "test_kind": "corrected retest",
+ "test": "Hold Bitcoin and gold over the release day, against the expected surprise, sized by the gap. 55 days from 2022.",
+ "corrected_result": "The links lean right (Bitcoin .20, gold .16, errors .17 and .12), but 110 trades lost .06% each after costs. Money: -0.37 points a year at equal risk, error 1.53, 90% range -2.96 to +2.08.",
+ "best_use": "direction",
+ "evidence_needed": "About 200 release days at this link. There are 16 usable a year. Error 1.53 points a year over 3 years. To see +1 point: about 48 years like these; to see its own size (-0.37): about 348 years.",
+ "goal": "win more than lose",
+ "evidence_level": "none",
+ "blocker": "Market odds start in 2022",
+ "unblocks": "Survey forecasts for older releases"
+}

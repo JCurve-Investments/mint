@@ -1,0 +1,183 @@
+{
+ "real": {
+  "window": [
+   "2017-09-01",
+   "2025-06-30"
+  ],
+  "days": 2860,
+  "raw_pp": 0.00321,
+  "raw_se": 0.04077,
+  "eq_pp": 0.00259,
+  "se": 0.04287,
+  "lo": -0.05807,
+  "hi": 0.0792,
+  "p": 0.5295,
+  "worst_fall_mint": -16.0126,
+  "worst_fall_new": -16.03843,
+  "sharpe_mint": 1.62135,
+  "sharpe_new": 1.62154,
+  "by_year": {
+   "2017": -0.01,
+   "2018": -0.03,
+   "2019": -0.01,
+   "2020": -0.03,
+   "2021": 0.04,
+   "2022": 0.15,
+   "2023": -0.24,
+   "2024": 0.12,
+   "2025": 0.03
+  },
+  "without_best_year_pp": -0.01934,
+  "by_market": {
+   "bull": 0.05,
+   "bear": -0.01,
+   "sideways": -0.03,
+   "calm": -0.02,
+   "stormy": 0.02
+  },
+  "kept_best_months": 99.93859,
+  "turnover_per_year": null,
+  "capital_share": 0.0,
+  "chance_of_seeing": {
+   "+0.1": 0.754,
+   "+0.5": 1.0,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.057,
+  "x2cost_pp": -0.13408,
+  "late_pp": -0.11772,
+  "orders": 991,
+  "orders_a_year": 126.5645,
+  "filled": 0.94652,
+  "saved_a_order_pct": 0.00091,
+  "saved_a_order_se_pct": 0.00437,
+  "note": "x2cost here = no saving from resting; late = the order goes in 5 minutes later",
+  "neighbours": {
+   "5 minutes": {
+    "eq_pp": -0.0,
+    "se": 0.02
+   },
+   "60 minutes": {
+    "eq_pp": -0.02,
+    "se": 0.06
+   },
+   "saving .03% (Kraken)": {
+    "eq_pp": 0.07,
+    "se": 0.04
+   }
+  },
+  "poker": {
+   "trades": 991,
+   "won": 0.94753,
+   "avg_win_pct": 0.01999,
+   "avg_loss_pct": -0.3435,
+   "ev_pct": 0.00091,
+   "ev_se_pct": 0.00437
+  }
+ },
+ "forecast": {
+  "measure": "saving of each order, % of its size, against buying or selling at once",
+  "improvement": -0.00551,
+  "se": 0.00193,
+  "p": 0.99785,
+  "n": 7160,
+  "periods": [
+   {
+    "name": "Bitcoin, MINT's own orders",
+    "value": 0.00091,
+    "se": 0.00437,
+    "n": 991,
+    "filled": 0.94652
+   },
+   {
+    "name": "ETH",
+    "value": -0.01416,
+    "se": 0.00713,
+    "n": 889,
+    "filled": 0.93926
+   },
+   {
+    "name": "XRP",
+    "value": -0.01067,
+    "se": 0.00658,
+    "n": 895,
+    "filled": 0.95084
+   },
+   {
+    "name": "BNB",
+    "value": -0.00913,
+    "se": 0.00468,
+    "n": 1084,
+    "filled": 0.9428
+   },
+   {
+    "name": "LTC",
+    "value": 0.00155,
+    "se": 0.00393,
+    "n": 997,
+    "filled": 0.96289
+   },
+   {
+    "name": "ADA",
+    "value": -0.01135,
+    "se": 0.00643,
+    "n": 701,
+    "filled": 0.94579
+   },
+   {
+    "name": "SOL",
+    "value": -0.00194,
+    "se": 0.00956,
+    "n": 385,
+    "filled": 0.97922
+   },
+   {
+    "name": "DOGE",
+    "value": -0.00884,
+    "se": 0.00668,
+    "n": 658,
+    "filled": 0.95137
+   },
+   {
+    "name": "LINK",
+    "value": -0.03465,
+    "se": 0.01345,
+    "n": 560,
+    "filled": 0.94107
+   }
+  ]
+ },
+ "lab": {
+  "mode": "orders",
+  "asset": "btc",
+  "worlds": 8000,
+  "seed": 5,
+  "maker": "8,000 made-up half hours, second by second, one buy order each; points a year at MINT's own turnover",
+  "results": {
+   "noise": {
+    "gain": 0.005,
+    "se": 0.009,
+    "worlds_better": 0.97
+   },
+   "wild": {
+    "gain": -0.003,
+    "se": 0.011,
+    "worlds_better": 0.97
+   },
+   "trending": {
+    "gain": -0.168,
+    "se": 0.018,
+    "worlds_better": 0.95
+   },
+   "reverting": {
+    "gain": 0.102,
+    "se": 0.004,
+    "worlds_better": 0.98
+   }
+  }
+ },
+ "uses": null
+}

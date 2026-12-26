@@ -1,0 +1,191 @@
+{
+ "code": "ANT-WIDTH",
+ "team": "early",
+ "previous_estimate": "Bitcoin p 0.091, gold 0.72",
+ "previous_uncertainty": "not reported",
+ "real": {
+  "window": [
+   "2019-06-12",
+   "2025-06-30"
+  ],
+  "days": 2211,
+  "raw_pp": -2.02605,
+  "raw_se": 0.64783,
+  "eq_pp": -1.68667,
+  "se": 0.49643,
+  "lo": -2.45883,
+  "hi": -0.83871,
+  "p": 0.9985,
+  "worst_fall_mint": -10.58512,
+  "worst_fall_new": -11.61887,
+  "sharpe_mint": 1.67127,
+  "sharpe_new": 1.54945,
+  "by_year": {
+   "2019": 0.16,
+   "2020": -3.39,
+   "2021": -1.42,
+   "2022": -1.33,
+   "2023": -0.89,
+   "2024": -3.0,
+   "2025": -0.34
+  },
+  "without_best_year_pp": -1.8439,
+  "by_market": {
+   "bull": -3.07,
+   "bear": -0.4,
+   "sideways": -1.51,
+   "calm": -2.39,
+   "stormy": -1.03
+  },
+  "kept_best_months": 98.18633,
+  "turnover_per_year": 1.37968,
+  "capital_share": null,
+  "chance_of_seeing": {
+   "+0.1": 0.074,
+   "+0.5": 0.262,
+   "+1": 0.644,
+   "+2": 0.991,
+   "+3": 1.0,
+   "+5": 1.0
+  },
+  "chance_of_seeing_own_size": 0.05,
+  "twin_pp": -1.70086,
+  "x2cost_pp": -1.91581,
+  "over_twin": {
+   "gain": -1.70086,
+   "se": 0.48754,
+   "p": 0.99875,
+   "lo": -2.45728,
+   "hi": -0.87002
+  }
+ },
+ "forecast": {
+  "link": 0.01797,
+  "se": 0.08666,
+  "p": 0.41787,
+  "n": 183,
+  "periods": [
+   {
+    "name": "2019-06-12 to 2022-08-05",
+    "value": 0.10448,
+    "se": 0.07826
+   },
+   {
+    "name": "2022-08-05 to 2025-06-18",
+    "value": -0.03473,
+    "se": 0.13068
+   }
+  ],
+  "price_level_link": 0.15862
+ },
+ "lab": {
+  "format": "derisk",
+  "asset": "btc",
+  "horizon_days": 1,
+  "clue_halflife": 1,
+  "active_share": 0.05,
+  "markets": 1,
+  "extra_late": 0,
+  "worlds": 150,
+  "maker": "wild/shock (final exam)",
+  "seed": 7000001,
+  "results": {
+   "none": {
+    "gain": -0.05,
+    "se": 0.02,
+    "worlds_better": 0.35,
+    "found": 0.04,
+    "kept_best_months": 100.0
+   },
+   "weak": {
+    "gain": 0.13,
+    "se": 0.02,
+    "worlds_better": 0.73,
+    "found": 0.19,
+    "kept_best_months": 100.0
+   },
+   "moderate": {
+    "gain": 0.36,
+    "se": 0.02,
+    "worlds_better": 0.95,
+    "found": 0.57,
+    "kept_best_months": 100.0
+   },
+   "strong": {
+    "gain": 0.65,
+    "se": 0.03,
+    "worlds_better": 0.99,
+    "found": 0.85,
+    "kept_best_months": 101.0
+   },
+   "as_measured": {
+    "gain": -0.01,
+    "se": 0.02,
+    "worlds_better": 0.43,
+    "found": 0.03,
+    "kept_best_months": 100.0
+   },
+   "misleading": {
+    "gain": -0.28,
+    "se": 0.02,
+    "worlds_better": 0.13,
+    "found": 0.0,
+    "kept_best_months": 99.0
+   },
+   "fading": {
+    "gain": 0.11,
+    "se": 0.02,
+    "worlds_better": 0.71,
+    "found": 0.12,
+    "kept_best_months": 100.0
+   },
+   "strong_late": {
+    "gain": 0.23,
+    "se": 0.02,
+    "worlds_better": 0.85,
+    "found": 0.27,
+    "kept_best_months": 100.0
+   },
+   "strong_double_cost": {
+    "gain": 0.64,
+    "se": 0.03,
+    "worlds_better": 1.0,
+    "found": 0.87,
+    "kept_best_months": 101.0
+   },
+   "strong_in_crashes": {
+    "gain": 0.63,
+    "se": 0.03,
+    "worlds_better": 0.99,
+    "found": 0.81,
+    "kept_best_months": 101.0
+   }
+  },
+  "note": "Clue acts on few days. The lab counts a link over all days, so its strengths weak, moderate and strong are very strong on the active days. as_measured uses our active-day link times the root of the active share."
+ },
+ "uses_checked": {
+  "loss reduction": {
+   "eq_pp": -1.68667,
+   "se": 0.49643,
+   "secondary": false
+  }
+ },
+ "aim": "Learn whether wide disagreement before a release foretells a big move.",
+ "why_unresolved": "Few events; useful for risk only.",
+ "method_was_ok": "partly: odds are too short",
+ "missing": "Option prices, which have a longer history",
+ "fixable": "yes",
+ "fix": "Used one-day Bitcoin option prices on 183 releases from 2019.",
+ "alternative": "Set the size of every day from option prices, not only release days",
+ "methods": [
+  "Observation Haki",
+  "Pokemon"
+ ],
+ "test_kind": "corrected retest",
+ "test": "MINT's Bitcoin is halved on releases when the option price is in the top third of earlier ones, against random releases.",
+ "corrected_result": "Options price ordinary days well (link .19), but on release days the extra price says little (link .02, error .09). Halving costs money because releases pay while MINT holds. Money: -1.69 points a year at equal risk, error 0.50, 90% range -2.46 to -0.84.",
+ "best_use": "loss reduction",
+ "evidence_needed": "None for halving. The price of options is a fair gauge of risk, not a reason to leave. Error 0.50 points a year over 6 years. To see +1 point: about 9 years like these; to see its own size (-1.69): about 3 years.",
+ "goal": "survive",
+ "evidence_level": "none"
+}
