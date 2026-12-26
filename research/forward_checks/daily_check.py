@@ -49,7 +49,7 @@ RULES = {
     "xkvkx8": [REF + x for x in ("RULES.md", "refined.py", "log/frozen.json")],
 }
 OTHER = ["x4xtlq", "egg5ej", "gk1a1j", "tjn2iv"]
-GROW_ONLY = [("1hg7pr", V1 + "log/decisions.csv"), ("5ehhq1", L200 + "log/decisions.csv"), ("evowtm", HYB + "log/journal.csv"), ("evowtm", SH + "log/decisions.csv"),
+GROW_ONLY = [("1hg7pr", V1 + "log/decisions.csv"), ("5ehhq1", L200 + "log/decisions.csv"), ("1hg7pr", V1 + "log/daily.csv"), ("5ehhq1", L200 + "log/daily.csv"), ("evowtm", HYB + "log/journal.csv"), ("evowtm", SH + "log/decisions.csv"),
              ("ee9zkn", CAR + "log/decisions.csv"), ("ee9zkn", ONE + "log/decisions.csv"), ("5zn00n", DIPS + "log/decisions.csv"),
              ("vfmj4x", RES2 + "log/daily.csv"), ("vfmj4x", MIX + "log/inputs.csv"), ("vfmj4x", MIX + "log/daily.csv"),
              ("xkvkx8", REF + "log/inputs.jsonl"), ("xkvkx8", REF + "log/daily.csv")]
@@ -95,6 +95,16 @@ def six_hourly(first, now, grace=75):
     return out
 
 
+def odd(b, f, far):
+    """prices kept by a test, of its last ten marks, that are no price or lie far from the one before"""
+    try:
+        px = {k: float(v) for k, v in json.loads(show(b, f)).items()}
+    except (AttributeError, TypeError, ValueError):
+        return [f"{f.split('/')[-1]} can't be read"]
+    k = sorted(px)
+    return [f"{b} {px[b]}" for a, b in list(zip(k, k[1:]))[-10:] if not (px[b] > 0 and px[a] > 0 and abs(px[b] / px[a] - 1) <= far)]
+
+
 def checks(now):
     """Yield (test, what is missing or '') for everything expected by `now` (built for a run at about 13:20 UTC)."""
     D, Y = now.date(), now.date() - DAY
@@ -103,6 +113,8 @@ def checks(now):
     for name, b, p, first in (("FWD-V1", "1hg7pr", V1, "2026-12-23T12:00:00+00:00"), ("FWD-LONG200", "5ehhq1", L200, "2026-12-24T18:00:00+00:00")):
         R = rows(b, p + "log/decisions.csv")
         yield name, miss(six_hourly(first, now), {r["decision_utc"] for r in R})
+        yield name + " result", miss([y], {r["day"] for r in rows(b, p + "log/daily.csv")})
+        yield name + " prices", ", ".join(odd(b, p + "data/btc_6h.json", .25) + odd(b, p + "data/gold.json", .10))
     H = {(r["date"], r["asset"], r["model"]) for r in rows("evowtm", HYB + "log/journal.csv")}
     S = {(r["date"], r["strategy"]) for r in rows("evowtm", SH + "log/decisions.csv")}
     gold = traded(Y)                     # gold gets a decision after each New York session
