@@ -32,6 +32,14 @@ A day is a UTC day. Coins are valued at its end, funds at that day's New York cl
 - A payout that Yahoo names only after its day was saved is booked with the next close and said in the row. A close more than 40% away from the last one without a split waits up to five days for the split.
 - More than 5% of days with a remark: no verdict. Remarks that do not count, because they cannot favour the judged accounts: the same rule read from FWD-LONG200, a silent crash record booked as zero, and a missing close or late payout of SHRIX, which no judged account holds.
 
+**Added before the first day (repairs of 26 December 2026); where these differ from the lines above, these hold.**
+- FWD-V1 is also silent when its branch or files can't be read.
+- A day on which the account that is read logged no Bitcoin decision at 00, 06, 12 or 18 UTC is marked as missing and counts toward the 5%, whatever the test's own daily row says.
+- A Coinbase hourly price that is over 25% away from both the hour before and the hour after is replaced by the price of the hour before, with a remark that counts. A price that is zero, negative or not a number is a missing price.
+- An hour without a Coinbase trade keeps the last trade before it, at most 6 hours old. If that is not enough, the mark waits until it is 3 days old and then takes the last trade of the 48 hours before it, with a remark that counts.
+- A fund close is held back when it is more than 40% below or more than 60% above the last one. If it still is, without a split, after five days, it is taken, with a remark. It counts, except for SHRIX.
+- "All starting in cash" holds for the accounts with own positions. Best MINT, MINT + 200-day, GROWTH and the 60% account start with $10,000 in whatever the two running tests hold at 00:00 UTC on 1 January 2027, without a cost for entering it.
+
 ## What is judged
 Two primary questions: **CORE without SHRIX, and GROWTH, each against Best MINT held together with T-bills at the same planned swing.** Planned swings a year (past test, crash orders at zero): Best MINT 14.2, CORE 8.7 in both forms, GROWTH 12.3, SPREAD 12.8. So CORE without SHRIX is compared with .613 Best MINT + .387 T-bills, GROWTH with .866 + .134. The shares never change.
 Looks after 12, 24 and 36 complete months only (`mix.py look`). Monthly differences, one-sided Student p. Pass: below .0083 (5% over two questions and three looks). Worse with the same certainty: stop. After 36 months: "not proven" and end. SPREAD and the original CORE are shown, never judged. Totals may be reported at any time, a gain over the benchmark only at a look.
@@ -57,3 +65,24 @@ The failure of an exchange or fund, taxes, whether AP's country allows these US 
 First freeze 25 December 2026, 12:00 UTC. An independent reviewer then found eight faults in the calendar and in the handling of late or broken data (../review/books/REVIEW.md); none changes a weight, a cost, a question or a pass mark. They were mended and the files frozen again the same day, a week before the first scored day. No row had been written.
 
 **Third freeze, 25 December 2026, on AP's decision** ("make the primary paper test use accessible investments, without the $25 million insurance fund. Preserve the original for comparison"). Changed: which form of CORE is judged, and, so that an account nobody judges can neither stop nor void the test, the handling of missing SHRIX prices described above. Not changed: every weight, cost, trading rule, pass mark, look, early mark and the .613 benchmark share. Over the replay, all 14,049 rows of all seven accounts are identical before and after. No row had been written. The files as frozen before are kept in `original/`.
+
+## Rescue rule
+**Rescue rule, fixed on 26 December 2026, before anybody knows whom it helps.** It applies to FWD-V1, FWD-LONG200, FWD-REFINED and FWD-MIX. It must be used whenever its condition is met and never otherwise; nobody may look at a result to decide.
+
+**1. Coinbase hole.** Condition: Coinbase's hourly candles show no trade in a whole 6-hour block (00-06, 06-12, 12-18 or 18-24 UTC), later hours have trades, and this is still so 24 hours after the first later trade. Then for each missing 6-hour mark the close of the last hourly Coinbase candle that ended at or before the mark is entered, once, in `data/btc_6h.json` of FWD-V1 and of FWD-LONG200, the same number in both, in one commit each that names mark, price and candle. Only missing marks may be added; no saved price changes, and no missed decision is added later, so the day counts as missing. If that candle ended more than 48 hours before the mark, rule 2 applies.
+
+**2. Dead source.** Condition: a program can't finish a day because one source has given it no usable answer in any scheduled run for 7 days in a row. Then the substitute in this list is used, and no other:
+
+| Dead | Substitute |
+|---|---|
+| T-bills at Yahoo (^IRX) | FRED DTB3, the newest rate up to that day |
+| T-bills at FRED (DTB3) | Yahoo ^IRX, the newest close up to that day |
+| Kraken funding, in FWD-V1 and FWD-LONG200 | zero, the day marked void, as those programs already do for an empty answer |
+| Coinbase prices or quotes | Kraken Futures mark price of PF_XBTUSD, hourly close, also as the quote |
+| Gold or fund closes at Yahoo; the log of FWD-LONG200 | none: the record ends with its last complete day and gets no verdict from later looks |
+
+A copy of the program with "-R" added to its name, on a new branch, starts from a copy of the whole log and goes on with the first missing day. Only the dead source is changed. The old log is closed and stays as it is. Programs that read a rescued test go on as "-R" copies in the same way, changed only in which branch and rules mark they read. The copy is frozen and pushed within 14 days after the condition is met; otherwise the record ends. Missed decisions are not made up; positions stay as last logged. The old source is not used again, even if it returns. Old and new days are one record with the same looks, pass marks and end.
+
+**3. Counting.** Every day that uses a substitute gets a remark. It counts toward the 5%, except a T-bill rate from the other of the two sources above. So a source that stays dead usually means: the record is shown, but there is no verdict.
+
+**Repair of 26 December 2026, before the first scored day, approved by AP the same day (decision 27).** Only the handling of missing, refused or wrong source data and of missed decisions changed. No trading rule, cost, account, look or pass mark changed. The files as they stood before are in `before_repair_26dec/`. Faults, tests and the independent review: `research/engineer/faults` and `research/engineer/review/patches` on branch claude/project-thread-qfgrbp.
