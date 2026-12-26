@@ -28,6 +28,7 @@ RISK, VOL, BRK, PIC = "research/resurrect/risk_report/", "research/volopt/fwdvol
 MON, RES, REG = "research/p226/monthend_forward/", "research/grand/forward_reserve/", "research/grand/forward_regulated/"
 RES2, MIX, JOB = "research/grand/forward_reserve2/", "research/grand3/forward_mix/", "research/grand3/record_job/"
 REF, ALARM, CMP = "research/refine/forward/", "research/refine/alarm/", "research/compare/forward/"
+LRN = "research/intelligence/"
 # branch -> files that must not change
 RULES = {
     "1hg7pr": [V1 + "FWD_V1_PREREG.md", V1 + "live.py", V1 + "log/config.json", "research/ideal/forward/tracker.py"],
@@ -48,13 +49,16 @@ RULES = {
               + [JOB + x for x in ("bids/record_fixed.py", "crash/record_fixed.py", "log/frozen.json")],
     "xkvkx8": [REF + x for x in ("RULES.md", "refined.py", "log/frozen.json")],
     "vwnqja": [CMP + x for x in ("RULES.md", "compare.py", "refined.py", "mix.py", "log/frozen.json")],
+    "9qlxga": [LRN + x for x in ("core.py", "forecast.py", "learner.py", "walk.py", "stream.py", "mistakes.py", "score.py", "live.py", "measure.py", "STANDARD.md", "standards.json",
+                                 "data/btc_past.json", "data/gold_past.json", "live/config.json")],
 }
 OTHER = ["x4xtlq", "egg5ej", "gk1a1j", "tjn2iv"]
 GROW_ONLY = [("1hg7pr", V1 + "log/decisions.csv"), ("5ehhq1", L200 + "log/decisions.csv"), ("1hg7pr", V1 + "log/daily.csv"), ("5ehhq1", L200 + "log/daily.csv"), ("evowtm", HYB + "log/journal.csv"), ("evowtm", SH + "log/decisions.csv"),
              ("ee9zkn", CAR + "log/decisions.csv"), ("ee9zkn", ONE + "log/decisions.csv"), ("5zn00n", DIPS + "log/decisions.csv"),
              ("vfmj4x", RES2 + "log/daily.csv"), ("vfmj4x", MIX + "log/inputs.csv"), ("vfmj4x", MIX + "log/daily.csv"),
              ("xkvkx8", REF + "log/inputs.jsonl"), ("xkvkx8", REF + "log/daily.csv"), ("xkvkx8", ALARM + "log/checks.csv"),
-             *(("vwnqja", CMP + "log/" + x) for x in ("decisions.csv", "trend_daily.csv", "core_daily.csv", "trend_trades.csv", "core_trades.csv", "trend_inputs.jsonl", "core_inputs.jsonl"))]
+             *(("vwnqja", CMP + "log/" + x) for x in ("decisions.csv", "trend_daily.csv", "core_daily.csv", "trend_trades.csv", "core_trades.csv", "trend_inputs.jsonl", "core_inputs.jsonl")),
+             *(("9qlxga", LRN + f"live/{x}.jsonl") for x in ("inputs", "sizes", "forecasts", "daily", "lessons", "faults", "looks"))]
 GROW_DIRS = [("vfmj4x", JOB + "log/bids"), ("vfmj4x", JOB + "log/crash")]      # one file a month, each may only grow
 
 
@@ -164,6 +168,17 @@ def checks(now):
             far -= DAY
         late = far.isoformat() >= "2027-01-04" and not any(r["day"] >= far.isoformat() for r in rows("vwnqja", CMP + "log/core_daily.csv"))
         yield "FWD-COMPARE CORE", f"no row since {far}" if late else ""
+    learn = lambda f: [json.loads(x) for x in show("9qlxga", LRN + f"live/{f}.jsonl").splitlines() if x.strip()]  # noqa: E731
+    if d >= "2026-12-31":                 # run at 06:46 UTC: tomorrow's Bitcoin size, and on every weekday today's gold size
+        yield "FWD-LEARN sizes", miss([("btc", (D + DAY).isoformat())] + [("gold", d)] * (D.weekday() < 5), {(r["asset"], r["for"]) for r in learn("sizes")})
+    if d >= "2027-01-01":
+        R, s = learn("forecasts"), Y - DAY
+        while not traded(s):              # a gold close can reach the free source a day late
+            s -= DAY
+        old = s.isoformat() >= "2027-01-01" and not any(r["asset"] == "gold" and r["made_at"] >= s.isoformat() for r in R)
+        yield "FWD-LEARN forecasts", miss([("btc", d)], {(r["asset"], r["made_at"]) for r in R}) + (f" gold: none since {s}" if old else "")
+    if d >= "2027-01-05":
+        yield "FWD-LEARN finished days", "" if any(r["day"] >= (D - 3 * DAY).isoformat() for r in learn("daily")) else f"no row since {D - 3 * DAY}"
     marks = [r["moment"] for r in rows("xkvkx8", ALARM + "log/checks.csv") if "T" in r["moment"]]      # runs at 00:31 and 12:31 UTC
     old = (now - dt.timedelta(hours=30)).strftime("%Y-%m-%dT%H:%M")
     yield "Price alarm", "" if marks and max(marks) >= old else f"no price checked since {max(marks) if marks else 'the start'}"
