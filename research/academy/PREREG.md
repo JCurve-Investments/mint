@@ -59,3 +59,6 @@ T2: about 0 everywhere, because a rise that has lasted 30 days is mostly above t
 **E1 is the surprise:** no gain in its target worlds, but +.037 (.004) Sharpe on 419 other markets and +.049 (.049) on ten coins; past -.3 (.7 to 1.1). It goes on.
 Evolution: all three runs switched the 200-day rule off, wanted a zone of .25 to .5 and two of three the shortest look-back allowed (15 days). Training gain 2 to 4. Suspicion: the worlds' own leg lengths. GC = the mean of the three (look-back 19, no 200-day rule, target .42, brake .17, zone .38, crash .10).
 Development bank (seeds 8001+, wider ranges): 6, 2, no 200-day rule (N2), T1, E1, E1 with N2 (EN), OP, G1, G2, G3, GC. **Then frozen for the hidden bank: whatever passes here, and in any case N2, T1, E1, EN, OP and GC**, so that failures are measured too. No number changes after this.
+
+## Freeze, 26 December 2026, before the hidden bank was opened
+Development bank repeats training: N2 +.6, T1 +.2, E1 +.1, EN +.7, OP +.2, GC +.8, G1 to G3 +.8 to +1.3 (mean over families). Frozen and sent to the hidden bank, 48 histories a world, one look: job `hidden` in run.py (code hash = this commit). Expected by me: OP holds (arithmetic), N2 holds partly, evolution fails outside worlds with short legs.
