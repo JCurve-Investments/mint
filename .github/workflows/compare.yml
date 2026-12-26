@@ -5,14 +5,14 @@
 name: Paper comparison
 
 on:
-  schedule:
-    - cron: "24,44 0,6,12,18 * * *"    # after the six-hourly decisions
-    - cron: "5,20,50 13 * * *"         # after the daily rows of the other tests
-    - cron: "4,16,31 19,20 * * *"      # between 15:00 and 16:00 New York, summer and winter: CORE's Bitcoin decision before the close
+  workflow_run:                        # after MINT's own run, which starts every 5 minutes: GitHub's own schedule skips most runs
+    workflows: [MINT]
+    types: [completed]
+  schedule:                            # second chance
+    - cron: "24,44 0,6,12,18 * * *"
+    - cron: "5,20,50 13 * * *"
+    - cron: "4,16,31 19,20 * * *"
   workflow_dispatch: {}
-  push:
-    branches: [claude/project-thread-vwnqja]
-    paths: [.github/workflows/compare.yml]
 
 permissions:
   contents: write
@@ -27,16 +27,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - name: Is it time?
+        id: due
+        # After the six-hourly decisions, after the daily rows of the other tests, and between 15:00 and 16:00 New York (CORE decides before the close).
+        run: |
+          h=$((10#$(date -u +%H))); m=$((10#$(date -u +%M))); ny=$(TZ=America/New_York date +%H)
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || { [ $((h % 6)) = 0 ] && [ "$m" -ge 11 ]; } || [ "$h" = 13 ] || { [ "$ny" = 15 ] && [ "$m" -ge 1 ]; }; then echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.due.outputs.go == 'yes'
+        uses: actions/checkout@v5
         with:
           ref: claude/project-thread-vwnqja
-      - uses: actions/setup-python@v6
+      - if: steps.due.outputs.go == 'yes'
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Update the paper accounts and the page's data
+        if: steps.due.outputs.go == 'yes'
         run: sh research/compare/update.sh
       - name: Save to the branch
-        if: always()
+        if: ${{ !cancelled() && steps.due.outputs.go == 'yes' }}
         run: |
           git config user.name "mint-bot"
           git config user.email "mint-bot@users.noreply.github.com"

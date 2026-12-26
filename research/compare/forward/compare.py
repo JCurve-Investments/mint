@@ -35,6 +35,9 @@ SCALE = {GROWTH: .867, FULL: .983, CORE: .576}    # planned swing over Best MINT
 LOOKS, PASS, MAX_BAD = (12, 24, 36), .05 / 9, .05
 ON_TIME = 60                                      # minutes
 FUNDS = ("IBIT", "BITI", "GLDM")
+LATE_TRADE, NO_QUOTE = "a trade was written down late", "a trade had no live quote, so the modelled price was used"
+ALARM = {GROWTH: 25., FULL: 25., CORE: 15.}       # fall from the best close, in percent, that is reported at once
+HURDLE = .38                                      # points a year that Best MINT's log charges too much (FWD-REFINED's rules), times the account's share
 CORE_POOLS = dict(trend=.60, res=.20, bill=.10, crash=.10)
 CORE_BTC, CORE_GOLD, ZONE, BILL_FEE = .0008, .0005, .02, .0025
 
@@ -77,8 +80,9 @@ def own_decisions(rows, log, closes, now, quote):
             if r is None:
                 raise Late(f"FWD-LONG200 has no decision for {b} before the start")
             e, k = float(r["book_equity"]), float(r["book_peak"])
+            was = repr(F.gold_at(dict(decisions=old), r["note"])) if b == "gold" else r["held_weight"]      # what gold's running session still holds
             new.append(dict(decision_utc=r["decision_utc"], logged_utc=stamp(now), on_time=1, account=FULL, book=b, signal=r["signal"], price=r["price"], volatility=r["volatility"],
-                            below_200=int("below 200" in r["reason"]), brake=int(e < .85 * k), index=repr(e), peak=repr(k), wished=r["target_weight"], held_before=r["held_weight"], held_weight=r["held_weight"],
+                            below_200=int("below 200" in r["reason"]), brake=int(e < .85 * k), index=repr(e), peak=repr(k), wished=r["target_weight"], held_before=was, held_weight=r["held_weight"],
                             quote="", session=r["note"] if b == "gold" else "", reason="start: taken over from the 200-day account", source_hash=r["hash"]))
     have = {(r["decision_utc"], r["book"]) for r in mine()}
     for r in rows:
@@ -93,7 +97,7 @@ def own_decisions(rows, log, closes, now, quote):
             e, k = float(s0["index"]), float(s0["peak"])
             days = sorted(d for d in closes if s0["session"] <= d <= r["note"])
             for a, b in zip(days, days[1:]):
-                e *= 1 + F.gold_at(dict(decisions=[dict(book="gold", note=x["session"], decision_utc=x["decision_utc"], held_weight=x["held_weight"]) for x in mine() if x["book"] == "gold"]), a) * (closes[b] / closes[a] - 1)
+                e *= 1 + F.gold_at(dict(decisions=[dict(book="gold", note="", decision_utc="", held_weight=s0["held_before"])] + [dict(book="gold", note=x["session"], decision_utc=x["decision_utc"], held_weight=x["held_weight"]) for x in mine() if x["book"] == "gold"]), a) * (closes[b] / closes[a] - 1)
                 k = max(k, e)
         else:
             e = float(o["index"]) * (1 + held * (px / float(o["price"]) - 1))
@@ -261,7 +265,7 @@ class Trend(F.Account, Notes):
         if self.repaired and self.bare and self.now < self.stay:
             return
         w *= self.size
-        v, was, cause = self.value(px), (self.cx, self.ck, self.q), "reopened after the refill" if self.bare else "decision" if w != self.w else "daily reset"
+        v, was, cause = self.value(px), (self.cx, self.ck, self.q), "reopened after the refill" if self.bare else "start" if self.now == 0 else "decision" if w != self.w else "daily reset"
         super().bitcoin(px, w, vol, midnight, gap)
         k = v - self.value(px)
         self.part["bitcoin"] -= k
@@ -574,10 +578,12 @@ def add_day(name, old, r):
 
 def save(f, text):
     os.makedirs(LOG, exist_ok=True)
-    with open(f, "a", newline="") as x:
-        x.write(text)
+    old = open(f, newline="").read() if os.path.exists(f) else ""
+    with open(f + ".new", "w", newline="") as x:                              # replaced in one step, so a broken run can't leave half a line
+        x.write(old + text)
         x.flush()
         os.fsync(x.fileno())
+    os.replace(f + ".new", f)
 
 
 # ------------------------------------------------------------------ the other tests' logs, read only
@@ -646,12 +652,13 @@ def gather_trend(d, old, T, mine, ref, K):
     have = {x["decision_utc"] for x in T["decisions"] if x["book"] != "gold"}
     if T["days"][s]["void"] or not set(slots) <= have:
         notes.append("FWD-LONG200 missed a decision")
-    if any(x["decision_utc"][:10] == s and x["on_time"] == "0" and x["held_weight"] != x["held_before"] for x in mine["rows"]):
-        notes.append("a trade of the full-trend account was written down late")
+    moved = [x for x in mine["rows"] if x["decision_utc"][:10] == s and x["held_weight"] != x["held_before"]]
+    said = {GROWTH: [NO_QUOTE] * any(x["decision_utc"][:10] == s and x["book"] != "gold" and x["action"] != "none" and not x["quote"] for x in T["decisions"]),
+            FULL: [LATE_TRADE] * any(x["on_time"] == "0" for x in moved) + [NO_QUOTE] * any(x["book"] != "gold" and not x["quote"] for x in moved)}
     out = dict(day=s, ref_hash=r["hash"], crash=c[0], crash_ids=c[1], notes=notes, **{k: r[k] for k in MARKET})
     for name, S in ((GROWTH, T), (FULL, mine)):
         L = [F.size_at(S, t) for t in slots]
-        o = dict(size=[x[0] for x in L], vol=[x[1] for x in L], gap=[x[2] for x in L], gold=[[g, close, F.gold_at(S, g)] for g, close, _ in r["gold"]])
+        o = dict(said=said[name], size=[x[0] for x in L], vol=[x[1] for x in L], gap=[x[2] for x in L], gold=[[g, close, F.gold_at(S, g)] for g, close, _ in r["gold"]])
         if not old:
             o["gold_before"] = [*r["gold_before"][:2], F.gold_at(S, r["gold_before"][0])]
         out[TREND_IN[name]] = o
@@ -659,11 +666,11 @@ def gather_trend(d, old, T, mine, ref, K):
 
 
 def as_days(saved, name):
-    return [{k: r[k] for k in ("day", "crash", "notes", *MARKET)} | r[TREND_IN[name]] for r in saved]
+    return [{k: r[k] for k in ("day", "crash", *MARKET)} | r[TREND_IN[name]] | dict(notes=r["notes"] + r[TREND_IN[name]]["said"]) for r in saved]
 
 
 def own_book(rows):
-    return dict(rows=rows, decisions=[dict(book=r["book"], decision_utc=r["decision_utc"], held_weight=r["held_weight"], volatility=r["volatility"], quote=r["quote"], price=r["price"], note=r["session"]) for r in rows if r["account"] == FULL])
+    return dict(rows=[r for r in rows if r["account"] == FULL], decisions=[dict(book=r["book"], decision_utc=r["decision_utc"], held_weight=r["held_weight"], volatility=r["volatility"], quote=r["quote"], price=r["price"], note=r["session"]) for r in rows if r["account"] == FULL])
 
 
 def ny_prices(K, until):
@@ -677,6 +684,11 @@ def ny_prices(K, until):
             out.append((str(d), a, b))
         d += ONE
     return out
+
+
+def core_source(K, s):
+    """Fingerprint of what FWD-MIX saved for the day."""
+    return digest({f"{k} {y}": [K.num(k, s, y), K.ex(k, s, y)] for k, y in (("ny", "15"), ("ny", "16"), ("bill", ""), *(("px", y) for y in (*FUNDS, "BTC=F")))})
 
 
 def gather_core(d, old, K, best, log):
@@ -712,10 +724,11 @@ def gather_core(d, old, K, best, log):
     g = next((z for z in reversed(golds) if z[0] <= s and z[1] < s), None)
     if s in seen:
         if seen[s]["on_time"] == "0" and seen[s]["held_weight"] != seen[s]["held_before"]:
-            notes.append("a trade of CORE was written down late")
+            notes.append(LATE_TRADE)
         if abs(float(seen[s]["price"]) / K.num("ny", d, "15") - 1) > .005:
             notes.append("the 15:00 price saved later differs by over half a percent")
     r = dict(day=s, ny15=float(seen[s]["price"]) if s in seen else K.num("ny", d, "15"), ny16=K.num("ny", d, "16"), px=px, future=K.num("px", d, "BTC=F") if live else None, bill=X.bill(K, d), gold=[g[2], g[3]] if g else [0., .01], crash=c[0], crash_ids=c[1], best_mint=best[s], notes=notes)
+    r["source"] = core_source(K, s)
     if not old:
         ny = ny_prices(K, d - ONE)
         if len(ny) < 300:
@@ -790,6 +803,9 @@ def settle(trend, core, write):
                 for r in new[n:]:
                     if r["closed_by_exchange"] != "0":
                         print(f"TELL: on {r['day']} an exchange would have closed the bet against Bitcoin of {r['account']}")
+                    top = max([MONEY] + [float(x["equity"]) for x in new if x["account"] == r["account"] and x["day"] <= r["day"]])
+                    if 100 * (1 - float(r["equity"]) / top) >= ALARM[r["account"]]:
+                        print(f"TELL: on {r['day']} {r['account']} stood {100 * (1 - float(r['equity']) / top):.1f}% under its best close")
                     if float(r["free_cash"]) < 0:
                         print(f"TELL: on {r['day']} {r['account']} had no free cash left")
         elif len(old) != len(new):
@@ -812,6 +828,9 @@ def run():
     said, log = [], read_csv("decisions", DEC)
     T = F.paper_test(L200)
     n = len(log)
+    source = {(r["decision_utc"], r["book"]): r["hash"] for r in T["decisions"]}
+    if any(source.get((r["decision_utc"], r["book"])) != r["source_hash"] for r in log if r["account"] == FULL):
+        raise Halt("STOP: a decision of FWD-LONG200 was changed after it was read")
     add_csv("decisions", DEC, log, own_decisions(T["decisions"], log, T["gold"], now, live_quote))
     trend, core, today = read_days("trend_inputs"), read_days("core_inputs"), now.date()
     K = ref = None
@@ -824,10 +843,13 @@ def run():
         for r in trend:
             if ref.get(r["day"], {}).get("hash") != r["ref_hash"]:
                 raise Halt(f"STOP: FWD-REFINED's day {r['day']} was changed after it was read")
+        for r in core:
+            if r["source"] != core_source(K, r["day"]):
+                raise Halt(f"STOP: FWD-MIX's prices of {r['day']} were changed after they were read")
         ny = core_days(K, log, now)
         if ny and ny[-1][0] >= str(START):
             Z = list(core_signal([(d, a) for d, a, _ in ny], [(d, b) for d, _, b in ny]))
-            add_csv("decisions", DEC, log, core_decisions(Z, log, now, {}))
+            add_csv("decisions", DEC, log, core_decisions(Z, log, now, {d: core_source(K, d) for d, _, b in ny if b is not None}))
         mine = own_book(log)
         best = {s: r["best_mint"] for s, r in ref.items()}
         for name, saved, g in (("trend_inputs", trend, lambda d: gather_trend(d, trend, T, mine, ref, K)), ("core_inputs", core, lambda d: gather_core(d, core, K, best, log))):
@@ -865,7 +887,7 @@ def verify():
 
 def counted(note):
     """A remark that counts toward the 5%."""
-    return any(x and x not in ("no crash record", "a move is on its way", "same rule read from FWD-LONG200", "money owed at the broker") for x in note.split("; "))
+    return any(x and x not in (LATE_TRADE, NO_QUOTE, "no crash record", "a move is on its way", "same rule read from FWD-LONG200", "money owed at the broker") for x in note.split("; "))
 
 
 def judge(rows, name, n):
@@ -875,31 +897,30 @@ def judge(rows, name, n):
             a = M.setdefault(r["day"][:7], [1., 1.])
             a[0] *= 1 + float(r["return"])
             a[1] *= 1 + SCALE[name] * float(r["best_mint"]) + (1 - SCALE[name]) * float(r["bills"])
-    v = [100 * (M[m][0] - M[m][1]) for m in sorted(M)][:n]
-    e = statistics.stdev(v) / math.sqrt(len(v))
+    v = [100 * (M[m][0] - M[m][1]) - HURDLE * SCALE[name] / 12 for m in sorted(M)][:n]
+    a = statistics.mean(v)
+    link = sum((x - a) * (y - a) for x, y in zip(v, v[1:])) / (sum((x - a) ** 2 for x in v) or 1.)
+    e = statistics.stdev(v) / math.sqrt(len(v)) * math.sqrt((1 + max(link, 0.)) / (1 - max(link, 0.)))      # months that lean on each other prove less
     p = F.upper_tail(statistics.mean(v) / e, len(v) - 1) if e else .5
-    return dict(months=len(v), points_a_year=round(12 * statistics.mean(v), 2), error=round(12 * e, 2), p=round(p, 5))
+    return dict(months=len(v), points_a_year=round(12 * statistics.mean(v), 2), error=round(12 * e, 2), link=round(link, 2), p=round(p, 5))
 
 
 def look():
     verify()
     R = read_csv("trend_daily", DAILY) + read_csv("core_daily", DAILY)
-    end = min((max((r["day"] for r in R if r["account"] == b), default=str(START - ONE)) for b in BOOKS))
-    e = date.fromisoformat(end) + ONE
-    n = (e.year - START.year) * 12 + e.month - START.month
-    m = max((k for k in LOOKS if k <= n), default=None)
-    if m is None:
-        print(f"NO LOOK: {n} complete months, the first look is after {LOOKS[0]}")
-        return
-    stop = str(date(START.year + m // 12, 1, 1))
-    for b in BOOKS:
-        S = [r for r in R if r["account"] == b and r["day"] < stop]
-        bad = sum(counted(r["note"]) for r in S)
-        if bad > MAX_BAD * len(S):
-            print(f"{b}: NO VERDICT, {bad} of {len(S)} days carry a remark")
+    for b in BOOKS:                                                           # each account by its own days, so one silent source can't block the others
+        S = [r for r in R if r["account"] == b]
+        e = date.fromisoformat(S[-1]["day"]) + ONE if S else START
+        n = (e.year - START.year) * 12 + e.month - START.month
+        m = max((k for k in LOOKS if k <= n), default=None)
+        if m is None:
+            print(f"{b}: NO LOOK, {n} complete months, the first look is after {LOOKS[0]}")
             continue
+        S = [r for r in S if r["day"] < str(date(START.year + m // 12, 1, 1))]
+        bad, late = sum(counted(r["note"]) for r in S), sum(LATE_TRADE in r["note"] for r in S)
         j = judge(S, b, m)
-        print(f"{b}, {m} months, against {SCALE[b]:.3f} Best MINT and T-bills: {json.dumps(j)} " + ("PASS" if j["p"] < PASS else "WORSE" if 1 - j["p"] < PASS else "not proven") + f"; closed by an exchange: {sum(int(r['closed_by_exchange']) for r in S)}")
+        word = f"NO VERDICT, {bad} of {len(S)} days carry a remark" if bad > MAX_BAD * len(S) else "PASS" if j["p"] < PASS else "WORSE" if 1 - j["p"] < PASS else "not proven"
+        print(f"{b}, {m} months, against {SCALE[b]:.3f} Best MINT and T-bills, less {HURDLE * SCALE[b]:.2f} a year: {json.dumps(j)} {word}; days with a late trade: {late}; closed by an exchange: {sum(int(r['closed_by_exchange']) for r in S)}")
 
 
 def check():

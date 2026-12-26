@@ -63,8 +63,9 @@ class World:
 
     def _row(self, t, book, on, px, v, reason, note, held, w):
         n = w if abs(w - held.get(book, 0.)) > .2 or w == 0 else held.get(book, 0.)
+        before = held.get(book, 0.)
         held[book] = n
-        return dict(decision_utc=C.stamp(t), book=book, model="200-day rule", signal=str(on), price=repr(px), volatility=repr(round(v, 8)), reason=reason, note=note, held_weight=repr(round(n, 6)), target_weight=repr(round(w, 6)), book_equity="1.0", book_peak="1.0", quote="", hash=f"h{C.stamp(t)}{book}")
+        return dict(decision_utc=C.stamp(t), book=book, model="200-day rule", signal=str(on), price=repr(px), volatility=repr(round(v, 8)), reason=reason, note=note, held_weight=repr(round(n, 6)), target_weight=repr(round(w, 6)), book_equity="1.0", book_peak="1.0", quote="", action="none" if n == before else "trade", hash=f"h{C.stamp(t)}{book}{px:.6f}")
 
     # what the logs hold at `now`
     def long200(self, now):
@@ -270,3 +271,38 @@ def test_refined_mint_is_reproduced():
     theirs = [r for r in F.walk(copy.deepcopy(D)) if r["book"] == "refined"]
     mine = [a for a, _ in C.trend_walk("x", D, C.Trend(C.MONEY, 1., 0., repaired=False))]
     assert max(abs(float(a["equity"]) - float(b["equity"])) for a, b in zip(mine, theirs)) < 1e-5
+
+
+def test_a_late_core_leaves_the_trend_accounts_alone(live):
+    w = World(3, 40)
+    a = live(w, [t for t in sorted(every(40)) if t.hour != 20])                # CORE's own time before the close is never met
+    n = {b: sum(C.LATE_TRADE in r["note"] for r in a["trend_daily"] + a["core_daily"] if r["account"] == b) for b in C.BOOKS}
+    assert n[C.CORE] > 0 and n[C.GROWTH] == n[C.FULL] == 0
+    assert not any(C.counted(C.LATE_TRADE) for _ in "1")
+    assert all(r["source_hash"] for r in a["decisions"])
+
+
+def test_changed_fund_price_stops(live):
+    w = World(3, 12)
+    live(w, sorted(every(6)))
+    d = str(C.START + 3 * ONE)
+    w.gold[d] *= 1.05
+    with pytest.raises(SystemExit) as e:
+        live(w, [T0 + 8 * ONE])
+    assert "changed after" in str(e.value)
+
+
+def test_look_judges_each_account(live, monkeypatch, capsys):
+    R = []
+    g = random.Random(4)
+    for k in range(400):
+        for b in C.BOOKS:
+            if b == C.CORE and k > 200:
+                continue
+            m = g.gauss(.0004, .01)
+            R.append(dict(day=str(C.START + k * ONE), account=b, **{"return": m * C.SCALE[b] + (.002 if b == C.FULL else 0) + g.gauss(0, .001)}, best_mint=m, bills=0., note=C.LATE_TRADE if k % 3 else "", closed_by_exchange="0"))
+    monkeypatch.setattr(C, "verify", lambda: None)
+    monkeypatch.setattr(C, "read_csv", lambda n, c: [r for r in R if (r["account"] == C.CORE) == (n == "core_daily")])
+    C.look()
+    o = capsys.readouterr().out.splitlines()
+    assert "not proven" in o[0] and "PASS" in o[1] and "NO LOOK" in o[2]

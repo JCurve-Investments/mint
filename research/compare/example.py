@@ -65,16 +65,17 @@ def feed(seed=8, days=100, crash=True, folder=None):
         w.crash = {"a": ("2027-01-19", W.T0 + 19 * ONE, .011), "b": ("2027-02-11", W.T0 + 42 * ONE, -.004), "c": ("2027-03-02", W.T0 + 61 * ONE, .008)}
         w.drop = {"2027-02-05T12:00:00Z"}
     d = folder or tempfile.mkdtemp()
-    keep = (C.LOG, C.guard, C.utcnow, F.paper_test, C.refined_days, C.mix_inputs, C.live_quote)
+    keep = (C.LOG, C.guard, C.utcnow, F.paper_test, C.refined_days, C.mix_inputs, C.live_quote, C.price_at_three)
     C.LOG, C.guard = d, lambda: None
     try:
         for now in sorted(W.every(days, hours=(0, 6, 12, 18))):
             C.utcnow = lambda now=now: now
             F.paper_test = lambda T, now=now: w.long200(now)
-            C.refined_days = lambda now=now: w.refined(now) if now.hour == 13 else {}
+            C.refined_days = lambda now=now: w.refined(now) if now.hour in (13, 20) else {}
             C.mix_inputs = lambda now=now: w.mix(now)
+            C.price_at_three = lambda d: w.at(dt.datetime(d.year, d.month, d.day, 15, tzinfo=B.X.NY).astimezone(UTC))
             C.live_quote = lambda buy, now=now: w.at(now.replace(minute=0)) * (1.0004 if buy else .9996)
-            if now.hour != 13:                                                # between days only the decisions matter; the made-up logs are slow to build
+            if now.hour not in (13, 20):                                                # between days only the decisions matter; the made-up logs are slow to build
                 def wait():
                     raise C.Late("between days")
                 C.mix_inputs = wait
@@ -96,5 +97,5 @@ def feed(seed=8, days=100, crash=True, folder=None):
         logs = {"FWD-V1": lambda: T, "FWD-LONG200": lambda: dict(D=B.decisions(L["decisions"]), days=T["days"], best=T), "FWD-REFINED": lambda: dict(inputs=inputs, rows=rows), "FWD-COMPARE": lambda: z | dict(frozen=True), "gold price": lambda d: w.gold[max(x for x in w.gold if x <= d)]}
         f = B.build(logs, end)
     finally:
-        C.LOG, C.guard, C.utcnow, F.paper_test, C.refined_days, C.mix_inputs, C.live_quote = keep
+        C.LOG, C.guard, C.utcnow, F.paper_test, C.refined_days, C.mix_inputs, C.live_quote, C.price_at_three = keep
     return f | dict(example=True)

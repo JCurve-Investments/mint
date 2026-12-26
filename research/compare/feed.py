@@ -233,7 +233,8 @@ def best_account(tests, source_of, first_day, until=None):
         end = C.stamp(datetime(last.year, last.month, last.day, tzinfo=UTC) + ONE)
         mark = dict(bitcoin=T["bars"][end], gold=T["gold"][max(x for x in T["gold"] if x <= str(last))])
         for b, s in BEST_BOOKS.items():
-            d = next((d for d in reversed(D) if d["book"] == b and d["t"] < end), None)
+            shut = max(x for x in T["gold"] if x <= str(last))                # gold decided after the last close is not filled yet
+            d = next((d for d in reversed(D) if d["book"] == b and d["t"] < end and (b != "gold" or d["session"] < shut and d["t"][:10] <= shut)), None)
             if d and d["after"]:
                 n = d["after"] * s * v / d["price"]
                 units[d["asset"]] += n
@@ -246,7 +247,7 @@ def best_account(tests, source_of, first_day, until=None):
 
 
 # ------------------------------------------------------------------ the other accounts: rows and trades of FWD-REFINED's and FWD-COMPARE's ledgers
-def ledger_account(i, rows, trades, find):
+def ledger_account(i, rows, trades, find, splits=()):
     """rows, trades: as compare.py writes them (text). find(trade): the decision behind it."""
     series, daily, P, peak, old = [], [], [0., 0., 0.], MONEY, dict.fromkeys(("cost", "fees", "funding", "interest", "crash"), 0.)
     equity = {}
@@ -258,24 +259,26 @@ def ledger_account(i, rows, trades, find):
         series.append([r["day"], r4(v), *map(r4, P), r4(100 * (v / peak - 1))])
         daily.append([r["day"], r4(now["cost"] + now["fees"] - old["cost"] - old["fees"]), *(r4(now[k] - old[k]) for k in ("funding", "interest", "crash")), r["note"]])
         old, equity[r["day"]] = now, v
-    out, have, groups = [], {}, {}
+    out, have, last, groups = [], {}, {}, {}
     for t in trades:
         groups.setdefault((t["t"], t["asset"], t["cause"] in CAUSE), []).append(t)
     for (when, asset, upkeep), L in groups.items():
         E = equity.get(str(date.fromisoformat(when[:10]) - ONE), MONEY)
         pos = have.setdefault(asset, {})
-        size = lambda pos=pos, E=E: round(100 * sum(n * p for n, p in pos.values()) / E, 2)  # noqa: E731
+        coin = asset == "bitcoin" and not any(t["leg"] in C.FUNDS for t in L)   # legs of one coin share a price; funds keep their own
+        size = lambda pos=pos, E=E, px=float(L[0]["price"]), coin=coin: round(100 * sum(n * (px if coin else p) for n, p in pos.values()) / E, 2)  # noqa: E731
         a, was = size(), any(abs(n) > 1e-9 for n, _ in pos.values())
         for t in L:
             sign = -1 if t["leg"] == "BITI" else 1
-            n = pos.get(t["leg"], (0., 0.))[0]
+            n = pos.get(t["leg"], (0., 0.))[0] * math.prod(k for d, y, k in splits if y == t["leg"] and last.get((asset, y), "") < d <= when[:10])
+            last[asset, t["leg"]] = when[:10]
             pos[t["leg"]] = (n + sign * float(t["units"]), float(t["price"]))
         b = size()
         if L[0]["cause"] == "reserve off" or L[0]["cause"] == "reserve on" and not was:   # opening and closing the reserve is a decision, keeping it level is upkeep
             upkeep = False
         for t in L:
             d, u = find(t), float(t["units"])
-            text = CAUSE.get(t["cause"]) or ("The comparison starts here, and the account takes over what its rules already hold. " if t["cause"] == "start" else "") + (why(d) if d else "")
+            text = CAUSE.get(t["cause"]) or ("The comparison starts here, and the account takes over what its rules already hold. " + ("Coins are bought, and a contract cancels the part the rules don't want. " if asset == "bitcoin" else "") if t["cause"] == "start" else "") + (why(d) if d else "")
             leg = {"contract": "Bitcoin contract", "coins at the exchanges": "Bitcoin coins", "coins in funds": "Bitcoin fund", "gold": "Gold fund"}.get(t["leg"], t["leg"])
             out.append(dict(id=f"{i}-{t['n']}", t=when, logged=d["logged"] if d and t["cause"] == "decision" else None, asset=asset, market=leg, where=WHERE.get(t["leg"], t["leg"]), side=t["side"], units=float(t["units"]), price=float(t["price"]), price_kind=t["price_kind"], value=r2(float(t["value"])),
                             cost=r4(float(t["cost"])), realised=r2(float(t["realised"])) if t["realised"] else None, before_pct=a, after_pct=b, kind="upkeep" if upkeep else "decision", cause=t["cause"], why=text.strip(),
@@ -313,10 +316,10 @@ def fill_best(a, z, gold_price):
     return fill(a, z["series"], z["daily"], z["parts"], v - MONEY - z["unreal"], z["unreal"], z["cum"], z["trades"], H, h, live, len(z["bad"]))
 
 
-def fill_ledger(a, rows, trades, find, gold_price):
+def fill_ledger(a, rows, trades, find, gold_price, splits=()):
     if not rows:
         return a
-    series, daily, P, T = ledger_account(a["id"], rows, trades, find)
+    series, daily, P, T = ledger_account(a["id"], rows, trades, find, splits)
     r = rows[-1]
     z, core = json.loads(r["places"]), a["id"] == "refined_core"
     v, bp, gp = float(r["equity"]), float(r["btc_mark"]), float(r["gold_mark"])
@@ -332,7 +335,20 @@ def fill_ledger(a, rows, trades, find, gold_price):
     at = datetime(d.year, d.month, d.day, 16, tzinfo=X.NY).astimezone(UTC) if core else datetime(d.year, d.month, d.day, tzinfo=UTC) + ONE
     live = dict(btc_units=float(r["btc_units"]), btc_mark=bp, gold_value=r2(z["gold"]), gold_mark=gold_price(r["day"]), at=C.stamp(at))
     sums = dict(costs=float(r["cost"]) + float(r["fees"]), funding=float(r["funding"]), interest=float(r["interest"]), crash=float(r["crash"]))
-    return fill(a, series, daily, P, float(r["realised"]), float(r["unrealised"]), sums, T, H, dict(bitcoin=btc, gold=z["gold"]), live, sum(C.counted(x["note"]) for x in rows))
+    fill(a, series, daily, P, float(r["realised"]), float(r["unrealised"]), sums, T, H, dict(bitcoin=btc, gold=z["gold"]), live, sum(C.counted(x["note"]) for x in rows))
+    top, limit, under, a["alarms"] = MONEY, C.ALARM.get(BOOK.get(a["id"]), 25.), False, []
+    for x in rows:
+        v = float(x["equity"])
+        top = max(top, v)
+        fall = 100 * (1 - v / top)
+        if fall >= limit and not under:
+            a["alarms"].append((x["day"], f"The account stood {fall:.1f}% under its best close. The alarm limit is {limit:.0f}%"))
+        under = fall >= limit
+        if x["closed_by_exchange"] not in ("", "0"):
+            a["alarms"].append((x["day"], "An exchange would have closed the Bitcoin contract by force"))
+        if float(x["free_cash"]) < 0:
+            a["alarms"].append((x["day"], "The account had no free cash left"))
+    return a
 
 
 def finder(D):
@@ -340,11 +356,18 @@ def finder(D):
     def f(t):
         if t["asset"] == "gold":
             s = t["t"][:10]
-            return next((d for d in reversed(D) if d["asset"] == "gold" and d["session"] < s and d["t"][:10] <= s), None)
+            return next((d for d in reversed(D) if d["asset"] == "gold" and d["session"] < s and d["t"] < t["t"] and d["t"][:10] <= s and d["reason"] != "no new session"), None)
         if t["asset"] != "bitcoin":
             return None
         return next((d for d in reversed(D) if d["asset"] == "bitcoin" and d["t"] <= t["t"] and (not t["book"] or d["book"] == t["book"])), None)
     return f
+
+
+def same_rule(got, inputs):
+    """Best MINT's decisions: FWD-V1's, and after its last day FWD-LONG200's copy of the same rule."""
+    moved = min((d for d, r in inputs.items() if r["source"] != "FWD-V1"), default=None)
+    v1 = got["FWD-V1"]["D"]
+    return v1 if not moved else [d for d in v1 if d["t"][:10] < moved] + [d for d in got["FWD-LONG200"]["best"]["D"] if d["t"][:10] >= moved]
 
 
 # ------------------------------------------------------------------ everything together
@@ -384,8 +407,9 @@ def build(W, now, old=None):
         first = date.fromisoformat(v1["first"][:10])
         b = best_account(tests, lambda d: "FWD-V1", first, START)
         a["before"] = dict(first_day=str(first), last_day=str(b["last"]) if b["last"] else None, value=r2(b["value"]), series=b["series"], daily=b["daily"], trades=b["trades"])
+        D = same_rule(got, ref)
         fill_best(a, best_account(tests, lambda d: ref[d]["source"] if d in ref else "FWD-V1", START), gp)
-        a["checks"] = checks_of("best_mint", v1["D"], lambda d: BEST_BOOKS[d["book"]], v1["first"])
+        a["checks"] = checks_of("best_mint", D, lambda d: BEST_BOOKS[d["book"]], v1["first"])
         for r in v1["days"].values():
             if r["void"]:
                 faults.append(dict(t=f"{r['day']}T00:00:00Z", account="best_mint", text="The day counts as faulty in the test's own record: " + (r["note"] or "no note")))
@@ -393,6 +417,7 @@ def build(W, now, old=None):
 
     def refined():
         z = got["FWD-REFINED"]
+        D = same_rule(got, z["inputs"])
         a = shell("refined_mint", "running" if running and z["rows"] else "waiting")
         if z["rows"]:
             days = [r | dict(crash=0.) for _, r in sorted(z["inputs"].items())]
@@ -403,8 +428,8 @@ def build(W, now, old=None):
             own = [r for r in z["rows"] if r["book"] == "refined"]
             if len(own) != len(R) or any(abs(float(p["equity"]) - float(q["equity"])) > 1e-4 for p, q in zip(own, R)):
                 raise C.Halt("STOP: the ledger does not repeat FWD-REFINED's own rows")
-            fill_ledger(a, R, T, finder(got["FWD-V1"]["D"]), gp)
-        a["checks"] = checks_of("refined_mint", got["FWD-V1"]["D"], lambda d: BEST_BOOKS[d["book"]], S0)
+            fill_ledger(a, R, T, finder(D), gp)
+        a["checks"] = checks_of("refined_mint", D, lambda d: BEST_BOOKS[d["book"]], S0)
         return a
 
     def ours(i):
@@ -418,7 +443,7 @@ def build(W, now, old=None):
             D = dict(refined_growth=L2, full_trend=mine, refined_core=[d for d in L2 if d["asset"] == "gold"] + mine)[i]
             D = sorted(D, key=lambda d: d["t"])
             share = dict(refined_growth=lambda d: .9 * BEST_BOOKS[d["book"]], full_trend=lambda d: BEST_BOOKS[d["book"]], refined_core=lambda d: .3)[i]
-            fill_ledger(a, rows, trades, finder(D), gp)
+            fill_ledger(a, rows, trades, finder(D), gp, z.get("splits", ()) if i == "refined_core" else ())
             a["checks"] = checks_of(i, D, share, S0) if z["frozen"] else []
             return a
         return make
@@ -448,13 +473,18 @@ def build(W, now, old=None):
         d = a["last_day"]
         a["ahead_of_best_mint"] = r2(a["value"] - value[d]) if a["role"] == "candidate" and d in value else None
         a["ahead_of_bills"] = r2(a["value"] - bills[d]) if d in bills else None
+        for d, text in a.pop("alarms", []):
+            faults.append(dict(t=f"{d}T00:00:00Z", account=a["id"], text="ALARM: " + text))
         for x in a["daily"]:
             if x[5] and C.counted(x[5]) and a["id"] != "best_mint":
                 faults.append(dict(t=f"{x[0]}T00:00:00Z", account=a["id"], text=x[5]))
-    last = {"FWD-V1": (acc["best_mint"]["last_day"] or acc["best_mint"].get("before", {}).get("last_day")), "FWD-REFINED": ref[-1]["day"] if ref else None, "FWD-LONG200": max(got["FWD-LONG200"]["days"], default=None) if "FWD-LONG200" in got else None,
+    last = {"FWD-V1": max(got["FWD-V1"]["days"], default=None) if "FWD-V1" in got else None, "FWD-REFINED": ref[-1]["day"] if ref else None, "FWD-LONG200": max(got["FWD-LONG200"]["days"], default=None) if "FWD-LONG200" in got else None,
             "FWD-COMPARE": min((acc[i]["last_day"] or "" for i in BOOK), default="") or None}
     for s in sources:
         s["last_day"] = last[s["test"]]
+        if s["test"] == "FWD-V1" and s["last_day"] and s["last_day"] >= F.V1_END:
+            s["note"] = "Finished as planned; Best MINT goes on in FWD-LONG200's copy of the same rule"
+            continue
         old_ = s["last_day"] and (now.date() - date.fromisoformat(s["last_day"])).days > 3 or running and (now.date() - START).days > 3 and not s["last_day"]
         if s["ok"] and old_:
             s |= dict(ok=False, note="Its newest day is over three days old")
@@ -488,6 +518,7 @@ def ref_rows():
 def own():
     z = {n: C.read_csv(n, c) for n, c in (("decisions", C.DEC), ("trend_daily", C.DAILY), ("core_daily", C.DAILY), ("trend_trades", C.TRADES), ("core_trades", C.TRADES))}
     f = f"{HERE}/feed/last_run.txt"
+    z["splits"] = [(d["day"], y, v[2]) for d in C.read_days("core_inputs") for y, v in d["px"].items() if v[2] != 1]
     return z | dict(frozen=os.path.exists(f"{C.LOG}/frozen.json"), last_run=open(f).read() if os.path.exists(f) else "")
 
 
@@ -519,6 +550,11 @@ def real():
 def write(feed, name):
     f = f"{HERE}/feed/{name}.json"
     os.makedirs(os.path.dirname(f), exist_ok=True)
+    if name == "feed" and os.path.exists(f):                                  # nothing new: the file is renewed every three hours only
+        old = json.load(open(f))
+        if old | dict(generated="") == json.loads(json.dumps(feed)) | dict(generated="") and C.when(feed["generated"]) - C.when(old["generated"]) < timedelta(hours=3):
+            print("feed.json: nothing new")
+            return
     with open(f + ".new", "w") as x:
         json.dump(feed, x, separators=(",", ":"), allow_nan=False, ensure_ascii=False)
     os.replace(f + ".new", f)
