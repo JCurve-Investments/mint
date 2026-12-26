@@ -59,6 +59,40 @@ class Demo(W.World):
         return out
 
 
+def one_market(logs, v1, L, inputs, end, folder):
+    """The Bitcoin-only and gold-only accounts of the same made-up world, by early/early.py and early/show.py."""
+    sys.path.insert(0, f"{B.HERE}/early")
+    import early as E
+    import show
+    show.D_ = B
+    per = E.Period("official")
+    per.log = f"{folder}/one"
+    trend, core, log = E.saved_inputs(per)
+    ref = {k: v for k, v in inputs.items()}
+    E.settle(per, E.extra(per, ref, trend, core), True)
+    E.settle(per, E.extra(per, ref, trend, core), False)
+
+    def quiet(u):
+        raise C.Late("no web in a made-up world")
+    keep = B.real, F.web, F.paper_test
+    B.real, F.web, F.paper_test = lambda: logs, quiet, lambda T: v1 if T is F.V1 else dict(decisions=L["decisions"])
+    try:
+        return dict(accounts=show.pages(per, end, ref, trend, core, log, show.saved_rows(per))[0])
+    finally:
+        B.real, F.web, F.paper_test = keep
+
+
+def early(f):
+    """Only for the look of a page: the first six made-up days under the dates of the early period."""
+    out = {}
+    for a in f["accounts"]:
+        S = [[f"2026-12-{26 + i}", *r[1:]] for i, r in enumerate(a["series"][:6])]
+        x = dict(status="ended", start=B.PERIODS[0]["start"], end=B.PERIODS[0]["end"], start_money=B.MONEY, last_day=S[-1][0], trades=[], checks=[], latest=None, note="Made-up figures.", costs=1., past=None)
+        part = lambda k, S=S, x=x: x | dict(value=round(1e4 + 2 * S[-1][k], 2), max_drawdown_pct=min(r[5] for r in S), series=[[r[0], round(1e4 + 2 * r[k], 4), r[5]] for r in S])  # noqa: E731
+        out[a["id"]] = dict(combined=x | dict(value=round(S[-1][1], 2), max_drawdown_pct=min(r[5] for r in S), series=S), bitcoin=part(2), gold=part(3))
+    return dict(accounts=out)
+
+
 def feed(seed=8, days=100, crash=True, folder=None):
     w = Demo(seed, days, drifts=(-.0003, .0001, .0003), shake=.005)
     if crash:
@@ -96,6 +130,7 @@ def feed(seed=8, days=100, crash=True, folder=None):
         T = dict(D=B.decisions(v1["decisions"]), days={k: v for k, v in w.best.items() if k in inputs or k < str(C.START)}, gold=w.gold, bars={C.stamp(t): p for t, p in w.bars.items()}, column="candidate", first=C.stamp(W.T0 - 3 * ONE))
         logs = {"FWD-V1": lambda: T, "FWD-LONG200": lambda: dict(D=B.decisions(L["decisions"]), days=T["days"], best=T), "FWD-REFINED": lambda: dict(inputs=inputs, rows=rows), "FWD-COMPARE": lambda: z | dict(frozen=True), "gold price": lambda d: w.gold[max(x for x in w.gold if x <= d)]}
         f = B.build(logs, end)
+        f = B.add_runs(f, dict(official=one_market(logs, v1, L, inputs, end, d), early=early(f)))
     finally:
         C.LOG, C.guard, C.utcnow, F.paper_test, C.refined_days, C.mix_inputs, C.live_quote, C.price_at_three = keep
     return f | dict(example=True)

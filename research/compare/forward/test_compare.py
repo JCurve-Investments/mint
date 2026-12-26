@@ -35,7 +35,7 @@ class World:
             if X.nyse(d):
                 self.gold[str(d)] = z
         self.g = g
-        self.drop, self.crash, self.silent = set(), {}, None
+        self.drop, self.crash, self.silent, self.bill_lag = set(), {}, None, 0
         self._decide()
 
     def at(self, t):
@@ -99,8 +99,8 @@ class World:
             for h in (15, 16):
                 t = datetime(d.year, d.month, d.day, h, tzinfo=X.NY).astimezone(UTC)
                 K.add("ny", d, str(h), self.at(t))
-            if d.weekday() < 5:
-                K.add("bill", d, "", 4.2)
+            if d.weekday() < 5 and datetime(d.year, d.month, d.day, tzinfo=UTC) + ONE + 12 * H + H / 2 + self.bill_lag * ONE <= now:      # FRED publishes a day's rate a day or more later
+                K.add("bill", d, "", 4.2 + .01 * (k % 7))
             if X.nyse(d) and k > -25:
                 c = K.num("ny", d, "16")
                 K.add("px", d, "BTC=F", c * (1.02 if k % 40 > 15 else 1.001))
@@ -228,6 +228,15 @@ def test_a_silent_source_makes_the_day_wait(live, capsys):
     w.silent = None
     a = live(w, [T0 + 12 * ONE])
     assert a["trend_daily"][-1]["day"] == "2027-01-11"
+
+
+@pytest.mark.parametrize("lag", [1, 2, 4])
+def test_a_rate_published_later_stops_nothing(live, lag):
+    w = World(3, 25)
+    w.bill_lag = lag
+    a = live(w, sorted(every(25)))
+    assert len(a["core_daily"]) >= 24 - lag - 3 and len(a["trend_daily"]) == 48
+    C.verify()
 
 
 @pytest.mark.parametrize("name", ["trend_daily", "core_trades", "decisions", "trend_trades"])

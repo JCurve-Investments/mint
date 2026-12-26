@@ -59,3 +59,21 @@ The file is built from the logs of the paper tests. A page never works out a res
 
 Profit by asset: Bitcoin includes its own costs and funding, gold its own costs and fund fee; `other` is interest, crash orders and CORE's reserve.
 `generated` is renewed on every build, also when nothing changed. Built by `feed.py`; the example by `feed.py example`.
+
+## Early run and one-market accounts (added 26 December 2026; every field above keeps its meaning and stays the official combined test)
+Top level `periods`: `[{id: "early"|"official", name, start, end, note}]`. Early: 26 December 2026, 18:00 UTC, to 1 January 2027, 00:00 UTC. Never join the two on one line.
+Each account has `runs`: `{early: {combined, bitcoin, gold}, official: {combined: null, bitcoin, gold}}`. Official combined is always null: use the account's own fields. Each of the others is null or a BOOK:
+
+| Field | Meaning |
+|---|---|
+| `status` | `waiting`, `running`, `ended` |
+| `start`, `end`, `first_day`, `last_day`, `start_money` | `start` is the exact moment; the first row may cover part of a day |
+| `value`, `profit`, `return_pct`, `realised`, `unrealised`, `costs`, `funding`, `interest`, `crash_income`, `max_drawdown_pct`, `drawdown_pct`, `holdings`, `exposure_pct`, `live`, `days_with_remark` | as in an account |
+| `series` | bitcoin, gold: `[[day, value, drawdown_pct], ...]`. Early combined: the six columns of an account |
+| `trades`, `checks` | as in an account; ids differ from every other book's |
+| `latest` | `{t, value, estimate: true}` or null: the book at the last full hour or the newest price. An estimate, never a row. For Best MINT and refined CORE it uses what they held at their last finished day; CORE's rows also arrive later than the others', as they wait for the published T-bill rate |
+| `note` | what the $10,000 hold and leave out |
+| `past` | `{return_pct, fall_pct, period, note}`: simulated history for this market alone; null for early combined |
+
+A one-market account is run separately with its own $10,000 and its own orders. It is not scaled from the combined account. Rules: `early/RULES.md`.
+Built by `early/early.py` (records) and `early/show.py` (figures).

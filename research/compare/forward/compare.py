@@ -687,8 +687,8 @@ def ny_prices(K, until):
 
 
 def core_source(K, s):
-    """Fingerprint of what FWD-MIX saved for the day."""
-    return digest({f"{k} {y}": [K.num(k, s, y), K.ex(k, s, y)] for k, y in (("ny", "15"), ("ny", "16"), ("bill", ""), *(("px", y) for y in (*FUNDS, "BTC=F")))})
+    """Fingerprint of the prices FWD-MIX saved for the day. Without the T-bill rate: the day's own rate is published later and is not used for it."""
+    return digest({f"{k} {y}": [K.num(k, s, y), K.ex(k, s, y)] for k, y in (("ny", "15"), ("ny", "16"), *(("px", y) for y in (*FUNDS, "BTC=F")))})
 
 
 def gather_core(d, old, K, best, log):

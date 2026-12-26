@@ -36,3 +36,20 @@ def test_unreadable_log_keeps_the_old_figures(F):
     w = {n: gone for n in ("FWD-V1", "FWD-LONG200", "FWD-REFINED", "FWD-COMPARE")} | {"gold price": lambda d: None}
     f = B.build(w, example.W.T0 + 60 * B.ONE, F)
     assert [a["value"] for a in f["accounts"]] == [a["value"] for a in F["accounts"]] and sum("could not be read" in x["text"] for x in f["faults"]) == 4 and not any(s["ok"] for s in f["sources"])
+
+
+def test_one_market_accounts(F):
+    """Bitcoin alone and gold alone in a world with trades: they add up, hold only their own market, and trade when the combined account does."""
+    for a in F["accounts"]:
+        for view in ("bitcoin", "gold"):
+            b, other = a["runs"]["official"][view], "gold" if view == "bitcoin" else "bitcoin"
+            assert len(b["series"]) == a["days"] and abs(b["series"][-1][1] - b["value"]) < .01 and abs(b["realised"] + b["unrealised"] - b["profit"]) < .02
+            assert abs(sum(h["value"] for h in b["holdings"]) - b["value"]) < .05 and b["exposure_pct"][other] == 0
+            assert (b["trades"] or a["id"] == "best_mint" and view == "gold") and all(t["asset"] == view for t in b["trades"] + b["checks"])
+            mine = {t["t"] for t in b["trades"] if t["cause"] == "decision"}
+            theirs = {t["t"] for t in a["trades"] if t["cause"] == "decision" and t["asset"] == view}
+            assert mine == theirs, (a["id"], view, mine ^ theirs)
+    best = F["accounts"][-1]
+    x, y, z = (best["runs"]["official"][v]["series"] if v else best["series"] for v in ("bitcoin", "gold", None))
+    g = lambda s, i: s[i][1] / (s[i - 1][1] if i else 1e4) - 1  # noqa: E731
+    assert all(abs(.5 * g(x, i) + .5 * g(y, i) - g(z, i)) < 1e-6 for i in range(len(z)))

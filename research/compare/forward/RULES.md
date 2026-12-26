@@ -2,6 +2,7 @@
 
 Asked for by AP on 26 December 2026 (Part C). Paper only. No real money, no exchange account, no key, no order. `compare.py` reads public prices and the logs of running paper tests, and writes its own log. It never changes another test.
 First day: **1 January 2027, 00:00 UTC**, the first scored day of FWD-REFINED and FWD-MIX too. Frozen before that moment by `compare.py freeze` (fingerprints in `log/frozen.json`). After that nothing here changes. A fault that can't be avoided ends the test, and a corrected one starts under a new name.
+**Frozen a second time on 26 December 2026, before the first day.** A reviewer found that the program would have stopped itself in the first week of January, because it took a T-bill rate that is published a day late for a changed price. Only that check was corrected. No trading rule, size, cost or pass mark changed.
 
 ## 1. Five accounts, one comparison
 | Account | Where it runs | Rule |

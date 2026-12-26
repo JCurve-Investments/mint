@@ -49,7 +49,7 @@ jobs:
         run: |
           git config user.name "mint-bot"
           git config user.email "mint-bot@users.noreply.github.com"
-          git add research/compare/forward/log research/compare/feed 2>/dev/null || git add research/compare/feed
+          git add research/compare/forward/log research/compare/early research/compare/feed
           git diff --cached --quiet && exit 0
           git commit -qm "Paper comparison $(date -u +'%Y-%m-%d %H:%M') UTC"
           for i in 1 2 3 4; do

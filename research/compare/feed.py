@@ -499,6 +499,37 @@ def build(W, now, old=None):
     return dict(schema="mint-feed/1", generated=now_s, example=False, phase="running" if running and any(a["series"] for a in acc.values()) else "before_start", start=S0, start_money=MONEY, accounts=[acc[i] for i in ORDER], yardsticks=yard, faults=faults[:200], sources=sources)
 
 
+# ------------------------------------------------------------------ the early period and the one-market accounts (early/)
+PERIODS = [dict(id="early", name="Early run", start="2026-12-26T18:00:00Z", end="2027-01-01T00:00:00Z", note="All five portfolios started early, beside the official test. Its results are never joined to the official ones."),
+           dict(id="official", name="Official run", start=S0, end=None, note="The registered comparison. Bitcoin alone and gold alone start again at $10,000 with it.")]
+
+
+def add_runs(feed, runs, said="", now=None):
+    """runs: {period: content of early/runs_<period>.json}."""
+    feed["periods"] = PERIODS
+    for a in feed["accounts"]:
+        a["runs"] = {p["id"]: ((runs.get(p["id"]) or {}).get("accounts", {}).get(a["id"]) or dict(combined=None, bitcoin=None, gold=None)) for p in PERIODS}
+    if "STOP" in said:
+        feed["faults"].insert(0, dict(t=feed["generated"], account=None, text="The early run or the one-market accounts stopped themselves, so their last good figures stay on show. Technical note: " + said[said.index("STOP"):][:200].strip()))
+    return feed
+
+
+def saved_runs():
+    get = lambda f: open(f).read() if os.path.exists(f) else ""  # noqa: E731
+    return {p["id"]: json.loads(get(f"{HERE}/early/runs_{p['id']}.json") or "{}") for p in PERIODS}, get(f"{HERE}/feed/last_early.txt")
+
+
+def lasting(feed):
+    """Without the time of the build and the estimates, which change every time."""
+    f = json.loads(json.dumps(feed)) | dict(generated="")
+    for a in f["accounts"]:
+        for r in a.get("runs", {}).values():
+            for b in r.values():
+                if b:
+                    b["latest"] = None
+    return f
+
+
 # ------------------------------------------------------------------ the real logs
 def paper(T, names):
     out = {}
@@ -550,9 +581,9 @@ def real():
 def write(feed, name):
     f = f"{HERE}/feed/{name}.json"
     os.makedirs(os.path.dirname(f), exist_ok=True)
-    if name == "feed" and os.path.exists(f):                                  # nothing new: the file is renewed every three hours only
+    if name == "feed" and os.path.exists(f):                                  # nothing new: the file and its estimates are renewed once an hour only
         old = json.load(open(f))
-        if old | dict(generated="") == json.loads(json.dumps(feed)) | dict(generated="") and C.when(feed["generated"]) - C.when(old["generated"]) < timedelta(hours=3):
+        if lasting(old) == lasting(feed) and C.when(feed["generated"]) - C.when(old["generated"]) < timedelta(hours=1):
             print("feed.json: nothing new")
             return
     with open(f + ".new", "w") as x:
@@ -567,6 +598,6 @@ if __name__ == "__main__":
         write(example.feed(), "example")
     elif len(sys.argv) == 1:
         f = f"{HERE}/feed/feed.json"
-        write(build(real(), datetime.now(UTC), json.load(open(f)) if os.path.exists(f) else None), "feed")
+        write(add_runs(build(real(), datetime.now(UTC), json.load(open(f)) if os.path.exists(f) else None), *saved_runs()), "feed")
     else:
         raise SystemExit(__doc__)
