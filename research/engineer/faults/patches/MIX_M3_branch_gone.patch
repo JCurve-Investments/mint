@@ -1,0 +1,22 @@
+--- a/research/grand3/forward_mix/mix.py
++++ b/research/grand3/forward_mix/mix.py
+@@ -281,12 +281,18 @@
+     """costs that one model's decisions of a day booked, as a share of its account"""
+     return sum(float(r["cost_actual"] or 0) * (.5 if r["book"] == "gold" else .125) for r in R if r["model"] == model and r["decision_utc"][:10] == day)
+ def from_logs(K, today, done=START - ONE):
+-    dec1, day1 = tests(V1); dec2, day2 = tests(L2)
++    dec2, day2 = tests(L2); d1 = done + ONE
++    try: dec1, day1 = tests(V1)
++    except Late:                                                        # FWD-V1's branch can't be read: like silence, a week's wait, then the same rule in FWD-LONG200
++        if (today - d1).days <= GIVEUP and str(d1) <= V1_END and not K.ex("v1", done).get("from"): raise
++        dec1 = day1 = None
+     for old, R in (("v1", day1), ("l2", day2)):
++        if R is None: continue
+         H_ = {r["day"]: r["hash"] for r in R}
+         for (k, _), r in K.d.get(old, {}).items():
+             h = json.loads(r["extra"]).get("hash")
+             if h and H_.get(k) != h: raise Halt(f"STOP: the day {k} of {old} was changed after it was read")
++    dec1, day1 = dec1 or [], day1 or []
+     for T, R in ((V1, dec1), (L2, dec2)):
+         for r in R:
+             if done >= START and r["decision_utc"][:10] <= str(done): continue      # known only after its day was written: written rows never change
