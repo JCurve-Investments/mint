@@ -368,7 +368,10 @@ def coin_prices(d, patient=True):
     a = stamp(d)
     f = lambda t: datetime.fromtimestamp(t, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
     r = web(f"https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start={f(a - 3600 * 48)}&end={f(a + 3600 * 24)}")
-    c = {x[0] + 3600: float(x[4]) for x in r}
+    try:
+        c = {x[0] + 3600: float(x[4]) for x in r if x[4] and 0 < float(x[4]) < math.inf}      # empty, zero, negative or no number: no price
+    except (KeyError, IndexError, TypeError, ValueError) as e:
+        raise Late("Coinbase's answer can't be read") from e
     out = []
     for k in range(25):
         v = next((c[a + 3600 * (k - j)] for j in range(4 if patient else 48) if a + 3600 * (k - j) in c), None)       # an hour without a trade: the trade before it
@@ -383,8 +386,13 @@ def coin_prices(d, patient=True):
 def contract_prices(d, coin=None):
     """Kraken Futures' own closing price (mark), hourly: 25 marks, highs and lows, missing hours. With coin (3 days on): a missing hour follows the coin price."""
     a = stamp(d)
-    r = web(f"https://futures.kraken.com/api/charts/v1/mark/PF_XBTUSD/1h?from={a - 3600}&to={a + 3600 * 24}")
-    c = {x["time"] // 1000: x for x in r.get("candles", [])}
+    try:
+        r = web(f"https://futures.kraken.com/api/charts/v1/mark/PF_XBTUSD/1h?from={a - 3600}&to={a + 3600 * 24}")
+        c = {x["time"] // 1000: x for x in r.get("candles", []) if all(0 < float(x[n]) < math.inf for n in ("close", "high", "low"))}
+    except (Late, AttributeError, KeyError, TypeError, ValueError) as e:      # a dead or changed source, too, must not end the test after 3 days
+        if coin is None:
+            raise Late(f"Kraken's prices: {e}") from e
+        c = {}
     gone = sum(a + 3600 * k not in c for k in range(-1, 24))
     if gone and coin is None:
         raise Late(f"Kraken lacks an hour of {d}")
@@ -400,7 +408,11 @@ def contract_prices(d, coin=None):
 
 def funding(d):
     """What a long contract paid over the day, as a yearly rate (Kraken, hourly)."""
-    r = [float(x["relativeFundingRate"]) for x in web("https://futures.kraken.com/derivatives/api/v3/historical-funding-rates?symbol=PF_XBTUSD")["rates"] if x["timestamp"][:10] == str(d)]
+    r = web("https://futures.kraken.com/derivatives/api/v3/historical-funding-rates?symbol=PF_XBTUSD")
+    try:
+        r = [float(x["relativeFundingRate"]) for x in r["rates"] if x["timestamp"][:10] == str(d)]
+    except (KeyError, TypeError, ValueError) as e:                            # Kraken can send an error text as a good answer
+        raise Late("Kraken's funding answer can't be read") from e
     return (sum(r) / len(r) * 8760 if len(r) >= 18 else None), len(r)
 
 
@@ -459,15 +471,24 @@ def gather(d, old, tests, fund_px, bills, today):
         notes.append("Best MINT marks the day as incomplete")
     until = day["note"].split("gold to ")[1][:10]
     since = old[-1]["gold_to"] if old else (d - ONE).isoformat()
-    f, n = funding(d)
+    try:
+        f, n = funding(d)
+    except Late:
+        if patient:
+            raise
+        f, n = None, 0
     if f is None:
         if patient:
             raise Late(f"only {n} hours of funding for {s}")
         f = 0.
         notes.append("no funding data")
-    if not any(k <= s for k in bills):
+    if any(k <= s for k in bills):
+        bill = max(bills[max(k for k in bills if k <= s)] / 100 - .0025, 0.) / 365
+    elif old and not patient:
+        bill = old[-1]["bill"]
+        notes.append("no T-bill rate, the last one kept")
+    else:
         raise Late("no T-bill rate")
-    bill = max(bills[max(k for k in bills if k <= s)] / 100 - .0025, 0.) / 365
     try:
         price = coin_prices(d)
     except Late:
@@ -478,7 +499,14 @@ def gather(d, old, tests, fund_px, bills, today):
     contract, high, low, gone = contract_prices(d, None if patient else price)
     if gone:
         notes.append(f"{gone} hours without a Kraken price")
+    if any(abs(x / y - 1) > .03 for x, y in zip(contract, price)) and patient:
+        print(f"TELL: Coinbase and Kraken are over 3% apart on {s}; the day waits until it is 3 days old")
+        raise Late(f"Coinbase and Kraken are over 3% apart on {s}")            # what is saved stays, so the sources get time to put it right
+    if any(h > 1.25 * max(x, y) or lo < .75 * min(x, y) for h, lo, x, y in zip(high, low, contract, contract[1:])):
+        notes.append("an hour's highest or lowest price is far from both its ends")
     L = [size_at(T, t0(h)) for h in (0, 6, 12, 18)]
+    if not {t0(h) for h in (0, 6, 12, 18)} <= {r["decision_utc"] for r in T["decisions"] if r["book"].startswith("btc")}:
+        notes.append("Best MINT missed a Bitcoin decision")
     both = {k: tuple(fund_px[y][k] for y in FUNDS) for k in fund_px["GLDM"] if k in fund_px["IAUM"]}
     if nyse(d) and s not in both:
         if patient:
@@ -562,7 +590,12 @@ def run():
                     print(f"NOTE: {e}")
                     fund_px[y] = {}
                 time.sleep(2)
-            bills = yahoo("%5EIRX")
+            try:
+                bills = yahoo("%5EIRX")
+            except Late:
+                if (today - d).days < 3:
+                    raise
+                bills = {}
         while d < today:
             add_input(old, gather(d, old, tests, fund_px, bills, today))
             added += 1
@@ -579,7 +612,7 @@ def run():
             print(f"TELL: on {r['day']} an exchange would have closed the bet against Bitcoin")
         if r["book"] == BOOKS[0] and float(r["one_exchange_loss"]) > 25:
             print(f"TELL: on {r['day']} one failing exchange could have cost {r['one_exchange_loss']} points, above the 25 planned")
-        if r["book"] == BOOKS[0] and ("contract over 3%" in r["note"] or "gold moved over" in r["note"]):
+        if r["book"] == BOOKS[0] and any(x in r["note"] for x in ("contract over 3%", "gold moved over", "far from both its ends")):
             print(f"TELL: odd price on {r['day']} ({r['note']})")
     print(f"SAVED {added} days, last {old[-1]['day']}")
 
@@ -686,4 +719,7 @@ if __name__ == "__main__":
     C = dict(run=run, verify=verify, report=report, look=look, check=check, freeze=freeze)
     if len(sys.argv) != 2 or sys.argv[1] not in C:
         raise SystemExit(__doc__)
-    C[sys.argv[1]]()
+    try:
+        C[sys.argv[1]]()
+    except Exception as e:                                                    # said with STOP, because the scheduled task reports only that word
+        raise SystemExit(f"STOP: the program broke off, {type(e).__name__}: {e}") from e

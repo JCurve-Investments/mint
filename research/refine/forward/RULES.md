@@ -34,6 +34,8 @@ Contract .05%. Coins .10% at an exchange, .05% in a fund, .02% more for the two 
 Best MINT's log and its gold closes; Coinbase hourly; Kraken Futures hourly mark and funding; Yahoo for the funds and T-bills. One line a UTC day is saved in `log/inputs.jsonl` once and never changed; all rows of `log/daily.csv` are worked out again from it at every run and must come out the same. **A missing price makes that day and all later ones wait for 3 days. After that a silent source must not end the test,** so, with a remark in the row: an hour without a Coinbase price keeps the trade before it, an hour without a Kraken price follows the coin price, no funding rate counts as zero, and no fund close leaves account 2 untouched. Remarks about the funds count for account 2 only.
 From 23 December 2027, or after 7 days of silence, the same rule is read from FWD-LONG200 ("Best MINT" there) and stays there. Its scheduled task must go on until 2 January 2030, or the third look cannot happen.
 
+**Added before the first day (repairs of 26 December 2026).** A source that refuses, or whose answer can't be read, counts as silent. If the T-bill rate is silent on a day that is 3 days old, the last saved rate is kept, with a remark. If Coinbase and Kraken are over 3% apart at any hour of a day, that day and all later ones wait until it is 3 days old; the program says so with TELL. Then the prices the sources give at that run are saved, with a remark. A day on which Best MINT logged no decision at 00, 06, 12 or 18 UTC gets a remark. An hour whose highest price is over 25% above, or lowest over 25% below, both its ends gets a remark and is told; the price itself is used unchanged, so a forced closing it causes stands. A price that is empty, zero, negative or not a number is a missing price. All these remarks count toward the 5%.
+
 ## What is judged
 Monthly growth of account 1 less Best MINT's, looks after **12, 24 and 36 complete months only**, one-sided Student test, pass below .0083 (5% over two questions and three looks).
 1. **Cheaper than the record:** gap above zero. Expected about .9 points a year. This mostly tests charges that the bookkeeping already knows, so a pass says little.
@@ -56,3 +58,24 @@ The program's account equals the reviewer's own ledger, with the rules as they w
 **Repairs after Round IV, 25 December 2026, before the first day.** Round IV rebuilt version 2 without seeing its code, confirmed the past figures and named rules that made it weaker than needed. Two of them concern this account and were changed: fund shares are sold first (above), and coins are refilled under 20 instead of 16.8. In this program they change past growth by +.00 to +.02 (.01) points a year and raise the one-hour jump that would have closed the contract on the worst past day from 57 to 85% (midnights; over all hours from 55 to 78%). Debt per exchange can be a little higher (5.4 points at worst instead of 4.9). They were chosen after looking at past prices; the new days are the test. A third repair, no buying of coins after a failed exchange until the refill arrives, does not apply here, because no failure is simulated.
 
 **Known and left.** Yahoo dates its gold closes a day early in winter from November 2027 on; both accounts share it. A split of GLDM or IAUM would break account 2.
+
+## Rescue rule
+**Rescue rule, fixed on 26 December 2026, before anybody knows whom it helps.** It applies to FWD-V1, FWD-LONG200, FWD-REFINED and FWD-MIX. It must be used whenever its condition is met and never otherwise; nobody may look at a result to decide.
+
+**1. Coinbase hole.** Condition: Coinbase's hourly candles show no trade in a whole 6-hour block (00-06, 06-12, 12-18 or 18-24 UTC), later hours have trades, and this is still so 24 hours after the first later trade. Then for each missing 6-hour mark the close of the last hourly Coinbase candle that ended at or before the mark is entered, once, in `data/btc_6h.json` of FWD-V1 and of FWD-LONG200, the same number in both, in one commit each that names mark, price and candle. Only missing marks may be added; no saved price changes, and no missed decision is added later, so the day counts as missing. If that candle ended more than 48 hours before the mark, rule 2 applies.
+
+**2. Dead source.** Condition: a program can't finish a day because one source has given it no usable answer in any scheduled run for 7 days in a row. Then the substitute in this list is used, and no other:
+
+| Dead | Substitute |
+|---|---|
+| T-bills at Yahoo (^IRX) | FRED DTB3, the newest rate up to that day |
+| T-bills at FRED (DTB3) | Yahoo ^IRX, the newest close up to that day |
+| Kraken funding, in FWD-V1 and FWD-LONG200 | zero, the day marked void, as those programs already do for an empty answer |
+| Coinbase prices or quotes | Kraken Futures mark price of PF_XBTUSD, hourly close, also as the quote |
+| Gold or fund closes at Yahoo; the log of FWD-LONG200 | none: the record ends with its last complete day and gets no verdict from later looks |
+
+A copy of the program with "-R" added to its name, on a new branch, starts from a copy of the whole log and goes on with the first missing day. Only the dead source is changed. The old log is closed and stays as it is. Programs that read a rescued test go on as "-R" copies in the same way, changed only in which branch and rules mark they read. The copy is frozen and pushed within 14 days after the condition is met; otherwise the record ends. Missed decisions are not made up; positions stay as last logged. The old source is not used again, even if it returns. Old and new days are one record with the same looks, pass marks and end.
+
+**3. Counting.** Every day that uses a substitute gets a remark. It counts toward the 5%, except a T-bill rate from the other of the two sources above. So a source that stays dead usually means: the record is shown, but there is no verdict.
+
+**Repair of 26 December 2026, before the first scored day, approved by AP the same day (decision 27).** Only the handling of missing, refused or wrong source data and of missed decisions changed. No trading rule, cost, account, look or pass mark changed. The files as they stood before are in `before_repair_26dec/`. Faults, tests and the independent review: `research/engineer/faults` and `research/engineer/review/patches` on branch claude/project-thread-qfgrbp.
