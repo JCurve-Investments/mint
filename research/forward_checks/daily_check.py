@@ -50,7 +50,7 @@ RULES = {
     "xkvkx8": [REF + x for x in ("RULES.md", "refined.py", "log/frozen.json")],
     "vwnqja": [CMP + x for x in ("RULES.md", "compare.py", "refined.py", "mix.py", "log/frozen.json")],
     "9qlxga": [LRN + x for x in ("core.py", "forecast.py", "learner.py", "walk.py", "stream.py", "mistakes.py", "score.py", "live.py", "measure.py", "STANDARD.md", "standards.json",
-                                 "data/btc_past.json", "data/gold_past.json", "live/config.json")],
+                                 "data/btc_past.json", "data/gold_past.json", "live/config.json", "early/config.json")],
 }
 OTHER = ["x4xtlq", "egg5ej", "gk1a1j", "tjn2iv"]
 GROW_ONLY = [("1hg7pr", V1 + "log/decisions.csv"), ("5ehhq1", L200 + "log/decisions.csv"), ("1hg7pr", V1 + "log/daily.csv"), ("5ehhq1", L200 + "log/daily.csv"), ("evowtm", HYB + "log/journal.csv"), ("evowtm", SH + "log/decisions.csv"),
@@ -58,7 +58,8 @@ GROW_ONLY = [("1hg7pr", V1 + "log/decisions.csv"), ("5ehhq1", L200 + "log/decisi
              ("vfmj4x", RES2 + "log/daily.csv"), ("vfmj4x", MIX + "log/inputs.csv"), ("vfmj4x", MIX + "log/daily.csv"),
              ("xkvkx8", REF + "log/inputs.jsonl"), ("xkvkx8", REF + "log/daily.csv"), ("xkvkx8", ALARM + "log/checks.csv"),
              *(("vwnqja", CMP + "log/" + x) for x in ("decisions.csv", "trend_daily.csv", "core_daily.csv", "trend_trades.csv", "core_trades.csv", "trend_inputs.jsonl", "core_inputs.jsonl")),
-             *(("9qlxga", LRN + f"live/{x}.jsonl") for x in ("inputs", "sizes", "forecasts", "daily", "lessons", "faults", "looks"))]
+             *(("9qlxga", LRN + f"live/{x}.jsonl") for x in ("inputs", "sizes", "forecasts", "daily", "lessons", "faults", "looks")),
+             *(("9qlxga", LRN + f"early/{x}.jsonl") for x in ("inputs", "sizes", "forecasts", "daily", "lessons", "faults", "opening"))]
 GROW_DIRS = [("vfmj4x", JOB + "log/bids"), ("vfmj4x", JOB + "log/crash")]      # one file a month, each may only grow
 
 
@@ -168,7 +169,11 @@ def checks(now):
             far -= DAY
         late = far.isoformat() >= "2027-01-04" and not any(r["day"] >= far.isoformat() for r in rows("vwnqja", CMP + "log/core_daily.csv"))
         yield "FWD-COMPARE CORE", f"no row since {far}" if late else ""
-    learn = lambda f: [json.loads(x) for x in show("9qlxga", LRN + f"live/{f}.jsonl").splitlines() if x.strip()]  # noqa: E731
+    learn = lambda f, k="live": [json.loads(x) for x in show("9qlxga", LRN + f"{k}/{f}.jsonl").splitlines() if x.strip()]  # noqa: E731
+    if d <= "2027-01-01":                 # the pre-launch period of 26 to 31 December, asked for by AP; it never counts as proof
+        want = [("btc", (D + DAY).isoformat())] * (d <= "2026-12-30") + [("gold", d)] * (D.weekday() < 5 and d <= "2026-12-30")
+        yield "FWD-LEARN pre-launch", ", ".join(x for x in (miss(want, {(r["asset"], r["for"]) for r in learn("sizes", "early")}),
+                                                           miss([y] if d >= "2026-12-28" else [], {r["day"] for r in learn("daily", "early")})) if x)
     if d >= "2026-12-31":                 # run at 06:46 UTC: tomorrow's Bitcoin size, and on every weekday today's gold size
         yield "FWD-LEARN sizes", miss([("btc", (D + DAY).isoformat())] + [("gold", d)] * (D.weekday() < 5), {(r["asset"], r["for"]) for r in learn("sizes")})
     if d >= "2027-01-01":
