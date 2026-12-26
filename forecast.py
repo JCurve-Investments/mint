@@ -210,7 +210,7 @@ def judge(ev, points, now):
     start = parse_time(ev["first_seen"])
     from prices import price_at
     sp, st = price_at(points, start)
-    if sp is None:
+    if not sp:
         return {"verdict": "no_price", "final": False, "text": "no price found for the time MINT made the prediction"}
     end = start + timedelta(hours=f["window_hours"])
     path = path_from(points, start, sp, min(end, now))
@@ -218,7 +218,10 @@ def judge(ev, points, now):
     thr = f["threshold"]
     hit_at, hit_from, held = first_hold(path, sign, thr)
     miss_at, miss_from, held_against = first_hold(path, -sign, thr)
-    window_over = now >= end + timedelta(minutes=30)
+    # over only when the prices reach the end of the window or go on after it (gold: a window that ends while the
+    # market is closed), or never came in the 3 days after it
+    covered = bool(path) and (path[-1][0] >= f["window_hours"] - 1.5 or points[-1][0] >= end.timestamp() * 1000)
+    window_over = (now >= end + timedelta(minutes=30) and covered) or now >= end + timedelta(hours=72)
     fav = max((sign * m for h, m in path), default=0.0)
     peak_h = next((h for h, m in path if sign * m == fav), None) if path else None
     out = {"start_price": sp, "start_time": start.isoformat(), "threshold": thr, "window_hours": f["window_hours"],
@@ -283,7 +286,9 @@ def apply(memory, histories, market_state, now, library_entries=None):
                 p["forecast"] = new
         points = (histories.get(ev["asset"]) or {}).get("points") or []
         o = ev.setdefault("outcome", {})
-        r = judge(ev, points, now)
+        r, old = judge(ev, points, now), o.get("result") or {}
+        if r["verdict"] == "no_price" and old.get("final"):
+            r = old                                  # the price file only goes back 30 days: keep the finished result
         o["result"] = r
         if o.get("effect") in ("right", "wrong", "no_clear_move"):
             o["old_effect"] = o["effect"]            # the old 9-check rule (from the first report), for comparison
