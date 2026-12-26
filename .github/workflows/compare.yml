@@ -1,0 +1,59 @@
+# Keeps the paper comparison of the four MINT candidates up to date, for free (public repository).
+# Simulation only: public prices in, log rows out. No secrets, no exchange account, no orders.
+# It works on, and saves to, the branch claude/project-thread-vwnqja only. It never writes to main or to another paper test.
+# SWITCH: set the repository variable PAPER_COMPARE to "off" (Settings > Secrets and variables > Actions > Variables).
+name: Paper comparison
+
+on:
+  workflow_run:                        # after MINT's own run, which starts every 5 minutes: GitHub's own schedule skips most runs
+    workflows: [MINT]
+    types: [completed]
+  schedule:                            # second chance
+    - cron: "24,44 0,6,12,18 * * *"
+    - cron: "5,20,50 13 * * *"
+    - cron: "4,16,31 19,20 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-compare
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: ${{ vars.PAPER_COMPARE != 'off' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Is it time?
+        id: due
+        # After the six-hourly decisions, after the daily rows of the other tests, and between 15:00 and 16:00 New York (CORE decides before the close).
+        run: |
+          h=$((10#$(date -u +%H))); m=$((10#$(date -u +%M))); ny=$(TZ=America/New_York date +%H)
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || { [ $((h % 6)) = 0 ] && [ "$m" -ge 11 ]; } || [ "$h" = 13 ] || { [ "$ny" = 15 ] && [ "$m" -ge 1 ]; }; then echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.due.outputs.go == 'yes'
+        uses: actions/checkout@v5
+        with:
+          ref: claude/project-thread-vwnqja
+      - if: steps.due.outputs.go == 'yes'
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Update the paper accounts and the page's data
+        if: steps.due.outputs.go == 'yes'
+        run: sh research/compare/update.sh
+      - name: Save to the branch
+        if: ${{ !cancelled() && steps.due.outputs.go == 'yes' }}
+        run: |
+          git config user.name "mint-bot"
+          git config user.email "mint-bot@users.noreply.github.com"
+          git add research/compare/forward/log research/compare/early research/compare/feed
+          git diff --cached --quiet && exit 0
+          git commit -qm "Paper comparison $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3 4; do
+            git push origin HEAD:claude/project-thread-vwnqja && exit 0
+            sleep $((i * 5)); git pull -q --rebase origin claude/project-thread-vwnqja
+          done
+          exit 1
