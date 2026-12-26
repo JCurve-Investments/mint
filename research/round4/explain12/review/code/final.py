@@ -1,0 +1,5 @@
+import blind; from blind import *
+def pr(nm,g,add=0.): 
+    g=g+add; h,e=np.histogram(g,200); s=np.convolve(h,np.ones(15),'same'); luck=100*np.expm1(np.log1p(g/100)+.145/5.5**.5*np.random.default_rng(3).standard_normal(len(g))); print(f'{nm:34s} mean {g.mean():.1f} median {np.median(g):.1f} mode {e[s.argmax()]:.1f} | 5/10/25/75/90/95%',np.quantile(g,[.05,.1,.25,.75,.9,.95]).round(1),'| P>12 %.2f >14.5 %.2f >20 %.2f >26.6 %.2f'%tuple((g>x).mean() for x in(12,14.5,20,26.6)),'| P below 12 %.2f'%(g<12).mean(),'| 5.5y incl luck 5/10/50/90/95',np.quantile(luck,[.05,.1,.5,.9,.95]).round(1))
+m=dict(sb=.88,eb=.37); pr('ORIGINAL',f(**m)); pr('REFINED',f(**m),.5)
+for n,k in {'btc .52 (same years only)':dict(sb=.54),'btc .75 (backtest bias off)':dict(sb=.78),'btc 1.0 (blind)':dict(sb=1.04),'btc 1.25 (size slope)':dict(sb=1.3),'gold .31':dict(sb=.88,sg=.31),'gold .58':dict(sb=.88,sg=.58),'bills 1.8':dict(sb=.88,ir=.018),'bills 4.05':dict(sb=.88,ir=.0405),'btc swing 11':dict(sb=.88,vb=11),'wider belief .5':dict(sb=.88,eb=.5),'narrow belief .28':dict(sb=.88,eb=.28)}.items(): pr(n,f(**({'eb':.37}|k)))
