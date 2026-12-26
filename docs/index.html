@@ -280,7 +280,7 @@ const STATE_HELP = {watch:"Something may be happening, but no approved source ha
 const kindWord = {official:"official source", data:"official data", news:"news", social:"social media"};
 const CHECKS = [["h1","1h",1],["h5","5h",5],["h10","10h",10],["d1","1d",24],["h36","36h",36],["d2","2d",48],["h84","3.5d",84],["d5","5d",120],["d7","7d",168]];
 const RESULT = {right:["HIT","t-hit"], wrong:["MISS","t-miss"], partial:["Partial","t-partial"], no_clear_move:["No clear move",""],
-  tracking:["Tracking","t-tracking"], no_prediction:["No prediction",""], no_price:["No price",""]};
+  tracking:["Tracking","t-tracking"], no_prediction:["No prediction",""], no_price:["No price",""], recovered:["Recovered",""]};
 const resultTag = r => { const x = RESULT[r]; return x ? `<span class="tag ${x[1]}">${x[0]}</span>` : ""; };
 const STATE_TAG = {watch:"t-watch", confirmed:"t-watch", alerted:"t-alert", context:"t-calm"};
 const HIDDEN = ["baseline"];
@@ -812,6 +812,8 @@ function record(){
     <div class="panel rise d3" style="padding:24px"><div class="small muted">Started by market lenses</div><div style="font-size:30px;font-weight:600;margin-top:6px;${(K.score ?? K.hit_rate)==null?"color:var(--muted)":""}">${(K.score ?? K.hit_rate)==null?"Not judged yet":pct((K.score ?? K.hit_rate))}</div><div class="small" style="color:var(--soft)">${K.total ? `${K.total} so far${K.open?", "+K.open+" open":""} · counted on its own` : "counted on its own, from 17 Nov"}</div></div>
     <div class="panel rise d4" style="padding:24px"><div class="small muted">When MINT was most sure${top ? " ("+esc(top.label)+")" : ""}</div><div style="font-size:30px;font-weight:600;margin-top:6px">${top ? `${top.hit}${top.partial ? " + "+top.partial+" partial" : ""} of ${top.n}` : "–"}</div><div class="small" style="color:var(--soft)">${top ? ((top.score ?? top.hit/top.n) >= 0.7 ? "being sure meant being right" : "being sure did not make it more right") : "needs more results"}</div></div>
   </section>
+  ${(A.recovered||{}).total ? (() => { const n = A.recovered.made_at_the_time, w = A.recovered.made_after_the_event, t = x => `${x.hit} HIT, ${x.partial} partial, ${x.miss} miss, ${x.no_clear_move} no clear move`;
+    return `<p class="small muted" style="margin:24px 0 0">Not in the scores above: ${A.recovered.total} older results copied back from MINT's saved history. ${n.judged} forecasts made at the time: ${t(n)}. ${w.judged} forecasts whose numbers were made after the event, so they prove nothing: ${t(w)}.</p>`; })() : ""}
   <section class="rise d5" style="margin-top:40px"><div class="section-head"><h2>Latest results</h2><button class="link" onclick="go('events',{page:1,efKind:'judged'})">All results →</button></div>
     <div class="list">${judged.slice(0,6).map(eventRow).join("") || `<div class="empty">No results yet. A result appears when a prediction's time window ends.</div>`}</div></section>
   <section class="rise d6" style="margin-top:40px"><h2 style="margin-bottom:14px">How a prediction is judged</h2>
