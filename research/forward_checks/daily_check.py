@@ -27,7 +27,7 @@ CAR, ONE, DIPS, ORD = "research/hybrid/carry/forward/", "research/hybrid/carry/f
 RISK, VOL, BRK, PIC = "research/resurrect/risk_report/", "research/volopt/fwdvol/", "research/breakthrough/forward/", "research/tech1/forward/"
 MON, RES, REG = "research/p226/monthend_forward/", "research/grand/forward_reserve/", "research/grand/forward_regulated/"
 RES2, MIX, JOB = "research/grand/forward_reserve2/", "research/grand3/forward_mix/", "research/grand3/record_job/"
-REF = "research/refine/forward/"
+REF, ALARM = "research/refine/forward/", "research/refine/alarm/"
 # branch -> files that must not change
 RULES = {
     "1hg7pr": [V1 + "FWD_V1_PREREG.md", V1 + "live.py", V1 + "log/config.json", "research/ideal/forward/tracker.py"],
@@ -52,7 +52,7 @@ OTHER = ["x4xtlq", "egg5ej", "gk1a1j", "tjn2iv"]
 GROW_ONLY = [("1hg7pr", V1 + "log/decisions.csv"), ("5ehhq1", L200 + "log/decisions.csv"), ("1hg7pr", V1 + "log/daily.csv"), ("5ehhq1", L200 + "log/daily.csv"), ("evowtm", HYB + "log/journal.csv"), ("evowtm", SH + "log/decisions.csv"),
              ("ee9zkn", CAR + "log/decisions.csv"), ("ee9zkn", ONE + "log/decisions.csv"), ("5zn00n", DIPS + "log/decisions.csv"),
              ("vfmj4x", RES2 + "log/daily.csv"), ("vfmj4x", MIX + "log/inputs.csv"), ("vfmj4x", MIX + "log/daily.csv"),
-             ("xkvkx8", REF + "log/inputs.jsonl"), ("xkvkx8", REF + "log/daily.csv")]
+             ("xkvkx8", REF + "log/inputs.jsonl"), ("xkvkx8", REF + "log/daily.csv"), ("xkvkx8", ALARM + "log/checks.csv")]
 GROW_DIRS = [("vfmj4x", JOB + "log/bids"), ("vfmj4x", JOB + "log/crash")]      # one file a month, each may only grow
 
 
@@ -147,6 +147,9 @@ def checks(now):
         yield "FWD-MIX", "" if any(r["day"] >= (D - 4 * DAY).isoformat() for r in rows("vfmj4x", MIX + "log/daily.csv")) else f"no row since {(D - 4 * DAY).isoformat()}"
     if d >= "2027-01-06":                 # a late price source may hold a day back for 3 days
         yield "FWD-REFINED", "" if any(r["day"] >= (D - 4 * DAY).isoformat() for r in rows("xkvkx8", REF + "log/daily.csv")) else f"no row since {(D - 4 * DAY).isoformat()}"
+    marks = [r["moment"] for r in rows("xkvkx8", ALARM + "log/checks.csv") if "T" in r["moment"]]      # runs at 00:31 and 12:31 UTC
+    old = (now - dt.timedelta(hours=30)).strftime("%Y-%m-%dT%H:%M")
+    yield "Price alarm", "" if marks and max(marks) >= old else f"no price checked since {max(marks) if marks else 'the start'}"
     J = [json.loads(x) for f in files("vfmj4x", JOB + "log/summary")[-2:] for x in show("vfmj4x", f).splitlines() if x.strip()]
     if J or d >= "2027-01-02":            # record job at 00:35, 04:35 ... UTC; a summary arrives within 80 minutes. Checked from its first run on
         have, slots = {x["job"][:11] + f"{int(x['job'][11:13]) // 4 * 4:02d}" for x in J}, []
