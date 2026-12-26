@@ -1,0 +1,9 @@
+# Is it new information, or price repeated? Rules fixed before any number (24 December 2026)
+Not a profit test and not a forecast. No future return is computed anywhere.
+- **Table.** One row a week, week ending Tuesday 24:00 UTC (the day the CFTC counts positions), up to 24 June 2025. Main window from March 2021, when Deribit's volatility index starts. A second window from June 2023 adds the order book, account and Hyperliquid series.
+- **Values.** Rates and ratios: weekly average. Stocks (open interest, supply, positions, gold ounces): change over the week. Positive amounts are logged. Values are placed in the week they describe, not the week they were published, because the question is what they contain.
+- **Surprise.** What is left of a series after its own last two weeks are used to predict it (straight line, whole window). All later steps use surprises turned into normal scores of their ranks, so single wild weeks do not decide.
+- **Price share.** Adjusted R2 of a series' surprise on Bitcoin's return, absolute return and log weekly volatility for the same week and the two weeks before (9 columns). Gold series are also shown against the same columns for gold. Same number for a shuffled series, 200 times, gives the level luck reaches (95th percentile).
+- **Overlap.** Adjusted R2 of a surprise on all other series' surprises, and its closest partner.
+- **Dimensions.** Eigenvalues of the correlation matrix. Count = those above the 95th percentile of shuffled data; also the number needed for 80% and 90% of all variation, and the effective number (sum squared over sum of squares).
+- **Labels.** "price repeated": price share 0.50 or more. "partly new": price share 0.25 to 0.50, or overlap 0.50 or more. "mostly new": price share under 0.25 and overlap under 0.50. New does not mean useful.

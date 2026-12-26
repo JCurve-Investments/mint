@@ -1,0 +1,327 @@
+{
+ "funding_binance_vs_premium_index": {
+  "n": 270,
+  "mismatch": 8,
+  "tol": 2e-05,
+  "worst": 4.743341311503806e-05,
+  "corr": 0.999098594249936,
+  "how": "rate rebuilt from Binance 1-minute premium index"
+ },
+ "funding_binance_vs_mint_copy": {
+  "n": 5934,
+  "mismatch": 0,
+  "tol": 1e-09,
+  "worst": 0.0,
+  "corr": 1.0,
+  "how": "MINT's own earlier download of the same archive"
+ },
+ "funding_deribit_8h_vs_sum_1h": {
+  "n": 54062,
+  "mismatch": 472,
+  "tol": 2e-05,
+  "worst": 0.000850236363117189,
+  "corr": 0.9989709038564972,
+  "how": "8-hour figure against the sum of eight 1-hour figures"
+ },
+ "funding_hyperliquid_vs_premium": {
+  "n": 480,
+  "mismatch": 0,
+  "tol": 1e-08,
+  "worst": 5.0000000017050295e-11,
+  "corr": 0.9999999999998225,
+  "how": "rate rebuilt from its own premium"
+ },
+ "funding_kucoin_vs_binance": {
+  "n": 1827,
+  "mismatch": 459,
+  "tol": 0.0001,
+  "worst": 0.0017127266666666667,
+  "corr": 0.7237424453496499,
+  "how": "different exchanges, so only closeness of daily averages"
+ },
+ "funding_hyperliquid_vs_binance": {
+  "n": 670,
+  "mismatch": 253,
+  "tol": 0.0001,
+  "worst": 0.0014224495999999999,
+  "corr": 0.7552185822753567,
+  "how": "different exchanges, daily averages"
+ },
+ "metrics_taker_vs_5m_bars": {
+  "n": 8063,
+  "mismatch": 209,
+  "tol": 0.02,
+  "worst": 1.3607114185761842,
+  "corr": 0.9990145138416086,
+  "how": "taker ratio rebuilt from Binance 5-minute bars, 30 days"
+ },
+ "metrics_30_files": {
+  "files": 30,
+  "with_repeated_rows": 4,
+  "out_of_time_order": 8
+ },
+ "metrics_oi_vs_mint_copy": {
+  "n": 5282,
+  "mismatch": 1367,
+  "tol": 1e-06,
+  "worst": Infinity,
+  "corr": 0.9972450958530316,
+  "how": "MINT's 6-hour open interest (the 24:00 block left out), which takes the last row in file order",
+  "mismatch_by_year": {
+   "2020": 0,
+   "2021": 0,
+   "2022": 0,
+   "2023": 6,
+   "2024": 848,
+   "2025": 513
+  }
+ },
+ "metrics_holes": {
+  "expected": 507455,
+  "missing": 996
+ },
+ "cot_btc_two_reports": {
+  "n": 377,
+  "mismatch": 0,
+  "tol": 1e-09,
+  "worst": 0.0,
+  "corr": 0.9999999999999998,
+  "how": "financial report against the separate legacy report"
+ },
+ "cots": {
+  "failed": "BadData('cot: released less than 2.5 days after the report date')"
+ },
+ "gld_close_vs_yahoo": {
+  "n": 5184,
+  "mismatch": 73,
+  "tol": 0.002,
+  "worst": 0.02438485026531223,
+  "corr": 0.9999992599428831,
+  "how": "issuer closing price against Yahoo"
+ },
+ "gld_ounces_vs_price": {
+  "n": 5184,
+  "mismatch": 24,
+  "tol": 0.03,
+  "worst": 0.99771798169541,
+  "corr": 0.999769363780024,
+  "how": "value per share implied by ounces against Yahoo close (different time of day)"
+ },
+ "gld_non_numeric_days": 193,
+ "dvol_vs_binance_bvol": {
+  "n": 696,
+  "mismatch": 1,
+  "tol": 0.1,
+  "worst": 0.1444369583904468,
+  "corr": 0.9917460864992377,
+  "how": "Deribit against Binance volatility index, 30 days hourly: two exchanges, same idea"
+ },
+ "dvol_vs_mint_1day_iv": {
+  "n": 1559,
+  "mismatch": 586,
+  "tol": 0.25,
+  "worst": 2.0441176470588234,
+  "corr": 0.8437203457847979,
+  "how": "30-day index against MINT's 1-day option volatility: different maturity"
+ },
+ "VIXCLS_vs_yahoo": {
+  "n": 6411,
+  "mismatch": 7,
+  "tol": 0.005,
+  "worst": 0.03878114461748039,
+  "corr": 0.999998305401176,
+  "how": "FRED against Yahoo"
+ },
+ "GVZCLS_vs_yahoo": {
+  "n": 4296,
+  "mismatch": 3,
+  "tol": 0.005,
+  "worst": 0.15167462566457202,
+  "corr": 0.9999735227440286,
+  "how": "FRED against Yahoo"
+ },
+ "kraken_minute_rows": {
+  "expected": 1440,
+  "got": 1440
+ },
+ "kraken_book_vs_binance_book": {
+  "n": 624,
+  "mismatch": 624,
+  "tol": 10,
+  "worst": 14.420251176264735,
+  "corr": 0.5241195885069311,
+  "how": "two exchanges, only co-movement of the hourly 1% bid depth"
+ },
+ "kraken_liquidations_vs_mint_copy": {
+  "n": 1195,
+  "mismatch": 0,
+  "tol": 0.001001,
+  "worst": 1.5543122344752192e-15,
+  "corr": 1.0,
+  "how": "daily total against the sum of MINT's hourly copy"
+ },
+ "kraken_buy_plus_sell_vs_candles": {
+  "n": 97,
+  "mismatch": 0,
+  "tol": 0.02,
+  "worst": 2.220446049250313e-16,
+  "corr": 1.0,
+  "how": "buyers plus sellers against total volume in Kraken's candles"
+ },
+ "binance_liquidation_files": {
+  "rows": 2616,
+  "exact_copies": 1308
+ },
+ "FlowInExNtv_vs_mint_copy": {
+  "n": 2007,
+  "mismatch": 0,
+  "tol": 1e-06,
+  "worst": 0.0,
+  "corr": 1.0,
+  "how": "same source, MINT's download one or two days earlier: any gap is a revision"
+ },
+ "FlowOutExNtv_vs_mint_copy": {
+  "n": 2007,
+  "mismatch": 0,
+  "tol": 1e-06,
+  "worst": 0.0,
+  "corr": 0.9999999999999998,
+  "how": "same source, MINT's download one or two days earlier: any gap is a revision"
+ },
+ "SplyExNtv_vs_mint_copy": {
+  "n": 2007,
+  "mismatch": 0,
+  "tol": 1e-06,
+  "worst": 0.0,
+  "corr": 1.0,
+  "how": "same source, MINT's download one or two days earlier: any gap is a revision"
+ },
+ "exchange_supply_change_vs_net_flow": {
+  "n": 2006,
+  "mismatch": 1,
+  "tol": 100,
+  "worst": 389.66273361029016,
+  "corr": 0.9999994156218114,
+  "how": "inside the source: change in coins held against in minus out"
+ },
+ "flow_vintages_by_event_year": {
+  "2020": [
+   "2026-04-08",
+   "2026-04-09",
+   "2026-04-12"
+  ],
+  "2021": [
+   "2026-04-10",
+   "2026-04-11",
+   "2026-04-17"
+  ],
+  "2022": [
+   "2026-04-11",
+   "2026-04-12",
+   "2026-04-15"
+  ],
+  "2023": [
+   "2026-04-02",
+   "2026-04-03",
+   "2026-04-20"
+  ],
+  "2024": [
+   "2026-04-08",
+   "2026-04-09",
+   "2026-04-13"
+  ],
+  "2025": [
+   "2026-04-13",
+   "2026-04-14",
+   "2026-04-15"
+  ]
+ },
+ "chain_lag_hours": {
+  "n": 1588,
+  "median": 4.497222222222222,
+  "p95": 6.630777777777776,
+  "without_stamp": 419
+ },
+ "usdt_defillama_vs_coinmetrics": {
+  "n": 2007,
+  "mismatch": 952,
+  "tol": 0.03,
+  "worst": 0.3729917592251666,
+  "corr": 0.9994258958274643,
+  "how": "largest coin, two sources"
+ },
+ "btc_minutes_vs_coinbase": {
+  "n": 364,
+  "mismatch": 0,
+  "tol": 0.002,
+  "worst": 0.0006732274086431733,
+  "corr": 0.9999995552490193,
+  "how": "Binance spot against Coinbase, four release times",
+  "corr_of_1min_moves_by_shift": {
+   "-1": 0.004667608785497339,
+   "0": 0.9959398569013573,
+   "1": 0.015711695752140813
+  }
+ },
+ "gold_token_minutes_vs_kraken": {
+  "n": 2,
+  "mismatch": 0,
+  "tol": 0.005,
+  "worst": 0.004298987657745168,
+  "corr": 1.0,
+  "how": "Binance spot PAXG against Kraken PAXG perpetual, minutes with trades"
+ },
+ "deribit_option_trades_index_vs_binance": {
+  "n": 50,
+  "mismatch": 0,
+  "tol": 0.005,
+  "worst": 0.0015423005559116465,
+  "corr": 0.9427806609931426,
+  "how": "index price printed on option trades against Binance futures minute"
+ },
+ "cot_gold_two_reports": {
+  "n": 994,
+  "mismatch": 0,
+  "tol": 1e-09,
+  "worst": 0.0,
+  "corr": 0.9999999999999998,
+  "how": "disaggregated against legacy"
+ },
+ "cot_btc_vs_mint_copy": {
+  "n": 377,
+  "mismatch": 0,
+  "tol": 1e-09,
+  "worst": 0.0,
+  "corr": 0.9999999999999998,
+  "how": "MINT's earlier download"
+ },
+ "cot_release_rule": {
+  "n": 146,
+  "off_by_more_than_1h": 7,
+  "which": [
+   "2023-01-31",
+   "2023-02-07",
+   "2023-02-14",
+   "2023-02-21",
+   "2023-02-28",
+   "2023-03-07",
+   "2023-03-14"
+  ],
+  "published_before_rule": 0
+ },
+ "gold_token_minutes_vs_coinbase": {
+  "n": 114,
+  "mismatch": 5,
+  "tol": 0.003,
+  "worst": 0.0036732412361255573,
+  "corr": 0.9812788496123339,
+  "how": "Binance PAXG against Coinbase PAXG, minutes with trades"
+ },
+ "metrics_all_files": {
+  "files": 1763,
+  "with_repeated_rows": 263,
+  "out_of_time_order": 493,
+  "first_out_of_order": "2022-01-07",
+  "last_row_is_not_latest": 468
+ }
+}
