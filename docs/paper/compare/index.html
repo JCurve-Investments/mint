@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MINT · Four candidates compared</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='1' y='1' width='24' height='24' rx='7' fill='%2317191C'/%3E%3Cpath d='M7 17V9l6 5 6-5v8' fill='none' stroke='%23C9A227' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--surface:#FFF;--ink:#17191C;--soft:#4A4F57;--muted:#6B7079;--faint:#8D9097;--line:#E7E2D8;--line2:#EFEBE3;--gold:#C9A227;--goldtext:#8A6A10;--up:#13795B;--upbg:#EAF5F0;--down:#B6430F;--downbg:#FBEDE6;--amber:#8A5A00;--amberbg:#FBF3E2;--ease:cubic-bezier(.22,.8,.22,1);--r:22px;--sh:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(23,25,28,.04),0 14px 34px -20px rgba(23,25,28,.22)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);background:rgba(247,245,240,.88);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.1em;font-size:14px;text-decoration:none}
+.nav{display:flex;gap:18px}.nav a{font-size:14px;color:var(--muted);text-decoration:none}.nav a:hover{color:var(--ink)}
+h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:50px;line-height:1.05;letter-spacing:-.02em;margin:44px 0 10px;text-wrap:balance}
+h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:29px;letter-spacing:-.015em;margin:60px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px;max-width:720px}
+.lead{max-width:700px;color:var(--soft);font-size:17px;margin:0}
+.health{margin-top:14px;font-size:13.5px;color:var(--soft)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--up);margin-right:7px}.dot.warn{background:var(--down)}.dot.wait{background:#C58A00}
+.banner{margin-top:22px;border-radius:16px;padding:14px 18px;background:var(--amberbg);color:var(--amber);font-size:14px}.banner b{color:inherit}.banner.madeup{background:var(--down);color:#fff;font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--sh)}
+.rise{opacity:0;transform:translateY(8px);animation:rise .7s var(--ease) forwards;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.acc{padding:18px 20px 16px;display:flex;flex-direction:column}
+.k{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}.acc>.s:nth-child(2){min-height:2.9em}
+.sw{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+.s{font-size:12.5px;color:var(--muted);line-height:1.45}
+.v{font-family:Newsreader,Georgia,serif;font-size:32px;font-weight:500;letter-spacing:-.02em;margin-top:12px;line-height:1.15}
+.d{font-size:14px;font-weight:600}.up{color:var(--up)}.dn{color:var(--down)}.fl{color:var(--muted)}
+.mini{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--muted)}.mini b{color:var(--ink);font-weight:500;text-align:right}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--line2);color:var(--soft);white-space:nowrap}.tag.on{background:var(--upbg);color:var(--up)}.tag.ask{background:var(--amberbg);color:var(--amber)}.tag.bad{background:var(--downbg);color:var(--down)}
+.bench{margin-top:14px;padding:16px 20px;display:grid;grid-template-columns:minmax(200px,1.3fr) repeat(5,minmax(0,1fr));gap:14px;align-items:center}.bench .v{font-size:25px;margin:0}.bench .lab{font-size:12.5px;color:var(--muted)}
+.panel{margin-top:16px;padding:20px 22px 16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;background:var(--line2);border-radius:999px;padding:3px}.seg button{border:0;background:none;border-radius:999px;padding:5px 13px;font-size:13px;color:var(--soft);transition:background .2s}.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(23,25,28,.14)}.seg button:disabled{opacity:.4;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.legend button{font-size:13px;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;color:var(--soft)}
+.legend button[aria-pressed=false]{color:var(--faint)}.legend button[aria-pressed=false] .ln{opacity:.3}
+.ln{width:16px;height:0;border-top:3px solid;border-radius:2px;flex:none}.ln.dash{border-top-style:dashed;border-top-width:2px}
+.chart{position:relative}svg{width:100%;display:block;overflow:visible}
+.axis text{fill:var(--muted);font-size:11.5px}.gl line{stroke:var(--line2)}
+.line{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.end{font-size:12px;font-weight:600;fill:var(--soft)}
+.tip{position:absolute;top:8px;pointer-events:none;background:rgba(23,25,28,.95);color:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.65;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:5}.tip .r{display:flex;justify-content:space-between;gap:18px}.tip .sw{margin-right:7px;width:8px;height:8px}
+.empty{min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);text-align:center;gap:4px;padding:20px}.empty b{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:22px;color:var(--ink)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:500;color:var(--muted);font-size:12.5px;padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:bottom}
+td{padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}tr:last-child td{border-bottom:0}.n{text-align:right;white-space:nowrap}
+#table th:first-child,#table td:first-child{position:sticky;left:0;background:var(--surface);min-width:168px}
+.hold{display:grid;grid-template-columns:170px 1fr;gap:10px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line2)}.hold:last-of-type{border-bottom:0}
+.stack{display:flex;gap:2px;height:22px}.stack i{display:block;border-radius:4px;min-width:2px}
+.hkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--soft);margin-bottom:8px}.hkey span{display:flex;align-items:center;gap:7px}
+details.fold{margin-top:12px;padding:0 22px}details.fold>summary{cursor:pointer;padding:17px 0;list-style:none;display:flex;gap:12px;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--muted);line-height:1}details.fold[open]>summary::after{content:"–"}
+details.fold>div{padding-bottom:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px 34px}.two h3,.h3{font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+ul{margin:0;padding-left:18px;color:var(--soft);font-size:14px;line-height:1.6}li{margin:4px 0}
+.tr{border-bottom:1px solid var(--line2)}.tr:last-child{border-bottom:0}.tr>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:118px 150px minmax(0,1fr) auto;gap:14px;padding:12px 4px;font-size:14px;align-items:baseline}.tr>summary::-webkit-details-marker{display:none}.tr>summary:hover{background:#FCFBF8}
+.tr .t{color:var(--muted);font-size:13px}.tr .w{color:var(--soft)}.tr .m{font-size:13px;white-space:nowrap}
+.more{padding:2px 4px 18px 136px;font-size:13.5px;color:var(--soft)}.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 24px;margin-top:10px}.kv div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line);padding-bottom:3px}.kv span{color:var(--muted)}.kv b{font-weight:500;color:var(--ink);text-align:right;overflow-wrap:anywhere}
+.btn{font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;margin-top:12px}
+select{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px}
+.past{margin-top:16px;border:2px dashed #D9D2C3;border-radius:var(--r);padding:20px 22px;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(154,119,20,.035) 10px 20px)}.past table{color:var(--muted)}.past td,.past th{background:none}
+.foot{margin:52px 0 64px;font-size:13px;color:var(--muted);max-width:780px}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.bench{grid-template-columns:repeat(3,minmax(0,1fr))}.bench>:first-child{grid-column:1/-1}}
+@media (max-width:620px){.wrap{padding:0 16px}h1{font-size:36px;margin-top:30px}h2{font-size:25px;margin-top:46px}.nav a.hm{display:none}.cards{gap:10px}.acc{padding:14px}.v{font-size:24px}.panel{padding:16px 14px}.two{grid-template-columns:1fr}.hold{grid-template-columns:1fr;gap:6px}.tr>summary{grid-template-columns:1fr auto;gap:2px 10px}.tr .w{grid-column:1/-1;order:3}.tr .m{order:2}.tr .a{order:4;grid-column:1/-1}.more{padding-left:4px}details.fold{padding:0 16px}.bench{grid-template-columns:1fr 1fr}.k{font-size:13.5px}}
+@media (max-width:380px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="../../" aria-label="MINT home"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#17191C"/><path d="M7 17V9l6 5 6-5v8" fill="none" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>MINT</a>
+  <div class="nav"><a href="../">Paper trading</a><a class="hm" href="../best/">Best MINT</a></div>
+</div></div>
+<main class="wrap">
+  <h1>Four versions of MINT, side by side</h1>
+  <p class="lead">Each starts with $10,000 of paper money on 1 January 2027 and trades on real market prices. Best MINT, the original, runs beside them as the benchmark.</p>
+  <div class="health" id="health" role="status">Loading the records…</div>
+  <div id="banner"></div>
+  <section id="live" hidden>
+    <div class="cards" id="cards"></div>
+    <div class="card bench" id="bench"></div>
+    <div class="card panel">
+      <div class="bar" id="bar"></div>
+      <div class="chart" id="chart"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div id="warm"></div>
+
+    <div id="allfig"><h2>All figures</h2><p class="sub">After trading costs and before tax. Nothing here is turned into a yearly rate, because a few days or weeks say little about a year.</p>
+    <div class="card panel scroll"><table id="table"></table></div></div>
+
+    <h2>What each account holds</h2><p class="sub" id="holdsub"></p>
+    <div class="card panel" id="holds"></div>
+
+    <h2>Trades and reasons</h2><p class="sub">Open a line to see the original decision. Upkeep means putting a holding back to its share, with no new view on the market.</p>
+    <div class="card panel"><div class="bar" id="tbar"></div><div id="trades"></div></div>
+
+    <h2>How each version works</h2><p class="sub">Every rule was fixed before the first day. Instruments other than Bitcoin and gold are listed openly.</p>
+    <div id="how"></div>
+
+    <h2>Can MINT predict and learn?</h2><p class="sub">Two scorecards, kept apart from the portfolios. The learner can't touch any account on this page.</p>
+    <div id="score"></div>
+
+    <h2>Past simulation, not real results</h2>
+    <div class="past" id="past"></div>
+
+    <h2>Records and faults</h2>
+    <div class="card panel" id="faults"></div>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+<script>
+"use strict";
+// Read-only. Every figure comes from the paper tests' own records (format: research/compare/SCHEMA.md). No result is typed in here.
+const RAW = "https://raw.githubusercontent.com/JCurve-Investments/mint/refs/heads/", REPO = "https://github.com/JCurve-Investments/mint/tree/";
+const FEED = RAW + "claude/project-thread-vwnqja/research/compare/feed/feed.json", SCORE = RAW + "claude/project-thread-9qlxga/research/intelligence/live/scorecard.json";
+const HEX = {refined_mint: "#2F6FD0", refined_growth: "#D9772B", refined_core: "#1E9E7A", full_trend: "#9A4FC0", best_mint: "#17191C", bills: "#8D9097", bitcoin: "#8D9097", gold: "#8D9097", half: "#8D9097"};
+const DASH = {bills: "2 4", bitcoin: "7 4", gold: "5 3 1 3", half: "10 4"};
+const DAY = 864e5, $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const num = (v, d = 2) => Math.abs(v).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const sign = (v, d = 2) => +num(v, d).replace(/,/g, "") === 0 ? "" : v > 0 ? "+" : "−";
+const usd = v => v == null ? "–" : (v < 0 && +num(v) !== 0 ? "−" : "") + "$" + num(v), gain = v => v == null ? "–" : sign(v) + "$" + num(v), pct = (v, d = 2) => v == null ? "–" : sign(v, d) + num(v, d) + "%";
+const tone = v => v == null || !sign(v) ? "fl" : v > 0 ? "up" : "dn";
+const dayMs = d => Date.parse(d + "T00:00:00Z"), dayName = (d, y) => new Date(dayMs(d)).toLocaleDateString("en-GB", {day: "numeric", month: "short", ...(y ? {year: "numeric"} : {}), timeZone: "UTC"});
+const when = t => new Date(t).toLocaleString("en-GB", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
+const units = (n, a) => n == null ? "–" : (n < 0 ? "−" : "") + Math.abs(n).toLocaleString("en-US", {maximumFractionDigits: a === "bitcoin" ? 5 : 3});
+const STATUS = {waiting: ["Starts 1 January", ""], needs_approval: ["Waiting for approval", "ask"], running: ["Running", "on"], stopped: ["Stopped", "bad"]};
+let F = null, S = null, scoreFailed = false, failed = false, btc = null, gold = null;
+const ui = {what: "value", asset: "all", range: "all", on: {refined_mint: 1, refined_growth: 1, refined_core: 1, full_trend: 1, best_mint: 1}, acc: "all", kind: "decision", shown: 25, open: new Set(), folds: new Set()};
+
+const json = async u => { const r = await fetch(u, {cache: "no-cache"}); if (!r.ok) throw new Error(r.status); return r.json(); };
+async function load() {
+  try { const f = await json(FEED); if (f.schema !== "mint-feed/1") throw new Error("format"); if (!F && !f.accounts.some(a => a.trades.length)) ui.kind = "none"; F = f; failed = false; } catch (e) { failed = true; }
+  try { S = await json(SCORE); scoreFailed = false; } catch (e) { scoreFailed = true; }
+  await prices(); render();
+}
+async function prices() {
+  if (!F || !F.accounts.some(a => a.live && (a.live.btc_units || a.live.gold_value))) return;
+  try { const p = +(await json("https://api.exchange.coinbase.com/products/BTC-USD/ticker")).price; btc = p > 0 ? p : null; } catch (e) { btc = null; }
+  if (gold && Date.now() - gold.read < 6e5) return;
+  try { const R = await json(RAW + "main/data/prices.json"), r = R[R.length - 1]; gold = r && r.Gold > 0 && Date.now() - Date.parse(r.time) < 36e5 ? {p: r.Gold, read: Date.now()} : null; } catch (e) { gold = null; }
+}
+// Estimate between two closes: only what is held moves with today's price.
+function now(a) {
+  const l = a.live; if (!l || (l.btc_units && !btc) || (l.gold_value && (!gold || !l.gold_mark))) return null;
+  return a.value + (l.btc_units ? l.btc_units * (btc - l.btc_mark) : 0) + (l.gold_value ? l.gold_value * (gold.p / l.gold_mark - 1) : 0);
+}
+const acc = id => F.accounts.find(a => a.id === id), cand = () => F.accounts.filter(a => a.role === "candidate"), started = a => a.series.length > 0;
+
+function render() {
+  if (!F) { $("health").innerHTML = failed ? `<span class="dot warn"></span>The records can't be reached right now. This page tries again every minute.` : "Loading the records…"; return; }
+  $("live").hidden = false;
+  const age = (Date.now() - Date.parse(F.generated)) / 36e5, run = F.phase === "running", bad = F.sources.filter(s => !s.ok), late = run && age > 30;
+  $("health").innerHTML = `<span class="dot ${failed || late || bad.length ? "warn" : run ? "" : "wait"}"></span>` + (failed ? "Showing the last copy loaded, because the newest records can't be reached. " : "") + `Records updated ${when(F.generated)}. ` +
+    (late ? "That is later than expected. " : "") + (bad.length ? `${bad.length} of ${F.sources.length} records need attention, see the end of this page.` : run ? "All records are in order." : "");
+  const ask = F.accounts.filter(a => a.status === "needs_approval").length;
+  $("banner").innerHTML = (F.example ? `<div class="banner madeup">Made-up figures for testing this page. None of this is a result.</div>` : "") +
+    (run ? "" : `<div class="banner"><b>The comparison has not started.</b> All five accounts begin together on 1 January 2027 at 00:00 UTC, so nobody gets a head start.${ask ? ` ${ask} of them still ${ask === 1 ? "waits" : "wait"} for approval.` : ""}</div>`);
+  cards(); chart(); warm(); table(); holds(); trades(); how(); score(); past(); faults();
+}
+
+function cards() {
+  $("cards").innerHTML = cand().map((a, i) => { const e = now(a), st = STATUS[a.status], up = started(a);
+    return `<div class="card acc rise" style="--i:${i}"><div class="k"><span class="sw" style="background:${HEX[a.id]}"></span>${esc(a.name)}</div><div class="s">${esc(a.short)}</div>
+      <div class="v">${usd(a.value)}</div>${up ? `<div class="d ${tone(a.profit)}">${gain(a.profit)} (${pct(a.return_pct)})</div><div class="s">${dayName(a.last_day)} close, after costs</div>` : `<div style="margin-top:4px"><span class="tag ${st[1]}">${st[0]}</span></div>`}
+      <div class="mini">${up ? `<span>Live estimate</span><b>${e == null ? "–" : usd(e)}</b><span>Against Best MINT</span><b class="${tone(a.ahead_of_best_mint)}">${gain(a.ahead_of_best_mint)}</b><span>Largest fall so far</span><b>${num(a.max_drawdown_pct)}%</b>`
+        : `<span>Starts with</span><b>$10,000</b><span>First day</span><b>${dayName(a.first_day)}</b>`}</div></div>`; }).join("");
+  const b = acc("best_mint"), up = started(b), e = now(b), c = (l, v, t = "") => `<div><div class="lab">${l}</div><div class="${t}" style="font-weight:600">${v}</div></div>`;
+  $("bench").innerHTML = `<div><div class="k"><span class="sw" style="background:${HEX.best_mint}"></span>${esc(b.name)}<span class="tag">Benchmark</span></div><div class="s">${esc(b.short)}</div></div>` +
+    (up ? c("Value", usd(b.value)) + c("Profit", `${gain(b.profit)} (${pct(b.return_pct)})`, tone(b.profit)) + c("Live estimate", e == null ? "–" : usd(e)) + c("Largest fall so far", num(b.max_drawdown_pct) + "%") + c("Against Treasury bills", gain(b.ahead_of_bills), tone(b.ahead_of_bills))
+      : c("Starts with", "$10,000") + c("First day here", dayName(b.first_day)) + c("Running since", b.before ? dayName(b.before.first_day) : "–"));
+}
+
+// ---- chart
+const COL = {all: 1, bitcoin: 2, gold: 3};
+function seriesOf(id) {                      // [[time at the end of the day, percent]]
+  const t0 = Date.parse(F.start), a = acc(id);
+  if (a) {
+    if (!started(a)) return [];
+    if (ui.what === "fall") { let top = F.start_money, m = ui.asset === "all" ? null : COL[ui.asset]; return [[t0, 0], ...a.series.map(r => { const v = m ? F.start_money + r[m] : r[1]; top = Math.max(top, v); return [dayMs(r[0]) + DAY, 100 * (v / top - 1)]; })]; }
+    return [[t0, 0], ...a.series.map(r => [dayMs(r[0]) + DAY, ui.asset === "all" ? 100 * (r[1] / F.start_money - 1) : 100 * r[COL[ui.asset]] / F.start_money])];
+  }
+  const y = F.yardsticks.find(y => y.id === id); if (!y || !y.series.length) return [];
+  let top = F.start_money; return [[t0, 0], ...y.series.map(r => { top = Math.max(top, r[1]); return [dayMs(r[0]) + DAY, 100 * (r[1] / (ui.what === "fall" ? top : F.start_money) - 1)]; })];
+}
+function seg(key, opts, disabled) { return `<div class="seg" role="group">` + opts.map(([v, t]) => `<button data-key="${key}" data-v="${v}" aria-pressed="${ui[key] === v}" ${disabled ? "disabled" : ""}>${t}</button>`).join("") + `</div>`; }
+function chart() {
+  const run = F.accounts.some(started);
+  $("bar").innerHTML = seg("what", [["value", "Profit"], ["fall", "Fall from peak"]], !run) + seg("asset", [["all", "Combined"], ["bitcoin", "Bitcoin"], ["gold", "Gold"]], !run) + seg("range", [["7", "Week"], ["30", "Month"], ["90", "3 months"], ["all", "All"]], !run);
+  $("bar").querySelectorAll("button").forEach(b => b.onclick = () => { ui[b.dataset.key] = b.dataset.v; chart(); $("bar").querySelector(`[data-key="${b.dataset.key}"][data-v="${b.dataset.v}"]`).focus(); });
+  const names = [...F.accounts.map(a => [a.id, a.name]), ...(ui.asset === "all" ? F.yardsticks.filter(y => y.series.length).map(y => [y.id, y.name]) : [])];
+  $("legend").innerHTML = run ? names.map(([id, n]) => `<button data-id="${id}" aria-pressed="${!!ui.on[id]}"><span class="ln ${DASH[id] ? "dash" : ""}" style="border-color:${HEX[id]}"></span>${esc(n)}</button>`).join("") : "";
+  $("legend").querySelectorAll("button").forEach(b => b.onclick = () => { ui.on[b.dataset.id] = !ui.on[b.dataset.id]; chart(); $("legend").querySelector(`[data-id="${b.dataset.id}"]`).focus(); });
+  const box = $("chart");
+  if (!run) { box.innerHTML = `<div class="empty"><b>The graph begins on 1 January 2027</b>One point is added for every finished day.</div>`; return; }
+  let L = names.filter(([id]) => ui.on[id]).map(([id, n]) => ({id, n, p: seriesOf(id)})).filter(s => s.p.length);
+  if (!L.length) { box.innerHTML = `<div class="empty">Choose at least one line below.</div>`; return; }
+  const last = Math.max(...L.map(s => s.p[s.p.length - 1][0])), from = ui.range === "all" ? Date.parse(F.start) : Math.max(Date.parse(F.start), last - ui.range * DAY);
+  L = L.map(s => { let p = s.p.filter(q => q[0] >= from); if (ui.what === "value" && p.length && from > Date.parse(F.start)) { const b = p[0][1]; p = p.map(q => [q[0], ui.asset === "all" ? 100 * ((100 + q[1]) / (100 + b) - 1) : q[1] - b]); } return {...s, p}; }).filter(s => s.p.length);
+  const W = Math.max(300, box.clientWidth), small = W < 560, H = small ? 280 : 370, P = {l: small ? 48 : 58, r: small ? 12 : 118, t: 14, b: 28};
+  let lo = Math.min(0, ...L.flatMap(s => s.p.map(q => q[1]))), hi = Math.max(0, ...L.flatMap(s => s.p.map(q => q[1])));
+  if (hi - lo < .2) { hi += ui.what === "fall" ? 0 : .1; lo -= .1; }
+  const raw = (hi - lo) / 5, pow = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(k => k * pow).find(k => k >= raw); lo = Math.floor(lo / step + 1e-9) * step; hi = Math.ceil(hi / step - 1e-9) * step;
+  const X = t => P.l + (t - from) / Math.max(DAY, last - from) * (W - P.l - P.r), Y = v => P.t + (hi - v) / (hi - lo || 1) * (H - P.t - P.b), dec = step < .1 ? 2 : step < 1 || step === 2.5 ? 1 : 0;
+  let g = "", x = "";
+  for (let v = lo; v <= hi + step / 2; v += step) { const y = Y(v), z = Math.abs(v) < step / 1e3; g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y}" y2="${y}" ${z ? 'style="stroke:#CFC8B8"' : ""}/>`; x += `<text x="${P.l - 9}" y="${y + 4}" text-anchor="end">${z ? "0%" : pct(v, dec)}</text>`; }
+  const nx = Math.min(small ? 3 : 5, Math.round((last - from) / DAY) + 1);
+  for (let i = 0; i < nx; i++) { const t = from + Math.round((last - from) / DAY * i / Math.max(1, nx - 1)) * DAY; x += `<text x="${X(t)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === nx - 1 ? "end" : "middle"}">${new Date(t - (t > from ? 1 : 0)).toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"})}</text>`; }
+  const paths = L.map(s => `<path class="line" d="${s.p.map((q, i) => (i ? "L" : "M") + X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1)).join("")}" stroke="${HEX[s.id]}" stroke-width="${DASH[s.id] ? 1.6 : 2}" ${DASH[s.id] ? `stroke-dasharray="${DASH[s.id]}"` : ""}/>`).join("");
+  let ends = "";
+  if (!small) { const E = L.map(s => ({s, y: Y(s.p[s.p.length - 1][1])})).sort((a, b) => a.y - b.y); E.forEach((e, i) => { if (i) e.y = Math.max(e.y, E[i - 1].y + 15); }); const over = Math.max(0, (E.at(-1)?.y ?? 0) - (H - P.b)); for (const e of E) ends += `<circle cx="${W - P.r + 10}" cy="${e.y - over}" r="3.5" fill="${HEX[e.s.id]}"/><text class="end" x="${W - P.r + 18}" y="${e.y - over + 4}">${esc(e.s.n.replace("Hold half Bitcoin, half gold", "Half and half"))}</text>`; }
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${ui.what === "fall" ? "Fall from the highest value so far" : "Profit in percent"} of each account, by day. The table below holds the same end figures."><g class="gl">${g}</g><g class="axis">${x}</g>${paths}${ends}<line id="xh" y1="${P.t}" y2="${H - P.b}" stroke="#17191C" stroke-opacity=".25" visibility="hidden"/><g id="dots"></g><rect id="hit" x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent"/></svg><div class="tip" id="tip"></div>`;
+  const T = [...new Set(L.flatMap(s => s.p.map(q => q[0])))].sort((a, b) => a - b), tip = $("tip"), xh = $("xh");
+  const move = e => { const r = box.getBoundingClientRect(), mx = ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) * W / r.width; let t = T[0]; for (const q of T) if (Math.abs(X(q) - mx) < Math.abs(X(t) - mx)) t = q;
+    const R = L.map(s => [s, s.p.find(q => q[0] === t)]).filter(z => z[1]).sort((a, b) => b[1][1] - a[1][1]);
+    xh.setAttribute("x1", X(t)); xh.setAttribute("x2", X(t)); xh.setAttribute("visibility", "visible"); $("dots").innerHTML = R.map(([s, q]) => `<circle cx="${X(t)}" cy="${Y(q[1])}" r="4.5" fill="${HEX[s.id]}" stroke="#fff" stroke-width="2"/>`).join("");
+    tip.innerHTML = `<b>${t === Date.parse(F.start) ? "Start" : dayName(new Date(t - 1).toISOString().slice(0, 10), 1)}</b>` + R.map(([s, q]) => `<div class="r"><span><span class="sw" style="background:${HEX[s.id] === "#17191C" ? "#fff" : HEX[s.id]}"></span>${esc(s.n)}</span><b>${pct(q[1])}</b></div>`).join(""); tip.style.opacity = 1;
+    const px = X(t) * r.width / W; tip.style.left = (px + tip.offsetWidth + 24 > r.width ? Math.max(0, px - tip.offsetWidth - 14) : px + 14) + "px"; };
+  const out = () => { tip.style.opacity = 0; xh.setAttribute("visibility", "hidden"); $("dots").innerHTML = ""; };
+  const hit = $("hit"); hit.addEventListener("mousemove", move); hit.addEventListener("touchstart", move, {passive: true}); hit.addEventListener("touchmove", move, {passive: true}); hit.addEventListener("mouseleave", out); hit.addEventListener("touchend", () => setTimeout(out, 1500));
+}
+
+function warm() {
+  const b = acc("best_mint").before; if (!b || !b.series.length) { $("warm").innerHTML = ""; return; }
+  const n = b.series.length;
+  $("warm").innerHTML = `<details class="card fold" data-f="warm" ${ui.folds.has("warm") || F.phase !== "running" ? "open" : ""}><summary><b>Best MINT's own days before the common start</b></summary><div><p class="sub" style="margin-bottom:10px">Best MINT has run since ${dayName(b.first_day, 1)} with its own $10,000. These days are real paper results, but they don't count in the comparison.</p>
+    <div class="scroll"><table><tr><th>Day</th><th class="n">Value</th><th class="n">Bitcoin side</th><th class="n">Gold side</th><th class="n">Interest</th></tr>${b.series.map(r => `<tr><td>${dayName(r[0], 1)}</td><td class="n">${usd(r[1])}</td><td class="n">${gain(r[2])}</td><td class="n">${gain(r[3])}</td><td class="n">${gain(r[4])}</td></tr>`).join("")}</table></div>
+    <p class="s" style="margin:8px 12px 0">Profit columns count from its first day. ${b.trades.length ? `${b.trades.length} trades so far.` : "No trades so far: neither Bitcoin nor gold has been in an uptrend."}</p></div></details>`;
+  folds($("warm"));
+}
+const folds = box => box.querySelectorAll("details[data-f]").forEach(d => d.ontoggle = () => { d.open ? ui.folds.add(d.dataset.f) : ui.folds.delete(d.dataset.f); });
+
+function table() {
+  $("allfig").hidden = !F.accounts.some(started);
+  const A = F.accounts, up = a => started(a), cell = (f, t) => A.map(a => up(a) ? `<td class="n ${t ? tone(t(a)) : ""}">${f(a)}</td>` : `<td class="n fl">–</td>`).join("");
+  const rows = [["Portfolio value", a => usd(a.value)], ["Net profit", a => gain(a.profit), a => a.profit], ["Net return since the start", a => pct(a.return_pct), a => a.return_pct], ["Last day's profit", a => gain(a.day_profit), a => a.day_profit], ["Realised", a => gain(a.realised)], ["Not yet realised", a => gain(a.unrealised)],
+    ["From Bitcoin", a => gain(a.by_asset.bitcoin)], ["From gold", a => gain(a.by_asset.gold)], ["From interest, crash orders and the reserve", a => gain(a.by_asset.other)], ["Trading costs and fund fees paid", a => usd(a.costs)], ["Funding received or paid", a => gain(a.funding)], ["Interest", a => gain(a.interest)], ["Crash orders", a => gain(a.crash_income)],
+    ["Largest fall from a peak", a => num(a.max_drawdown_pct) + "%"], ["Fall from the peak now", a => num(a.drawdown_pct) + "%"], ["Against Best MINT", a => a.role === "benchmark" ? "–" : gain(a.ahead_of_best_mint), a => a.ahead_of_best_mint], ["Against Treasury bills", a => gain(a.ahead_of_bills), a => a.ahead_of_bills], ["Trades (without upkeep)", a => a.trades.filter(t => t.kind === "decision").length],
+    ["Finished days", a => a.days], ["Days with a remark", a => a.days_with_remark]];
+  $("table").innerHTML = `<thead><tr><th></th>${A.map(a => `<th class="n"><span class="sw" style="background:${HEX[a.id]};margin-right:6px"></span>${esc(a.name)}</th>`).join("")}</tr></thead><tbody>` + rows.map(([n, f, t]) => `<tr><td>${n}</td>${cell(f, t)}</tr>`).join("") + `</tbody>`;
+}
+
+function holds() {
+  const A = F.accounts.filter(started);
+  $("holdsub").textContent = A.length ? `At the close of ${dayName(A[0].last_day, 1)}. A contract has no value of its own, so its effect is shown as exposure.` : "All five accounts wait in cash until the first day.";
+  if (!A.length) { $("holds").innerHTML = `<div class="empty" style="min-height:90px">Holdings appear after the first finished day.</div>`; return; }
+  const C = {bitcoin: ["#E0A23A", "Moves with Bitcoin"], gold: ["#C9B458", "Moves with gold"], rest: ["#DDD8CC", "Moves with neither"]};
+  $("holds").innerHTML = `<div class="hkey">${Object.values(C).map(c => `<span><i class="sw" style="background:${c[0]}"></i>${c[1]}</span>`).join("")}</div>` + A.map(a => { const b = Math.max(0, a.exposure_pct.bitcoin), g = Math.max(0, a.exposure_pct.gold), r = Math.max(0, 100 - b - g);
+    return `<div class="hold"><div><b>${esc(a.name)}</b></div><div><div class="stack" role="img" aria-label="${esc(a.name)}: ${b.toFixed(0)}% Bitcoin, ${g.toFixed(0)}% gold">${[["bitcoin", b], ["gold", g], ["rest", r]].map(([k, v]) => v > .05 ? `<i style="width:${v}%;background:${C[k][0]}"></i>` : "").join("")}</div><div class="s" style="margin-top:5px">Bitcoin ${a.exposure_pct.bitcoin.toFixed(1)}% · Gold ${a.exposure_pct.gold.toFixed(1)}% · Neither ${(100 - a.exposure_pct.bitcoin - a.exposure_pct.gold).toFixed(1)}%</div></div></div>`; }).join("") +
+    `<details class="fold" style="padding:0" data-f="holdt" ${ui.folds.has("holdt") ? "open" : ""}><summary><b>Every position and cash balance</b></summary><div class="scroll"><table><tr><th>Account</th><th>Position</th><th class="n">Amount</th><th class="n">Price</th><th class="n">Value</th><th class="n">Share</th><th class="n">Exposure</th></tr>` +
+    A.map(a => a.holdings.map((h, i) => `<tr><td>${i ? "" : `<b>${esc(a.name)}</b>`}</td><td>${esc(h.name)}</td><td class="n">${units(h.units, h.asset)}</td><td class="n">${h.price == null ? "–" : usd(h.price)}</td><td class="n">${usd(h.value)}</td><td class="n">${h.share_pct.toFixed(1)}%</td><td class="n">${h.exposure ? usd(h.exposure) : "–"}</td></tr>`).join("")).join("") + `</table></div></details>`;
+  folds($("holds"));
+}
+
+function trades() {
+  $("tbar").innerHTML = `<label class="s">Account <select id="tacc"><option value="all">All five</option>${F.accounts.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select></label>` + seg("kind", [["decision", "Trades"], ["upkeep", "Upkeep"], ["none", "Decided not to trade"]]);
+  $("tacc").value = ui.acc; $("tacc").onchange = e => { ui.acc = e.target.value; ui.shown = 25; trades(); };
+  $("tbar").querySelectorAll("button").forEach(b => b.onclick = () => { ui.kind = b.dataset.v; ui.shown = 25; trades(); $("tbar").querySelector(`[data-v="${b.dataset.v}"]`).focus(); });
+  const L = F.accounts.filter(a => ui.acc === "all" || a.id === ui.acc).flatMap(a => (ui.kind === "none" ? a.checks : [...a.trades, ...(a.before ? a.before.trades : [])].filter(t => t.kind === ui.kind)).map(t => ({a, t}))).sort((x, y) => Date.parse(y.t.t) - Date.parse(x.t.t));
+  const line = ({a, t}) => { const act = t.side === "none" ? (t.after_pct ? "Kept as it is" : "Stayed in cash") : `${t.side === "buy" ? "Bought" : "Sold"} ${usd(t.value)}`, d = t.decision, kv = (k, v) => v == null || v === "–" ? "" : `<div><span>${k}</span><b>${v}</b></div>`, share = x => (100 * x).toFixed(0) + "%";
+    return `<details class="tr" data-id="${esc(t.id)}" ${ui.open.has(t.id) ? "open" : ""}><summary><span class="t">${when(t.t)}</span><span class="a"><span class="sw" style="background:${HEX[a.id]};margin-right:7px"></span>${esc(a.name)}</span><span class="w"><b>${esc(t.market)}. ${act}.</b> ${esc(t.why)}</span><span class="m">${t.price ? `at ${usd(t.price)}` : ""}</span></summary>
+      <div class="more">${t.missed ? `<p><span class="tag bad">Remark</span> ${esc(t.missed)}.</p>` : ""}<div class="kv">${kv("Decided and filled for", when(t.t))}${kv("Written down", t.logged ? when(t.logged) : t.side === "none" ? null : "worked out by the fixed rule")}${t.side === "none" ? "" : kv("Where", esc(t.where)) + kv("Amount", units(t.units, t.asset)) + kv("Kind of price", {quote: "real bid or ask", close: "closing price", model: "market price plus modelled slippage"}[t.price_kind] || esc(t.price_kind)) + kv("Cost", usd(t.cost)) + kv("Profit locked in", t.realised == null ? null : gain(t.realised)) + (t.asset === "other" ? "" : kv("Share of the account", `${t.before_pct.toFixed(1)}% to ${t.after_pct.toFixed(1)}%`))}</div>
+      ${d ? `<div class="h3" style="margin-top:16px">Original decision</div><div class="kv">${kv("Trend", d.signal ? "up" : "not up")}${kv("Price it looked at", usd(d.price_seen))}${kv("Yearly price swings", d.volatility_pct + "%")}${kv("Part that decided", d.book === "gold" ? "Gold" : esc(d.book.replace("btc ", "Bitcoin, ")) + (d.book.length === 6 ? ":00 UTC" : ""))}${kv("Right size for this part", share(d.wished))}${kv("Held before", share(d.held_before))}${kv("Held after", share(d.held_after))}${d.book === "gold" ? "" : kv("Below 200-day average", d.below_200 ? "yes" : "no")}${kv("Brake", d.brake ? "on" : "off")}${kv("Rule's own words", esc(d.reason))}${kv("Fingerprint of the record", esc((d.row_hash || "").slice(0, 16)))}</div>` : ""}</div></details>`; };
+  const none = {decision: F.phase === "running" ? "No trades yet. “Decided not to trade” shows each check and why the account stayed out." : "No trades yet. Best MINT is already deciding: “Decided not to trade” shows why it has stayed in cash so far.", upkeep: "No upkeep yet.", none: "No decisions yet."}[ui.kind];
+  $("trades").innerHTML = L.slice(0, ui.shown).map(line).join("") + (L.length > ui.shown ? `<button class="btn" id="tmore">Show more (${L.length - ui.shown} left)</button>` : "") || `<div class="empty" style="min-height:100px">${none}</div>`;
+  $("trades").querySelectorAll("details").forEach(d => d.ontoggle = () => { d.open ? ui.open.add(d.dataset.id) : ui.open.delete(d.dataset.id); });
+  if ($("tmore")) $("tmore").onclick = () => { ui.shown += 50; trades(); };
+}
+
+function how() {
+  const ok = {yes: ["Yes", "on"], partly: ["Partly", "ask"], no: ["Not sensibly", "bad"]}, list = L => `<ul>${L.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  $("how").innerHTML = F.accounts.map(a => `<details class="card fold" data-f="how-${a.id}" ${ui.folds.has("how-" + a.id) ? "open" : ""}><summary><span class="sw" style="background:${HEX[a.id]}"></span><span><b>${esc(a.name)}</b><br><span class="s">${esc(a.about)}</span></span></summary><div class="two"><div><h3>The rules</h3>${list(a.rules)}</div><div><h3>What it uses besides Bitcoin and gold</h3>${list(a.other_instruments)}<h3>Could it run with a real $10,000? <span class="tag ${ok[a.at_10000.ok][1]}">${ok[a.at_10000.ok][0]}</span></h3><p style="margin:0;font-size:14px;color:var(--soft)">${esc(a.at_10000.text)}</p></div></div></details>`).join("");
+  folds($("how"));
+}
+
+function score() {
+  if (!S) { $("score").innerHTML = `<div class="card panel s">${scoreFailed ? "The scorecards can't be reached right now." : "Loading…"}</div>`; return; }
+  const P = S.prediction || [], L = S.learning || {}, W = {"not started": "", collecting: "", confirmed: "on", lead: "ask", no: "bad"}, tag = v => `<span class="tag ${W[String(v).toLowerCase()] || ""}">${esc(String(v ?? "–").replace(/^./, c => c.toUpperCase()))}</span>`, n3 = v => v == null ? "–" : typeof v === "number" ? sign(v, 3).replace("+", "") + num(v, 3) : esc(v);
+  $("score").innerHTML = `<div class="card panel"><p class="s" style="margin:0 0 6px;font-size:13.5px">${esc(S.note || "")}</p><p class="s" style="margin:0">${P.length ? `On past data, ${P.filter(p => p.past && p.past.reaches).length} of ${P.length} skills reach their pass mark. A pass mark is the skill worth about one more point of profit a year.` : ""}</p></div>
+    <details class="card fold" data-f="pred" ${ui.folds.has("pred") ? "open" : ""}><summary><span><b>Prediction</b><br><span class="s">Eight abilities, for Bitcoin and for gold</span></span></summary><div class="scroll"><table><tr><th>Question</th><th></th><th class="n">Pass mark</th><th class="n">Past data</th><th class="n">New days</th><th>Next look</th><th>Verdict</th></tr>${P.map(p => `<tr><td><b>${esc(p.capability)}</b><div class="s">${esc(p.question)}</div></td><td>${esc(p.asset)}</td><td class="n">${n3(p.minimum)}</td><td class="n fl">${n3(p.past?.value)}</td><td class="n">${n3(p.forward?.value)}<div class="s">${p.forward?.n_separate ?? 0} counted</div></td><td class="s">${esc(p.forward?.next_look)}</td><td>${tag(p.verdict)}</td></tr>`).join("")}</table></div></details>
+    <details class="card fold" data-f="learn" ${ui.folds.has("learn") ? "open" : ""}><summary><span><b>Learning</b><br><span class="s">A shadow copy that may change its size when the evidence allows it</span></span></summary><div>${(L.accounts || []).length ? `<div class="scroll"><table><tr><th>Account</th><th class="n">Value of $10,000</th><th class="n">Return</th><th class="n">Largest fall</th></tr>${L.accounts.map(a => `<tr><td>${esc(a.name)}</td><td class="n">${usd(a.value_10000)}</td><td class="n">${pct(a.return_pct)}</td><td class="n">${num(a.max_fall_pct || 0)}%</td></tr>`).join("")}</table></div>` : `<p class="s">The learning record has not started.</p>`}
+      ${(L.lessons || []).length ? `<div class="h3">Lessons</div><ul>${L.lessons.map(x => `<li>${esc(typeof x === "string" ? x : x.text || [x.learned || x.lesson, x.evidence, x.status].filter(Boolean).join(". "))}</li>`).join("")}</ul>` : ""}
+      ${(L.abilities || []).length ? `<div class="scroll"><table><tr><th>Ability</th><th>Pass mark</th><th>Tested</th><th>Verdict</th></tr>${L.abilities.map(x => `<tr><td><b>${esc(x.ability)}</b><div class="s">${esc(x.measure)}</div></td><td>${esc(x.pass_mark)}</td><td>${esc(x.tested)}</td><td>${tag(x.verdict)}</td></tr>`).join("")}</table></div>` : ""}</div></details>`;
+  folds($("score"));
+}
+
+function past() {
+  const p = F.accounts[0].past;
+  $("past").innerHTML = `<b>No account on this page earned these numbers.</b><p class="sub" style="margin:4px 0 10px">${esc(p.note)}</p><div class="scroll"><table><tr><th>${esc(p.period)}</th><th class="n">Simulated return a year</th><th class="n">Simulated worst fall</th></tr>${F.accounts.map(a => `<tr><td>${esc(a.name)}</td><td class="n">${a.past.return_pct.toFixed(1)}%</td><td class="n">${a.past.fall_pct.toFixed(1)}%</td></tr>`).join("")}</table></div>`;
+}
+
+function faults() {
+  const L = F.faults;
+  $("faults").innerHTML = (L.length ? L.slice(0, 20).map(f => `<div class="hold" style="align-items:baseline"><span class="s">${when(f.t)}</span><span><b>${esc(f.account ? acc(f.account)?.name : "Records")}</b>. ${esc(f.text)}</span></div>`).join("") : `<p style="margin:0">No faults recorded.</p>`) +
+    `<div class="scroll" style="margin-top:14px"><table><tr><th>Record</th><th>Newest day</th><th>State</th></tr>${F.sources.map(s => `<tr><td><a href="${REPO}${esc(s.branch)}/${esc(s.path)}">${esc(s.test)}</a></td><td>${s.last_day ? dayName(s.last_day, 1) : "–"}</td><td><span class="dot ${s.ok ? "" : "warn"}"></span>${esc(s.note || (s.ok ? "In order" : "Needs attention"))}</td></tr>`).join("")}</table></div>`;
+  $("foot").innerHTML = `Paper money only. No real orders are sent, and no exchange account is connected. Fills are simulated at real prices with modelled costs. Days run from midnight to midnight UTC, except Refined CORE, whose day ends at New York's close. Other times are in your time zone. <a href="${REPO}claude/project-thread-vwnqja/research/compare">Rules and full records</a>`;
+}
+
+load(); setInterval(load, 60000);
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => F && chart(), 120); });
+</script>
+</body>
+</html>

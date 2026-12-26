@@ -62,7 +62,7 @@ Kraken Futures' Bitcoin contract (all trend accounts); IBIT, GLDM and BITI funds
 - **Pass:** one-sided p below .05/9 (three accounts, three looks). "Worse" on the other side at the same level. Anything else is "not proven", and the test goes on. After 36 months without a pass the answer is "no proven difference".
 - **No verdict** if more than 5% of an account's days carry a remark.
 - **Risk alarm, told to AP at once, no change of the test:** a fall from the best close of 15% (CORE) or 25% (the other two); a forced closing; free cash below zero.
-- **A pass is not an upgrade.** It permits a proposal to AP. AP decides.
+- **A pass is not an upgrade.** It permits a proposal to AP only if the conditions of Part E of MINT's evaluation standard hold too (`research/intelligence/STANDARD.md`, branch claude/project-thread-9qlxga): worth at least half a point a year at equal swing, 90% of the best trades' profit kept, worst fall at most 1 point deeper, gain not from one trade or one month, a second person's rebuild agrees. AP decides.
 - **What to expect.** The planned differences to the yardstick are small, and month-to-month noise is many times larger. "Not proven" is by far the likeliest answer at every look, even if a candidate is truly a little better.
 
 ## 9. $10,000 is a scale, not an account size
