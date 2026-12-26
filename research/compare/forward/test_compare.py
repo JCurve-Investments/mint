@@ -130,13 +130,14 @@ def live(monkeypatch, tmp_path):
             monkeypatch.setattr(C, "refined_days", lambda now=now: w.refined(now))
             monkeypatch.setattr(C, "mix_inputs", lambda now=now: w.mix(now))
             monkeypatch.setattr(C, "live_quote", lambda buy, now=now: w.at(now.replace(minute=0)) * (1.0004 if buy else .9996))
+            monkeypatch.setattr(C, "price_at_three", lambda d: w.at(datetime(d.year, d.month, d.day, 15, tzinfo=X.NY).astimezone(UTC)))
             C.run()
         return {n: C.read_csv(n, c) for n, c in (("trend_daily", C.DAILY), ("core_daily", C.DAILY), ("trend_trades", C.TRADES), ("core_trades", C.TRADES), ("decisions", C.DEC))}
     return go
 
 
 def every(days, hours=(0, 6, 12, 18), minute=24):
-    return [T0 + k * ONE + h * H + timedelta(minutes=minute) for k in range(days) for h in hours] + [T0 + k * ONE + 13 * H + timedelta(minutes=5) for k in range(days)]
+    return [T0 + k * ONE + h * H + timedelta(minutes=minute) for k in range(days) for h in hours] + [T0 + k * ONE + 13 * H + timedelta(minutes=5) for k in range(days)] + [T0 + k * ONE + 20 * H + timedelta(minutes=15) for k in range(days)]
 
 
 def test_every_run_equals_the_last_run(live):
@@ -147,10 +148,11 @@ def test_every_run_equals_the_last_run(live):
     assert len(a["decisions"]) > 5 * 44
     assert any(r["held_weight"] != r["held_before"] for r in a["decisions"])
     assert all(r["on_time"] == "1" for r in a["decisions"])
+    assert all(r["logged_utc"] < r["decision_utc"][:11] + "21:00:00Z" for r in a["decisions"] if r["account"] == C.CORE)      # before New York's close, where it fills
     assert all(r["quote"] for r in a["decisions"] if r["book"].startswith("btc 0") and r["held_weight"] != r["held_before"])
     b = live(w, [T0 + 45 * ONE], "b")                                          # everything at once, late: same sizes, no quotes
     s = lambda z: [(r["decision_utc"], r["book"], r["held_weight"]) for r in z["decisions"]]
-    assert sorted(s(a)) == sorted(s(b))
+    assert sorted(s(a)) == sorted(s(b)) and any(r["on_time"] == "0" for r in b["decisions"] if r["account"] == C.CORE)
     assert all(abs(float(x["equity"]) - float(y["equity"])) < 40 for x, y in zip(a["trend_daily"], b["trend_daily"]))
     assert any("written down late" in r["note"] for r in b["trend_daily"])
     for x, y in zip(a["core_daily"], b["core_daily"]):

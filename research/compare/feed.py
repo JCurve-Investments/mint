@@ -459,6 +459,10 @@ def build(W, now, old=None):
         if s["ok"] and old_:
             s |= dict(ok=False, note="Its newest day is over three days old")
             faults.append(dict(t=now_s, account=None, text=f"{s['test']} has written no new day since {s['last_day'] or 'the start'}."))
+    said = got.get("FWD-COMPARE", {}).get("last_run", "")
+    if "STOP" in said:
+        faults.append(dict(t=now_s, account=None, text="The comparison's program stopped itself, so its three accounts stand still until this is looked at. Technical note: " + said[said.index("STOP"):][:200].strip()))
+        next(s for s in sources if s["test"] == "FWD-COMPARE").update(ok=False, note="Its program stopped itself")
     if "FWD-COMPARE" in got and not got["FWD-COMPARE"]["frozen"]:
         next(s for s in sources if s["test"] == "FWD-COMPARE")["note"] = "Written and checked, waiting for approval to start"
     faults.sort(key=lambda f: f["t"], reverse=True)
@@ -483,7 +487,8 @@ def ref_rows():
 
 def own():
     z = {n: C.read_csv(n, c) for n, c in (("decisions", C.DEC), ("trend_daily", C.DAILY), ("core_daily", C.DAILY), ("trend_trades", C.TRADES), ("core_trades", C.TRADES))}
-    return z | dict(frozen=os.path.exists(f"{C.LOG}/frozen.json"))
+    f = f"{HERE}/feed/last_run.txt"
+    return z | dict(frozen=os.path.exists(f"{C.LOG}/frozen.json"), last_run=open(f).read() if os.path.exists(f) else "")
 
 
 def main_gold():

@@ -130,13 +130,45 @@ def core_signal(ny15, ny16):
         p.append(a)
         if d < str(START):
             continue
-        before, live = s.h, X.nyse(date.fromisoformat(d)) and not X.half(date.fromisoformat(d))
+        day = date.fromisoformat(d)
+        before, live, eq, pk = s.h, X.nyse(day) and not X.half(day), s.eq, s.pk
         low, v = a < math.fsum(p[-200:]) / 200, X.swing(p[-300:])
-        s.grow(b)
-        brake = s.eq < .85 * s.pk
+        if s.px:                                                              # the brake looks at the price of 15:00, the one known when it decides
+            s.eq *= 1 + s.h * (a / s.px - 1)
+            s.pk = max(s.pk, s.eq)
+        seen, best = s.eq, s.pk
+        brake = seen < .85 * best
         if live:
             s.decide(p, low, v * 365 ** .5)
-        yield dict(day=d, live=live, before=before, held=s.h, low=low, brake=brake, vol=v, price=a, signal=int(p[-1] > p[-31]), index=s.eq, peak=s.pk, wished=wish(int(p[-1] > p[-31]), v, .40, 365, low, brake))
+        now, s.h, s.eq, s.pk = s.h, before, eq, pk
+        if b is not None:                                                     # None: the close is still to come
+            s.grow(b)
+        s.h = now
+        yield dict(day=d, live=live, before=before, held=s.h, low=low, brake=brake, vol=v, price=a, signal=int(p[-1] > p[-31]), index=seen, peak=best, wished=wish(int(p[-1] > p[-31]), v, .40, 365, low, brake))
+
+
+def price_at_three(d):
+    """Coinbase's last trade before 15:00 New York, the price FWD-MIX saves for that mark a day later."""
+    t = int(datetime(d.year, d.month, d.day, 15, tzinfo=X.NY).timestamp())
+    f = lambda x: datetime.fromtimestamp(x, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
+    c = {x[0] + 3600: float(x[4]) for x in F.web(f"https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start={f(t - 14400)}&end={f(t)}")}
+    if t not in c or t - 3600 not in c or not 0 < c[t] < math.inf or abs(c[t] / c[t - 3600] - 1) > .25:
+        raise Late(f"Coinbase has no price for 15:00 New York on {d} yet")
+    return c[t]
+
+
+def core_days(K, log, now):
+    """Prices CORE decides on: FWD-MIX's, but 15:00 as it was read and written down here before the close; today's 15:00 while the close is still to come."""
+    seen = {r["session"]: float(r["price"]) for r in log if r["account"] == CORE}
+    ny = [(d, seen.get(d, a), b) for d, a, b in ny_prices(K, now.date() - ONE)]
+    n = now.astimezone(X.NY)
+    d = n.date()
+    if n.hour == 15 and d >= START and X.nyse(d) and not X.half(d) and str(d) not in seen and ny and ny[-1][0] == str(d - ONE):
+        try:
+            ny.append((str(d), price_at_three(d), None))
+        except (Late, KeyError, IndexError, TypeError, ValueError):
+            pass                                                              # worked out the next day from FWD-MIX's saved price, and marked late
+    return ny
 
 
 def core_decisions(states, log, now, hashes):
@@ -146,9 +178,8 @@ def core_decisions(states, log, now, hashes):
         t = datetime(d.year, d.month, d.day, 15, tzinfo=X.NY).astimezone(UTC)
         if not z["live"] or stamp(t) in have:
             continue
-        e = F.arrival(d)
-        opens = datetime(e.year, e.month, e.day, 9, 30, tzinfo=X.NY)
-        new.append(dict(decision_utc=stamp(t), logged_utc=stamp(now), on_time=int(now < opens), account=CORE, book="btc 15:00 New York", signal=z["signal"], price=repr(z["price"]), volatility=repr(round(z["vol"], 8)), below_200=int(z["low"]),
+        close = datetime(d.year, d.month, d.day, 16, tzinfo=X.NY)
+        new.append(dict(decision_utc=stamp(t), logged_utc=stamp(now), on_time=int(now < close), account=CORE, book="btc 15:00 New York", signal=z["signal"], price=repr(z["price"]), volatility=repr(round(z["vol"], 8)), below_200=int(z["low"]),
                         brake=int(z["brake"]), index=repr(z["index"]), peak=repr(z["peak"]), wished=repr(round(z["wished"], 6)), held_before=repr(z["before"]), held_weight=repr(z["held"]), quote="", session=z["day"],
                         reason=("trend up" if z["signal"] else "no trend") + (", below 200-day average" if z["low"] else ", above 200-day average"), source_hash=hashes.get(z["day"], "")))
     return new
@@ -648,8 +679,9 @@ def ny_prices(K, until):
     return out
 
 
-def gather_core(d, old, K, best):
+def gather_core(d, old, K, best, log):
     s, live = str(d), X.nyse(d)
+    seen = {r["session"]: r for r in log if r["account"] == CORE}
     if not (K.has("ny", d, "15") and K.has("ny", d, "16")):
         raise Late(f"FWD-MIX has no Bitcoin price for {s} yet")
     if (d - ONE).weekday() < 5 and not K.has("bill", d - ONE):
@@ -678,7 +710,12 @@ def gather_core(d, old, K, best):
                 notes.append(f"{y} moved over 40% without a split")
     golds = X.logged(K)[1]
     g = next((z for z in reversed(golds) if z[0] <= s and z[1] < s), None)
-    r = dict(day=s, ny15=K.num("ny", d, "15"), ny16=K.num("ny", d, "16"), px=px, future=K.num("px", d, "BTC=F") if live else None, bill=X.bill(K, d), gold=[g[2], g[3]] if g else [0., .01], crash=c[0], crash_ids=c[1], best_mint=best[s], notes=notes)
+    if s in seen:
+        if seen[s]["on_time"] == "0" and seen[s]["held_weight"] != seen[s]["held_before"]:
+            notes.append("a trade of CORE was written down late")
+        if abs(float(seen[s]["price"]) / K.num("ny", d, "15") - 1) > .005:
+            notes.append("the 15:00 price saved later differs by over half a percent")
+    r = dict(day=s, ny15=float(seen[s]["price"]) if s in seen else K.num("ny", d, "15"), ny16=K.num("ny", d, "16"), px=px, future=K.num("px", d, "BTC=F") if live else None, bill=X.bill(K, d), gold=[g[2], g[3]] if g else [0., .01], crash=c[0], crash_ids=c[1], best_mint=best[s], notes=notes)
     if not old:
         ny = ny_prices(K, d - ONE)
         if len(ny) < 300:
@@ -787,13 +824,13 @@ def run():
         for r in trend:
             if ref.get(r["day"], {}).get("hash") != r["ref_hash"]:
                 raise Halt(f"STOP: FWD-REFINED's day {r['day']} was changed after it was read")
-        ny = ny_prices(K, today - ONE)
+        ny = core_days(K, log, now)
         if ny and ny[-1][0] >= str(START):
             Z = list(core_signal([(d, a) for d, a, _ in ny], [(d, b) for d, _, b in ny]))
             add_csv("decisions", DEC, log, core_decisions(Z, log, now, {}))
         mine = own_book(log)
         best = {s: r["best_mint"] for s, r in ref.items()}
-        for name, saved, g in (("trend_inputs", trend, lambda d: gather_trend(d, trend, T, mine, ref, K)), ("core_inputs", core, lambda d: gather_core(d, core, K, best))):
+        for name, saved, g in (("trend_inputs", trend, lambda d: gather_trend(d, trend, T, mine, ref, K)), ("core_inputs", core, lambda d: gather_core(d, core, K, best, log))):
             d = START + len(saved) * ONE
             while d < today:
                 try:
