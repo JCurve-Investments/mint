@@ -105,7 +105,7 @@ def partial_recovery(o,x,a,b,r): c=cut(a,b,1,1.5,2); f=ln(1-r.u(.55,.7)); go(o,a
 def renewed_crash(o,x,a,b,r): c=cut(a,b,1,1,.4,1.5); f=ln(1-r.u(.45,.6)); go(o,a,c[1],f); go(o,c[1],c[2],-.8*f); go(o,c[2],c[3],1.1*f); go(o,c[3],b,0.); gflat(o,a,b)
 @piece('recovery')
 def no_warning(o,x,a,b,r):
-    for t in range(a,b-80,180): vol(o,t,t+100,.6); go(o,t,t+100,ln(1-r.u(.05,.2))); hit(o,t+100,ln(1+r.u(.25,.45)),r.n(30,72),r); go(o,t+104,min(t+180,b),ln(r.u(.95,1.25)))
+    for t in range(a,b-80,180): vol(o,t,min(t+100,b),.6); go(o,t,min(t+100,b),ln(1-r.u(.05,.2))); hit(o,t+100,ln(1+r.u(.25,.45)),r.n(30,72),r); go(o,t+104,min(t+180,b),ln(r.u(.95,1.25)))
     gflat(o,a,b)
 @piece('recovery')
 def recovery_strong(o,x,a,b,r): c=cut(a,b,1,2); f=ln(1-r.u(.6,.75)); go(o,a,c[1],f); go(o,c[1],b,-f+ln(r.u(1.3,2))); gflat(o,a,b)

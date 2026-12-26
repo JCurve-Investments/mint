@@ -59,6 +59,7 @@ JOBS['hidden']=JOBS['dev']|{'1':('1',{}),'3':('3',{}),'4':('4',{}),'5':('5',{})}
 L2S={'':{},'B':dict(ev=True),'E':dict(E=.5),'O':dict(P1=1,refill=1)}
 JOBS['level2']={'1':('1',{}),'5':('5',{})}|{v+k:(v,o) for v in '2346' for k,o in L2S.items() if not (v=='3' and k=='O') and not (v=='6' and k=='B')}|{'R'+v:(v,dict(ev=True,E=.5)|({} if v=='3' else dict(P1=1,refill=1))) for v in '2346'}
 JOBS['future']={k:JOBS['level2'][k] for k in('1','2','3','4','5','6','R2','R3','R4','R6')}
+JOBS['future2']=JOBS['future']; JOBS['repair']={k:v for k,v in JOBS['level1'].items() if k in list('123456') or k.startswith('part') or k in('no reserve','T1','E1','OP','I1','D1','S2')}|{'GC':FROZEN['GC']}
 def own(c): return c[-1] if c[0]=='R' else c[0]
 REF={'no reserve':'3','2':'2','3':'2','4':'2','5':'2','1':'2'}
 def stats(R,F,EX,names,ref=REF,base='6'):
@@ -79,7 +80,7 @@ def world(make,w,g,n,job,h0=0,jobs=JOBS):
         M,x=make(w,g,h0+h); c={}; z=[]
         for j,k in enumerate(names): r,e=one(M,x,*jobs[job][k],c); R[h,j]=r[S0:]; z.append(e|measures(r[S0:],M))
         F[h]=M.ir[S0:]; EX.append(z)
-    return stats(R,F,EX,names) if job not in('level2','future') else stats(R,F,EX,names,{c:own(c) for c in names})
+    return stats(R,F,EX,names) if job not in('level2','future','future2') else stats(R,F,EX,names,{c:own(c) for c in names})
 if __name__=='__main__':
     import worlds; job,bank,n,p,k=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]); T_=[(w,g) for w in worlds.ALL for g in(1,2)][p::k]; O=[]; os.makedirs('out',exist_ok=True)
     for w,g in T_: O+=[dict(family=worlds.FAM[w],world=w,gen=g)|q for q in world(lambda *a:worlds.make(*a,bank),w,g,n,job)]
