@@ -202,9 +202,9 @@ The real past gives a plus for one version and a minus for another with the same
 | How much prices will swing, from hourly prices | 0.8% better, against a mark of 5% | No more than meaningless noise earned |
 | Will the trend continue? | A link of 0.12 on ten coins, but shuffled prices gave 0.12 too | None |
 | Telling losing trades from winners, 25 clues | None reliable | None. The test can see only a skill of about 3.5 points a year or more |
-| How sure a forecast is | The gap between stated and true confidence falls from 0.048 to 0.039 when a silent forecast states the past average | Wording only |
+| How sure a forecast is | When a silent forecast states the past average, the gap between stated and true confidence falls from 0.048 to 0.039 on days with the trend on. Over all days it rises from 0.039 to 0.042 | Wording only |
 
-Two lines should be added to the forecasting standard. Compare every trend forecast with shuffled prices. When a forecast has nothing to say, let it state the past average.
+Two changes to the forecasting standard are proposed, for a new version only. Compare every trend forecast with shuffled prices. When a forecast has nothing to say, let it state the past average; this one is weaker, because its gain depends on which days are counted.
 
 ## 7. Lessons of the nine clone families
 
