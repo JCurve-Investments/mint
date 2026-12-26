@@ -33,7 +33,7 @@ def _rows(events):
         f = p.get("forecast") or {}
         o = e.get("outcome") or {}
         r = o.get("result") or {}
-        if not f or "made after the event" in (f.get("note") or ""):
+        if not f or "made after the event" in (f.get("note") or "") or "recovered" in r:
             continue
         d = p.get("direction")
         if d not in SIGN or r.get("verdict") not in ("hit", "miss") or not r.get("final"):

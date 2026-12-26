@@ -308,6 +308,7 @@ def apply_forecasts(memory, test_mode, now, histories=None, market_state=None):
     import forecast
     import library
     import market
+    import recover_results
     if histories is None:
         histories = {}
         for asset in COINGECKO_IDS:
@@ -322,6 +323,13 @@ def apply_forecasts(memory, test_mode, now, histories=None, market_state=None):
         entries = library.all_entries(test_mode, memory)
     except Exception:
         entries = []
+    if not test_mode:
+        try:
+            back = recover_results.restore(memory, recover_results.load(), now)
+            if back:
+                print(f"   {len(back)} forecast results put back from saved history")
+        except Exception as e:                           # never stops a run
+            print(f"   recovered results skipped: {e!r}")
     return forecast.apply(memory, histories, market_state, now, entries)
 
 
