@@ -126,7 +126,7 @@ def market_state(p):
     out, s = [], "normal"
     for x in q:
         if np.isfinite(x):
-            if x > 1.5: s = "stormy"
+            if x > 1.4: s = "stormy"
             elif x < .6: s = "calm"
             elif .75 < x < 1.25: s = "normal"
         out.append(s)

@@ -141,6 +141,41 @@ def fake_market(V, days=150, seed=3):
     return bars, gold, R, D, first
 
 
+def test_a_late_gold_close_loses_no_cost(monkeypatch):
+    """A close that reaches the twin's log only after the next one was booked: every trade is still charged exactly once."""
+    sys.modules.pop("live", None); import live
+    S = ["2027-03-01", "2027-03-02", "2027-03-03", "2027-03-04", "2027-03-05", "2027-03-08", "2027-03-09"]; late = "2027-03-04"
+    R = [dict(book="gold", note=S[i], decision_utc=S[i + 1] + "T06:00:00Z", held_weight=str(.1 * i), cost_actual=str(10. ** -i)) for i in range(5)]
+    def total(hide):
+        paid, seen = 0., None
+        for i in range(2, 7):
+            if S[i] == hide: continue                     # not known when its turn came
+            gold = {d: 100. for d in S if d != hide or i > 4}; days = sorted(d for d in gold if d <= S[i]); g, _, seen = live.frozen_gold(dict(gold=gold, decisions=R), days[-2], days[-1], seen); paid -= g
+        return paid
+    assert abs(total(None) - 1.1111) < 1e-9 and abs(total(late) - 1.1111) < 1e-9
+    sys.modules.pop("live", None)
+
+
+def test_pre_launch_period(V, tmp_path, monkeypatch):
+    """Starts at 18:00, equals Best MINT until midnight, stops by itself, and its accounts by asset add up to the whole."""
+    monkeypatch.setenv("INTEL_LIVE", str(tmp_path / "early")); sys.modules.pop("live", None); import live
+    bars, gold, R, D, first = fake_market(V, 20, 5); cfg = dict(first="2027-01-02", last="2027-01-07", start="2027-01-01T18:00:00Z", rules="x"); os.makedirs(live.LIVE); json.dump(cfg, open(f"{live.LIVE}/config.json", "w"))
+    seed, copy = live.seeds(None), L.copy_of; seed["btc"]["adaptive"].update(active="always/less", size=.5, trials=1); seed["btc"]["adaptive"]["lessons"]["always/less"].update(state="on trial", nth=1)
+    monkeypatch.setattr(live, "seeds", lambda x: copy(seed)); monkeypatch.setattr(live, "fingerprint", lambda: "x"); monkeypatch.setattr(live, "write_forecasts", lambda *a: None)
+    monkeypatch.setattr(live, "btc_new", lambda n: {V.stamp(t): v for t, v in bars.items() if t <= n}); monkeypatch.setattr(live, "gold_new", lambda n: {str(d): v for d, v in gold.items() if d < n.date() and str(d) > "2025-06-30"})
+    log = lambda n: dict(changed=None, decisions=[r for r in R if X.when(r["decision_utc"]) <= n], daily=[r for r in D if r["day"] < str(n.date())], btc={V.stamp(t): v for t, v in bars.items() if t <= n and t >= first - dt.timedelta(days=9)}, gold={str(d): v for d, v in gold.items() if d < n.date() and d >= first.date() - dt.timedelta(days=12)})      # noqa: E731
+    monkeypatch.setattr(live, "best_mint", log)
+    for k in range(12): live.run(first + dt.timedelta(days=k, hours=6 if k else 12))
+    Q = live.rows_of("daily"); assert [r["day"] for r in Q] == [f"2027-01-{i:02d}" for i in range(2, 8)] and not live.broken() and not [r for r in Q if r["remark"]], Q
+    for r in Q:
+        for k in ("frozen", "adaptive"): assert abs((r["part"]["btc"][k] + r["part"]["gold"][k]) / 2 - r[k]) < 1e-12
+    assert any(r["adaptive"] != r["frozen"] for r in Q) and not [r for r in live.rows_of("sizes") if r["for"] > "2027-01-07"]
+    J = json.load(open(f"{live.LIVE}/runs.json")); assert J["status"] == "finished" and J["combined"]["series"][0][0] == "2027-01-01" and len(J["gold"]["series"]) == 7; print(J["combined"], J["remarks"])
+    p = f"{live.LIVE}/opening.jsonl"; B = log(first + dt.timedelta(days=9)); day = "2027-01-02"; os.remove(p); live.opening(dict(start=day + "T00:00:00Z"), B); o = live.rows_of("opening")[0]
+    assert abs(o["combined"] - next(r["candidate"] for r in D if r["day"] == day)) < 3e-6      # over a whole weekend day it is Best MINT's own day
+    sys.modules.pop("live", None)
+
+
 def test_rehearsal(V, tmp_path, monkeypatch):
     """The whole daily program over made-up days: accounts meet Best MINT's own, sizes are logged first, records are chained, only live/ is written."""
     monkeypatch.setenv("INTEL_LIVE", str(tmp_path / "live")); sys.modules.pop("live", None)
@@ -169,7 +204,7 @@ def test_rehearsal(V, tmp_path, monkeypatch):
     for r in live.rows_of("inputs"): assert r["size"]["adaptive"] <= 1.15 and r["size"]["adaptive"] >= .5
     T = [r["word"] for r in live.rows_of("faults")]; print("trades", len(T), {w: T.count(w) for w in set(T)}); assert "mistake" not in T
     assert before == {f: os.stat(f"{ROOT}/{f}").st_mtime for f in before}
-    b = [r for r in live.rows_of("inputs") if r["asset"] == "btc"]; m0, w0 = 1., 0.; acted = 0
+    b = [r for r in live.rows_of("inputs") if r["asset"] == "btc"]; m0, w0 = 1., b[0]["weight"]; acted = 0
     for r in b:                                           # a second way: value the shadow's own book, m x weight, from scratch
         m, w = r["size"]["adaptive"], r["weight"]; own = r["gain"] * (m if w > 0 else m0) - (m - 1) * w * r["finance"] - (abs(m - m0) * w * r["unit_cost"] if w > 0 and w0 > 0 else 0)
         assert abs(own - r["gain"] - r["gap"]["adaptive"]) < 1e-12; acted += m != 1 and w > 0; m0, w0 = m, w

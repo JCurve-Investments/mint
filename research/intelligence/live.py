@@ -2,6 +2,7 @@
 
   live.py run            once a day, about 06:45 UTC, after Best MINT's own 06:04 run
   live.py launch DAY     freeze the rules; DAY is the first scored day (needs AP's yes)
+  live.py early          (with INTEL_LIVE=early) the pre-launch period AP asked for: 26 December 2026, 18:00 UTC to 1 January 2027; never counts as proof
   live.py card           rewrite live/scorecard.json from what is stored
 
 ISOLATION. It reads Best MINT's log (FWD-V1) from GitHub and writes only inside its own live/ folder. The frozen twin IS that log.
@@ -16,7 +17,7 @@ import numpy as np
 import core as C, forecast as F, learner as L, mistakes as X, score, stream as S, walk as W
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LIVE = os.environ.get("INTEL_LIVE", f"{HERE}/live")
+LIVE = os.path.join(HERE, os.environ.get("INTEL_LIVE", "live"))
 UTC, DAY, H6 = dt.timezone.utc, dt.timedelta(days=1), dt.timedelta(hours=6)
 REPO = "https://raw.githubusercontent.com/JCurve-Investments/mint/"
 TWIN = [("claude/project-thread-1hg7pr", "research/ideal/forward/v14/", "version 1", "candidate"), ("claude/project-thread-5ehhq1", "research/dd/forward200/", "Best MINT", "champion")]
@@ -52,7 +53,7 @@ def add(name, r):
 
 def broken():
     P = []
-    for n in ("inputs", "sizes", "forecasts", "daily", "lessons", "faults", "looks"):
+    for n in ("inputs", "sizes", "forecasts", "daily", "lessons", "faults", "looks", "opening"):
         prev = "0" * 16
         for i, r in enumerate(rows_of(n), 1):
             if r["prev"] != prev or r["hash"] != digest(r): P.append(f"{n} line {i} altered, removed or moved"); break
@@ -134,16 +135,18 @@ def frozen_btc(B, day):
     return g, w
 
 
-def frozen_gold(B, before, session):
-    """The same for gold from the close of session `before` to the close of `session`: the size decided on a finished session older than `before`, logged by its date."""
-    days = sorted(B["gold"]); w = c = 0.
+def frozen_gold(B, before, session, seen=None):
+    """The same for gold from the close of session `before` to the close of `session`: the size decided on a finished session older than `before`, logged by its date.
+    Every trade is charged once, with the first row its weight earns: `seen` is the newest decision already charged, so a close that reaches the log late loses no cost."""
+    days = sorted(B["gold"]); w = c = 0.; last = seen
     j = days.index(session)
     for r in B["decisions"]:
         if r["book"] != "gold" or j < 2: continue
         if r["note"] <= days[j - 2] and r["decision_utc"][:10] <= before:
-            w = float(r["held_weight"])
-            if r["note"] == days[j - 2] or r["decision_utc"][:10] > days[j - 2]: c += float(r["cost_actual"] or 0)      # the cost goes with the first row the new weight earns
-    return w * (B["gold"][session] / B["gold"][before] - 1) - c, w
+            w = float(r["held_weight"]); new = r["decision_utc"] > seen if seen else r["note"] == days[j - 2] or r["decision_utc"][:10] > days[j - 2]
+            if new: c += float(r["cost_actual"] or 0)
+            last = max(last or "", r["decision_utc"])
+    return w * (B["gold"][session] / B["gold"][before] - 1) - c, w, last
 
 
 def funding(note):
@@ -182,6 +185,11 @@ def on_time(r): return r is not None and r["logged"] < r["must_be_before"]
 ONE = dict(adaptive=1., placebo=1., fixed=1.)
 
 
+def before_start(cfg, key):
+    """The pre-launch period begins in a gold weekend: the session in progress keeps Best MINT's size, which is no fault."""
+    return "last" in cfg and key < cfg["first"]
+
+
 def first_day(B):
     """A day on which the source changes: positions of the two logs may differ, so it is not recounted."""
     return dt.date.fromisoformat(B["changed"]) + DAY if B["changed"] else None
@@ -192,41 +200,73 @@ def take_in(cfg, B, p_btc, p_gold):
     have = {(r["asset"], r["date"]) for r in rows_of("inputs")}; done = {r["day"] for r in rows_of("daily")}
     for i, D in enumerate(B["daily"]):
         day = D["day"]
-        if day < cfg["first"] or day in done: continue
+        if day < cfg["first"] or day in done or day > cfg.get("last", "9999"): continue
         if i and dt.date.fromisoformat(day) - dt.date.fromisoformat(B["daily"][i - 1]["day"]) != DAY: raise RuntimeError(f"Best MINT's log jumps before {day}")
-        f, bill = funding(D["note"]), float(D["cash"]); diff = dict.fromkeys(ONE, 0.); fault = []
-        g, w = frozen_btc(B, day); part = [("btc", day, day, g, w, f, 1)]
+        f, bill = funding(D["note"]), float(D["cash"]); diff = {"btc": dict.fromkeys(ONE, 0.), "gold": dict.fromkeys(ONE, 0.)}; fault = []
+        g, w = frozen_btc(B, day); part = [("btc", day, day, g, w, f, None)]
+        seen = next((q["seen"] for q in reversed(rows_of("inputs")) if q["asset"] == "gold"), None)
         upto = lambda r: r["note"].split("gold to ")[1][:10]      # noqa: E731
         a, b = upto(B["daily"][i - 1]) if i else "", upto(D); G = sorted(B["gold"]); gold = 0.
         for j in range(1, len(G)):
             if a < G[j] <= b:
-                x, y = frozen_gold(B, G[j - 1], G[j]); n = (dt.date.fromisoformat(G[j]) - dt.date.fromisoformat(G[j - 1])).days
-                gold += y * (B["gold"][G[j]] / B["gold"][G[j - 1]] - 1); part.append(("gold", G[j], G[j - 1], x, y, bill * n, n))
+                x, y, seen = frozen_gold(B, G[j - 1], G[j], seen); n = (dt.date.fromisoformat(G[j]) - dt.date.fromisoformat(G[j - 1])).days
+                gold += y * (B["gold"][G[j]] / B["gold"][G[j - 1]] - 1); part.append(("gold", G[j], G[j - 1], x, y, bill * n, seen))
         # our recount of Best MINT's own day must meet its log
         hg = next((float(r["held_weight"]) for r in reversed(B["decisions"]) if r["book"] == "gold" and r["decision_utc"][:10] <= day), 0.)
         paid = sum(float(r["cost_actual"] or 0) for r in B["decisions"] if r["book"] == "gold" and r["decision_utc"][:10] == day)      # Best MINT books gold's cost on the day it decides
         count = .5 * (g - (w - .75) * f - .01 / 365) + .5 * (gold - paid + (1 - hg) * bill)
         if day == str(first_day(B)): pass
         elif abs(count - float(D["candidate"])) > 3e-6: fault.append(f"our recount differs from Best MINT's log by {count - float(D['candidate']):.1e}")
-        for asset, date, key, gain, weight, fin, _ in part:
+        for asset, date, key, gain, weight, fin, charged in part:
             if (asset, date) in have:                         # an earlier run stopped half way: use what it stored
                 old = next(q for q in rows_of("inputs") if (q["asset"], q["date"]) == (asset, date))
-                for k in ONE: diff[k] += old["gap"][k] / 2
-                if not on_time(size_row(asset, key)): fault.append(f"no size logged in time for {asset} {key}; size 1 used")
+                for k in ONE: diff[asset][k] += old["gap"][k]
+                if not on_time(size_row(asset, key)) and not before_start(cfg, key): fault.append(f"no size logged in time for {asset} {key}; size 1 used")
                 continue
             r = size_row(asset, key); ok = on_time(r)
-            if not ok: fault.append(f"no size logged in time for {asset} {key}; size 1 used")
+            if not ok and not before_start(cfg, key): fault.append(f"no size logged in time for {asset} {key}; size 1 used")
             m = r["size"] if ok else ONE; c = r or dict(cond=dict.fromkeys(L.CONDS, False), placebo=dict.fromkeys(L.CONDS, False))
             last = next((q for q in reversed(rows_of("inputs")) if q["asset"] == asset), None)
             px = p_btc if asset == "btc" else p_gold; v = float(C.volatility(px[-300:])[-1]); u = C.SPEC[asset]["fee"] + C.SPEC[asset]["slip"] + .02 * v
-            lm, lw = (last["size"], last["weight"]) if last else (ONE, 0.)
+            lm, lw = (last["size"], last["weight"]) if last else (ONE, weight)          # on the first day the change from size 1 is paid for too
             e = {k: L.shadow_gain(m[k], lm[k], gain, weight, lw, fin, u) for k in ONE}
             add("inputs", dict(asset=asset, date=date, gain=gain, weight=weight, finance=fin, unit_cost=u, size=m, cond=c["cond"], prev_cond=last["cond"] if last else c["cond"],
-                               placebo=c["placebo"], prev_placebo=last["placebo"] if last else c["placebo"], gap=e))
-            for k in ONE: diff[k] += e[k] / 2
-        base = float(D["candidate"])
+                               placebo=c["placebo"], prev_placebo=last["placebo"] if last else c["placebo"], gap=e, seen=charged))
+            for k in ONE: diff[asset][k] += e[k]
+        base = float(D["candidate"]); both = {k: (diff["btc"][k] + diff["gold"][k]) / 2 for k in ONE}
+        own = gold - paid + (1 - hg) * bill; part = dict(gold=dict(frozen=own, adaptive=own + diff["gold"]["adaptive"]), btc=dict(frozen=2 * base - own, adaptive=2 * base - own + diff["btc"]["adaptive"]))      # each half as an account of its own; together they are the whole
         if B["changed"] and day == str(dt.date.fromisoformat(B["changed"]) + DAY): fault.append(MOVED)
-        add("daily", dict(day=day, inputs=len(rows_of("inputs")), frozen=base, adaptive=base + diff["adaptive"], placebo=base + diff["placebo"], fixed=base + diff["fixed"], cash=bill, remark="; ".join(fault) or ("Best MINT marked this day void" if D["void"] else "")))
+        add("daily", dict(day=day, inputs=len(rows_of("inputs")), frozen=base, adaptive=base + both["adaptive"], placebo=base + both["placebo"], fixed=base + both["fixed"], cash=bill, part=part, remark="; ".join(fault) or ("Best MINT marked this day void" if D["void"] else "")))
+
+
+def opening(cfg, B):
+    """Best MINT's own return from the start of the pre-launch period to midnight, by asset. The learner has no size of its own before midnight, so it is the same."""
+    t = X.when(cfg["start"]); D = next((r for r in B["daily"] if r["day"] == str(t.date())), None)
+    if rows_of("opening") or not D: return
+    m = [t + i * H6 for i in range((24 - t.hour) // 6 + 1)]          # the marks from the start to midnight
+    px = {X.when(k): v for k, v in B["btc"].items()}; g = w = 0.; share = (len(m) - 1) / 4
+    for h in (0, 6, 12, 18):
+        q = [r for r in B["decisions"] if r["book"] == f"btc {h:02d}"]
+        for s, e in zip(m, m[1:]):
+            o = next((r for r in reversed(q) if X.when(r["decision_utc"]) <= s), None)
+            if o: x = float(o["held_weight"]); w += x / 4 / (len(m) - 1); g += x * (px[e] - px[s]) / float(o["price"]) / 4
+        g -= sum(float(r["cost_actual"] or 0) for r in q if m[0] <= X.when(r["decision_utc"]) < m[-1]) / 4
+    hg = next((float(r["held_weight"]) for r in reversed(B["decisions"]) if r["book"] == "gold" and X.when(r["decision_utc"]) <= t), 0.)
+    b, a = g - share * ((w - .75) * funding(D["note"]) + .01 / 365), share * (1 - hg) * float(D["cash"])
+    add("opening", dict(day=D["day"], start=cfg["start"], btc=b, gold=a, combined=(a + b) / 2))
+
+
+def runs(cfg):
+    """runs.json for the pages: the learning version with $10,000, whole and for each asset alone."""
+    D = rows_of("daily"); O = rows_of("opening"); start = cfg.get("start", f"{cfg['first']}T00:00:00Z"); out = {}
+    for name, of in (("combined", lambda r: r["adaptive"]), ("bitcoin", lambda r: r["part"]["btc"]["adaptive"]), ("gold", lambda r: r["part"]["gold"]["adaptive"])):
+        v = top = 10000.; S = []
+        for day, x in [(o["day"], o[dict(bitcoin="btc").get(name, name)]) for o in O] + [(r["day"], of(r)) for r in D]:
+            v *= 1 + x; top = max(top, v); S.append([day, round(v, 4), round(100 * (v / top - 1), 4)])
+        out[name] = dict(series=S, last_day=S[-1][0] if S else None, value=round(v, 2))
+    last = cfg.get("last"); done = bool(D) and D[-1]["day"] == last
+    json.dump(dict(status="finished" if done else "running" if out["combined"]["series"] else "waiting", start=start, start_money=10000, end=str(dt.date.fromisoformat(last) + DAY) + "T00:00:00Z" if last else None,
+                   note=("Pre-launch period. It never counts as proof. Until midnight of the first day it is the same as Best MINT. " if last else "") + "The learning version makes Best MINT's own decisions, held at 0.5 to 1.15 of the size. Paper only.", remarks=[[r["day"], r["remark"]] for r in D if r["remark"]], **out), open(f"{LIVE}/runs.json", "w"), indent=1)
 
 
 def fixed_size(asset):
@@ -303,11 +343,11 @@ def own_view(P, bars):
     return out
 
 
-def write_faults(B, first, own):
+def write_faults(B, first, own, last="9999"):
     have = {(r["book"], r["start"]) for r in rows_of("faults")}
     for b in ("btc 00", "btc 06", "btc 12", "btc 18", "gold"):
         for r in X.trades([x for x in B["decisions"] if x["book"] == b], own if b != "gold" else {}):
-            if (r["book"], r["start"]) not in have and r["end"][:10] >= first: add("faults", r)
+            if (r["book"], r["start"]) not in have and first <= r["end"][:10] <= last: add("faults", r)
 
 
 def config():
@@ -334,11 +374,14 @@ def run(now=None):
         if not B["daily"] or (now.date() - dt.date.fromisoformat(B["daily"][-1]["day"])).days > 2: tell.append("Best MINT's log is late")
         if len(P) == 2: attempt("taking in finished days", lambda: take_in(cfg, B, P["btc"][1], P["gold"][1]))
     T = taught(cfg["first"])
-    if str(now.date() + DAY) >= cfg["first"]: write_sizes(now, P, T)
-    if str(now.date()) >= cfg["first"]: write_forecasts(cfg, now, P)
+    over = "last" in cfg and str(now.date()) >= cfg["last"]          # sizes are for tomorrow
+    if str(now.date() + DAY) >= cfg["first"] and not over: write_sizes(now, P, T)
+    if str(now.date()) >= cfg["first"] and not over: write_forecasts(cfg, now, P)
     write_lessons(T)
-    if B: attempt("review of trades", lambda: write_faults(B, cfg["first"], own_view(P, json.load(open(f"{HERE}/data/btc_past.json")) | new["btc"])))
-    attempt("planned look", lambda: score.looks(cfg, P)); attempt("scorecard", lambda: card(P, T)); D = rows_of("daily")
+    if B: attempt("review of trades", lambda: write_faults(B, cfg["first"], own_view(P, json.load(open(f"{HERE}/data/btc_past.json")) | new["btc"]), cfg.get("last", "9999")))
+    if "start" in cfg and B: attempt("first hours", lambda: opening(cfg, B))
+    if "last" not in cfg: attempt("planned look", lambda: score.looks(cfg, P)); attempt("scorecard", lambda: card(P, T))
+    attempt("figures for the pages", lambda: runs(cfg)); D = rows_of("daily")
     print(f"days {len(D)}, newest {D[-1]['day'] if D else 'none'}, remarks {sum(bool(r['remark']) for r in D)}; lessons in force:", {a: T[a]["adaptive"]["active"] for a in T}, "health:", {a: L.word(T[a]["adaptive"]) for a in T})
     if D and D[-1]["remark"]: tell.append(f"{D[-1]['day']}: {D[-1]['remark']}")
     if stopped(): tell.append("the shadow reached its own loss limit and now only copies Best MINT")
@@ -356,9 +399,17 @@ def launch(first):
     os.makedirs(LIVE, exist_ok=True); json.dump(dict(first=first, rules=fingerprint(), launched=dt.datetime.now(UTC).isoformat(timespec="seconds")), open(f"{LIVE}/config.json", "w"), indent=1); print("launched", first, fingerprint())
 
 
+def early():
+    """AP, 26 December 2026: start today, and if that disturbs the protocol, run an additional pre-launch paper period and keep the 1 January start."""
+    if config() or os.path.basename(LIVE) == "live": raise SystemExit("already started, or not in a folder of its own")
+    if dt.datetime.now(UTC) >= X.when("2026-12-26T18:00:00Z"): raise SystemExit("too late: a start is never written afterwards")
+    os.makedirs(LIVE, exist_ok=True); json.dump(dict(first="2026-12-27", last="2026-12-31", start="2026-12-26T18:00:00Z", rules=fingerprint(), launched=dt.datetime.now(UTC).isoformat(timespec="seconds")), open(f"{LIVE}/config.json", "w"), indent=1); print("early", fingerprint())
+
+
 if __name__ == "__main__":
     k = sys.argv[1:] or [""]
     if k[0] == "run": run()
     elif k[0] == "launch": launch(k[1])
+    elif k[0] == "early": early()
     elif k[0] == "card": card()
     else: raise SystemExit(__doc__)

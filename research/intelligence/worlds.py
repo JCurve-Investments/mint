@@ -85,11 +85,12 @@ def one(job):
                 fall=100 * W.fall(g + x), fall0=100 * W.fall(g), kept=L.kept(S, "always/less"))
 
 
-def market(n):
-    """Does the calm / normal / stormy word notice a swing that doubles from its usual level, and stay quiet when nothing changed? Swings drift slowly, days have fat tails."""
+def market(n, seed=80):
+    """Does the calm / normal / stormy word notice a swing that doubles from its usual level, and stay quiet when nothing changed? Swings drift slowly, days have fat tails.
+    The bar was lowered from 1.5 to 1.4 on 26 December 2026 in the practice worlds (77), after 79 had shown 79% against a mark of 90%; 80 was never used before."""
     late, false = [], 0
     for s in range(n):
-        rng = np.random.default_rng([s, SEED, 5]); v = np.exp(np.cumsum(rng.normal(0, .01, 2000)) * .5); v[1000:] = v[999]
+        rng = np.random.default_rng([s, seed, 5]); v = np.exp(np.cumsum(rng.normal(0, .01, 2000)) * .5); v[1000:] = v[999]
         r = .02 * v * rng.standard_t(5, 2000) / np.sqrt(5 / 3); q = r.copy(); q[1500:] *= 2
         w = C.market_state(1000 * np.cumprod(1 + q)); was = w[1499]; late.append(next((i for i in range(500) if w[1500 + i] == "stormy"), 999) if was != "stormy" else None)
         u = C.market_state(1000 * np.cumprod(1 + r))[1500:]; false += sum(a != b and b == "stormy" for a, b in zip(u, u[1:]))
@@ -123,7 +124,7 @@ def main(files, n):
     for a, b in ((0, .25), (.25, .5), (.5, .75), (.75, 1.01)):
         k = [h for h in H if a <= h[0] < b]
         if k: tab["honest"].append(dict(said=round(float(np.mean([h[0] for h in k])), 3), came=round(float(np.mean([h[1] for h in k])), 3), n=len(k)))
-    print("honest", tab["honest"]); tab["market"] = market(200); print("market", tab["market"])
+    print("honest", tab["honest"]); tab["market"] = market(400); print("market", tab["market"])
     json.dump(tab, open(f"{HERE}/out/worlds.json", "w"), indent=1); print(round(time.time() - t), "s")
 
 

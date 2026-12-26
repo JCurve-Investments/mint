@@ -102,4 +102,11 @@ Passing these shows that the machine learns honestly. It does **not** show that 
 - Waiting times are in `standards.json`. A skill at the useful level needs between about 4 and more than 60 years of new days for an 80% chance to pass. Three years can catch very strong skill only. That is a fact about Bitcoin and gold, not about the program.
 - The learner's rules were settled while looking at practice worlds (seed 77) and at MINT's past to June 2025. Two early faults were corrected there: it first took "hold more" for skill, and it first could not see a dying strategy. Two reviewers then read everything (26 December 2026) and found 28 points, among them pass marks in the wrong unit, a leak from the locked months and a misplaced gold cost. All were corrected, and the reported worlds use new seeds (79).
 - FWD-V1 ends on 22 December 2027. From then on, or after 7 silent days, the program reads the same rule from FWD-LONG200, as FWD-REFINED does. That test must run until 2 January 2030. The move is made once and never undone.
-- Known and left: if a gold close reaches Best MINT's log only after the next one was booked, one gold trade cost (about 0.1% of the gold half) can be missed.
+- Corrected on 26 December 2026, before any scored day: a gold trade cost can no longer be missed when a close reaches Best MINT's log late, and the word for the market's state now turns to "stormy" at 1.4 times the usual swing instead of 1.5. That word is a report. It never sets a size.
+
+## Pre-launch period
+AP asked on 26 December 2026 for a start the same day, or a separate pre-launch period if that disturbs the protocol. It would: looks count whole months from 1 January 2027. So a second record runs beside this one, in `early/`, with the same program and rules.
+- It starts on 26 December 2026 at 18:00 UTC with $10,000 and ends on 1 January 2027 at 00:00 UTC, like the paper accounts it is shown with.
+- Sizes are written down a day ahead, so the first own size for Bitcoin is for 27 December. For gold it is for the first session after 28 December's close. Until then it equals Best MINT.
+- **It never counts as proof**, no look is taken on it, and the official learner does not learn from it. The official record starts on 1 January 2027 as planned.
+- `runs.json` in both folders shows the whole account, and Bitcoin and gold alone, each with its own $10,000: that asset's half of Best MINT, on twice its weight. On a day whose remark says that our recount differs, or that the source moved, the split between the two can be off; the whole is right.
