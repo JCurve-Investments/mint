@@ -5,7 +5,7 @@ R0='/home/user/mint/research/'; N3_=int(os.environ.get('AC_N3','1092')); assert 
 LAB=R0+'engineer/lab/'
 if N3_==1092: sys.path.insert(0,LAB); import gen
 else:
-    s=open(LAB+'gen.py').read(); k='WU,N3,PRE=420,1092,308'; assert s.count(k)==1; gen=types.ModuleType('gen'); gen.__file__=LAB+'gen.py'; sys.modules['gen']=gen; exec(compile(s.replace(k,f'WU,N3,PRE=420,{N3_},308'),'gen.py','exec'),gen.__dict__); sys.path.insert(0,LAB)
+    s=open(LAB+'gen.py').read(); k='WU,N3,PRE=420,1092,308'; assert s.count(k)==1; d=f'/tmp/w/gen{N3_}_{os.getpid()}'; os.makedirs(d,exist_ok=True); open(d+'/gen.py','w').write(s.replace(k,f'WU,N3,PRE=420,{N3_},308')); sys.path.insert(0,LAB); sys.path.insert(0,d); import gen
 import numpy as np,pandas as pd,eng,cand
 from numba import njit
 from types import SimpleNamespace as NS
@@ -30,12 +30,14 @@ def factors(e,k,p,m,st,D,Tm,brake):
 @njit(cache=True)
 def book(p,s,v,m,tgt,ppy,ma,ev,lag,O):
     """as eng.book (p prices, s 30-day move or signal, v day swing, m 200-day average or nan) plus the switches"""
-    brake,D,Tm,Ez,L1,L2,flat=O; n=len(p); H=np.zeros(n); B=np.zeros(n); es=np.zeros(n); e=k=1.; h=held=0.; pfb=pfl=1.; sig=False; st=np.zeros(1); short=0; t0=0; e0=1.; f2=1.; on=False
+    brake,D,Tm,Ez,L1,L2,flat=O; n=len(p); H=np.zeros(n); B=np.zeros(n); es=np.zeros(n); e=k=1.; h=held=0.; pfb=pfl=1.; sig=False; st=np.zeros(1); short=0; t0=0; e0=1.; f2=1.; on=False; run=0
     for i in range(n):
         if i: e*=1+(held if lag else h)*(p[i]/p[i-1]-1); k=max(k,e)
         es[i]=e; fb,fl=factors(e,k,p[i],m[i] if ma else np.nan,st,D,Tm,brake); new=h
         if Ez>0 and v[i]==v[i]: sig=True if s[i]>Ez*v[i] else False if s[i]<-Ez*v[i] else sig
         else: sig=s[i]>0
+        run=run+1 if sig else 0
+        if Tm==2 and run>30: fl=1.
         f1=.5 if L1>0 and i>=365 and e<es[i-365] else 1.
         if L2>0:
             if sig and not on: f2=.5 if short>=2 else 1.; t0=i; e0=e
@@ -56,14 +58,14 @@ def evolh(p24,rv,LAM):
     o=np.full(len(rv),np.nan); v=np.nan
     for i in range(1,len(rv)): v=rv[i] if v!=v else LAM*v+(1-LAM)*rv[i]; o[i]=np.sqrt(v)
     return o
-def btc(M,ma=True,ev=True,hourly=False,always=False,**o):
+def btc(M,ma=True,ev=True,hourly=False,always=False,look=30,slow=200,tgt=.4,**o):
     O=tuple(float((OPT|o)[k]) for k in OK); p=M.p[::6][:-1]; n=len(p); W=np.zeros((4,n)); V=np.zeros(n)
     if hourly: x=np.r_[0,np.diff(np.log(M.p))]; c=np.cumsum(x*x)
     for h in range(4):
         q=p[h::4]; v=eng.evol(q)
         if hourly: j=6*h+24*np.arange(len(q)); rv=np.r_[0,np.diff(c[j])]; vv=evolh(q,rv,eng.LAM)
         else: vv=v
-        s=np.zeros(len(q)); s[30:]=1. if always else q[30:]/q[:-30]-1; o_=book(q,s,vv,roll(q,200),.4,365.,ma,ev,False,O)[0]; W[h]=np.repeat(np.r_[0.,o_],4)[4-h:][:n]; V[h::4]=np.nan_to_num(v,nan=.04)
+        s=np.zeros(len(q)); s[look:]=1. if always else q[look:]/q[:-look]-1; o_=book(q,s,vv,roll(q,slow),tgt,365.,ma,ev,False,O)[0]; W[h]=np.repeat(np.r_[0.,o_],4)[4-h:][:n]; V[h::4]=np.nan_to_num(v,nan=.04)
     return W.mean(0),V
 def goldpart(M,ev=True,**o):
     O=tuple(float((OPT|{k:o[k] for k in o if k in('brake','D')})[k]) for k in OK); g=M.g; D=eng.DAYS; c=g.reindex(pd.date_range(g.index[0],D[-1])).ffill(); cv=c.values; a=roll(cv,50); b=roll(cv,200); s=np.where(a>b,1.,0.)[(g.index-g.index[0]).days]; v=eng.evol(g.values); A=g.index>=D[0]; H=book(g.values[A],s[A],v[A],np.full(A.sum(),np.nan),.12,252.,False,ev,True,O)[0]
@@ -84,7 +86,7 @@ def ledger(M,I,S=None,cr=None,refill=False,coins=.375,**kw):
 # ------------------------------------------------ New York ledger of CORE with the same switches
 @njit(cache=True)
 def _ny(dv,f,m,v,vs,wg,pg,ses,ir,ma,ev,mult,O):
-    brake,D,Tm,Ez,L1,L2_,flat=O; n=len(f); o=np.zeros(n); W=np.zeros(n); Gz=np.zeros(n); es=np.ones(n); E=1.; b=g=h=0.; e=k=1.; pfb=pfl=1.; sig=on=False; st=np.zeros(1); short=0; t0=0; e0_=1.; f2=1.; lg=0.
+    brake,D,Tm,Ez,L1,L2_,flat=O; n=len(f); o=np.zeros(n); W=np.zeros(n); Gz=np.zeros(n); es=np.ones(n); E=1.; b=g=h=0.; e=k=1.; pfb=pfl=1.; sig=on=False; st=np.zeros(1); short=0; run=0; lastoff=0; t0=0; e0_=1.; f2=1.; lg=0.
     for i in range(n):
         e0=E
         if i: rb=f[i]/f[i-1]-1; rg=pg[i]/pg[i-1]-1; W[i]=b/E; Gz[i]=g/E; E+=b*rb+g*rg+(E-b-g)*ir[i]-(b*.0025+g*.001)*mult/365; b*=1+rb; g*=1+rg; e*=1+h*rb; k=max(k,e)
@@ -93,6 +95,9 @@ def _ny(dv,f,m,v,vs,wg,pg,ses,ir,ma,ev,mult,O):
             fb,fl=factors(e,k,dv[i],m[i] if ma else np.nan,st,D,Tm,brake); x=dv[i]/dv[i-30]-1
             if Ez>0: sig=True if x>Ez*v[i] else False if x<-Ez*v[i] else sig
             else: sig=dv[i]>dv[i-30]
+            if not sig: lastoff=i
+            run=run+1 if sig else 0
+            if Tm==2 and i-lastoff>30: fl=1.
             f1=.5 if L1>0 and i>=365 and e<es[i-365] else 1.
             if L2_>0:
                 if sig and not on: f2=.5 if short>=2 else 1.; t0=i; e0_=e

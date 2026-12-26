@@ -40,16 +40,22 @@ def one(M,x,ver,sw,cache):
     if a.get('S2'): r=np.r_[r[:S0],floor365(r[S0:],ir[S0:],.15,5.5,.001)]
     return r,e
 def _in(M,x,a,cache):
-    k=(a.get('ma',True),a.get('ev',True),a.get('hourly',False),a.get('always',False),a.get('nob',False),a.get('nog',False),a.get('late',0))+tuple(a.get(b,OPT[b]) for b in BO)
+    k=(a.get('ma',True),a.get('ev',True),a.get('hourly',False),a.get('always',False),a.get('nob',False),a.get('nog',False),a.get('late',0))+tuple(a.get(b,OPT[b]) for b in BO)+tuple(a.get(b) for b in('look','slow','tgt'))
     if k not in cache:
-        o={b:a[b] for b in BO if b in a}; gk=('g',k[1],o.get('brake',.15),o.get('D',0))
+        o={b:a[b] for b in BO+('look','slow','tgt') if b in a}; gk=('g',k[1],o.get('brake',.15),o.get('D',0))
         if gk not in cache: cache[gk]=goldpart(M,k[1],**o)
         I=inputs(M,k[0],k[1],k[4],k[5],k[2],cache[gk],k[3],**o); bad=np.ones(DT,bool) if (x['late'] or k[6]) else x['bad']; cache[k]=late(I,bad) if bad is not None else I
     return cache[k]
 # ------------------------------------------------ job lists: name -> (version, switches)
 PARTS={'no Bitcoin trend':dict(nob=True),'no gold trend':dict(nog=True),'no 200-day rule':dict(ma=False),'no brake':dict(brake=9.),'old brake':dict(ev=False),'fixed size':dict(flat=.55),'always hold':dict(always=True),'no crash orders':dict(crash=0.),'no funding':dict(fund=0.),'orders 6 h late':dict(late=1),'no costs':dict(mult=0.)}
-CORR={'P1':dict(P1=1),'D1':dict(D=1),'D2':dict(D=2),'T1':dict(T=1),'E1':dict(E=.5),'C1':dict(C1=1),'C2':dict(S=.30),'I1':dict(hourly=True),'L1':dict(L1=1),'L2':dict(L2=1),'S1':dict(refill=1),'S2':dict(S2=1)}
+CORR={'P1':dict(P1=1),'D1':dict(D=1),'D2':dict(D=2),'T1':dict(T=1),'E1':dict(E=.5),'C1':dict(C1=1),'C2':dict(S=.30),'I1':dict(hourly=True),'L1':dict(L1=1),'L2':dict(L2=1),'S1':dict(refill=1),'S2':dict(S2=1),'T2':dict(T=2),'OP':dict(P1=1,refill=1)}
 JOBS={'level1':{'1':('1',{}),'2':('2',{}),'3':('3',{}),'4':('4',{}),'5':('5',{}),'6':('6',{})}|{'part '+k:('6',v) for k,v in PARTS.items()}|{'no reserve':('3',dict(res=0.))}|{k:('6',v) for k,v in CORR.items()}}
+JOBS['cycle2']={'6':('6',{}),'2':('2',{}),'T2':('6',CORR['T2']),'T1':('6',CORR['T1']),'no 200':('6',dict(ma=False)),'OP':('6',CORR['OP'])}
+def _evo(i):
+    f=os.path.dirname(os.path.abspath(__file__))+f'/out/evolved_{i}.json'; return json.load(open(f))['switches'] if os.path.exists(f) else {}
+N2=dict(ma=False); FROZEN={'6':('6',{}),'2':('2',{}),'N2':('6',N2),'T1':('6',CORR['T1']),'E1':('6',CORR['E1']),'EN':('6',CORR['E1']|N2),'OP':('6',CORR['OP']),'GC':('6',dict(look=19,tgt=.42,brake=.17,E=.38,crash=.10,ma=False))}
+JOBS['dev']=FROZEN|{f'G{i}':('6',_evo(i)) for i in(1,2,3)}
+JOBS['hidden']=JOBS['dev']|{'1':('1',{}),'3':('3',{}),'4':('4',{}),'5':('5',{})}
 REF={'no reserve':'3','2':'2','3':'2','4':'2','5':'2','1':'2'}
 def stats(R,F,EX,names,ref=REF,base='6'):
     """R [history,name,day]; rows with the difference at equal swing against the reference"""

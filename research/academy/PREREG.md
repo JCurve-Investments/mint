@@ -44,3 +44,18 @@ Supported corrections one by one and together in versions 2, 3, 4 and 6; Best MI
 Ten-year futures made of random sequences of the market families, under several beliefs about how often each comes; all originals and refined versions. Reported as ranges per kind of future, never as one forecast.
 ## Stops
 No rule is changed after the hidden bank is opened, except as a new cycle marked "development data".
+
+## Cycle 1 read (training bank, 68 worlds x 2 generators x 60 histories) and cycle 2, written before its results
+Rejected already: D1 (0), D2 (-.2), C1 (0), L1 (-.5), L2 (-.3), S2 (-1.0), I1 (+.1, and the learning specialist shows that meaningless noise earns +.55 since 2020). E1 +.1, not in its target worlds. P1 and C2 +.1 to +.2 everywhere (arithmetic: funding in my worlds is on average under the T-bill rate). S1 silent except in squeezes. T1 +.3 (recoveries +.8, both generators) but -1.0 (.7) on the past since 2015.
+**Strongest finding:** the 200-day rule costs +.7 at equal swing over all families and 2.0 in recoveries. Why? A purchase after a deep fall is by definition under the 200-day average, so the rule halves exactly the recoveries. Why does it not notice? It asks only where the price stands, never whether the rise has proved itself. T1 does not answer that (deep under the average it still halves).
+| Id | Correction, one setting | Mechanism |
+|---|---|---|
+| T2 | the halving ends once the 30-day signal has stayed on for 30 days in a row | the rule doubts a start; a rise that has lasted is no longer a start |
+| OP | P1 and S1 together | operational package |
+| G | evolution over the training worlds: look-back 15 to 60 days, slow average 100 to 300, swing target .2 to .8, brake .08 to .40, no-flicker zone 0 to 2, crash dollars 0 to .15, 200-day rule on/off/T1/T2; mark = mean over the ten families of the gain at equal swing; three independent runs | what training alone reaches, and whether it transfers |
+
+## Cycle 2 read and the development run (written before it)
+T2: about 0 everywhere, because a rise that has lasted 30 days is mostly above the average already. Rejected. T1 and dropping the rule: 0 to +.02 (.05) Sharpe on ten coins, +.007 to +.010 on 419 other markets, -1.0 (.7 to 1.0) on the past.
+**E1 is the surprise:** no gain in its target worlds, but +.037 (.004) Sharpe on 419 other markets and +.049 (.049) on ten coins; past -.3 (.7 to 1.1). It goes on.
+Evolution: all three runs switched the 200-day rule off, wanted a zone of .25 to .5 and two of three the shortest look-back allowed (15 days). Training gain 2 to 4. Suspicion: the worlds' own leg lengths. GC = the mean of the three (look-back 19, no 200-day rule, target .42, brake .17, zone .38, crash .10).
+Development bank (seeds 8001+, wider ranges): 6, 2, no 200-day rule (N2), T1, E1, E1 with N2 (EN), OP, G1, G2, G3, GC. **Then frozen for the hidden bank: whatever passes here, and in any case N2, T1, E1, EN, OP and GC**, so that failures are measured too. No number changes after this.
