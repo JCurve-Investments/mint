@@ -1,0 +1,12 @@
+# Investigation 1: the +2.6 point big-winner sizing result. Rules written 23 Dec 2026, before the tests below ran
+**Candidate (frozen, never redefined):** EDGE-1 inv2's sizes for each Bitcoin and gold trend trade: size = 1 + half the score, between 0 and 2, fixed at entry; score = ridge model of six network and Fed clues refitted each January on closed trades of other coins (own_btc, own_gold files, rebuilt exactly).
+**Seen before writing:** the published comparison (January 2021 to May 2025) reproduces: +2.63. Holding 18% less every day gives +1.06 of it. Gain by year 2021 +2.7, 2022 +11.2, 2023 -9.2, 2024 -1.3, 2025 +0.5. The study's own registered exam from 2019 was -0.87 (5.9) on the simple book. So tests on 2019-25 are exploratory.
+**Known design fault of the published number:** its window (2021 on) was set by other parts of the comparison; the sizes exist from 2019, and the two years left out are inside the registered exam.
+## Counted tests (4, one-sided, daily, 91-day blocks, equal risk, points a year on the whole account; pass +1 and Holm)
+- R1: best system 2019 to June 2025, candidate against its clue-free twin (own average size in each market, constant).
+- R2, the only fresh evidence: the relation run backwards in time. The same model fitted on all other-coin trades (2018 to 2025), weights then fixed, scores Bitcoin's own 30-day trend trades from January 2012 to 28 February 2018 (Coin Metrics daily prices, 0.10% a side, 40% volatility target, 0.85 cap), a period the model never saw. Not tradable (weights from the future), but a true relation should hold there. Against the clue-free twin.
+- R3: fixed core plus overlay on 2019-25: size = 1 + half the positive part of the score, never under 1, so no trend trade is cut. Against its twin.
+- R4: R3's rule on R2's period.
+## Shown, not counted
+Random twin (sizes shuffled over trades, 2,000 times); without the best year; without the five best trades; doubled costs; sizes one trade late; each clue removed; month-end and daily worst fall; share of profit from the best trades kept; does the score rank large moves either way or good against bad ones; calibration by thirds; a plain rule that needs no clue (halve Bitcoin while the account is 10% under its peak); years needed to confirm +2.6.
+**Power, before running:** error of the published gain 2.9 over 4.4 years; +2.6 is found 23% of the time in that window. A failure here is therefore inconclusive unless the upper end of the 90% range is under +1.
