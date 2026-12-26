@@ -1,0 +1,10 @@
+--- a/research/grand3/forward_mix/mix.py
++++ b/research/grand3/forward_mix/mix.py
+@@ -179,6 +179,7 @@
+     G.sort(); return B, G
+ def walk(K, start=START, stop=None, session=nyse, whole=True, books=None, warm=None):
+     """rows of every day from start on, until something is missing"""
++    if not K.d.get("bill"): return                                     # no T-bill rate at all yet: wait, do not stop
+     decs, golds = logged(K); eq = {b: MONEY for b in BOOKS}; two = {b: [MONEY * w, MONEY * (1 - w)] for b, (_, w) in SHARE.items()}; F = {b: Fund(w, whole) for b, w in MIX.items()}; paid = dict.fromkeys(BOOKS, 0.)
+     ex = {(l, h): Signal(l) for l in LOOKS for h in COINS6}; fb = {l: Signal(l) for l in LOOKS}; res = Reserve(); six = {h: [] for h in COINS6}; p15 = []; low = {}; vol = {}; booked = {}
+     for (i, y), r in K.d.get("crash", {}).items(): booked.setdefault(json.loads(r["extra"])["day"], []).append(float(r["value"]))

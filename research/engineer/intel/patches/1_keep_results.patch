@@ -1,0 +1,36 @@
+# PROPOSAL, not applied. Needs the owner's yes. Changes no trade.
+# Keeps a finished result after the 30-day price file has moved on; a zero start price no longer stops the run; no final result while prices are missing.
+# It does not bring back the 161 results already lost (they are in the git history of data/seen_events.json).
+--- a/forecast.py
++++ b/forecast.py
+@@ -210,7 +210,7 @@
+     start = parse_time(ev["first_seen"])
+     from prices import price_at
+     sp, st = price_at(points, start)
+-    if sp is None:
++    if not sp:
+         return {"verdict": "no_price", "final": False, "text": "no price found for the time MINT made the prediction"}
+     end = start + timedelta(hours=f["window_hours"])
+     path = path_from(points, start, sp, min(end, now))
+@@ -218,7 +218,9 @@
+     thr = f["threshold"]
+     hit_at, hit_from, held = first_hold(path, sign, thr)
+     miss_at, miss_from, held_against = first_hold(path, -sign, thr)
+-    window_over = now >= end + timedelta(minutes=30)
++    # over only when the prices reach the end of the window (or never came in the 3 days after it)
++    covered = bool(path) and path[-1][0] >= f["window_hours"] - 1.5
++    window_over = (now >= end + timedelta(minutes=30) and covered) or now >= end + timedelta(hours=72)
+     fav = max((sign * m for h, m in path), default=0.0)
+     peak_h = next((h for h, m in path if sign * m == fav), None) if path else None
+     out = {"start_price": sp, "start_time": start.isoformat(), "threshold": thr, "window_hours": f["window_hours"],
+@@ -283,7 +285,9 @@
+                 p["forecast"] = new
+         points = (histories.get(ev["asset"]) or {}).get("points") or []
+         o = ev.setdefault("outcome", {})
+-        r = judge(ev, points, now)
++        r, old = judge(ev, points, now), o.get("result") or {}
++        if r["verdict"] == "no_price" and old.get("final"):
++            r = old                                  # the price file only goes back 30 days: keep the finished result
+         o["result"] = r
+         if o.get("effect") in ("right", "wrong", "no_clear_move"):
+             o["old_effect"] = o["effect"]            # the old 9-check rule (from the first report), for comparison

@@ -1,0 +1,59 @@
+id,program,failure,what happens today,class,"size (points of the account, made-up world)",noticed by daily check,proposed repair,urgency
+M1,REF,"Kraken price page or Yahoo T-bill page refuses for good (HTTP 403, 404, 451, 503)","waits for ever, says LATE; RULES.md promises to go on after 3 days (true only for an empty answer)","a, ends the record",record ends; no wrong figure,"yes, after 4 days",patches/REF_M1_dead_source.patch,decide before 1 January
+M1u,"FWD-V1, L200, so all four",Kraken funding page or Yahoo T-bill or gold page gone for good,no daily result any more; REF and MIX wait for ever,"a, ends all four records",records end; no wrong figure,"yes, through REF and MIX after 4 days",written rescue rule (REPORT section 3); no change to a running program,decide before 1 January
+M4,"FWD-V1, L200, so all four",a whole 6-hour block without a trade at Coinbase,both tests break off (KeyError) every day after it,"a, ends all four records","records end; happened once from 2016 to June 2025 (10 August 2018), never since 2020","yes, through REF and MIX after 4 days","rescue rule: enter the last trade once in both data/btc_6h.json (tested, no frozen file touched)",decide before 1 January
+M2,"REF, MIX","one Bitcoin decision (00, 12 or 18 UTC) missed upstream","FWD-V1 counts the day as missing, its daily row does not say so; REF and MIX take it as a whole day",c,"at most 1.1 points a book for each 10% Bitcoin moves; hits MIX, not REF (it copies the same size); days over the 5% limit would not void a verdict","the missed run yes, the wrong count no","patches/REF_M2, MIX_M2_missed_decision.patch",decide before 1 January
+M3,MIX,branch of FWD-V1 deleted or moved after its end in December 2027,stops for good instead of reading the same rule from FWD-LONG200; REF switches correctly,"a, ends the record",record ends,"yes, after 4 days",patches/MIX_M3_branch_gone.patch; or: never delete that branch,decide before 1 January
+M5,"FWD-V1, L200",wrong Coinbase or gold price,"taken and kept for good, no word",c,"x1.3 at midnight: 12 for a day, 1.2 lasting; x10: over 800; gold x100: over 4,000",no,none in the frozen program; seen the same day with CHECK_M8,later
+M5r,REF,wrong hourly Coinbase price; not a number,"over 3% from Kraken: saved for good with a remark and TELL; not a number: saved without a word, account is nothing from then on",b; c for not a number,x1.3 at midnight 12 for a day; x10 up to 370,no,patches/REF_M5_wrong_price.patch (3 days for the source to put it right),"with M1, if refrozen"
+M5m,MIX,wrong hourly Coinbase price,taken without a word; not a number: breaks off,c,SPREAD 1 to 200; judged accounts through FWD-V1 only,no,patches/MIX_M5_wrong_price.patch,"with M1, if refrozen"
+M6,REF task,refined.py breaks off with a Python error,"the task listens for STOP, LATE, TELL; none is printed, so it says nothing","a, silent",none,"yes, after 4 days","patches/REF_M6_crash_is_said.patch, or one sentence in the task",decide before 1 January
+M7,MIX,"fund close wrong by more than 40%, never corrected","waits 5 days for a split, then taken without a remark",c,"x10: +229 for one day, then gone; worst fall and STOP MARK stay wrong",no,patches/MIX_M7_fund_jump.patch,"with M1, if refrozen"
+M8,daily check,upstream daily rows and price files are not watched,"a missing result row of FWD-V1 or L200, or an odd price in their files, is not reported",c,none itself,-,patches/CHECK_M8_watch_upstream.patch (not a frozen test; tell AP),soon
+M9,REF,"one false hourly high at Kraken, x2.5 or more (x1.85 on the worst past day), while the short is full","forced closing at that price, booked for good, told as real","b (told, but as a true closing)","x2.5: -57; x3: -75, for good",no,patches/REF_M9_false_extreme.patch (a remark; figure stays),"with M1, if refrozen"
+M10,MIX,FRED silent on the first days,"prints STOP instead of waiting; harmless, next run is right",a,0,no need,patches/MIX_M10_first_run.patch,"with M1, if refrozen"
+M11,REF,gold close of 31 December published after 06 UTC on 1 January,"Best MINT books that session in January, REF does not",c,".1 here; up to about .4 for a 1% move, once; 0 if no gold is held",no,"none; look at the first FWD-V1 row of January (""gold to 2026-12-31"")",later
+M12,"FWD-V1, L200",clock about 6 hours ahead,an unfinished candle is taken as the price of a coming mark,c,small; wrong time in the log,no (GitHub time would show it),none; compare commit time with log time,later
+M13,"FWD-V1, L200",live quote 10% wrong at a trade,cost taken as it is,c,1.4 after six trades; the same in REF,no,none; cost ratio in status.json shows it after 30 trades,later
+M14,MIX task,January look asked for while a day of the year is still missing,"""11 months are complete""; the task text does not say to ask again",a,0,no,"copy the wording of the REF task (""on which all days of the year before are saved"")",later
+N1,MIX rules text,"""all starting in cash""","Best MINT, GROWTH and the 60% account carry in what FWD-V1 and L200 hold on 1 January, without its entry cost; the fund accounts buy on 4 January",wording,"0 if the two tests hold nothing on 1 January, as on 26 December; else about .1 of cost and 3.7 days of market, once",no,one sentence in RULES.md if refrozen,later
+T01,all,one daily run missing,"caught up the next day, same figures",a,0,no need,-,-
+T01b,"FWD-V1, L200",06 UTC run missing,"gold decision missed, day marked, remark in REF and MIX",b,0 to .1,yes,-,-
+T02,all,run twice,nothing changes,a,0,-,-,-
+T03,all,two runs at once,"REF: lock. Others: separate clones, second push refused, conflict, task says so",a,0,-,-,-
+T04,"FWD-V1, L200",run 61 minutes late,"decision refused, MISSED printed",a,position kept,yes,-,-
+T05,"FWD-V1, L200",run across a slot or midnight,time taken once at the start; late rows refused,a,0,yes,-,-
+T06,"REF, MIX",month and year end,right; an incomplete month is never judged by REF; in MIX days cannot be missing,a,0,-,-,-
+T07,"REF, MIX",29 February 2028,counted,a,0,-,-,-
+T08,"REF, MIX",New York clock change,right hours in March and November 2027; FWD-V1 gold dates a day early from November 2027 (known),a,0,-,-,-
+T09,"REF, MIX",1 January 2027 a holiday; holidays 2027 to 2029,"first day written on 2 January, calendars of both programs equal and right; the daily check list ends 1 January 2028",a,0,-,extend CLOSED in 2027,later
+T10,MIX,early closes,no new Bitcoin size on those days,a,0,-,-,-
+T11,all,clock 2 days ahead,"no price, nothing written",a,0,yes,-,-
+T12,all,clock 2 days behind,refused,a,0,yes,-,-
+T13,all,no run for 3 days,"caught up, days marked",b,"up to .1 in Best MINT, 0 in the comparison",yes,-,-
+T14,all,no run for 10 days,the same,b,up to .6 in Best MINT for a day,yes,-,-
+T15,"REF, MIX",daily jobs dead for 33 days,one run writes the same rows,a,0,yes,-,-
+U01,upstream log,rows missing in the middle,STOP,a,0,yes,-,-
+U02,upstream log,rows missing at the end,result rows: STOP. Decision rows: read as they are,a / c,one size step,"yes, same day",-,-
+U03-U07,upstream log,"duplicate, edited, half, reordered row, new column",STOP,a,0,yes,-,-
+U09,REF,gold.json of FWD-V1 edited (it has no chain),read as it is; over 10% remark,b / c,the edited move x half the gold size,no,CHECK_M8,soon
+U11,"REF, MIX",FWD-V1 silent for a week,"same rule from L200, said, not counted",b,under .1,yes,-,-
+U12,"REF, MIX",end of FWD-V1 and switch,"no session twice or lost, said",b,under .1 (positions differed only because the two tests began on different days),-,-,-
+P01,all,price zero,"breaks off, nothing written",a,0,yes,-,-
+P06,all,the same price repeated,taken; only a silent feed waits,c,"as large as the missed move, gone with the next true price",no,CHECK_M8 does not see it,-
+P07,"REF, MIX",wrong time stamp,"the hour counts as missing, waits",a,0,-,-,-
+P08,all,one source 2.9% off,taken,c,under .6 for a day,no,-,-
+P10,all,history revised,"first value stays, revision printed",a,0,-,-,-
+P13,MIX,fund close 30% wrong,taken for a day,c,"7.6 for a day, 0 after; can set a false REVIEW MARK",no,-,later
+P14,"FWD-V1, L200",75 days missing in the 300-day window,taken,c,under .1,no,-,-
+P16,all,funding x100 for a day,taken,c,under .3,no,-,-
+P17,REF,T-bill rate weeks old,taken,c,.02 a week for 5 points of error,no,-,-
+F01-F03,"REF, MIX","empty, HTML or half answer",waits,a,0,-,-,-
+F04,"REF, MIX",push rejected after a row,"row lost with the clone, same row next day",a,0,after 4 days,-,-
+F06,"REF, MIX","disk full, half a line","nothing new kept, or STOP",a,0,after 4 days,-,-
+F07,all,frozen file changed,STOP,a,0,yes,-,-
+F08-F09,all,each source silent for 4 days,"caught up, same figures (Kraken empty: coin price with remark)",a / b,0,after 4 days,-,-
+F11,"REF, MIX",own saved input altered,"STOP, also for the look",a,0,yes,-,-
+R01,REF,hour of mark prices missing at a jump,"waits 3 days, then the coin price; a jump that stays is still seen, a spike inside the hour is not",b,-,no,-,-
+R02,"REF, MIX",look early or twice,refused; the same answer again,a,0,-,-,-
+R03,"REF, MIX",over 5% of days with a remark,no verdict,a,0,-,-,-

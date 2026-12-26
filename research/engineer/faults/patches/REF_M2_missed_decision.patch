@@ -1,0 +1,11 @@
+--- a/research/refine/forward/refined.py
++++ b/research/refine/forward/refined.py
+@@ -479,6 +479,8 @@
+     if gone:
+         notes.append(f"{gone} hours without a Kraken price")
+     L = [size_at(T, t0(h)) for h in (0, 6, 12, 18)]
++    if not {t0(h) for h in (0, 6, 12, 18)} <= {r["decision_utc"] for r in T["decisions"] if r["book"].startswith("btc")}:
++        notes.append("Best MINT missed a Bitcoin decision")
+     both = {k: tuple(fund_px[y][k] for y in FUNDS) for k in fund_px["GLDM"] if k in fund_px["IAUM"]}
+     if nyse(d) and s not in both:
+         if patient:

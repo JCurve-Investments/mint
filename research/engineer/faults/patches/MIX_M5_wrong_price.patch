@@ -1,0 +1,26 @@
+--- a/research/grand3/forward_mix/mix.py
++++ b/research/grand3/forward_mix/mix.py
+@@ -201,6 +201,7 @@
+             if x.get("void"): note.append(f"{n} marks the day as missing")
+             if x.get("from"): note.append(f"{n} {'over' if s > V1_END else 'silent'}: {x['from']}")
+         if K.num("crashto", d) == 0: note.append("no crash record")
++        if any(K.ex("cb", mark(d, h)).get("odd") for h in COINS6): note.append("an odd Bitcoin price was left out")
+         def held(model):                                               # Bitcoin weight, gold weight and their swings now, in a MINT account
+             L = [z for z in decs.get(model, []) if z[0] <= t0][-4:]; g = next((z for z in reversed(golds) if z[0] < s), None); return (sum(z[1] for z in L) / 4, (sum(z[2] for z in L) / len(L)) if L else .04, g[2] if g else 0., g[3] if g else .01)
+         # ---- copies and mixes of the two running tests
+@@ -371,11 +372,13 @@
+     while a < now:
+         b = min(a + timedelta(hours=299), now)
+         r = candles(a, b)
+-        C = {t + 3600: c for t, l, h, o, c, v in r}; e = a; top = datetime.fromtimestamp(max(C, default=0), UTC)
++        C = {t + 3600: c for t, l, h, o, c, v in r if 0 < c < math.inf}; odd = {t for t in C if t - 3600 in C and t + 3600 in C and min(abs(C[t] / C[t + z] - 1) for z in (-3600, 3600)) > .25}      # a single hour over 25% away from both its neighbours is no price: the trade before it, said in the row
++        for t in odd: C[t] = C[t - 3600]
++        e = a; top = datetime.fromtimestamp(max(C, default=0), UTC)
+         while e <= min(b, now, top):                                       # price of the last trade before each mark; an hour without any trade has no candle, then the trade before it (at most 6 hours old)
+             c = next((C[q] for q in range(int(e.timestamp()), int(e.timestamp()) - 7 * 3600, -3600) if q in C), None); n = e.astimezone(NY); late = e - a >= timedelta(hours=7)
+             if c is not None and (int(e.timestamp()) in C or late):
+-                if e.hour % 6 == 0: K.add("cb", e.strftime("%Y-%m-%dT%H"), "", float(c))
++                if e.hour % 6 == 0: K.add("cb", e.strftime("%Y-%m-%dT%H"), "", float(c), **({"odd": 1} if e.timestamp() in odd else {}))
+                 if n.hour in (15, 16): K.add("ny", n.date(), str(n.hour), float(c))
+             e += timedelta(hours=1)
+         a = b; time.sleep(.2)

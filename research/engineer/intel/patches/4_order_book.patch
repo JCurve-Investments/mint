@@ -1,0 +1,25 @@
+# PROPOSAL, not applied. Needs the owner's yes. THIS TOUCHES THE FROZEN PAPER TRIAL: use it at the next version, or write the change into the trial's record.
+# Refuses an order book more than 3% from the exchange's own mark price, and an execution book more than 3% from the decision price. Missing data already means: keep positions, no new trade.
+# The unified portfolios share the first check but not the second (paper/unified.py has its own execution step).
+--- a/paper/marketdata.py
++++ b/paper/marketdata.py
+@@ -60,6 +60,8 @@
+     tick = venue.ticker(symbol)
+     bid, ask = book["bids"][0][0], book["asks"][0][0]
+     mid = (bid + ask) / 2
++    if tick.get("mark") and abs(mid / tick["mark"] - 1) > 0.03:
++        raise DataError(f"order book {symbol}: middle {mid} is over 3% from the exchange's mark price {tick['mark']}")
+     hourly = venue.candles(symbol, "1h", now - timedelta(days=8), now)
+     hourly = [c for c in hourly if c[0] + timedelta(hours=1) <= now]           # closed candles only
+     since = max(since, now - timedelta(hours=48))
+--- a/paper/engine.py
++++ b/paper/engine.py
+@@ -426,6 +426,8 @@
+                 book = self.venue.order_book(self.cfg["instruments"][asset])
+                 t_exec = self.clock()
+                 bid, ask = book["bids"][0][0], book["asks"][0][0]
++                if abs((bid + ask) / 2 / self.snaps[asset]["mid"] - 1) > 0.03:
++                    raise DataError("execution book is over 3% from the decision price seconds earlier")
+                 books[asset] = book
+                 self.exec_info[asset] = {"time": iso(t_exec), "delay_seconds_after_decision": round(
+                     (t_exec - now).total_seconds(), 3), "bid": bid, "ask": ask, "mid": (bid + ask) / 2,

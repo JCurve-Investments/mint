@@ -1,0 +1,11 @@
+--- a/research/refine/forward/refined.py
++++ b/research/refine/forward/refined.py
+@@ -686,4 +686,7 @@
+     C = dict(run=run, verify=verify, report=report, look=look, check=check, freeze=freeze)
+     if len(sys.argv) != 2 or sys.argv[1] not in C:
+         raise SystemExit(__doc__)
+-    C[sys.argv[1]]()
++    try:
++        C[sys.argv[1]]()
++    except Exception as e:                                                    # said with STOP, because the scheduled task reports only that word
++        raise SystemExit(f"STOP: the program broke off, {type(e).__name__}: {e}") from e

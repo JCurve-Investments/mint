@@ -1,0 +1,20 @@
+--- a/research/grand3/forward_mix/mix.py
++++ b/research/grand3/forward_mix/mix.py
+@@ -201,6 +201,8 @@
+             if x.get("void"): note.append(f"{n} marks the day as missing")
+             if x.get("from"): note.append(f"{n} {'over' if s > V1_END else 'silent'}: {x['from']}")
+         if K.num("crashto", d) == 0: note.append("no crash record")
++        for y in FUNDS:
++            if K.ex("px", d, y).get("odd"): note.append(f"{y} moved over 40% without a split")
+         def held(model):                                               # Bitcoin weight, gold weight and their swings now, in a MINT account
+             L = [z for z in decs.get(model, []) if z[0] <= t0][-4:]; g = next((z for z in reversed(golds) if z[0] < s), None); return (sum(z[1] for z in L) / 4, (sum(z[2] for z in L) / len(L)) if L else .04, g[2] if g else 0., g[3] if g else .01)
+         # ---- copies and mixes of the two running tests
+@@ -343,7 +345,7 @@
+                     if y in FUNDS and old and not .6 < c * sp / old < 1.6 and (today - d).days <= 5: said.append(f"{y} on {d} moved over 40% and the source names no split: waits"); break
+                     for q in sorted(X):                                     # payouts the source named only after their day was saved: booked now, once
+                         if y in FUNDS and q < d and X[q][1] and K.has("px", q, y) and not K.ex("px", q, y).get("div") and not any(str(q) in K.ex("px", z, y).get("late", []) for z in X): late.append(str(q)); div += X[q][1] / math.prod(X[z][2] for z in X if q < z <= d)
+-                    K.add("px", d, y, float(c), **({"div": div} if div else {}), **({"split": sp} if sp != 1 else {}), **({"late": late} if late else {}))
++                    K.add("px", d, y, float(c), **({"div": div} if div else {}), **({"split": sp} if sp != 1 else {}), **({"late": late} if late else {}), **({"odd": 1} if y in FUNDS and old and not .6 < c * sp / old < 1.6 else {}))
+                 elif any(z > d for z in X) and (today - d).days > 5 or y == "SHRIX" and (today - d).days > GIVEUP and K.num("px", d, "IBIT"): K.add("px", d, y, None)       # the source has later days but not this one: no close exists, nothing is traded in it
+                 else: break                                             # not there yet: later days wait too, so that the order stays
+             d += ONE

@@ -1,0 +1,58 @@
+--- a/research/refine/forward/refined.py
++++ b/research/refine/forward/refined.py
+@@ -383,7 +383,12 @@
+ def contract_prices(d, coin=None):
+     """Kraken Futures' own closing price (mark), hourly: 25 marks, highs and lows, missing hours. With coin (3 days on): a missing hour follows the coin price."""
+     a = stamp(d)
+-    r = web(f"https://futures.kraken.com/api/charts/v1/mark/PF_XBTUSD/1h?from={a - 3600}&to={a + 3600 * 24}")
++    try:
++        r = web(f"https://futures.kraken.com/api/charts/v1/mark/PF_XBTUSD/1h?from={a - 3600}&to={a + 3600 * 24}")
++    except Late:                                                              # a dead source, too, must not end the test after 3 days
++        if coin is None:
++            raise
++        r = {}
+     c = {x["time"] // 1000: x for x in r.get("candles", [])}
+     gone = sum(a + 3600 * k not in c for k in range(-1, 24))
+     if gone and coin is None:
+@@ -459,15 +464,24 @@
+         notes.append("Best MINT marks the day as incomplete")
+     until = day["note"].split("gold to ")[1][:10]
+     since = old[-1]["gold_to"] if old else (d - ONE).isoformat()
+-    f, n = funding(d)
++    try:
++        f, n = funding(d)
++    except Late:
++        if patient:
++            raise
++        f, n = None, 0
+     if f is None:
+         if patient:
+             raise Late(f"only {n} hours of funding for {s}")
+         f = 0.
+         notes.append("no funding data")
+-    if not any(k <= s for k in bills):
++    if any(k <= s for k in bills):
++        bill = max(bills[max(k for k in bills if k <= s)] / 100 - .0025, 0.) / 365
++    elif old and not patient:
++        bill = old[-1]["bill"]
++        notes.append("no T-bill rate, the last one kept")
++    else:
+         raise Late("no T-bill rate")
+-    bill = max(bills[max(k for k in bills if k <= s)] / 100 - .0025, 0.) / 365
+     try:
+         price = coin_prices(d)
+     except Late:
+@@ -562,7 +576,12 @@
+                     print(f"NOTE: {e}")
+                     fund_px[y] = {}
+                 time.sleep(2)
+-            bills = yahoo("%5EIRX")
++            try:
++                bills = yahoo("%5EIRX")
++            except Late:
++                if (today - d).days < 3:
++                    raise
++                bills = {}
+         while d < today:
+             add_input(old, gather(d, old, tests, fund_px, bills, today))
+             added += 1

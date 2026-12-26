@@ -1,0 +1,11 @@
+--- a/research/refine/forward/refined.py
++++ b/research/refine/forward/refined.py
+@@ -478,6 +478,8 @@
+     contract, high, low, gone = contract_prices(d, None if patient else price)
+     if gone:
+         notes.append(f"{gone} hours without a Kraken price")
++    if any(h > 1.25 * max(x, y) or lo < .75 * min(x, y) for h, lo, x, y in zip(high, low, contract, contract[1:])):
++        notes.append("an hour's highest or lowest price is far from both its ends")
+     L = [size_at(T, t0(h)) for h in (0, 6, 12, 18)]
+     both = {k: tuple(fund_px[y][k] for y in FUNDS) for k in fund_px["GLDM"] if k in fund_px["IAUM"]}
+     if nyse(d) and s not in both:

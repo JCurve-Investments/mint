@@ -1,0 +1,23 @@
+--- a/research/grand3/forward_mix/mix.py
++++ b/research/grand3/forward_mix/mix.py
+@@ -287,6 +287,7 @@
+         for (k, _), r in K.d.get(old, {}).items():
+             h = json.loads(r["extra"]).get("hash")
+             if h and H_.get(k) != h: raise Halt(f"STOP: the day {k} of {old} was changed after it was read")
++    void = lambda R, m, r: r["void"] or ("" if len({x["decision_utc"] for x in R if x["model"] == m and x["book"] != "gold" and x["decision_utc"][:10] == r["day"]}) == 4 else "1")      # a missed Bitcoin decision counts as a missing day, as in the test itself
+     for T, R in ((V1, dec1), (L2, dec2)):
+         for r in R:
+             if done >= START and r["decision_utc"][:10] <= str(done): continue      # known only after its day was written: written rows never change
+@@ -295,9 +296,9 @@
+     A = {r["day"]: r for r in day1}; B = {r["day"]: r for r in day2}
+     for s, r in B.items():
+         if s < str(START): continue
+-        K.add("l2", s, "", float(r["candidate"]), hash=r["hash"], cost=own_cost(dec2, L2["new"], s), void=r["void"])
+-        if s in A: K.add("v1", s, "", float(A[s]["candidate"]), hash=A[s]["hash"], cost=own_cost(dec1, V1["mint"], s), void=A[s]["void"])
+-        elif (today - D(s)).days > GIVEUP or s > V1_END or K.ex("v1", D(s) - ONE).get("from"): K.add("v1", s, "", float(r["champion"]), **{"from": "the same rule in FWD-LONG200"}, cost=own_cost(dec2, L2["mint"], s), void=r["void"])
++        K.add("l2", s, "", float(r["candidate"]), hash=r["hash"], cost=own_cost(dec2, L2["new"], s), void=void(dec2, L2["new"], r))
++        if s in A: K.add("v1", s, "", float(A[s]["candidate"]), hash=A[s]["hash"], cost=own_cost(dec1, V1["mint"], s), void=void(dec1, V1["mint"], A[s]))
++        elif (today - D(s)).days > GIVEUP or s > V1_END or K.ex("v1", D(s) - ONE).get("from"): K.add("v1", s, "", float(r["champion"]), **{"from": "the same rule in FWD-LONG200"}, cost=own_cost(dec2, L2["mint"], s), void=void(dec2, L2["mint"], r))
+ def from_crash(K, today, done):
+     """form C of the crash record, only whole blocks: an order counts with the share of $100 really tradable 5 seconds late, at .40 / .60% fees"""
+     if not os.path.isdir(CRASHLOG): raise Halt("STOP: the folder of the crash record is not in this copy")

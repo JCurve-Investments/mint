@@ -1,0 +1,20 @@
+--- a/research/refine/forward/refined.py
++++ b/research/refine/forward/refined.py
+@@ -368,7 +368,7 @@
+     a = stamp(d)
+     f = lambda t: datetime.fromtimestamp(t, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
+     r = web(f"https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start={f(a - 3600 * 48)}&end={f(a + 3600 * 24)}")
+-    c = {x[0] + 3600: float(x[4]) for x in r}
++    c = {x[0] + 3600: float(x[4]) for x in r if 0 < float(x[4]) < math.inf}                # zero, negative or no number: no price
+     out = []
+     for k in range(25):
+         v = next((c[a + 3600 * (k - j)] for j in range(4 if patient else 48) if a + 3600 * (k - j) in c), None)       # an hour without a trade: the trade before it
+@@ -478,6 +478,8 @@
+     contract, high, low, gone = contract_prices(d, None if patient else price)
+     if gone:
+         notes.append(f"{gone} hours without a Kraken price")
++    if any(abs(x / y - 1) > .03 for x, y in zip(contract, price)) and patient:
++        raise Late(f"Coinbase and Kraken are over 3% apart on {s}")            # what is saved stays, so the sources get 3 days to put it right
+     L = [size_at(T, t0(h)) for h in (0, 6, 12, 18)]
+     both = {k: tuple(fund_px[y][k] for y in FUNDS) for k in fund_px["GLDM"] if k in fund_px["IAUM"]}
+     if nyse(d) and s not in both:

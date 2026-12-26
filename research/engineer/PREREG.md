@@ -1,0 +1,10 @@
+# Registered on 26 December 2026 before any result of this study
+Kind of work: verification, arithmetic on finished rules, fault injection. Tests that could change a trading rule are few and listed here; each uses markets beside Bitcoin and gold where possible. Holm over the Q tests of the study. A pass on used history is at best "promising but unconfirmed".
+
+**Q1 Corrected brake at equal risk.** Candidate 6 less 5, 6 less a constant mix of 5 with T-bills at the same swing. Paired 91-day blocks. Pass: gain above twice its error. Already known: +.7 (.5) in return.
+**Q2 Risk overrun.** Mechanism: a book trades only when the wish differs from its size by more than .20, so after a jump in volatility it can hold more risk than its own rule asks for. (a) Descriptive: share of fall losses made by size above the wish. (b) Refinement: *reductions* that the rule itself asks for trade when over .10; increases keep .20. One setting, no search. Judge on other markets first (coins and funds not Bitcoin or gold, costs charged), paired Sharpe difference at equal swing; then Bitcoin and gold as illustration. Pass: difference above zero at 5% after Holm on other markets.
+**Q3 Does each part earn its place?** Component removal for all six candidates at equal swing, all orders averaged where cheap. Descriptive, with errors.
+**Q4 Account-level coincidence.** How much of the falls comes from Bitcoin and gold falling together, against what independent halves would give (shifted copies). Descriptive. No refinement unless the coincidence is above chance at 5%.
+**Q5 Cash and custody choices** (coins .30 against .375, crash dollars outside the pair, second broker, standing orders near a forced closing): arithmetic on the ledger; no profit claim.
+**Lab.** All six candidates and two simple rivals (smaller refined MINT; 50/50 buy and hold at equal swing) in the same worlds. Worlds are fixed by calibration to past volatility, clustering, tails and links, and by a named drift; no world is dropped after viewing.
+**Forecast.** Centre 14 (5.8) stays unless the reconciliation finds an arithmetic fault. No new centre is chosen from how the results look.
