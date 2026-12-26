@@ -62,3 +62,8 @@ Development bank (seeds 8001+, wider ranges): 6, 2, no 200-day rule (N2), T1, E1
 
 ## Freeze, 26 December 2026, before the hidden bank was opened
 Development bank repeats training: N2 +.6, T1 +.2, E1 +.1, EN +.7, OP +.2, GC +.8, G1 to G3 +.8 to +1.3 (mean over families). Frozen and sent to the hidden bank, 48 histories a world, one look: job `hidden` in run.py (code hash = this commit). Expected by me: OP holds (arithmetic), N2 holds partly, evolution fails outside worlds with short legs.
+
+## Hidden bank read (one look, 30 worlds, 48 histories; now development data) and Level 2, written before Level 2 was run
+Mean gain over families: N2 +.44, T1 +.16, E1 +.12, EN +.61, OP +.15, GC +.79, G1 +1.41, G2 +.23, G3 +1.22. So training transfers between simulators. **It does not transfer to real prices:** GC -2.7 (3.1) and -1.3 (2.4) on the past, -.17 to +.05 (.2) Sharpe on ten coins, +.01 to +.02 (.02) on 419 markets. Two simulators can share one mistake: both draw rebounds as legs of one to two months. Evolved clones rejected. N2 cannot be told: both banks for it, past against it (-1.1 (1.0 to 1.6)), other markets 0 to +.01.
+E1 on 419 markets, costs switched off: .132 against .134, so all of its gain is saved cost and none is signal. Kept as an operational improvement, size about .1 a year. OP is arithmetic: kept as operational. No correction met all five marks as a profit improvement.
+**Level 2:** for versions 2, 3, 4 and 6: corrected brake (B), E1, OP one by one and together (R = all three; CORE has no OP), new seeds 8501, and the past. **Level 3:** versions 1 to 6 and R2, R3, R4, R6, ten years, seeds 9001.

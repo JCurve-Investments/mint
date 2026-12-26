@@ -29,14 +29,14 @@ def one(M,x,ver,sw,cache):
         r,W,G=core(M,I,mult=mult,full=True,**K)
         if hurt is not None: r=r-(hurt-1)*(r-core(M,I,mult=2.*mult,**K))
         if x['ev']: r=r.copy(); r[int(x['ev']['ev'])//24]-=.1*float(x['ev']['evK'])
-        e=dict(closed=0,turn=0.,cash=0.)
+        e=dict(closed=0,turn=0.,cash=0.,use=60*np.mean((W+G)[S0:]))
     else:
         S=None; Sv=a.get('S',.375)
         if a.get('P1'): c=np.r_[0,np.cumsum(f)]; n=len(f); j=np.arange(n); b=np.maximum(j-30,0); m=np.where(j>0,(c[j]-c[b])/np.maximum(j-b,1),.03); S=np.where(m>ir*365,.375,.30)
         L=ledger(M,I,S,cr,bool(a.get('refill')),**(dict(k=a.get('k',1.),coins=Sv,crash=crash,mult=mult)|x['ev']))
         E=L[:,CI]; r=E[1:]/E[:-1]-1
         if hurt is not None: r=r-(hurt-1)*np.diff(L[:,CO])/E[:-1]
-        e=dict(closed=L[-1,CC]-L[S0,CC],turn=(L[-1,CT]-L[S0,CT])/(len(r)-S0)*365,cash=100*((L[:,CQ]+np.minimum(L[:,CD],0))/E)[S0:].min(),cost=100*np.mean(np.diff(L[S0:,CO])/E[S0:-1])*365)
+        e=dict(closed=L[-1,CC]-L[S0,CC],turn=(L[-1,CT]-L[S0,CT])/(len(r)-S0)*365,use=100*np.mean(((np.abs(L[:,5]+L[:,6]+L[:,7])+L[:,8])/E)[S0:-1]),cash=100*((L[:,CQ]+np.minimum(L[:,CD],0))/E)[S0:].min(),cost=100*np.mean(np.diff(L[S0:,CO])/E[S0:-1])*365)
     if a.get('S2'): r=np.r_[r[:S0],floor365(r[S0:],ir[S0:],.15,5.5,.001)]
     return r,e
 def _in(M,x,a,cache):
@@ -56,21 +56,30 @@ def _evo(i):
 N2=dict(ma=False); FROZEN={'6':('6',{}),'2':('2',{}),'N2':('6',N2),'T1':('6',CORR['T1']),'E1':('6',CORR['E1']),'EN':('6',CORR['E1']|N2),'OP':('6',CORR['OP']),'GC':('6',dict(look=19,tgt=.42,brake=.17,E=.38,crash=.10,ma=False))}
 JOBS['dev']=FROZEN|{f'G{i}':('6',_evo(i)) for i in(1,2,3)}
 JOBS['hidden']=JOBS['dev']|{'1':('1',{}),'3':('3',{}),'4':('4',{}),'5':('5',{})}
+L2S={'':{},'B':dict(ev=True),'E':dict(E=.5),'O':dict(P1=1,refill=1)}
+JOBS['level2']={'1':('1',{}),'5':('5',{})}|{v+k:(v,o) for v in '2346' for k,o in L2S.items() if not (v=='3' and k=='O') and not (v=='6' and k=='B')}|{'R'+v:(v,dict(ev=True,E=.5)|({} if v=='3' else dict(P1=1,refill=1))) for v in '2346'}
+JOBS['future']={k:JOBS['level2'][k] for k in('1','2','3','4','5','6','R2','R3','R4','R6')}
+def own(c): return c[-1] if c[0]=='R' else c[0]
 REF={'no reserve':'3','2':'2','3':'2','4':'2','5':'2','1':'2'}
 def stats(R,F,EX,names,ref=REF,base='6'):
     """R [history,name,day]; rows with the difference at equal swing against the reference"""
     out=[]; n=len(R); sw=lambda y:(y-F).std(); C={}
     for j,c in enumerate(names):
         b=names.index(ref.get(c,base)); r=R[:,j]; q=R[:,b]; s=sw(q)/sw(r) if sw(r)>1e-9 else 1.; y=scaled(r,F,s); a,ab=cagr(r),cagr(q); d=cagr(y)-ab; fl=fall(r); fy=fall(y); fb=fall(q); Y=r[:,:N3//365*365].reshape(n,-1,365); yr=np.expm1(np.log1p(Y).sum(-1)); mo=np.expm1(np.log1p(r[:,:N3//28*28]).reshape(n,-1,28).sum(-1)); es=-100*np.sort(mo,1)[:,:max(mo.shape[1]//20,1)].mean(1)
-        out.append(dict(name=c,ref=names[b],n=n,ret=a.mean(),ret_med=np.median(a),ret10=np.quantile(a,.1),fall_med=np.median(fl),fall90=np.quantile(fl,.9),fall_max=fl.max(),es_month=es.mean(),years_up=100*(yr>0).mean(),loss=100*(a<0).mean(),tbill=cagr(F).mean(),swing=100*sw(r)*365**.5,scale=s,eq=d.mean(),eq_err=d.std(ddof=1)/n**.5,eq_fall=(fy-fb).mean(),eq_fall_err=(fy-fb).std(ddof=1)/n**.5,raw=(a-ab).mean(),raw_fall=(fl-fb).mean(),**{k:float(np.mean([z[j].get(k,0.) for z in EX])) for k in('closed','turn','cost')},cash=float(min([z[j].get('cash',0.) for z in EX]))))
+        out.append(dict(name=c,ref=names[b],n=n,ret=a.mean(),ret_med=np.median(a),ret10=np.quantile(a,.1),fall_med=np.median(fl),fall90=np.quantile(fl,.9),fall_max=fl.max(),es_month=es.mean(),years_up=100*(yr>0).mean(),loss=100*(a<0).mean(),tbill=cagr(F).mean(),swing=100*sw(r)*365**.5,scale=s,eq=d.mean(),eq_err=d.std(ddof=1)/n**.5,eq_fall=(fy-fb).mean(),eq_fall_err=(fy-fb).std(ddof=1)/n**.5,raw=(a-ab).mean(),raw_fall=(fl-fb).mean(),**{k:float(np.nanmean([z[j].get(k,np.nan) for z in EX]+[np.nan])) if any(z[j].get(k,np.nan)==z[j].get(k,np.nan) for z in EX) else np.nan for k in('closed','turn','cost','use','capture','up','side','down','under')},cash=float(min([z[j].get('cash',0.) for z in EX]))))
     return out
+def measures(r,M):
+    """winner capture: share of Bitcoin's best tenth of 28-day windows earned, against half the account held in Bitcoin; yearly pace by Bitcoin's 91-day spans; longest days under water"""
+    b=M.p[24*S0::24]; l=np.log1p(r); n=len(r)//28; B=np.log(b[28:28*n+1:28]/b[:28*n:28]); Q=l[:28*n].reshape(n,28).sum(1); t=B>=np.quantile(B,.9); cap=100*Q[t].sum()/(.5*B[t].sum()) if B[t].sum()>0 else 0.
+    n=len(r)//91; B=b[91:91*n+1:91]/b[:91*n:91]-1; Q=l[:91*n].reshape(n,91).sum(1)*4*100; f=lambda m:float(Q[m].mean()) if m.any() else np.nan
+    e=np.r_[0,np.cumsum(l)]; u=e<np.maximum.accumulate(e)-1e-12; i=np.arange(len(e)); last=np.maximum.accumulate(np.where(~u,i,0)); return dict(capture=cap,up=f(B>.15),side=f(np.abs(B)<=.15),down=f(B<-.15),under=float((i-last).max()))
 def world(make,w,g,n,job,h0=0,jobs=JOBS):
     names=list(jobs[job]); R=np.empty((n,len(names),N3)); F=np.empty((n,N3)); EX=[]
     for h in range(n):
         M,x=make(w,g,h0+h); c={}; z=[]
-        for j,k in enumerate(names): r,e=one(M,x,*jobs[job][k],c); R[h,j]=r[S0:]; z.append(e)
+        for j,k in enumerate(names): r,e=one(M,x,*jobs[job][k],c); R[h,j]=r[S0:]; z.append(e|measures(r[S0:],M))
         F[h]=M.ir[S0:]; EX.append(z)
-    return stats(R,F,EX,names)
+    return stats(R,F,EX,names) if job not in('level2','future') else stats(R,F,EX,names,{c:own(c) for c in names})
 if __name__=='__main__':
     import worlds; job,bank,n,p,k=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]); T_=[(w,g) for w in worlds.ALL for g in(1,2)][p::k]; O=[]; os.makedirs('out',exist_ok=True)
     for w,g in T_: O+=[dict(family=worlds.FAM[w],world=w,gen=g)|q for q in world(lambda *a:worlds.make(*a,bank),w,g,n,job)]
