@@ -2,6 +2,9 @@
 
   python3 measure.py <btc6h.json> <gold.json>       writes out/past.json
 
+Direction and risk are scored on days when the trend is ON. Only then can MINT act on them, and only there does a link mean something the
+trend rule did not already say. The link over all days is kept beside it for information.
+
 Nothing here is tuned: each capability has one forecast, one baseline and one score. Numbers are descriptions of known years, not proof.
 """
 import json, math, os, sys
@@ -37,7 +40,7 @@ def cluster(x, size=None, ids=None):
     return mu, math.sqrt(((tot - mu * n) ** 2).sum()) / n.sum() * math.sqrt(len(u) / (len(u) - 1)), len(u)
 
 
-def probability(R, keep):
+def probability(R, keep, quick=False):
     """Link of what the forecast ADDS to the baseline with what the baseline missed; squared-error skill; calibration gap."""
     y, m, b = (np.where(keep, np.asarray(R[k], float), np.nan) for k in ("y", "mint", "base"))
     ok = np.isfinite(y + m + b)
@@ -54,6 +57,7 @@ def probability(R, keep):
     gain = cluster((e ** 2 - (y - m) ** 2) / avg(e ** 2), **how)
     sep = len(np.unique(np.asarray(ids)[ok])) if ids is not None else int(ok.sum() / R["sep"])
     out = dict(link=link[0], link_error=link[1], skill=gain[0], skill_error=gain[1], separate=sep, rate=avg(y))
+    if quick: return out, y, m, b
     s = F.silence(R) & ok
     out["spoke_share"] = float(w[s].sum() / w[ok].sum())
     e2 = (y - b) ** 2 - (y - m) ** 2
@@ -74,25 +78,39 @@ def gap(p, y, w=None, bins=(0, .2, .4, .5, .6, .8, 1.01)):
     return float(t / w.sum())
 
 
+def separate(R, ok):
+    """Rows that share no window: every 5th or 10th day, or the first row of each trade."""
+    k, out, last = np.flatnonzero(ok), [], -10 ** 9
+    ids, t = R.get("trade"), np.asarray(R["t"])
+    for i in k:
+        if (ids is not None and ids[i] != last) or (ids is None and t[i] >= last + R["sep"]): out.append(i); last = ids[i] if ids is not None else t[i]
+    return np.array(out, int)
+
+
+def honesty(pool, draws=400):
+    """Gap between said and came over separate cases, and the gap that an honest forecaster saying the same would show 19 times in 20."""
+    p, y = np.concatenate([a for a, _ in pool]), np.concatenate([b for _, b in pool])
+    if len(p) < 30: return dict(value=None, honest_limit=None, separate=len(p))
+    rng = np.random.default_rng(1)
+    return dict(value=gap(p, y), honest_limit=float(np.quantile([gap(p, (rng.random(len(p)) < p).astype(float)) for _ in range(draws)], .95)), separate=len(p))
+
+
 def main(btc, gold):
     data, out = load(btc, gold), {}
     for asset, (days, p) in data.items():
         A = F.all_of(asset, days, p)
-        d = np.array(days)
+        d = np.array(days); on, _ = C.trend(asset, days, p)
         o = out[asset] = {"from": FROM[asset], "to": days[-1]}
-        pool = []
+        pool, base_pool = [], []
         for name in ("direction", "continuation", "false_start", "expected_profit", "risk"):
             R = A[name]
-            res, y, m, b = probability(R, d[np.asarray(R["t"], int)] >= FROM[asset])
+            t = np.asarray(R["t"], int); late = d[t] >= FROM[asset]
+            res, y, m, b = probability(R, late & on[t])
+            if name in ("direction", "risk"): z = probability(R, late)[0]; res.update(link_all_days=z["link"], link_all_days_error=z["link_error"])
             o[name] = res
             if name != "expected_profit":
-                w = np.ones(len(y))
-                if "trade" in R:
-                    _, inv, cnt = np.unique(R["trade"], return_inverse=True, return_counts=True); w = 1 / cnt[inv]
-                res["said_vs_came_gap"], res["baseline_gap"] = gap(m, y, w), gap(b, y, w)
-                ok = np.isfinite(y + m + b); w = w / w[ok].sum()
-                pool.append((m, b, y, w))
-        o["calibration"] = dict(gap=gap(*[np.concatenate([x[i] for x in pool]) for i in (0, 2, 3)]), baseline_gap=gap(*[np.concatenate([x[i] for x in pool]) for i in (1, 2, 3)]))
+                k = separate(R, np.isfinite(y + m + b)); pool.append((m[k], y[k])); base_pool.append((b[k], y[k]))
+        o["calibration"] = honesty(pool) | dict(baseline=honesty(base_pool)["value"])
         R = A["magnitude"]
         keep = (d >= FROM[asset]) & np.isfinite(R["y"]) & np.isfinite(R["mint"][:, 0]) & np.isfinite(R["base"][:, 0])
         lm, lb = np.where(keep, F.pinball(R["y"], R["mint"]), np.nan), np.where(keep, F.pinball(R["y"], R["base"]), np.nan)
@@ -103,7 +121,6 @@ def main(btc, gold):
         step = np.where(keep & (np.arange(len(d)) % 5 == 0), (lb - lm) / np.nanmean(lb), np.nan)
         o["magnitude"] = dict(skill=g[0], skill_error=g[1], inside80=c[0], inside80_error=c[1], baseline_inside80=float(c0), separate=int(keep.sum() / 5), window_sd=float(np.nanstd(step)))
         # what a false-start filter must do to pay, at Best MINT's real sizes
-        on, _ = C.trend(asset, days, p)
         s0 = int(np.argmax(d >= FROM[asset]))
         held, cost = C.book(asset, p, on, s0)
         r = C.returns(p)

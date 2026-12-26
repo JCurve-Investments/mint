@@ -44,7 +44,7 @@ def history_gold(days, p, start):
     held, cost = C.book("gold", p, on, start)
     w = np.zeros(len(p)); w[2:] = held[:-2]
     gain = w * C.returns(p)
-    gain[1:] -= cost[:-1]                                 # decided on close j-1, filled and paid at close j
+    gain[2:] -= cost[:-2]                                 # a cost is counted in the first row the new weight earns, so the size of that row applies to it
     return gain, w
 
 

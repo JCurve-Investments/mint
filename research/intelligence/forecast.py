@@ -17,6 +17,12 @@ Q = (.5, .8, .95)
 MIN_WINDOWS, MIN_TRADES = 100, 20           # separate past cases before MINT says anything at all
 
 
+def allowed(teach, t, end):
+    """May the outcome of a decision at row t, known at row end, teach later forecasts? teach = (last row before the locked months, first new row) or None."""
+    t, end = np.asarray(t), np.asarray(end)
+    return np.ones(len(t), bool) if teach is None else (end <= teach[0]) | (t >= teach[1])
+
+
 def trades(asset, days, p):
     """Every trend trade: seen at close t, bought at t + 1, sold one close after the trend goes off. Net of costs, weight one."""
     on, _ = C.trend(asset, days, p)
@@ -76,8 +82,9 @@ def direction(asset, days, p, teach):
     r, _ = windows(p, H_DIR)
     y = np.where(np.isfinite(r), r > 0, np.nan)
     t = np.arange(len(p))
-    m, b, n = grouped(np.where(teach, y, np.nan), on.astype(int), t + 1 + H_DIR, t, np.full(len(p), 1 / H_DIR))
-    return dict(t=t, y=y, mint=m, base=b, seen=n, value=r, on=on, need=MIN_WINDOWS, sep=H_DIR)
+    ok = allowed(teach, t, t + 1 + H_DIR)
+    m, b, n = grouped(np.where(ok, y, np.nan), on.astype(int), t + 1 + H_DIR, t, np.full(len(p), 1 / H_DIR))
+    return dict(t=t, y=y, mint=m, base=b, seen=n, value=r, on=on, need=MIN_WINDOWS, sep=H_DIR, ok=ok)
 
 
 def magnitude(asset, days, p, teach, min_past=300):
@@ -85,11 +92,12 @@ def magnitude(asset, days, p, teach, min_past=300):
     r, _ = windows(p, H_DIR)
     a, n = np.abs(r), len(p)
     v = C.volatility(p)
+    ok = allowed(teach, np.arange(n), np.arange(n) + 1 + H_DIR)
     x = C.returns(p)
     slow = np.sqrt(np.maximum(C.mean_last(x * x, 365), 1e-12))
     out = {}
     for name, s in (("mint", v), ("base", slow)):
-        z = np.where(teach, a / s, np.nan)
+        z = np.where(ok, a / s, np.nan)
         q = np.full((n, len(Q)), np.nan)
         for t in range(n):
             if t % 5 and t < n - 1:
@@ -125,8 +133,9 @@ def continuation(asset, days, p, teach):
             y = np.nan if x["end"] is None else float(p[x["end"]] / p[min(t + 1, len(p) - 1)] - 1 > 0)
             R.append((t, y, x["end"] if x["end"] else 10 ** 9, int(np.nan_to_num(s[t]) > np.nan_to_num(med[t])), k, 1 / (last - x["seen"])))
     t, y, end, g, k, w = (np.array(z) for z in zip(*R))
-    m, b, n = grouped(np.where(teach[t], y.astype(float), np.nan), g, end, t, w)      # one trade counts as one case, however long
-    return dict(t=t, y=y.astype(float), mint=m, base=b, seen=n, trade=k, need=MIN_TRADES, sep=None)
+    ok = allowed(teach, t, end)
+    m, b, n = grouped(np.where(ok, y.astype(float), np.nan), g, end, t, w)      # one trade counts as one case, however long
+    return dict(t=t, y=y.astype(float), mint=m, base=b, seen=n, trade=k, need=MIN_TRADES, sep=None, ok=ok)
 
 
 def entries(asset, days, p, teach):
@@ -140,11 +149,12 @@ def entries(asset, days, p, teach):
     g = (vol > np.nan_to_num(med[t], nan=1e9)).astype(int)
     one = np.ones(len(T))
     lose = np.where(np.isfinite(net), net <= 0, np.nan)
-    m, b, n = grouped(np.where(teach[t], lose, np.nan), g, end, t, one)
-    m2, b2, _ = grouped(np.where(teach[t], net / vol, np.nan), g, end, t, one)
+    ok = allowed(teach, t, end)
+    m, b, n = grouped(np.where(ok, lose, np.nan), g, end, t, one)
+    m2, b2, _ = grouped(np.where(ok, net / vol, np.nan), g, end, t, one)
     k = np.arange(len(T))
-    return (dict(t=t, y=lose, mint=m, base=b, seen=n, trade=k, need=MIN_TRADES, sep=None, net=net),
-            dict(t=t, y=net / vol, mint=m2, base=b2, seen=n, trade=k, need=MIN_TRADES, sep=None, net=net))
+    return (dict(t=t, y=lose, mint=m, base=b, seen=n, trade=k, need=MIN_TRADES, sep=None, net=net, ok=ok),
+            dict(t=t, y=net / vol, mint=m2, base=b2, seen=n, trade=k, need=MIN_TRADES, sep=None, net=net, ok=ok))
 
 
 def risk(asset, days, p, teach):
@@ -152,7 +162,8 @@ def risk(asset, days, p, teach):
     _, low = windows(p, H_RISK)
     v, n = C.volatility(p), len(p)
     y = np.where(np.isfinite(low), low <= -FALL[asset], np.nan)
-    z, y0 = np.where(teach, low / v, np.nan), np.where(teach, y, np.nan)
+    good = allowed(teach, np.arange(n), np.arange(n) + 1 + H_RISK)
+    z, y0 = np.where(good, low / v, np.nan), np.where(good, y, np.nan)
     m, b, seen = (np.full(n, np.nan) for _ in range(3))
     for t in range(n):
         u = z[:max(0, t - H_RISK)]
@@ -162,7 +173,7 @@ def risk(asset, days, p, teach):
             b[t] = np.nanmean(y0[:t - H_RISK])
             m[t] = (np.mean(u[ok] <= -FALL[asset] / v[t]) * k + PRIOR * b[t]) / (k + PRIOR)
             seen[t] = k
-    return dict(t=np.arange(n), y=y, mint=m, base=b, seen=seen, need=MIN_WINDOWS, sep=H_RISK)
+    return dict(t=np.arange(n), y=y, mint=m, base=b, seen=seen, need=MIN_WINDOWS, sep=H_RISK, ok=good)
 
 
 def silence(F):
@@ -171,7 +182,7 @@ def silence(F):
     The running gain is the squared-error gain on cases already finished; days that share a window count as one case.
     """
     y, m, b = (np.asarray(F[k], float) for k in ("y", "mint", "base"))
-    gain = (y - b) ** 2 - (y - m) ** 2
+    gain = np.where(F["ok"], (y - b) ** 2 - (y - m) ** 2, np.nan)
     speak = np.zeros(len(y), bool)
     if F["sep"]:                                          # one row a day
         ok = np.isfinite(gain)
@@ -195,8 +206,7 @@ def silence(F):
 
 
 def all_of(asset, days, p, teach=None):
-    """teach: decision days whose outcome later forecasts may learn from. The locked months are left out this way."""
-    teach = np.ones(len(p), bool) if teach is None else teach
+    """teach: see allowed(). The locked months are left out this way."""
     fb, ep = entries(asset, days, p, teach)
     return dict(direction=direction(asset, days, p, teach), magnitude=magnitude(asset, days, p, teach), continuation=continuation(asset, days, p, teach),
                 false_start=fb, expected_profit=ep, risk=risk(asset, days, p, teach))

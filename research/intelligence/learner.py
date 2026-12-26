@@ -1,11 +1,11 @@
 """The adaptive shadow's mind: small, reversible lessons about Best MINT's own trades. Pure code, no files, no clock.
 
 A LESSON is one sentence: "in situation S, hold LESS (half) or MORE (1.15 times) of the asset". Situations are the five in
-core.CONDITIONS, so there are ten lessons per asset and no way to invent others. The state of a lesson:
+core.CONDITIONS, so there are nine lessons per asset and no way to invent others. The state of a lesson:
   watching  -> evidence is collected, nothing is changed
   on trial  -> chosen on past experience; from the next day it changes the SHADOW's size, in proportion to the evidence
   confirmed -> its own trial days, and only those, prove it at a planned look
-  reversed  -> undone, because the trial days or all days speak against it; not tried again for 250 sessions
+  reversed  -> undone, because it cannot be proven after its last look, or because the trial days or all days speak against it; not tried again for 250 sessions
 
 Equal risk. Holding more always earns more in a good market. That is not a lesson. So the evidence for every lesson is its gain LESS what
 the same change of risk would have earned anywhere: x - A x g, where g is the book's own gain and A = sum(g) / sum(g squared) so far.
@@ -110,13 +110,14 @@ def learn(S, date, gain, weight, finance, unit_cost, cond, prev_cond, real=True)
         if not real: continue
         S["cur"][k] += x
         e = x if c == "always" else x - A * x * g
+        L["n"] += 1
         if weight > 0 or x:
-            L["n"] += 1; L["s"] += e; L["q"] += e * e
+            L["s"] += e; L["q"] += e * e
             if now:
                 L["acts"] += 1
                 if L["last_trade"] != S["trade"]: L["trades"] += 1; L["last_trade"] = S["trade"]
         if k == S["active"]:
-            L["tn"] += 1; L["ta"] += now; L["ts"] += e; L["tq"] += e * e; L["tg"] += x
+            L["tn"] += 1; L["ta"] += now; L["ts"] += e; L["tq"] += e * e; L["tg"] += x * (S["size"] - 1) / m
     if real and weight > 0: S["G"] += g; S["G2"] += g * g; S["held"] += 1; health(S, g)
     S["was"] = weight
     review(S, date)
@@ -137,7 +138,7 @@ def review(S, date):
         p, t, full = belief(S, L)[0], trial_belief(S, L), ACTIONS[k.split("/")[1]] - 1
         if L["always"]: why = "the trend pays again" if p < R["doubt"] else None
         else: why = "its own trial days speak against it" if t <= R["stop"] and L["ta"] >= R["min_trial"] else "the trial cost too much" if L["tg"] <= -R["loss"] else \
-            "all days together no longer support it" if p < .5 else None
+            "all days together no longer support it" if p < .5 else "three looks without proof" if L["tn"] > R["looks"][-1] and L["state"] != "confirmed" else None
         if why:
             L.update(state="reversed", barred=S["row"] + (0 if L["always"] else R["wait"])); S["active"] = None; S["size"] = 1.
             note(S, date, k, "reversed", why); L.update(tn=0, ta=0, ts=0., tq=0., tg=0., looks=0)
@@ -180,6 +181,11 @@ def shadow_gain(m, was_m, gain, weight, was_w, finance, unit_cost):
     """Shadow less frozen for one row, when the shadow holds m times the frozen weight. Opening and closing scale with the size."""
     if weight == 0 or was_w == 0: return (m - 1) * (gain - weight * finance) if weight else (was_m - 1) * gain
     return (m - 1) * (gain - weight * finance) - abs(m - was_m) * weight * unit_cost
+
+
+def new_days_only(S):
+    """At the launch: a lesson found in the past may go on, but its trial starts again. Only new days can confirm or undo it."""
+    if S["active"]: S["lessons"][S["active"]].update(tn=0, ta=0, ts=0., tq=0., tg=0., looks=0, state="on trial")
 
 
 def copy_of(S): return copy.deepcopy(S)

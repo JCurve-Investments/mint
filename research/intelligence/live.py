@@ -7,19 +7,22 @@
 ISOLATION. It reads Best MINT's log (FWD-V1) from GitHub and writes only inside its own live/ folder. The frozen twin IS that log.
 ORDER. (1) take in finished rows, (2) teach the learner, (3) write down forecasts and sizes for windows that start later. A size for UTC day D
 is logged on day D-1; a gold size for the session after S is logged on S before New York closes. What was not logged in time counts as size 1.
+A silent source never stops the sizes of the other asset: the program says TELL and goes on with what it has.
 LOCKED MONTHS. Outcomes from 1 July 2025 to the launch teach nothing: prices of that time only warm up averages and swings.
 """
-import csv, datetime as dt, hashlib, io, json, math, os, sys, time, urllib.request
+import csv, datetime as dt, hashlib, io, json, os, subprocess, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 import numpy as np
-import core as C, forecast as F, learner as L, mistakes as X, stream as S, walk as W
+import core as C, forecast as F, learner as L, mistakes as X, score, stream as S, walk as W
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIVE = os.environ.get("INTEL_LIVE", f"{HERE}/live")
 UTC, DAY, H6 = dt.timezone.utc, dt.timedelta(days=1), dt.timedelta(hours=6)
-FWD = "https://raw.githubusercontent.com/JCurve-Investments/mint/claude/project-thread-1hg7pr/research/ideal/forward/v14/"
+REPO = "https://raw.githubusercontent.com/JCurve-Investments/mint/"
+TWIN = [("claude/project-thread-1hg7pr", "research/ideal/forward/v14/", "version 1", "candidate"), ("claude/project-thread-5ehhq1", "research/dd/forward200/", "Best MINT", "champion")]
+V1_END, SILENT = "2027-12-22", 7            # FWD-V1's last day; after it, or after 7 silent days, the same rule is read from FWD-LONG200, as FWD-REFINED does
 NEWS = "https://raw.githubusercontent.com/JCurve-Investments/mint/main/data/seen_events.json"
-FROZEN = ("core.py", "forecast.py", "learner.py", "walk.py", "stream.py", "mistakes.py", "score.py", "live.py", "STANDARD.md", "standards.json", "data/btc_past.json", "data/gold_past.json")
+FROZEN = ("core.py", "forecast.py", "learner.py", "walk.py", "stream.py", "mistakes.py", "score.py", "live.py", "measure.py", "STANDARD.md", "standards.json", "data/btc_past.json", "data/gold_past.json")
 PPY = {"btc": 365, "gold": 252}
 LOCK = "2025-06-30"
 
@@ -34,7 +37,8 @@ def raw(url, tries=5):
 
 def rows_of(name):
     p = f"{LIVE}/{name}.jsonl"
-    return [json.loads(x) for x in open(p)] if os.path.exists(p) else []
+    try: return [json.loads(x) for x in open(p)] if os.path.exists(p) else []
+    except ValueError: raise SystemExit(f"RECORDS BROKEN: {name}.jsonl holds a line that is cut or not readable; restore the file from git")
 
 
 def digest(r): return hashlib.sha256(json.dumps({k: v for k, v in r.items() if k != "hash"}, sort_keys=True).encode()).hexdigest()[:16]
@@ -48,11 +52,13 @@ def add(name, r):
 
 def broken():
     P = []
-    for n in ("inputs", "sizes", "forecasts", "daily", "lessons", "faults"):
+    for n in ("inputs", "sizes", "forecasts", "daily", "lessons", "faults", "looks"):
         prev = "0" * 16
         for i, r in enumerate(rows_of(n), 1):
             if r["prev"] != prev or r["hash"] != digest(r): P.append(f"{n} line {i} altered, removed or moved"); break
             prev = r["hash"]
+    D = rows_of("daily")
+    if D and len(rows_of("inputs")) < D[-1]["inputs"]: P.append("inputs lost its newest lines")
     return P
 
 
@@ -85,10 +91,26 @@ def gold_new(now):
     return out
 
 
-def best_mint():
-    get = lambda p: raw(FWD + p).decode()      # noqa: E731
-    return dict(decisions=[r for r in csv.DictReader(io.StringIO(get("log/decisions.csv"))) if r["model"] == "version 1"], daily=list(csv.DictReader(io.StringIO(get("log/daily.csv")))),
-                btc=json.loads(get("data/btc_6h.json")), gold=json.loads(get("data/gold.json")))
+def one_log(k, full=True):
+    """One paper test's files, all from the same commit."""
+    branch, folder, model, column = TWIN[k]
+    r = subprocess.run(["git", "ls-remote", "https://github.com/JCurve-Investments/mint", f"refs/heads/{branch}"], capture_output=True, text=True, timeout=60)
+    at = r.stdout.split()[0] if r.returncode == 0 and r.stdout else branch
+    get = lambda p: raw(f"{REPO}{at}/{folder}{p}").decode()      # noqa: E731
+    D = [dict(day=r["day"], candidate=r[column], cash=r["cash"], void=r["void"], note=r["note"]) for r in csv.DictReader(io.StringIO(get("log/daily.csv")))]
+    return dict(decisions=[r for r in csv.DictReader(io.StringIO(get("log/decisions.csv"))) if r["model"] == model], daily=D, btc=json.loads(get("data/btc_6h.json")), gold=json.loads(get("data/gold.json")))
+
+
+def best_mint(now, read=one_log):
+    """The frozen twin's log. One source at a time; the change is written into the days it touches."""
+    A = read(0); end = V1_END
+    if A["daily"] and now.date() - dt.date.fromisoformat(A["daily"][-1]["day"]) > SILENT * DAY: end = min(end, A["daily"][-1]["day"])
+    A["changed"] = None
+    if str(now.date()) <= end or now.date() <= dt.date.fromisoformat(end) + DAY: return A
+    if end < V1_END and now.date() - dt.date.fromisoformat(A["daily"][-1]["day"]) <= SILENT * DAY: return A
+    B = read(1); cut = lambda X, f: [r for r in X if f(r)]      # noqa: E731
+    return dict(decisions=cut(A["decisions"], lambda r: r["decision_utc"][:10] <= end) + cut(B["decisions"], lambda r: r["decision_utc"][:10] > end), daily=cut(A["daily"], lambda r: r["day"] <= end) + cut(B["daily"], lambda r: r["day"] > end),
+                btc=B["btc"] | A["btc"], gold=B["gold"] | A["gold"], changed=end)
 
 
 # ------------------------------------------------------------------ finished rows of the frozen twin
@@ -110,9 +132,10 @@ def frozen_gold(B, before, session):
     days = sorted(B["gold"]); w = c = 0.
     j = days.index(session)
     for r in B["decisions"]:
-        if r["book"] != "gold": continue
-        if j >= 2 and r["note"] <= days[j - 2] and r["decision_utc"][:10] <= before: w = float(r["held_weight"])
-        if before < r["decision_utc"][:10] <= session: c += float(r["cost_actual"] or 0)
+        if r["book"] != "gold" or j < 2: continue
+        if r["note"] <= days[j - 2] and r["decision_utc"][:10] <= before:
+            w = float(r["held_weight"])
+            if r["note"] == days[j - 2] or r["decision_utc"][:10] > days[j - 2]: c += float(r["cost_actual"] or 0)      # the cost goes with the first row the new weight earns
     return w * (B["gold"][session] / B["gold"][before] - 1) - c, w
 
 
@@ -127,7 +150,7 @@ def seeds(launch):
     A = S.past(f"{HERE}/data/btc_past.json", f"{HERE}/data/gold_past.json"); out = {}
     for a in A:
         _, _, s = W.walk(A[a], PPY[a]); _, _, z = W.walk(W.placebo_rows(A[a]), PPY[a])
-        for q in (s, z): q["was"] = 0.; q["past_events"] = len(q["journal"])
+        for q in (s, z): q["was"] = 0.; q["past_events"] = len(q["journal"]); L.new_days_only(q)
         out[a] = dict(adaptive=s, placebo=z)
     return out
 
@@ -152,6 +175,11 @@ def on_time(r): return r is not None and r["logged"] < r["must_be_before"]
 ONE = dict(adaptive=1., placebo=1., fixed=1.)
 
 
+def first_day(B):
+    """A day on which the source changes: positions of the two logs may differ, so it is not recounted."""
+    return dt.date.fromisoformat(B["changed"]) + DAY if B["changed"] else None
+
+
 def take_in(cfg, B, p_btc, p_gold):
     """Adds one input row per asset for every row Best MINT has finished, and one daily row for the accounts."""
     have = {(r["asset"], r["date"]) for r in rows_of("inputs")}; done = {r["day"] for r in rows_of("daily")}
@@ -166,13 +194,18 @@ def take_in(cfg, B, p_btc, p_gold):
         for j in range(1, len(G)):
             if a < G[j] <= b:
                 x, y = frozen_gold(B, G[j - 1], G[j]); n = (dt.date.fromisoformat(G[j]) - dt.date.fromisoformat(G[j - 1])).days
-                gold += x; part.append(("gold", G[j], G[j - 1], x, y, bill * n, n))
+                gold += y * (B["gold"][G[j]] / B["gold"][G[j - 1]] - 1); part.append(("gold", G[j], G[j - 1], x, y, bill * n, n))
         # our recount of Best MINT's own day must meet its log
         hg = next((float(r["held_weight"]) for r in reversed(B["decisions"]) if r["book"] == "gold" and r["decision_utc"][:10] <= day), 0.)
-        count = .5 * (g - (w - .75) * f - .01 / 365) + .5 * (gold + (1 - hg) * bill)
-        if abs(count - float(D["candidate"])) > 3e-6: fault.append(f"our recount differs from Best MINT's log by {count - float(D['candidate']):.1e}")
+        paid = sum(float(r["cost_actual"] or 0) for r in B["decisions"] if r["book"] == "gold" and r["decision_utc"][:10] == day)      # Best MINT books gold's cost on the day it decides
+        count = .5 * (g - (w - .75) * f - .01 / 365) + .5 * (gold - paid + (1 - hg) * bill)
+        if day == str(first_day(B)): pass
+        elif abs(count - float(D["candidate"])) > 3e-6: fault.append(f"our recount differs from Best MINT's log by {count - float(D['candidate']):.1e}")
         for asset, date, key, gain, weight, fin, _ in part:
-            if (asset, date) in have: continue
+            if (asset, date) in have:                         # an earlier run stopped half way: use what it stored
+                old = next(q for q in rows_of("inputs") if (q["asset"], q["date"]) == (asset, date))
+                for k in ONE: diff[k] += old["gap"][k] / 2
+                continue
             r = size_row(asset, key); ok = on_time(r)
             if not ok: fault.append(f"no size logged in time for {asset} {key}; size 1 used")
             m = r["size"] if ok else ONE; c = r or dict(cond=dict.fromkeys(L.CONDS, False), placebo=dict.fromkeys(L.CONDS, False))
@@ -184,7 +217,8 @@ def take_in(cfg, B, p_btc, p_gold):
                                placebo=c["placebo"], prev_placebo=last["placebo"] if last else c["placebo"], gap=e))
             for k in ONE: diff[k] += e[k] / 2
         base = float(D["candidate"])
-        add("daily", dict(day=day, frozen=base, adaptive=base + diff["adaptive"], placebo=base + diff["placebo"], fixed=base + diff["fixed"], cash=bill, remark="; ".join(fault) or ("Best MINT marked this day void" if D["void"] else "")))
+        if B["changed"] and day == str(dt.date.fromisoformat(B["changed"]) + DAY): fault.append("from this day the twin is read from FWD-LONG200")
+        add("daily", dict(day=day, inputs=len(rows_of("inputs")), frozen=base, adaptive=base + diff["adaptive"], placebo=base + diff["placebo"], fixed=base + diff["fixed"], cash=bill, remark="; ".join(fault) or ("Best MINT marked this day void" if D["void"] else "")))
 
 
 def fixed_size(asset):
@@ -202,7 +236,9 @@ def series(now, b_new, g_new):
     return {"btc": (d, grid[0]), "gold": (gd, np.array([g[k] for k in gd], float))}
 
 
-def teach_mask(days, first): return np.array([x <= LOCK or x >= first for x in days])
+def teach(days, first):
+    """(last row before the locked months, first row from the launch on)"""
+    return sum(x <= LOCK for x in days) - 1, next((i for i, x in enumerate(days) if x >= first), len(days))
 
 
 def clean(x): return None if x is None or not np.isfinite(x) else round(float(x), 6)
@@ -213,13 +249,12 @@ def write_forecasts(cfg, now, P):
     for a, (days, p) in P.items():
         t = len(p) - 1
         if (a, days[t]) in have: continue
-        A = F.all_of(a, days, p, teach_mask(days, cfg["first"])); out = {}
+        A = F.all_of(a, days, p, teach(days, cfg["first"])); out = {}
         for n in ("direction", "risk", "continuation", "false_start", "expected_profit"):
             R = A[n]; k = np.flatnonzero(np.asarray(R["t"]) == t)
             if len(k): i = int(k[-1]); out[n] = dict(mint=clean(R["mint"][i]), base=clean(R["base"][i]), speaks=bool(F.silence(R)[i]))
         out["magnitude"] = dict(mint=[clean(x) for x in A["magnitude"]["mint"][t]], base=[clean(x) for x in A["magnitude"]["base"][t]])
-        start = dt.datetime.fromisoformat(days[t]).replace(tzinfo=UTC) + DAY if a == "btc" else dt.datetime(now.year, now.month, now.day, 18, tzinfo=UTC)
-        add("forecasts", dict(asset=a, made_at=days[t], close=float(p[t]), logged=now.isoformat(timespec="seconds"), window_starts_after=start.isoformat(), in_time=now < start, state=C.market_state(p)[-1],
+        add("forecasts", dict(asset=a, made_at=days[t], close=float(p[t]), logged=now.isoformat(timespec="seconds"), state=C.market_state(p)[-1],
                               trend_on=bool(C.trend(a, days, p)[0][t]), says=out))
 
 
@@ -250,10 +285,20 @@ def write_lessons(T):
                 if (a, who, e["date"], e["lesson"], e["event"]) not in have: add("lessons", dict(asset=a, who=who) | e)
 
 
-def write_faults(B, first):
+def own_view(P, bars):
+    """Our own price and trend signal for each decision time, to catch a wrong price or signal in the twin's log."""
+    out = {}
+    if "btc" in P:
+        for k, v in bars.items():
+            old = f"{X.when(k) - 30 * DAY:%Y-%m-%dT%H:%M:%SZ}"
+            out[k] = (v, v > bars[old] if old in bars else None)
+    return out
+
+
+def write_faults(B, first, own):
     have = {(r["book"], r["start"]) for r in rows_of("faults")}
     for b in ("btc 00", "btc 06", "btc 12", "btc 18", "gold"):
-        for r in X.trades([x for x in B["decisions"] if x["book"] == b], {}):
+        for r in X.trades([x for x in B["decisions"] if x["book"] == b], own if b != "gold" else {}):
             if (r["book"], r["start"]) not in have and r["end"][:10] >= first: add("faults", r)
 
 
@@ -266,27 +311,39 @@ def run(now=None):
     if not cfg: raise SystemExit("NOT LAUNCHED")
     if cfg["rules"] != fingerprint(): raise SystemExit("RULES CHANGED")
     if broken(): raise SystemExit("RECORDS ALTERED: " + "; ".join(broken()))
-    now = now or dt.datetime.now(UTC); B = best_mint(); P = series(now, btc_new(now), gold_new(now))
-    newest = {"btc": str(now.date()), "gold": None}
-    if P["btc"][0][-1] != newest["btc"]: raise SystemExit("NO BITCOIN PRICE FOR TODAY")
-    own = {k: v for k, v in B["btc"].items() if k.endswith("T00:00:00Z") and k[:10] in P["btc"][0]}
-    odd = [k for k, v in own.items() if abs(P["btc"][1][P["btc"][0].index(k[:10])] / v - 1) > .005]
-    if odd: print("TELL: our Bitcoin price differs from Best MINT's at", odd[-3:])
-    take_in(cfg, B, P["btc"][1], P["gold"][1]); T = taught(cfg["first"]); write_lessons(T); write_faults(B, cfg["first"])
+    now = now or dt.datetime.now(UTC); P, B, new, tell = {}, None, {}, []
+    def attempt(what, f):
+        try: return f()
+        except Exception as e: tell.append(f"{what} failed: {type(e).__name__} {str(e)[:120]}")
+    new["btc"] = attempt("Bitcoin prices", lambda: btc_new(now)) or {}; new["gold"] = attempt("gold prices", lambda: gold_new(now)) or {}
+    P = series(now, new["btc"], new["gold"])
+    if P["btc"][0][-1] != str(now.date()) or f"{now.date()}T00:00:00Z" not in new["btc"]: tell.append("no Bitcoin price for today, so no Bitcoin size"); P.pop("btc")
+    if (now.date() - dt.date.fromisoformat(P["gold"][0][-1])).days > 5: tell.append(f"newest gold close is {P['gold'][0][-1]}, so no gold size"); P.pop("gold")
+    B = attempt("Best MINT's log", lambda: best_mint(now))
+    if B:
+        odd = [k for k, v in B["btc"].items() if k in new["btc"] and k[:10] >= cfg["first"] and abs(new["btc"][k] / v - 1) > .005]
+        if odd: tell.append(f"our Bitcoin price differs from Best MINT's at {odd[-1]}")
+        if not B["daily"] or (now.date() - dt.date.fromisoformat(B["daily"][-1]["day"])).days > 2: tell.append("Best MINT's log is late")
+        if len(P) == 2: attempt("taking in finished days", lambda: take_in(cfg, B, P["btc"][1], P["gold"][1]))
+    T = taught(cfg["first"])
     if str(now.date() + DAY) >= cfg["first"]: write_sizes(now, P, T)
     if str(now.date()) >= cfg["first"]: write_forecasts(cfg, now, P)
-    card(P, T); D = rows_of("daily")
+    write_lessons(T)
+    if B: attempt("review of trades", lambda: write_faults(B, cfg["first"], own_view(P, json.load(open(f"{HERE}/data/btc_past.json")) | new["btc"])))
+    attempt("planned look", lambda: score.looks(cfg, P)); attempt("scorecard", lambda: card(P, T)); D = rows_of("daily")
     print(f"days {len(D)}, newest {D[-1]['day'] if D else 'none'}, remarks {sum(bool(r['remark']) for r in D)}; lessons in force:", {a: T[a]["adaptive"]["active"] for a in T}, "health:", {a: L.word(T[a]["adaptive"]) for a in T})
-    if D and D[-1]["remark"]: print("TELL:", D[-1]["remark"])
+    if D and D[-1]["remark"]: tell.append(f"{D[-1]['day']}: {D[-1]['remark']}")
+    if stopped(): tell.append("the shadow reached its own loss limit and now only copies Best MINT")
+    for x in tell: print("TELL:", x)
 
 
 def card(P=None, T=None):
-    import score
     json.dump(score.card(config(), P, T), open(f"{LIVE}/scorecard.json", "w"), indent=1)
 
 
 def launch(first):
     if config(): raise SystemExit("already launched")
+    if first[8:] != "01": raise SystemExit("the first day must be the 1st of a month: looks count whole months")
     if dt.date.fromisoformat(first) <= dt.datetime.now(UTC).date(): raise SystemExit("the first day must be in the future")
     os.makedirs(LIVE, exist_ok=True); json.dump(dict(first=first, rules=fingerprint(), launched=dt.datetime.now(UTC).isoformat(timespec="seconds")), open(f"{LIVE}/config.json", "w"), indent=1); print("launched", first, fingerprint())
 

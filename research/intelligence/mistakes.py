@@ -32,11 +32,11 @@ def decision_faults(r, prev, own_price=None, own_signal=None):
     return F
 
 
-def trades(rows, prices):
-    """Finished trades of one book. rows: its decisions in time order. prices: {decision_utc or session: our own price}, may be empty."""
+def trades(rows, own):
+    """Finished trades of one book. rows: its decisions in time order. own: {decision_utc: (our own price, our own trend signal or None)}, may be empty."""
     out, cur, prev = [], None, None
     for r in rows:
-        F = decision_faults(r, prev, prices.get(r["decision_utc"]))
+        F = decision_faults(r, prev, *own.get(r["decision_utc"], (None, None)))
         h, was = float(r["held_weight"]), float(prev["held_weight"]) if prev else 0.
         if h > 0 and was == 0:
             cur = dict(book=r["book"], start=r["decision_utc"], equity=float(r["book_equity"]), vol=float(r["volatility"]), cost=0., faults=[], peak=h)

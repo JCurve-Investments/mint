@@ -46,8 +46,12 @@ def test_nothing_looks_ahead(past):
 
 
 def test_locked_outcomes_teach_nothing(past):
-    gd = sorted(past["gold"])[-1500:]; p = np.array([past["gold"][k] for k in gd]); m = np.ones(1500, bool); m[900:1300] = False
-    A, B = F.direction("gold", gd, p, m), F.direction("gold", gd, p, np.ones(1500, bool)); assert A["seen"][1290] == A["seen"][910] < B["seen"][1290]
+    gd = sorted(past["gold"])[-1500:]; p = np.array([past["gold"][k] for k in gd]); q = p.copy(); q[901:1301] *= np.exp(np.cumsum(np.random.default_rng(1).normal(0, .03, 400)))
+    A, B = F.all_of("gold", gd, p, (900, 1300)), F.all_of("gold", gd, q, (900, 1300))
+    for n in A:                                           # other prices in the locked rows: the same knowledge afterwards
+        if n in ("magnitude",): continue
+        a, b = (np.asarray(Z[n]["ok"]) & np.isfinite(np.asarray(Z[n]["y"], float)) for Z in (A, B)); ta, tb = (np.asarray(Z[n]["t"]) for Z in (A, B)); assert not ((ta[a] > 894) & (ta[a] < 1300)).any() and sorted(ta[a][ta[a] < 890]) == sorted(tb[b][tb[b] < 890])
+    x, y = F.direction("gold", gd, p, (900, 1300)), F.direction("gold", gd, q, (900, 1300)); assert x["seen"][1290] == x["seen"][910] and x["base"][1290] == y["base"][1290] and (F.silence(x)[1000:1290] == F.silence(y)[1000:1290]).all()
 
 
 def test_learner_uses_only_finished_rows():
@@ -64,18 +68,32 @@ def test_planted_mistakes_are_found_and_losses_are_not_blamed(V):
             if i > 200: eq *= 1 + h * (p[i] / p[i - 1] - 1); pk = max(pk, eq)
             s, v, w, new, c = V.decide("btc", V.NEW, list(p[:i + 1]), h, eq, pk); t = dt.datetime(2027, 1, 1, tzinfo=UTC) + dt.timedelta(days=i)
             rows.append(dict(decision_utc=V.stamp(t), logged_utc=V.stamp(t + dt.timedelta(minutes=5)), book="btc 00", signal=int(s), price=p[i], volatility=v, book_equity=eq, book_peak=pk, target_weight=w, held_weight=new, cost_modelled=c, cost_actual=c, reason="x")); h = new
-        own = {x["decision_utc"]: x["price"] for x in rows}
+        own = {x["decision_utc"]: (x["price"], x["signal"]) for x in rows}
         T = X.trades(rows, own); good += len(T); blamed += sum(t["word"] == "mistake" for t in T)
         live = [i for i, x in enumerate(rows) if x["held_weight"] > 0 and i + 2 < len(rows)]
         if not live: continue
-        i = int(rng.choice(live)); Z = [dict(x) for x in rows]; what = k % 5
+        i = int(rng.choice(live)); Z = [dict(x) for x in rows]; what = k % 6
         if what == 0: Z[i]["held_weight"] *= .7
         if what == 1: Z[i]["price"] *= 1.02
         if what == 2: Z[i]["logged_utc"] = V.stamp(X.when(Z[i]["decision_utc"]) + dt.timedelta(minutes=90))
         if what == 3: Z.pop(i + 1)
         if what == 4: i = next(j for j in range(len(Z)) if Z[j]["cost_modelled"] > 0); Z[i]["cost_actual"] = 3 * Z[i]["cost_modelled"] + .001
-        bad += 1; found += any(t["word"] == "mistake" for t in X.trades(Z, own)) or (what in (0, 1, 2) and any(X.decision_faults(Z[j], Z[j - 1] if j else None, own.get(Z[j]["decision_utc"])) for j in range(len(Z))))
+        if what == 5: Z[i]["signal"] = 1 - Z[i]["signal"]
+        bad += 1; found += any(t["word"] == "mistake" for t in X.trades(Z, own)) or (what in (0, 1, 2, 5) and any(X.decision_faults(Z[j], Z[j - 1] if j else None, *own.get(Z[j]["decision_utc"], (None, None))) for j in range(len(Z))))
     print(dict(trades=good, blamed=blamed, planted=bad, found=found)); assert good > 300 and blamed == 0 and found >= .95 * bad
+
+
+def test_verdicts():
+    import score
+    rng = np.random.default_rng(2); D = [dict(day=str(dt.date(2027, 1, 1) + dt.timedelta(days=i)), frozen=x, adaptive=x, placebo=x, fixed=x, cash=1e-4, remark="") for i, x in enumerate(rng.normal(.0005, .01, 365))]
+    I = [dict(asset="btc", size=dict(adaptive=.5), weight=.5, unit_cost=.001) for _ in D]
+    assert score.shadow(D, [r | dict(size=dict(adaptive=1.)) for r in I])["verdict"].startswith("cannot tell")
+    assert score.shadow([r | dict(adaptive=r["frozen"] + 5e-4 + .001 * rng.standard_normal()) for r in D], I)["verdict"].startswith("passes")
+    assert score.shadow([r | dict(adaptive=r["frozen"] - 5e-4) for r in D], I)["verdict"] == "no"
+    assert score.shadow([r | dict(adaptive=.5 * r["frozen"] + .5e-4) for r in D], I)["points_at_equal_swing"] == pytest.approx(0, abs=1e-6)      # merely holding half is no gain
+    assert score.month_end("2027-01-01", 12) == "2028-01-01" and score.month_end("2027-03-01", 24) == "2029-03-01"
+    s = dict(id="risk", minimum=.24, score="link"); f = lambda v, e, n=60: dict(value=v, error=e, n_separate=n, missing=0.)      # noqa: E731
+    assert [score.verdict(s, x, 2.9).split(",")[0] for x in (f(.5, .1), f(.05, .1), f(.2, .1), f(.05, .2), f(.5, .1, 10))] == ["passes", "no", "lead", "cannot tell", "cannot tell"]
 
 
 def fake_market(V, days=150, seed=3):
@@ -109,12 +127,12 @@ def fake_market(V, days=150, seed=3):
 def test_rehearsal(V, tmp_path, monkeypatch):
     """The whole daily program over made-up days: accounts meet Best MINT's own, sizes are logged first, records are chained, only live/ is written."""
     monkeypatch.setenv("INTEL_LIVE", str(tmp_path / "live")); sys.modules.pop("live", None)
-    import live
+    import live, score
     bars, gold, R, D, first = fake_market(V); before = {f: os.stat(f"{ROOT}/{f}").st_mtime for f in os.listdir(ROOT) if f.endswith((".py", ".md", ".json"))}
     os.makedirs(live.LIVE); json.dump(dict(first=str(first.date()), rules="x"), open(f"{live.LIVE}/config.json", "w")); monkeypatch.setattr(live, "fingerprint", lambda: "x"); monkeypatch.setattr(live, "raw", lambda *a, **k: b"[]")
     seed, copy = live.seeds(None), L.copy_of
     seed["btc"]["adaptive"].update(active="weak/less", size=.75, trials=1); seed["btc"]["adaptive"]["lessons"]["weak/less"].update(state="on trial", nth=1)      # so that the shadow really differs
-    monkeypatch.setattr(live, "seeds", lambda x: copy(seed)); full = live.card
+    monkeypatch.setattr(live, "seeds", lambda x: copy(seed)); full = live.card; import measure as M_
     monkeypatch.setattr(live, "card", lambda P, T: full(P, T) if len(live.rows_of("daily")) % 50 == 48 else None)      # the scorecard is slow; three times is enough
     say = live.write_forecasts; monkeypatch.setattr(live, "write_forecasts", lambda c, n, P: say(c, n, P) if n.day % 5 == 0 else None)      # the slowest step
     skip = {40, 41}
@@ -123,7 +141,7 @@ def test_rehearsal(V, tmp_path, monkeypatch):
         if k in skip: continue
         monkeypatch.setattr(live, "btc_new", lambda n: {live.C and f"{t:%Y-%m-%dT%H:%M:%SZ}": v for t, v in bars.items() if t <= n}); monkeypatch.setattr(live, "gold_new", lambda n: {str(d): v for d, v in gold.items() if d < n.date() and str(d) > "2025-06-30"})
         dec = [r for r in R if X.when(r["decision_utc"]) <= now]; day = [r for r in D if r["day"] < str(now.date())]
-        monkeypatch.setattr(live, "best_mint", lambda: dict(decisions=dec, daily=day, btc={V.stamp(t): v for t, v in bars.items() if t <= now and t >= first - dt.timedelta(days=9)}, gold={str(d): v for d, v in gold.items() if d < now.date() and d >= first.date() - dt.timedelta(days=12)}))
+        monkeypatch.setattr(live, "best_mint", lambda n: dict(changed=None, decisions=dec, daily=day, btc={V.stamp(t): v for t, v in bars.items() if t <= now and t >= first - dt.timedelta(days=9)}, gold={str(d): v for d, v in gold.items() if d < now.date() and d >= first.date() - dt.timedelta(days=12)}))
         live.run(now)
     full(live.series(now, live.btc_new(now), live.gold_new(now)), live.taught(None))
     Q = live.rows_of("daily"); assert len(Q) == 148 and not live.broken()
@@ -139,6 +157,11 @@ def test_rehearsal(V, tmp_path, monkeypatch):
         m, w = r["size"]["adaptive"], r["weight"]; own = r["gain"] * (m if w > 0 else m0) - (m - 1) * w * r["finance"] - (abs(m - m0) * w * r["unit_cost"] if w > 0 and w0 > 0 else 0)
         assert abs(own - r["gain"] - r["gap"]["adaptive"]) < 1e-12; acted += m != 1 and w > 0; m0, w0 = m, w
     print("days the shadow differed", acted); assert acted > 5
-    p = f"{live.LIVE}/sizes.jsonl"; s = open(p).read(); open(p, "w").write(s.replace('"adaptive": 1.0', '"adaptive": 1.1', 1)); assert live.broken(); monkeypatch.setattr(live, "best_mint", lambda: 1 / 0)
+    for _ in range(2): score.looks(dict(first="2027-01-01"), live.series(now, live.btc_new(now), live.gold_new(now)), [3])          # a look is worked out once
+    K = live.rows_of("looks"); assert len(K) == 1 and K[0]["until"] == "2027-04-01" and "too many days without" in K[0]["prediction"]["btc/direction"]["verdict"]; print(K[0]["shadow"])
+    def dead(n): raise RuntimeError("down")
+    now += dt.timedelta(days=1); monkeypatch.setattr(live, "gold_new", dead); monkeypatch.setattr(live, "btc_new", lambda n: {f"{t:%Y-%m-%dT%H:%M:%SZ}": v for t, v in bars.items() if t <= n})
+    n = len(live.rows_of("sizes")); live.run(now); new = live.rows_of("sizes")[n:]; assert [r["asset"] for r in new] == ["btc"]      # gold's source is down: Bitcoin goes on
+    p = f"{live.LIVE}/sizes.jsonl"; s = open(p).read(); open(p, "w").write(s.replace('"adaptive": 1.0', '"adaptive": 1.1', 1)); assert live.broken(); monkeypatch.setattr(live, "best_mint", lambda n: 1 / 0)
     with pytest.raises(SystemExit): live.run(now)
     sys.modules.pop("live", None)

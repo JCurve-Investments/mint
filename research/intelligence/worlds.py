@@ -2,7 +2,7 @@
 
   python3 worlds.py <btc6h.json> <gold.json> [worlds]        writes out/worlds.json
 
-Worlds are 20 years long, joined from 60-day pieces of Best MINT's real Bitcoin rows. The situations come from OTHER pieces than the
+Worlds are 20 years long, joined from 60-day pieces of Best MINT's real rows, Bitcoin unless a line says gold. The situations come from OTHER pieces than the
 gains, so nothing true links them, until a lesson of known size is planted. All points are points a year of the Bitcoin book
 (half of MINT). diff = plain gain, even = gain at the same yearly swing. Nothing was tuned here after the run that is reported.
 """
@@ -12,10 +12,11 @@ import numpy as np
 import core as C, learner as L, stream, walk as W
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-YEARS, PPY, PIECE = 20, 365, 60
+YEARS, PPY, PIECE = 20, 365, 60             # gold worlds set PPY to 252 (sessions)
 N = YEARS * PPY
+REALS = None
 REAL = None
-SEED = 78                                    # 77 was used while the program was written; 78 is the reported run
+SEED = 79                                    # 77 was used while the program was written, 78 before the review; 79 is the reported run
 
 
 def base(rng):
@@ -29,9 +30,9 @@ def base(rng):
     return R
 
 
-def plant(R, name, points, a=0, b=N):
+def plant(R, name, points, a=0, b=None):
     """Make `name` worth `points` a year at full strength between rows a and b, by moving the gains in its situation (and back outside it)."""
-    c, act = name.split("/"); m = L.ACTIONS[act] - 1
+    b = b or len(R); c, act = name.split("/"); m = L.ACTIONS[act] - 1
     inn = np.array([r["weight"] * r["cond"][c] for r in R[a:b]]); al = np.array([r["weight"] for r in R[a:b]])
     d = points / 100 * (b - a) / PPY / m / inn.sum()          # per unit held in the situation
     back = d * inn.sum() / (al - inn).sum() if c != "always" else 0.
@@ -52,7 +53,9 @@ def active_path(S, name):
 
 
 def one(job):
-    kind, points, seed = job
+    global REAL, PPY, N
+    kind, points, seed = job; a = "gold" if kind.startswith("gold ") else "btc"; kind = kind.removeprefix("gold ")
+    REAL, PPY = REALS[a], 252 if a == "gold" else 365; N = YEARS * PPY
     rng = np.random.default_rng([seed, SEED]); R = base(rng); half = N // 2
     name = "weak/less"
     if kind == "planted": plant(R, name, points)
@@ -95,13 +98,14 @@ def market(n):
 
 
 def start(files):
-    global REAL
-    REAL = stream.past(*files)["btc"]
+    global REALS
+    REALS = stream.past(*files)
 
 
 def main(files, n):
     jobs = [("nothing", 0, s) for s in range(2 * n)] + [("planted", p, s) for p in (1, 2, 5, 10, 20) for s in range(n)] + [("turns", 10, s) for s in range(n)] + [("dies", p, s) for p in (0, 10, 30) for s in range(n)] + \
-        [("halves", 0, s) for s in range(n)] + [("good", 5, s) for s in range(n)] + [("honest", 0, s) for s in range(3 * n)]
+        [("halves", 0, s) for s in range(n)] + [("good", 5, s) for s in range(n)] + [("honest", 0, s) for s in range(3 * n)] + \
+        [("gold " + k, p, s) for k, p in (("nothing", 0), ("planted", 5), ("planted", 20), ("turns", 10), ("dies", 30)) for s in range(n)]
     t = time.time()
     with Pool(4, start, (files,)) as pool: res = pool.map(one, jobs, chunksize=4)
     out = {}

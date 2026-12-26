@@ -7,7 +7,8 @@ One idea runs through everything: *a forecast is only intelligence if it adds so
 ### How every forecast is made
 - Bitcoin is forecast at 00:00 UTC, gold at the last finished New York close. The program writes the forecast down hours later, and **the window it is about starts at the next close**, so no answer can be partly known.
 - Three numbers are kept each time: MINT's own forecast, the simple baseline, and whether MINT dares to speak.
-- Forecasts learn only from windows that are over. Outcomes between 1 July 2025 and the first scored day teach nothing, because those months are locked.
+- Forecasts learn only from windows that are over. An outcome that touches the days between 1 July 2025 and the first scored day teaches nothing, because those months are locked.
+- **Direction and risk are scored on days when the trend is on.** Only then can MINT act on them, and only there does a link mean something the trend rule did not already say. MINT's own direction forecast *is* the trend rule, so it cannot pass by itself: it is the bar a new forecast has to beat.
 
 ### The eight capabilities
 Exact questions, baselines, pass marks, worth and waiting times for Bitcoin and gold are in `standards.json` (built by `standards.py`).
@@ -27,17 +28,17 @@ Exact questions, baselines, pass marks, worth and waiting times for Bitcoin and 
 **Link** (1, 3, 4, 5, 6): correlation between what the forecast adds to the baseline and what the baseline missed. It is zero for a forecast that only repeats the baseline. **Skill** (2): how much smaller the error of the stated sizes is. **Gap** (7): average distance between said and came. Hit rate is shown but never judged.
 
 ### Where the pass marks come from
-Made-up forecasts of known strength were laid over MINT's real past trades (`worth.py`). The pass mark is the link that is worth **one point a year for the whole of MINT at the same yearly swing**, after costs, with the best gentle use. No pass mark was taken from MINT's past score. Where even near-perfect skill is worth about one point or less (three gold trade questions, because gold gives about one trade a year), there is no pass mark: the figure is tracked and never acted on.
-A new forecast must beat the baseline **and** MINT's present forecast in the same row.
+Made-up forecasts of known strength were laid over MINT's real past trades (`worth.py`). The planted forecasts are scored exactly like real ones, and the pass mark is the scored link that is worth **one point a year for the whole of MINT at the same yearly swing**, after costs, with the best gentle use. No pass mark was taken from MINT's past score. Where even near-perfect skill is worth about one point or less (three gold trade questions, because gold gives about one trade a year), there is no pass mark: the figure is tracked and never acted on. For the size of moves the 5% mark is a judgement, because its money value is close to nothing.
+A new forecast is not part of this program. If one is ever proposed, it is registered as its own test and must beat the baseline **and** MINT's present forecast in the same row.
 
 ### AP's six success criteria, reviewed
 | AP's criterion | Kept as | Why |
 |---|---|---|
 | More net profit at comparable risk | Gain at the same yearly swing, against the frozen twin | More size always earns more in good years. That is not skill |
 | Keep 90% of the profit of exceptional winners | Hard rule before any lesson is tried: best tenth of finished trades, at least three | Can be checked at once on past trades; on new days it needs about three years to collect three such trades |
-| Better confidence than a simple baseline | Gap at most 5 points and no larger than the baseline's | A baseline that always says the past share is already nearly honest, so "better" alone would reward noise |
-| Save more than is given up | Losses avoided divided by profit given up, above 1 after costs; both shown | Unchanged |
-| Information beyond the trend rule | The link is measured on what the forecast adds | Unchanged, now measurable |
+| Better confidence than a simple baseline | Gap no larger than an honest forecaster saying the same numbers would show 19 times in 20 | A baseline that always says the past share is already nearly honest, so "better" would reward noise. Honesty can be refuted, never proven |
+| Save more than is given up | Follows from the gain at equal swing after costs; the accounts show both sides | Unchanged |
+| Information beyond the trend rule | The link is measured on what the forecast adds, on days when the trend is on | Unchanged, now measurable |
 | Report every improvement | Every row, also failures, with its error | Unchanged |
 
 A direction hit rate, a news label score or a good volatility forecast never counts as profit.
@@ -54,29 +55,31 @@ Nine lessons per asset and no others: hold half, or 15% more, when the market is
 ### Life of a lesson
 1. **Watching.** Evidence is the gain at equal risk on Best MINT's finished days. Before any evidence a lesson is worth 0, give or take 2 points a year of that asset's book.
 2. **On trial.** Needs 100 days and 10 trades of experience, an 80% chance of being useful, and 90% of the best trades' profit kept. One lesson per asset at a time. Its size grows with the evidence in quarter steps.
-3. **Reversed.** When its own trial days put the chance at 20% or less (after 60 days on which it acted), when all days together fall under 50%, or at once when the trial has cost 2% of the asset's book. Not retried for 250 sessions.
+3. **Reversed.** When its own trial days put the chance at 20% or less (after 60 days on which it acted), when all days together fall under 50%, at once when the trial has really cost 2% of the asset's book, or when three looks brought no proof. Not retried for 250 sessions.
 4. **Confirmed.** Only by trial days, only after 250, 500 or 750 sessions, corrected for all looks and for every trial so far.
 
-"Always hold half" follows a separate reading, the chance that the trend has stopped paying. It starts at 80% and ends under 50%.
+"Always hold half" follows a separate reading, the chance that the trend has stopped paying. It starts at 80% and ends under 50%. It goes before every other lesson, and the limits on days, trades, great winners, cost and waiting do not apply to it: a dead strategy has no winners to protect.
+
+Lessons found in the past start their trial again at the launch. Only new days can confirm or undo them.
 
 Every change is written with: what was learned, the evidence, the decision it changes, the date, the expected gain, and what later days say. A decision that was not written down in time counts as "no change".
 
 ### Nine abilities, each with a pass mark
-Tested in made-up worlds where the truth is known (`worlds.py`, `tests/`), then followed on new days.
+Tested in made-up worlds where the truth is known (`worlds.py`, `tests/`), then followed on new days. The marks were set after practice worlds and before the reported ones, and are for Bitcoin. Gold is reported beside them: it trades so rarely that it learns far more slowly. Results: `abilities.json`.
 
 | Ability | Test | Pass mark |
 |---|---|---|
 | Learns from finished decisions | A lesson worth 20 points a year of the book is planted | in force after 5 years in at least 60% of worlds |
 | Tells mistakes from ordinary losses | 300 planted faults of five kinds; hundreds of honest losing trades | at least 95% found, at most 2% of trades wrongly blamed |
-| Finds repeated success | A situation that deserves more is planted (worth 5 points) | in force after 10 years in at least 60% |
+| Finds repeated success | A situation that deserves far more is planted (15% more there is worth 5 points) | in force after 10 years in at least 60% |
 | Notices that a strategy is dying | The trend turns from its past reward to losing 30 points a year | warned within 4 years in at least 80%; at most one false alarm in 20 years, also when the trend earns half as much |
 | Notices a changed market | The swing doubles from its usual level | noticed within 30 days in at least 90%; at most one false alarm a year |
 | Confidence follows evidence | Lessons of random true worth | when it says 75% or more, at least 65% are truly useful; when it says under 25%, at most 35% |
 | Refuses unreliable lessons | Nothing to learn | confirmed in at most 5% of worlds; cost at most 0.25 points a year of the book |
 | Undoes what stopped working | A good lesson turns bad after 10 years | undone within 4 years in at least 90% |
-| Knows that evidence is missing | All worlds; also a lesson of 1 point, too small to see | no trial under 100 days or 10 trades; the small lesson is confirmed in at most 5% |
+| Knows that evidence is missing | All worlds; also a lesson of 1 point, too small to see | no trial under 100 days or 10 trades (dying strategy excepted); the small lesson is confirmed in at most 5% |
 
-Passing these shows that the machine learns honestly. It does **not** show that real markets hold lessons worth learning.
+Passing these shows that the machine learns honestly. It does **not** show that real markets hold lessons worth learning. The confidence test is partly circular: its true lessons are drawn from the learner's own starting belief.
 
 ## Part E. Evaluation
 | When | What | What may be said |
@@ -86,16 +89,16 @@ Passing these shows that the machine learns honestly. It does **not** show that 
 | After 12, 24 and 36 complete months | planned looks | the four words below |
 | After 36 months | end, or a new test registered beforehand | |
 
-- **Minimum observations.** 100 separate windows for direction, size and risk; 20 finished trades for the trade questions; 100 separate forecasts for the live news program. Overlapping days never count twice.
-- **Statistics.** One-sided 5%, shared over nine judged skills and three looks (2.90 standard errors). For the shadow: the monthly gain over the frozen twin, one-sided 5% over three looks (2.13 standard errors), and it must also beat both controls.
-- **Words.** *Confirmed*: passes at a planned look on new days alone, reaches the minimum, survives doubled costs, is rebuilt by a second person. *Lead*: at least an 80% chance of being above zero. *Cannot tell*: neither. *No*: even the hopeful end (95%) is below the minimum.
+- **Minimum observations.** 30 separate windows for direction, size and risk; 60 days on which the shadow really differed; 20 finished trades for the trade questions; 100 separate forecasts for the live news program. Overlapping days never count twice.
+- **Statistics.** One-sided 5%, shared over nine judged skills and three looks (2.90 standard errors). For the shadow: the monthly gain over the frozen twin **at the same swing**, one-sided 5% over three looks (2.13 standard errors), and it must also beat both controls. Every look is worked out once, from whole months, and stored.
+- **Words.** *Confirmed*: passes at a planned look on new days alone, survives doubled costs, and a second person rebuilds it. The program only ever prints "passes, waits for a second person's rebuild". A proven skill under the useful level is called "real but too small". *Lead*: at least an 80% chance of being above zero. *Cannot tell*: neither. *No*: even the hopeful end (95%) is below the minimum.
 - **Risk failure, at once.** For the shadow: worst fall 3 points deeper than the twin's, or 2 points lost against it. It is then stopped at size 1 and stays in the record. For the portfolios: the limits in their own frozen rules.
-- **Inconclusive.** "Cannot tell" changes nothing. It leads to more observation, never to looser marks. More than 5% of days with a remark means no verdict.
+- **Inconclusive.** "Cannot tell" changes nothing. It leads to more observation, never to looser marks. More than 5% of days with a remark, or without a forecast, means no verdict.
 - **More observation** is justified for a lead that costs nothing to follow, or when the waiting time to the next look is under two years.
 - **An upgrade may be proposed** only if all hold: confirmed at a planned look; at least half a point a year at equal swing; 90% of the best trades' profit kept; worst fall no more than 1 point deeper; gain not from one trade or one month; second person's rebuild agrees. It then becomes its own paper book, and AP decides. Nothing upgrades itself.
 - **Days before the first scored day never count as proof**, however good they look.
 
 ## Honest limits
-- Waiting times are in `standards.json`. At the minimum level most skills need 3 to 30 years of new days to be confirmed. Three years can catch strong skill, weak skill can only be described.
-- The learner's rules were settled while looking at practice worlds (seed 77) and at MINT's past to June 2025. Two early faults were corrected there: it first took "hold more" for skill, and it first could not see a dying strategy. The reported worlds use new seeds (78).
-- If FWD-V1's log ends (365 days at most), the twin moves to FWD-LONG200's copy of the same rule, as already written in FWD-REFINED's rescue rule. That is a new version and needs a new freeze.
+- Waiting times are in `standards.json`. A skill at the useful level needs between about 4 and more than 60 years of new days for an 80% chance to pass. Three years can catch very strong skill only. That is a fact about Bitcoin and gold, not about the program.
+- The learner's rules were settled while looking at practice worlds (seed 77) and at MINT's past to June 2025. Two early faults were corrected there: it first took "hold more" for skill, and it first could not see a dying strategy. Two reviewers then read everything (26 December 2026) and found 28 points, among them pass marks in the wrong unit, a leak from the locked months and a misplaced gold cost. All were corrected, and the reported worlds use new seeds (79).
+- FWD-V1 ends on 22 December 2027. From then on, or after 7 silent days, the program reads the same rule from FWD-LONG200, as FWD-REFINED does. That test must run until 2 January 2030.
