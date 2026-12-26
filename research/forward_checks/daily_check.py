@@ -28,7 +28,7 @@ RISK, VOL, BRK, PIC = "research/resurrect/risk_report/", "research/volopt/fwdvol
 MON, RES, REG = "research/p226/monthend_forward/", "research/grand/forward_reserve/", "research/grand/forward_regulated/"
 RES2, MIX, JOB = "research/grand/forward_reserve2/", "research/grand3/forward_mix/", "research/grand3/record_job/"
 REF, ALARM, CMP = "research/refine/forward/", "research/refine/alarm/", "research/compare/forward/"
-LRN = "research/intelligence/"
+LRN, PRE = "research/intelligence/", "research/compare/early/"
 # branch -> files that must not change
 RULES = {
     "1hg7pr": [V1 + "FWD_V1_PREREG.md", V1 + "live.py", V1 + "log/config.json", "research/ideal/forward/tracker.py"],
@@ -48,7 +48,7 @@ RULES = {
               + [RES2 + x for x in ("RULES.md", "reserve.py", "log/frozen.json")] + [MIX + x for x in ("RULES.md", "mix.py", "log/frozen.json")]
               + [JOB + x for x in ("bids/record_fixed.py", "crash/record_fixed.py", "log/frozen.json")],
     "xkvkx8": [REF + x for x in ("RULES.md", "refined.py", "log/frozen.json")],
-    "vwnqja": [CMP + x for x in ("RULES.md", "compare.py", "refined.py", "mix.py", "log/frozen.json")],
+    "vwnqja": [CMP + x for x in ("RULES.md", "compare.py", "refined.py", "mix.py", "log/frozen.json")] + [PRE + x for x in ("RULES.md", "early.py", "log/frozen.json")],
     "9qlxga": [LRN + x for x in ("core.py", "forecast.py", "learner.py", "walk.py", "stream.py", "mistakes.py", "score.py", "live.py", "measure.py", "STANDARD.md", "standards.json",
                                  "data/btc_past.json", "data/gold_past.json", "live/config.json", "early/config.json")],
 }
@@ -60,7 +60,8 @@ GROW_ONLY = [("1hg7pr", V1 + "log/decisions.csv"), ("5ehhq1", L200 + "log/decisi
              *(("vwnqja", CMP + "log/" + x) for x in ("decisions.csv", "trend_daily.csv", "core_daily.csv", "trend_trades.csv", "core_trades.csv", "trend_inputs.jsonl", "core_inputs.jsonl")),
              *(("9qlxga", LRN + f"live/{x}.jsonl") for x in ("inputs", "sizes", "forecasts", "daily", "lessons", "faults", "looks")),
              *(("9qlxga", LRN + f"early/{x}.jsonl") for x in ("inputs", "sizes", "forecasts", "daily", "lessons", "faults", "opening"))]
-GROW_DIRS = [("vfmj4x", JOB + "log/bids"), ("vfmj4x", JOB + "log/crash")]      # one file a month, each may only grow
+GROW_DIRS = [("vfmj4x", JOB + "log/bids"), ("vfmj4x", JOB + "log/crash"),      # one file a month, each may only grow
+             ("vwnqja", PRE + "log/early"), ("vwnqja", PRE + "log/official")]
 
 
 def git(*a, ok=True):
@@ -154,13 +155,28 @@ def checks(now):
         yield "FWD-MIX", "" if any(r["day"] >= (D - 4 * DAY).isoformat() for r in rows("vfmj4x", MIX + "log/daily.csv")) else f"no row since {(D - 4 * DAY).isoformat()}"
     if d >= "2027-01-06":                 # a late price source may hold a day back for 3 days
         yield "FWD-REFINED", "" if any(r["day"] >= (D - 4 * DAY).isoformat() for r in rows("xkvkx8", REF + "log/daily.csv")) else f"no row since {(D - 4 * DAY).isoformat()}"
-    if d >= "2027-01-02":                 # full trend copies each FWD-LONG200 decision within the hour; one that FWD-LONG200 missed is not made up
-        R, mark = rows("vwnqja", CMP + "log/decisions.csv"), lambda h: (now - dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
+    mark = lambda h: (now - dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
+    for name, folder, t0, t1 in (("FWD-EARLY", PRE + "log/early/", "2026-12-26T18:00:00Z", "2027-01-01T00:00:00Z"), ("FWD-COMPARE", CMP + "log/", "2027-01-01T00:00:00Z", "9999")):
+        if not t0[:10] < d <= t1[:10]:
+            continue                      # full trend copies each FWD-LONG200 decision within the hour; one that FWD-LONG200 missed is not made up
+        R = rows("vwnqja", folder + "decisions.csv")
         have = {(r["decision_utc"], r["book"]) for r in R if r["account"].startswith("full trend")}
         want = [(r["decision_utc"], r["book"]) for r in rows("5ehhq1", L200 + "log/decisions.csv")
-                if r["model"] == "200-day rule" and max(mark(31), "2027-01-01T00:00:00Z") <= r["decision_utc"] <= mark(7)]
-        yield "FWD-COMPARE full-trend decisions", miss(want, have)
-        yield "FWD-COMPARE CORE decision", miss([y], {r["session"] for r in R if r["account"].startswith("refined CORE")}) if gold and y not in EARLY else ""
+                if r["model"] == "200-day rule" and max(mark(31), t0) <= r["decision_utc"] <= mark(7) and r["decision_utc"] < t1]
+        yield name + " full-trend decisions", miss(want, have)
+        yield name + " CORE decision", miss([y], {r["session"] for r in R if r["account"].startswith("refined CORE")}) if gold and y not in EARLY else ""
+    newest = lambda f: max((r["day"] for r in rows("vwnqja", PRE + f"log/{f}_daily.csv")), default="")  # noqa: E731
+    if "2026-12-29" <= d <= "2027-01-10":  # six days, 26 to 31 December, then complete
+        far = min((D - 3 * DAY).isoformat(), "2026-12-31")
+        yield "FWD-EARLY accounts", ", ".join(f"{f}: no row since {far}" for f in ("trend", *(f"{a}_{v}" for a in ("mint", "growth", "full") for v in ("bitcoin", "gold")), "mint_combined") if newest("early/" + f) < far)
+        far = min((D - 5 * DAY).isoformat(), "2026-12-31")
+        yield "FWD-EARLY CORE", ", ".join(f"{f}: no row since {far}" for f in ("core", "core_bitcoin", "core_gold") if newest("early/" + f) < far) if far >= "2026-12-28" else ""
+    if d >= "2027-01-08":                 # reads what FWD-COMPARE saved
+        far = D - 6 * DAY
+        bad = [f"{a}_{v}: no row since {far}" for a in ("mint", "growth", "full") for v in ("bitcoin", "gold") if newest(f"official/{a}_{v}") < far.isoformat()]
+        while not traded(far):
+            far -= DAY
+        yield "One-market accounts", ", ".join(bad + [f"core_{v}: no row since {far}" for v in ("bitcoin", "gold") if far.isoformat() >= "2027-01-04" and newest(f"official/core_{v}") < far.isoformat()])
     if d >= "2027-01-07":                 # reads FWD-REFINED and FWD-MIX, so one day more than theirs
         far = D - 5 * DAY
         T = rows("vwnqja", CMP + "log/trend_daily.csv")
@@ -252,7 +268,8 @@ def cmd_run():
     out.append(("Rule files", "changed: " + ", ".join(ch) if ch else ""))
     seen = json.load(open(SEEN)) if os.path.exists(SEEN) else {}
     alt = []
-    for b, p in GROW_ONLY + [(b, f) for b, folder in GROW_DIRS for f in files(b, folder)]:
+    grown = {(b, f) for b, folder in GROW_DIRS for f in files(b, folder) + [k.split(":", 1)[1] for k in seen if k.startswith(f"{b}:{folder}/")]}      # a file seen before must still be there
+    for b, p in GROW_ONLY + sorted(grown):
         x, k = show(b, p).encode(), f"{b}:{p}"
         if k in seen and hashlib.sha256(x[:seen[k]["bytes"]]).hexdigest() != seen[k]["sha256"]:
             alt.append(k)                 # keep the old mark, so that the problem stays visible
