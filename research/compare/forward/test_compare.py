@@ -12,17 +12,18 @@ T0 = datetime(2027, 1, 1, tzinfo=UTC)
 class World:
     """Hourly Bitcoin and daily gold with trends; the logs of the three tests as they would stand at any moment."""
 
-    def __init__(self, seed=1, days=80, spike=None, bend=None):
+    def __init__(self, seed=1, days=80, spike=None, bend=None, drifts=(-.0006, .0009, .0012), shake=.006):
         g = random.Random(seed)
         self.days, warm = days, 335
         p, x, drift = [], 40000., 0.
         for i in range(24 * (warm + days) + 1):
             if i % (24 * 25) == 0:
-                drift = g.choice((-.0006, .0009, .0012))
-            x *= math.exp(drift + g.gauss(0, .006))
+                drift = g.choice(drifts)
+            x *= math.exp(drift + g.gauss(0, shake))
             if bend and i > 24 * (warm + bend):                                 # the mark at the end of day `bend` itself is still the same
                 x *= 1.0004
             p.append(x)
+        p = [49000 * x / p[24 * warm] for x in p]                             # a price of today's size at the start, so that whole fund shares can be bought
         self.p, self.t0 = p, T0 - warm * ONE
         self.hi = [max(a, b) for a, b in zip(p, p[1:])]
         if spike:
