@@ -100,13 +100,14 @@ def month_end(first, k):
     m = int(first[5:7]) - 1 + k; return f"{int(first[:4]) + m // 12}-{m % 12 + 1:02d}-01"
 
 
-def shadow(D, inputs):
+def shadow(D, inputs, stopped=False):
     """The adaptive shadow over whole months, against its twin at the SAME yearly swing (mixed with T-bills or enlarged), its twin as it is, and both controls."""
     a, f, c = (np.array([r[k] for r in D]) for k in ("adaptive", "frozen", "cash")); k = (a - c).std() / (f - c).std() if (f - c).std() > 0 else 1.
     even = (a - c) - k * (f - c); mon = np.array([r["day"][:7] for r in D]); U = sorted(set(mon)); by = lambda x: 100 * np.array([x[mon == m].sum() for m in U])      # noqa: E731
     x = by(even); acted = sum(r["size"]["adaptive"] != 1 and r["weight"] > 0 for r in inputs); more = {q: 100 * sum(r["adaptive"] - r[q] for r in D) for q in ("frozen", "placebo", "fixed")}
     se = x.std(ddof=1) * math.sqrt(len(x)) if len(x) > 1 else 0.; z = x.sum() / se if se > 0 else 0.; doubled = 100 * sum(abs(r["size"]["adaptive"] - q["size"]["adaptive"]) * r["weight"] * r["unit_cost"] / 2 for r, q in zip(inputs, inputs[1:]) if r["asset"] == q["asset"])
-    if sum(bool(r["remark"]) for r in D) > .05 * len(D): v = "no verdict: too many days with a remark"
+    if stopped: v = "risk failure: the shadow reached its own loss limit"
+    elif sum(bool(r["remark"]) for r in D) > .05 * len(D): v = "no verdict: too many days with a remark"
     elif acted < 60: v = "cannot tell: the lessons changed fewer than 60 days"
     elif z >= 2.13 and more["placebo"] > 0 and more["fixed"] > 0 and x.sum() > doubled: v = "passes, waits for a second person's rebuild"
     elif x.sum() + 1.645 * se < .5 * len(U) / 12: v = "no"
@@ -122,7 +123,7 @@ def looks(cfg, P, months=None):
         end = month_end(cfg["first"], k)
         if k in have or not D or D[-1]["day"] < end or len(P) < 2 or any(d[-1] < end for d, _ in P.values()): continue
         f = forward(P, cfg, end); d = [r for r in D if r["day"] < end]
-        live.add("looks", dict(months=k, until=end, shadow=shadow(d, sorted((r for r in lines("inputs") if r["date"] < end), key=lambda r: (r["asset"], r["date"]))),
+        live.add("looks", dict(months=k, until=end, shadow=shadow(d, sorted((r for r in lines("inputs") if r["date"] < end), key=lambda r: (r["asset"], r["date"])), live.stopped(d)),
                                prediction={f"{s['asset']}/{s['id']}": dict(verdict=verdict(s, f.get((s["asset"], s["id"])), S["z_per_look"]), found=f.get((s["asset"], s["id"]))) for s in S["rows"]}))
 
 

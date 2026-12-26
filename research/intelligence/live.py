@@ -101,14 +101,21 @@ def one_log(k, full=True):
     return dict(decisions=[r for r in csv.DictReader(io.StringIO(get("log/decisions.csv"))) if r["model"] == model], daily=D, btc=json.loads(get("data/btc_6h.json")), gold=json.loads(get("data/gold.json")))
 
 
+MOVED = "from this day the twin is read from FWD-LONG200"
+
+
 def best_mint(now, read=one_log):
-    """The frozen twin's log. One source at a time; the change is written into the days it touches."""
-    A = read(0); end = V1_END
-    if A["daily"] and now.date() - dt.date.fromisoformat(A["daily"][-1]["day"]) > SILENT * DAY: end = min(end, A["daily"][-1]["day"])
-    A["changed"] = None
-    if str(now.date()) <= end or now.date() <= dt.date.fromisoformat(end) + DAY: return A
-    if end < V1_END and now.date() - dt.date.fromisoformat(A["daily"][-1]["day"]) <= SILENT * DAY: return A
+    """The frozen twin's log: FWD-V1, or FWD-LONG200 once and for good after FWD-V1's end, or after 7 days without a new or readable day."""
+    own = rows_of("daily"); moved = next((r["day"] for r in own if MOVED in r["remark"]), None); A = None
+    try: A = read(0)
+    except Exception:
+        if not moved and (not own or now.date() - dt.date.fromisoformat(own[-1]["day"]) <= SILENT * DAY): raise
+    newest = A["daily"][-1]["day"] if A and A["daily"] else own[-1]["day"] if own else ""
+    end = str(dt.date.fromisoformat(moved) - DAY) if moved else V1_END
+    if not moved and newest and now.date() - dt.date.fromisoformat(newest) > SILENT * DAY: end = min(end, newest)
+    if A and now.date() <= dt.date.fromisoformat(end) + DAY: return A | dict(changed=None)
     B = read(1); cut = lambda X, f: [r for r in X if f(r)]      # noqa: E731
+    if not A: return B | dict(changed=end)
     return dict(decisions=cut(A["decisions"], lambda r: r["decision_utc"][:10] <= end) + cut(B["decisions"], lambda r: r["decision_utc"][:10] > end), daily=cut(A["daily"], lambda r: r["day"] <= end) + cut(B["daily"], lambda r: r["day"] > end),
                 btc=B["btc"] | A["btc"], gold=B["gold"] | A["gold"], changed=end)
 
@@ -205,6 +212,7 @@ def take_in(cfg, B, p_btc, p_gold):
             if (asset, date) in have:                         # an earlier run stopped half way: use what it stored
                 old = next(q for q in rows_of("inputs") if (q["asset"], q["date"]) == (asset, date))
                 for k in ONE: diff[k] += old["gap"][k] / 2
+                if not on_time(size_row(asset, key)): fault.append(f"no size logged in time for {asset} {key}; size 1 used")
                 continue
             r = size_row(asset, key); ok = on_time(r)
             if not ok: fault.append(f"no size logged in time for {asset} {key}; size 1 used")
@@ -217,7 +225,7 @@ def take_in(cfg, B, p_btc, p_gold):
                                placebo=c["placebo"], prev_placebo=last["placebo"] if last else c["placebo"], gap=e))
             for k in ONE: diff[k] += e[k] / 2
         base = float(D["candidate"])
-        if B["changed"] and day == str(dt.date.fromisoformat(B["changed"]) + DAY): fault.append("from this day the twin is read from FWD-LONG200")
+        if B["changed"] and day == str(dt.date.fromisoformat(B["changed"]) + DAY): fault.append(MOVED)
         add("daily", dict(day=day, inputs=len(rows_of("inputs")), frozen=base, adaptive=base + diff["adaptive"], placebo=base + diff["placebo"], fixed=base + diff["fixed"], cash=bill, remark="; ".join(fault) or ("Best MINT marked this day void" if D["void"] else "")))
 
 
@@ -258,9 +266,9 @@ def write_forecasts(cfg, now, P):
                               trend_on=bool(C.trend(a, days, p)[0][t]), says=out))
 
 
-def stopped():
+def stopped(D=None):
     """The shadow's own risk failure (STANDARD.md): 2 points lost against its twin, or a worst fall 3 points deeper. From then on it only copies the twin."""
-    D = rows_of("daily"); a = np.cumprod([1.] + [1 + r["adaptive"] for r in D]); f = np.cumprod([1.] + [1 + r["frozen"] for r in D])
+    D = rows_of("daily") if D is None else D; a = np.cumprod([1.] + [1 + r["adaptive"] for r in D]); f = np.cumprod([1.] + [1 + r["frozen"] for r in D])
     fall = lambda e: 1 - e / np.maximum.accumulate(e)      # noqa: E731
     return bool((a / f - 1 <= -.02).any() or (np.maximum.accumulate(fall(a)) - np.maximum.accumulate(fall(f)) >= .03).any())
 

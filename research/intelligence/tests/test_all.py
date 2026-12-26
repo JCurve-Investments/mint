@@ -96,6 +96,23 @@ def test_verdicts():
     assert [score.verdict(s, x, 2.9).split(",")[0] for x in (f(.5, .1), f(.05, .1), f(.2, .1), f(.05, .2), f(.5, .1, 10))] == ["passes", "no", "lead", "cannot tell", "cannot tell"]
 
 
+def test_the_twin_moves_once(monkeypatch):
+    sys.modules.pop("live", None); import live
+    day = lambda n: str(dt.date(2027, 3, 1) + dt.timedelta(days=n)); log = lambda a, b: dict(decisions=[], daily=[dict(day=day(i), candidate="0", cash="0", void="", note="") for i in range(a, b)], btc={}, gold={})      # noqa: E731
+    now = lambda n: dt.datetime(2027, 3, 1, 7, tzinfo=UTC) + dt.timedelta(days=n); own = []; monkeypatch.setattr(live, "rows_of", lambda n: own)      # noqa: E731
+    def gone(k):
+        if k == 0: raise RuntimeError("404")
+        return log(0, 40)
+    both = lambda k: log(0, 10) if k == 0 else log(0, 40)      # noqa: E731
+    assert live.best_mint(now(12), both)["changed"] is None and live.best_mint(now(20), both)["changed"] == day(9)
+    own = [dict(day=day(9), remark="")]
+    with pytest.raises(RuntimeError): live.best_mint(now(12), gone)
+    assert live.best_mint(now(20), gone)["changed"] == day(9)
+    own = [dict(day=day(10), remark=live.MOVED)]; b = live.best_mint(now(30), lambda k: log(0, 30) if k == 0 else log(0, 40)); assert b["changed"] == day(9) and b["daily"][-1]["day"] == day(39)      # FWD-V1 came back: no return
+    bad = [dict(adaptive=-.003, frozen=0.)] * 10; assert live.stopped(bad) and not live.stopped(bad[:3])
+    sys.modules.pop("live", None)
+
+
 def fake_market(V, days=150, seed=3):
     """Best MINT's log for `days` made-up days after today's real prices would end, written by its own decide() and result()."""
     rng = np.random.default_rng(seed); past = json.load(open(f"{ROOT}/data/btc_past.json")); g0 = json.load(open(f"{ROOT}/data/gold_past.json"))
