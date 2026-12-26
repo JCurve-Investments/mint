@@ -7,7 +7,7 @@ Simulated, never traded, no price after 30 June 2025. 19 worlds, two generators,
 3. **The 200-day rule showed no timing skill** beyond a smaller size, and it costs 2 to 3 a year in choppy worlds.
 4. **The corrected brake helps where recoveries fail or repeat (+.4 to +1.4), and does nothing without an edge.** It takes back a quarter to two fifths of what the rule costs there.
 5. **Crash orders are hidden Bitcoin exposure** in one case: a fall without a rebound.
-6. **Without any edge** the candidates fall short of T-bills by .6 to 3.0 a year, and 5 has a typical worst fall of 13.
+6. **Without any edge and without crash income** the candidates fall short of T-bills by .6 to 3.0 a year, and 5 has a typical worst fall of 13.
 
 ## Results: typical / 1-in-10 yearly return, mean of both generators (all else in `out/lab.csv`)
 | World | 1 Original | 2 Refined | 3 CORE | 4 GROWTH | 5 Full + crash | 6 Corrected brake | 5: typical / 1-in-10 fall; chance of loss | 5 less the smaller MINT | 5 less half Bitcoin, half gold |
