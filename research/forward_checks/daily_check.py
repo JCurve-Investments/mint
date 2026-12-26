@@ -27,7 +27,7 @@ CAR, ONE, DIPS, ORD = "research/hybrid/carry/forward/", "research/hybrid/carry/f
 RISK, VOL, BRK, PIC = "research/resurrect/risk_report/", "research/volopt/fwdvol/", "research/breakthrough/forward/", "research/tech1/forward/"
 MON, RES, REG = "research/p226/monthend_forward/", "research/grand/forward_reserve/", "research/grand/forward_regulated/"
 RES2, MIX, JOB = "research/grand/forward_reserve2/", "research/grand3/forward_mix/", "research/grand3/record_job/"
-REF, ALARM = "research/refine/forward/", "research/refine/alarm/"
+REF, ALARM, CMP = "research/refine/forward/", "research/refine/alarm/", "research/compare/forward/"
 # branch -> files that must not change
 RULES = {
     "1hg7pr": [V1 + "FWD_V1_PREREG.md", V1 + "live.py", V1 + "log/config.json", "research/ideal/forward/tracker.py"],
@@ -47,12 +47,14 @@ RULES = {
               + [RES2 + x for x in ("RULES.md", "reserve.py", "log/frozen.json")] + [MIX + x for x in ("RULES.md", "mix.py", "log/frozen.json")]
               + [JOB + x for x in ("bids/record_fixed.py", "crash/record_fixed.py", "log/frozen.json")],
     "xkvkx8": [REF + x for x in ("RULES.md", "refined.py", "log/frozen.json")],
+    "vwnqja": [CMP + x for x in ("RULES.md", "compare.py", "refined.py", "mix.py", "log/frozen.json")],
 }
 OTHER = ["x4xtlq", "egg5ej", "gk1a1j", "tjn2iv"]
 GROW_ONLY = [("1hg7pr", V1 + "log/decisions.csv"), ("5ehhq1", L200 + "log/decisions.csv"), ("1hg7pr", V1 + "log/daily.csv"), ("5ehhq1", L200 + "log/daily.csv"), ("evowtm", HYB + "log/journal.csv"), ("evowtm", SH + "log/decisions.csv"),
              ("ee9zkn", CAR + "log/decisions.csv"), ("ee9zkn", ONE + "log/decisions.csv"), ("5zn00n", DIPS + "log/decisions.csv"),
              ("vfmj4x", RES2 + "log/daily.csv"), ("vfmj4x", MIX + "log/inputs.csv"), ("vfmj4x", MIX + "log/daily.csv"),
-             ("xkvkx8", REF + "log/inputs.jsonl"), ("xkvkx8", REF + "log/daily.csv"), ("xkvkx8", ALARM + "log/checks.csv")]
+             ("xkvkx8", REF + "log/inputs.jsonl"), ("xkvkx8", REF + "log/daily.csv"), ("xkvkx8", ALARM + "log/checks.csv"),
+             *(("vwnqja", CMP + "log/" + x) for x in ("decisions.csv", "trend_daily.csv", "core_daily.csv", "trend_trades.csv", "core_trades.csv", "trend_inputs.jsonl", "core_inputs.jsonl"))]
 GROW_DIRS = [("vfmj4x", JOB + "log/bids"), ("vfmj4x", JOB + "log/crash")]      # one file a month, each may only grow
 
 
@@ -147,6 +149,21 @@ def checks(now):
         yield "FWD-MIX", "" if any(r["day"] >= (D - 4 * DAY).isoformat() for r in rows("vfmj4x", MIX + "log/daily.csv")) else f"no row since {(D - 4 * DAY).isoformat()}"
     if d >= "2027-01-06":                 # a late price source may hold a day back for 3 days
         yield "FWD-REFINED", "" if any(r["day"] >= (D - 4 * DAY).isoformat() for r in rows("xkvkx8", REF + "log/daily.csv")) else f"no row since {(D - 4 * DAY).isoformat()}"
+    if d >= "2027-01-02":                 # full trend copies each FWD-LONG200 decision within the hour; one that FWD-LONG200 missed is not made up
+        R, mark = rows("vwnqja", CMP + "log/decisions.csv"), lambda h: (now - dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")  # noqa: E731
+        have = {(r["decision_utc"], r["book"]) for r in R if r["account"].startswith("full trend")}
+        want = [(r["decision_utc"], r["book"]) for r in rows("5ehhq1", L200 + "log/decisions.csv")
+                if r["model"] == "200-day rule" and max(mark(31), "2027-01-01T00:00:00Z") <= r["decision_utc"] <= mark(7)]
+        yield "FWD-COMPARE full-trend decisions", miss(want, have)
+        yield "FWD-COMPARE CORE decision", miss([y], {r["session"] for r in R if r["account"].startswith("refined CORE")}) if gold and y not in EARLY else ""
+    if d >= "2027-01-07":                 # reads FWD-REFINED and FWD-MIX, so one day more than theirs
+        far = D - 5 * DAY
+        T = rows("vwnqja", CMP + "log/trend_daily.csv")
+        yield "FWD-COMPARE trend accounts", ", ".join(f"{a}: no row since {far}" for a in ("refined GROWTH", "full trend") if not any(r["account"].startswith(a) and r["day"] >= far.isoformat() for r in T))
+        while not traded(far):            # CORE has rows on New York sessions only
+            far -= DAY
+        late = far.isoformat() >= "2027-01-04" and not any(r["day"] >= far.isoformat() for r in rows("vwnqja", CMP + "log/core_daily.csv"))
+        yield "FWD-COMPARE CORE", f"no row since {far}" if late else ""
     marks = [r["moment"] for r in rows("xkvkx8", ALARM + "log/checks.csv") if "T" in r["moment"]]      # runs at 00:31 and 12:31 UTC
     old = (now - dt.timedelta(hours=30)).strftime("%Y-%m-%dT%H:%M")
     yield "Price alarm", "" if marks and max(marks) >= old else f"no price checked since {max(marks) if marks else 'the start'}"
