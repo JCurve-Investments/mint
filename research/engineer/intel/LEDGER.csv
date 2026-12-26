@@ -1,0 +1,17 @@
+id,question,registered,result,status
+I1,Volatility and trend use past prices only,yes,holds in 2 of 2,supported on made-up data
+I2,Yearly and daily factors,yes,hold (365 days; 252 is used nowhere in the live program),supported on made-up data
+I3,Is the volatility memory repaired after a bad price?,yes,yes when the source corrects it; MINT does not detect it; saved event prices are not repaired,operational improvement (patch 2)
+I4,Gold weekends do not dilute,yes,they do: 1.30 against 1.51%,operational improvement (no patch)
+I5,Ranges nested and widening,yes,"one range, no cover",inconclusive
+I6,Results kept as made,yes,161 of 452 lost after 30 days,operational improvement (patch 1)
+I7,Calibration of the live likelihood,yes,23 and 52 separate cases: too few; overlapping counts show no rise,requires forward evidence
+I8,"Stale news, time zones, duplicates",yes,first two hold; 10 clear copies and 39 new headlines under a known link of 455,operational improvement (patch 5)
+I9,Broken AI answers,yes,4 of 5 forms harmless; the word false read as yes,operational improvement (patch 5)
+I10,Warnings change no trade,yes,holds,supported on made-up data
+I11,Learning cannot see its outcome; twin frozen,yes,holds; forward hash covers numbers only,operational improvement (monitor)
+I12,Confidence rises with evidence,yes,"number yes for past events, no for lenses; word no","operational improvement (patch 3, word only)"
+I13,"Paper engine and zero, x10, stale",yes,zero and stale candles refused; false order book believed,operational improvement (patch 4)
+I14,Double count in the signal check,"no, found while reading","yes, counts its own event as news",operational improvement (patch 3)
+I15,Article links that start two events,"no, added after the first count was wrong",49 of 455,"operational improvement (patch 5, partly)"
+I16,Gate journal used for direction and width counts,"no, added because MINT's own record forgets","493 forecasts, 52 separate",requires forward evidence

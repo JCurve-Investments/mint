@@ -1,0 +1,44 @@
+ok    | V1 paper volatility and trend do not see later prices | later prices x3: unchanged
+ok    | V1 forward momentum uses completed days only | last day used 14 Dec, today is 15 Dec
+ok    | V2 annualisation and the hourly-to-daily factor | daily 1.93 and 1.93 against 1.96; yearly 0.378 against 0.378 (365 days)
+FAULT | V3 one x10 price does not move the volatility (forecast.py) | a normal day goes from 1.9% to 59.7% while the bad price stays in the source's 30 days
+FAULT | V3 one x10 price does not move the volatility (paper engine) | 1.9% to 115.9% for 8 days
+ok    | V3 a zero price does not move the volatility | dropped
+ok    | V3 MEMORY REPAIR: volatility returns to its true value once the source corrects the price | 59.7% with the bad price, 1.9% an hour later: the whole history is downloaded again, no volatility is stored
+FAULT | V3 MEMORY REPAIR: event prices saved in MINT's memory are corrected when the source corrects them | 1-day move saved as +878%, stays +878% after the source is right again (true -2.2%); it then votes as a past event for good
+FAULT | V3 a zero price at the forecast time does not stop the price step | ZeroDivisionError in forecast.path_from: the Price Tracker and Decision agent fail before saving, every run, until the zero is gone
+FAULT | V3 forward momentum: a false x10 close is refused or flagged | scale 0.86 becomes 0.01; without a correction by the source it is back within 10% after 200 days (recomputed daily, so a correction heals it at once)
+FAULT | V3 forward momentum: a feed that stopped 5 days ago is refused | last close 09 Dec, today 15 Dec: weight still 0.79; the day is written in the log but not checked
+FAULT | V4 gold: weekend hours do not dilute a normal weekday | weekday 1.47%, MINT says 1.25% (-15%)
+ok    | R1 ranges are ordered, one-sided and inside their caps (3,000 made-up events) | 0 bad of 3000
+FAULT | R1 the range states its cover (for example 80%) and widens with the horizon | one range only (middle half of a few past moves, or fixed multiples); no stated cover, no second level, so it can't be called calibrated
+FAULT | R2 a finished result is never lost | 'partial' becomes 'no_price' 30 days later, because every result is judged again each run from a 30-day price file
+FAULT | R2 no result is given when the prices stop inside the window | verdict 'no_clear_move', final True, prices reach 1.0 of 6 hours
+FAULT | R2 a direction changed later does not change what is judged | forecast up, turned down after the fall, judged 'hit'; 0 cases in the live record
+ok    | N1 old and undated news is refused | kept ['Bitcoin new'], reasons ['too old (30 hours)', 'no publish date']
+FAULT | N1 news dated in the future is refused | kept with age -48.0 hours (the social reader does refuse it); 0 cases in the live record
+ok    | N3 time zones are turned into UTC | ages [2.0, 2.0]
+ok    | N2 the same story from three sites and three runs is one event | 1 event(s), [3] sources
+FAULT | N2 the same link shown again with a newer date is not a new event | 2 events for one link; live: 10 of 455 news events are such copies; 39 more began with a new headline under a known link
+ok    | N2 past events used as evidence come from before the event, without a copy of itself | used ['a']
+ok    | N4 a missing or broken AI answer leaves the direction unchanged | ['down', 'down', 'down', 'down', 'down']
+ok    | N4 the AI cannot overrule three past events that point the other way | holds
+FAULT | N4 the words "false" in an AI answer count as false | send_alert stays 'false', which the program reads as yes; not seen live
+FAULT | C2 'signal check' counts each piece of evidence once | no news at all, yet '3 of 3 lenses point UP - conditions look favourable for a rise': the event made from volume and buyers/sellers is counted again as news
+FAULT | W1 old market readings are not used as if they were new | readings 48 hours old still give lens scores {'news': 0.67, 'volume': 0.75, 'buy_sell': 0.75} (happens when a refresh fails and the saved file is used)
+ok    | W1 a failed check says Unknown or Watch, never Calm | all failed: Unknown, one of two failed: Watch
+ok    | W1 warnings change no paper trade | the paper programs never read the Calm / Watch / Alert state
+FAULT | T1 the 24-hour trend covers 24 hours | price 24 hours back is 136.0, MINT takes 137.0, the close of the hour that was still running (about 23 hours back)
+ok    | C1 one more agreeing past event never lowers the likelihood, one against never raises it | 0 of 0: 0.5, 3 of 3: 0.8, 6 of 6: 0.88
+FAULT | C1 a market lens that agrees never lowers the likelihood | 5 of 5 past events: 0.86; and volume agrees: 0.8 (averaging). 25 of 150 live cases
+FAULT | C1 a past event against never raises the confidence word | 3 of 3 is 'medium', 3 of 4 is 'high'
+ok    | L1 a learned candidate uses no forecast made after its checkpoint | outcomes after the checkpoint changed: same candidate, and it did learn the planted link
+ok    | L2 no candidate acts without a person, and the first model stays unchanged | model in use: 'i', candidate 'validating...'
+FAULT | L2 the frozen forward test notices a change in its own arithmetic | only the table of numbers is hashed, not the code or paper/config.json (fees, delay, slippage)
+ok    | P1 an empty, zero, crossed or very wide order book is refused | ['DataError', 'DataError', 'DataError', 'DataError']
+FAULT | P1 an order book ten times too high is refused | accepted, although the exchange's own mark price (60,000) is in the same snapshot: the account would be valued and traded at 600,005
+FAULT | P1 an old order book is refused | its time stamp is read and never checked (old 1-minute candles are refused)
+FAULT | P1 one false 1-minute candle does not close a position | closed at 57,983 by a low of 6,000: loss is limited to the stop
+FAULT | P1 a false price leaves no lasting mark on the account | account 10,000 again, but worst fall now reads 73% for good
+
+42 properties, 24 faults, 0 test errors

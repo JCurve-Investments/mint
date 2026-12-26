@@ -1,0 +1,100 @@
+--- a/research/grand3/forward_mix/mix.py
++++ b/research/grand3/forward_mix/mix.py
+@@ -179,6 +179,7 @@
+     G.sort(); return B, G
+ def walk(K, start=START, stop=None, session=nyse, whole=True, books=None, warm=None):
+     """rows of every day from start on, until something is missing"""
++    if not K.d.get("bill"): return                                     # no T-bill rate at all yet: wait, do not stop
+     decs, golds = logged(K); eq = {b: MONEY for b in BOOKS}; two = {b: [MONEY * w, MONEY * (1 - w)] for b, (_, w) in SHARE.items()}; F = {b: Fund(w, whole) for b, w in MIX.items()}; paid = dict.fromkeys(BOOKS, 0.)
+     ex = {(l, h): Signal(l) for l in LOOKS for h in COINS6}; fb = {l: Signal(l) for l in LOOKS}; res = Reserve(); six = {h: [] for h in COINS6}; p15 = []; low = {}; vol = {}; booked = {}
+     for (i, y), r in K.d.get("crash", {}).items(): booked.setdefault(json.loads(r["extra"])["day"], []).append(float(r["value"]))
+@@ -201,6 +202,10 @@
+             if x.get("void"): note.append(f"{n} marks the day as missing")
+             if x.get("from"): note.append(f"{n} {'over' if s > V1_END else 'silent'}: {x['from']}")
+         if K.num("crashto", d) == 0: note.append("no crash record")
++        if any(K.ex("cb", mark(d, h)).get("odd") for h in COINS6) or any(K.ex("ny", d, h).get("odd") for h in ("15", "16")): note.append("an odd Bitcoin price was left out")
++        if any(K.ex("cb", mark(d, h)).get("hole") for h in COINS6) or any(K.ex("ny", d, h).get("hole") for h in ("15", "16")): note.append("hours without a Coinbase price")
++        for y in FUNDS:
++            if K.ex("px", d, y).get("odd"): note.append(f"{y} moved over 40% without a split")
+         def held(model):                                               # Bitcoin weight, gold weight and their swings now, in a MINT account
+             L = [z for z in decs.get(model, []) if z[0] <= t0][-4:]; g = next((z for z in reversed(golds) if z[0] < s), None); return (sum(z[1] for z in L) / 4, (sum(z[2] for z in L) / len(L)) if L else .04, g[2] if g else 0., g[3] if g else .01)
+         # ---- copies and mixes of the two running tests
+@@ -281,12 +286,18 @@
+     """costs that one model's decisions of a day booked, as a share of its account"""
+     return sum(float(r["cost_actual"] or 0) * (.5 if r["book"] == "gold" else .125) for r in R if r["model"] == model and r["decision_utc"][:10] == day)
+ def from_logs(K, today, done=START - ONE):
+-    dec1, day1 = tests(V1); dec2, day2 = tests(L2)
++    dec2, day2 = tests(L2); d1 = done + ONE
++    try: dec1, day1 = tests(V1)
++    except Late:                                                        # FWD-V1's branch can't be read: like silence, a week's wait, then the same rule in FWD-LONG200
++        if (today - d1).days <= GIVEUP and str(d1) <= V1_END and not K.ex("v1", done).get("from"): raise
++        dec1 = day1 = None
+     for old, R in (("v1", day1), ("l2", day2)):
++        if R is None: continue
+         H_ = {r["day"]: r["hash"] for r in R}
+         for (k, _), r in K.d.get(old, {}).items():
+             h = json.loads(r["extra"]).get("hash")
+             if h and H_.get(k) != h: raise Halt(f"STOP: the day {k} of {old} was changed after it was read")
++    dec1, day1 = dec1 or [], day1 or []; void = lambda R, m, r: r["void"] or ("" if len({x["decision_utc"] for x in R if x["model"] == m and x["book"] != "gold" and x["decision_utc"][:10] == r["day"]}) == 4 else "1")      # a missed Bitcoin decision counts as a missing day, as in the test itself
+     for T, R in ((V1, dec1), (L2, dec2)):
+         for r in R:
+             if done >= START and r["decision_utc"][:10] <= str(done): continue      # known only after its day was written: written rows never change
+@@ -295,9 +306,9 @@
+     A = {r["day"]: r for r in day1}; B = {r["day"]: r for r in day2}
+     for s, r in B.items():
+         if s < str(START): continue
+-        K.add("l2", s, "", float(r["candidate"]), hash=r["hash"], cost=own_cost(dec2, L2["new"], s), void=r["void"])
+-        if s in A: K.add("v1", s, "", float(A[s]["candidate"]), hash=A[s]["hash"], cost=own_cost(dec1, V1["mint"], s), void=A[s]["void"])
+-        elif (today - D(s)).days > GIVEUP or s > V1_END or K.ex("v1", D(s) - ONE).get("from"): K.add("v1", s, "", float(r["champion"]), **{"from": "the same rule in FWD-LONG200"}, cost=own_cost(dec2, L2["mint"], s), void=r["void"])
++        K.add("l2", s, "", float(r["candidate"]), hash=r["hash"], cost=own_cost(dec2, L2["new"], s), void=void(dec2, L2["new"], r))
++        if s in A: K.add("v1", s, "", float(A[s]["candidate"]), hash=A[s]["hash"], cost=own_cost(dec1, V1["mint"], s), void=void(dec1, V1["mint"], A[s]))
++        elif (today - D(s)).days > GIVEUP or s > V1_END or K.ex("v1", D(s) - ONE).get("from"): K.add("v1", s, "", float(r["champion"]), **{"from": "the same rule in FWD-LONG200"}, cost=own_cost(dec2, L2["mint"], s), void=void(dec2, L2["mint"], r))
+ def from_crash(K, today, done):
+     """form C of the crash record, only whole blocks: an order counts with the share of $100 really tradable 5 seconds late, at .40 / .60% fees"""
+     if not os.path.isdir(CRASHLOG): raise Halt("STOP: the folder of the crash record is not in this copy")
+@@ -343,7 +354,7 @@
+                     if y in FUNDS and old and not .6 < c * sp / old < 1.6 and (today - d).days <= 5: said.append(f"{y} on {d} moved over 40% and the source names no split: waits"); break
+                     for q in sorted(X):                                     # payouts the source named only after their day was saved: booked now, once
+                         if y in FUNDS and q < d and X[q][1] and K.has("px", q, y) and not K.ex("px", q, y).get("div") and not any(str(q) in K.ex("px", z, y).get("late", []) for z in X): late.append(str(q)); div += X[q][1] / math.prod(X[z][2] for z in X if q < z <= d)
+-                    K.add("px", d, y, float(c), **({"div": div} if div else {}), **({"split": sp} if sp != 1 else {}), **({"late": late} if late else {}))
++                    K.add("px", d, y, float(c), **({"div": div} if div else {}), **({"split": sp} if sp != 1 else {}), **({"late": late} if late else {}), **({"odd": 1} if y in FUNDS and old and not .6 < c * sp / old < 1.6 else {}))
+                 elif any(z > d for z in X) and (today - d).days > 5 or y == "SHRIX" and (today - d).days > GIVEUP and K.num("px", d, "IBIT"): K.add("px", d, y, None)       # the source has later days but not this one: no close exists, nothing is traded in it
+                 else: break                                             # not there yet: later days wait too, so that the order stays
+             d += ONE
+@@ -368,15 +379,24 @@
+             time.sleep(2 * i + 1)
+ def from_coinbase(K, now):
+     last = K.last("cb"); a = utc(last) if last else datetime(START.year, START.month, START.day, tzinfo=UTC) - timedelta(WARM); a = (min(a, now - timedelta(days=2)) - timedelta(hours=12)).replace(minute=0, second=0, microsecond=0)
++    for t in (datetime(START.year, START.month, START.day, tzinfo=UTC) + timedelta(hours=i) for i in range((now.date() - START).days * 24 + 24)):      # a mark that is still missing although later ones are saved: Coinbase had no trade for over 6 hours. It is asked for again
++        if not last or t >= utc(last): break
++        n = t.astimezone(NY)
++        if t.hour % 6 == 0 and not K.has("cb", t.strftime("%Y-%m-%dT%H")) or n.hour in (15, 16) and not K.has("ny", n.date(), str(n.hour)): a = min(a, t - timedelta(hours=60)); break
+     while a < now:
+         b = min(a + timedelta(hours=299), now)
+         r = candles(a, b)
+-        C = {t + 3600: c for t, l, h, o, c, v in r}; e = a; top = datetime.fromtimestamp(max(C, default=0), UTC)
++        C = {t + 3600: c for t, l, h, o, c, v in r if 0 < c < math.inf}; odd = {t for t in C if t - 3600 in C and t + 3600 in C and min(abs(C[t] / C[t + z] - 1) for z in (-3600, 3600)) > .25}      # a single hour over 25% away from both its neighbours is no price: the trade before it, said in the row
++        for t in odd: C[t] = C[t - 3600]
++        e = a; top = datetime.fromtimestamp(max(C, default=0), UTC)
+         while e <= min(b, now, top):                                       # price of the last trade before each mark; an hour without any trade has no candle, then the trade before it (at most 6 hours old)
+             c = next((C[q] for q in range(int(e.timestamp()), int(e.timestamp()) - 7 * 3600, -3600) if q in C), None); n = e.astimezone(NY); late = e - a >= timedelta(hours=7)
++            hole = c is None and now - e > timedelta(days=3)               # 3 days on, a longer silence keeps the trade before it (at most 48 hours old), said in the row
++            if hole: c = next((C[q] for q in range(int(e.timestamp()), int(e.timestamp()) - 49 * 3600, -3600) if q in C), None)
++            x = {"odd": 1} if e.timestamp() in odd else {"hole": 1} if hole else {}
+             if c is not None and (int(e.timestamp()) in C or late):
+-                if e.hour % 6 == 0: K.add("cb", e.strftime("%Y-%m-%dT%H"), "", float(c))
+-                if n.hour in (15, 16): K.add("ny", n.date(), str(n.hour), float(c))
++                if e.hour % 6 == 0: K.add("cb", e.strftime("%Y-%m-%dT%H"), "", float(c), **x)
++                if n.hour in (15, 16): K.add("ny", n.date(), str(n.hour), float(c), **x)
+             e += timedelta(hours=1)
+         a = b; time.sleep(.2)
+ def frozen(): return {f: hashlib.sha256(open(f"{H}/{f}", "rb").read()).hexdigest() for f in ("RULES.md", "mix.py")}
+@@ -408,7 +428,7 @@
+         if (b, m) not in told: print(f"{m}: {b} stands or stood {100 * w:.1f}% under its best")
+ def counted(r):
+     """a remark that counts toward the 5%: not the same rule read from FWD-LONG200, not a silent crash record (booked as zero, never in favour of CORE or GROWTH), not the insurance fund, which no judged account holds"""
+-    return any(x and not x.endswith("the same rule in FWD-LONG200") and x not in ("no crash record", "no close at the source for SHRIX") and not x.startswith("payout of SHRIX ") for x in r["note"].split("; "))
++    return any(x and not x.endswith("the same rule in FWD-LONG200") and x not in ("no crash record", "no close at the source for SHRIX") and not x.startswith(("payout of SHRIX ", "SHRIX moved over 40%")) for x in r["note"].split("; "))
+ def marks(R):
+     for b, (a, z) in STOP.items():
+         pk = MONEY; w = 0.

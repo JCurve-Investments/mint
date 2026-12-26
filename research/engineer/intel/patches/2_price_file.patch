@@ -1,0 +1,42 @@
+# PROPOSAL, not applied. Needs the owner's yes. Apply after 1.
+# Drops zero prices and single false spikes from the downloaded hourly file; a saved event price more than 15% off the corrected file is replaced.
+# A false price in the NEWEST hour can't be seen until the next one arrives. A saved wrong START price is not repaired.
+# It can change later forecasts (cleaner past events and swing), so paper trades can change after a bad price.
+--- a/prices.py
++++ b/prices.py
+@@ -88,6 +88,14 @@
+     raise RuntimeError("; ".join(errors))
+ 
+ 
++def clean_points(points, jump=0.15):
++    """Drop prices that are zero or below, and a single price more than 15% away from BOTH neighbours that agree with each other."""
++    pts = [p for p in points if p[1] and p[1] > 0]
++    far = lambda a, b: abs(a / b - 1) > jump
++    return [p for i, p in enumerate(pts) if not (0 < i < len(pts) - 1 and far(p[1], pts[i - 1][1]) and far(p[1], pts[i + 1][1])
++                                                 and not far(pts[i - 1][1], pts[i + 1][1]))]
++
++
+ def get_history(asset, test_mode, now, force=False):
+     """The hourly price history, downloaded again only if the saved copy is older than about an hour."""
+     if test_mode:
+@@ -98,6 +106,7 @@
+         if hours_between(now, parse_time(saved["downloaded"])) * 60 < HISTORY_REFRESH_MINUTES:
+             return saved
+     points, source = download_history(asset)
++    points = clean_points(points)
+     saved = {"downloaded": now.isoformat(), "source": source, "points": points}
+     path.write_text(json.dumps(saved), encoding="utf-8")
+     return saved
+@@ -210,9 +219,11 @@
+             o["delay_hours"] = round(hours_between(parse_time(ev["first_seen"]), start), 1)
+         for key, hours in CHECKPOINTS.items():
+             when = start + timedelta(hours=hours)
+-            if o.get(key) or now < when + timedelta(minutes=10):
++            if now < when + timedelta(minutes=10):
+                 continue
+             p, _ = price_at(points, when, tolerance_hours=1)       # within an hour of the checkpoint
++            if o.get(key) and not (p and abs((o[key].get("price") or 0) / p - 1) > 0.15):
++                continue                                           # saved already; replaced only if the source has corrected it
+             if p is not None:
+                 o[key] = {"price": p, "move": pct(p, o["start_price"]), "time": when.isoformat()}
+                 added += 1

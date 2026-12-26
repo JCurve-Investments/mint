@@ -1,0 +1,64 @@
+# PROPOSAL, not applied. Needs the owner's yes. THIS CHANGES WHICH EVENTS AND ALERTS EXIST, so it changes later paper trades: start a new count at the change.
+# An article already known (same link, same headline) never starts a second event, even when it comes back with a newer date; the word "false" from the AI counts as no; news dated over an hour in the future is refused.
+# A new headline under an old link still starts an event (39 live cases): often a real update, so that choice is left to the owner.
+--- a/supervisor.py
++++ b/supervisor.py
+@@ -315,6 +315,12 @@
+     return best, best_why
+ 
+ 
++def known_link(story, events):
++    """The event that already holds this very article (same link and same headline), whatever its date says now."""
++    key = (story.get("link"), story["clean_title"])
++    return next((e for e in events if key[0] and any((x.get("link"), x["title"]) == key for x in e["sources"])), None)
++
++
+ NOT_NEWS = re.compile(
+     r"\b(primer|glossary|about us|faq)\b"
+     r"|price, (flows|chart)|flows & assets|etf overview|\boverview$|sec filings?|holdings and flows"
+@@ -666,7 +672,9 @@
+               "joined": 0, "updates_ignored": 0}
+     touched = []
+     for s in stories:
+-        ev, why = find_matching_event(s, memory["events"], now)
++        ev, why = known_link(s, memory["events"]), "the same article"
++        if ev is None:
++            ev, why = find_matching_event(s, memory["events"], now)
+         if ev is None:
+             when = parse_time(s.get("published")) or now
+             ev = {
+--- a/decision.py
++++ b/decision.py
+@@ -206,6 +206,8 @@
+     missing = [k for k in needed if k not in a]
+     if missing:
+         raise RuntimeError(f"the AI's answer is missing: {', '.join(missing)}")
++    for k in ("is_new_event", "send_alert"):
++        a[k] = a[k] is True or str(a[k]).strip().lower() == "true"     # the word "false" is not a yes
+     if a["impact"] not in ("high", "medium", "low"):
+         a["impact"] = "medium"
+     if not a["is_new_event"]:
+--- a/common.py
++++ b/common.py
+@@ -198,8 +198,8 @@
+         age = (now - published).total_seconds() / 3600
+         story["published"] = published.isoformat()
+         story["age_hours"] = round(age, 1)
+-        if age > max_age_hours:
+-            story["reason"] = f"too old ({age:.0f} hours)"
++        if age > max_age_hours or age < -1:
++            story["reason"] = f"too old ({age:.0f} hours)" if age > 0 else "dated in the future"
+             rejected.append(story)
+             continue
+         kept.append(story)
+@@ -245,8 +245,8 @@
+         age = (now - published).total_seconds() / 3600
+         story["published"] = published.isoformat()
+         story["age_hours"] = round(age, 1)
+-        if age > max_age_hours:
+-            story["reason"] = f"too old ({age:.0f} hours)"
++        if age > max_age_hours or age < -1:
++            story["reason"] = f"too old ({age:.0f} hours)" if age > 0 else "dated in the future"
+             rejected.append(story)
+             continue
+         kept.append(story)
