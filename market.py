@@ -356,13 +356,15 @@ def fake_state(now):
                                              "text": "50% of futures volume in rising hours (24 h)"}}}}
 
 
-def news_lens(memory, asset, now):
+def news_lens(memory, asset, now, only_news=False):
     """The third lens: the news. Each event from the last 24 hours with a prediction votes, weighted by how likely
     MINT thinks it is. Returns a vote like the other lenses."""
     score, n = 0.0, 0
     for ev in memory.get("events", []):
         if ev.get("asset") != asset or ev.get("state") in (None, "rejected", "baseline"):
             continue
+        if only_news and ev.get("market_triggered"):
+            continue                                  # made from the two other lenses: counting it here would count them twice
         if hours_between(now, parse_time(ev["first_seen"])) > 24:
             continue
         p = ev.get("prediction") or {}
@@ -380,7 +382,7 @@ def news_lens(memory, asset, now):
 def signal_check(memory, state, asset, now):
     """The private signal check: the 3 lenses side by side. Only says how conditions look, from the data."""
     L = (state.get("lenses") or {}).get(asset) or {}
-    news = news_lens(memory, asset, now)
+    news = news_lens(memory, asset, now, only_news=True)
     votes = {"news": news["vote"], "volume": (L.get("volume") or {}).get("vote", 0),
              "buy_sell": (L.get("buy_sell") or {}).get("vote", 0)}
     ups = sum(1 for v in votes.values() if v > 0)

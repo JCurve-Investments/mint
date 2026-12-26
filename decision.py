@@ -331,7 +331,7 @@ def confidence(pred):
         return "low", "no clear evidence"
     agree = [s for s in sims if (s["d1"] > 0) == (d == "up") and abs(s["d1"]) >= 0.1]
     share = len(agree) / len(sims) if sims else 0
-    if len(sims) >= 4 and share >= 0.75:
+    if len(agree) >= 4 and share >= 0.75:
         return "high", f"{len(agree)} of {len(sims)} similar past events moved this way"
     if len(sims) >= 2 and share >= 0.6:
         return "medium", f"{len(agree)} of {len(sims)} similar past events moved this way"
