@@ -287,13 +287,15 @@ def apply(memory, histories, market_state, now, library_entries=None):
         points = (histories.get(ev["asset"]) or {}).get("points") or []
         o = ev.setdefault("outcome", {})
         r, old = judge(ev, points, now), o.get("result") or {}
-        if r["verdict"] == "no_price" and old.get("final"):
-            r = old                                  # the price file only goes back 30 days: keep the finished result
+        if old.get("final") and (r["verdict"] == "no_price" or not points
+                                 or points[0][0] > parse_time(ev["first_seen"]).timestamp() * 1000):
+            r = old          # the 30-day price file no longer reaches back to the prediction: keep the finished result
         o["result"] = r
         if o.get("effect") in ("right", "wrong", "no_clear_move"):
             o["old_effect"] = o["effect"]            # the old 9-check rule (from the first report), for comparison
-        o["effect"] = EFFECT.get(r["verdict"], r["verdict"])
-        o["effect_reason"] = r["text"]
+        back = "recovered" in r                          # copied back from saved history: kept apart in every count
+        o["effect"] = "recovered" if back else EFFECT.get(r["verdict"], r["verdict"])
+        o["effect_reason"] = f"recovered from saved history: {r['text']}" if back else r["text"]
     return sig
 
 
@@ -309,8 +311,28 @@ def score_of(hit, partial, decided):
     return round((hit + PARTIAL_CREDIT * partial) / decided, 3) if decided else None
 
 
+def is_recovered(ev):
+    """True if the result was lost once and copied back from an earlier saved version (see recover_results.py)."""
+    return bool(((ev.get("outcome") or {}).get("result") or {}).get("recovered"))
+
+
+def recovered_accuracy(events):
+    """The results copied back from saved history, counted apart from the results that were never lost. Forecasts whose
+    numbers were made after the event (the new rules of 17 November) are counted apart again."""
+    def block(evs):
+        n = {v: sum(1 for e in evs if e["outcome"]["result"]["verdict"] == v) for v in ("hit", "miss", "partial", "no_clear_move")}
+        hit, miss, partial = n["hit"], n["miss"], n["partial"]
+        return {"judged": len(evs), "hit": hit, "miss": miss, "partial": partial, "no_clear_move": n["no_clear_move"],
+                "score": score_of(hit, partial, hit + miss + partial)}
+    rec = [e for e in events if is_recovered(e)]
+    late = [e for e in rec if e["outcome"]["result"]["recovered"]["made_after_event"]]
+    return {"total": len(rec), "made_at_the_time": block([e for e in rec if e not in late]),
+            "made_after_the_event": block(late)}
+
+
 def market_accuracy(events):
     """HIT rate of the market-triggered events (volume + buyers/sellers, no news) - kept apart from the news events."""
+    events = [e for e in events if not is_recovered(e)]
     judged = [e for e in events if e.get("market_triggered") and
               ((e.get("outcome") or {}).get("result") or {}).get("verdict") in ("hit", "miss", "partial", "no_clear_move")
               and e["outcome"]["result"].get("final")]
@@ -324,16 +346,16 @@ def market_accuracy(events):
 
 
 def accuracy(events, cloud_start=None):
-    market_part = market_accuracy(events)
+    market_part, recovered = market_accuracy(events), recovered_accuracy(events)
     events = [e for e in events if not e.get("market_triggered")]      # the news events: the main accuracy
     judged = [e for e in events if ((e.get("outcome") or {}).get("result") or {}).get("verdict") in
-              ("hit", "miss", "partial", "no_clear_move") and (e["outcome"]["result"].get("final"))]
+              ("hit", "miss", "partial", "no_clear_move") and (e["outcome"]["result"].get("final")) and not is_recovered(e)]
     count = lambda v: sum(1 for e in judged if e["outcome"]["result"]["verdict"] == v)
     hit, miss, partial, flat = count("hit"), count("miss"), count("partial"), count("no_clear_move")
     decided = hit + miss + partial
     out = {"judged": len(judged), "hit": hit, "miss": miss, "partial": partial, "no_clear_move": flat,
            "hit_rate": round(hit / decided, 3) if decided else None, "score": score_of(hit, partial, decided),
-           "partial_credit": PARTIAL_CREDIT, "market": market_part}
+           "partial_credit": PARTIAL_CREDIT, "market": market_part, "recovered": recovered}
     # same price move = one group
     groups = []
     for asset in ("Bitcoin", "Gold"):

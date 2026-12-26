@@ -33,6 +33,7 @@ def to_signal(ev, now):
     orgs = {s.get("organisation") for s in ev.get("sources") or []
             if s.get("organisation") and (parse_time(s.get("found_at")) or now) <= made}
     news = parse_time(ev.get("earliest_report")) or parse_time(ev.get("first_seen"))
+    result = (ev.get("outcome") or {}).get("result") or {}
     return {
         "event_id": ev["id"], "asset": ev["asset"], "direction": p["direction"], "state": ev.get("state"),
         "factor": ev.get("factor"), "title": (ev.get("title") or "")[:160],
@@ -41,7 +42,7 @@ def to_signal(ev, now):
         "window_hours": float(f.get("window_hours") or 4), "probability": float(f.get("probability") or 0.5),
         "sources": max(len(orgs), 1), "market_triggered": bool(ev.get("market_triggered")),
         "age_min": round(hours_between(now, made) * 60, 1),
-        "outcome": ((ev.get("outcome") or {}).get("result") or {}).get("verdict"),
+        "outcome": "no_price" if "recovered" in result else result.get("verdict"),   # recovered results stay out of the paper reports
     }
 
 
