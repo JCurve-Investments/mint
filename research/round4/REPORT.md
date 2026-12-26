@@ -1,5 +1,7 @@
 # Round IV: remaining gaps, checks and corrections
 
+> **Corrected on 26 December 2026.** The planning level of 12% used below counted one doubt twice. The plan is 14% a year for MINT and 14.5% for the refined form. All planned figures below at 12% are replaced by [explain12/REPORT.md](explain12/REPORT.md). Past figures are unchanged. The words "too friendly" about the old 14% are withdrawn.
+
 25 December 2026. All results are simulated on data up to 30 June 2025. Nothing was traded, and MINT and every running paper test stayed unchanged. A “point” is one percentage point of the account a year. A figure in brackets is the uncertainty.
 
 ## 1. Result in simple words
