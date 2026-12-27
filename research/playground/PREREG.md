@@ -31,3 +31,22 @@ At most four cycles a weakness, each with a new cause, written here first.
 All six = "supported in simulation" and goes into the four versions. Fewer = kept in the ledger with the reason. Corrections = 7 plus later cycles; Holm over them is given beside any claim on real prices.
 ## Stop
 No rule changes after the exam is opened. More histories only while the error is over a third of the effect in question.
+
+## Cycle 1 read (05:53 UTC, training bank, 26 worlds x 160 histories, severity 1; 80 at severity 2) and cycle 2, written before its results
+Autopsy first: the academy's false-breakout world was clockwork. The same falls and rises with irregular lengths cost 3.6% a year with a fall of 18%, not 11.0% and 33%. With regular cycles near 30 days the signal is simply upside down (Bitcoin -83 log points a year while on, +83 while off).
+**F1** +.44 (.12) in A, +.56 in D, but -.39 in B, and keeps only 71 to 83% of the great winners. Why: it is a delay (specialist INFO: 3- and 7-day waits do the same) and true trends pay in their first days too. Rejected as registered. **F2** fails even in A: irregular false starts leave no count to recognise; confirms that the academy's clones learned a clock. **R2** 0. **R1** +.4 crashes, +.2 ordinary and combined, -.5 sideways: it is more size, not better timing (winners kept 115%, losers too). Fails mark 2 narrowly. **S1** -.2 in A and B, +.2 in D: the academy's "+.1 everywhere" does not hold here. **C1** is the surprise: +.46 (.07) A, +.43 (.08) ordinary, +.2 D and F, 0 in C, where it was meant to help. **C2** +.77 (.03) in C, 0 elsewhere.
+A fault of the ruler: a calmer rule is lent money at 1.5% above T-bills to reach equal swing ("small" loses .5 by that alone), and crash dollars don't shrink with it ("small" -1.85 in C). From now on a second reading stands beside it: the wilder of the two is made smaller instead (no loan).
+| Id | Correction | New cause it answers |
+|---|---|---|
+| C1P | placebo: the same cuts as C1, taken from 180 days earlier | is C1 information about now, or only less size? |
+| C1S | size by the mean of the 20-day and the 5-day reading | does the gain need the asymmetry (quick to cut, slow to return)? |
+| N | no crash orders at all | is C2 a cure, or are crash orders just bad in these worlds? |
+| CR | C1 with C2 | they answer different losses (trend size, crash orders) |
+| CRR | C1, C2 and R1 | C1 gives up some of the winners; R1 returns size when an old loss is forgotten |
+| F1R | F1, C1 and R1 | F1's fault is lost winners; the other two may pay for it |
+Choice for development: at most C1 or its better form, C2, CR, CRR, F1R. After development everything is frozen; F1, R1 and S1 go to the exam too, so that failures are measured.
+
+## Development read (seeds 12001, severity 1.5, 160 histories) and freeze, 05:55 UTC, before the exam was opened
+Placebo C1P: 0 where C1 gains, so C1 reads something about now. Size falls when a storm begins and stays down while it lasts. Development repeats training: C1 A +.30 (.08), ordinary +.48, D +.20, F +.23, C -.07; C2 +.63 in C; CR = their sum, winners kept 93 to 96%; CRR +.3 to +1.1 but -.13 sideways, deeper own falls; F1R +.2 to +.5, winners 84 to 91% (mark 3 missed).
+**Frozen (rules.py of this commit): CR = C1 + C2 is the one candidate.** CRR is the reserve form. F1, R1, S1, C1, C2, C1S, F1R go to the exam only to measure. Expected by me: CR holds at about half (+.1 to +.3), C2 depends on whether crashes cluster and on the crash-order model, and on real prices C1 will be within the error (one path; noise in the swing reading alone moves it by .5).
+Exam: 24 worlds x 200 histories, one look, version 6; judged by family and by the five mechanisms (h % 5).

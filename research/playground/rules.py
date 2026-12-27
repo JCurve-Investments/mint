@@ -37,14 +37,22 @@ def _ew(r,L):
     for i in range(1,len(r)): v=r[i]**2 if v!=v else L*v+(1-L)*r[i]**2; o[i]=v**.5
     return o
 def tup(o): return tuple(float((NEW|{k:o[k] for k in o if k in NEW})[k]) for k in NK)
+def fast(q,v,C1):
+    """C1>0 larger of the 20-day and the C1-day reading; C1=-1 placebo: the same cut from 180 days earlier; C1=-2 root of the mean square of both"""
+    if not C1: return v
+    f=ewm(q,5. if C1<0 else C1)
+    if C1==-2: return ((v*v+f*f)/2)**.5
+    z=np.fmax(v,f)
+    if C1==-1: k=np.nan_to_num(z/v,nan=1.); return v*np.r_[np.ones(180),k[:-180]]
+    return z
 def btc2(M,ma=True,ev=True,C1=0,tgt=.4,**o):
     O=tup(o); p=M.p[::6][:-1]; n=len(p); W=np.zeros((4,n)); V=np.zeros(n)
     for h in range(4):
-        q=p[h::4]; v=eng.evol(q); vs=np.fmax(v,ewm(q,C1)) if C1 else v; s=np.zeros(len(q)); s[30:]=q[30:]/q[:-30]-1
+        q=p[h::4]; v=eng.evol(q); vs=fast(q,v,C1); s=np.zeros(len(q)); s[30:]=q[30:]/q[:-30]-1
         W[h]=np.repeat(np.r_[0.,book2(q,s,v,vs,roll(q,200),tgt,365.,ma,ev,False,O)],4)[4-h:][:n]; V[h::4]=np.nan_to_num(v,nan=.04)
     return W.mean(0),V
 def gold2(M,ev=True,C1=0,**o):
-    O=tup({k:o[k] for k in o if k in('brake','R1','R2')}); g=M.g; D=eng.DAYS; c=g.reindex(pd.date_range(g.index[0],D[-1])).ffill(); cv=c.values; s=np.where(roll(cv,50)>roll(cv,200),1.,0.)[(g.index-g.index[0]).days]; v=eng.evol(g.values); vs=np.fmax(v,ewm(g.values,C1)) if C1 else v; A=g.index>=D[0]
+    O=tup({k:o[k] for k in o if k in('brake','R1','R2')}); g=M.g; D=eng.DAYS; c=g.reindex(pd.date_range(g.index[0],D[-1])).ffill(); cv=c.values; s=np.where(roll(cv,50)>roll(cv,200),1.,0.)[(g.index-g.index[0]).days]; v=eng.evol(g.values); vs=fast(g.values,v,C1); A=g.index>=D[0]
     H=book2(g.values[A],s[A],v[A],vs[A],np.full(A.sum(),np.nan),.12,252.,False,ev,True,O); off=(D[0]-g.index[0]).days; di=(g.index-g.index[0]).days.values; ix=np.searchsorted(di,off+np.arange(len(D)),'right')-1; HH=np.r_[np.zeros((~A).sum()),H]; fee=np.exp(.004/365*np.arange(len(D))); return HH[ix],v[ix],cv[off:off+len(D)]*fee,np.isin(off+np.arange(len(D)),di)
 @njit(cache=True)
 def _ny2(dv,f,m,v,vs,wg,pg,ses,ir,ma,ev,mult,O):
@@ -77,7 +85,7 @@ def _ny2(dv,f,m,v,vs,wg,pg,ses,ir,ma,ev,mult,O):
         o[i]=E/e0-1
     return o,W,Gz
 def core2(M,I,ma=True,ev=False,mult=1.,bad=None,res=.2,cr=None,full=False,C1=0,**o):
-    a,b,b2=nyix(len(M.p)); d,f=M.p[a],M.p[b] if bad is None else np.where(bad,M.p[b2],M.p[b]); v=np.nan_to_num(eng.evol(d),nan=.04); vs=np.fmax(v,np.nan_to_num(ewm(d,C1),nan=.04)) if C1 else v
+    a,b,b2=nyix(len(M.p)); d,f=M.p[a],M.p[b] if bad is None else np.where(bad,M.p[b2],M.p[b]); v=np.nan_to_num(eng.evol(d),nan=.04); vs=np.nan_to_num(fast(d,eng.evol(d),C1),nan=.04) if C1 else v
     r,W,G=_ny2(d,f,roll(d,200),v,vs,I.wg,I.pg,I.ses,M.ir,ma,ev,mult,tup(o)); c=.1 if cr is None else cr; y=.6*r+res*M.res+(.2-res)*M.ir+.1*M.ir+c*M.kd+(.1-c)*M.ir; return (y,W,G) if full else y
 SW=NK+['C1','tgt']
 def _in2(M,x,a,cache):
