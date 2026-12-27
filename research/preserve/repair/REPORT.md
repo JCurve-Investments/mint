@@ -75,3 +75,9 @@ Real classes, artificial prices, hour by hour, 82 starting hours over three week
 
 **Limits.** One price for both exchanges; real exchanges close in steps and may also sell the coins; jumps of 2.5 times are invented, so the averages in section 4 say which way the risk points, not how likely it is.
 Files: PLAN.md, lib.py, trace.py, options.py, relatives.py, paper_test.py, paper_paths.py.
+
+## Corrections after review 2
+- The patch **is applied** to the research engine of this branch (not to any paper program). It broke engineer/lab/lab.py, which is mended.
+- Lowest trigger 1.55 to 1.60 times at the edges of every range (1.72 with dollars and Bitcoin's coins there); up to 20 reopenings, not 19.
+- One-market GROWTH also ends below zero (-.08 on average) after a jump to 2.55 times and back after 20 hours. Neither rule is better in general: if the price doubles again, reopening ends at 1.15 and waiting at 1.78; if it falls back, .90 and .52.
+- With 24-hour transfers no path closes twice; over all delays 8 of 621 close 2 to 5 times.

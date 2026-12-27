@@ -7,12 +7,7 @@ def calendar(days):
 NAMES={'1':'1 MINT original','2':'2 MINT refined','3':'3 CORE refined','4':'4 GROWTH refined','5':'5 Full trend + crash','6':'6 the same, corrected brake'}
 V2={'2':('m',dict(crash=0)),'4':('l',dict(k=.9)),'5':('l',{}),'6':('e',{}),'L':('l',dict(crash=0))}
 # structural repairs (existing parts only); filled in the cycles, see REPORT.md
-def _patched():
-    """repair A: eng._v2 with one rule changed: after a forced closing the short is reopened only when the refill has arrived"""
-    import inspect; t=inspect.getsource(eng._v2.py_func).replace('@njit(cache=True)\n','').replace('def _v2','def _v2r')
-    for a,b in((' closed=True; fix=i+1',' closed=True; due=i+int(delay); fix=due+1; nope=fix; wait=True'),('if live and (h%6==0 or i==fix):','if live and (h%6==0 or i==fix) and i>=nope:'),('dlow=1.; sc=0.; E0=1.','dlow=1.; sc=0.; E0=1.; nope=-1')): assert t.count(a)==1,a; t=t.replace(a,b)
-    d=dict(np=np); exec(t,d); return njit(d['_v2r'])
-_v2r=_patched()
+_v2r=eng._v2                                                                 # repair A is the engine's own default since 27 December 2026 (preserve/repair): no short until the refill has arrived
 REP={'5b':('l',dict(S=.30)),'2A':('m',dict(crash=0,fn=_v2r)),'6A':('e',dict(fn=_v2r)),'6B':('e',dict(S=.30,fn=_v2r)),'6C':('e',dict(S=.30,crash=.05,fn=_v2r)),'E':('e',dict(crash=0))}
 SIX=list('123456'); ORDER=SIX+['L']+list(REP)
 _ny0=eng.ny; LATE=dict(on=None)

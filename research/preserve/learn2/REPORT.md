@@ -84,3 +84,9 @@ In the playground's old worlds the table also holds (weak 48, 77, 55%; reversal 
 
 ## Limits
 The worlds are relatives of those P1 was built in, and assume lessons that last for years. D was prompted by a day in the used-up past; its limit was reasoned, not tuned, and no other value was tried. A planted lesson does not change the trend signals. C is not empty of information even without a lesson. The 200-day-rule book is close to version 6's Bitcoin half, not identical. Gold worlds: not run. A learner that splits each situation into "halved" and "not halved" might join P1's and L2's strengths: **idea only, not built**. One author, no second reader.
+
+## Corrections after review 2
+- "Too small to pay" is too strong for Bitcoin: **too small to see**. The limit for Bitcoin alone is 2.2 points, with a one-in-four chance of more than 1.8.
+- One day may change the odds at most 2.7 times against "worth nothing"; between a plus and a minus size 7.4 times.
+- The belief jumps of 35 and 36 are the first reading after 100 held days. Later jumps over 8 points: 1, 0 and 14% of histories.
+- Review 2 found the abilities again on its own seeds: weak lesson in use 41 to 69% and 43 to 76%, reversal noticed after 5 to 6 months instead of 40 to 47.

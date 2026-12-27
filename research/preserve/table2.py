@@ -27,7 +27,7 @@ def swap(T,D,crash,ords):
     for v in '2346':
         m=D[D.ver==v].groupby(['fam','name']).agg(ret=('ret','mean'),fall=('fall','median'))
         for n in dict.fromkeys(D.name):
-            if n[0]=='k' or n=='base': continue
+            if n[0]=='k' or n=='base' or ('calm_crash',n) not in m.index and (crash,n) not in m.index: continue
             r=dict(ver=v,name=n,crash_fall=m.fall[crash,n],was=m.fall[crash,'base'])
             for q in('k','kb'):
                 S=['base']+[z for z in dict.fromkeys(D.name) if z.rstrip('0123456789')==q]
