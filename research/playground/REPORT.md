@@ -1,6 +1,6 @@
 # Weakness playground, 27 December 2026
 
-**Result: MINT is better understood and no more profitable. Fifteen corrections were tried and none passed every check, so I recommend no new paper test and no change to any version.** The planning figures stay: refined MINT 14.5% a year with a fall of about 19%, full trend 14.3% and 17%.
+**Result: MINT is better understood and no more profitable. Thirteen corrections were tried and none passed every check, so I recommend no new paper test and no change to any version.** The planning figures stay: refined MINT 14.5% a year with a fall of about 19%, full trend 14.3% and 17%.
 
 The training used existing parts only. Every rule was written down before its results. The hidden examination was opened once. No price from July 2025 or later was used. "Fall" means the drop from a peak, in % of the account. Made-up markets show how a rule behaves; they never prove profit.
 
@@ -13,7 +13,7 @@ I rebuilt the academy's result: a loss of 10.4% a year and a typical fall of 32.
 | Which half lost? | Bitcoin. Without it the account earns 2.5% a year with a fall of 5%. |
 | What did the trades do? | About 25 a year for each Bitcoin rule, half of them 4 days or shorter, 24% won. |
 | Trades that never rose | 8.7 of the 13.0 points a year lost on Bitcoin |
-| Trades that rose, then fell (late exits) | 7.3 points lost. Winners gave back 3.2. |
+| Trades that rose, then fell (late exits) | 7.3 points lost. The winners earned back only 3.2. |
 | Trading costs | 1.3 points a year |
 | Crash orders | Almost nothing (0.3 points) |
 | The brake | It helped. Without it the loss is 20.4% a year and the fall 53%. |
@@ -78,6 +78,8 @@ Gain in points a year after both sides are given the same swing. The possible er
 
 **Combined worst cases.** The worst realistic market was a calm period, full size, then a fall of up to 39% in one day with gold falling too. Full Trend's typical fall there is 34% and the deepest 61%. No correction helped much. At 70% size the typical fall is 25%, and with half the crash orders as well it is 21%.
 
+**The smaller start has a dark side.** It lost 0.6 to 1.1 points a year in crash markets, because it is at full size when a long rise breaks.
+
 **Ninety percent of great winners.** The smaller start kept 88% on the real past and 71 to 85% in most made-up markets, so it misses your mark. The reviewer advises reading this mark together with total profit, because a smaller MINT misses it too.
 
 ## 6. All four versions, before and after
@@ -115,12 +117,7 @@ So more than half of the weakness was the program's own fault. On real prices it
 
 ## 8. Price of protection
 
-| Size of Full Trend | Return since 2020 / worst fall |
-|---|---|
-| Unchanged | 27.4 / 9.6 |
-| Smaller start | 26.3 / 7.8 |
-
-The smaller start gave up 1.1 points a year since 2020 but 3.4 points since 2015, where the fall hardly improved (11.8 to 11.1).
+On real prices the smaller start cost Full Trend 1.1 points a year since 2020, for a worst fall of 7.8% instead of 9.6%. Since 2015 it cost 3.3 points, and the fall hardly improved (11.8% to 11.1%).
 
 The planned balance of return and fall does not move:
 
@@ -145,4 +142,4 @@ The planned balance of return and fall does not move:
 
 **No new paper challenger is recommended and no decision is needed from you.** The paper tests that start on 1 January are the next real evidence.
 
-**Not done:** a second person's test of four minor corrections, and an exam for the versions in the attacker's markets with a repaired simulator for swings, which calm down too quickly in my markets.
+**Not done:** a second person has not rebuilt four of the minor corrections. Swings also calm down faster in my markets than in real ones, which may have hurt the quicker storm cut.
