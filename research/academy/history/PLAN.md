@@ -1,0 +1,34 @@
+# HISTORY: plan (written 26 December 2026, before any result of my own)
+I have read the earlier reports (engineer, core, rebuild, partials, falls, decide, round4/final) and know their numbers. I have not opened research/academy/PREREG.md. Not repeated here because closed: exits and give-back (decide 3), selling at 4% down (falls F3), whether warnings raise the chance of a fall (falls F4/F5), five rules for missed rises (partials 2), brake "cost" (partials 2), weights (partials 4).
+**New here:** version 6 with every layer; a trade book; whether clues separate losers from winners *per trade*, out of sample, with power.
+
+## Questions
+A. What did each trade earn, and in what state was it opened? B. What made each fall, each missed rise, each top winner? C. Could a losing trade have been told from a winning one with what was known? D. When does each part work and fail, and why? E. Does anything justify a correction (at most three, one setting each)?
+
+## Fixed definitions
+- Data to 30 June 2025, start 1 October 2015, programs eng.py/cand.py unchanged; version 6 = `v2(M,I['e'])`, version 2 = `v2(M,I['m'],crash=0)`. Funding 3% in the account (house basis); real funding (since 2020) only as a clue and in the failure map.
+- **Ledger lines:** a copy of `_v2` with running sums per line: Bitcoin price, gold price, funding, interest, fund fees, crash orders, trading costs. Must equal the change of E to 1e-9.
+- **Bitcoin layers** in this order: signal at full size; size by swing; 200-day rule; brake; cap .85; band and waiting; account zone (what the account held against .5 x books). Gold the same without the 200-day rule. Sum = Bitcoin (gold) price line. The order matters and is not varied.
+- **Trade** = one book's unbroken holding. **Episode** = unbroken time in which at least one of the four books holds. Points = sum of daily or 6-hour share of the account x move (not compounded), costs = account cost formula on the book's own trades. Zone trades, coin moves and fund fees stay on the account, in a reconciliation row.
+- **Fall** = high to low at midnight closes, 4% or more, until the old high returns; the points are dollars / E at the high, so they add to the fall. **Missed rise** = zigzag 10% up / 10% down on daily closes, version 6 caught less than half of a full half. Split: late (no purchase yet), out early, size, 200-day, brake, cap, band and zone.
+- **Four causes, by points, so that they add up.** Bitcoin and gold loss on days beyond 2.5 daily swings = *missing information* (nothing in the price announced it; the test in C checks that). Other loss in a trade that had at some time been up by 1 daily swing x root(10) or more = *the strategy itself* (it pays back profit by design). Other loss in a trade never that far up = *market conditions* (no trend there). Costs, band, cap, account zone, fees, interest = *implementation*. For missed rises: late + out early = strategy; size, 200-day, brake = strategy's safety parts; cap, band, zone, costs = implementation.
+
+## C. Avoidability test
+- **At entry, unit = Bitcoin episode** (four books counted once), outcome = points net of its costs. 11 clues: swing; swing against 20 days earlier; trend strength (30-day move in swings); 90-day move in swings; distance from the 200-day average; days since the 30-day low (age); volume (GBTC dollar volume 5 days / 60 days, up to the day before; no exchange volume is on disk); gold's trend (distance of 50- from 200-day average); result of the previous episode; days since the last exit; funding of the last 7 days (2020 on only). A 12th: all of them together (equal-weight vote of the signs learned).
+- **During the trade, unit = held day,** outcome = the day's Bitcoin points. The same clues measured daily, but age = days since the first purchase, and instead of the last two: open profit of the episode in swings; fall of price from the best since entry in swings. Plus the vote.
+- **Rule tested:** halve the holding when the clue lies in its bad third. Which third is bad (top or bottom) and its border come from the other eras (leave one era out). Eras: Oct 2015-2017, 2018-19, 2020-21, 2022-23, 2024-June 2025. Also walk-forward (border and side from earlier eras only, starting with the second), shown beside.
+- **Number:** points a year saved in losing trades, points a year lost in winning ones, net. A random halving of the same trades loses half their average profit; **skill = net less that.** Null: clue values permuted over episodes (entry) or shifted round the held days by at least 30 days (during), the learning step repeated. 1,000 draws, one-sided p, Holm over 12 and 13.
+- **Power** = 2.49 x the null's spread (5% one-sided, 80%), in points a year and at the Holm border.
+- **"Looks useful"** = p below .10 before correction. If none, the two best are taken on anyway. On ten coins and 152 futures, funds, indexes and currencies (Yahoo kinds "other" and SI=F; no shares, no Bitcoin, no gold), same 30-day rule at daily closes, side taken from Bitcoin, border = the market's own past third (after 250 held days for funds, 150 for coins). Number: Sharpe of flagged less unflagged held days (each day divided by its swing), mean over markets; error from 91-day date blocks. Pass: right sign and beyond 1.96 errors in coins *and* others.
+- Same entry test for gold is description only (few trades).
+
+## D. Failure map
+Calendar quarters by hindsight: Bitcoin up over 20%, within 20%, down over 20%; gold 4%. Per part: points a year, number of quarters and of separate runs of quarters, share of good quarters, and mean over error. "Succeeds" mean/error above 2, "fails" below -2, otherwise "mixed". Brake: per switch-on event. Crash orders: per recorded day. Reserve: months. 50/50: days both halves lose against chance.
+
+## E. Correction bar
+Only (a) a clue that passes C on Bitcoin after Holm and on both other groups, or (b) a fault of implementation with a mechanism that is arithmetic, or (c) a risk repair whose cost is stated. Otherwise: none.
+Words as in the brief. Any change is noted here with the time.
+
+## Added after seeing the results of B to D (17:59, exploratory by definition)
+The two largest costs of the brake and of the 200-day rule fall on the same date (February to May 2019). Question S: how much of their cost comes from both halving the same position at once (a quarter left)? One variant, no other: **halve once** (half if either is on). Described on Bitcoin; tested on ten coins and the 153 other markets (coin rule, daily closes, Sharpe gain; the same comparison on shuffled days is subtracted because a rule that looks at its own losses is mismeasured, see partials). Pass for a *suggestion*: real less shuffled above 0 in coins and others with the error stated. Correction of a count: "other" + SI=F is 153 markets, not 152.
+A planted clue checks that the entry test can find what the power figure says it can.
