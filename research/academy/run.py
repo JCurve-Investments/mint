@@ -33,7 +33,7 @@ def one(M,x,ver,sw,cache):
     else:
         S=None; Sv=a.get('S',.375)
         if a.get('P1'): c=np.r_[0,np.cumsum(f)]; n=len(f); j=np.arange(n); b=np.maximum(j-30,0); m=np.where(j>0,(c[j]-c[b])/np.maximum(j-b,1),.03); S=np.where(m>ir*365,.375,.30)
-        L=ledger(M,I,S,cr,bool(a.get('refill')),**(dict(k=a.get('k',1.),coins=Sv,crash=crash,mult=mult)|x['ev']))
+        L=ledger(M,I,S,cr,a.get('refill',1),**(dict(k=a.get('k',1.),coins=Sv,crash=crash,mult=mult)|x['ev']))
         E=L[:,CI]; r=E[1:]/E[:-1]-1
         if hurt is not None: r=r-(hurt-1)*np.diff(L[:,CO])/E[:-1]
         e=dict(closed=L[-1,CC]-L[S0,CC],turn=(L[-1,CT]-L[S0,CT])/(len(r)-S0)*365,use=100*np.mean(((np.abs(L[:,5]+L[:,6]+L[:,7])+L[:,8])/E)[S0:-1]),cash=100*((L[:,CQ]+np.minimum(L[:,CD],0))/E)[S0:].min(),cost=100*np.mean(np.diff(L[S0:,CO])/E[S0:-1])*365)

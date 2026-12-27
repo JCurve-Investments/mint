@@ -1,0 +1,46 @@
+--- a/research/refine/forward/refined.py
++++ b/research/refine/forward/refined.py
+@@ -53,6 +53,7 @@
+         self.want_gold = self.w = 0.             # sizes last traded
+         self.bare = False                        # closed by an exchange and not opened again yet
+         self.due = None                          # hour number at which an ordered move arrives
++        self.wait, self.next = False, 0          # after a forced closing: wait for the refill; when a refill ordered now would arrive
+         self.cost = 0.
+         self.moves = self.closed = self.orders = 0
+         self.low = 9.
+@@ -88,6 +89,8 @@
+ 
+     def bitcoin(self, px, w, vol, midnight, gap=None):
+         """Correction of the coins (00:00 only), then the contract. gap: price really paid over the slot's price, if Best MINT traded."""
++        if self.wait:                                                         # closed by an exchange: nothing is sold again before the money is there
++            return
+         p, E = self.p, self.value(px)
+         S, tc = (self.cx + self.ck) * px, 0.
+         if midnight and abs(S - p["coins"] * E) > p["zone_coins"] * E:
+@@ -138,7 +141,7 @@
+         p = self.p
+         if self.due is None or hour < self.due:
+             return
+-        E, self.due = self.value(px), None
++        E, self.due, self.wait = self.value(px), None, False
+         if abs(self.dollars) > p["zone_dollars"] * E:
+             self.cash += self.dollars
+             self.dollars = 0.
+@@ -167,7 +170,8 @@
+                 self.dollars += self.q * (x - m) - k
+                 self.cost += k
+                 self.q = 0.
+-                self.bare = True
++                self.bare = self.wait = True
++                self.due = self.next if self.due is None else self.due
+         self.dollars += self.q * (mx - m) - self.q * m * fund / 8760
+         self.cash += self.cash * bill / 24 - self.ck * px * p["coin_fund_fee"] / 8760 - self.g * self.gpx * p["gold_fee"] / 8760
+         if self.dollars < 0:
+@@ -263,6 +267,7 @@
+                 a.gold(p[0], pending[b])
+             pending[b] = None
+             for h in range(24):
++                a.next = 24 * (i + (arrival(d) - d).days) + CHECK_HOUR
+                 if h % 6 == 0:
+                     a.bitcoin(p[h], r["size"][h // 6], r["vol"][h // 6], h == 0, r["gap"][h // 6])
+                 if h == CHECK_HOUR:

@@ -43,12 +43,12 @@ def gold_book(M,ev=False,brake=.15):
     g=M.g; c=g.reindex(pd.date_range(g.index[0],DAYS[-1])).ffill(); s=(c.rolling(50).mean()>c.rolling(200).mean()).reindex(g.index).astype(float).values; v=evol(g.values); a=g.index>=D0; H=book(g.values[a],s[a],v[a],np.zeros(a.sum(),bool),.12,252.,False,ev,brake,True)[0]
     fee=np.exp(.004/365*(DAYS-DAYS[0]).days.values); return pd.Series(H,g.index[a]).reindex(DAYS).ffill().fillna(0).values,pd.Series(v,g.index).reindex(DAYS,method='ffill').values,c.reindex(DAYS).values*fee,DAYS.isin(g.index)
 # ------------------------------------------------ version 2, hourly, a place for every dollar
-P0=dict(k=1.,S=.375,X=.24,Dt=0.,zc=.0375,zn=.02,zg=.02,zd=.05,lo=.20,hi=.312,crash=.10,pot=0.,sh=0.,hair=.95,mm=.01,delay=24,mult=1.,cf=.0005,slip=.0003,sv=.02,cx=.0010,ckf=.0005,both=.0002,ffee=.0025,gfee=.001,gc=.0005,bor=.05,ev=-1,phi=0.,evK=0.,fa=-1,fb=-1); KEYS=list(P0)
+P0=dict(k=1.,S=.375,X=.24,Dt=0.,zc=.0375,zn=.02,zg=.02,zd=.05,lo=.20,hi=.312,crash=.10,pot=0.,sh=0.,hair=.95,mm=.01,delay=24,mult=1.,cf=.0005,slip=.0003,sv=.02,cx=.0010,ckf=.0005,both=.0002,ffee=.0025,gfee=.001,gc=.0005,bor=.05,ev=-1,phi=0.,evK=0.,fa=-1,fb=-1,refill=1.); KEYS=list(P0)    # refill 1: after a forced closing no short before the money is there; 0: as until 27 December 2026; 2: option, see below
 COL='E T K N D cx ck q G cost turnb turng moves closed low peakfall short_cash S_X'.split()
 @njit(cache=True)
 def _v2(p,H,L,wb,vb,wg,pg,ses,ir,fund,kd,km,shd,glow,a):
-    k,aS,aX,Dt,zc,zn,zg,zd,lo,hi,crash,pot,sh,hair,mm,delay,mult,cf,slip,sv,fcx,fck,both,ffee,gfee,gc,bor,ev,phi,evK,fa,fb=a
-    n=len(pg); R=np.zeros((n+1,18)); T=1.; D=cx=ck=q=g=K=N=0.; due=-1; fix=-1; off=-1; wait=False; cost=tb=tg=mv=cl=0.; pk=1.; pf=0.; aS*=k; aX*=k; Dt*=k; zc*=k; zn*=k; zg*=k; zd*=k; lo*=k; hi*=k; dlow=1.; sc=0.; E0=1.
+    k,aS,aX,Dt,zc,zn,zg,zd,lo,hi,crash,pot,sh,hair,mm,delay,mult,cf,slip,sv,fcx,fck,both,ffee,gfee,gc,bor,ev,phi,evK,fa,fb,refill=a
+    n=len(pg); R=np.zeros((n+1,18)); T=1.; D=cx=ck=q=g=K=N=0.; due=-1; fix=-1; off=-1; wait=False; cost=tb=tg=mv=cl=0.; pk=1.; pf=0.; aS*=k; aX*=k; Dt*=k; zc*=k; zn*=k; zg*=k; zd*=k; lo*=k; hi*=k; dlow=1.; sc=0.; E0=1.; bare=False; came=True      # bare: closed by the exchange and not yet back in full; came: a transfer has arrived since
     for i in range(24*n+1):
         d=i//24; h=i%24; P=p[i]; frz=fa<=i<fb; G=g*pg[d-1] if d>0 else 0.
         if h==0 and d>0:
@@ -60,19 +60,25 @@ def _v2(p,H,L,wb,vb,wg,pg,ses,ir,fund,kd,km,shd,glow,a):
         if i<24*n:
             if i==0: c=aS*fck; ck=aS/P; T-=aS+c; cost+=c; due=0; N=pot; T-=pot
             E=T+D+K+N+(cx+ck)*P+G; tc=0.; live=i>=off
+            if refill>1 and bare and not came and live and (h%6==0 or i==fix):         # option, off: until the money comes sell the coins there that the rules don't want
+                y=min(max((cx+ck)*P-.5*k*wb[i//6]*E,0.),cx*P); c=y*(fcx+slip+sv*vb[i//6])*mult; cx-=y/P; D+=y-c; cost+=c; E-=c
             if h==0 and abs((cx+ck)*P-(aS if live else .5*k*wb[i//6]*E/E)*E)>zc*E and not wait:         # coins back to their share
                 tc=(aS if live else .5*k*wb[i//6])*E-(cx+ck)*P; c=abs(tc)*both*mult; cost+=c; T-=c
                 if tc<0:                                                     # R1: exchanges keep up to C, the rest leaves the coin funds
                     y=min(-tc,max(cx*P-aX*E,0.)); z=0. if frz else min(-tc-y,ck*P); y=min(-tc-z,cx*P); c=(y*fcx+z*fck)*mult; cx-=y/P; D+=y-y*fcx*mult; ck-=z/P; T+=z-z*fck*mult; cost+=c; tc=-(y+z)
                 else: y=min(tc,max(D,0.)); z=0. if frz else min(tc-y,max(T+K,0.)); cx+=y/P; D-=y*(1+fcx*mult); ck+=z/P; T-=z*(1+fck*mult); cost+=(y*fcx+z*fck)*mult; tc=y+z
-            if live and (h%6==0 or i==fix):
-                j=i//6; S=(cx+ck)*P; X=.5*k*wb[j]*E; new=wb[j]!=(wb[j-1] if j else 0.) or i==fix; gap=S-tc+q*P-X
+            if live and (h%6==0 or i==fix) and came:
+                j=i//6; S=(cx+ck)*P; X=.5*k*wb[j]*E; new=wb[j]!=(wb[j-1] if j else 0.) or i==fix or bare; gap=S-tc+q*P-X
+                if bare:                                                     # not in range yet: only the short that the coins and dollars there carry at the lower limit
+                    bare=D<-zd*E or cx*P<lo*E
+                    if bare: X=max(X,S-max(hair*cx*P+min(D,0.),0.)*aS/(hair*lo))
                 if new or tc!=0. or (h==0 and abs(gap)>zn*E):
                     if not new and abs(gap)<=zn*E: X=S-tc+q*P
                     t=X-S-q*P; net=abs(t+tc); c=(abs(t)*cf+net*(slip+sv*vb[j]))*mult; D-=c; cost+=c; q+=t/P; tb+=net/E; sc=X/E
             if live and h==0 and due<0 and (abs(D-Dt*E)>zd*E or cx*P<lo*E or cx*P>hi*E): due=i+int(delay)
             if due>=0 and i>=due and live and not frz:
                 due=-1; wait=False
+                if bare: came=True; fix=i+1
                 if abs(D-Dt*E)>zd*E:
                     t=D-Dt*E
                     if t<0: t=-min(-t,max(T+K,0.))
@@ -93,7 +99,7 @@ def _v2(p,H,L,wb,vb,wg,pg,ses,ir,fund,kd,km,shd,glow,a):
         if q!=0.:
             closed=False
             for x in(H[i],L[i]):
-                if q!=0. and hair*cx*x+D+q*(x-P)<mm*abs(q)*x: D+=q*(x-P)-.01*abs(q)*x; q=0.; cl+=1; closed=True; fix=i+1
+                if q!=0. and hair*cx*x+D+q*(x-P)<mm*abs(q)*x: D+=q*(x-P)-.01*abs(q)*x; q=0.; cl+=1; closed=True; fix=i+1; bare=refill>0; came=not bare; due=i+int(delay) if bare else due; wait=wait or bare
             D+=q*(p[i+1]-P)
         D-=q*P*fund[d]/8760; r=ir[d]; T+=T*r/24 if T>0 else T*(r+bor/365)/24
         if D<0: D+=D*(r/24+bor/8760)

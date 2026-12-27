@@ -1,0 +1,10 @@
+import sys,itertools; from own import *; sys.path.insert(0,'/home/user/mint/research/preserve'); from table2 import load,swap; sys.path.insert(0,'/home/user/mint/research/playground/review_a'); import attack
+n=0; dd=[]; L=[]; first=[]; cr=[]; noc=[]
+ev=[]; perh=[]
+for h in range(5000,5060):
+    M,x=attack.make('cap_and_gap',h); c={}; r,hold=one3(M,x,'6',{},c); r0,_=one3(M,x,'6',dict(crash=0.),c); P=M.p; H=sorted(set(d-attack.PRE for d in x['hostile'][::2])); H=[d for d in H if S0<=d<len(r)-3]; perh.append(len(H)); e=np.r_[1,np.cumprod(1+r[S0:])]; f=1-e/np.maximum.accumulate(e); t=int(np.argmax(f)); s=int(np.argmax(e[:t+1])); k=sum(s-1<=d-S0<=t for d in H); L.append((f.max()*100,k,t-s))
+    for d in H: i=24*d; ev.append((100*(1-P[i:i+48].min()/P[max(i-1,0)]),-100*(np.prod(1+r[d:d+2])-1),-100*(np.prod(1+r0[d:d+2])-1),-10*M.kd[d:d+2].sum()))
+E=np.array(ev); L=np.array(L); print('crashes a history %.1f'%np.mean(perh),'| Bitcoin fall mean %.0f'%E[:,0].mean(),'| account loss mean %.1f worst %.1f'%(E[:,1].mean(),E[:,1].max()),'without crash orders %.1f'%E[:,2].mean(),'crash orders %.1f'%E[:,3].mean(),'| typical worst fall %.1f'%np.median(L[:,0]),'crashes inside it: mean %.1f'%L[:,1].mean(),'one or none',np.mean(L[:,1]<=1).round(2),'days from peak to low',np.median(L[:,2]))
+for q in(0,1,2,3,4,5): print(q,'crashes inside the worst fall:',(L[:,1]==q).sum(),'histories, fall',np.round(np.median(L[L[:,1]==q,0]),1) if (L[:,1]==q).any() else '',end=' ; ')
+F=pd.read_csv('../out/forensic.csv'); F=F[F.v==6].set_index('S').fall; from math import factorial as f_
+key=lambda S:'()' if not S else '('+', '.join(map(str,S))+(',)' if len(S)==1 else ')'); print('\nShapley, own sums',[round(sum(f_(n)*f_(4-n)/120*(F[key(S)]-F[key(tuple(sorted(S+(i,))))]) for n in range(5) for S in itertools.combinations([j for j in range(5) if j!=i],n)),1) for i in range(5)],'first removed',[round(F['()']-F[key((i,))],1) for i in range(5)],'last removed',[round(F[key(tuple(j for j in range(5) if j!=i))]-F[key((0,1,2,3,4))],1) for i in range(5)])
