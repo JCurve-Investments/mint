@@ -2,11 +2,11 @@
 import sys; sys.path.insert(0,'/home/user/mint/research/academy')
 from run import *
 import base
-NEW=dict(brake=.15,E=0.,F1=0.,F2=0.,R1=0.,R2=0.); NK=list(NEW)      # F1 strength (in usual 30-day swings) at full size; F2 flips in 90 days; R1 days of the brake's memory; R2 brake reads a book without brake
+NEW=dict(brake=.15,E=0.,F1=0.,F2=0.,R1=0.,R2=0.,LA=0.); NK=list(NEW)      # F1 strength (in usual 30-day swings) at full size; F2 flips in 90 days; R1 days of the brake's memory; R2 brake reads a book without brake
 @njit(cache=True)
 def book2(p,s,v,vs,m,tgt,ppy,ma,ev,lag,O):
     """p prices, s 30-day move or signal, v day swing, vs swing used for the size, m 200-day average"""
-    brake,Ez,F1,F2,R1,R2=O; n=len(p); H=np.zeros(n); es=np.ones((2,n)); e=np.ones(2); k=np.ones(2); h=np.zeros(2); held=np.zeros(2); pb=np.zeros(2); pl=False; pf=1.; sig=was=False; fl=np.zeros(n)
+    brake,Ez,F1,F2,R1,R2,LA=O; ok=False; n=len(p); H=np.zeros(n); es=np.ones((2,n)); e=np.ones(2); k=np.ones(2); h=np.zeros(2); held=np.zeros(2); pb=np.zeros(2); pl=False; pf=1.; sig=was=False; fl=np.zeros(n)
     for i in range(n):
         f2=1.
         if Ez>0 and v[i]==v[i]: sig=True if s[i]>Ez*v[i] else False if s[i]<-Ez*v[i] else sig
@@ -14,6 +14,7 @@ def book2(p,s,v,vs,m,tgt,ppy,ma,ev,lag,O):
         fl[i]=fl[i-1]+(sig!=was) if i else 0.; was=sig
         if F2>0 and i>90 and fl[i]-fl[i-90]>=F2: f2=.5
         lo=bool(ma and m[i]==m[i] and p[i]<m[i])
+        if LA>0: ok=sig and (ok or (v[i]==v[i] and s[i]>=F1*v[i]*30**.5))                    # the doubt is lifted once in a trade
         for c in range(1,-1,-1):                                                          # c=1 the shadow book without brake, c=0 the book
             if c==1 and R2==0: continue
             if i: e[c]*=1+(held[c] if lag else h[c])*(p[i]/p[i-1]-1)
@@ -22,7 +23,7 @@ def book2(p,s,v,vs,m,tgt,ppy,ma,ev,lag,O):
             w=0.
             if sig and v[i]==v[i]:
                 w=min(tgt/(vs[i]*ppy**.5),1.)
-                if F1>0: w*=min(s[i]/(F1*v[i]*30**.5),1.)
+                if F1>0 and not ok: w*=min(s[i]/(F1*v[i]*30**.5),1.)
                 w=min(w*(.5 if b else 1.)*(.5 if lo else 1.)*f2,.85)
             go=abs(w-h[c])>.2 or (w==0 and h[c]>0) or (ma and lo!=pl and w!=h[c]) or (f2!=pf and w!=h[c]) or (ev and w>0 and (h[c]==0 or (1. if b else 0.)!=pb[c]))
             if go: h[c]=w
@@ -57,7 +58,7 @@ def gold2(M,ev=True,C1=0,**o):
 @njit(cache=True)
 def _ny2(dv,f,m,v,vs,wg,pg,ses,ir,ma,ev,mult,O):
     """CORE's New York account with the same switches (academy _ny)"""
-    brake,Ez,F1,F2,R1,R2=O; n=len(f); o=np.zeros(n); W=np.zeros(n); Gz=np.zeros(n); es=np.ones((2,n)); E=1.; b=g=0.; e=np.ones(2); k=np.ones(2); h=np.zeros(2); pb=np.zeros(2); pl=False; pf=1.; sig=was=False; fl=np.zeros(n); lg=0.
+    brake,Ez,F1,F2,R1,R2,LA=O; ok=False; n=len(f); o=np.zeros(n); W=np.zeros(n); Gz=np.zeros(n); es=np.ones((2,n)); E=1.; b=g=0.; e=np.ones(2); k=np.ones(2); h=np.zeros(2); pb=np.zeros(2); pl=False; pf=1.; sig=was=False; fl=np.zeros(n); lg=0.
     for i in range(n):
         e0=E
         if i: rb=f[i]/f[i-1]-1; rg=pg[i]/pg[i-1]-1; W[i]=b/E; Gz[i]=g/E; E+=b*rb+g*rg+(E-b-g)*ir[i]-(b*.0025+g*.001)*mult/365; b*=1+rb; g*=1+rg; e[0]*=1+h[0]*rb; e[1]*=1+h[1]*rb
@@ -68,11 +69,12 @@ def _ny2(dv,f,m,v,vs,wg,pg,ses,ir,ma,ev,mult,O):
             if Ez>0: sig=True if x>Ez*v[i] else False if x<-Ez*v[i] else sig
             else: sig=dv[i]>dv[i-30]
             fl[i]+=sig!=was; was=sig; f2=.5 if F2>0 and i>90 and fl[i]-fl[i-90]>=F2 else 1.; lo=bool(ma and m[i]==m[i] and dv[i]<m[i]); new0=False
+            if LA>0: ok=sig and (ok or x>=F1*v[i]*30**.5)
             for c in range(1,-1,-1):
                 q=1 if R2>0 else 0; B=False if c==1 else e[q]<(1-brake)*k[q]; w=0.
                 if sig:
                     w=min(.4/(vs[i]*365**.5),1.)
-                    if F1>0: w*=min(x/(F1*v[i]*30**.5),1.)
+                    if F1>0 and not ok: w*=min(x/(F1*v[i]*30**.5),1.)
                     w=min(w*(.5 if B else 1.)*(.5 if lo else 1.)*f2,.85)
                 new=abs(w-h[c])>.2 or (w==0 and h[c]>0) or (ma and lo!=pl and w!=h[c]) or (f2!=pf and w!=h[c]) or (ev and w>0 and (h[c]==0 or (1. if B else 0.)!=pb[c]))
                 if new: h[c]=w
@@ -115,4 +117,4 @@ def one2(M,x,ver,sw,cache):
     if hurt is not None: r=r-(hurt-1)*np.diff(L[:,CO])/E[:-1]
     e=dict(turn=(L[-1,CT]-L[S0,CT])/(len(r)-S0)*365,cost=100*np.mean(np.diff(L[S0:,CO])/E[S0:-1])*365,use=0.,cash=0.)
     return r,I.wb.reshape(-1,4).mean(1)*a.get('k',1.),e
-C_={'F1':dict(F1=1.),'F2':dict(F2=4.),'R1':dict(R1=365.),'R2':dict(R2=1.),'C1':dict(C1=5.),'C2':dict(C2=5.),'S1':dict(E=.5)}
+C_={'F1':dict(F1=1.),'F2':dict(F2=4.),'R1':dict(R1=365.),'R2':dict(R2=1.),'C1':dict(C1=5.),'C2':dict(C2=5.),'S1':dict(E=.5),'F1L':dict(F1=1.,LA=1.),'F1L2':dict(F1=1.,LA=1.,C2=5.)}

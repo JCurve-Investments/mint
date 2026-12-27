@@ -5,6 +5,7 @@ JOBS={'one':{'6':{}}|C_|{'RH':dict(RH=1),'small':dict(k=.7)}}
 TWO={'C1P':dict(C1=-1.),'C1S':dict(C1=-2.),'N':dict(crash=0.),'CR':dict(C1=5.,C2=5.),'CRR':dict(C1=5.,C2=5.,R1=365.),'F1R':dict(F1=1.,C1=5.,R1=365.)}
 JOBS['two']={'6':{},'C1':C_['C1'],'C2':C_['C2'],'R1':C_['R1']}|TWO
 JOBS['dev']={'6':{}}|{k:C_[k] for k in('F1','R1','S1','C1','C2')}|{k:TWO[k] for k in('C1S','CR','CRR','F1R')}
+JOBS['three']={'6':{}}|{k:C_[k] for k in('F1','F1L','F1L2')}|{'small':dict(k=.7)}
 def winners(w,p):
     """episodes of the baseline: contiguous days with a holding; (start,end,profit in points of the account)"""
     r=np.r_[p[1:]/p[:-1]-1]; g=50*w*r; on=w>0; d=np.diff(np.r_[0,on.astype(int),0]); return [(a,b,g[a:b].sum()) for a,b in zip(np.flatnonzero(d==1),np.flatnonzero(d==-1)) if b>S0]
