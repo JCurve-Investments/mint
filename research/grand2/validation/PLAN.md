@@ -1,0 +1,4 @@
+# C4: faster honest answers (24 December 2026, before running)
+No trading rule is tested. For each comparison MINT cares about: size of the daily difference, block error, years until a true effect of the past size and of half that size is found 80% of the time at one-sided 5%.
+Levers, one at a time: (a) paired difference instead of two separate records, (b) removing Bitcoin's and gold's own daily moves with weights fixed beforehand, (c) looks that may stop early (O'Brien-Fleming, three looks) checked by simulation for false alarms, (d) several unrelated markets, (e) asking a question with a larger signal (fall, swing, cost) instead of yearly return, (f) a prior that shrinks. Control: with no effect the false alarm share must stay at or below 5%.
+The running tests' frozen rules are not touched; results only say which future test would decide sooner.

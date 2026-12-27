@@ -1,0 +1,11 @@
+# Root causes of Round III, and what ended each chain
+1. **Crash orders earn little** > need a market-wide crash > such hours are rare, and orders must stay small because some coins never recover. *Tried:* nearest orders, deeper half, second exchange. *Limit:* supply of crashes. *Missing evidence:* real fills in a new crash.
+2. **Event bids do not grow** > only the first hurried order pays > later buyers in the hour are informed. *Tried:* withdraw after the first order, ranking, second venue. *Limit:* about $2,000 a year; today's lists need 21 times the cash. *Missing evidence:* legal access, fills.
+3. **Other forced trades do not pay** > known dates in deep markets are priced > no value that can be read elsewhere. *Tried:* 27 settings, nine tests. *Limit:* competition, tails (UST), changes between dollar coins.
+4. **CORE is no better than holding less** > its extra parts are small > everything large is linked .85 to .91 with the trend. *Tried:* five designs. *Limit:* no large unrelated income known; 119 of the size found would be needed.
+5. **Recovery is slow with the 200-day rule** > half size while the price climbs back (580 days against 55 after June 2021). *Tried:* crash orders and the reserve; they return .9 of 4.6 points. *Limit:* price of the protection.
+6. **Learning brings nothing** > MINT has one income of each kind > telling dead from living needs time in proportion to 1/Sharpe squared (40 months at Sharpe 1). *Tried:* 212 incomes, 57 deaths, ten clone worlds. *Limit:* arithmetic. *Other route:* several incomes of one family.
+7. **Slow news brings nothing** > it pays at big turns > about two in 17 years; the rest is in the price trend. *Tried:* unopened years, 17 bond markets, agreement with the trend. *Limit:* number of events.
+8. **Better targets bring nothing** > risk can be forecast, profit cannot > risky trades do not pay less, and MINT's few big winners make abstaining dear. *Limit:* information.
+9. **One company can cost half the account** > coins and cash at one place > convenience, not trading. *Removed on paper:* 25% limit costs GROWTH .2 a year since 2020 (2.2 since 2022); refined form in research/refine.
+10. **30% with under 1%** > needs 22 to 23 smooth points from outside MINT, Sharpe about 8, or about 3 with 12 rare big wins a year. *Limit:* no such income found.

@@ -1,0 +1,29 @@
+2025-02-03 trades 413000 calls 413 later 35 sec 413 {'calls': 413, 'limited': 0, 'failed': 0}
+2022-05-13 trades 102000 calls 102 later 19 sec 102 {'calls': 515, 'limited': 0, 'failed': 0}
+2021-04-20 trades 93000 calls 93 later 7 sec 93 {'calls': 608, 'limited': 0, 'failed': 0}
+2021-06-22 trades 67000 calls 67 later 2 sec 67 {'calls': 675, 'limited': 0, 'failed': 0}
+2021-04-22 trades 84000 calls 84 later 2 sec 84 {'calls': 759, 'limited': 0, 'failed': 0}
+2022-05-09 trades 72000 calls 72 later 5 sec 72 {'calls': 831, 'limited': 0, 'failed': 0}
+2021-04-07 trades 49000 calls 49 later 2 sec 49 {'calls': 880, 'limited': 0, 'failed': 0}
+2021-05-21 trades 313000 calls 313 later 34 sec 313 {'calls': 1193, 'limited': 0, 'failed': 0}
+2021-05-17 trades 49000 calls 49 later 3 sec 49 {'calls': 1242, 'limited': 0, 'failed': 0}
+2021-09-20 trades 15000 calls 15 later 1 sec 15 {'calls': 1257, 'limited': 0, 'failed': 0}
+2022-01-22 trades 54000 calls 54 later 11 sec 54 {'calls': 1311, 'limited': 0, 'failed': 0}
+2024-12-09 trades 368000 calls 368 later 40 sec 368 {'calls': 1679, 'limited': 0, 'failed': 0}
+2024-08-05 trades 311000 calls 311 later 52 sec 311 {'calls': 1990, 'limited': 0, 'failed': 0}
+2022-05-11 trades 505000 calls 505 later 59 sec 505 {'calls': 2495, 'limited': 0, 'failed': 0}
+Traceback (most recent call last):
+  File "/home/user/w/r/research/grand3/kraken/code/fetch2.py", line 45, in <module>
+    x=pd.concat(A).drop_duplicates(['k','id','t','p','q']).sort_values(['k','t','id'],kind='stable');x['k']=x.k.astype('category');x.to_parquet(f+'.tmp');os.rename(f+'.tmp',f);print(d,'trades',len(x),'calls',stat['calls']-c0,'later',nl,'sec',round(time.time()-T0),stat,flush=True)
+      ~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/reshape/concat.py", line 407, in concat
+    objs, keys, ndims = _clean_keys_and_objs(objs, keys)
+                        ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/reshape/concat.py", line 808, in _clean_keys_and_objs
+    raise ValueError("No objects to concatenate")
+ValueError: No objects to concatenate
+2021-02-28 trades 0 calls 0 later 0 sec 0 {'calls': 0, 'limited': 0, 'failed': 0}
+2020-09-05 trades 45000 calls 45 later 5 sec 44 {'calls': 45, 'limited': 0, 'failed': 0}
+2021-06-21 trades 106000 calls 106 later 8 sec 106 {'calls': 151, 'limited': 0, 'failed': 0}
+2021-05-23 trades 329000 calls 329 later 39 sec 329 {'calls': 480, 'limited': 0, 'failed': 0}
+clock

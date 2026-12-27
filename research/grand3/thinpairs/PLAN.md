@@ -1,0 +1,14 @@
+# Thin pairs with a value read elsewhere: plan (Round III, 25 December 2026)
+Written before any outcome of the confirm part was computed. Paper only, nothing after 30 June 2025.
+
+**Spent (design part).** Binance spot, the 12 months P9 used: 2020-09, 2020-12, 2021-03, 2021-07, 2022-02, 2022-06, 2023-01, 2023-04, 2023-10, 2024-03, 2024-08, 2025-02, quotes BTC ETH BNB BUSD USDC FDUSD TUSD against COIN/USDT. In these same months I also open the quotes EUR, TRY and BRL, which P9 never read; they then count as spent too.
+**Unopened.** (a) Binance, same seven quotes, all other months from January 2023 to June 2025 (25 months: the years that matter for money today), and a few of 2020-22 for description; (b) the same months for EUR, TRY, BRL; (c) Coinbase thin pairs (COIN-USDT, -EUR, -GBP, -BTC) against COIN-USD. Years overlap with P9's years; months do not. The scan for candidate minutes (`scan.py`, no outcome in it) runs over confirm months in the background before the freeze, only to save time.
+
+**Data.** 1-minute bars of all pairs to find every minute in which the thin pair traded over 3% under the highest fair price of that and the previous minute (superset for any speed). For pairs and days with a print over 5% under: every trade of the thin pair (aggTrades), and COIN/USDT and QUOTE/USDT second by second (1s bars, zip archive).
+**Order model.** At time t our bid rests at (1-d) x fair, fair = COIN/USDT over QUOTE/USDT at the last second finished before t-D (D = 1, 2, 5, 10, 60 seconds), rounded down to a step, never above the thin pair's last trade known at t-D (we do not take). Filled when a seller-initiated trade prints at least one whole step below our bid. Amount: at most half of the dollars sold under our bid in that second, at most the order size. Then no order in that pair for 5 minutes.
+**Exit.** The coin is sold in the busy pair at once: D seconds after the fill at the LOWER of the lows of that and the next second. Compared: wait in the thin pair.
+**Cost.** .10% each for the buy, the sale and the change back into the quote currency, plus .10% slip = .40%; doubled .80%; lowest tiers of other exchanges separately.
+**Money.** Every bid locks its dollars. Pairs are chosen each day by past record (minutes with a possible 3% touch in the days before, known from public bars). Income = dollars earned / dollars waiting.
+**Errors** by day clusters (fills), by month (income). Controls: fair price of 24 hours before in place of the present one (negative); planted effect (positive).
+**Remedies to try on the design part:** speed; withdrawal when COIN/USDT or Bitcoin fell x in the last 10 or 60 s; no orders while the crash gate is open; distance scaled with the coin's hourly range and with the step; sale at once; choice of pairs.
+**Freeze:** at most three forms, in FROZEN.md, committed before the confirm trades are priced. Holm over the forms. Main numbers: net % a fill, and % a month on waiting money with $10,000 waiting.

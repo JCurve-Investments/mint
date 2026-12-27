@@ -1,0 +1,18 @@
+# Being paid for patience in thin event contracts: plan (24 December 2026, before any result of this folder)
+Paper only. **Seen already:** all trades and outcomes to June 2024 and from July 2024 to June 2025 except 12 weeks; the R3 result; the lead that takers lost about 4 cents at 36 to 99 cents from late 2024. So both blocks are design data and their numbers are flattered.
+**Unopened:** the 12 weeks starting 20 January, 3 and 17 February, 3, 17 and 31 March, 14 and 28 April, 12 and 26 May, 9 and 23 June 2025, being fetched by the reviewer of R3 into data/r2/review_r3. Not listed, read or counted before FROZEN.md is committed; only DONE.txt is tested for.
+
+## Units
+A *sweep* is one order: trades in one contract, same taker side, each within one second of the last. *Fair price* = median of the last five sweeps' closing prices (not the last trade, which may itself be a runaway), known at the hour mark. A *runaway* is a sweep ending 10 cents or more from the fair price.
+
+## Steps
+1. **Anatomy**: runaways by category, hour, age, volume, distance, month; size; share back by half or more at the next trade after 1, 5, 60 minutes; share of news = how far the final outcome (mean) supports the jump price.
+2. **One engine for both ideas.** At each full hour, in each contract with a sweep in the last 24 hours (also 7 days), bids for YES and NO stand d cents below the side's fair price for one hour. d in 1, 2, 3, 5, 7, 10, 15, 20, 30, 50, and shares of the price of 25, 50, 75%. Small d is market making, large d catches runaways. **Fill:** only if a trade goes through our price (strictly beyond), size half of what trades beyond it in the first minute, at most the cap; one fill a side an hour. News that arrives while the order is up to an hour old is thus included.
+   **Exit:** (a) settlement; (b) taker at the next trade at least one minute later, less 2 cents half spread and taker fee; (c) a resting offer near the fair price for 24 hours, strict fill, otherwise settlement.
+   **Splits, all known at the hour:** category, price, hours to close, sweeps and contracts in 24 hours, age, observed gap between buyers' and sellers' prices, hour of day; for siblings, whether their prices moved in that hour (known only at the fill, so usable for the exit only).
+3. **Costs:** maker .0175 x p x (1-p) from 1 April 2025, always in the stress; taker .07. Stress: fills one cent worse.
+4. **Errors** clustered by event and by closing day; the larger is shown. Periods shown apart: to June 2024; July to December 2024; January to June 2025. A setting is a candidate only if positive in all three, by count and by size, with one cent worse fills in the last two together. Among candidates: highest dollars a year at a cap of 100 contracts, less one error, not the highest cents. Neighbouring settings must also be positive.
+5. **Book:** at most three rules; each stake capped per event (1% of the account) and per closing day and category (5%); one position per event side. $10,000, $50,000, $250,000: dollars a year, cash tied up (waiting bids included), worst fall, worst event, months; half edge; all fills more than 50 cents from the last price cancelled.
+6. **Freeze one rule**, commit, one look. **Pass:** one-sided p < .01 by event day (the later-dated contracts settle on their closing day), positive by size, positive with one cent worse fills.
+7. **Controls:** outcomes drawn with the fair price as chance (must give about the discount d on fills from random timing, and zero for a fair fill price); bids at random times; planted 2 cents found.
+**Power:** at 40 cents swing and 5,000 fills on 1,500 events (design effect about 3) the error is about 1 cent; 12 weeks can settle an edge of 2.5 cents or more.

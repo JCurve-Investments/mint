@@ -1,0 +1,33 @@
+
+== b: 3792 touched orders with trades on file
+ bar rule fills 3600 | price stayed at or below our level, seconds in the first minute: median 13.745000000000001 quarter 3.2845 | within 5 minutes median 116.015 | first trade below after s: median 32.0975
+ dollars traded strictly below our price in that minute: 5, 10, 25, 50% [512.0, 2426.0, 16984.0, 90204.0] share under $1,000 0.071 under $10,000 0.196
+ by year share with under $1,000 below: {'2018': 0.0, '2019': 0.25, '2020': 0.3, '2021': 0.01, '2022': 0.03, '2023': 0.01, '2024': 0.01, '2025': 0.0}
+  E            $100    orders  3792 filled 0.99 full 0.98 net 3.23 (0.27)  taker 0.05 | points 1.62 (0.32); same orders under E 1.59
+  E            $1000   orders  3792 filled 0.96 full 0.93 net 3.25 (0.27)  taker 0.05 | points 1.59 (0.32); same orders under E 1.59
+  E            $10000  orders  3792 filled 0.89 full 0.84 net 3.25 (0.27)  taker 0.05 | points 1.49 (0.31); same orders under E 1.59
+  E d1         $1000   orders  3792 filled 0.96 full 0.93 net 3.25 (0.27)  taker 0.05 | points 1.59 (0.32); same orders under E 1.59
+  E d5         $1000   orders  3792 filled 0.95 full 0.93 net 3.26 (0.27)  taker 0.05 | points 1.59 (0.32); same orders under E 1.59
+  E d60        $1000   orders  3792 filled 0.89 full 0.87 net 3.40 (0.29)  taker 0.12 | points 1.55 (0.31); same orders under E 1.59
+  Q1           $1000   orders  1549 filled 0.94 full 0.93 net 3.18 (0.43)  taker 0.13 | points 1.66 (0.44); same orders under E 1.77
+  Q1 big       $10000  orders  1549 filled 0.92 full 0.90 net 3.18 (0.43)  taker 0.13 | points 1.62 (0.44); same orders under E 1.77
+  Q1 d1        $1000   orders  1553 filled 0.94 full 0.93 net 3.16 (0.43)  taker 0.12 | points 1.66 (0.44); same orders under E 1.77
+  Q1 d5        $1000   orders  1554 filled 0.93 full 0.93 net 3.18 (0.43)  taker 0.14 | points 1.68 (0.45); same orders under E 1.77
+  Q1 unscaled  $1000   orders  1419 filled 0.33 full 0.33 net 3.41 (0.60)  taker 0.18 | points 0.64 (0.23); same orders under E 1.76
+  Q2           $1000   orders  1549 filled 0.74 full 0.74 net 3.09 (0.51)  taker 0.17 | points 1.24 (0.36); same orders under E 1.77
+  Q5           $1000   orders  1549 filled 0.32 full 0.32 net 3.04 (0.83)  taker 0.43 | points 0.43 (0.19); same orders under E 1.77
+  Q1: orders filled earn 3.15 (0.43) under E, orders missed 3.99 (0.46); missed 99
+  Q2: orders filled earn 2.99 (0.51) under E, orders missed 3.80 (0.36); missed 399
+  Q5: orders filled earn 2.41 (0.79) under E, orders missed 3.58 (0.28); missed 1046
+  E d5: orders filled earn 3.29 (0.28) under E, orders missed 2.39 (0.47); missed 185
+  E d60: orders filled earn 3.22 (0.29) under E, orders missed 3.48 (0.42); missed 422
+  Q1 unscaled: orders filled earn 2.82 (0.56) under E, orders missed 3.28 (0.42); missed 953
+ displayed bids down to our price at placement, contract book ($): 10, 50, 90% [246598.0, 1536811.0, 5709555.0] | sold below our price / that queue: median 0.44
+ bids within 5%: in or just after the crash minute / before: median 0.61; within 1%: 0.32; orders 1419
+  by sec60 {'<1': (678, '4.08 (0.21)'), '<5': (577, '3.29 (0.28)'), '<15': (812, '3.00 (0.34)'), '<30': (818, '3.26 (0.27)'), '<60.1': (907, '2.82 (0.42)')}
+  by usd_below {'<1000': (337, '2.49 (0.42)'), '<10000': (517, '3.20 (0.39)'), '<100000': (1214, '3.38 (0.30)'), '<1e+06': (1420, '3.29 (0.31)'), '<1e+12': (304, '3.49 (0.35)')}
+  stress no fills in minutes with 20 or more    0.90 (0.19)
+  stress no fills in the 20 fullest minutes     1.25 (0.26)
+  stress 30% of winners missed                  1.01 (0.21)
+  stress 50% of winners missed                  0.66 (0.16)
+  stress 70% of winners missed                  0.28 (0.10)

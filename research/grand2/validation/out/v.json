@@ -1,0 +1,150 @@
+{
+ "rows": [
+  {
+   "name": "MINT above T-bills",
+   "per_year": 20.75,
+   "one_year_error": 18.17,
+   "years_if_past_size": 4.7,
+   "years_if_half": 19.0
+  },
+  {
+   "name": "200-day rule minus MINT, paired",
+   "per_year": -0.49,
+   "one_year_error": 3.58,
+   "years_if_past_size": null,
+   "years_if_half": null
+  },
+  {
+   "name": "regulated reserve above T-bills",
+   "per_year": 2.66,
+   "one_year_error": 1.44,
+   "years_if_past_size": 1.8,
+   "years_if_half": 7.3
+  },
+  {
+   "name": "exchange funding book above T-bills",
+   "per_year": 8.67,
+   "one_year_error": 7.65,
+   "years_if_past_size": 4.8,
+   "years_if_half": 19.2
+  },
+  {
+   "name": "exchange candidate minus 60% MINT + T-bills, paired",
+   "per_year": 3.2,
+   "one_year_error": 3.72,
+   "years_if_past_size": 8.3,
+   "years_if_half": 33.4
+  },
+  {
+   "name": "regulated candidate minus same without reserve, paired",
+   "per_year": 1.06,
+   "one_year_error": 0.56,
+   "years_if_past_size": 1.7,
+   "years_if_half": 6.8
+  },
+  {
+   "name": "same comparison, two separate records",
+   "per_year": 3.2,
+   "one_year_error": 16.38,
+   "years_if_past_size": 161.9
+  }
+ ],
+ "control_variate": {
+  "MINT above T-bills": {
+   "link": 0.671,
+   "time_saved": 0.45
+  },
+  "200-day minus MINT": {
+   "link": -0.264,
+   "time_saved": 0.07
+  },
+  "exchange candidate minus 60%": {
+   "link": -0.271,
+   "time_saved": 0.073
+  },
+  "regulated reserve": {
+   "link": -0.236,
+   "time_saved": 0.056
+  }
+ },
+ "sequential": {
+  "boundary": 1.706,
+  "false_alarm": 0.0498,
+  "longest_time_vs_fixed": 1.021,
+  "expected_time_vs_fixed": 0.832
+ },
+ "markets": {
+  "link 0": {
+   "2": 0.5,
+   "5": 0.2,
+   "10": 0.1,
+   "30": 0.033
+  },
+  "link 0.1": {
+   "2": 0.55,
+   "5": 0.28,
+   "10": 0.19,
+   "30": 0.13
+  },
+  "link 0.3": {
+   "2": 0.65,
+   "5": 0.44,
+   "10": 0.37,
+   "30": 0.323
+  }
+ },
+ "swing_question": {
+  "MINT against regulated candidate: log ratio of swings by window": [
+   [
+    91,
+    0.616,
+    0.136,
+    1.0
+   ],
+   [
+    182,
+    0.59,
+    0.113,
+    1.0
+   ],
+   [
+    365,
+    0.559,
+    0.074,
+    1.0
+   ],
+   [
+    730,
+    0.547,
+    0.046,
+    1.0
+   ]
+  ],
+  "regulated candidate against 60% MINT + T-bills": [
+   [
+    91,
+    0.107,
+    0.136,
+    0.86
+   ],
+   [
+    182,
+    0.081,
+    0.113,
+    0.8
+   ],
+   [
+    365,
+    0.05,
+    0.074,
+    0.78
+   ],
+   [
+    730,
+    0.038,
+    0.045,
+    0.77
+   ]
+  ]
+ }
+}

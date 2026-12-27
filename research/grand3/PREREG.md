@@ -1,0 +1,9 @@
+# Round III, opened 25 December 2026, 04:35 UTC
+AP's brief: strengthen the two new incomes, close the return and fall gaps, extend the learner, use news more slowly, check everything independently.
+**Boundary.** Development and confirmation use data to 30 June 2025. Nothing dated 1 July 2025 or later enters any research number. Forward records start only after their rules are frozen (from 25 December 2026) and are never mixed with research.
+**Already spent (cannot confirm again):** see research/grand2/STATE.json and its LEDGER.csv; crash orders on Binance contracts 1 to 250 and coin pairs 1 to 100 to June 2025 and 40 Coinbase days; Kalshi tape to June 2025 (only blocks a team can show nobody opened are fresh); 100-contract intraday panel; US releases.
+**Multiple testing.** Round II registered 38 tests. Every new registered test joins the count; Holm is applied over Round III and the count of both rounds is shown beside it.
+**Each confirmatory test** is written in the team's PLAN.md and committed before its outcome is computed: hypothesis, rule, baseline, data, costs, pass, fail, inconclusive, statistic, power.
+**Status words.** Investigated in depth / tested but unsuccessful / promising but unconfirmed / supported by independent historical evidence / validated on new data / blocked by named missing evidence / not yet investigated.
+**Cycle table** in every report: Cycle | Hypothesis | Experiment | Result | Flaw found | Corrective action | Updated result. Three to five real cycles for a major problem; no padding.
+**Teams.** audit (Round II completeness and independent rebuild of the learner), crash (A1, C3 on crash fills), bids (A2, C3 on bids, recorder), principle (A3), macro (C2), learner (C1), portfolio (B1 to B4, company limits), forward (paper challengers and records), review (devil's advocates), final audit. At most four at once with the coordinator. No team approves its own finding.

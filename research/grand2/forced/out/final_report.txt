@@ -1,0 +1,138 @@
+
+== design
+F                                              {'pts': 4.01, 'sharpe': 4.16, 't_day': 7.1, 't_month': 4.02, 'dd': 0.32, 'worst': -0.31, 'no5': 3.33, 'days': 269.0, 'fills': 2576.0, 'fillavg': 0.91}
+F double cost                                  {'pts': 1.71, 'sharpe': 2.06, 't_day': 3.53, 't_month': 2.44, 'dd': 0.57, 'worst': -0.43, 'no5': 1.21, 'days': 269.0, 'fills': 2576.0, 'fillavg': 0.39}
+F cap 5%                                       {'pts': 3.12, 'sharpe': 4.68, 't_day': 7.99, 't_month': 4.17, 'dd': 0.21, 'worst': -0.21, 'no5': 2.65, 'days': 269.0, 'fills': 1857.0, 'fillavg': 0.98}
+F no hedge                                     {'pts': 4.79, 'sharpe': 3.02, 't_day': 5.15, 't_month': 3.49, 'dd': 1.07, 'worst': -0.94, 'no5': 3.75, 'days': 269.0, 'fills': 2576.0, 'fillavg': 1.08}
+F hedge 5 min late                             {'pts': 3.6, 'sharpe': 3.11, 't_day': 5.3, 't_month': 3.57, 'dd': 1.31, 'worst': -0.59, 'no5': 2.91, 'days': 269.0, 'fills': 2576.0, 'fillavg': 0.82}
+F own index hedge                              {'pts': -0.55, 'sharpe': -2.3, 't_day': -3.93, 't_month': -2.67, 'dd': 1.76, 'worst': -0.12, 'no5': -0.7, 'days': 269.0, 'fills': 2576.0, 'fillavg': -0.12}
+F 30% of winners missed                        {'pts': 2.43, 'sharpe': 2.8, 't_day': 4.79, 't_month': 3.18, 'dd': 0.47, 'worst': -0.44, 'no5': 1.86, 'days': 269.0}
+resting orders, exact cap                      {'pts': 5.32, 'sharpe': 4.57, 't_day': 7.81, 't_month': 4.13, 'dd': 0.28, 'worst': -0.28, 'no5': 4.43, 'days': 269.0, 'fills': 2576.0, 'fillavg': 1.2}
+resting, double cost                           {'pts': 3.78, 'sharpe': 3.68, 't_day': 6.29, 't_month': 3.53, 'dd': 0.44, 'worst': -0.36, 'no5': 3.04, 'days': 269.0, 'fills': 2576.0, 'fillavg': 0.86}
+resting, no cancel inside minute, peak 0.38    {'pts': 5.63, 'sharpe': 2.93, 't_day': 5.01, 't_month': 3.56, 'dd': 1.53, 'worst': -1.53, 'no5': 4.26, 'days': 269.0, 'fills': 3378.0, 'fillavg': 0.97}
+control: BTC alone same moments                {'pts': -0.28, 'sharpe': -0.28, 't_day': -0.48, 't_month': -0.48, 'dd': 2.58, 'worst': -0.72, 'no5': -0.85, 'days': 269.0}
+control: ETH alone                             {'pts': 1.07, 'sharpe': 0.93, 't_day': 1.59, 't_month': 1.42, 'dd': 1.9, 'worst': -0.61, 'no5': 0.17, 'days': 269.0}
+control: whole universe less BTC               {'pts': -0.21, 'sharpe': -0.29, 't_day': -0.49, 't_month': -0.49, 'dd': 1.39, 'worst': -0.69, 'no5': -0.5, 'days': 269.0}
+coin less universe, no cost                    {'pts': 4.22, 'sharpe': 5.18, 't_day': 8.84, 't_month': 4.44, 'dd': 0.19, 'worst': -0.19, 'no5': 3.57, 'days': 269.0}
+control: random times                          {'pts': -2.12, 'sharpe': -5.03, 't_day': -8.59, 't_month': -5.57, 'dd': 6.0, 'worst': -0.2, 'no5': -2.25, 'days': 269.0}
+F entered 2 minutes after the fill minute starts {'pts': 3.43, 'sharpe': 3.61, 't_day': 6.16, 't_month': 3.84, 'dd': 0.39, 'worst': -0.37, 'no5': 2.64, 'days': 254.0}
+F entered 5 minutes after the fill minute starts {'pts': 3.17, 'sharpe': 2.86, 't_day': 4.89, 't_month': 3.29, 'dd': 0.7, 'worst': -0.47, 'no5': 2.19, 'days': 234.0}
+map A0.03|br25live m15                         {'pts': -0.06, 'sharpe': -0.03, 't_day': -0.05, 't_month': -0.04, 'dd': 2.8, 'worst': -1.86, 'no5': -0.94, 'days': 465.0, 'fills': 9678.0, 'fillavg': -0.0}
+map A0.03|br25live h1                          {'pts': 3.02, 'sharpe': 1.5, 't_day': 2.55, 't_month': 2.36, 'dd': 2.48, 'worst': -1.78, 'no5': 2.25, 'days': 462.0, 'fills': 7694.0, 'fillavg': 0.23}
+map A0.03|br25live h4                          {'pts': 5.31, 'sharpe': 1.96, 't_day': 3.34, 't_month': 2.89, 'dd': 2.97, 'worst': -1.86, 'no5': 3.94, 'days': 460.0, 'fills': 6161.0, 'fillavg': 0.5}
+map A0.03|br25live h24                         {'pts': 6.91, 'sharpe': 1.77, 't_day': 3.02, 't_month': 2.91, 'dd': 4.11, 'worst': -2.24, 'no5': 4.85, 'days': 443.0, 'fills': 4068.0, 'fillavg': 0.99}
+map A0.03|br25live half4h                      {'pts': 3.12, 'sharpe': 1.9, 't_day': 3.25, 't_month': 2.39, 'dd': 1.84, 'worst': -1.6, 'no5': 2.47, 'days': 479.0, 'fills': 8240.0, 'fillavg': 0.22}
+map A0.05|br25live m15                         {'pts': 1.58, 'sharpe': 1.17, 't_day': 1.99, 't_month': 2.02, 'dd': 1.46, 'worst': -1.39, 'no5': 1.01, 'days': 256.0, 'fills': 2879.0, 'fillavg': 0.32}
+map A0.05|br25live h1                          {'pts': 4.67, 'sharpe': 3.06, 't_day': 5.23, 't_month': 3.64, 'dd': 1.4, 'worst': -1.35, 'no5': 3.9, 'days': 257.0, 'fills': 2523.0, 'fillavg': 1.08}
+map A0.05|br25live h4                          {'pts': 5.68, 'sharpe': 3.09, 't_day': 5.27, 't_month': 4.17, 'dd': 1.42, 'worst': -1.42, 'no5': 4.63, 'days': 253.0, 'fills': 2239.0, 'fillavg': 1.48}
+map A0.05|br25live h24                         {'pts': 6.39, 'sharpe': 2.02, 't_day': 3.46, 't_month': 3.15, 'dd': 2.77, 'worst': -2.01, 'no5': 4.15, 'days': 242.0, 'fills': 1783.0, 'fillavg': 2.09}
+map A0.05|br25live half4h                      {'pts': 4.01, 'sharpe': 4.16, 't_day': 7.1, 't_month': 4.02, 'dd': 0.32, 'worst': -0.31, 'no5': 3.33, 'days': 269.0, 'fills': 2576.0, 'fillavg': 0.91}
+map A0.08|br25live m15                         {'pts': 2.52, 'sharpe': 2.4, 't_day': 4.1, 't_month': 4.34, 'dd': 0.71, 'worst': -0.71, 'no5': 1.74, 'days': 117.0, 'fills': 1003.0, 'fillavg': 1.46}
+map A0.08|br25live h1                          {'pts': 4.17, 'sharpe': 2.66, 't_day': 4.54, 't_month': 3.63, 'dd': 0.64, 'worst': -0.63, 'no5': 2.77, 'days': 116.0, 'fills': 879.0, 'fillavg': 2.77}
+map A0.08|br25live h4                          {'pts': 4.53, 'sharpe': 2.95, 't_day': 5.03, 't_month': 3.88, 'dd': 0.59, 'worst': -0.59, 'no5': 3.22, 'days': 117.0, 'fills': 811.0, 'fillavg': 3.25}
+map A0.08|br25live h24                         {'pts': 5.76, 'sharpe': 2.2, 't_day': 3.76, 't_month': 3.24, 'dd': 1.41, 'worst': -1.0, 'no5': 3.32, 'days': 117.0, 'fills': 744.0, 'fillavg': 4.52}
+map A0.08|br25live half4h                      {'pts': 3.89, 'sharpe': 3.45, 't_day': 5.89, 't_month': 4.46, 'dd': 0.21, 'worst': -0.17, 'no5': 2.89, 'days': 122.0, 'fills': 917.0, 'fillavg': 2.47}
+map A0.05|none m15                             {'pts': 1.38, 'sharpe': 0.91, 't_day': 1.55, 't_month': 1.21, 'dd': 2.06, 'worst': -1.1, 'no5': 0.46, 'days': 487.0, 'fills': 4708.0, 'fillavg': 0.17}
+map A0.05|none h1                              {'pts': 3.86, 'sharpe': 2.38, 't_day': 4.06, 't_month': 2.67, 'dd': 1.02, 'worst': -0.72, 'no5': 2.85, 'days': 487.0, 'fills': 3733.0, 'fillavg': 0.6}
+map A0.05|none h4                              {'pts': 3.8, 'sharpe': 1.78, 't_day': 3.04, 't_month': 2.4, 'dd': 3.24, 'worst': -1.58, 'no5': 2.76, 'days': 479.0, 'fills': 3088.0, 'fillavg': 0.72}
+map A0.05|none h24                             {'pts': 6.23, 'sharpe': 1.72, 't_day': 2.94, 't_month': 2.5, 'dd': 3.57, 'worst': -2.65, 'no5': 3.68, 'days': 467.0, 'fills': 2319.0, 'fillavg': 1.57}
+map A0.05|none half4h                          {'pts': 2.89, 'sharpe': 2.21, 't_day': 3.77, 't_month': 2.11, 'dd': 1.84, 'worst': -0.79, 'no5': 2.16, 'days': 489.0, 'fills': 3832.0, 'fillavg': 0.44}
+map A0.05|lone m15                             {'pts': -0.61, 'sharpe': -0.48, 't_day': -0.81, 't_month': -0.81, 'dd': 2.57, 'worst': -0.89, 'no5': -1.65, 'days': 399.0, 'fills': 1738.0, 'fillavg': -0.21}
+map A0.05|lone h1                              {'pts': 0.13, 'sharpe': 0.06, 't_day': 0.1, 't_month': 0.1, 'dd': 2.82, 'worst': -0.76, 'no5': -1.83, 'days': 401.0, 'fills': 1371.0, 'fillavg': 0.06}
+map A0.05|lone h4                              {'pts': 0.36, 'sharpe': 0.13, 't_day': 0.22, 't_month': 0.18, 'dd': 5.15, 'worst': -1.7, 'no5': -1.62, 'days': 393.0, 'fills': 1119.0, 'fillavg': 0.19}
+map A0.05|lone h24                             {'pts': 2.47, 'sharpe': 0.77, 't_day': 1.31, 't_month': 1.01, 'dd': 4.38, 'worst': -1.9, 'no5': -0.42, 'days': 386.0, 'fills': 915.0, 'fillavg': 1.58}
+map A0.05|lone half4h                          {'pts': -0.42, 'sharpe': -0.29, 't_day': -0.5, 't_month': -0.36, 'dd': 3.78, 'worst': -1.28, 'no5': -1.29, 'days': 398.0, 'fills': 1536.0, 'fillavg': -0.16}
+mirror A0.05|br25live                          {'pts': -1.98, 'sharpe': -1.43, 't_day': -2.44, 't_month': -2.54, 'dd': 5.73, 'worst': -1.58, 'no5': -2.34, 'days': 120.0, 'fills': 1013.0, 'fillavg': -1.14}
+mirror A0.08|br25live                          {'pts': -1.03, 'sharpe': -0.78, 't_day': -1.33, 't_month': -1.66, 'dd': 3.63, 'worst': -1.59, 'no5': -1.36, 'days': 51.0, 'fills': 383.0, 'fillavg': -1.56}
+
+== 2023
+F                                              {'pts': 3.08, 'sharpe': 3.07, 't_day': 3.07, 't_month': 2.65, 'dd': 0.5, 'worst': -0.5, 'no5': 1.52, 'days': 61.0, 'fills': 606.0, 'fillavg': 1.02}
+F double cost                                  {'pts': 1.5, 'sharpe': 1.67, 't_day': 1.67, 't_month': 1.32, 'dd': 0.62, 'worst': -0.55, 'no5': 0.21, 'days': 61.0, 'fills': 606.0, 'fillavg': 0.5}
+F cap 5%                                       {'pts': 1.79, 'sharpe': 3.16, 't_day': 3.16, 't_month': 2.57, 'dd': 0.27, 'worst': -0.26, 'no5': 0.89, 'days': 61.0, 'fills': 375.0, 'fillavg': 0.95}
+F no hedge                                     {'pts': 3.53, 'sharpe': 2.69, 't_day': 2.69, 't_month': 2.37, 'dd': 0.82, 'worst': -0.68, 'no5': 1.56, 'days': 61.0, 'fills': 606.0, 'fillavg': 1.17}
+F hedge 5 min late                             {'pts': 2.98, 'sharpe': 2.4, 't_day': 2.4, 't_month': 2.06, 'dd': 0.8, 'worst': -0.6, 'no5': 1.12, 'days': 61.0, 'fills': 606.0, 'fillavg': 0.98}
+F own index hedge                              {'pts': 0.59, 'sharpe': 1.39, 't_day': 1.39, 't_month': 1.37, 'dd': 0.21, 'worst': -0.08, 'no5': -0.13, 'days': 61.0, 'fills': 606.0, 'fillavg': 0.2}
+F 30% of winners missed                        {'pts': 2.45, 'sharpe': 2.66, 't_day': 2.66, 't_month': 2.4, 'dd': 0.5, 'worst': -0.5, 'no5': 1.0, 'days': 61.0}
+resting orders, exact cap                      {'pts': 4.15, 'sharpe': 3.55, 't_day': 3.55, 't_month': 5.45, 'dd': 0.68, 'worst': -0.67, 'no5': 2.82, 'days': 61.0, 'fills': 606.0, 'fillavg': 1.37}
+resting, double cost                           {'pts': 3.05, 'sharpe': 2.79, 't_day': 2.79, 't_month': 4.03, 'dd': 0.75, 'worst': -0.7, 'no5': 1.93, 'days': 61.0, 'fills': 606.0, 'fillavg': 1.01}
+resting, no cancel inside minute, peak 0.48    {'pts': 3.85, 'sharpe': 1.41, 't_day': 1.41, 't_month': 1.93, 'dd': 1.84, 'worst': -1.83, 'no5': 1.25, 'days': 61.0, 'fills': 1083.0, 'fillavg': 0.71}
+control: BTC alone same moments                {'pts': -0.27, 'sharpe': -0.56, 't_day': -0.56, 't_month': -0.54, 'dd': 0.71, 'worst': -0.25, 'no5': -0.78, 'days': 61.0}
+control: ETH alone                             {'pts': 0.63, 'sharpe': 0.83, 't_day': 0.83, 't_month': 0.87, 'dd': 0.78, 'worst': -0.49, 'no5': -0.43, 'days': 61.0}
+control: whole universe less BTC               {'pts': 0.88, 'sharpe': 1.14, 't_day': 1.14, 't_month': 0.93, 'dd': 0.6, 'worst': -0.52, 'no5': -0.22, 'days': 61.0}
+coin less universe, no cost                    {'pts': 2.2, 'sharpe': 5.28, 't_day': 5.28, 't_month': 4.32, 'dd': 0.05, 'worst': -0.02, 'no5': 1.55, 'days': 61.0}
+control: random times                          {'pts': -1.56, 'sharpe': -5.8, 't_day': -5.8, 't_month': -6.64, 'dd': 1.54, 'worst': -0.1, 'no5': -1.57, 'days': 61.0}
+F entered 2 minutes after the fill minute starts {'pts': 3.0, 'sharpe': 2.78, 't_day': 2.78, 't_month': 2.69, 'dd': 0.19, 'worst': -0.17, 'no5': 0.78, 'days': 52.0}
+F entered 5 minutes after the fill minute starts {'pts': 1.88, 'sharpe': 2.18, 't_day': 2.18, 't_month': 1.64, 'dd': 0.15, 'worst': -0.15, 'no5': 0.19, 'days': 43.0}
+map A0.03|br25live m15                         {'pts': 0.07, 'sharpe': 0.07, 't_day': 0.07, 't_month': 0.05, 'dd': 1.38, 'worst': -0.44, 'no5': -1.25, 'days': 91.0, 'fills': 1322.0, 'fillavg': 0.01}
+map A0.03|br25live h1                          {'pts': 1.34, 'sharpe': 1.27, 't_day': 1.27, 't_month': 0.98, 'dd': 1.05, 'worst': -0.34, 'no5': -0.16, 'days': 91.0, 'fills': 1245.0, 'fillavg': 0.21}
+map A0.03|br25live h4                          {'pts': 1.65, 'sharpe': 1.21, 't_day': 1.21, 't_month': 1.08, 'dd': 1.2, 'worst': -0.79, 'no5': 0.21, 'days': 92.0, 'fills': 1194.0, 'fillavg': 0.31}
+map A0.03|br25live h24                         {'pts': 2.97, 'sharpe': 1.64, 't_day': 1.64, 't_month': 1.42, 'dd': 2.01, 'worst': -0.58, 'no5': 0.22, 'days': 90.0, 'fills': 1097.0, 'fillavg': 0.57}
+map A0.03|br25live half4h                      {'pts': 0.69, 'sharpe': 0.68, 't_day': 0.68, 't_month': 0.66, 'dd': 0.66, 'worst': -0.53, 'no5': -0.55, 'days': 96.0, 'fills': 1314.0, 'fillavg': 0.1}
+map A0.05|br25live m15                         {'pts': 2.24, 'sharpe': 2.14, 't_day': 2.14, 't_month': 1.76, 'dd': 0.6, 'worst': -0.58, 'no5': 0.72, 'days': 58.0, 'fills': 603.0, 'fillavg': 0.74}
+map A0.05|br25live h1                          {'pts': 3.22, 'sharpe': 3.23, 't_day': 3.23, 't_month': 2.71, 'dd': 0.26, 'worst': -0.25, 'no5': 1.41, 'days': 58.0, 'fills': 579.0, 'fillavg': 1.11}
+map A0.05|br25live h4                          {'pts': 3.53, 'sharpe': 3.17, 't_day': 3.17, 't_month': 3.17, 'dd': 0.55, 'worst': -0.5, 'no5': 1.73, 'days': 58.0, 'fills': 575.0, 'fillavg': 1.26}
+map A0.05|br25live h24                         {'pts': 6.45, 'sharpe': 3.43, 't_day': 3.43, 't_month': 3.06, 'dd': 0.36, 'worst': -0.3, 'no5': 3.06, 'days': 57.0, 'fills': 569.0, 'fillavg': 2.3}
+map A0.05|br25live half4h                      {'pts': 3.08, 'sharpe': 3.07, 't_day': 3.07, 't_month': 2.65, 'dd': 0.5, 'worst': -0.5, 'no5': 1.52, 'days': 61.0, 'fills': 606.0, 'fillavg': 1.02}
+map A0.08|br25live m15                         {'pts': 3.05, 'sharpe': 2.81, 't_day': 2.81, 't_month': 2.81, 'dd': 0.41, 'worst': -0.41, 'no5': 1.12, 'days': 30.0, 'fills': 268.0, 'fillavg': 2.27}
+map A0.08|br25live h1                          {'pts': 3.63, 'sharpe': 3.22, 't_day': 3.22, 't_month': 3.12, 'dd': 0.09, 'worst': -0.09, 'no5': 1.38, 'days': 30.0, 'fills': 267.0, 'fillavg': 2.71}
+map A0.08|br25live h4                          {'pts': 3.57, 'sharpe': 2.92, 't_day': 2.92, 't_month': 3.16, 'dd': 0.4, 'worst': -0.4, 'no5': 1.32, 'days': 29.0, 'fills': 266.0, 'fillavg': 2.73}
+map A0.08|br25live h24                         {'pts': 5.64, 'sharpe': 2.82, 't_day': 2.82, 't_month': 3.0, 'dd': 0.32, 'worst': -0.32, 'no5': 1.6, 'days': 30.0, 'fills': 266.0, 'fillavg': 4.29}
+map A0.08|br25live half4h                      {'pts': 3.37, 'sharpe': 3.02, 't_day': 3.02, 't_month': 2.85, 'dd': 0.33, 'worst': -0.33, 'no5': 1.29, 'days': 31.0, 'fills': 280.0, 'fillavg': 2.41}
+map A0.05|none m15                             {'pts': 2.34, 'sharpe': 1.95, 't_day': 1.95, 't_month': 1.94, 'dd': 0.78, 'worst': -0.66, 'no5': 0.86, 'days': 200.0, 'fills': 1205.0, 'fillavg': 0.39}
+map A0.05|none h1                              {'pts': 2.85, 'sharpe': 2.36, 't_day': 2.36, 't_month': 2.31, 'dd': 0.6, 'worst': -0.34, 'no5': 1.11, 'days': 200.0, 'fills': 1118.0, 'fillavg': 0.51}
+map A0.05|none h4                              {'pts': 4.24, 'sharpe': 2.7, 't_day': 2.7, 't_month': 2.16, 'dd': 0.89, 'worst': -0.57, 'no5': 2.11, 'days': 199.0, 'fills': 1066.0, 'fillavg': 0.74}
+map A0.05|none h24                             {'pts': 5.92, 'sharpe': 2.54, 't_day': 2.53, 't_month': 1.71, 'dd': 1.36, 'worst': -0.42, 'no5': 2.19, 'days': 192.0, 'fills': 940.0, 'fillavg': 1.24}
+map A0.05|none half4h                          {'pts': 3.22, 'sharpe': 2.52, 't_day': 2.52, 't_month': 2.09, 'dd': 0.62, 'worst': -0.55, 'no5': 1.59, 'days': 199.0, 'fills': 1153.0, 'fillavg': 0.51}
+map A0.05|lone m15                             {'pts': -0.12, 'sharpe': -0.2, 't_day': -0.2, 't_month': -0.23, 'dd': 0.58, 'worst': -0.27, 'no5': -0.92, 'days': 192.0, 'fills': 640.0, 'fillavg': -0.04}
+map A0.05|lone h1                              {'pts': -0.18, 'sharpe': -0.24, 't_day': -0.24, 't_month': -0.35, 'dd': 0.73, 'worst': -0.28, 'no5': -1.04, 'days': 192.0, 'fills': 594.0, 'fillavg': -0.06}
+map A0.05|lone h4                              {'pts': 0.31, 'sharpe': 0.32, 't_day': 0.32, 't_month': 0.33, 'dd': 0.83, 'worst': -0.33, 'no5': -1.11, 'days': 188.0, 'fills': 558.0, 'fillavg': -0.0}
+map A0.05|lone h24                             {'pts': -0.13, 'sharpe': -0.11, 't_day': -0.11, 't_month': -0.09, 'dd': 2.14, 'worst': -0.3, 'no5': -1.52, 'days': 183.0, 'fills': 487.0, 'fillavg': -0.09}
+map A0.05|lone half4h                          {'pts': 0.04, 'sharpe': 0.05, 't_day': 0.05, 't_month': 0.07, 'dd': 0.59, 'worst': -0.3, 'no5': -0.92, 'days': 190.0, 'fills': 598.0, 'fillavg': -0.09}
+mirror A0.05|br25live                          {'pts': -0.07, 'sharpe': -0.52, 't_day': -0.52, 't_month': -0.55, 'dd': 0.16, 'worst': -0.1, 'no5': -0.19, 'days': 22.0, 'fills': 62.0, 'fillavg': -0.22}
+mirror A0.08|br25live                          {'pts': -0.06, 'sharpe': -0.79, 't_day': -0.79, 't_month': -0.76, 'dd': 0.14, 'worst': -0.05, 'no5': -0.14, 'days': 11.0, 'fills': 15.0, 'fillavg': -0.86}
+
+== FINAL
+F                                              {'pts': 1.19, 'sharpe': 1.86, 't_day': 2.27, 't_month': 2.11, 'dd': 0.43, 'worst': -0.24, 'no5': 0.32, 'days': 85.0, 'fills': 910.0, 'fillavg': 0.39}
+F double cost                                  {'pts': -0.39, 'sharpe': -0.66, 't_day': -0.81, 't_month': -0.73, 'dd': 0.77, 'worst': -0.32, 'no5': -1.02, 'days': 85.0, 'fills': 910.0, 'fillavg': -0.13}
+F cap 5%                                       {'pts': 0.75, 'sharpe': 1.86, 't_day': 2.28, 't_month': 1.94, 'dd': 0.16, 'worst': -0.14, 'no5': 0.21, 'days': 85.0, 'fills': 590.0, 'fillavg': 0.38}
+F no hedge                                     {'pts': 2.77, 'sharpe': 2.94, 't_day': 3.6, 't_month': 2.96, 'dd': 0.19, 'worst': -0.15, 'no5': 1.42, 'days': 85.0, 'fills': 910.0, 'fillavg': 0.91}
+F hedge 5 min late                             {'pts': 1.57, 'sharpe': 2.03, 't_day': 2.48, 't_month': 1.85, 'dd': 0.39, 'worst': -0.26, 'no5': 0.55, 'days': 85.0, 'fills': 910.0, 'fillavg': 0.52}
+F own index hedge                              {'pts': -0.75, 'sharpe': -2.88, 't_day': -3.53, 't_month': -3.26, 'dd': 1.2, 'worst': -0.11, 'no5': -0.96, 'days': 85.0, 'fills': 910.0, 'fillavg': -0.25}
+F 30% of winners missed                        {'pts': 0.5, 'sharpe': 0.75, 't_day': 0.92, 't_month': 0.89, 'dd': 0.53, 'worst': -0.28, 'no5': -0.34, 'days': 85.0}
+resting orders, exact cap                      {'pts': 4.06, 'sharpe': 3.7, 't_day': 4.52, 't_month': 3.46, 'dd': 0.34, 'worst': -0.34, 'no5': 2.82, 'days': 85.0, 'fills': 910.0, 'fillavg': 1.34}
+resting, double cost                           {'pts': 2.98, 'sharpe': 3.05, 't_day': 3.73, 't_month': 3.0, 'dd': 0.38, 'worst': -0.38, 'no5': 1.95, 'days': 85.0, 'fills': 910.0, 'fillavg': 0.98}
+resting, no cancel inside minute, peak 0.48    {'pts': 4.48, 'sharpe': 1.52, 't_day': 1.86, 't_month': 1.83, 'dd': 1.73, 'worst': -1.73, 'no5': 1.24, 'days': 85.0, 'fills': 1774.0, 'fillavg': 0.76}
+control: BTC alone same moments                {'pts': 0.85, 'sharpe': 1.77, 't_day': 2.16, 't_month': 1.8, 'dd': 0.52, 'worst': -0.23, 'no5': 0.2, 'days': 85.0}
+control: ETH alone                             {'pts': 0.58, 'sharpe': 0.77, 't_day': 0.94, 't_month': 0.94, 'dd': 0.59, 'worst': -0.57, 'no5': -0.17, 'days': 85.0}
+control: whole universe less BTC               {'pts': -0.03, 'sharpe': -0.05, 't_day': -0.06, 't_month': -0.06, 'dd': 0.53, 'worst': -0.49, 'no5': -0.6, 'days': 85.0}
+coin less universe, no cost                    {'pts': 1.22, 'sharpe': 2.83, 't_day': 3.46, 't_month': 3.57, 'dd': 0.12, 'worst': -0.12, 'no5': 0.6, 'days': 85.0}
+control: random times                          {'pts': -1.66, 'sharpe': -5.4, 't_day': -6.61, 't_month': -5.19, 'dd': 2.46, 'worst': -0.14, 'no5': -1.66, 'days': 85.0}
+F entered 2 minutes after the fill minute starts {'pts': 1.22, 'sharpe': 1.47, 't_day': 1.8, 't_month': 1.72, 'dd': 0.49, 'worst': -0.31, 'no5': 0.04, 'days': 78.0}
+F entered 5 minutes after the fill minute starts {'pts': 1.07, 'sharpe': 1.29, 't_day': 1.58, 't_month': 1.62, 'dd': 0.53, 'worst': -0.23, 'no5': -0.11, 'days': 69.0}
+map A0.03|br25live m15                         {'pts': -1.66, 'sharpe': -1.04, 't_day': -1.27, 't_month': -1.44, 'dd': 3.16, 'worst': -0.95, 'no5': -2.66, 'days': 141.0, 'fills': 2297.0, 'fillavg': -0.22}
+map A0.03|br25live h1                          {'pts': -1.03, 'sharpe': -0.63, 't_day': -0.77, 't_month': -0.67, 'dd': 3.14, 'worst': -1.01, 'no5': -2.37, 'days': 142.0, 'fills': 1969.0, 'fillavg': -0.16}
+map A0.03|br25live h4                          {'pts': -0.78, 'sharpe': -0.36, 't_day': -0.44, 't_month': -0.37, 'dd': 3.62, 'worst': -1.18, 'no5': -2.33, 'days': 145.0, 'fills': 1710.0, 'fillavg': -0.14}
+map A0.03|br25live h24                         {'pts': 1.02, 'sharpe': 0.3, 't_day': 0.37, 't_month': 0.43, 'dd': 2.31, 'worst': -1.25, 'no5': -2.52, 'days': 134.0, 'fills': 1312.0, 'fillavg': 0.23}
+map A0.03|br25live half4h                      {'pts': -0.46, 'sharpe': -0.4, 't_day': -0.49, 't_month': -0.44, 'dd': 1.57, 'worst': -0.78, 'no5': -1.26, 'days': 146.0, 'fills': 2112.0, 'fillavg': -0.07}
+map A0.05|br25live m15                         {'pts': 0.2, 'sharpe': 0.2, 't_day': 0.24, 't_month': 0.18, 'dd': 1.33, 'worst': -0.52, 'no5': -0.7, 'days': 83.0, 'fills': 955.0, 'fillavg': 0.06}
+map A0.05|br25live h1                          {'pts': 0.66, 'sharpe': 0.53, 't_day': 0.65, 't_month': 0.48, 'dd': 1.47, 'worst': -1.04, 'no5': -0.45, 'days': 83.0, 'fills': 893.0, 'fillavg': 0.22}
+map A0.05|br25live h4                          {'pts': -0.13, 'sharpe': -0.08, 't_day': -0.09, 't_month': -0.08, 'dd': 2.47, 'worst': -1.24, 'no5': -1.57, 'days': 83.0, 'fills': 762.0, 'fillavg': -0.05}
+map A0.05|br25live h24                         {'pts': 1.63, 'sharpe': 0.55, 't_day': 0.67, 't_month': 0.65, 'dd': 2.62, 'worst': -1.15, 'no5': -2.01, 'days': 75.0, 'fills': 683.0, 'fillavg': 0.71}
+map A0.05|br25live half4h                      {'pts': 1.19, 'sharpe': 1.86, 't_day': 2.27, 't_month': 2.11, 'dd': 0.43, 'worst': -0.24, 'no5': 0.32, 'days': 85.0, 'fills': 910.0, 'fillavg': 0.39}
+map A0.08|br25live m15                         {'pts': 0.45, 'sharpe': 0.34, 't_day': 0.42, 't_month': 0.37, 'dd': 0.97, 'worst': -0.94, 'no5': -0.97, 'days': 39.0, 'fills': 398.0, 'fillavg': 0.34}
+map A0.08|br25live h1                          {'pts': 1.2, 'sharpe': 1.03, 't_day': 1.26, 't_month': 1.14, 'dd': 0.89, 'worst': -0.82, 'no5': -0.32, 'days': 39.0, 'fills': 396.0, 'fillavg': 0.91}
+map A0.08|br25live h4                          {'pts': 2.51, 'sharpe': 1.98, 't_day': 2.42, 't_month': 2.18, 'dd': 0.34, 'worst': -0.33, 'no5': 0.55, 'days': 37.0, 'fills': 359.0, 'fillavg': 2.09}
+map A0.08|br25live h24                         {'pts': 3.55, 'sharpe': 1.28, 't_day': 1.57, 't_month': 1.73, 'dd': 1.29, 'worst': -1.22, 'no5': -0.33, 'days': 38.0, 'fills': 336.0, 'fillavg': 3.17}
+map A0.08|br25live half4h                      {'pts': 2.44, 'sharpe': 2.89, 't_day': 3.54, 't_month': 3.43, 'dd': 0.14, 'worst': -0.12, 'no5': 1.21, 'days': 41.0, 'fills': 418.0, 'fillavg': 1.75}
+map A0.05|none m15                             {'pts': -2.84, 'sharpe': -2.04, 't_day': -2.5, 't_month': -1.41, 'dd': 5.96, 'worst': -0.59, 'no5': -3.84, 'days': 338.0, 'fills': 2307.0, 'fillavg': -0.37}
+map A0.05|none h1                              {'pts': -2.32, 'sharpe': -1.4, 't_day': -1.72, 't_month': -1.12, 'dd': 5.81, 'worst': -1.1, 'no5': -3.6, 'days': 339.0, 'fills': 2040.0, 'fillavg': -0.34}
+map A0.05|none h4                              {'pts': -3.18, 'sharpe': -1.51, 't_day': -1.84, 't_month': -1.25, 'dd': 7.04, 'worst': -1.16, 'no5': -4.96, 'days': 342.0, 'fills': 1741.0, 'fillavg': -0.55}
+map A0.05|none h24                             {'pts': -1.12, 'sharpe': -0.32, 't_day': -0.39, 't_month': -0.42, 'dd': 4.48, 'worst': -1.15, 'no5': -4.68, 'days': 316.0, 'fills': 1348.0, 'fillavg': -0.25}
+map A0.05|none half4h                          {'pts': -2.73, 'sharpe': -2.13, 't_day': -2.6, 't_month': -1.73, 'dd': 5.17, 'worst': -0.55, 'no5': -3.69, 'days': 337.0, 'fills': 2027.0, 'fillavg': -0.4}
+map A0.05|lone m15                             {'pts': -2.9, 'sharpe': -2.97, 't_day': -3.63, 't_month': -1.82, 'dd': 5.27, 'worst': -0.5, 'no5': -3.73, 'days': 324.0, 'fills': 1337.0, 'fillavg': -0.65}
+map A0.05|lone h1                              {'pts': -3.0, 'sharpe': -2.76, 't_day': -3.38, 't_month': -2.35, 'dd': 5.36, 'worst': -0.38, 'no5': -4.06, 'days': 326.0, 'fills': 1179.0, 'fillavg': -0.76}
+map A0.05|lone h4                              {'pts': -2.69, 'sharpe': -1.79, 't_day': -2.2, 't_month': -1.76, 'dd': 4.99, 'worst': -0.56, 'no5': -4.11, 'days': 328.0, 'fills': 1039.0, 'fillavg': -0.77}
+map A0.05|lone h24                             {'pts': -1.84, 'sharpe': -0.79, 't_day': -0.96, 't_month': -1.15, 'dd': 4.09, 'worst': -0.57, 'no5': -4.65, 'days': 315.0, 'fills': 836.0, 'fillavg': -0.66}
+map A0.05|lone half4h                          {'pts': -3.7, 'sharpe': -3.4, 't_day': -4.16, 't_month': -2.97, 'dd': 5.7, 'worst': -0.55, 'no5': -4.23, 'days': 326.0, 'fills': 1159.0, 'fillavg': -0.96}
+mirror A0.05|br25live                          {'pts': -1.29, 'sharpe': -1.32, 't_day': -1.62, 't_month': -2.11, 'dd': 2.14, 'worst': -0.75, 'no5': -1.67, 'days': 61.0, 'fills': 298.0, 'fillavg': -1.3}
+mirror A0.08|br25live                          {'pts': -0.23, 'sharpe': -0.72, 't_day': -0.88, 't_month': -1.17, 'dd': 0.49, 'worst': -0.31, 'no5': -0.38, 'days': 27.0, 'fills': 46.0, 'fillavg': -1.49}
