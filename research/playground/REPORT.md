@@ -71,8 +71,8 @@ Gain in points a year after both sides are given the same swing. The possible er
 | Brake measured without its own effect | Recoveries | 0 | not entered | not run | Rejected |
 | Quicker cut when a storm begins | Crashes | 0; false breakouts +0.5 | -0.1; ordinary +0.3 | -1.4 (0.8) | Rejected |
 | Crash orders rest 5 days after a bad day | Crashes | +0.8 | +0.4, almost all from one market in four | 0, it never acted | Not proven |
-| Ignore tiny moves | Sideways, costs | 0 | +0.2 | -0.3 | Saves costs only |
-| The two best together | All | +0.3 to +0.5 | false breakouts +0.1; crashes +0.3 | not better | Failed the exam |
+| Ignore tiny moves | Sideways, costs | +0.2 | +0.2 | -0.3 | Saves costs only |
+| Storm cut and crash-order rest together | All | false breakouts +0.5; crashes +0.8 | false breakouts +0.1; crashes +0.3 | not better | Failed the exam |
 
 **Recoveries.** The brake and the 200-day rule both cut on 13% of real signal days. Bitcoin gained 0.13% a day on those days, against 0.35% on all signal days. Removing either one catches more of the rises but deepens the typical fall in false breakouts from 13% to 15% or 20%. Keep both, for protection and not for profit.
 
