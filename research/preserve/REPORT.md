@@ -9,8 +9,8 @@ The gentler start lowers falls without a clear loss of profit compared with simp
 | Refinement | What improved | What got worse | Status | What would change it |
 |---|---|---|---|---|
 | Reopening repair | A closed bet is no longer reopened without cash | Nothing where no closing happens | **Confirmed software repair** | A recurrence |
-| Gentler start, half strength | Smaller falls in every hidden family | 0.4 to 3.8 points of yearly return on the past, except CORE since 2020 | **Promising risk improvement** | New days, scored yearly |
-| Smaller start, full strength (the last study's version) | Falls | More return lost, 14% of great winners' profit | Replaced by half strength | |
+| Gentler start, half strength | Smaller falls in every hidden family | 0.2 to 3.8 points of yearly return on the past, except CORE since 2020 | **Promising risk improvement** | New days, scored yearly |
+| Smaller start, full strength (the last study's version) | Falls | More return lost, and 12 to 19% of great winners' profit | Replaced by half strength | |
 | Smaller start that does not add to the brake and 200-day cuts | Kept more winners in made-up markets | Behind a smaller MINT since 2015 | Inconclusive, kept as second reading | New days |
 | The same with a higher target size | Wins back most return in made-up markets | Loses 1.8 points at equal swing since 2015 (Full Trend) | Inconclusive | New days |
 | Corrected learner | Weak lessons, reversals, false proofs | Nothing measurable | **Promising learning improvement** | Lessons that hold on new days |
@@ -76,7 +76,7 @@ A lesson must be worth about 3 to 3.5 points a year before this learner adds hal
 
 The largest share is an assumption. The worst real day of the crash orders lost 0.3% of their money. About 15% of a crash is over before MINT's next possible order.
 
-Six repairs of existing limits were tried. None beat a smaller MINT in hidden markets. Halving all crash orders lowers this fall to 30%, but costs 0.15 to 0.35 points a year on the past.
+Six repairs of existing limits were tried. None clearly beat a smaller MINT in ordinary made-up markets or in the hidden ones. Halving all crash orders lowers this fall to 30%, but costs 0.15 to 0.35 points a year on the past.
 
 ## 5. The software repair
 
