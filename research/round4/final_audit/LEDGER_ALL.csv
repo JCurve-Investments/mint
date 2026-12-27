@@ -1,0 +1,405 @@
+team,id,question,registered yes/no,result,error,verdict
+v2,S1a,Section H rebuilt blind (8 cells),no,all within .13 points; .03 after tracing,,confirmed
+v2,S1b,Do places sum to the account each hour?,no,largest gap 5e-14,,confirmed
+v2,S1c,Do T-bills run short in MINT v2?,no,"no; low 3.3 points in hand, 1.1 with session-only sales, 12.0 with money on the way",,confirmed for the past
+v2,S1d,"Delay 48/72 h, check at 6/15/18 h, session-only",no,26.67 to 26.69 / 11.0; 0 closings,,confirmed
+v2,S2a,"Instant jump that closes, every past hour, 17 sets of terms",no,"worst 52.7% base, 19.2% one exchange carries all, 10.3% at 50% value",,confirmed
+v2,S2b,17 scenarios from every past day,no,first closing 5% (all at once) to 70% (one day),,confirmed
+v2,S2c,Loss when a spike closes the short,no,"24 points at +60%, 31 at +80% if it reverses",,confirmed
+v2,S2d,"Short closed against us, coins bare 1 to 168 h",no,"24 h worst 16.8 both, 8.4 one",,confirmed
+v2,S2e,Transfers or orders blocked 7 to 60 days on real prices,no,no closing without transfers; .7% of days at 60 days without orders,,confirmed
+v2,S2f,Version 2 on ten other coins,no,0 closings in 40 runs; closest XRP 30%,,supported by independent historical evidence
+v2,S2g,Rises of 20 to 100% on ten coins,no,over 50% in a day 8 of 13856 coin-days,few events,rough
+v2,F1,R1 sell fund shares first,no,+.03 a year,.01,confirmed as arithmetic
+v2,F2,R2 rebuy after refill,no,0,0,confirmed as arithmetic
+v2,F3,R3 floor .20,no,0,.01,confirmed as arithmetic
+v2,F4,Coins .28 / .30 at exchanges,no,+.02 / +.03; worst exchange loss 24.1 / 26.2,.01,option
+v2,F5,Check every hour,no,-.02 / -.03,.01,no
+v2,F6,Money in 4 hours,no,0,.01,small help
+v2,F7,"Hold .33 / .30 / .27 / .24 coins, real funding",no,-.38 / -.66 / -.96 / -1.28,.15/.24/.34/.43,option
+v2,F8,Standing orders 10% / 20%,no,0 in the past,0,promising but unconfirmed
+v2,F9,Coins .25 in storms,no,-.05 / -.16,.04/.17,no
+v2,S3a,"Places and losses, three portfolios",no,broker mean 76 / 69 / 67%,,confirmed
+v2,S3b,Can T-bills pay the refill after a failure?,no,MINT always; GROWTH all but .1%; full trend not in 23.5% of hours,,fault found
+v2,S3c,Freezes 7 / 30 / 182 days,no,see COUNTERPARTIES.md,,confirmed
+v2,S3d,Option E with one exchange,no,closes at a fall of 27%,,fault found
+v2,S2h,"Rebuy cap acting always, not only after a failure",no,closing at 50% value without any jump on one day,,no
+plan,P01,"MINT recorded from raw prices, gold future, 2020 / 2015",no,25.13 / 29.17,,confirmed
+plan,P02,"MINT refined, fund closes, 2020 on: return / fall / inside the day",no,26.43 / 11.88 / 13.70,,confirmed
+plan,P03,GROWTH refined; crash series saved,no,24.11 / 8.52 / 9.85,,confirmed
+plan,P04,"CORE refined; crash, reserve and insurance series saved",no,16.75 / 5.59 / 6.50,,confirmed
+plan,P05,full trend + crash orders; crash series saved,no,26.56 / 9.55 / 11.01,,confirmed
+plan,P06,"blind simulator, nine candidates: largest gap in return / 5.5-year fall",no,.77 / .74,,confirmed after tracing
+plan,P07,blind frontier: largest gap,no,.73,,confirmed after tracing
+plan,P08,five-year chances,no,within 2.2 points,,confirmed
+plan,P09,"middle, spread, blocks, income removal, shape, tails, clustering, dead trend, redrawn record",no,see out/assumptions_1.csv and _2.csv,,model result
+plan,P10,own middle for Original Best MINT,no,12.1,4.7,supported by independent historical evidence
+plan,P11,"MINT rule on 343 coins since 2017, Sharpe",no,.39,.28,cannot tell
+plan,P12,"gold rule 2001 to September 2015, Sharpe",no,.58,.26,supported by independent historical evidence
+plan,P13,"gold rule on 22 other funds, Sharpe",no,.13,.10,cannot tell
+plan,L01,"FIRST on 90 unused coins, MINT, Sharpe",yes,.061,.057,cannot tell
+plan,L02,"SCALE, same",yes,.032,.048,cannot tell
+plan,L03,"STORM, same",yes,.008,.012,cannot tell
+plan,L04,"EVENT, same",yes,.040,.061,cannot tell
+plan,L05,"FIRST on 91 unused coins, 200-day",yes,.043,.049,cannot tell
+plan,L06,"SCALE, same",yes,.038,.044,cannot tell
+plan,L07,"STORM, same",yes,-.024,.037,cannot tell
+plan,L08,"EVENT, same",yes,.037,.048,cannot tell
+plan,L09,"FIRST on 11 coins before August 2017, MINT / 200-day",yes,.373 / .051,.170 / .058,cannot tell
+plan,L10,"SCALE, same",yes,.310 / .044,.134 / .059,cannot tell
+plan,L11,"STORM, same",yes,-.035 / -.502,.092 / .284,cannot tell
+plan,L12,"EVENT, same",yes,.385 / .068,.154 / .086,promising but unconfirmed
+plan,L13,"FIRST on 259 used coins, MINT / 200-day",no,.016 / .019,.041 / .045,cannot tell
+plan,L14,"reward per risk in a storm after a loss minus calm days, unused coins, Sharpe",no,-1.03,.52,cannot tell
+plan,L15,"FIRST on Bitcoin since 2015, equal swing, points: MINT / 200-day",no,.06 / -.42,.14 / .38,cannot tell
+plan,L16,"EVENT, same",no,-.15 / -.44,.14 / .37,cannot tell
+plan,L17,"EVENT in four made-up worlds, Sharpe",no,-.028 to +.051,.005,model result
+plan,L18,"quarter band, storm at 75 and 150%, no brake with FIRST, double cost",no,see out/lock_coins.csv,,cannot tell
+plan,L19,"brake switches on while holding but nothing is cut, MINT since 2015, four books",no,17 of 79,,confirmed
+partials,1a,Is a protected pot anything but a smaller size?,no,no: total = T-bills + k x MINT above T-bills with k set by the past; timing part .0 to .2 a year for all sweeps on independent days,,confirmed
+partials,1b,"Sweeps S25 S50 S100, yearly take-out, house money, refill, at the same middle fall",no,-.3 to +.3 a year; bad fall 1.3 to 5.7 deeper,.0 to .1,no
+partials,1c,"Size by belief (K), size cut at a goal (G)",no,-.7 and -1.2 a year at the same middle fall,.0 to .1,no
+partials,1d,"Floor under the starting capital (F3), ten-year chance of ending below the start",no,0% against 2.1% at the same middle fall; return +.2 but the bad case earns 1.2 against 2.3 a year,.2,supported by arithmetic
+partials,1e,Floor 10% under the high (5.5 x cushion) against a constant size,no,"+1.8 a year at the same bad fall (1 in 20), +.8 at the same middle fall; 24 neighbours +.2 to +3.8 at the same bad fall",.03,supported by arithmetic
+partials,1f,The same with a halving day / half income / independent days / monthly checks,no,+1.2 / +1.0 / +1.2 / +1.5,.03,supported by arithmetic
+partials,1g,The same on MINT's real days since 2015 / 2020,no,+1.6 / -.2 a year at the same fall,1.3,cannot tell
+partials,1h,"Do trend books pay less after their own fall? 547 least-used markets, real less shuffled",yes,"15% floor +.64, sweep +.21, refill +.03 points; reward under 10% falls -.52 Sharpe",".28, .10, .05; .30",promising but unconfirmed
+partials,1i,Does MINT's brake cost anything? Real less shuffled,yes,+.003 Sharpe (547 markets); -.015 (183),.016; .028,no cost seen
+partials,2a,Rises of 10%+ since Oct 2015,no,"Bitcoin 88: 15 caught over half, 32 almost not at all; gold 18: 11 and 1",,
+partials,2b,Early entry on a 10% rise (E10),yes,-.036 Sharpe,.046,no
+partials,2c,Buy again above the old high (RE),yes,-.001,.004,no
+partials,2d,Size from down days (DV),yes,-.046,.021,no
+partials,2e,No band and cap (NB),yes,-.002,.009,no
+partials,2f,Lighter brake (BR),yes,+.031,.013,no
+partials,3a,Cost of MINT's own orders,no,"impact .03 a year at $100k, .08 at $1m, .26 at $10m, .83 at $100m",half to one and a half times,supported by independent historical evidence
+partials,3b,Capacity,no,$144m at 1 point a year (61 to 576); $36m at .5; about $70m already covered by the record's own charge,,supported by independent historical evidence
+partials,3c,Twelve kinds of loss,no,see out/twelve_losses.csv,,
+partials,4a,"Six moving weights on 134 coin+other pairs, against equal money",yes,"best -.064 (RS), worst -.251 (CO)",.02 to .14,no
+partials,4b,"The same, 133 other+other and 133 coin+coin pairs",no,-.096 to +.007,.006 to .038,no
+partials,4c,"MINT, Oct 2016 to June 2025, same swing",no,"relative strength -1.0, fall-based -1.1, belief -2.3, inverse risk -2.8, link -7.2",1.0 to 4.8,cannot tell
+partials,4d,Planted pairs,no,"belief +.044 (.007) over fixed inverse risk when Sharpe wanders, -.004 (.004) when it does not",,
+partials,5a,79 empty cells of the ability map,no,"63 cannot change a verdict, 16 blocked",,
+partials,5b,Worth of early news that an income has died (5% a year),no,".2 a year if it then earns nothing, .7 if it then loses 2.5; a false year out costs .8",.1,blocked by named missing evidence
+partials,6a,"Dead coins: 458 series, 127 ended",no,trend .36 with dead / .34 alive only / .88 for today's 50 largest; trend less holding .14 / .17 / .33,.15 to .23,
+partials,8a,CORE rebuilt from raw prices,no,16.6 / 5.5 against 16.2 / 5.7,.28 (.28),confirmed
+partials,8b,Tax on every win rebuilt (MINT),no,8.9 against 9.6 (8.7 to 9.4 by reset zone),,confirmed within .7
+fulltrend,F001,"refined Best MINT, version 2, 3%: return / worst fall since 2020",no,26.60 / 11.86,,confirmed as arithmetic
+fulltrend,F002,"refined Best MINT, version 2, real: return / worst fall since 2020",no,28.13 / 11.72,,confirmed as arithmetic
+fulltrend,F003,"+ 200-day rule, no crash orders, 3%: return / worst fall since 2020",no,26.08 / 9.53,,confirmed as arithmetic
+fulltrend,F004,"+ 200-day rule, no crash orders, real: return / worst fall since 2020",no,27.95 / 9.38,,confirmed as arithmetic
+fulltrend,F005,"free cash without crash orders, 2020: lowest, days under a tenth",no,"12.4, 0",,confirmed as arithmetic
+fulltrend,F006,"free cash without crash orders, 2015: lowest, days under a tenth",no,"9.9, 1",,confirmed as arithmetic
+fulltrend,F007,"forced tenth (as the old series assumed), 3%: return / worst fall since 2020",no,26.70 / 9.51,,confirmed as arithmetic
+fulltrend,F008,"forced tenth, T-bill interest on it, 3%: return / worst fall since 2020",no,26.95 / 9.46,,confirmed as arithmetic
+fulltrend,F009,"CORRECTED: only free cash, no interest, 3%: return / worst fall since 2020",no,26.69 / 9.51,,confirmed as arithmetic
+fulltrend,F010,"corrected, T-bill interest at the exchange, 3%: return / worst fall since 2020",no,26.94 / 9.46,,confirmed as arithmetic
+fulltrend,F011,"corrected, no reserve of 1%, 3%: return / worst fall since 2020",no,26.69 / 9.51,,confirmed as arithmetic
+fulltrend,F012,"corrected, reserve 3%, 3%: return / worst fall since 2020",no,26.69 / 9.51,,confirmed as arithmetic
+fulltrend,F013,"forced tenth (as the old series assumed), real: return / worst fall since 2020",no,28.56 / 9.36,,confirmed as arithmetic
+fulltrend,F014,"forced tenth, T-bill interest on it, real: return / worst fall since 2020",no,28.87 / 9.30,,confirmed as arithmetic
+fulltrend,F015,"CORRECTED: only free cash, no interest, real: return / worst fall since 2020",no,28.55 / 9.36,,confirmed as arithmetic
+fulltrend,F016,"corrected, T-bill interest at the exchange, real: return / worst fall since 2020",no,28.85 / 9.30,,confirmed as arithmetic
+fulltrend,F017,"corrected, no reserve of 1%, real: return / worst fall since 2020",no,28.55 / 9.36,,confirmed as arithmetic
+fulltrend,F018,"corrected, reserve 3%, real: return / worst fall since 2020",no,28.55 / 9.36,,confirmed as arithmetic
+fulltrend,F019,"Shapley 2020: Bitcoin trend, growth / fall",no,18.19 / 8.96,,measured
+fulltrend,F020,"Shapley 2020: gold trend, growth / fall",no,4.16 / 3.08,,measured
+fulltrend,F021,"Shapley 2020: smaller Bitcoin size, growth / fall",no,-0.92 / -0.59,,measured
+fulltrend,F022,"Shapley 2020: better timing, growth / fall",no,0.59 / -0.93,,measured
+fulltrend,F023,"Shapley 2020: crash orders, growth / fall",no,0.52 / -0.31,,measured
+fulltrend,F024,"Shapley 2020: cheap gold fund, growth / fall",no,0.21 / -0.11,,measured
+fulltrend,F025,"Shapley 2020: coins as collateral, growth / fall",no,0.30 / -0.07,,measured
+fulltrend,F026,"Shapley 2020: reset zone, growth / fall",no,0.10 / 0.02,,measured
+fulltrend,F027,"Shapley 2020: brake, growth / fall",no,-1.55 / -0.57,,measured
+fulltrend,F028,"Shapley 2015: Bitcoin trend, growth / fall",no,22.96 / 13.16,,measured
+fulltrend,F029,"Shapley 2015: gold trend, growth / fall",no,2.80 / 3.37,,measured
+fulltrend,F030,"Shapley 2015: smaller Bitcoin size, growth / fall",no,-1.08 / -0.72,,measured
+fulltrend,F031,"Shapley 2015: better timing, growth / fall",no,1.13 / -1.95,,measured
+fulltrend,F032,"Shapley 2015: crash orders, growth / fall",no,0.25 / -0.21,,measured
+fulltrend,F033,"Shapley 2015: cheap gold fund, growth / fall",no,0.21 / -0.13,,measured
+fulltrend,F034,"Shapley 2015: coins as collateral, growth / fall",no,0.23 / -0.05,,measured
+fulltrend,F035,"Shapley 2015: reset zone, growth / fall",no,0.25 / -0.21,,measured
+fulltrend,F036,"Shapley 2015: brake, growth / fall",no,-0.97 / -2.60,,measured
+fulltrend,F037,"200-day rule against constant twin, Bitcoin, Oct 2015 to Jun 2025",no,2.33,1.01,promising but unconfirmed
+fulltrend,F038,"the same at equal swing, Oct 2015 to Jun 2025",no,1.05,0.99,cannot tell
+fulltrend,F039,"200-day rule against constant twin, Bitcoin, Oct 2015 to Dec 2019",no,3.70,1.35,promising but unconfirmed
+fulltrend,F040,"the same at equal swing, Oct 2015 to Dec 2019",no,1.91,1.32,cannot tell
+fulltrend,F041,"200-day rule against constant twin, Bitcoin, Jan 2020 to Jun 2025",no,1.25,1.51,promising but unconfirmed
+fulltrend,F042,"the same at equal swing, Jan 2020 to Jun 2025",no,0.37,1.49,cannot tell
+fulltrend,F043,"200-day rule against constant twin, Bitcoin, Jan 2022 to Jun 2025",no,2.96,1.43,promising but unconfirmed
+fulltrend,F044,"the same at equal swing, Jan 2022 to Jun 2025",no,2.27,1.56,cannot tell
+fulltrend,F045,shifted in time | Oct 2015 to Jun 2025: chance a copy earns as much / saves as much fall,no,0.008 / 0.000,,measured
+fulltrend,F046,shifted in time | Oct 2015 to Dec 2019: chance a copy earns as much / saves as much fall,no,0.017 / 0.019,,measured
+fulltrend,F047,shifted in time | Jan 2020 to Jun 2025: chance a copy earns as much / saves as much fall,no,0.251 / 0.033,,measured
+fulltrend,F048,shifted in time | Jan 2022 to Jun 2025: chance a copy earns as much / saves as much fall,no,0.025 / 0.041,,measured
+fulltrend,F049,spells in random order | Oct 2015 to Jun 2025: chance a copy earns as much / saves as much fall,no,0.040 / 0.012,,measured
+fulltrend,F050,spells in random order | Oct 2015 to Dec 2019: chance a copy earns as much / saves as much fall,no,0.022 / 0.070,,measured
+fulltrend,F051,spells in random order | Jan 2020 to Jun 2025: chance a copy earns as much / saves as much fall,no,0.343 / 0.052,,measured
+fulltrend,F052,spells in random order | Jan 2022 to Jun 2025: chance a copy earns as much / saves as much fall,no,0.035 / 0.063,,measured
+fulltrend,F053,"H1 timing, coins",yes,1.38,1.53,cannot tell
+fulltrend,F054,"H2 timing, old coins",yes,2.48,2.31,cannot tell
+fulltrend,F055,"H3 timing, other markets",yes,0.05,0.15,cannot tell
+fulltrend,F056,"M1 smooth, coins",yes,-0.14,1.32,cannot tell
+fulltrend,F057,"M1 smooth, others",yes,0.02,0.04,cannot tell
+fulltrend,F058,"M3 one brake, coins",yes,0.61,0.83,cannot tell
+fulltrend,F059,"M3 one brake, others",yes,-0.00,0.03,cannot tell
+fulltrend,F060,made-up: walk: timing (rule - twin),no,-0.39,0.38,measured
+fulltrend,F061,"made-up: walk: smooth - hard, equal swing",no,0.00,0.21,measured
+fulltrend,F062,"made-up: walk: one - hard, equal swing",no,-0.10,0.60,measured
+fulltrend,F063,made-up: regimes: timing (rule - twin),no,0.10,0.30,measured
+fulltrend,F064,"made-up: regimes: smooth - hard, equal swing",no,0.01,0.14,measured
+fulltrend,F065,"made-up: regimes: one - hard, equal swing",no,-0.66,0.43,measured
+fulltrend,F066,made-up: state: timing (rule - twin),no,1.59,0.40,measured
+fulltrend,F067,"made-up: state: smooth - hard, equal swing",no,-0.03,0.16,measured
+fulltrend,F068,"made-up: state: one - hard, equal swing",no,-3.36,0.52,measured
+fulltrend,F069,H1 coins: timing at equal swing,no,0.22,1.36,measured
+fulltrend,F070,H1 coins: rule against no rule at equal swing,no,-0.01,1.37,measured
+fulltrend,F071,"H1 coins: smooth5 - hard, equal swing",no,-0.18,1.23,measured
+fulltrend,F072,"H1 coins: smooth20 - hard, equal swing",no,-0.20,1.31,measured
+fulltrend,F073,"H1 coins, double cost: timing (rule - twin)",no,1.41,1.53,measured
+fulltrend,F074,"H1 coins, double cost: smooth - hard, equal swing",no,-0.16,1.31,measured
+fulltrend,F075,"H1 coins, double cost: one - hard, equal swing",no,0.49,0.84,measured
+fulltrend,F076,H1 without the ten coins of the older bench: timing (rule - twin),no,1.13,1.61,measured
+fulltrend,F077,H2 nine old coins to 2019: timing at equal swing,no,-0.83,2.52,measured
+fulltrend,F078,H2 nine old coins to 2019: rule against no rule at equal swing,no,-1.08,2.55,measured
+fulltrend,F079,"H2 nine old coins to 2019: smooth - hard, equal swing",no,0.73,1.84,measured
+fulltrend,F080,"H2 nine old coins to 2019: one - hard, equal swing",no,0.00,1.71,measured
+fulltrend,F081,"H2 nine old coins to 2019: smooth5 - hard, equal swing",no,1.24,1.75,measured
+fulltrend,F082,"H2 nine old coins to 2019: smooth20 - hard, equal swing",no,0.10,1.72,measured
+fulltrend,F083,H2 double cost: timing (rule - twin),no,2.51,2.31,measured
+fulltrend,F084,H3 other markets: timing at equal swing,no,0.06,0.15,measured
+fulltrend,F085,H3 other markets: rule against no rule at equal swing,no,-0.03,0.12,measured
+fulltrend,F086,"H3 other markets: smooth5 - hard, equal swing",no,0.03,0.04,measured
+fulltrend,F087,"H3 other markets: smooth20 - hard, equal swing",no,0.00,0.05,measured
+fulltrend,F088,H3 double cost: timing (rule - twin),no,0.06,0.15,measured
+fulltrend,F089,"H3 double cost: smooth - hard, equal swing",no,0.03,0.04,measured
+fulltrend,F090,"H3 double cost: one - hard, equal swing",no,-0.01,0.03,measured
+fulltrend,F091,"H1 coins, band .05 (A1, not registered): timing (rule - twin)",no,0.20,0.93,measured
+fulltrend,F092,"H1 coins, band .05 (A1, not registered): timing at equal swing",no,-0.69,0.78,measured
+fulltrend,F093,"H1 coins, band .05 (A1, not registered): rule against no rule at equal swing",no,-0.62,0.79,measured
+fulltrend,F094,"H1 coins, band .05 (A1, not registered): smooth - hard, equal swing",no,0.81,0.44,measured
+fulltrend,F095,"H1 coins, band .05 (A1, not registered): one - hard, equal swing",no,0.54,0.54,measured
+fulltrend,F096,"H2 nine old coins to 2019, band .05 (A1, not registered): timing (rule - twin)",no,2.75,2.01,measured
+fulltrend,F097,"H2 nine old coins to 2019, band .05 (A1, not registered): timing at equal swing",no,0.41,1.70,measured
+fulltrend,F098,"H2 nine old coins to 2019, band .05 (A1, not registered): rule against no rule at equal swing",no,0.82,1.67,measured
+fulltrend,F099,"H2 nine old coins to 2019, band .05 (A1, not registered): smooth - hard, equal swing",no,-0.73,0.96,measured
+fulltrend,F100,"H2 nine old coins to 2019, band .05 (A1, not registered): one - hard, equal swing",no,-0.59,1.18,measured
+fulltrend,F101,"H3 other markets, band .05 (A1, not registered): timing (rule - twin)",no,-0.02,0.10,measured
+fulltrend,F102,"H3 other markets, band .05 (A1, not registered): timing at equal swing",no,-0.02,0.10,measured
+fulltrend,F103,"H3 other markets, band .05 (A1, not registered): rule against no rule at equal swing",no,-0.01,0.10,measured
+fulltrend,F104,"H3 other markets, band .05 (A1, not registered): smooth - hard, equal swing",no,0.02,0.04,measured
+fulltrend,F105,"H3 other markets, band .05 (A1, not registered): one - hard, equal swing",no,0.01,0.03,measured
+fulltrend,F106,H1 coins from 2019: timing (rule - twin),no,1.52,1.86,measured
+fulltrend,F107,"H1 coins from 2019: smooth - hard, equal swing",no,-0.32,1.44,measured
+fulltrend,F108,"H1 coins from 2019: one - hard, equal swing",no,0.55,0.96,measured
+fulltrend,F109,"attack: corrected candidate; return / fall, change",no,"26.69 / 9.51, +0.00",0.00,measured
+fulltrend,F110,"attack: double costs (crash income x .94); return / fall, change",no,"25.18 / 9.74, -1.20",0.11,measured
+fulltrend,F111,"attack: orders 6 hours late; return / fall, change",no,"26.33 / 9.42, -0.29",0.38,measured
+fulltrend,F112,"attack: half of the winning crash fills missed (crash income x .26); return / fall, change",no,"26.05 / 9.60, -0.50",0.12,measured
+fulltrend,F113,"attack: no crash income at all, dollars still idle; return / fall, change",no,"25.81 / 9.63, -0.70",0.15,measured
+fulltrend,F114,"attack: one filled coin a year goes to zero (.5 of the account); return / fall, change",no,"26.01 / 9.52, -0.54",0.19,measured
+fulltrend,F115,"attack: the same with both its orders filled (1.0); return / fall, change",no,"25.30 / 9.53, -1.10",0.39,measured
+fulltrend,F116,"attack: real funding; return / fall, change",no,"28.55 / 9.36, +1.46",0.53,measured
+fulltrend,F117,"attack: late, double cost and half the winners missed together; return / fall, change",no,"24.20 / 9.73, -1.99",0.36,measured
+fulltrend,F118,"neighbour 100 days, x0.5: 2020 on, 2015 on",no,"28.0 / 9.3, 32.3 / 11.4",,measured
+fulltrend,F119,"neighbour 100 days, x0.0: 2020 on, 2015 on",no,"27.7 / 8.0, 31.9 / 10.7",,measured
+fulltrend,F120,"neighbour 150 days, x0.5: 2020 on, 2015 on",no,"27.2 / 9.2, 32.1 / 11.2",,measured
+fulltrend,F121,"neighbour 150 days, x0.0: 2020 on, 2015 on",no,"26.5 / 9.6, 32.0 / 10.7",,measured
+fulltrend,F122,"neighbour 200 days, x0.5: 2020 on, 2015 on",no,"26.7 / 9.5, 31.6 / 10.7",,measured
+fulltrend,F123,"neighbour 200 days, x0.0: 2020 on, 2015 on",no,"25.7 / 10.4, 30.8 / 10.7",,measured
+fulltrend,F124,"neighbour 250 days, x0.5: 2020 on, 2015 on",no,"25.8 / 11.7, 30.9 / 11.7",,measured
+fulltrend,F125,"neighbour 250 days, x0.0: 2020 on, 2015 on",no,"25.4 / 11.7, 30.0 / 11.7",,measured
+fulltrend,F126,"neighbour 300 days, x0.5: 2020 on, 2015 on",no,"24.9 / 11.8, 30.2 / 11.8",,measured
+fulltrend,F127,"neighbour 300 days, x0.0: 2020 on, 2015 on",no,"24.3 / 11.8, 29.0 / 11.8",,measured
+fulltrend,F128,"neighbour only the book of hour 0: 2020 on, 2015 on",no,"24.9 / 9.1, 30.3 / 11.2",,measured
+fulltrend,F129,"neighbour only the book of hour 6: 2020 on, 2015 on",no,"26.0 / 9.2, 29.8 / 11.3",,measured
+fulltrend,F130,"neighbour only the book of hour 12: 2020 on, 2015 on",no,"27.0 / 10.6, 33.7 / 11.0",,measured
+fulltrend,F131,"neighbour only the book of hour 18: 2020 on, 2015 on",no,"28.2 / 9.2, 31.2 / 11.7",,measured
+fulltrend,F132,stress Bitcoin -20%: average / largest / trend out,no,3.1 / 9.3 / 0.0,,measured
+fulltrend,F133,stress Bitcoin -30%: average / largest / trend out,no,4.7 / 13.9 / 0.0,,measured
+fulltrend,F134,stress Bitcoin -50%: average / largest / trend out,no,7.8 / 23.2 / 0.0,,measured
+fulltrend,F135,stress Bitcoin -40% and gold -15%: average / largest / trend out,no,10.3 / 24.3 / 6.7,,measured
+fulltrend,F136,"stress crash book full, halved, nothing else: average / largest / trend out",no,5.0 / 5.0 / 5.0,,measured
+fulltrend,F137,"stress Bitcoin -50%, crash book full and halved: average / largest / trend out",no,12.8 / 28.2 / 5.0,,measured
+fulltrend,F138,"stress Bitcoin -50%, short closed at -25%: average / largest / trend out",no,13.5 / 23.2 / 11.3,,measured
+fulltrend,F139,"stress all: Bitcoin -50%, gold -15%, crash book, short closed: average / largest / trend out",no,22.5 / 33.8 / 23.1,,measured
+fulltrend,F140,stress all and one exchange lost: average / largest / trend out,no,36.2 / 47.5 / 36.7,,measured
+fulltrend,F141,"M2 crash dollars from the pair, 3% funding: change a year",no,0.05,0.04,measured
+fulltrend,F142,"M2 crash dollars from the pair, real funding: change a year",no,-0.92,0.30,measured
+fulltrend,F143,M4 zone 3 points: change a year,no,0.19,0.17,cannot tell
+fulltrend,F144,M4 zone 5 points: change a year,no,0.06,0.20,cannot tell
+fulltrend,F145,M4 zone 8 points: change a year,no,0.54,0.39,cannot tell
+fulltrend,F146,M4 resets every day (zone 0): change a year,no,-0.16,0.17,cannot tell
+fulltrend,F147,"fall inside the day, corrected candidate: closes / all parts by the hour",no,9.5 / 11.2,,measured
+fulltrend,F148,"fall inside the day, without crash orders: closes / all parts by the hour",no,9.5 / 11.2,,measured
+fulltrend,F149,"fall inside the day, without rule and crash orders: closes / all parts by the hour",no,11.9 / 13.7,,measured
+fulltrend,F150,"fall inside the day, without rule: closes / all parts by the hour",no,11.8 / 13.7,,measured
+fulltrend,F151,"fall inside the day, corrected candidate since Oct 2015: closes / all parts by the hour",no,10.7 / 14.4,,measured
+fulltrend,F152,"crash orders on 30 days, mine / old, points in total",no,7.51 / 6.48,,supported: 18 of 30 days within .05
+fulltrend,F153,candidate against Original Best MINT: same swing,no,2.01,1.56,cannot tell
+fulltrend,F154,candidate against Refined Best MINT: same swing,no,0.94,1.52,cannot tell
+fulltrend,F155,candidate against Original CORE: same swing,no,0.45,2.04,cannot tell
+fulltrend,F156,candidate against Refined CORE: same swing,no,-0.12,2.11,cannot tell
+fulltrend,F157,"candidate against Refined CORE, no insurance fund: same swing",no,0.33,2.10,cannot tell
+fulltrend,F158,candidate against Original GROWTH: same swing,no,0.95,0.14,arithmetic of the crash income
+fulltrend,F159,candidate against Refined GROWTH: same swing,no,-0.11,0.11,cannot tell
+fulltrend,F160,"candidate against refined MINT, version 2: same swing",no,0.95,1.52,cannot tell
+fulltrend,F161,"candidate against refined MINT at 90%, rest T-bills: same swing",no,0.95,1.52,cannot tell
+fulltrend,F162,candidate against candidate without crash orders: same swing,no,0.52,0.17,arithmetic of the crash income
+fulltrend,F163,candidate against candidate without the 200-day rule: same swing,no,0.44,1.52,cannot tell
+fulltrend,F164,"candidate against constant smaller Bitcoin size instead of the rule, with crash orders: same swing",no,0.31,1.49,cannot tell
+fulltrend,F165,"candidate against candidate at 60%, rest T-bills: same swing",no,-0.00,0.00,arithmetic of the crash income
+fulltrend,F166,"planned: refined MINT: return, fall 5.5 / 10 years",no,"14.2, 18 / 22",,assumed levels
+fulltrend,F167,"planned: candidate as the old report plans it (rule keeps MINT return): return, fall 5.5 / 10 years",no,"14.7, 16 / 19",,assumed levels
+fulltrend,F168,"planned: candidate if the rule is only a smaller size: return, fall 5.5 / 10 years",no,"13.7, 16 / 19",,assumed levels
+fulltrend,F169,"planned: candidate, crash orders earn nothing: return, fall 5.5 / 10 years",no,"13.1, 17 / 19",,assumed levels
+fulltrend,F170,"flat free world, value off by",no,0.0002,,measured
+fulltrend,F171,"places add up to the account, largest gap",no,0.0000,,measured
+fulltrend,F172,later prices doubled: earlier rows move by,no,0.0000,,measured
+fulltrend,F173,planted hour x2.6: closings,no,2.0000,,measured
+fulltrend,F174,"same typical fall, size solved again: without both (refined Best MINT, version 2)",no,4.53,3.18,promising but unconfirmed
+fulltrend,F175,"same typical fall, size solved again: constant smaller Bitcoin size, no rule, with crash orders",no,3.24,2.99,promising but unconfirmed
+fulltrend,F176,"same typical fall, size solved again: without crash orders",no,1.45,0.70,promising but unconfirmed
+info,AUD,Was each source public before the decision?,no,16 sources; Federal Register stamps 21 hours too late; exchange flows unusable for the past,,confirmed on samples
+info,AI,How long until the AI reader can be judged?,no,459 events; 91 asset-days in 47 days; 10 months at 55% right and 29 at 53% (one test),,blocked by named missing evidence: days
+info,Q1,Forced share of a fall and the next 24 hours,yes,.018 swings lowest to highest,.041,no
+info,Q1-0,Same with no delay,no,.067,.043,cannot tell
+info,Q1-CM,Same with coin-margined liquidations,no,.070,.127,cannot tell
+info,Q1-OLD,Same on 12 old coins,no,.085,.070,cannot tell
+info,Q1-M,Buy the most forced third against the rest (% a trade),no,.05,.56,no
+info,Q1b-MKT,Forced share of the whole market and own return after 72 hours (%),no,3.9,1.9,cannot tell
+info,Q1b-8,Falls over 8% only (swings),no,-.34,.29,cannot tell
+info,Q2,Depth clues added to chance of a big loss (% of log-loss),yes,-.24,.24,no
+info,Q2-0,Same with no delay,no,-.29,.33,no
+info,Q2-M,Half size on warned days (points),no,.1,.4,no
+info,Q2b,Next-day pay on thin books,no,-.19 whole market; .01 coin against coin,.11; .02,no
+info,Q3,Spread of forecasters and pay of trends (Sharpe per unit),yes,-.06,.17,cannot tell; no sign
+info,Q3-C,Next quarter's spread known now,no,.27 (1990 on); .18 (1969 to 1989),.28; .33,cannot tell
+info,Q3-M,1.5 or .5 size by the spread (points),no,-.2 (1990 on); -1.3 (1969 on),.8; 1.3,no gain
+info,Q4-S,Slope and skew of share options for big losses (% of log-loss),yes,-1.0,.6,no
+info,Q4-C,Bitcoin skew and term for 40 coins,yes,-9.0,3.7,no as a fitted rule
+info,Q4b,Slope alone without fitting ahead (relative rise in chance per unit),no,+.25,.11,promising but unconfirmed as a risk mark
+info,Q4-M,Half size on warned days (points),no,.3 shares; .1 coins,.5; .6,cannot tell
+info,Q5,Inflow in old less new trends (swings per unit),yes,.017,.081,cannot tell; no sign even with revised values
+info,Q6,Refill of the book and the next 24 hours (swings),yes,.001,.057,no
+info,Q6-M,Buy the quickest refill third against the rest (% a trade),no,-.41,.42,no
+info,CHK,Later prices moved; clocks compared; clues shuffled and planted,no,all as they should be,,confirmed
+learn,M1,Link needed for next-day Bitcoin direction (+2 / +5; 30% at own fall),no,.056 / .076; .13,simulation,done
+learn,M2,Link needed for 5-day Bitcoin direction (+1 / +2 / +5; 30% at own fall),no,.056 / .078 / .12; .22,simulation,done
+learn,M3,Link needed for 20-day direction (+1 / +2 / +5),no,.093 / .131 / .217,simulation,done
+learn,M4,Gold 7 days at fund cost and futures cost (+5),no,.586 / .276,simulation,done
+learn,M4b,Gold 20 days at fund cost (+5),no,.721,simulation,done
+learn,M5,Both markets 5 days (+5),no,.181,simulation,done
+learn,M6,Will the open trend persist (+1 / +2 / +5),no,.117 / .160 / .253,simulation,done
+learn,M7,Which new trends fail (+1 / +2 / +5 link; AUC at +5),no,.157 / .189 / .267; .617,simulation,done
+learn,M7b,Same with majority vote instead of expected value,no,-11.7 at low links; break-even at link .31,simulation,no
+learn,M8,Warning of a 10% fall: recall 25% with 6 false a year,no,+4.1 at precision 35%,simulation,done
+learn,M8b,MINT's own swing as the alarm (wildest 5% of invested time),no,+.28 at precision 40% and recall 17%,,no
+learn,M9,Own signal 6 h / 1 day / 3 days late,no,+.2 / -.1 / -2.0,one history,done
+learn,M10,Own orders filled 1 h / 6 h earlier,no,+1.0 / +8.3,one history,done
+learn,M11,Link for +5 when 5-day clue is 0 / .25 / 1 / 2 / 3 days late,no,.11 / .12 / .14 / .19 / .30,simulation,done
+learn,M12,Perfect volatility next day / 20 days,no,-2.9 / -4.8 (a quarter of the truth: +.6 / +.2),one history,no
+learn,M13,Costs 0 / half / double,no,+2.5 / +1.1 / -2.4,one history,done
+learn,M14,Knowing at once that MINT's income died (5% a year; dead 0 / -.5),no,+.2 / +1.8,.1,done
+learn,M15,Three times too sure at link .05; belief .1 at truth 0,no,-1.6; -4.2,simulation,done
+learn,M16,Map in made-up Bitcoins with and without trend,no,links for +5 within about a third,simulation,done
+learn,M0,Map at the past level,no,stopped,,not reported
+learn,Q1,Pulled market weights less equal weights (coins and others),yes,-1.24,.76,no
+learn,Q1s,Same on 130 shares,no,+.21,.27,no
+learn,Q1p,Planted spread of 1: coins / others,no,+2.8 / +9.5,1.1 / .6,method finds it
+learn,Q1c,Cycle 2: best third by last year (six seen sets),no,-1.33 to +.29,.5 to 1.6,no
+learn,Q2,Per-coin and per-state memory for deep resting orders less equal orders,yes,+.06,.53,no
+learn,Q2p,Planted coin differences of 2% a fill,no,+.52,.25,method finds it
+learn,Q3,Fixed share less equal mix (coins and others),yes,+23.2,3.7,passes its mark; not usable
+learn,Q3b,Coin betting less equal mix,no,+18.9,3.2,as Q3
+learn,Q3c,Discounted Thompson less equal mix,no,+21.5,3.5,as Q3
+learn,Q3d,Fixed share less cash: coins B / coins A / others / shares,no,+14.4 / -2.5 / -1.4 / -.5,5.1 / 4.6 / 2.7 / 2.6,cannot tell
+learn,Q3e,All coins on contracts with funding less cash,no,+1.9,5.4,cannot tell
+learn,Q3f,All coins without the low-volume signal less cash,no,-8.9,5.3,no
+learn,Q3w,Learners in seven made-up worlds,no,+10 to +12 at spread 1; -.2 to -.7 with nothing there,.2 to .8,method works
+learn,Q4,Months the funding rate is earlier than the pair's returns (156 deaths),no,2.7,.4,description
+learn,Q4b,Same with deaths defined by net returns (186),no,2.4,.4,description
+learn,Q4c,Leaving by the rate / by returns less holding (own money),no,+1.9 / +1.2,1.4 / 1.4,cannot tell
+learn,Q4d,Crowding and next half-year's trend income (26 futures),no,.02,.04,no
+learn,Q4e,Six causes for coin trend income,no,-.21 to +.24,.17 to .29,cannot tell
+learn,Q4w,Worlds: months to notice death of a Sharpe 1 income by returns / cause explaining 60%,no,21 / 2,simulation,done
+learn,Q5,Calibrated abstention less all trades (coins and others),yes,-.06,.10,no
+learn,Q5s,Same on shares,no,+.01,.08,no
+learn,Q5t,Other family's model less own: coins / others / shares,no,-24.4 / +1.5 / -4.1,12.6 / 3.2 / 2.7,no
+learn,L1,Formula for learning gain against simulation,no,link .998,.10 Sharpe,done
+learn,L2,Lasting differences between markets,no,.33 to .39 over neighbouring half-years; fades in 1 to 2 years,.04 to .12 (squared),description
+learn,L3,Independent markets behind 195 coins / 117 others / 250 shares,no,4.8 / 5.8 / 5.5,,description
+income_trad,T1,Defined-loss put spreads pay beyond shares on 14 unused option indexes,yes,-.04 Sharpe share-free,.17,no
+income_trad,T1-SPX,same on S&P 1990-2025,no,.57 share-free; since 2013 -.02,.17; .27,cannot tell
+income_trad,T1-87,S&P with VXO 1986-89,no,1.49 share-free; Oct 1987 lost 94% of money at risk that month,.87,cannot tell
+income_trad,T2,Macro value momentum carry defensive after publication,yes,-.07 Sharpe (.14 without a faulty source month),.29,no
+income_trad,T3,Trend on 58 futures since 2012,yes,.11 Sharpe,.28,no
+income_trad,T4,Professional managers after fees less 2 points and shares,yes,1.11 Sharpe; since 2013 .87,.25; .31,promising but not for sale
+income_trad,T5a,All buyable alternative funds by rule,yes,-.42 Sharpe; dead charged -.84,.24,no
+income_trad,T5b,Best third by past 3 years,yes,.21; dead charged -.09,.25,no
+income_trad,V1,Value of each income to MINT CORE and full trend at equal typical fall,no,shares +1.0 +.5 +.6 at the cautious plan,simulation,done
+income_trad,V2,Sharpe needed for the goals,no,.75 for +4 on CORE; 1.5 for MINT at 30%; 8.0 for 30% and 1%,simulation,done
+income_trad,R1,SPACs tenders bonuses dividend futures index changes basis,no,no test,,blocked by named missing evidence
+income_crypto,T1,Does the Hyperliquid main vault earn above T-bills?,yes,+56.0% a year on vault money (second year 13.6),25.1 (4.0),promising but unconfirmed
+income_crypto,T1v,Does more vault money dilute the income?,no,-52.9 points a year per unit of log size,11.3,description
+income_crypto,T2,Staked ether and solana against short contracts,yes,-1.4% on the pair,5.2,no
+income_crypto,T2s,Is the staking reward priced away in funding?,no,slope +.12 (-1 = priced away),.34 (.18 by quarter),description
+income_crypto,T2c2,Step out when it stops paying (13 seen coins),no,+1.7% (band 2); +2.6% (band 4),1.5; 1.4,spent data
+income_crypto,T2b,Same rule on 27 unused coins,yes,+2.3% corrected (+3.8 first run),2.7 (1.7),cannot tell
+income_crypto,T2m,40% margin (seen afterwards),no,+3.0% fresh; +3.3% seen; +1.7% ether,1.2; 2.1; .9,promising but unconfirmed
+income_crypto,T3,Capped variance sale at 20% of MINT's risk,yes,+1.2 points; Bitcoin +2.9; ether -.1,1.1; 1.0; 1.1,cannot tell
+income_crypto,T4,Staking tokens below hand-back value,no,one long episode 2021-23; none over 1% at the close since,,structurally unsuitable
+income_crypto,T5,Short new contracts day 2 to 30 since 2023,yes,+10.2% a contract,4.9,promising but unconfirmed
+income_crypto,T5c2,Against contracts older than a year,no,+8.5% (all 475),4.6,spent data
+income_crypto,T5c3,Constant dollars; out at twice the entry,no,+10.0; +8.3,4.4; 3.8,spent data
+income_crypto,T5b,Same on Hyperliquid,yes,+1.0%,9.4,cannot tell
+income_crypto,T5s,Same launches on both venues,no,10.4 and 9.9% within two days; -55% when listed there first,10.4; 18.1,description
+income_crypto,M6,Sell spikes in market-wide rises,no,-1.03; -.06; -.23 points,,no
+review_a,A1,10% floor m 5.5 on MINT in 14 worlds (a1),no,+1.17 at same bad fall; +.30 same middle fall,.03,direction holds
+review_a,A2,trading frequency and cost (a2 cost),no,no cost +1.76/+.91; 6-hourly +1.17; weekly 5-point band +1.38,.03,cost matters
+review_a,A3,PF2 rule in the simulator,no,-3.5 at same bad fall; -.25 without cost,,harmful rule
+review_a,A4,Grossman-Zhou by simulation (a2 theory),no,+1.69/+.71 at 14%; +1.12/+.45 at 12%,,agrees with theory
+review_a,A5,floors 5 to 15% on five portfolios (a2 front),no,same bad fall +.1 to +3.2 (one -.0); same typical fall -1.5 to +.2,,shape only
+review_a,A6,real days every weekly start (a3),no,+.4 at same past fall since 2015; three years +.5 median .1; GROWTH .1 and -.2,1.0,cannot tell
+review_a,A7,final form six seeds (a4),no,12% and halving day +.96/+.31; CORE +1.50/+.31,.03-.05,too strong as claimed
+review_a,B1,Sharpe evidence and two-level model (b1 b2),no,one cut 13.8 to 15.6; both cuts 11.0 to 12.4,4 to 5,12 is cautious and usable
+review_a,B2,T-bills 4.3 instead of 2.0 in MINT,no,+.75 total; -1.7 above T-bills,,confirmed as arithmetic
+review_a,B3,planning figures and frontier (e1),no,see report,,planning
+review_a,C1,FIRST and EVENT on 102 coins,no,+.07 and +.07,.07,cannot tell
+review_a,C2,FIRST and EVENT on 384 Binance coins,no,+.07 and +.06,.08,cannot tell
+review_a,C3,brake on real and shuffled days,no,-.070 real; -.053 shuffled,.012,mostly a measuring fault
+review_a,C4,brake across made-up histories,no,pooled -.002 no drift; -.020 with drift,.002,small true cost
+review_a,D1,free cash own hourly ledger,no,lowest 12.8% (real funding 12.2),,holds
+review_a,D2,equal swing against refined GROWTH and MINT,no,-.18 (.09); +.98 (1.38),,no advantage
+review_b,B1,"new contracts short vs Bitcoin since 2023, % a contract",no,10.1,4.9,holds
+review_b,B2,same vs year-old coins since 2023,no,6.8,5.2,too strong as presented
+review_b,B3,all 475 vs year-old coins,no,8.3,4.6,holds
+review_b,B4,entry at worst price of first hour,no,7.8,5.0,survives
+review_b,B5,"50% own margin, forced closing",no,3.9,3.2,hurts
+review_b,B6,beta estimated from earlier events,no,7.9,5.4,survives weakened
+review_b,B7,without best 3 months,no,4.2,,hurts
+review_b,B8,"Kraken 139 contracts vs Bitcoin, no funding",no,0.9,4.3,no support
+review_b,B9,Binance coins also on Kraken,no,-10.4,10.7,hurts
+review_b,B10,"plan at .25% / .5% stake, points a year",no,0.7/1.2,-1.0..1.5 / -2.1..2.8,plan
+review_b,B11,"vault extra, time average / money weighted 2 years",no,55.8/16.1,22.0,+56 too strong
+review_b,B12,vault second year,no,13.3,3.3,holds
+review_b,B13,staked pair 25% / 40% margin,no,3.7/4.7,2.3/2.1,weak lead
+review_b,B14,staked pair without reward 25% / 40%,no,0.0/1.6,1.9/1.5,cannot tell
+review_b,B15,"managers, charge on the index itself, Sharpe since 2006 / 2013",no,0.59/0.18,0.25/0.30,too strong
+review_b,B16,plain shares at equal typical fall,no,0.0..0.7,,slightly too strong
+review_b,B17,"forced share of a fall, swings",no,0.030,0.045,null holds
+review_b,B18,5-day link for +1/+2/+5 and 30%,no,.06/.09/.13/.26,,holds
+review_b,B19,30% at fall 1 with perfect 5-day forecast renewed every 6 hours,no,120,,claim fails
+review_b,B20,formula 6.2/(N r^2),no,6.18,,holds
+review_b,B21,small-coin signal on contracts with funding,no,9.7,4.2,not usable
+final,F1,Do my ledgers repeat the past figures?,no,within .02 of fulltrend and .2 of refine/final,,confirmed
+final,F2,Does my planning simulator repeat the plan team?,no,within .2 at the same setting,,confirmed
+final,F3,Do the candidates beat a smaller MINT + 200-day at the same planned fall (12%)?,no,+.7 to +1.0; new contracts +1.7,,cannot tell
+final,F4,The same with contested incomes at zero and all doubts,no,-.4 to +.3,,no
+final,F5,Corrected brake added to full trend,no,+.2 at equal swing,.5,cannot tell
+final,F6,Fall floor against constant size at the same typical fall,no,-.8 to -.2,,no
+final,F7,Fall floor on the trend only at the same 1-in-20 fall,no,+.5 to +.8 at falls of 5 to 10,,promising but unconfirmed
+final,F8,Sharpe needed for 30% with falls of 1 5 10,no,8.0 3.2 2.1,,arithmetic
+final,F9,Which change moves the frontier most?,no,unlinked income of Sharpe 1: +2.2 at 5% and +4.5 at 10%,,arithmetic
+final,F10,Catastrophes re-run from 50 start days,no,see scenarios.csv,,arithmetic
+final,F11,Parts of candidate 5 removed one at a time,no,see parts.csv,,arithmetic
+final,F12,Past lead of new contracts on the rival at equal swing,no,+2.0,.7,promising but unconfirmed

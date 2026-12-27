@@ -1,0 +1,8 @@
+# ROUND4: deep refinement, verification and remaining gaps (opened 25 December 2026, 17:44 UTC)
+AP's brief: finish the eight partly studied refinement topics, resolve contradictions, rebuild version 2 and the planning simulator, take apart "full trend + crash orders", look for new information, a substantial independent income, and learning that earns. Goals: 30% a year net, worst fall 1%. They are goals, not expected results.
+**Boundary.** No price, rate or outcome dated 1 July 2025 or later enters any number. Paper tests, MINT, CORE, GROWTH and frozen folders stay unchanged. No accounts, purchases, orders or merges.
+**Standard.** research/standards/TEST_STANDARD.md (branch claude/project-thread-sac4s0): plan with power first; a clue is tested on 10+ unused markets; no new money test on ten years of Bitcoin and gold for a gain under 2 points; compare with a smaller MINT and skill-free copies; Holm; independent rebuild.
+**Kinds of finding.** (1) arithmetic, (2) paired choice (same bet, other handling: judge the daily difference with 91-day blocks), (3) new skill (full standard). Earlier rounds registered 218 tests, about 616 on real markets: state this beside any p value.
+**Words.** confirmed / supported by independent historical evidence / promising but unconfirmed / cannot tell / no / structurally unsuitable / blocked by named missing evidence.
+**Failure.** Ask why until the cause is a law, a missing fact or something that can be fixed. Fix, then test on data not used to find it. Three to five cycles for a major bottleneck, each a different explanation, none for show.
+**Registered questions** are in each team's PLAN.md, committed before outcomes.

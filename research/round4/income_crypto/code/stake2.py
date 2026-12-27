@@ -1,0 +1,3 @@
+"""STAND-IN yearly staking rewards 2022..2025, net, rounded down, typed from general knowledge before the run of T2b."""
+S2=dict(TIA=[12,12,9,8],INJ=[13,13,12,10],SUI=[3,3,2.8,2.2],APT=[6.3,6.3,6.3,6],SEI=[4,4,4,4],KAVA=[10,8,0,0],ROSE=[5,4,3.5,3],ICX=[8,7,6,5],IOTX=[8,8,7,7],ONE=[7,7,7,7],ZIL=[11,11,10,10],FTM=[5,4,4,4],GRT=[8,8,8,8],FLOW=[7,7,7,7],MINA=[11,11,9,8],AXL=[8,8,8,7],DYM=[8,8,8,7],HBAR=[5,4,2.3,2.2],LPT=[14,12,14,16],BAND=[9,9,8,8],CTK=[13,12,11,10],CELO=[5,4,3,3],QTUM=[5,5,5,5],VET=[1,1,1,1],NEO=[1.5]*4,TON=[3]*4,ZETA=[3]*4,SAGA=[8]*4)
+def rate2(s,y): return S2[s][min(max(y,2022),2025)-2022]/100

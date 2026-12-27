@@ -1,0 +1,33 @@
+id,kind,question,result,error,p,word,reason_it_ended
+P01,arithmetic,"MINT recorded from raw prices, gold future, 2020 / 2015",25.13 / 29.17,,,confirmed,equals record
+P02,arithmetic,"MINT refined, fund closes, 2020 on: return / fall / inside the day",26.43 / 11.88 / 13.70,,,confirmed,published 26.61 / 11.86 / 13.68
+P03,arithmetic,"GROWTH refined; crash series saved",24.11 / 8.52 / 9.85,,,confirmed,published 24.15 / 8.38 / 9.74
+P04,arithmetic,"CORE refined; crash, reserve and insurance series saved",16.75 / 5.59 / 6.50,,,confirmed,published 16.77 / 5.57 / 6.66
+P05,arithmetic,"full trend + crash orders; crash series saved",26.56 / 9.55 / 11.01,,,confirmed,published 26.62 / 9.41 / 10.90
+P06,model check,"blind simulator, nine candidates: largest gap in return / 5.5-year fall",.77 / .74,,,confirmed after tracing,out/blind_candidates.json; after tracing .19 / .37
+P07,model check,"blind frontier: largest gap",.73,,,confirmed after tracing,after tracing -.33 at the 10% target
+P08,model check,"five-year chances",within 2.2 points,,,confirmed,out/blind_5y.csv
+P09,sensitivity,"middle, spread, blocks, income removal, shape, tails, clustering, dead trend, redrawn record",see out/assumptions_1.csv and _2.csv,,,model result,36 cases
+P10,model,"own middle for Original Best MINT",12.1,4.7,,supported by independent historical evidence,range over weights 8 to 15; out/middle_estimate.csv
+P11,description,"MINT rule on 343 coins since 2017, Sharpe",.39,.28,,cannot tell,main prior
+P12,description,"gold rule 2001 to September 2015, Sharpe",.58,.26,,supported by independent historical evidence,outside design years
+P13,description,"gold rule on 22 other funds, Sharpe",.13,.10,,cannot tell,
+L01,paired choice,"FIRST on 90 unused coins, MINT, Sharpe",.061,.057,.14,cannot tell,exploratory
+L02,paired choice,"SCALE, same",.032,.048,.26,cannot tell,
+L03,paired choice,"STORM, same",.008,.012,.26,cannot tell,
+L04,paired choice,"EVENT, same",.040,.061,.25,cannot tell,
+L05,paired choice,"FIRST on 91 unused coins, 200-day",.043,.049,.19,cannot tell,
+L06,paired choice,"SCALE, same",.038,.044,.20,cannot tell,
+L07,paired choice,"STORM, same",-.024,.037,.74,cannot tell,
+L08,paired choice,"EVENT, same",.037,.048,.22,cannot tell,
+L09,paired choice,"FIRST on 11 coins before August 2017, MINT / 200-day",.373 / .051,.170 / .058,.014 / .19,cannot tell,Holm over eight .08
+L10,paired choice,"SCALE, same",.310 / .044,.134 / .059,.010 / .23,cannot tell,Holm .07
+L11,paired choice,"STORM, same",-.035 / -.502,.092 / .284,.65 / .96,cannot tell,
+L12,paired choice,"EVENT, same",.385 / .068,.154 / .086,.006 / .22,promising but unconfirmed,Holm .05 on 11 linked coins
+L13,paired choice,"FIRST on 259 used coins, MINT / 200-day",.016 / .019,.041 / .045,.34 / .34,cannot tell,used markets
+L14,clue,"reward per risk in a storm after a loss minus calm days, unused coins, Sharpe",-1.03,.52,,cannot tell,storm days still earn +.42 (.39); opposite sign in 2013-17
+L15,paired choice,"FIRST on Bitcoin since 2015, equal swing, points: MINT / 200-day",.06 / -.42,.14 / .38,,cannot tell,description only
+L16,paired choice,"EVENT, same",-.15 / -.44,.14 / .37,,cannot tell,description only
+L17,model,"EVENT in four made-up worlds, Sharpe",-.028 to +.051,.005,,model result,out/lock_worlds.csv
+L18,neighbours,"quarter band, storm at 75 and 150%, no brake with FIRST, double cost",see out/lock_coins.csv,,,cannot tell,storm at 75% clearly worse on unused coins: -.16 (.08)
+L19,count,"brake switches on while holding but nothing is cut, MINT since 2015, four books",17 of 79,,,confirmed,second face of the same fault
