@@ -75,14 +75,14 @@ def inputs(M,ma=True,ev=True,nob=False,nog=False,hourly=False,G=None,always=Fals
     return NS(wb=wb*0 if nob else wb,vb=vb,wg=wg*0 if nog else wg,vg=np.nan_to_num(vg,nan=.01),pg=pg,ses=ses)
 # ------------------------------------------------ the hourly ledger with coins and crash dollars by day, reopening rule
 def _build():
-    t=inspect.getsource(eng._v2.py_func).replace('@njit(cache=True)\n','').replace('def _v2(','def L2(').replace('glow,a):','glow,a,aSd,crd,refill):')
-    for a,b,c in((' closed=True; fix=i+1',' closed=True; due=i+int(delay) if refill else due; fix=due+1 if refill else i+1; nope=fix if refill else nope; wait=True if refill else wait',1),('if live and (h%6==0 or i==fix):','if live and (h%6==0 or i==fix) and i>=nope:',1),('dlow=1.; sc=0.; E0=1.','dlow=1.; sc=0.; E0=1.; nope=-1',1),('aS if live','aSd[d] if live',2),('min(crash*E,','min(crd[d]*E,',1)):
+    t=inspect.getsource(eng._v2.py_func).replace('@njit(cache=True)\n','').replace('def _v2(','def L2(').replace('glow,a):','glow,a,aSd,crd):')
+    for a,b,c in(('aS if live','aSd[d] if live',2),('min(crash*E,','min(crd[d]*E,',1)):
         assert t.count(a)==c,(a,t.count(a)); t=t.replace(a,b)
     d=dict(np=np); exec(t,d); return njit(d['L2'])
 L2=_build()
-def ledger(M,I,S=None,cr=None,refill=False,coins=.375,**kw):
-    a=eng.P0|kw|dict(S=coins); n=len(I.pg); sd=np.full(n+1,a['S']*a['k']) if S is None else np.r_[S,S[-1]]*a['k']; cd=np.full(n+1,a['crash']) if cr is None else np.r_[cr,cr[-1]]; a['S']=sd[0]/a['k']; a['crash']=max(cd.max(),0)
-    return L2(M.p,M.H,M.L,I.wb,I.vb,I.wg,I.pg,I.ses,M.ir,M.fund,M.kd,M.km,M.sh,M.glow,tuple(float(a[x]) for x in eng.KEYS),sd,cd,refill)
+def ledger(M,I,S=None,cr=None,refill=True,coins=.375,**kw):
+    a=eng.P0|kw|dict(S=coins,refill=float(refill)); n=len(I.pg); sd=np.full(n+1,a['S']*a['k']) if S is None else np.r_[S,S[-1]]*a['k']; cd=np.full(n+1,a['crash']) if cr is None else np.r_[cr,cr[-1]]; a['S']=sd[0]/a['k']; a['crash']=max(cd.max(),0)
+    return L2(M.p,M.H,M.L,I.wb,I.vb,I.wg,I.pg,I.ses,M.ir,M.fund,M.kd,M.km,M.sh,M.glow,tuple(float(a[x]) for x in eng.KEYS),sd,cd)
 # ------------------------------------------------ New York ledger of CORE with the same switches
 @njit(cache=True)
 def _ny(dv,f,m,v,vs,wg,pg,ses,ir,ma,ev,mult,O):

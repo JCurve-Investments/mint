@@ -113,7 +113,7 @@ def one2(M,x,ver,sw,cache):
         if hurt is not None: r=r-(hurt-1)*(r-core2(M,I,mult=2.*mult,**K))
         if x['ev']: r=r.copy(); r[int(x['ev']['ev'])//24]-=.1*float(x['ev']['evK'])
         return r,W/.5,dict(turn=0.,cost=0.,cash=0.,use=60*np.mean((W+G)[S0:]))
-    L=ledger(M,I,None,cr,bool(a.get('refill')),**(dict(k=a.get('k',1.),coins=a.get('S',.375),crash=crash,mult=mult)|x['ev'])); E=L[:,CI]; r=E[1:]/E[:-1]-1
+    L=ledger(M,I,None,cr,a.get('refill',1),**(dict(k=a.get('k',1.),coins=a.get('S',.375),crash=crash,mult=mult)|x['ev'])); E=L[:,CI]; r=E[1:]/E[:-1]-1
     if hurt is not None: r=r-(hurt-1)*np.diff(L[:,CO])/E[:-1]
     e=dict(turn=(L[-1,CT]-L[S0,CT])/(len(r)-S0)*365,cost=100*np.mean(np.diff(L[S0:,CO])/E[S0:-1])*365,use=0.,cash=0.)
     return r,I.wb.reshape(-1,4).mean(1)*a.get('k',1.),e

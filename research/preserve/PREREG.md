@@ -28,3 +28,10 @@ Built by a specialist outside this folder (/home/user/exam2), sealed, opened onc
 ## F. Classification
 Seven classes of the brief. Standards per kind of improvement are written in STANDARDS.md before the hidden bank is opened, then checked by a reviewer.
 Stop: no second settings for a failed rule; at most two cycles, each with a new cause.
+
+## Read of training, past and forensics, and freeze (before the hidden bank was opened)
+Training 26 markets x 60, past since 2015 and 2020, 76 start months. A1 loses on the past from 2015 (-1.6 (2.0)) and in most start months: out. A3 (no stacking) keeps 84 to 93% of great winners, F1 79 to 87%. A2 is best on CORE's past (+.9 (.9), +1.4 (.8), smaller fall). B1, B2 and B6 lose or tie on the past and in training against smaller size: out. B3 costs .03 to .11 a year on the past, B4 .15 to .35.
+Forensics: the market has 3.9 crashes of 43% (two days) in three years. One crash costs version 6 13.5% of the account on average, 25.5% at worst; the 34% is several in a row. Shapley shares of the typical fall of 34.1 (12.1 with every cause gone): crash orders 7.4, size above its long-run level 4.5, gold 4.1, late and dear orders 3.5, no exit inside the fall 2.6. The crash-order loss (30% of their dollars) is assumed; the worst real day was .3%.
+**Into the hidden bank, 200 histories a world, one look: A2, A3, A4, B3, B4, B5; F1 as reference.** Marks as in STANDARDS.md. Main question named now: CORE with A2 (risk), full trend with A3 (risk), full trend and CORE with B3 (insurance). Everything else is description. Expected: A2 and A3 tie with the rivals (within .3), B3 passes only if crash orders lose.
+
+The commit that holds this freeze was made while the hidden bank was running and before any of its results was read (a first commit command failed).
