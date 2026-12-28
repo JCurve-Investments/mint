@@ -131417,6 +131417,230 @@
         "first_sent_at": "2026-12-28T02:41:10.741479+00:00",
         "sent_state": "rejected"
       }
+    },
+    {
+      "id": "GOLD-20261228-02",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Gold Falls Amid Expectations for More Rate Hikes",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Wall Street Journal",
+      "first_seen": "2026-12-28T02:55:56.384760+00:00",
+      "earliest_report": "2026-12-28T02:52:00+00:00",
+      "last_updated": "2026-12-28T02:55:56.384760+00:00",
+      "words": [
+        "amid",
+        "expectation",
+        "fall",
+        "gold",
+        "hike",
+        "rate"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Wall Street Journal",
+          "kind": "news",
+          "site": "wsj.com",
+          "title": "Gold Falls Amid Expectations for More Rate Hikes",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUFhRQnlsLUQ0ZTQxZmZxVlRWQUJja0lKalJjVFBRdUhZbGl1eUVIOEJrODBBeEVRTDRuaHNqa3pKQVc2dlJBd3pjeS1PQ2M4YUl2dVlnVmhCVmFISnExXzRKbVdmRHNuNFBBSjh1cHQ0NS1Gak1jaFNrX1hlc3FGWXRlaWF1eE5YSktfR0hDOUEtZkRaWUtuZk9MdjRqQ2RNUGZuYWZ1QnU?oc=5",
+          "published": "2026-12-28T02:52:00+00:00",
+          "found_at": "2026-12-28T02:55:56.384760+00:00",
+          "summary": "",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-28T02:55:56.384760+00:00",
+          "note": "new event, first report by Wall Street Journal"
+        },
+        {
+          "time": "2026-12-28T02:55:56.384760+00:00",
+          "note": "new -> confirmed: reliable source: Wall Street Journal - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-28T02:55:56.384760+00:00",
+          "note": "confirmed -> alerted: New expectation of rate hikes can lower gold, so an alert is needed."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-28",
+        "date_evidence": "article published 2026-12-28 02:52 UTC",
+        "send_alert": true,
+        "impact": "high",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Higher rates usually push gold lower",
+        "alert_title": "Gold falls on rate hike expectations",
+        "alert_message": "Gold fell as markets expect the Fed to raise rates again, which usually hurts gold prices.",
+        "why_it_matters": [
+          "Rate hikes pressure gold prices",
+          "Investor sentiment shifts to higher yields"
+        ],
+        "reason": "New expectation of rate hikes can lower gold, so an alert is needed.",
+        "time": "2026-12-28T02:55:56.384760+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nGold falls on rate hike expectations\n\nGold fell as markets expect the Fed to raise rates again, which usually hurts gold prices.\n\nMINT's prediction: Gold DOWN - In the last few similar cases, three out of five times gold fell the next day (\u20111.6%, \u20111.4%, \u20113.8%) while two times it rose modestly (+0.8%, +0.7%). The majority trend is a drop.\n\nGold had already moved +0.0% since the first report.\nSources: Wall Street Journal\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 28 Dec 02:55 UTC",
+        "telegram_sent_at": "2026-12-28T02:55:56.384760+00:00"
+      },
+      "outcome": {
+        "start_price": 3588.24,
+        "start_time": "2026-12-28T02:14:50+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.1,
+        "now": {
+          "move": 0.0,
+          "time": "2026-12-28T02:14:50+00:00",
+          "hours": -0.6,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 1.7 days window (biggest move so far -0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 3588.24,
+          "start_time": "2026-12-28T02:55:56.384760+00:00",
+          "threshold": 0.82,
+          "window_hours": 41.2,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 1.7 days window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "In the last few similar cases, three out of five times gold fell the next day (\u20111.6%, \u20111.4%, \u20113.8%) while two times it rose modestly (+0.8%, +0.7%). The majority trend is a drop.",
+        "similar": [
+          {
+            "id": "GOLD-20261106-02",
+            "date": "2026-11-06",
+            "title": "Gold falls as U.S. payrolls surge by 165,000, strengthening December Fed hike case - Kitco AM Report",
+            "d1": 0.75,
+            "d7": -3.98,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.95
+          },
+          {
+            "id": "GOLD-20261109-07",
+            "date": "2026-11-09",
+            "title": "Gold Holds Decline as US Jobs Data Fan December Rate Hike Bets",
+            "d1": -1.65,
+            "d7": -6.04,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.95
+          },
+          {
+            "id": "GOLD-20261113-05",
+            "date": "2026-11-13",
+            "title": "Price bounces may be traps as Fed rate hikes could drive gold down to $3,200/oz \u2013 StoneX\u2019s Pavilonis",
+            "d1": -1.36,
+            "d7": -9.43,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.95
+          },
+          {
+            "id": "GOLD-20261124-08",
+            "date": "2026-11-24",
+            "title": "Gold struggles to extend rebound as Fed rate hike bets pressure silver - Kitco AM Report",
+            "d1": -3.78,
+            "d7": 0.59,
+            "peak_hours": 165.5,
+            "source": "MINT",
+            "score": 0.95
+          },
+          {
+            "id": "GOLD-20261130-03",
+            "date": "2026-11-30",
+            "title": "Gold slips below $3,650, silver weakens as Fed tightening expectations persist - Kitco AM Report",
+            "d1": 0.65,
+            "d7": 3.18,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.95
+          }
+        ],
+        "votes": {
+          "up": 1.9,
+          "down": 4.35
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-28T02:56:09.925491+00:00",
+          "low": -0.99,
+          "mid": -1.65,
+          "high": -2.31,
+          "window_hours": 41.2,
+          "probability": 0.66,
+          "agree": 3,
+          "similar": 5,
+          "basis": "3 of 5 similar past events moved this way (typical move 1.6%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.26,
+          "threshold": 0.82,
+          "floor": 0.51,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "buy_sell": "28% of futures volume in rising hours (24 h); big speculators added 1,256 contracts of bets on a rise (week to 2026-12-21)"
+          },
+          "lens_notes": [
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.57,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 1.9,
+            "down": 4.35
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold dropped as markets expect the Fed to keep raising rates, which makes interest\u2011bearing assets look better than gold.",
+        "what_past_events_show": "In the last few similar cases, three out of five times gold fell the next day (\u20111.6%, \u20111.4%, \u20113.8%) while two times it rose modestly (+0.8%, +0.7%). The majority trend is a drop.",
+        "direction": "down",
+        "why": [
+          "Hawkish rate expectations usually push gold lower because gold earns no interest.",
+          "Most comparable past events saw a one\u2011day decline after similar Fed\u2011rate\u2011hike talk."
+        ],
+        "watch_next": "If the Fed later announces a surprise cut or a softer stance, the move could reverse; a confirmed hike would reinforce the drop.",
+        "confidence": "medium",
+        "confidence_reason": "3 of 5 similar past events moved this way",
+        "time": "2026-12-28T02:55:56.384760+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-28T02:56:12.924411+00:00"
+      }
     }
   ],
   "counter": {
@@ -131519,26 +131743,26 @@
     "GOLD-20261225": 1,
     "GOLD-20261227": 2,
     "BTC-20261227": 3,
-    "GOLD-20261228": 1
+    "GOLD-20261228": 2
   },
   "last_run": {
-    "run_time": "2026-12-28T02:50:50.063925+00:00",
+    "run_time": "2026-12-28T02:55:56.384760+00:00",
     "test_mode": false,
     "stories": 18,
-    "off_topic": 11,
+    "off_topic": 10,
     "repeats": 7,
-    "new_events": 0,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -131551,7 +131775,8 @@
         "state": "Alert",
         "reasons": [
           "Alert: Biden and the Democrats imported hundreds of thousands of Somali SCAMMERS into our Country who have looted BILLIONS in Welfare Dollars from the American People,",
-          "Alert: Interest Expense is our Number One cost, higher than the Military, or anything else! With Switzerland at ZERO, only because we buy so much from them, and other"
+          "Alert: Interest Expense is our Number One cost, higher than the Military, or anything else! With Switzerland at ZERO, only because we buy so much from them, and other",
+          "Being checked: Gold Falls Amid Expectations for More Rate Hikes (reliable source: Wall Street Journal)"
         ]
       }
     }
@@ -131568,7 +131793,8 @@
       "state": "Alert",
       "reasons": [
         "Alert: Biden and the Democrats imported hundreds of thousands of Somali SCAMMERS into our Country who have looted BILLIONS in Welfare Dollars from the American People,",
-        "Alert: Interest Expense is our Number One cost, higher than the Military, or anything else! With Switzerland at ZERO, only because we buy so much from them, and other"
+        "Alert: Interest Expense is our Number One cost, higher than the Military, or anything else! With Switzerland at ZERO, only because we buy so much from them, and other",
+        "Alert: Gold Falls Amid Expectations for More Rate Hikes"
       ]
     }
   },
