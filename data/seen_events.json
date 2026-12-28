@@ -131641,6 +131641,232 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-28T02:56:12.924411+00:00"
       }
+    },
+    {
+      "id": "GOLD-20261228-03",
+      "asset": "Gold",
+      "factor": "G1",
+      "factor_name": "US dollar",
+      "title": "Gold slips as firm dollar, Fed rate-hike bets weigh",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Reuters",
+      "first_seen": "2026-12-28T03:01:23.800470+00:00",
+      "earliest_report": "2026-12-28T02:50:40+00:00",
+      "last_updated": "2026-12-28T03:01:23.800470+00:00",
+      "words": [
+        "bets",
+        "dollar",
+        "fall",
+        "fed",
+        "firm",
+        "gold",
+        "rate-hike",
+        "weigh"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Reuters",
+          "kind": "news",
+          "site": "reuters.com",
+          "title": "Gold slips as firm dollar, Fed rate-hike bets weigh",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYkdWMmhTeWFpN0YyUVVyTVBZd1BZbUhSVGxRNUVaN0pHemVLQ1JjY1FpamZCTVVLd2FDZkxMYWpVeU43QVFGSlJJQXhZc0NVdHZiZGFUNi1Vck4yd3ZCVWFyQlVQRGJXa0pFQmt2YUI2X3ktQXFodnpydDZtcWhIMnZUV20wRzE0MF8zTHprMFFQMkJuY2hGQ2dodw?oc=5",
+          "published": "2026-12-28T02:50:40+00:00",
+          "found_at": "2026-12-28T03:01:23.800470+00:00",
+          "summary": "",
+          "factor": "G1"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-28T03:01:23.800470+00:00",
+          "note": "new event, first report by Reuters"
+        },
+        {
+          "time": "2026-12-28T03:01:23.800470+00:00",
+          "note": "new -> confirmed: reliable source: Reuters - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-28T03:01:23.800470+00:00",
+          "note": "confirmed -> alerted: New Reuters report shows a firm dollar and rate\u2011hike bets, a known downside for gold, so an alert is warranted."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-28",
+        "date_evidence": "published 2026-12-28 02:50 UTC",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Dollar strength usually pushes gold lower",
+        "alert_title": "Gold slips on strong dollar",
+        "alert_message": "Gold fell as the US dollar stayed firm and investors expect Fed rate hikes, which could keep pressure on gold prices.",
+        "why_it_matters": [
+          "Strong dollar hurts gold",
+          "Rate\u2011hike expectations add downside pressure"
+        ],
+        "reason": "New Reuters report shows a firm dollar and rate\u2011hike bets, a known downside for gold, so an alert is warranted.",
+        "time": "2026-12-28T03:01:23.800470+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nGold slips on strong dollar\n\nGold fell as the US dollar stayed firm and investors expect Fed rate hikes, which could keep pressure on gold prices.\n\nMINT's prediction: Gold UP - In five similar cases, gold fell 1 day later twice and rose three times (changes ranged from -1.6% to +1.1%).\n\nGold had already moved +0.0% since the first report.\nSources: Reuters\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 28 Dec 03:01 UTC",
+        "telegram_sent_at": "2026-12-28T03:01:23.800470+00:00"
+      },
+      "outcome": {
+        "start_price": 3588.24,
+        "start_time": "2026-12-28T02:14:50+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.2,
+        "now": {
+          "move": 0.0,
+          "time": "2026-12-28T02:14:50+00:00",
+          "hours": -0.6,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 5 hours window (biggest move so far +0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 3588.24,
+          "start_time": "2026-12-28T03:01:23.800470+00:00",
+          "threshold": 0.51,
+          "window_hours": 4.7,
+          "peak": 0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 5 hours window (biggest move so far +0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "up",
+        "by": "AI + past events",
+        "reason": "In five similar cases, gold fell 1 day later twice and rose three times (changes ranged from -1.6% to +1.1%).",
+        "similar": [
+          {
+            "id": "GOLD-20261118-01",
+            "date": "2026-11-18",
+            "title": "Gold Down 2.5% on Firmer Dollar, Rate-Hike Bets",
+            "d1": -0.95,
+            "d7": -6.22,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.87
+          },
+          {
+            "id": "GOLD-20261207-04",
+            "date": "2026-12-07",
+            "title": "Gold falls as firm dollar shifts focus to Fed meeting",
+            "d1": 0.56,
+            "d7": -1.42,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.8
+          },
+          {
+            "id": "GOLD-20261216-02",
+            "date": "2026-12-16",
+            "title": "Gold falls on firm dollar as sticky inflation keeps Fed hikes in focus",
+            "d1": 0.19,
+            "d7": -1.79,
+            "peak_hours": 40.2,
+            "source": "MINT",
+            "score": 0.8
+          },
+          {
+            "id": "GOLD-20261111-04",
+            "date": "2026-11-11",
+            "title": "Gold falls as hot inflation figures, higher dollar weigh",
+            "d1": -1.56,
+            "d7": -6.23,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.75
+          },
+          {
+            "id": "GOLD-20261214-09",
+            "date": "2026-12-14",
+            "title": "Gold falls on dollar strength, higher energy prices stir hawkish Fed bets",
+            "d1": 1.05,
+            "d7": -0.28,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.7
+          }
+        ],
+        "votes": {
+          "up": 2.3,
+          "down": 2.26
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-28T03:01:37.931114+00:00",
+          "low": 0.34,
+          "mid": 0.56,
+          "high": 0.78,
+          "window_hours": 4.7,
+          "probability": 0.41,
+          "agree": 3,
+          "similar": 5,
+          "basis": "3 of 5 similar past events moved this way (typical move 0.6%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.26,
+          "threshold": 0.51,
+          "floor": 0.51,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "buy_sell": "28% of futures volume in rising hours (24 h); big speculators added 1,256 contracts of bets on a rise (week to 2026-12-21)"
+          },
+          "lens_notes": [
+            "disagrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.57,
+            "buy_sell": 0.25
+          },
+          "rule_votes": {
+            "up": 2.3,
+            "down": 2.26
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold slipped because the US dollar stayed strong and traders are betting the Fed will raise rates.",
+        "what_past_events_show": "In five similar cases, gold fell 1 day later twice and rose three times (changes ranged from -1.6% to +1.1%).",
+        "direction": "up",
+        "why": [
+          "A strong dollar usually hurts gold, but recent similar moves often saw a small bounce the next day.",
+          "Other market factors (like panic buying or energy price shifts) can offset the dollar\u2019s impact."
+        ],
+        "watch_next": "If the dollar strengthens further or the Fed actually hikes rates, the pressure on gold could turn negative.",
+        "confidence": "medium",
+        "confidence_reason": "3 of 5 similar past events moved this way",
+        "time": "2026-12-28T03:01:23.800470+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-28T03:01:40.949064+00:00"
+      }
     }
   ],
   "counter": {
@@ -131743,14 +131969,14 @@
     "GOLD-20261225": 1,
     "GOLD-20261227": 2,
     "BTC-20261227": 3,
-    "GOLD-20261228": 2
+    "GOLD-20261228": 3
   },
   "last_run": {
-    "run_time": "2026-12-28T02:55:56.384760+00:00",
+    "run_time": "2026-12-28T03:01:23.800470+00:00",
     "test_mode": false,
-    "stories": 18,
-    "off_topic": 10,
-    "repeats": 7,
+    "stories": 16,
+    "off_topic": 7,
+    "repeats": 8,
     "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
@@ -131776,7 +132002,8 @@
         "reasons": [
           "Alert: Biden and the Democrats imported hundreds of thousands of Somali SCAMMERS into our Country who have looted BILLIONS in Welfare Dollars from the American People,",
           "Alert: Interest Expense is our Number One cost, higher than the Military, or anything else! With Switzerland at ZERO, only because we buy so much from them, and other",
-          "Being checked: Gold Falls Amid Expectations for More Rate Hikes (reliable source: Wall Street Journal)"
+          "Alert: Gold Falls Amid Expectations for More Rate Hikes",
+          "Being checked: Gold slips as firm dollar, Fed rate-hike bets weigh (reliable source: Reuters)"
         ]
       }
     }
@@ -131794,7 +132021,8 @@
       "reasons": [
         "Alert: Biden and the Democrats imported hundreds of thousands of Somali SCAMMERS into our Country who have looted BILLIONS in Welfare Dollars from the American People,",
         "Alert: Interest Expense is our Number One cost, higher than the Military, or anything else! With Switzerland at ZERO, only because we buy so much from them, and other",
-        "Alert: Gold Falls Amid Expectations for More Rate Hikes"
+        "Alert: Gold Falls Amid Expectations for More Rate Hikes",
+        "Alert: Gold slips as firm dollar, Fed rate-hike bets weigh"
       ]
     }
   },
