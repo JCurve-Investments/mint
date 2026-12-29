@@ -1,0 +1,115 @@
+# Audit of FUSION-1's historical figures, 29 December 2026
+
+**All five figures are reproduced, and all five hold with a remark. None is wrong.** An own account built from raw files gives Full Trend 27.8 / 9.6 and the gentler entry 27.0 / 7.9, about 0.3 points a year above the published figures. No decision uses a later price in the window since 2020.
+
+The figures are correct sums. They are not a forecast. The past was used to choose the rules, and ten trades made all of the net profit.
+
+Window: 1 January 2020 to 26 June 2025, unless another start is named. "Fall" is the worst fall at daily closes. Every pair is return a year / worst fall, in percent. Points are points of the whole account.
+
+## 1. Verdict per figure
+
+| Version | Published | Engine again | Verdict | Remark |
+|---|---|---|---|---|
+| Refined MINT | 26.6 / 11.9 | 26.61 / 11.86 | Holds with remark | The fall inside the day is 13.7. Since October 2015 the fall is 15.3 |
+| GROWTH | 24.3 / 8.5 | 24.34 / 8.53 | Holds with remark | The fall inside the day is 10.0. 0.6 points come from modelled crash orders |
+| CORE | 16.5 / 5.7 | 16.53 / 5.66 | Holds with remark | The fall inside the day is 7.4. Crash orders and reserve give 0.8 points together. United States Bitcoin funds opened only in January 2024, so the earlier years are a model |
+| Full Trend | 27.4 / 9.6 | 27.43 / 9.60 | Holds with remark | Own account 27.8 / 9.6. The fall inside the day is 11.2 |
+| Full Trend, gentler entry | 26.6 / 7.9 | 26.64 / 7.92 | Holds with remark | Own account 27.0 / 7.9. The fall inside the day is 10.3, only 0.9 better than Full Trend |
+
+**The gentler entry's advantage in fall shrinks inside the day.** At daily closes it falls 1.7 points less than Full Trend, inside the day 0.9 points less. It earns 0.8 points a year less.
+
+## 2. The own account
+
+The file `rebuild.py` reads Coinbase and Binance hourly prices, Binance funding, T-bill rates and GLD closes. It imports no project code. It keeps coins at 37.5% of the account, brings the holding to target with futures, and puts the rest in T-bills. It has no exchange, no transfers and no margin calls. Its Bitcoin cost is a flat 0.12% of each trade, its gold cost 0.05%.
+
+{{REBUILD}}
+
+"B" adds the project's crash income, which is not in the raw files. Everything else is raw.
+
+**What explains the rest.**
+
+{{GAP}}
+
+- The daily returns of both accounts are practically the same (correlation above 0.999).
+- About 0.25 of the 0.33 points are costs. Mine are lower: the engine also pays for moving coins and money, and pays more in wild markets.
+- About 0.1 points remain with all costs off. That is the engine's idle money at the exchange and the simpler collateral.
+- Bitcoin sizes and gold sizes are the same, except for some days after February 2018 (see section 4).
+
+**Limits of this independence.** Both accounts use the same raw files. I read the engine before writing mine. FUSION-1's brief leaves out four rules that I took from the engine: the 0.20 band, gold one session late, averages over calendar days, and the 20-day half-life. With Coinbase prices all the way the figure is 27.5 / 9.6, so the choice of exchange hardly matters since 2020.
+
+**Two choices of the rules matter as much as the accounting.**
+
+- **Gold's averages count calendar days, not trading days.** This is in the frozen specification, so it is no error. Counted in trading days, Full Trend earns 2.2 points a year less since 2020, and 1.4 less since October 2015. "50-day average" usually means trading days. The published figure stands on the better of the two readings.
+- **The trading hours.** Moving all four hours by 1 to 5 hours gives this (own account, no crash income):
+
+{{HOURS}}
+
+The published hours are above the middle in return, not the best since 2020. Since October 2015 they are the best for Full Trend, by about 0.9 to 2.6 points, and they have its smallest fall.
+
+## 3. What each assumption is worth
+
+Change against the published setting: return / fall. A plus in the fall means a deeper fall. The published setting is 3% funding, usual costs, T-bills less 0.25%, a gold fund at 0.10%.
+
+Since January 2020:
+
+{{ASSUME20}}
+
+Since October 2015:
+
+{{ASSUME15}}
+
+How to read it:
+
+- **Funding at 3% is careful for the past.** Actual funding averaged about 13% a year, and would add 1.5 to 1.9 points. Zero funding costs 0.7 to 0.9. CORE uses no futures. The file has no funding before 2020, so 3% stays there.
+- **Costs are the largest accounting risk.** Double costs take 1.3 to 1.6 points from the futures versions, 0.7 from CORE and 2.9 from Best MINT.
+- **Crash orders are a model, not a recorded account.** They earned about 7.7% a year on their money, on 187 days, with a worst day of -0.3%. Real crashes can be worse. Without them, with the money in T-bills, 0.6 points go. Before 2020 the series is zero.
+- **CORE's reserve** adds 0.17 points since 2020. Before 2020 it is booked at zero, even without T-bills. That makes CORE's longer figure slightly too low.
+- **The fall inside the day** adds the lowest hour of Bitcoin, gold and crash orders on the same day, as if they came together. It is therefore a careful upper estimate.
+- **Tax** is left out of all published figures. The 20% and 30% rows are illustrations, not tax advice: a tax on each year's net gain, with losses carried forward. AP's own rate is not known here. The deeper fall comes from paying it at the year's end.
+- **Cheat rows** show what a hidden look into the future would look like. One step early would add 4.5 to 6.3 points.
+
+## 4. Does any decision use a later price?
+
+- **Scramble test.** I replaced all prices after a moment with random ones, at 5 dates and 4 hours, for 6 versions. In all 120 tests no earlier size changed. Later sizes did change.
+- **Shift test.** Orders one 6-hour step late change the return since 2020 by -0.3 to +0.3 points. A figure that lived on a later price would collapse. One full day late costs Full Trend 0.75 points and 1.6 points of fall.
+- **One small fault in old data.** After Binance's outage of 9 February 2018, 43 hourly bars start at 28 minutes past the hour. The engine books them on the full hour, so it knows prices 28 minutes early for two days. Corrected, no figure since 2020 changes. Since October 2015 the returns change by at most 0.01 points a year. The scramble test cannot see this, because the fault is in the loading of the file.
+- **A price is decided on and traded at the same moment.** The cost charge must cover the delay. The late-order row shows that this is acceptable.
+
+## 5. Measures since January 2020
+
+{{MEAS20}}
+
+## 6. Measures since October 2015
+
+{{MEAS15}}
+
+- Sharpe and Sortino are above the full T-bill rate, from daily returns, times the root of 365.
+- The worst full calendar year leaves out 2015 and 2025, which are incomplete.
+- The 50/50 mix is set back to half and half each month at 0.1% cost. Bitcoin and gold are held without costs, GLD after its own fee.
+- A trade is one unbroken time of holding Bitcoin, or one of holding gold. Its profit is counted before costs, in points of the account of that day, not compounded.
+
+**The ten best trades made more than the whole net profit since 2020, in every version (102% to 116%).** All other trades, costs, funding and interest together lost a little. Since October 2015 the share is 84% to 92%. This is normal for following trends, but it means the return hangs on about two great trades a year.
+
+**Against the benchmarks:** Bitcoin and the 50/50 mix earned more, with falls four to fourteen times as deep. All six versions beat every benchmark in Sharpe and Sortino. That comes partly from choosing the rules on this same past.
+
+## 7. Return in each calendar year
+
+{{YEARS}}
+
+2022 was the worst full year since 2020 for every version. Since October 2015, 2018 was worse for every version except GROWTH, where both were nearly the same.
+
+## 8. What I would write next to each figure
+
+1. "On past prices, before tax." It is missing in the brief.
+2. The fall inside the day beside the fall at closes.
+3. That 0.6 points come from modelled crash orders.
+4. That gold's averages count calendar days.
+5. For CORE, that its Bitcoin fund did not exist before 2024.
+
+## 9. Not checked
+
+- Whether the crash income and the reserve series are right. I only switched them off.
+- Margin calls and forced closings. My account has none.
+- Whether the rules will work after June 2025. No such day was used.
+
+Files: `engine_audit.py`, `rebuild.py`, `compare.py`, `outage_check.py`, `mkmd.py`; `reproduce.csv`, `assumptions.csv`, `rebuild.csv`, `gap.csv`, `hours.csv`, `lookahead.csv`, `measures.csv`, `years.csv`, `daily_engine.csv`, `daily_rebuild.csv`.
