@@ -134599,6 +134599,246 @@
         "first_sent_at": "2026-12-29T03:41:09.357500+00:00",
         "sent_state": "rejected"
       }
+    },
+    {
+      "id": "GOLD-20261229-03",
+      "asset": "Gold",
+      "factor": "G1",
+      "factor_name": "US dollar",
+      "title": "Gold ticks up as dollar rally pauses",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "news",
+      "proof_reason": "reliable source: Reuters",
+      "first_seen": "2026-12-29T04:05:47.731488+00:00",
+      "earliest_report": "2026-12-29T02:35:37+00:00",
+      "last_updated": "2026-12-29T04:05:47.731488+00:00",
+      "words": [
+        "dollar",
+        "gold",
+        "halt",
+        "rally",
+        "ticks"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Reuters",
+          "kind": "news",
+          "site": "reuters.com",
+          "title": "Gold ticks up as dollar rally pauses",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOMzlOR0lBbU9PZ1ppODd2R3BRalNsU0VkRUtUNDNPYzNFSWhRREVuVlA4YklzZ3l5UEtDQzRCREcta0dmTUhoR21WMlBPSUpKSFo1UHJsTGlQNlJkRW5TRENJT2pKbWljSjltSzBTVnRZcXc5Q3B6Z0tabXdjQlJ6SnY0cVpncjNlQ1d5LVVuVkpleV8xOVhjaDFNTWZXVjBxT3A2cW8wSVU?oc=5",
+          "published": "2026-12-29T02:35:37+00:00",
+          "found_at": "2026-12-29T04:05:47.731488+00:00",
+          "summary": "",
+          "factor": "G1"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-29T04:05:47.731488+00:00",
+          "note": "new event, first report by Reuters"
+        },
+        {
+          "time": "2026-12-29T04:05:47.731488+00:00",
+          "note": "new -> confirmed: reliable source: Reuters - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-29T04:05:47.731488+00:00",
+          "note": "confirmed -> alerted: The report describes a fresh pause in the dollar rally, a new event that can influence gold, so an alert is warranted."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-29",
+        "date_evidence": "Report published 2026-12-29 02:35 UTC",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of a rise",
+        "expected_direction": "up",
+        "direction_reason": "Dollar rally pause may reduce pressure on gold",
+        "alert_title": "Dollar rally pause lifts gold",
+        "alert_message": "Gold ticked up as the US dollar rally paused, which could ease pressure on gold prices.",
+        "why_it_matters": [
+          "Dollar moves often affect gold",
+          "A pause may allow gold to rise"
+        ],
+        "reason": "The report describes a fresh pause in the dollar rally, a new event that can influence gold, so an alert is warranted.",
+        "time": "2026-12-29T04:05:47.731488+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nDollar rally pause lifts gold\n\nGold ticked up as the US dollar rally paused, which could ease pressure on gold prices.\n\nMINT's prediction: Gold UP - In similar cases where the dollar rally paused, gold went up about 0.5\u20111.1% the next day; even when the dollar later firmed, gold still rose modestly.\n\nGold had already moved -0.1% since the first report.\nSources: Reuters\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 29 Dec 04:05 UTC",
+        "telegram_sent_at": "2026-12-29T04:05:47.731488+00:00"
+      },
+      "outcome": {
+        "start_price": 3590.61,
+        "start_time": "2026-12-29T03:00:00+00:00",
+        "moved_before_mint": -0.06,
+        "delay_hours": 1.5,
+        "h1": {
+          "price": 3588.56,
+          "move": -0.06,
+          "time": "2026-12-29T03:35:37+00:00",
+          "verdict": "flat"
+        },
+        "now": {
+          "move": -0.06,
+          "time": "2026-12-29T03:44:50+00:00",
+          "hours": 1.2,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 1,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 4 hours window (biggest move so far +0.0%)",
+        "impact": {
+          "peak": 0.0,
+          "peak_hours": 0.4,
+          "faded_hours": 1.2,
+          "against": -0.06,
+          "against_hours": 1.2,
+          "until_hours": 1.2,
+          "text": "Never moved the predicted way. It fell up to 0.1% (after 1 h)."
+        },
+        "result": {
+          "start_price": 3588.56,
+          "start_time": "2026-12-29T04:05:47.731488+00:00",
+          "threshold": 0.52,
+          "window_hours": 4,
+          "peak": 0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 4 hours window (biggest move so far +0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "up",
+        "by": "AI + past events",
+        "reason": "In similar cases where the dollar rally paused, gold went up about 0.5\u20111.1% the next day; even when the dollar later firmed, gold still rose modestly.",
+        "similar": [
+          {
+            "id": "GOLD-20261123-03",
+            "date": "2026-11-23",
+            "title": "Gold climbs more than 2% as dollar rally pauses",
+            "d1": 0.45,
+            "d7": 1.29,
+            "peak_hours": 162.2,
+            "source": "MINT",
+            "score": 1.22
+          },
+          {
+            "id": "GOLD-20261127-01",
+            "date": "2026-11-27",
+            "title": "Gold gains nearly 3% as dollar rally stalls, equities stabilise",
+            "d1": 1.05,
+            "d7": 1.89,
+            "peak_hours": 155.5,
+            "source": "MINT",
+            "score": 0.98
+          },
+          {
+            "id": "GOLD-20261104-06",
+            "date": "2026-11-04",
+            "title": "The dollar decides: What the midterm rally in gold and silver says about the next turn",
+            "d1": 0.46,
+            "d7": -2.1,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.78
+          },
+          {
+            "id": "GOLD-20261204-03",
+            "date": "2026-12-04",
+            "title": "Gold eases as dollar firms ahead of US payrolls data",
+            "d1": 2.4,
+            "d7": -1.21,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.75
+          },
+          {
+            "id": "GOLD-20261204-09",
+            "date": "2026-12-04",
+            "title": "Gold Settles Lower As Yields, U.S. Dollar Rise",
+            "d1": 0.25,
+            "d7": -1.07,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.75
+          }
+        ],
+        "votes": {
+          "up": 5.23,
+          "down": 1.5
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-29T04:06:01.019656+00:00",
+          "low": 0.35,
+          "mid": 0.46,
+          "high": 1.73,
+          "window_hours": 4,
+          "probability": 0.54,
+          "agree": 5,
+          "similar": 5,
+          "basis": "5 of 5 similar past events moved this way (typical move 0.5%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.28,
+          "threshold": 0.52,
+          "floor": 0.52,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "volume": "quiet: 0.6x a normal day (moves are less reliable)",
+            "buy_sell": "37% of futures volume in rising hours (24 h); big speculators added 1,256 contracts of bets on a rise (week to 2026-12-21)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "disagrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.86,
+            "volume": 0.5,
+            "buy_sell": 0.25
+          },
+          "rule_votes": {
+            "up": 5.23,
+            "down": 1.5
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold rose a bit as the recent rally in the US dollar slowed down, which can lift gold because a weaker dollar makes it cheaper for non\u2011dollar buyers.",
+        "what_past_events_show": "In similar cases where the dollar rally paused, gold went up about 0.5\u20111.1% the next day; even when the dollar later firmed, gold still rose modestly.",
+        "direction": "up",
+        "why": [
+          "A pause in dollar strength eases pressure on gold prices.",
+          "Gold is priced in dollars, so a weaker or stabilising dollar tends to boost demand."
+        ],
+        "watch_next": "If upcoming US payroll data or a policy surprise moves the dollar sharply, the gold reaction could become larger.",
+        "confidence": "high",
+        "confidence_reason": "5 of 5 similar past events moved this way",
+        "time": "2026-12-29T04:05:47.731488+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-29T04:06:03.816501+00:00"
+      }
     }
   ],
   "counter": {
@@ -134703,26 +134943,26 @@
     "BTC-20261227": 3,
     "GOLD-20261228": 7,
     "BTC-20261228": 4,
-    "GOLD-20261229": 2
+    "GOLD-20261229": 3
   },
   "last_run": {
-    "run_time": "2026-12-29T04:01:28.813798+00:00",
+    "run_time": "2026-12-29T04:05:47.731488+00:00",
     "test_mode": false,
-    "stories": 65,
-    "off_topic": 44,
-    "repeats": 21,
-    "new_events": 0,
+    "stories": 72,
+    "off_topic": 47,
+    "repeats": 24,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -134740,7 +134980,8 @@
           "Alert: Gold slips as firm dollar, Fed rate-hike bets weigh",
           "Alert: Gold could hit new record highs in 2027 as the Fed runs out of room to tighten \u2013 GraniteShares\u2019 Will Rhind",
           "Alert: Money will flow to metals as US economy and dollar weaken, with silver poised for biggest gains in 2027 \u2013 Barchart\u2019s Newsom",
-          "Alert: Gold Rises; Market Attention Turns to Fed Minutes"
+          "Alert: Gold Rises; Market Attention Turns to Fed Minutes",
+          "Being checked: Gold ticks up as dollar rally pauses (reliable source: Reuters)"
         ]
       }
     }
@@ -134762,7 +135003,8 @@
         "Alert: Gold slips as firm dollar, Fed rate-hike bets weigh",
         "Alert: Gold could hit new record highs in 2027 as the Fed runs out of room to tighten \u2013 GraniteShares\u2019 Will Rhind",
         "Alert: Money will flow to metals as US economy and dollar weaken, with silver poised for biggest gains in 2027 \u2013 Barchart\u2019s Newsom",
-        "Alert: Gold Rises; Market Attention Turns to Fed Minutes"
+        "Alert: Gold Rises; Market Attention Turns to Fed Minutes",
+        "Alert: Gold ticks up as dollar rally pauses"
       ]
     }
   },
