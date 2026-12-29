@@ -1,0 +1,24 @@
+id,question,method_source,result,verdict
+D1,What do E1 orders cost by delay,"Perold shortfall on 1-min Binance prices, 91-day blocks",5 min +.05 (.03); 60 min +.01 (.10)/+.11 (.12); 24 h +.36 (.40)/+.54 (.57),noise under a day
+D1b,Does price follow E1 orders,signed move after order,3 days +1.6 (.6)/+1.8 (.9) points a year; first hour nothing,trend itself; do not wait
+D2,Impact,"square-root law, Binance spot volume",10k .02/.005; 1M .18/.045; 100M 1.77/.45,engine allowance enough to about 24M (2020 volumes)
+D3,Late and missed orders,"ledger rerun, 6 order hours, 20 random draws",6 h -.21 (.24)/-.22 (.30); 24 h -.67 (.59)/-1.05 (.80); 10% missed -.07/-.05,noise; late a day costs
+D3b,Exchange down in 20 wildest hours,"ledger rerun 6, 24, 48 h",-.00 to +.10; worst fall 10.0 not 9.5,noise
+D4a,Band .02 centre,no-trade band on netted target,saves .17; past -.04 (.22)/+.10 (.23); training -.12 (.06)/-.18 (.06),refused
+D4b,Band .02 edge,Davis-Norman,saves .30; past -.49 (.38)/+.07 (.41); training -.41 (.09)/-.54 (.15),refused
+D4c,Band .05 centre,no-trade band,saves .32; past -.48 (.64)/+.48 (.62); training -.46 (.11)/-.65 (.25),refused
+D4d,Band .05 edge,Davis-Norman,saves .41; past -2.04 (1.05)/-.31 (1.29); training -.89 (.22)/-1.38 (.35),refused
+D4e,Band .10 centre and edge,no-trade band,centre -1.88 (1.26)/-.58 (1.34); edge one hour -5.0 (2.2)/-1.6 (2.7),refused
+D4f,"Slices 2, 3, 6 h",equal hourly slices,3 h +.04 (.11)/-.04 (.10); training -.06 (.02)/-.04 (.04),nothing; large accounts unproven
+D4g,Skip orders that reverse in a day,target must stand 4 or 2 decisions; buys only,"one day -.33 (.48)/-.40 (.66), training -.64 (.12)/-.76 (.22); 12 h -.08/-.10; buys only, one hour -.43 (.27)/-.23 (.36); foresight ceiling .27",refused
+D5,Costs x2 x4,engine multiplier,E1 loses 1.2 and 3.6; X1 1.3 and 3.8; X0 1.6 and 4.7,E1 slightly tougher; bands pay only from about x2 to x4
+C1,Places and sources,instrumented ledger equal to engine,"Bitcoin 83/73%, gold 15/23%, funding .7, T-bills .4/.6, crash .4/.8",described
+C2,Dollars counted twice,hourly check,"one day, .8 points; T-bill cash never under 3.2%",sound
+C3,Safety buffer,hourly cover,short closes at 1.96 times at the tightest; largest real rise 59% in 3 days,sound
+C4a,Crash share 0/5/15%,ledger,-.36/-.73; -.18/-.37; +.17/+.35 but fall inside day 9.4 to 10.6,keep 10%
+C4b,"Sweep idle dollars over .2, 1, 2%; 24 and 72 h",ledger,.00 (.01),nothing
+C4c,K1: exchange dollars within 2% both ways,ledger,+.05 (.01) both starts; training +.04 (.01)/+.04 (.002),"real, tiny; housekeeping over about 160k dollars"
+C4d,Standing 2 or 4% at the exchange,ledger,+.01/.00; -.04/-.08,refused
+C4e,Gold contract + T-bills,"financing T-bill +.25/.5/1.0, 10% margin",-.22 to -.51,refused
+C4f,Coin share .25/.30/.45,"ledger at 0, 3%, actual funding",at 3% within .06; else a bet on funding; .45 needs borrowing,keep .375
+X1,Smallest order 100 dollars (added later),"bands .005, .01",10k account cannot place 67% of orders; .01: -.15 (.14)/-.08 (.17),harmless

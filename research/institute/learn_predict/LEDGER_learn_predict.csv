@@ -1,0 +1,28 @@
+id,question,method and source,result with error,verdict
+E1a,"Better forecast of severe Bitcoin, gold, coin losses?","filtered historical simulation (Barone-Adesi, Giannopoulos, Vosper); walk forward, FZ loss (Patton, Ziegel, Chen 2019)",Bitcoin 5% joint loss .01 (.01)/-.01 (.02)/-.14 (.16) at 1/5/20 days; coins .00/-.01/-.06; 1% line broken .89% instead of 1.84%,"level corrected, no better timing"
+E1b,same,extreme value tail on scaled returns (McNeil and Frey 2000),.01 (.01)/-.01 (.02)/-.13 (.15); coins .00/-.01/-.06,same as E1a
+E1c,same,"tail by calm length, shrunk",.01 (.01)/.01 (.03)/-.12 (.16); coins .00/-.02/-.07,not better
+E1d,same,"swing from fast, 20-day and yearly swing + filtered history",.00 (.02)/-.04 (.04)/-.05 (.10); coins .00/-.01/-.04,not better
+E1e,E1 account losses,"E1a, E1b with swing of today's holdings",".02 (.01) at 1 day, .07 (.03) at 5 days",better for quoting risk only
+E1f,Size Bitcoin by forecast shortfall: filtered history,"E1 books, 6 hours",-.21/+.50; same fall -1.8/.0,refused
+E1g,same: extreme value tail,same,-.28/+.44; same fall -1.9/+.1,refused
+E1h,same: calm length,same + 224 made-up histories,-.15/+.55; made-up -.03 (.05),refused
+E1i,same: better swing,same + 224 made-up histories,+.56/+.40; made-up -.02 (.08),refused
+E2a,"Pooled learning of trend failure, all markets","ridge, day-weighted, yearly refit, 1/3 markets unseen","Bitcoin link 5 days -.064 (.032), bad .093 (.039); 20 days -.062 (.056); gold .017 (.029); need .12",refused
+E2b,Own part shrunk to pool,partial pooling,"Bitcoin .075 (.038), beyond size -.027 (.043); money -1.6/-1.2",refused
+E2c,Pool plus coins part,coins since 2019,.031 (.065),inconclusive
+E2d,Pool without shares (added after E2a),same,"Bitcoin .112 (.032), beyond size and strength .047 (.031); unseen .003 (.008)",repeats strength
+E2e,"Size by bad-event chance, pool without shares",factor 1-.25z,+2.2/+1.2 (1.1/1.5); made-up +.15 (.15); coins ratio +.10 (.09); unseen -.02 (.02),inconclusive
+E2f,"Size by bad-event chance, all markets",same,+.83 (1.07)/+.96 (1.39),inconclusive
+E2g,"Size by direction forecast, both pools, 5 and 20 days",same,-2.8 to +.74,refused
+E2h,"Size by 20-day bad-event chance, both pools",same,-.69 to +.31,refused
+E3a,"Favourable moments, both pools, 5 and 20 days",same,-3.2 to -.17,refused
+F1,"Falls, months under water, losing years by true ratio","block bootstrap of E1 days (60, 180) and made-up markets",".85 over 5 years: fall 17 middle, 25 one in ten; 19 and 36 months",table delivered
+F2,Yearly return rule,10% / 50% false alarms in ten years,43 / 24 months; mixture .00/-.05 at equal swing,no gain
+F3,Fall threshold,same,50 / 21 months; +.02/-.09,"good warning, no gain"
+F4,CUSUM (Page 1954),same,62 / 26 months; -.09/-.03,no gain
+F5,Sequential likelihood ratio (Wald),same,67 / 30 months; -.19/-.17,no gain
+F6,Bayesian change point alarm (Adams and MacKay 2007),same,56 / 26 months; -.14/-.14,no gain
+F7,"Size shrunk to believed ratio, with change point",same,+.19 (.01)/+.08 (.01); stays -.18/-.26; dies +.77/+.53,"candidate, insurance"
+F8,"Size shrunk, no change point",same,+.14/+.04; slow to notice,weaker than F7
+F9,Trend rule on 427 markets as witness,"equicorrelation and eigenvalue counts, joint CUSUM",5 to 9 independent; timing ratio -.12 (.22); wait 61 to 53 months at best,refused
