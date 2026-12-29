@@ -134358,6 +134358,247 @@
         "sent_state": "alerted",
         "first_sent_at": "2026-12-29T01:51:08.970943+00:00"
       }
+    },
+    {
+      "id": "GOLD-20261229-02",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Gold inches higher as investors await Fed minutes for rate clues",
+      "state": "rejected",
+      "state_reason": "Decision agent: New Reuters report shows a small gold rise while markets await Fed minutes, but impact is low and price already moved.",
+      "proof": "news",
+      "proof_reason": "reliable source: Reuters",
+      "first_seen": "2026-12-29T03:40:53.337411+00:00",
+      "earliest_report": "2026-12-29T00:42:17+00:00",
+      "last_updated": "2026-12-29T03:40:53.337411+00:00",
+      "words": [
+        "await",
+        "clues",
+        "fed",
+        "gold",
+        "higher",
+        "inch",
+        "investor",
+        "minut",
+        "rate"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Reuters",
+          "kind": "news",
+          "site": "reuters.com",
+          "title": "Gold inches higher as investors await Fed minutes for rate clues",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOMzlOR0lBbU9PZ1ppODd2R3BRalNsU0VkRUtUNDNPYzNFSWhRREVuVlA4YklzZ3l5UEtDQzRCREcta0dmTUhoR21WMlBPSUpKSFo1UHJsTGlQNlJkRW5TRENJT2pKbWljSjltSzBTVnRZcXc5Q3B6Z0tabXdjQlJ6SnY0cVpncjNlQ1d5LVVuVkpleV8xOVhjaDFNTWZXVjBxT3A2cW8wSVU?oc=5",
+          "published": "2026-12-29T00:42:17+00:00",
+          "found_at": "2026-12-29T03:40:53.337411+00:00",
+          "summary": "",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-29T03:40:53.337411+00:00",
+          "note": "new event, first report by Reuters"
+        },
+        {
+          "time": "2026-12-29T03:40:53.337411+00:00",
+          "note": "new -> confirmed: reliable source: Reuters - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-29T03:40:53.337411+00:00",
+          "note": "confirmed -> rejected: New Reuters report shows a small gold rise while markets await Fed minutes, but impact is low and price already moved."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-29",
+        "date_evidence": "Reuters article published 2026-12-29 00:42 UTC",
+        "send_alert": false,
+        "impact": "low",
+        "possible_effect": "risk of slight rise",
+        "expected_direction": "up",
+        "direction_reason": "gold rose slightly as investors await Fed minutes",
+        "alert_title": "Gold edges up ahead of Fed minutes",
+        "alert_message": "Gold rose a bit as investors wait for Fed meeting minutes, hinting at future rate clues.",
+        "why_it_matters": [
+          "Fed signals can affect gold demand",
+          "Rate expectations influence investor behavior"
+        ],
+        "reason": "New Reuters report shows a small gold rise while markets await Fed minutes, but impact is low and price already moved.",
+        "time": "2026-12-29T03:40:53.337411+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b"
+      },
+      "outcome": {
+        "start_price": 3581.8,
+        "start_time": "2026-12-29T01:00:00+00:00",
+        "moved_before_mint": 0.19,
+        "delay_hours": 3.0,
+        "h1": {
+          "price": 3583.48,
+          "move": 0.05,
+          "time": "2026-12-29T01:42:17+00:00",
+          "verdict": "flat"
+        },
+        "now": {
+          "move": 0.19,
+          "time": "2026-12-29T02:54:40+00:00",
+          "hours": 2.2,
+          "verdict": "wrong"
+        },
+        "checks": {
+          "done": 1,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 20 hours window (biggest move so far -0.0%)",
+        "impact": {
+          "peak": 0.0,
+          "peak_hours": 0.3,
+          "faded_hours": 1.3,
+          "against": 0.19,
+          "against_hours": 2.2,
+          "until_hours": 2.2,
+          "text": "Never moved the predicted way. It rose up to 0.2% (after 2 h)."
+        },
+        "result": {
+          "start_price": 3588.45,
+          "start_time": "2026-12-29T03:40:53.337411+00:00",
+          "threshold": 0.58,
+          "window_hours": 19.7,
+          "peak": -0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 20 hours window (biggest move so far -0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "down",
+        "by": "AI + past events",
+        "reason": "In five similar cases, gold fell the next day by roughly 0.1%\u20111.4% (one case was flat), showing a tendency to move down after Fed minutes.",
+        "similar": [
+          {
+            "id": "GOLD-20261221-02",
+            "date": "2026-12-21",
+            "title": "Gold muted as markets await inflation data for Fed rate clues",
+            "d1": -1.16,
+            "d7": -1.67,
+            "peak_hours": 33.9,
+            "source": "MINT",
+            "score": 0.77
+          },
+          {
+            "id": "GOLD-20261224-01",
+            "date": "2026-12-24",
+            "title": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
+            "d1": 0.04,
+            "d7": null,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.63
+          },
+          {
+            "id": "GOLD-20261206-01",
+            "date": "2026-12-06",
+            "title": "U.S. INTEREST RATES ARE FAR TOO HIGH! THE FEDERAL RESERVE IS AT FAULT! WE ARE PAYING HIGHER RATES THAN COUNTRIES THAT, WITHOUT OUR TRADE SUPPORT, WOULD BE BANKR",
+            "d1": -0.06,
+            "d7": -1.43,
+            "peak_hours": 108.7,
+            "source": "MINT",
+            "score": 0.54
+          },
+          {
+            "id": "START-20221214-G",
+            "date": "2022-12-14",
+            "title": "Fed slows to a half-point hike but says rates will stay higher for longer",
+            "d1": -0.37,
+            "d7": -0.01,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 0.48
+          },
+          {
+            "id": "GOLD-20261118-07",
+            "date": "2026-11-18",
+            "title": "Gold prices remain under pressure as Fed minutes show central bank committed to cooling inflation",
+            "d1": -1.37,
+            "d7": -4.64,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.48
+          }
+        ],
+        "votes": {
+          "up": 0.48,
+          "down": 1.73
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-29T03:41:05.956031+00:00",
+          "low": -0.7,
+          "mid": -1.16,
+          "high": -1.62,
+          "window_hours": 19.7,
+          "probability": 0.61,
+          "agree": 3,
+          "similar": 5,
+          "basis": "3 of 5 similar past events moved this way (typical move 1.2%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.28,
+          "threshold": 0.58,
+          "floor": 0.52,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "volume": "quiet: 0.6x a normal day (moves are less reliable)",
+            "buy_sell": "40% of futures volume in rising hours (24 h); big speculators added 1,256 contracts of bets on a rise (week to 2026-12-21)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "agrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.57,
+            "volume": 0.5,
+            "buy_sell": 0.75
+          },
+          "rule_votes": {
+            "up": 0.48,
+            "down": 1.73
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Gold edged up a bit as traders wait for the Fed's meeting minutes, which could give clues about future interest\u2011rate moves.",
+        "what_past_events_show": "In five similar cases, gold fell the next day by roughly 0.1%\u20111.4% (one case was flat), showing a tendency to move down after Fed minutes.",
+        "direction": "down",
+        "why": [
+          "Past Fed\u2011minute releases have usually pushed gold lower when they hint at higher or unchanged rates.",
+          "If the minutes are hawkish, the higher\u2011rate outlook makes gold less attractive."
+        ],
+        "watch_next": "A dovish tone or surprise hint of rate cuts in the minutes could limit the drop or even lift gold, while a hawkish tone would likely deepen it.",
+        "confidence": "medium",
+        "confidence_reason": "3 of 5 similar past events moved this way",
+        "time": "2026-12-29T03:40:53.337411+00:00"
+      },
+      "telegram": {
+        "first_sent_at": "2026-12-29T03:41:09.357500+00:00",
+        "sent_state": "rejected"
+      }
     }
   ],
   "counter": {
@@ -134462,26 +134703,26 @@
     "BTC-20261227": 3,
     "GOLD-20261228": 7,
     "BTC-20261228": 4,
-    "GOLD-20261229": 1
+    "GOLD-20261229": 2
   },
   "last_run": {
-    "run_time": "2026-12-29T03:33:55.961075+00:00",
+    "run_time": "2026-12-29T03:40:53.337411+00:00",
     "test_mode": false,
-    "stories": 67,
+    "stories": 73,
     "off_topic": 44,
-    "repeats": 23,
-    "new_events": 0,
+    "repeats": 28,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -134499,7 +134740,8 @@
           "Alert: Gold slips as firm dollar, Fed rate-hike bets weigh",
           "Alert: Gold could hit new record highs in 2027 as the Fed runs out of room to tighten \u2013 GraniteShares\u2019 Will Rhind",
           "Alert: Money will flow to metals as US economy and dollar weaken, with silver poised for biggest gains in 2027 \u2013 Barchart\u2019s Newsom",
-          "Alert: Gold Rises; Market Attention Turns to Fed Minutes"
+          "Alert: Gold Rises; Market Attention Turns to Fed Minutes",
+          "Being checked: Gold inches higher as investors await Fed minutes for rate clues (reliable source: Reuters)"
         ]
       }
     }
