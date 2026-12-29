@@ -26,3 +26,32 @@ Cycle: list the five largest falls and the families where a candidate loses to i
 Known weakness: worlds copy or omit the link between a strong rise and later profit; read results per mechanism.
 ## 5. Hidden exam list
 At most five candidates and the controls. Everything else is description.
+
+## Read of cycle 1 and plan of cycle 2 (written before cycle 2 ran)
+**Read.** Training: spreading trend lengths (H2) +.17 (.06) stress, +.8 ordinary at the same fall; two homes alone +.1; both (H5) +.36 (.17); one protection at a time on top (H7) +.56 (.22), winners kept 93%; 200-day cut only for weak rises (H4, H6) helps in training but on the past H4 is worse than X1 at every order hour since 2015 (-.7): **H4 and H6 refused.** Past, mean of six order hours at equal swing against X1: H5 +1.5/+.8, H7 +1.8/+1.1.
+**Factorial.** On top of the other parts the brake costs 1.6/1.5 a year at equal swing on the past, .7 to .95 in made-up ordinary and stress markets; the pair gentler entry with brake is below zero everywhere (-1.0, -1.2, -.4, -.8): both answer "the trend lost lately". The brake still saves 3.8 points of typical fall in stress.
+**Largest falls and why.** Exchange fails 31; many troubles 30; calm then crash, both crash 22; cycles 21. Why? crash orders lose 4 to 7 points of fall there (they buy again and again while the crash goes on); one exchange holds the account; holdings are largest after calm. Why was gold's result so sensitive in the audit (-2.2 a year when averages count trading days)? One single pair of averages decides half the account.
+| Id | Repair on H7 | Cause |
+|---|---|---|
+| C1 | gold by five nearby pairs (35/140, 42/170, 50/200, 60/240, 70/280 days), books averaged | one pair decides half the account |
+| C2 | crash orders rest 5 days after a day that lost 1% of their dollars (known part, promising in PLAYGROUND-1) | repeated buying in a falling market |
+| C3 | H5 without any brake | gentle entry and brake repeat each other; judged at the same fall |
+| C4 | fund half trades in three equal parts (decision 10, 13, 15 New York) | one order hour is luck (CORE study) |
+| C5 | C1 + C2 + C4 | |
+| C6 | C5 in CORE's frame (60% trend, 20% reserve, 10% T-bills, 10% crash dollars) | |
+Same marks. Rivals unchanged. H5 and H7 carried along.
+
+## A fault of my own, found after cycle 2 and before anything was chosen
+The fund half was marked at 16:00 New York, the exchange half at midnight UTC. A blend of two clocks looks calmer than it is, so H1, H5 to H8 and C1 to C6 were flattered at equal swing and at closing falls, C4 most. The fund account is now marked at midnight UTC too. **All tables of cycles 1 and 2 that hold a fund half are void and run again.** The same holds for the two-homes figures at equal swing in funding/FUNDING.md.
+
+## Read of cycle 2 after the repair, and cycle 3 (written before cycle 3 ran)
+On the past, equal swing, mean of six order hours, against X1 since 2015/2020: H5 +.2/-.1, H7 +.5/+.2, C1 0/-.4, C4 +.6/0, C5 +.1/-.5, C3 +1.6/+1.0. The large gains of the first tables were the clock fault.
+- **C1 refused** (gold by five pairs loses .6 to .9 a year on the past; training +.1). C5, C6 fall with it. **C4 not kept**: no gain, more orders; the outcome only depends a little less on the hour.
+- **C2 kept as insurance**: no change on the past, +.9 in sudden crashes, fall 19 to 16 there.
+- **C3** earns more and falls far more in sideways (19 against 13) and false-breakout markets (15.6 against 12.6): the brake is what limits a run of small losses. A profit edition only.
+Cycle 3 asks three questions, each with one form: D1 = H7 + rest (safe edition); D2 = D1 with everything at exchanges (what do the two homes cost or bring?); D3 = C3 + rest (profit edition); D4 = D1 in CORE's frame (does CORE's reserve add anything over a smaller D1?); D5 = D1 with coins sold at once after a forced closing (refill 2, known option). Development bank decides; then freeze.
+
+## Read of cycle 3 and FREEZE (before the hidden exam was opened)
+Development: against X1 at the same fall D1 +.62 (.24) in stress, -.15 (.39) ordinary; half of the stress gain comes from two families (exchange failure +4.4, negative funding +3.3), D1 loses in false breakouts (-1.2), no trends, sideways. D2 (all at exchanges) +.53 (.13), +.11 (.52), a little better than D1 on the past. D3 +.74 (.35), but false breakouts -3.4. D4 +.68 (.15), +.55 (.41). D5 = D1 wherever nothing is closed: not needed.
+**Frozen: D1 (main, "Fusion"), D2, D3, D4, H5.** Main question: D1 against both rivals. Expected: stress +.3 to +.8, ordinary 0 (.4), no "Superior" by the marks since the past cannot refuse but ordinary worlds may.
+Exam: 150 histories a world, one look, /home/user/exam3 sha256 12fedcd8dcd8a961...
