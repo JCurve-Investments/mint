@@ -3,6 +3,7 @@ from rules5 import *; import os,pickle
 import cyc5
 def get(b):
     if b=='train': import scen; return scen.WORLDS,lambda w,h:scen.make(w,h,41001)
+    if b=='adv': sys.path.insert(0,'/home/user/mint/research/fusion/adversary'); import adversary; return list(adversary.WORLDS),adversary.make
     n={'x3':'exam3','x4':'exam4','x5':'exam5'}[b]; sys.path.insert(0,'/home/user/'+n); m=__import__(n); return list(m.WORLDS),m.make
 if __name__=='__main__':
     b,n,p,k,sn=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]; off=int(sys.argv[6]) if len(sys.argv)>6 else 0; W,mk=get(b); N=cyc5.SETS[sn]; os.makedirs('/tmp/in',exist_ok=True); O=[]

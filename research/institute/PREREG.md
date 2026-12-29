@@ -45,3 +45,18 @@ Cycle 3 asks why portD differs: too slow (pFast, half-life 10), too noisy (pSlow
 **Main question:** J1 against a smaller E1 at the same typical fall in bank 5, hard worlds: two errors, against each of three rivals (all, only Bitcoin, only gold smaller); ordinary not below one error. Holm over J1, J2, gb. 150 histories a world, one look, exam5 sha256 28a494cf5d0d2753.
 Expected: +.2 to +.4. Even if passed, the class can only be "promising risk improvement", because the past at equal swing is -.1/-.35 (.6/.8).
 **Second examination:** the guard "shrink to the believed ratio" in exam5long (sha256 7473a470baa90aa8), 60 histories in each of L1 to L6, rules as in learn_predict/REPORT.md. Mark, as its builder proposed before: above two errors over all six together at equal swing, and no more than .3 lost in L1 and L6.
+
+## Read of the hidden examination (one look, 150 histories a world)
+- **J1 fails:** hard +.12 (.10) against a smaller E1, -.09 (.11) against only Bitcoin smaller, -.03 (.03) against only gold smaller; ordinary +.35 (.02). J2 +.19 (.11), fails. gb -.04 (.09), fails. portD (description) +.14 (.09) at the same fall, +.21 (.08) at equal swing.
+- **The guard fails:** -.41 (.015) at equal swing over six kinds of ten-year markets, negative in every one, also where the premium dies (-.39). More than .3 is lost in L1 and L6.
+- **E1 stays the strongest form.** Nothing is adopted. No more forms go to bank 5; it is spent.
+Description planned now: J1 by family and part; the ceiling (what if the best of 13 forms were known for each kind of market, chosen on half of the histories, scored on the other half); E1's place among its nine neighbouring settings on the past; the fusion adversary's 12 hostile worlds; why the guard loses where the premium dies.
+
+## Corrections after the independent review
+- Guard: my measure matched swing inside each history, which punishes any rule that cuts after losses. Pooled as its builder did: **-.13 (.03)**, L1 -.22, L6 -.11, and -.49 (.13) at the same typical fall. It still fails (mark: above zero by two errors). At "strength 0" E1 still earns a ratio of .68 to .78 in these worlds, so real decay is **not tested**. Status: not passed, inconclusive.
+- "CFM fall formula" for gold's 4.5% brake is wrong: it is our own scaling of E1's 15%/40% to gold. CFM's formula gives 18%.
+- Goulding and others report worse returns after corrections; our test agrees with them.
+- port/portD saw later decisions of the same day, up to 18 hours early. Removing it slightly helps portD; it stays inconclusive.
+- macd was also run by the reviewer with Man's published size curve: -1.16 (.42).
+- All three rivals must be quoted; "all smaller" alone flatters.
+- After the exam, description: average of nine Bitcoin settings alone ("sets") +.15 (.04) / +.10 (.04) / +.12 (.06) against the three rivals in bank 5, +.08/+.02 and +.07/+.03 before, past +.14/-.16. Seen after opening: a hint of about .1 a year, no candidate.
