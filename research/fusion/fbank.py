@@ -11,7 +11,7 @@ def sets(n):
     if n=='c2': return {k:CANDS[k] for k in('X0','X1')}|CYC2|RIVS
     if n=='c3': return {k:CANDS[k] for k in('X0','X1')}|CYC3|{f'D1k{int(100*k)}':dict(_r,k=k) for k in(.7,.55,.4)}|RIVS|{k:None for k in OLD}
     if n=='final': return {k:CANDS[k] for k in('X0','X1','H5')}|{k:CYC3[k] for k in('D1','D2','D3','D4')}|{f'D1k{int(100*k)}':dict(_r,k=k) for k in(.7,.55,.4,.25,.1)}|RIVS|{k:None for k in OLD}
-    if n=='final2': return {k:CANDS[k] for k in('X0','X1')}|{'E1':CANDS['H2'],'E2':CANDS['H5'],'D2':CYC3['D2']}|{f'E1k{int(100*k)}':dict(CANDS['H2'],k=k) for k in(.85,.7,.55,.4,.3,.2,.1,.05)}|RIVS|{k:None for k in OLD}
+    if n=='final2': return {k:CANDS[k] for k in('X0','X1')}|{'E1':CANDS['H2'],'E0':dict(CANDS['H2'],G=0.),'E2':CANDS['H5'],'D2':CYC3['D2']}|{f'E1k{int(100*k)}':dict(CANDS['H2'],k=k) for k in(.85,.7,.55,.4,.3,.2,.1,.05)}|RIVS|{k:None for k in OLD}
     import cyc; return {k:v for k,v in (cyc.SETS[n]).items()}
 def tops(h,P):
     w=(h>.001).astype(int); d=np.diff(np.r_[0,w,0]); return [(a,b,P[b-1 if b>=len(P) else b]/P[a]) for a,b in zip(np.flatnonzero(d==1),np.flatnonzero(d==-1)) if b>S0+2]
