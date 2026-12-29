@@ -5,8 +5,8 @@ def get(b):
     if b=='train': import scen; return scen.WORLDS,lambda w,h:scen.make(w,h,41001)
     n={'x3':'exam3','x4':'exam4','x5':'exam5'}[b]; sys.path.insert(0,'/home/user/'+n); m=__import__(n); return list(m.WORLDS),m.make
 if __name__=='__main__':
-    b,n,p,k,sn=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]; W,mk=get(b); N=cyc5.SETS[sn]; os.makedirs('/tmp/in',exist_ok=True); O=[]
-    for w,h in [(w,h) for w in W for h in range(n)][p::k]:
+    b,n,p,k,sn=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]; off=int(sys.argv[6]) if len(sys.argv)>6 else 0; W,mk=get(b); N=cyc5.SETS[sn]; os.makedirs('/tmp/in',exist_ok=True); O=[]
+    for w,h in [(w,h) for w in W for h in range(off,off+n)][p::k]:
         M,x=mk(w,h); sh={}; ir=M.ir[S0:]; ep=None; P=M.p[::24]; m=P[1:]/P[:-1]-1
         for q,c in N.items():
             r,low,e=acc5(M,x,c,sh); t=tidy(r[S0:],low[S0:],ir,e)

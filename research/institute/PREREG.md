@@ -21,3 +21,27 @@ From the other teams: K1 (transfer zone 2%) as housekeeping; "believed ratio" gu
 **Goes on if:** gain against the smaller E1 at the same typical fall over two errors (between worlds) on the hard worlds of all banks together, above zero in each of the three banks, ordinary worlds not below zero by over one error, and past (mean of six order hours, equal swing) not below zero by over one error. 13 tries: a chance pass is likely for about one in five studies without the "each bank" rule.
 **Cycle 2:** causes of failure, then combinations of those that pass. **Freeze at most three. Exam5** (new builder, new mechanisms, sealed): one look, one main question, Holm over the frozen ones. Mark as in fusion: two errors in hard worlds against BOTH rivals (k and kb), not below one error in ordinary ones; past must not contradict.
 Expected: gains of 0 to .5 a year; most candidates fail.
+
+## Read of cycle 1 (80 histories a world, 78 hard and 6 ordinary world-banks) and plan of cycle 2, before the past was looked at
+Against a smaller E1 at the same typical fall, hard worlds: gold brake at 4.5% **+.25 (.07)**, average of settings with gold +.11 (.03), gentler gold +.11 (.05), clip +.03 (.03), floor 0, wide -.17, hump -.19, own -.24, att -.44, port -.74, corr -1.67, macd -2.66.
+Causes and corrections to test:
+- **macd**: its strength is 1.2 to 1.75 swings wide, so it is at full size sooner, and 32/96 stays in after the turn. Test: divided by 1.5 (macdD); and faster speeds 4/12, 8/24, 16/48 as well (macdF).
+- **corr**: "year still up" is also true at the start of every bear market after a rise. Test: only above the 200-day average and a quarter size (corr200).
+- **port**: adds up to a quarter in calm markets, just before crashes. Test: only downward (portD).
+- **gold brake**: works because 15% never acts on a book with a 12% swing target. But this may only be "less gold". New rival: only gold smaller (g). Neighbours 3% and 6%, and the average of 3/4.5/6 with three half-lives (gsets45).
+- Joined: J1 = settings averaged for both; J2 = J1 + clip; J3 = J2 + gentler gold; J4 = gold brake + clip.
+New histories (80 to 159). Same rule to go on, now with three rivals.
+
+## Read of cycle 2 and of the past; plan of cycle 3
+- Gold brake 4.5% again +.27 (.07); J1 +.37 (.08), J2 +.39 (.08), also against the rivals with only Bitcoin (+.25, +.27) and only gold smaller (+.29, +.30); above zero in each bank; ordinary +.70. **At equal swing only +.05 to +.11, so the gain is in the shape of falls.** On the past: J1 -.06 / -.35, J2 -.13 / -.54 at equal swing (error .6 to .8), worse at the same worst fall. Meets the rule to go on, but the past gives no support.
+- macdF -.77: a third of the first loss remains. Shorter speeds and the right scale repair two thirds. The rest: crossovers turn later than plain lengths after a sharp top. Closed. corr200 -.43, past -1.6 since 2020: closed. Pullbacks above the 200-day average are not worth holding.
+- **portD** (cut the whole account when its expected swing is above its past mean) is the opposite case: past +.8 / +.7 (.7, .5) at equal swing, made-up -.15. hump and att: good since 2015 only, bad in made-up markets.
+Cycle 3 asks why portD differs: too slow (pFast, half-life 10), too noisy (pSlow, 40), or cutting ordinary days (pHigh: only above 1.25 times the mean, down to half). And joined with J1 (J1D, J1H) and the averaged settings (setsH). New histories 160 to 239.
+
+## Read of cycle 3 and FREEZE (written before bank 5 was opened by anyone but its builder)
+- **portD**: -.12 (.07) hard, -.34 (.13) ordinary. Speed (10, 20, 40 days) makes no difference; cutting only high swings is worse. So neither delay nor noise is the cause. On real prices the reward per unit of swing was lower in wild times even after sizing; made-up markets do not have this, and in funding, exchange and crash markets the cut comes after the loss. On the past +.8/+.7 (.7/.5) at equal swing but -1.5 since 2020 at the same worst fall. **Inconclusive; preserved, not frozen as candidate**; beside for description.
+- Third fresh set of histories for J1 +.28 (.07), J2 +.34 (.08).
+**Frozen:** J1 = E1 with every setting averaged: Bitcoin 9 settings (half-life of swing 10/20/40 days, long average 150/200/250 days, brake 10/15/20%, arranged so that each pair meets once), gold 9 settings (half-life 10/20/40 x brake 3/4.5/6%). J2 = J1 + daily moves cut at 3 swings in the signal. gb = E1 with only gold's brake at 4.5%.
+**Main question:** J1 against a smaller E1 at the same typical fall in bank 5, hard worlds: two errors, against each of three rivals (all, only Bitcoin, only gold smaller); ordinary not below one error. Holm over J1, J2, gb. 150 histories a world, one look, exam5 sha256 28a494cf5d0d2753.
+Expected: +.2 to +.4. Even if passed, the class can only be "promising risk improvement", because the past at equal swing is -.1/-.35 (.6/.8).
+**Second examination:** the guard "shrink to the believed ratio" in exam5long (sha256 7473a470baa90aa8), 60 histories in each of L1 to L6, rules as in learn_predict/REPORT.md. Mark, as its builder proposed before: above two errors over all six together at equal swing, and no more than .3 lost in L1 and L6.
