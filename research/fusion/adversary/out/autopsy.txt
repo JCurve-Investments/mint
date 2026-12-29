@@ -1,0 +1,72 @@
+real, since Oct 2015: largest rise from an hour to the highest price in the next 24/48/96 h: [1.44, 1.49, 1.61]
+real funding % a year: lowest mean of 30/90/365 days [3.0, 3.0, 3.0] on ['2016-06-30', '2016-08-29', '2017-05-31']
+--- a07: what the rest saves and misses, points of the account a year
+{'paying days missed': np.float64(2.13), 'losing days avoided': np.float64(-0.03), 'first days, lost anyway': np.float64(-1.48), '% of days resting': np.float64(5.78)}
+--- a08: the day of the failure and the 4 after, points of the account
+      wanted  coins_exch  coins_funds  short  crash$  cash_exch  lost_coins  lost_crash$   day  five_days  btc_day  low30
+mean    34.7        24.8         13.7   -1.9     9.7        1.1        17.3          4.5 -28.1      -29.8    -21.4   30.5
+50%     35.7        24.6         13.7   -0.7     9.8        1.0        16.9          4.4 -27.6      -29.5    -21.7   30.1
+max     42.5        28.6         15.2    6.5    10.5        6.8        26.3          6.6 -15.1      -17.0      4.6   44.8
+min     18.7        22.5         10.4  -16.0     9.0       -4.3        11.3          3.0 -41.0      -44.2    -47.3   18.8
+--- a09: closing of the short
+98 closings in 83 of 160 histories
+           h  need  high  coins_exch  short  engine_loss_day  bound
+mean   78.65   inf  2.73       24.66 -37.16           -50.51 -21.40
+min     1.00  1.86  1.00       19.86 -46.09           -86.71 -27.46
+25%    39.50  2.17  2.58       22.92 -39.64           -63.15 -22.97
+50%    74.50  2.29  2.78       24.00 -38.39           -51.45 -21.76
+75%   118.75  2.46  2.98       25.14 -36.71           -41.58 -20.98
+max   158.00   inf  3.34       77.57   0.00             4.79   0.00
+o1 ordinary, like the past rise inside a day needed to close the short, lowest 1/1000, 1%, 5%, 25%, median: [2.05 2.21 2.46 3.1  5.56]
+o2 ordinary, slower rise inside a day needed to close the short, lowest 1/1000, 1%, 5%, 25%, median: [2.02 2.21 2.41 2.99 5.74]
+RETURN
+name                                                   D2     D1  D2 no rest  D2 both cuts  D2 no crash$  D2 half coins  D1 3 hours     X1
+world                                                                                                                                     
+a01 all agree, then turn                            -1.59  -1.80       -1.57         -0.49         -1.63          -1.78       -1.77  -0.68
+a02 swings as long as the signals                    2.64   2.24        2.65          2.20          2.50           2.37        2.28   1.37
+a03 strong rises fail, weak rises go on              6.82   6.44        6.82          6.05          6.80           6.43        6.52   5.73
+a04 strong bounce under the average, then collapse   3.07   2.70        3.08          2.59          3.15           2.82        2.81   2.45
+a05 weak bounce under the average, then collapse     0.06  -0.02        0.06          0.85          0.04          -0.00       -0.03   0.75
+a06 crash orders bleed under 1% a day               -6.15  -6.55       -6.14         -5.75          1.53          -6.37       -6.52  -5.71
+a07 the rest misses the rebounds                     3.16   3.20        5.38          2.99          4.29           2.89        3.21   5.13
+a08 exchange fails when D2 is largest               -0.50   2.62       -0.46         -1.45          1.79           1.22        2.70  -1.45
+a09 squeeze closes the short, then falls back       -9.87   0.65       -9.05        -12.51         -9.33           9.49        0.81 -11.36
+a10 a year of very negative funding                  4.78   6.53        4.79          4.01          4.67           6.82        6.60   4.22
+a11 an old jump holds the long signals up            4.09   3.56        4.10          3.23          4.25           3.74        3.57   2.89
+a12 the funds are hunted at their hour               1.11  -0.18        1.11          1.31          1.33           0.85        0.55   1.45
+o1 ordinary, like the past                          20.05  19.88       20.05         18.90         19.45          19.56       20.05  19.11
+o2 ordinary, slower                                 12.62  12.46       12.62         12.11         12.39          12.20       12.55  12.21
+TYPICAL FALL
+name                                                  D2    D1  D2 no rest  D2 both cuts  D2 no crash$  D2 half coins  D1 3 hours    X1
+world                                                                                                                                  
+a01 all agree, then turn                            15.8  16.0        15.8          13.0          15.9           16.2        16.2  13.9
+a02 swings as long as the signals                   13.0  13.7        13.1          12.2          12.9           13.5        13.6  13.1
+a03 strong rises fail, weak rises go on             14.2  14.6        14.2          13.3          14.1           14.3        14.6  13.8
+a04 strong bounce under the average, then collapse  12.8  13.5        12.8          11.9          12.6           12.9        13.3  12.5
+a05 weak bounce under the average, then collapse    12.3  13.0        12.5          10.7          12.6           12.6        12.9  11.2
+a06 crash orders bleed under 1% a day               24.0  25.3        23.9          22.5          11.7           24.7        25.2  23.3
+a07 the rest misses the rebounds                    14.3  14.2        12.6          13.0          13.1           14.5        14.4  11.8
+a08 exchange fails when D2 is largest               32.8  26.8        32.7          32.6          28.3           28.9        26.7  32.2
+a09 squeeze closes the short, then falls back       37.8  27.4        22.0          58.4          23.0           12.0        27.6  54.9
+a10 a year of very negative funding                 16.6  13.8        16.5          16.3          17.0           13.5        13.9  16.6
+a11 an old jump holds the long signals up           11.7  12.0        11.6          10.5          11.3           11.8        12.1  11.4
+a12 the funds are hunted at their hour              14.8  16.3        14.7          13.2          14.4           14.8        16.0  13.3
+o1 ordinary, like the past                          11.3  11.3        11.3          10.5          11.4           11.3        11.5  10.9
+o2 ordinary, slower                                 10.7  10.7        10.7           9.9          10.9           10.7        10.9  10.7
+AGAINST SMALLER X1
+name                                                  D2    D1  D2 no rest  D2 both cuts  D2 no crash$  D2 half coins  D1 3 hours   X1
+world                                                                                                                                 
+a01 all agree, then turn                           -0.55 -0.73       -0.53          0.02         -0.58          -0.67       -0.64  0.0
+a02 swings as long as the signals                   1.26  0.91        1.27          0.75          1.11           1.02        0.94  0.0
+a03 strong rises fail, weak rises go on             1.02  0.55        1.02          0.42          1.01           0.59        0.63  0.0
+a04 strong bounce under the average, then collapse  0.63  0.27        0.64          0.13          0.70           0.38        0.38  0.0
+a05 weak bounce under the average, then collapse   -0.53 -0.53       -0.52          0.02         -0.52          -0.56       -0.54  0.0
+a06 crash orders bleed under 1% a day              -0.25 -0.25       -0.26         -0.28          3.86          -0.27       -0.27  0.0
+a07 the rest misses the rebounds                   -2.38 -2.34        0.12         -2.34         -1.06          -2.70       -2.36  0.0
+a08 exchange fails when D2 is largest               1.06  3.10        1.08          0.08          2.53           2.08        3.17  0.0
+a09 squeeze closes the short, then falls back      -4.36  3.62       -7.22          0.21         -7.32           9.35        3.84  0.0
+a10 a year of very negative funding                 0.56  2.56        0.58         -0.19          0.41           2.87        2.62  0.0
+a11 an old jump holds the long signals up           1.21  0.67        1.22          0.34          1.36           0.86        0.68  0.0
+a12 the funds are hunted at their hour             -0.21 -1.38       -0.21         -0.15         -0.03          -0.46       -0.67  0.0
+o1 ordinary, like the past                          0.41  0.25        0.41          0.47         -0.44          -0.14        0.13  0.0
+o2 ordinary, slower                                 0.44  0.25        0.44          0.53          0.03          -0.02        0.17  0.0

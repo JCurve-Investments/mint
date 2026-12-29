@@ -1,0 +1,10 @@
+"""tables of run_adv.py. Error: jackknife over histories inside a world (one world has no spread between worlds); between worlds in the last lines"""
+import sys,numpy as np,pandas as pd; sys.path.insert(0,'/home/user/mint/research/fusion'); from table4 import at,isriv,adv
+pd.set_option('display.width',250,'display.max_columns',60); D=pd.read_pickle('/tmp/fu/adv_mine.pkl'); N=['X0','X1','D1','D2','D3','D4','H5','H2','H3','R5','H2H3']
+T=D.groupby(['world','name']).agg(ret=('ret','mean'),fall=('fall','median'),worst=('fall','max'),f95=('fall',lambda z:z.quantile(.95)),infall=('infall','median'),wy=('wyear','min')).reset_index()
+for c in('ret','fall','f95','worst'): print(c.upper()); print(T.pivot(index='world',columns='name',values=c)[N].round(1).to_string())
+A=adv(D,['world']); K=10; J=[adv(D[(D.h//4)%K!=k],['world']).assign(k=k) for k in range(K)]; J=pd.concat(J)
+for b in('X1','X0'):
+    P=A.pivot(index='world',columns='name',values='adv_'+b)[N]; S=J.groupby(['world','name'])['adv_'+b].agg(lambda z:((K-1)/K*((z-z.mean())**2).sum())**.5).unstack()[N]
+    print('ADVANTAGE OVER SMALLER',b,'AT THE SAME TYPICAL FALL (jackknife error)'); print((P.round(1).astype(str)+' ('+S.round(1).astype(str)+')').to_string()); p=P[P.index.str[0]=='a']; print('mean of adversarial worlds (error between worlds)'); print(pd.DataFrame({'mean':p.mean(),'se':p.std()/len(p)**.5,'worst':p.min(),'wins':(p>0).sum()}).round(2).T.to_string())
+P=D.pivot_table(index=['world','h'],columns='name',values='ret'); F=D.pivot_table(index=['world','h'],columns='name',values='fall'); z=pd.DataFrame({'ret D2-X1':(P.D2-P.X1).groupby('world').mean(),'se':(P.D2-P.X1).groupby('world').sem(),'fall D2-X1':(F.D2-F.X1).groupby('world').mean(),'sef':(F.D2-F.X1).groupby('world').sem(),'ret D1-X1':(P.D1-P.X1).groupby('world').mean(),'fall D1-X1':(F.D1-F.X1).groupby('world').mean(),'closed':D[D.name=='D2'].groupby('world').closed.mean(),'btc':P.Bitcoin.groupby('world').median(),'btcfall':F.Bitcoin.groupby('world').median(),'bills':P['T-bills'].groupby('world').mean()}); print(z.round(2).to_string())
