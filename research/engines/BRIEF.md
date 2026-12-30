@@ -1,0 +1,5 @@
+# ENGINES-1 brief for helpers
+AP wants two separate engines (Bitcoin, gold), tested over the whole range of market conditions. Read PREREG.md, spec.py (specialists and ledger) and real.py. Paper only.
+Rules: nothing dated 1 July 2025 or later may be read. Never touch /mnt/project-files/live_paper or any paper test. No git, no push, no paid service, no account. Never put the user's name, email or the project's name in a request to an outside service. Never kill a process you did not start. 4 processors are shared: use one process. Work only in the folder named in your task. Plain short English; say what failed.
+
+World = dict (see spec.py): asset 'btc' or 'gold'; p float array of prices at bar starts, length B+1 (btc 4 bars a day, gold 1 bar a session); lo length B, lowest price inside the bar / price at its start (<= 1 and <= p[i+1]/p[i]); ir and fund yearly rates per day (length B/4 or B); hurt cost factor per bar (1 normal); stop bool per bar, no order possible; fail None or (bar, share lost of money at the exchange); S0 first counted day. Warm-up before S0: 400 days for btc, 300 sessions for gold; then 3 counted years (1095 days / 756 sessions).
