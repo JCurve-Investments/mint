@@ -1,6 +1,6 @@
 {
  "buy_hold_opened": true,
- "checksum": "4889c820569ae5e2770852e6cb5ae4f66a845f294a143323edb8da4977b9f6ef",
+ "checksum": "e629446531b097a47898e4701aca4b43e2849ec17994789b2ee3815b795749dc",
  "config_version": 1,
  "created": "2026-12-09T10:36:41.209857+00:00",
  "health": {
@@ -12,24 +12,24 @@
   "freshness": {
    "Bitcoin": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.13,
+    "last_closed_candle_lag_min": 0.86,
     "minute_candles": 360
    },
    "Gold": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.13,
+    "last_closed_candle_lag_min": 0.86,
     "minute_candles": 360
    }
   },
-  "run_id": "f25607ede6",
-  "time": "2026-12-30T03:31:07.599925+00:00",
+  "run_id": "825dd5ecb4",
+  "time": "2026-12-30T03:37:51.554374+00:00",
   "warnings": []
  },
- "last_run": "2026-12-30T03:31:07.599925+00:00",
+ "last_run": "2026-12-30T03:37:51.554374+00:00",
  "mode": "validation",
  "portfolios": {
   "A": {
-   "cash": 9707.025579030444,
+   "cash": 9704.615842418369,
    "closed_trades": 21,
    "day": "2026-12-30",
    "day_start_equity": 9709.13445219744,
@@ -101,9 +101,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9697.214961319889,
+   "equity": 9692.770461388787,
    "equity_history": [
     [
      "2026-12-09",
@@ -191,10 +192,10 @@
     ],
     [
      "2026-12-30",
-     9697.215
+     9692.7705
     ]
    ],
-   "fees": 71.08356593652266,
+   "fees": 73.49330254859765,
    "funding": 10.478743668813122,
    "halted_day": null,
    "id": "A",
@@ -203,6 +204,35 @@
    "name": "Ride the news",
    "peak": 10008.518739313542,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "597f20ed19effd9a",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.409736612075,
+     "entry_half_spread_cost": 0.05015,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.4964258499996321,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "ced28065aa5b3d28",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "A",
+     "probability": 0.61,
+     "qty": 0.1003,
+     "reason": "ride: down 1.53% within 4 h",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "ride",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "f736745f22805378",
@@ -216,11 +246,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.20323672896861955,
-     "funding_open": 0.05576861944585004,
+     "funding_open": 0.06783115041845064,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "682700d75c827f3d",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "A",
      "probability": 0.68,
      "qty": 1.3760000000000001,
@@ -234,7 +264,7 @@
     }
    },
    "realized": -290.7525748916958,
-   "slippage": 58.32135900210296,
+   "slippage": 59.81778485210259,
    "start_capital": 10000.0,
    "strategy": "ride",
    "watches": {},
@@ -313,7 +343,8 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
    "equity": 9618.49342348078,
    "equity_history": [
@@ -420,6 +451,31 @@
    "start_capital": 10000.0,
    "strategy": "confirm",
    "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "2e8d590c1a44527c",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 48064.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    },
     "GOLD-20261229-12": {
      "decision_id": "0fe987c8e91a6b30",
      "event_id": "GOLD-20261229-12",
@@ -521,7 +577,8 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
    "equity": 9932.507788715497,
    "equity_history": [
@@ -628,6 +685,31 @@
    "start_capital": 10000.0,
    "strategy": "fade",
    "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "3e9aab2b4404e9b3",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "no overreaction yet; watching until 04:57 UTC",
+     "ref_price": 47901.01383976488,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    },
     "GOLD-20261229-10": {
      "decision_id": "e882191556528a4f",
      "event_id": "GOLD-20261229-10",
@@ -754,7 +836,8 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
    "equity": 9788.369724136204,
    "equity_history": [
@@ -860,6 +943,31 @@
    "slippage": 31.241876053508296,
    "start_capital": 10000.0,
    "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "be6191158480f54f",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 48064.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    },
     "GOLD-20261229-12": {
      "decision_id": "e577f48a240f964f",
      "event_id": "GOLD-20261229-12",
@@ -889,7 +997,7 @@
    "wins": 6
   },
   "E01": {
-   "cash": 9526.148709916642,
+   "cash": 9523.791828943118,
    "closed_trades": 15,
    "control": true,
    "day": "2026-12-30",
@@ -962,9 +1070,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9509.48641335761,
+   "equity": 9505.136981572077,
    "equity_history": [
     [
      "2026-12-09",
@@ -1052,10 +1161,10 @@
     ],
     [
      "2026-12-30",
-     9509.4864
+     9505.137
     ]
    ],
-   "fees": 45.59051251675569,
+   "fees": 47.94739349028069,
    "funding": 3.936010298810951,
    "halted_day": null,
    "id": "E01",
@@ -1064,6 +1173,35 @@
    "name": "Random selector #1",
    "peak": 10000.0,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "e51a34eb42cd8d47",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.356880973525,
+     "entry_half_spread_cost": 0.04905,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.4636029499996404,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "74163a7ac93c78bf",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "E01",
+     "probability": 0.61,
+     "qty": 0.0981,
+     "reason": "ride: down 1.53% within 4 h",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "ride",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "64d4c6048d13f43b",
@@ -1077,11 +1215,11 @@
      "event_id": "GOLD-20261229-12",
      "expiry": "2026-12-31T07:04:11.115018+00:00",
      "funding": 0.19918850104210545,
-     "funding_open": 0.054795910967143355,
+     "funding_open": 0.06664804895766371,
      "funding_periods": 4,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "c811c17830bc7b6b",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E01",
      "probability": 0.65,
      "qty": 1.352,
@@ -1096,7 +1234,7 @@
    },
    "realized": -471.6712051306201,
    "run": 1,
-   "slippage": 37.30719934348116,
+   "slippage": 38.7708022934808,
    "start_capital": 10000.0,
    "watches": {
     "GOLD-20261229-10": {
@@ -1201,9 +1339,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9838.17204713618,
+   "equity": 9837.625884994639,
    "equity_history": [
     [
      "2026-12-09",
@@ -1291,7 +1430,7 @@
     ],
     [
      "2026-12-30",
-     9838.172
+     9837.6259
     ]
    ],
    "fees": 45.31071468012176,
@@ -1316,11 +1455,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.20619075119200064,
-     "funding_open": 0.056579209844772285,
+     "funding_open": 0.06881706830243975,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "6db92101441913b7",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E02",
      "probability": 0.68,
      "qty": 1.3960000000000001,
@@ -1338,6 +1477,31 @@
    "slippage": 34.98161402505688,
    "start_capital": 10000.0,
    "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "a68beca9c1363f92",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 48064.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    },
     "GOLD-20261229-12": {
      "decision_id": "90cdf78f2abbecba",
      "event_id": "GOLD-20261229-12",
@@ -1440,9 +1604,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9725.412927540536,
+   "equity": 9724.873025137005,
    "equity_history": [
     [
      "2026-12-09",
@@ -1530,7 +1695,7 @@
     ],
     [
      "2026-12-30",
-     9725.4129
+     9724.873
     ]
    ],
    "fees": 41.15061598768327,
@@ -1555,11 +1720,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.20382753341329574,
-     "funding_open": 0.05593073752563449,
+     "funding_open": 0.06802833399524845,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "ada4742e35740b97",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E03",
      "probability": 0.68,
      "qty": 1.3800000000000001,
@@ -1576,7 +1741,33 @@
    "run": 3,
    "slippage": 33.36338834862004,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "b51e4c9e835ee9f3",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 48064.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    }
+   },
    "wins": 3
   },
   "E04": {
@@ -1653,9 +1844,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9847.552054978822,
+   "equity": 9847.00393666915,
    "equity_history": [
     [
      "2026-12-09",
@@ -1743,7 +1935,7 @@
     ],
     [
      "2026-12-30",
-     9847.5521
+     9847.0039
     ]
    ],
    "fees": 56.56218754929142,
@@ -1768,11 +1960,11 @@
      "event_id": "GOLD-20261229-12",
      "expiry": "2026-12-31T07:04:11.115018+00:00",
      "funding": 0.20640761091715218,
-     "funding_open": 0.05678185744450284,
+     "funding_open": 0.06906354777343703,
      "funding_periods": 4,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "bbe4685a97ca2134",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E04",
      "probability": 0.65,
      "qty": 1.401,
@@ -1789,7 +1981,33 @@
    "run": 4,
    "slippage": 46.583701345228114,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "8721215c583d8f7a",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 48064.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    }
+   },
    "wins": 8
   },
   "E05": {
@@ -1866,9 +2084,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9707.846161011528,
+   "equity": 9707.30704107525,
    "equity_history": [
     [
      "2026-12-09",
@@ -1956,7 +2175,7 @@
     ],
     [
      "2026-12-30",
-     9707.8462
+     9707.307
     ]
    ],
    "fees": 66.73479564241381,
@@ -1981,11 +2200,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.20353213119095764,
-     "funding_open": 0.05584967848574227,
+     "funding_open": 0.06792974220684955,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "6e7aeaad4dd6160e",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E05",
      "probability": 0.68,
      "qty": 1.3780000000000001,
@@ -2002,11 +2221,37 @@
    "run": 5,
    "slippage": 56.27744786090401,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "cbe82099dcebbd15",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "no overreaction yet; watching until 04:57 UTC",
+     "ref_price": 47901.01383976488,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    }
+   },
    "wins": 7
   },
   "E06": {
-   "cash": 9658.46926550971,
+   "cash": 9656.07154154276,
    "closed_trades": 13,
    "control": true,
    "day": "2026-12-30",
@@ -2079,9 +2324,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9648.711267642515,
+   "equity": 9644.288978741919,
    "equity_history": [
     [
      "2026-12-09",
@@ -2169,18 +2415,47 @@
     ],
     [
      "2026-12-30",
-     9648.7113
+     9644.289
     ]
    ],
-   "fees": 49.886396730262234,
+   "fees": 52.28412069721223,
    "funding": 8.899526308051813,
    "halted_day": null,
    "id": "E06",
    "kind": "random_selector",
-   "max_dd": 0.03871386902372253,
+   "max_dd": 0.03874450355700562,
    "name": "Random selector #6",
    "peak": 10033.013090098733,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "7ac22c292154fd53",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.39772396695,
+     "entry_half_spread_cost": 0.0499,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.488966099999634,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "a9291ffdd4a185a1",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "E06",
+     "probability": 0.61,
+     "qty": 0.0998,
+     "reason": "ride: down 1.53% within 4 h",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "ride",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "17ffb57361b9d87f",
@@ -2194,11 +2469,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.20220282119043614,
-     "funding_open": 0.055484912806227256,
+     "funding_open": 0.06748607915905444,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "0eecf509da6c7b03",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E06",
      "probability": 0.68,
      "qty": 1.369,
@@ -2213,7 +2488,7 @@
    },
    "realized": -339.3201900528749,
    "run": 6,
-   "slippage": 42.372947977614885,
+   "slippage": 43.86191407761452,
    "start_capital": 10000.0,
    "watches": {
     "GOLD-20261229-12": {
@@ -2245,7 +2520,7 @@
    "wins": 3
   },
   "E07": {
-   "cash": 9704.811542186788,
+   "cash": 9702.411415690813,
    "closed_trades": 16,
    "control": true,
    "day": "2026-12-30",
@@ -2318,9 +2593,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9687.810843395273,
+   "equity": 9683.381138913022,
    "equity_history": [
     [
      "2026-12-09",
@@ -2408,10 +2684,10 @@
     ],
     [
      "2026-12-30",
-     9687.8108
+     9683.3811
     ]
    ],
-   "fees": 52.1193754230641,
+   "fees": 54.5195019190391,
    "funding": 11.237428583124156,
    "halted_day": null,
    "id": "E07",
@@ -2420,6 +2696,35 @@
    "name": "Random selector #7",
    "peak": 10093.929517415458,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "9b8f372109e74ff5",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.4001264959750004,
+     "entry_half_spread_cost": 0.04995,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.4904580499996336,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "390544f56c83cfbe",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "E07",
+     "probability": 0.61,
+     "qty": 0.0999,
+     "reason": "ride: down 1.53% within 4 h",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "ride",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "c4c6abf6d75c0151",
@@ -2433,11 +2738,11 @@
      "event_id": "GOLD-20261229-12",
      "expiry": "2026-12-31T07:04:11.115018+00:00",
      "funding": 0.20301904913906904,
-     "funding_open": 0.05584967848574227,
+     "funding_open": 0.06792974220684955,
      "funding_periods": 4,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "6726655e6ec5e712",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E07",
      "probability": 0.65,
      "qty": 1.3780000000000001,
@@ -2452,7 +2757,7 @@
    },
    "realized": -292.9664571365909,
    "run": 7,
-   "slippage": 41.475441684281506,
+   "slippage": 42.96589973428114,
    "start_capital": 10000.0,
    "watches": {
     "GOLD-20261229-10": {
@@ -2557,9 +2862,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9690.943333082723,
+   "equity": 9690.404213146447,
    "equity_history": [
     [
      "2026-12-09",
@@ -2647,7 +2953,7 @@
     ],
     [
      "2026-12-30",
-     9690.9433
+     9690.4042
     ]
    ],
    "fees": 59.49638815539784,
@@ -2672,11 +2978,11 @@
      "event_id": "GOLD-20261229-12",
      "expiry": "2026-12-31T07:04:11.115018+00:00",
      "funding": 0.20301904913906904,
-     "funding_open": 0.05584967848574227,
+     "funding_open": 0.06792974220684955,
      "funding_periods": 4,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "86dd00c51ec04267",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E08",
      "probability": 0.65,
      "qty": 1.3780000000000001,
@@ -2694,6 +3000,31 @@
    "slippage": 48.05630078863683,
    "start_capital": 10000.0,
    "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "43c1e019dfe0383e",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 48064.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    },
     "GOLD-20261229-10": {
      "decision_id": "f2e3d93a94834ea1",
      "event_id": "GOLD-20261229-10",
@@ -2723,7 +3054,7 @@
    "wins": 6
   },
   "E09": {
-   "cash": 9898.941642602073,
+   "cash": 9896.491062996573,
    "closed_trades": 15,
    "control": true,
    "day": "2026-12-30",
@@ -2796,9 +3127,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9881.589526107598,
+   "equity": 9877.067474257925,
    "equity_history": [
     [
      "2026-12-09",
@@ -2886,10 +3218,10 @@
     ],
     [
      "2026-12-30",
-     9881.5895
+     9877.0675
     ]
    ],
-   "fees": 54.60986453446784,
+   "fees": 57.06044413996784,
    "funding": -0.2606509441586393,
    "halted_day": null,
    "id": "E09",
@@ -2898,6 +3230,35 @@
    "name": "Random selector #9",
    "peak": 10027.454517904835,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "50cc37de6a5701b2",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.4505796055000006,
+     "entry_half_spread_cost": 0.051000000000000004,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.5217889999996261,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "0ce9c872795f8c82",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "E09",
+     "probability": 0.61,
+     "qty": 0.10200000000000001,
+     "reason": "ride: down 1.53% within 4 h",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "ride",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "48ffe30b98c5ed62",
@@ -2911,11 +3272,11 @@
      "event_id": "GOLD-20261229-12",
      "expiry": "2026-12-31T07:04:11.115018+00:00",
      "funding": 0.20699692600899272,
-     "funding_open": 0.056943975524287295,
+     "funding_open": 0.06926073135023485,
      "funding_periods": 4,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "468e9066be0a771a",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E09",
      "probability": 0.65,
      "qty": 1.405,
@@ -2930,7 +3291,7 @@
    },
    "realized": -98.7928288541746,
    "run": 9,
-   "slippage": 42.37131256732401,
+   "slippage": 43.89310156732364,
    "start_capital": 10000.0,
    "watches": {
     "GOLD-20261229-10": {
@@ -2962,7 +3323,7 @@
    "wins": 8
   },
   "E10": {
-   "cash": 9817.52439135223,
+   "cash": 9815.08822692088,
    "closed_trades": 16,
    "control": true,
    "day": "2026-12-30",
@@ -3035,9 +3396,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9807.593499713994,
+   "equity": 9803.099900775605,
    "equity_history": [
     [
      "2026-12-09",
@@ -3125,18 +3487,47 @@
     ],
     [
      "2026-12-30",
-     9807.5935
+     9803.0999
     ]
    ],
-   "fees": 50.436591114949294,
+   "fees": 52.872755546299295,
    "funding": 9.74896354714749,
    "halted_day": null,
    "id": "E10",
    "kind": "random_selector",
-   "max_dd": 0.03396194459105428,
+   "max_dd": 0.03399244633531731,
    "name": "Random selector #10",
    "peak": 10148.057190221956,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "a2522b61a89a3dc6",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.43616443135,
+     "entry_half_spread_cost": 0.0507,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.5128372999996282,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "06b6798ac5b0522d",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "E10",
+     "probability": 0.61,
+     "qty": 0.1014,
+     "reason": "ride: down 1.53% within 4 h",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "ride",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "3983bcccdc381222",
@@ -3150,11 +3541,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.20559994674732443,
-     "funding_open": 0.05641709176498783,
+     "funding_open": 0.06861988472564193,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "906e2d2aa4aa89cc",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E10",
      "probability": 0.68,
      "qty": 1.3920000000000001,
@@ -3169,13 +3560,13 @@
    },
    "realized": -180.22793024889376,
    "run": 10,
-   "slippage": 40.61463622176409,
+   "slippage": 42.12747352176372,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 7
   },
   "E11": {
-   "cash": 9922.505824051656,
+   "cash": 9920.04323180103,
    "closed_trades": 14,
    "control": true,
    "day": "2026-12-30",
@@ -3248,9 +3639,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9912.462175606219,
+   "equity": 9907.919868894169,
    "equity_history": [
     [
      "2026-12-09",
@@ -3338,18 +3730,47 @@
     ],
     [
      "2026-12-30",
-     9912.4622
+     9907.9199
     ]
    ],
-   "fees": 48.87160382104179,
+   "fees": 51.33419607166679,
    "funding": 9.826421960794114,
    "halted_day": null,
    "id": "E11",
    "kind": "random_selector",
-   "max_dd": 0.020474270871317254,
+   "max_dd": 0.02050522923688972,
    "name": "Random selector #11",
    "peak": 10115.337176506875,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "a52cb56ede0d91bf",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.462592250625,
+     "entry_half_spread_cost": 0.051250000000000004,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.5292487499996243,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "8dfdf2191ac473cd",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "E11",
+     "probability": 0.61,
+     "qty": 0.10250000000000001,
+     "reason": "ride: down 1.53% within 4 h",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "ride",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "81a6de53fdc9c813",
@@ -3363,11 +3784,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.20781546341486024,
-     "funding_open": 0.05702503456417952,
+     "funding_open": 0.06935932313863376,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "b4b028b9ee3c8e21",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E11",
      "probability": 0.68,
      "qty": 1.407,
@@ -3382,7 +3803,7 @@
    },
    "realized": -75.22227974850789,
    "run": 11,
-   "slippage": 40.45425781941722,
+   "slippage": 41.983506569416846,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 6
@@ -3461,7 +3882,8 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
    "equity": 9524.677188122874,
    "equity_history": [
@@ -3568,6 +3990,31 @@
    "slippage": 39.07061531347127,
    "start_capital": 10000.0,
    "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "98bdcb16ac7bcf6d",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 48064.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    },
     "GOLD-20261229-10": {
      "decision_id": "79d88f82825e6e7e",
      "event_id": "GOLD-20261229-10",
@@ -3622,7 +4069,7 @@
    "wins": 4
   },
   "E13": {
-   "cash": 9846.13379783918,
+   "cash": 9843.67360811758,
    "closed_trades": 13,
    "control": true,
    "day": "2026-12-30",
@@ -3695,9 +4142,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9846.13379783918,
+   "equity": 9842.145851317582,
    "equity_history": [
     [
      "2026-12-09",
@@ -3785,10 +4233,10 @@
     ],
     [
      "2026-12-30",
-     9846.1338
+     9842.1459
     ]
    ],
-   "fees": 37.34214197382052,
+   "fees": 39.80233169542052,
    "funding": 2.6643676149907463,
    "halted_day": null,
    "id": "E13",
@@ -3796,10 +4244,40 @@
    "max_dd": 0.032019865010773745,
    "name": "Random selector #13",
    "peak": 10130.050766568811,
-   "positions": {},
+   "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "e4c40e25c355b724",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.460189721600001,
+     "entry_half_spread_cost": 0.0512,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.58050000001,
+     "entry_slip_cost": 1.5277567999988795,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "a2c691af7c0df5ec",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "E13",
+     "probability": 0.61,
+     "qty": 0.1024,
+     "reason": "ride: down 1.53% within 4 h",
+     "side": -1,
+     "stop": 48785.75438165002,
+     "strategy": "ride",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835001
+    }
+   },
    "realized": -153.86620216081553,
    "run": 13,
-   "slippage": 29.048726473805637,
+   "slippage": 30.576483273804516,
    "start_capital": 10000.0,
    "watches": {
     "GOLD-20261229-10": {
@@ -3929,7 +4407,8 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
    "equity": 9588.897883846816,
    "equity_history": [
@@ -4036,6 +4515,31 @@
    "slippage": 35.36500542748611,
    "start_capital": 10000.0,
    "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "d8f719f91dab8894",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "no overreaction yet; watching until 04:57 UTC",
+     "ref_price": 47901.01383976488,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    },
     "GOLD-20261229-10": {
      "decision_id": "9077fae48ba4ad8e",
      "event_id": "GOLD-20261229-10",
@@ -4090,7 +4594,7 @@
    "wins": 5
   },
   "E15": {
-   "cash": 9698.070675220075,
+   "cash": 9695.663341137026,
    "closed_trades": 13,
    "control": true,
    "day": "2026-12-30",
@@ -4163,9 +4667,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9688.26757463,
+   "equity": 9683.827360411551,
    "equity_history": [
     [
      "2026-12-09",
@@ -4253,10 +4758,10 @@
     ],
     [
      "2026-12-30",
-     9688.2676
+     9683.8274
     ]
    ],
-   "fees": 39.732144161187854,
+   "fees": 42.13947824423786,
    "funding": 7.919522856966924,
    "halted_day": null,
    "id": "E15",
@@ -4265,6 +4770,35 @@
    "name": "Random selector #15",
    "peak": 10140.818569045829,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "70509817487df18e",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.4073340830500007,
+     "entry_half_spread_cost": 0.050100000000000006,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.4949338999996327,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "fb0731ef4bb79dba",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "E15",
+     "probability": 0.61,
+     "qty": 0.10020000000000001,
+     "reason": "ride: down 1.53% within 4 h",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "ride",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "091289b705f8124c",
@@ -4278,11 +4812,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.20308902785745048,
-     "funding_open": 0.05572808992590393,
+     "funding_open": 0.06778185452425119,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "02e20c4c0299a6f2",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E15",
      "probability": 0.68,
      "qty": 1.375,
@@ -4297,7 +4831,7 @@
    },
    "realized": -299.70909322212475,
    "run": 15,
-   "slippage": 31.039550529486498,
+   "slippage": 32.53448442948613,
    "start_capital": 10000.0,
    "watches": {
     "GOLD-20261229-12": {
@@ -4402,7 +4936,8 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
    "equity": 9621.94476168673,
    "equity_history": [
@@ -4509,6 +5044,31 @@
    "slippage": 40.426525685535715,
    "start_capital": 10000.0,
    "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "839cac495cf5b5f2",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "no overreaction yet; watching until 04:57 UTC",
+     "ref_price": 47901.01383976488,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    },
     "GOLD-20261229-10": {
      "decision_id": "42988969c71e499e",
      "event_id": "GOLD-20261229-10",
@@ -4636,9 +5196,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9670.654447759673,
+   "equity": 9670.117675225149,
    "equity_history": [
     [
      "2026-12-09",
@@ -4726,7 +5287,7 @@
     ],
     [
      "2026-12-30",
-     9670.6544
+     9670.1177
     ]
    ],
    "fees": 60.43966946810173,
@@ -4751,11 +5312,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.2026459245239433,
-     "funding_open": 0.055606501366065604,
+     "funding_open": 0.06763396684165282,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "d4b0155d7d4ffc94",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E17",
      "probability": 0.68,
      "qty": 1.372,
@@ -4772,11 +5333,37 @@
    "run": 17,
    "slippage": 47.662716382750304,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "6545674e802afd68",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "no overreaction yet; watching until 04:57 UTC",
+     "ref_price": 47901.01383976488,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    }
+   },
    "wins": 7
   },
   "E18": {
-   "cash": 9626.985048184555,
+   "cash": 9624.60414192078,
    "closed_trades": 16,
    "control": true,
    "day": "2026-12-30",
@@ -4849,9 +5436,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9610.127519568321,
+   "equity": 9605.733274488151,
    "equity_history": [
     [
      "2026-12-09",
@@ -4939,10 +5527,10 @@
     ],
     [
      "2026-12-30",
-     9610.1275
+     9605.7333
     ]
    ],
-   "fees": 56.36110512598157,
+   "fees": 58.74201138975657,
    "funding": 9.676672271641854,
    "halted_day": null,
    "id": "E18",
@@ -4951,6 +5539,35 @@
    "name": "Random selector #18",
    "peak": 10056.479943184173,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "f6e72871d202258e",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.3809062637750005,
+     "entry_half_spread_cost": 0.049550000000000004,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.4785224499996368,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "a5ba07d65c2c5065",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "E18",
+     "probability": 0.61,
+     "qty": 0.09910000000000001,
+     "reason": "ride: down 1.53% within 4 h",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "ride",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "c3a99e192a8e9a25",
@@ -4964,11 +5581,11 @@
      "event_id": "GOLD-20261229-12",
      "expiry": "2026-12-31T07:04:11.115018+00:00",
      "funding": 0.2013984326365075,
-     "funding_open": 0.055403853766335026,
+     "funding_open": 0.06738748737065553,
      "funding_periods": 4,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "3fd48c088e1389ee",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E18",
      "probability": 0.65,
      "qty": 1.367,
@@ -4983,7 +5600,7 @@
    },
    "realized": -370.81068471432184,
    "run": 18,
-   "slippage": 47.96501976916938,
+   "slippage": 49.44354221916902,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 5
@@ -5062,9 +5679,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9485.139764359794,
+   "equity": 9484.61316389954,
    "equity_history": [
     [
      "2026-12-09",
@@ -5152,7 +5770,7 @@
     ],
     [
      "2026-12-30",
-     9485.1398
+     9484.6132
     ]
    ],
    "fees": 57.032873370208016,
@@ -5177,11 +5795,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.19880569563354789,
-     "funding_open": 0.054552733847466686,
+     "funding_open": 0.06635227359246698,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "7e0a578f0534c6e6",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E19",
      "probability": 0.68,
      "qty": 1.346,
@@ -5198,7 +5816,33 @@
    "run": 19,
    "slippage": 45.93421331357239,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "f8d1f7ae8678cf70",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "no overreaction yet; watching until 04:57 UTC",
+     "ref_price": 47901.01383976488,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    }
+   },
    "wins": 5
   },
   "E20": {
@@ -5275,7 +5919,8 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
    "equity": 9648.896867130405,
    "equity_history": [
@@ -5382,6 +6027,31 @@
    "slippage": 29.374757452756246,
    "start_capital": 10000.0,
    "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "a8e47c294b450bca",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "no overreaction yet; watching until 04:57 UTC",
+     "ref_price": 47901.01383976488,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    },
     "GOLD-20261229-12": {
      "decision_id": "d909596b20704913",
      "event_id": "GOLD-20261229-12",
@@ -5484,7 +6154,8 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
    "equity": 9700.180814062509,
    "equity_history": [
@@ -5591,6 +6262,31 @@
    "slippage": 34.629128108655394,
    "start_capital": 10000.0,
    "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "9da66fd2f16a2d66",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 48064.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    },
     "GOLD-20261229-10": {
      "decision_id": "e7efa5d1506ffb23",
      "event_id": "GOLD-20261229-10",
@@ -5718,9 +6414,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9697.880231885461,
+   "equity": 9697.341894416435,
    "equity_history": [
     [
      "2026-12-09",
@@ -5808,7 +6505,7 @@
     ],
     [
      "2026-12-30",
-     9697.8802
+     9697.3419
     ]
    ],
    "fees": 64.85648874685624,
@@ -5833,11 +6530,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.20323672896861955,
-     "funding_open": 0.05576861944585004,
+     "funding_open": 0.06783115041845064,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "936364168503e1fe",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "E22",
      "probability": 0.68,
      "qty": 1.3760000000000001,
@@ -5854,7 +6551,33 @@
    "run": 22,
    "slippage": 54.5718121232209,
    "start_capital": 10000.0,
-   "watches": {},
+   "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "31cac775cb0de16c",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "no overreaction yet; watching until 04:57 UTC",
+     "ref_price": 47901.01383976488,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    }
+   },
    "wins": 8
   },
   "E23": {
@@ -5931,7 +6654,8 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
    "equity": 9412.133580903239,
    "equity_history": [
@@ -6038,6 +6762,31 @@
    "slippage": 51.18469197613868,
    "start_capital": 10000.0,
    "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "a12f83bfa9343b08",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "wait for a 25% move the predicted way before entering",
+     "ref_price": 48064.5,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "confirm",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    },
     "GOLD-20261229-10": {
      "decision_id": "f190a1716b98b849",
      "event_id": "GOLD-20261229-10",
@@ -6092,7 +6841,7 @@
    "wins": 6
   },
   "E24": {
-   "cash": 9260.293389173245,
+   "cash": 9257.97975372217,
    "closed_trades": 22,
    "control": true,
    "day": "2026-12-30",
@@ -6165,9 +6914,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9260.293389173245,
+   "equity": 9256.54300587217,
    "equity_history": [
     [
      "2026-12-09",
@@ -6255,10 +7005,10 @@
     ],
     [
      "2026-12-30",
-     9260.2934
+     9256.543
     ]
    ],
-   "fees": 74.49650446308002,
+   "fees": 76.81013991415502,
    "funding": 10.133845114346373,
    "halted_day": null,
    "id": "E24",
@@ -6266,10 +7016,40 @@
    "max_dd": 0.0778945835412517,
    "name": "Random selector #24",
    "peak": 10008.518739313542,
-   "positions": {},
+   "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "2e81608dc571e16b",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.313635451075,
+     "entry_half_spread_cost": 0.048150000000000005,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.436747849999647,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "35b4fc16b7740ea1",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "E24",
+     "probability": 0.61,
+     "qty": 0.09630000000000001,
+     "reason": "ride: down 1.53% within 4 h",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "ride",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    }
+   },
    "realized": -739.7066108267525,
    "run": 24,
-   "slippage": 59.21929591969209,
+   "slippage": 60.656043769691735,
    "start_capital": 10000.0,
    "watches": {
     "GOLD-20261229-12": {
@@ -6374,7 +7154,8 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
    "equity": 9860.965573182997,
    "equity_history": [
@@ -6481,6 +7262,31 @@
    "slippage": 38.86552779307886,
    "start_capital": 10000.0,
    "watches": {
+    "BTC-20261229-04": {
+     "decision_id": "3b46930f9cf857bb",
+     "event_id": "BTC-20261229-04",
+     "feats": {
+      "reaction_pct": 0.3413,
+      "round_trip_cost_pct": 0.1621,
+      "sigma_window_pct": 1.1293
+     },
+     "kind": "watch",
+     "opened": "2026-12-30T03:37:51.554374+00:00",
+     "reason": "no overreaction yet; watching until 04:57 UTC",
+     "ref_price": 47901.01383976488,
+     "sig": {
+      "asset": "Bitcoin",
+      "direction": "down",
+      "event_id": "BTC-20261229-04",
+      "made": "2026-12-30T03:35:59.353700+00:00",
+      "mid_pct": -1.53,
+      "probability": 0.61,
+      "sources": 1,
+      "window_hours": 4.0
+     },
+     "strategy": "fade",
+     "until": "2026-12-30T04:57:35.353700+00:00"
+    },
     "GOLD-20261229-12": {
      "decision_id": "9397b9234836e79f",
      "event_id": "GOLD-20261229-12",
@@ -6510,7 +7316,7 @@
    "wins": 7
   },
   "F01": {
-   "cash": 9690.92175529528,
+   "cash": 9688.516823741254,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -6583,9 +7389,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9681.126171825685,
+   "equity": 9676.690243319885,
    "equity_history": [
     [
      "2026-12-09",
@@ -6673,10 +7480,10 @@
     ],
     [
      "2026-12-30",
-     9681.1262
+     9676.6902
     ]
    ],
-   "fees": 71.10479356728179,
+   "fees": 73.50972512130679,
    "funding": 5.086778634391555,
    "halted_day": null,
    "id": "F01",
@@ -6685,6 +7492,35 @@
    "name": "Random entry #1",
    "peak": 10071.32791234949,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "8202c8e086a3a65a",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.4049315540250005,
+     "entry_half_spread_cost": 0.050050000000000004,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.493441949999633,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "5b1058e351354e7a",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F01",
+     "probability": 0.61,
+     "qty": 0.10010000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "f77adb30efb52e5b",
@@ -6698,11 +7534,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.20294132674628143,
-     "funding_open": 0.05568756040595782,
+     "funding_open": 0.06773255863005172,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "4e70986b199bc651",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F01",
      "probability": 0.68,
      "qty": 1.374,
@@ -6717,13 +7553,13 @@
    },
    "realized": -306.8596276669746,
    "run": 1,
-   "slippage": 57.163243985148505,
+   "slippage": 58.65668593514814,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 9
   },
   "F02": {
-   "cash": 9397.727926668817,
+   "cash": 9395.386396770522,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -6796,9 +7632,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9402.636965898248,
+   "equity": 9399.336462599449,
    "equity_history": [
     [
      "2026-12-09",
@@ -6886,10 +7723,10 @@
     ],
     [
      "2026-12-30",
-     9402.637
+     9399.3365
     ]
    ],
-   "fees": 70.65704692978206,
+   "fees": 72.99857682807705,
    "funding": 9.407093274499333,
    "halted_day": null,
    "id": "F02",
@@ -6898,6 +7735,35 @@
    "name": "Random entry #2",
    "peak": 10071.32791234949,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "4154139f8cc50a25",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.341529898295,
+     "entry_half_spread_cost": 0.0487,
+     "entry_mid": 48065.5,
+     "entry_price": 48080.696063552365,
+     "entry_slip_cost": 1.480096590000317,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "ff5507590e59acac",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F02",
+     "probability": 0.61,
+     "qty": 0.0974,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 47345.061413780015,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 48816.33071332472
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "df990e8a32a0bbed",
@@ -6911,11 +7777,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": -0.1967378800771811,
-     "funding_open": -0.053985320568221126,
+     "funding_open": -0.0656621310736746,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "06e14edf55956df0",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F02",
      "probability": 0.68,
      "qty": 1.332,
@@ -6930,13 +7796,13 @@
    },
    "realized": -599.725504963375,
    "run": 2,
-   "slippage": 56.45176031182719,
+   "slippage": 57.9318569018275,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 8
   },
   "F03": {
-   "cash": 10407.827501804582,
+   "cash": 10405.235948521768,
    "closed_trades": 22,
    "control": true,
    "day": "2026-12-30",
@@ -7009,9 +7875,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 10413.197007792662,
+   "equity": 10409.53685847782,
    "equity_history": [
     [
      "2026-12-09",
@@ -7099,10 +7966,10 @@
     ],
     [
      "2026-12-30",
-     10413.197
+     10409.5369
     ]
    ],
-   "fees": 77.28404759499927,
+   "fees": 79.87560087781426,
    "funding": 2.590960870636169,
    "halted_day": null,
    "id": "F03",
@@ -7111,6 +7978,35 @@
    "name": "Random entry #3",
    "peak": 10420.051732638698,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "4e5951f1d9590956",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.591553282815001,
+     "entry_half_spread_cost": 0.0539,
+     "entry_mid": 48065.5,
+     "entry_price": 48080.76591493507,
+     "entry_slip_cost": 1.6456656300008632,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "a42dcf01b56f9528",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F03",
+     "probability": 0.61,
+     "qty": 0.1078,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 47345.13019643657,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 48816.40163343358
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "b24f2406795b4f64",
@@ -7124,11 +8020,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": -0.21785913897435596,
-     "funding_open": -0.05978104192051512,
+     "funding_open": -0.07271144394419672,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "212f8638163766f1",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F03",
      "probability": 0.68,
      "qty": 1.475,
@@ -7143,13 +8039,13 @@
    },
    "realized": 410.6474963000346,
    "run": 3,
-   "slippage": 60.636907772784916,
+   "slippage": 62.28257340278578,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 15
   },
   "F04": {
-   "cash": 9933.124045117134,
+   "cash": 9930.650291313565,
    "closed_trades": 25,
    "control": true,
    "day": "2026-12-30",
@@ -7222,9 +8118,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9938.279073353051,
+   "equity": 9934.788519354532,
    "equity_history": [
     [
      "2026-12-09",
@@ -7312,10 +8209,10 @@
     ],
     [
      "2026-12-30",
-     9938.2791
+     9934.7885
     ]
    ],
-   "fees": 90.97372137039686,
+   "fees": 93.44747517396686,
    "funding": -1.920009364992122,
    "halted_day": null,
    "id": "F04",
@@ -7324,6 +8221,35 @@
    "name": "Random entry #4",
    "peak": 10291.336497406173,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "cf54fb79eb5fb942",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.4737538035700006,
+     "entry_half_spread_cost": 0.05145,
+     "entry_mid": 48065.5,
+     "entry_price": 48080.73476326531,
+     "entry_slip_cost": 1.567657140000492,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "bd9d29580513dd1e",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F04",
+     "probability": 0.61,
+     "qty": 0.1029,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 47345.099521387354,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 48816.370005143275
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "1a0e0596610062cc",
@@ -7337,11 +8263,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": -0.20796316452602925,
-     "funding_open": -0.057065564084125615,
+     "funding_open": -0.0694086190328332,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "790c54a12deb2353",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F04",
      "probability": 0.68,
      "qty": 1.408,
@@ -7356,13 +8282,13 @@
    },
    "realized": -64.18406976524088,
    "run": 4,
-   "slippage": 73.70414297042122,
+   "slippage": 75.27180011042171,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 12
   },
   "F05": {
-   "cash": 10087.501514889607,
+   "cash": 10084.988469529457,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -7435,9 +8361,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 10092.723767495605,
+   "equity": 10089.209215286646,
    "equity_history": [
     [
      "2026-12-09",
@@ -7525,10 +8452,10 @@
     ],
     [
      "2026-12-30",
-     10092.7238
+     10089.2092
     ]
    ],
-   "fees": 71.17826044094112,
+   "fees": 73.69130580109112,
    "funding": 3.268209080778033,
    "halted_day": null,
    "id": "F05",
@@ -7537,6 +8464,35 @@
    "name": "Random entry #5",
    "peak": 10099.32429782357,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "4cbf23f0caa58b62",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.5130453601500005,
+     "entry_half_spread_cost": 0.0523,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.5605796999996164,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "f6b7c3f54b40e70a",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F05",
+     "probability": 0.61,
+     "qty": 0.1046,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "ff85c130bff8b244",
@@ -7550,11 +8506,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": -0.21106488786057942,
-     "funding_open": -0.057916684002993976,
+     "funding_open": -0.07044383281102178,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "44904d5e0306a317",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F05",
      "probability": 0.68,
      "qty": 1.429,
@@ -7569,13 +8525,13 @@
    },
    "realized": 90.23355369281059,
    "run": 5,
-   "slippage": 58.10112031987978,
+   "slippage": 59.6617000198794,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 12
   },
   "F06": {
-   "cash": 9610.333838484903,
+   "cash": 9607.946631237513,
    "closed_trades": 22,
    "control": true,
    "day": "2026-12-30",
@@ -7648,9 +8604,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9600.62846046107,
+   "equity": 9596.198048235412,
    "equity_history": [
     [
      "2026-12-09",
@@ -7738,18 +8695,47 @@
     ],
     [
      "2026-12-30",
-     9600.6285
+     9596.198
     ]
    ],
-   "fees": 76.55454493818279,
+   "fees": 78.94175218557278,
    "funding": 0.9878823072289871,
    "halted_day": null,
    "id": "F06",
    "kind": "random_entry",
-   "max_dd": 0.05170522941760219,
+   "max_dd": 0.051738483159648845,
    "name": "Random entry #6",
    "peak": 10119.780121638136,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "2bc260fe66665409",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.38720724739,
+     "entry_half_spread_cost": 0.04965,
+     "entry_mid": 48065.5,
+     "entry_price": 48080.70991722055,
+     "entry_slip_cost": 1.5103447800005116,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "ec3b8a038a704bd7",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F06",
+     "probability": 0.61,
+     "qty": 0.0993,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 47345.075055487076,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 48816.34477895403
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "846e7dff152190e6",
@@ -7763,11 +8749,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.20116891341225276,
-     "funding_open": 0.055201206166604476,
+     "funding_open": 0.06714100789965827,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "b8abeb54aaf4f28a",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F06",
      "probability": 0.68,
      "qty": 1.362,
@@ -7782,13 +8768,13 @@
    },
    "realized": -387.4669187181338,
    "run": 6,
-   "slippage": 61.06853490204131,
+   "slippage": 62.578879682041816,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 8
   },
   "F07": {
-   "cash": 10449.978445233817,
+   "cash": 10447.386116415842,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -7861,9 +8847,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 10439.371012752377,
+   "equity": 10434.589061651046,
    "equity_history": [
     [
      "2026-12-09",
@@ -7951,10 +8938,10 @@
     ],
     [
      "2026-12-30",
-     10439.371
+     10434.5891
     ]
    ],
-   "fees": 73.00911511267023,
+   "fees": 75.60144393064523,
    "funding": -3.789559075388038,
    "halted_day": null,
    "id": "F07",
@@ -7963,6 +8950,35 @@
    "name": "Random entry #7",
    "peak": 10464.226964914704,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "2abe6a9c5dc78de3",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.5923288179750004,
+     "entry_half_spread_cost": 0.053950000000000005,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.6098140499996045,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "f1a18a78ee60371e",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F07",
+     "probability": 0.61,
+     "qty": 0.10790000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "6d732aeb57d13c5c",
@@ -7976,11 +8992,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.21889304675253934,
-     "funding_open": 0.060064748560137916,
+     "funding_open": 0.07305651520359291,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "168c3774806e4072",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F07",
      "probability": 0.68,
      "qty": 1.482,
@@ -7995,13 +9011,13 @@
    },
    "realized": 452.37143043845555,
    "run": 7,
-   "slippage": 58.19644055816147,
+   "slippage": 59.806254608161076,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 15
   },
   "F08": {
-   "cash": 10064.950886491844,
+   "cash": 10062.453091978225,
    "closed_trades": 22,
    "control": true,
    "day": "2026-12-30",
@@ -8074,9 +9090,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 10054.756895636807,
+   "equity": 10050.117233499248,
    "equity_history": [
     [
      "2026-12-09",
@@ -8164,18 +9181,47 @@
     ],
     [
      "2026-12-30",
-     10054.7569
+     10050.1172
     ]
    ],
-   "fees": 77.87872940534417,
+   "fees": 80.37652391896417,
    "funding": 7.4503380147514315,
    "halted_day": null,
    "id": "F08",
    "kind": "random_entry",
-   "max_dd": 0.030706152417055748,
+   "max_dd": 0.030739945332357715,
    "name": "Random entry #8",
    "peak": 10368.855277901055,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "723090590062816c",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.49779451362,
+     "entry_half_spread_cost": 0.05195,
+     "entry_mid": 48065.5,
+     "entry_price": 48080.741359384025,
+     "entry_slip_cost": 1.5835772400001655,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "e64bcf20069ca7ca",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F08",
+     "probability": 0.61,
+     "qty": 0.1039,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 47345.10601658545,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 48816.376702182606
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "7760a077ad388e1e",
@@ -8189,11 +9235,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.21076948563824133,
-     "funding_open": 0.05783562496310175,
+     "funding_open": 0.07034524102262286,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "c33d2eb0368b4037",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F08",
      "probability": 0.68,
      "qty": 1.427,
@@ -8208,13 +9254,13 @@
    },
    "realized": 67.25507309297079,
    "run": 8,
-   "slippage": 62.95980672492773,
+   "slippage": 64.5433839649279,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 11
   },
   "F09": {
-   "cash": 9881.10651887669,
+   "cash": 9878.65593927119,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -8287,9 +9333,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9871.107973154134,
+   "equity": 9866.587486238965,
    "equity_history": [
     [
      "2026-12-09",
@@ -8377,10 +9424,10 @@
     ],
     [
      "2026-12-30",
-     9871.108
+     9866.5875
     ]
    ],
-   "fees": 71.34958387225993,
+   "fees": 73.80016347775992,
    "funding": 4.333854592427911,
    "halted_day": null,
    "id": "F09",
@@ -8389,6 +9436,35 @@
    "name": "Random entry #9",
    "peak": 10040.971301551646,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "70523977ae5566a6",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.4505796055000006,
+     "entry_half_spread_cost": 0.051000000000000004,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.5217889999996261,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "78d870ae1b02fec0",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F09",
+     "probability": 0.61,
+     "qty": 0.10200000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "b3c7fcf8e5ffbda9",
@@ -8402,11 +9478,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.2069292567478459,
-     "funding_open": 0.05678185744450284,
+     "funding_open": 0.06906354777343703,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "528906d9662d4b0c",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F09",
      "probability": 0.68,
      "qty": 1.401,
@@ -8421,13 +9497,13 @@
    },
    "realized": -116.6312720438445,
    "run": 9,
-   "slippage": 56.94774395217363,
+   "slippage": 58.46953295217326,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 9
   },
   "F10": {
-   "cash": 10135.508070580498,
+   "cash": 10132.993447569843,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -8500,9 +9576,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 10125.23890852066,
+   "equity": 10120.567361479807,
    "equity_history": [
     [
      "2026-12-09",
@@ -8590,10 +9667,10 @@
     ],
     [
      "2026-12-30",
-     10125.2389
+     10120.5674
     ]
    ],
-   "fees": 72.54845341331672,
+   "fees": 75.06307642397172,
    "funding": 3.877614424880565,
    "halted_day": null,
    "id": "F10",
@@ -8602,6 +9679,35 @@
    "name": "Random entry #10",
    "peak": 10149.340125293442,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "3d6f6b1f6c1430c3",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.5146230106550003,
+     "entry_half_spread_cost": 0.0523,
+     "entry_mid": 48065.5,
+     "entry_price": 48080.74590162524,
+     "entry_slip_cost": 1.5947213100000663,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "e77d2a848fbe212a",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F10",
+     "probability": 0.61,
+     "qty": 0.1046,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 47345.11048933037,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 48816.38131392011
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "c5e88b42bf07bfe0",
@@ -8615,11 +9721,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.21224649674993185,
-     "funding_open": 0.05824092016256287,
+     "funding_open": 0.07083819996461742,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "5fd209b5230ea2f4",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F10",
      "probability": 0.68,
      "qty": 1.437,
@@ -8634,13 +9740,13 @@
    },
    "realized": 137.82840238224665,
    "run": 10,
-   "slippage": 58.883450205842195,
+   "slippage": 60.47817151584226,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 10
   },
   "F11": {
-   "cash": 9959.709490971525,
+   "cash": 9957.22852495494,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -8713,9 +9819,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9964.874122688881,
+   "equity": 9961.372754148224,
    "equity_history": [
     [
      "2026-12-09",
@@ -8803,10 +9910,10 @@
     ],
     [
      "2026-12-30",
-     9964.8741
+     9961.3728
     ]
    ],
-   "fees": 71.29130550503993,
+   "fees": 73.77227152162493,
    "funding": 9.602149406537974,
    "halted_day": null,
    "id": "F11",
@@ -8815,6 +9922,35 @@
    "name": "Random entry #11",
    "peak": 10008.518739313542,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "b41e0be950330a50",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.4809660165850005,
+     "entry_half_spread_cost": 0.0516,
+     "entry_mid": 48065.5,
+     "entry_price": 48080.73675552326,
+     "entry_slip_cost": 1.5724331700007548,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "3f76e7610da4707e",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F11",
+     "probability": 0.61,
+     "qty": 0.1032,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 47345.10148316376,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 48816.372027882775
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "a43c83a49bb9b2b5",
@@ -8828,11 +9964,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": -0.20840626785953648,
-     "funding_open": -0.057187152643963964,
+     "funding_open": -0.06955650671543158,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "12b0778dd4f2b855",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F11",
      "probability": 0.68,
      "qty": 1.411,
@@ -8847,13 +9983,13 @@
    },
    "realized": -37.59288767004763,
    "run": 11,
-   "slippage": 59.220891019870045,
+   "slippage": 60.7933241898708,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 10
   },
   "F12": {
-   "cash": 10200.682343894063,
+   "cash": 10198.150892386373,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -8926,9 +10062,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 10190.345527749905,
+   "equity": 10185.642487039388,
    "equity_history": [
     [
      "2026-12-09",
@@ -9016,18 +10153,47 @@
     ],
     [
      "2026-12-30",
-     10190.3455
+     10185.6425
     ]
    ],
-   "fees": 73.88107544997975,
+   "fees": 76.41252695766974,
    "funding": 1.9708998489105323,
    "halted_day": null,
    "id": "F12",
    "kind": "random_entry",
-   "max_dd": 0.02527951934908933,
+   "max_dd": 0.025313649145723004,
    "name": "Random entry #12",
    "peak": 10450.174538826817,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "c022c675c6da22a0",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.5314515076900004,
+     "entry_half_spread_cost": 0.05265,
+     "entry_mid": 48065.5,
+     "entry_price": 48080.75038347578,
+     "entry_slip_cost": 1.6058653799997222,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "416b00a0262f7eb9",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F12",
+     "probability": 0.61,
+     "qty": 0.1053,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 47345.114902608606,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 48816.38586434296
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "d08b87917b4e2253",
@@ -9041,11 +10207,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.21357580675045335,
-     "funding_open": 0.058605685842077884,
+     "funding_open": 0.07128186301241252,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "ecd6ce25177afbc4",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F12",
      "probability": 0.68,
      "qty": 1.446,
@@ -9060,13 +10226,13 @@
    },
    "realized": 203.01720637641236,
    "run": 12,
-   "slippage": 60.31203251182431,
+   "slippage": 61.91789789182403,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 13
   },
   "F13": {
-   "cash": 10024.006028373144,
+   "cash": 10021.517850143544,
    "closed_trades": 22,
    "control": true,
    "day": "2026-12-30",
@@ -9139,9 +10305,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 10013.857140240987,
+   "equity": 10009.2358098292,
    "equity_history": [
     [
      "2026-12-09",
@@ -9229,10 +10396,10 @@
     ],
     [
      "2026-12-30",
-     10013.8571
+     10009.2358
     ]
    ],
-   "fees": 77.47311395094073,
+   "fees": 79.96129218054072,
    "funding": 5.292465550937288,
    "halted_day": null,
    "id": "F13",
@@ -9241,6 +10408,35 @@
    "name": "Random entry #13",
    "peak": 10217.048210342335,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "4fc2194233bb9bb5",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.4881782296000003,
+     "entry_half_spread_cost": 0.051750000000000004,
+     "entry_mid": 48065.5,
+     "entry_price": 48080.738736231884,
+     "entry_slip_cost": 1.5772092000000049,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "13569e167b28919a",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F13",
+     "probability": 0.61,
+     "qty": 0.10350000000000001,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 47345.103433567536,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 48816.37403889624
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "51302555fba6d8c3",
@@ -9254,11 +10450,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.209883278971227,
-     "funding_open": 0.05759244784342508,
+     "funding_open": 0.07004946565742613,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "8113e24eea4c1eab",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F13",
      "probability": 0.68,
      "qty": 1.421,
@@ -9273,13 +10469,13 @@
    },
    "realized": 26.300527853889996,
    "run": 13,
-   "slippage": 62.51258199984559,
+   "slippage": 64.08979119984559,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 12
   },
   "F14": {
-   "cash": 9660.146500004545,
+   "cash": 9657.75117856662,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -9352,9 +10548,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9650.38098501687,
+   "equity": 9645.962199361673,
    "equity_history": [
     [
      "2026-12-09",
@@ -9442,18 +10639,47 @@
     ],
     [
      "2026-12-30",
-     9650.381
+     9645.9622
     ]
    ],
-   "fees": 71.82438068961227,
+   "fees": 74.21970212753727,
    "funding": 1.3025467364551606,
    "halted_day": null,
    "id": "F14",
    "kind": "random_entry",
-   "max_dd": 0.04821311474892118,
+   "max_dd": 0.04824279907651781,
    "name": "Random entry #14",
    "peak": 10134.898049631014,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "b4d45f4c5f50de81",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.3953214379250007,
+     "entry_half_spread_cost": 0.049850000000000005,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.58050000001,
+     "entry_slip_cost": 1.487474149998909,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "ae4fa12397b4177d",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F14",
+     "probability": 0.61,
+     "qty": 0.09970000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 48785.75438165002,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835001
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "fd7c55e9d4472b7c",
@@ -9467,11 +10693,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.2023505223016052,
-     "funding_open": 0.055525442326173374,
+     "funding_open": 0.06753537505325391,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "d943b685da88154f",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F14",
      "probability": 0.68,
      "qty": 1.37,
@@ -9486,13 +10712,13 @@
    },
    "realized": -337.6413410379651,
    "run": 14,
-   "slippage": 58.72959266417463,
+   "slippage": 60.21706681417354,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 8
   },
   "F15": {
-   "cash": 9851.320999054951,
+   "cash": 9848.876094103442,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -9565,9 +10791,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9841.352521814315,
+   "equity": 9836.812510467638,
    "equity_history": [
     [
      "2026-12-09",
@@ -9655,10 +10882,10 @@
     ],
     [
      "2026-12-30",
-     9841.3525
+     9836.8125
     ]
    ],
-   "fees": 72.06483277411729,
+   "fees": 74.50973772562729,
    "funding": 4.206223283960417,
    "halted_day": null,
    "id": "F15",
@@ -9667,6 +10894,35 @@
    "name": "Random entry #15",
    "peak": 10223.527251890193,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "91c917a63c38e41b",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.4449049515099994,
+     "entry_half_spread_cost": 0.05085,
+     "entry_mid": 48065.5,
+     "entry_price": 48080.72667669616,
+     "entry_slip_cost": 1.5485530199996784,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "65564b8ee32069f2",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F15",
+     "probability": 0.61,
+     "qty": 0.1017,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 47345.091558542714,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 48816.36179484962
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "382222c2ba85771d",
@@ -9680,11 +10936,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.20633845230316966,
-     "funding_open": 0.05661973936471839,
+     "funding_open": 0.06886636419663919,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "5932c20115001533",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F15",
      "probability": 0.68,
      "qty": 1.397,
@@ -9699,13 +10955,13 @@
    },
    "realized": -146.4232499458621,
    "run": 15,
-   "slippage": 57.998689458272594,
+   "slippage": 59.547242478272274,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 9
   },
   "F16": {
-   "cash": 10221.488046502085,
+   "cash": 10218.950975851685,
    "closed_trades": 22,
    "control": true,
    "day": "2026-12-30",
@@ -9778,9 +11034,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 10211.128678996487,
+   "equity": 10206.449211622381,
    "equity_history": [
     [
      "2026-12-09",
@@ -9868,10 +11125,10 @@
     ],
     [
      "2026-12-30",
-     10211.1287
+     10206.4492
     ]
    ],
-   "fees": 78.30025184962939,
+   "fees": 80.83732250002939,
    "funding": 3.362679944180911,
    "halted_day": null,
    "id": "F16",
@@ -9880,6 +11137,35 @@
    "name": "Random entry #16",
    "peak": 10340.036966842754,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "fabfad6613a778cb",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.5370706504,
+     "entry_half_spread_cost": 0.0528,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.5754991999996129,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "ae96352a002c2eeb",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F16",
+     "probability": 0.61,
+     "qty": 0.1056,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "9597810c893a62b8",
@@ -9893,11 +11179,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.21401891008396054,
-     "funding_open": 0.05872727440191621,
+     "funding_open": 0.07142975069501087,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "b7b2f6c56272e7c1",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F16",
      "probability": 0.68,
      "qty": 1.449,
@@ -9912,13 +11198,13 @@
    },
    "realized": 223.82775254459972,
    "run": 16,
-   "slippage": 61.51759168682787,
+   "slippage": 63.09309088682748,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 13
   },
   "F17": {
-   "cash": 9473.008933704814,
+   "cash": 9470.649650202264,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -9991,9 +11277,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9477.950984839046,
+   "equity": 9474.65164196225,
    "equity_history": [
     [
      "2026-12-09",
@@ -10081,10 +11368,10 @@
     ],
     [
      "2026-12-30",
-     9477.951
+     9474.6516
     ]
    ],
-   "fees": 70.37666932236026,
+   "fees": 72.73595282491026,
    "funding": 0.46694721137854917,
    "halted_day": null,
    "id": "F17",
@@ -10093,6 +11380,35 @@
    "name": "Random entry #17",
    "peak": 10008.518739313542,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "31ffb19a6de19be2",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.3592835025500003,
+     "entry_half_spread_cost": 0.049100000000000005,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.46509489999964,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "176f03a84a419158",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F17",
+     "probability": 0.61,
+     "qty": 0.09820000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "7e572481e48a1ea9",
@@ -10106,11 +11422,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": -0.19821489118887164,
-     "funding_open": -0.05439061576768224,
+     "funding_open": -0.06615509001566916,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "c19cfb11515f17ba",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F17",
      "probability": 0.68,
      "qty": 1.342,
@@ -10125,13 +11441,13 @@
    },
    "realized": -524.4253776248612,
    "run": 17,
-   "slippage": 56.182688111110174,
+   "slippage": 57.647783011109816,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 7
   },
   "F18": {
-   "cash": 9581.724263582068,
+   "cash": 9579.338552260242,
    "closed_trades": 22,
    "control": true,
    "day": "2026-12-30",
@@ -10204,9 +11520,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9586.719133763982,
+   "equity": 9583.38321135592,
    "equity_history": [
     [
      "2026-12-09",
@@ -10294,10 +11611,10 @@
     ],
     [
      "2026-12-30",
-     9586.7191
+     9583.3832
     ]
    ],
-   "fees": 75.6856752319243,
+   "fees": 78.07138655374929,
    "funding": 0.6100290545836222,
    "halted_day": null,
    "id": "F18",
@@ -10306,6 +11623,35 @@
    "name": "Random entry #18",
    "peak": 10008.518739313542,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "d38605d4dc7acdf6",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.3857113218250006,
+     "entry_half_spread_cost": 0.04965,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.58050000001,
+     "entry_slip_cost": 1.4815063499989134,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "5ca06e3344f7725c",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F18",
+     "probability": 0.61,
+     "qty": 0.0993,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 48785.75438165002,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835001
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "a62061bd592c30ff",
@@ -10319,11 +11665,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": -0.20057810896757655,
-     "funding_open": -0.05503908808682002,
+     "funding_open": -0.06694382432286043,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "dd4beea61bb079c4",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F18",
      "probability": 0.68,
      "qty": 1.358,
@@ -10338,13 +11684,13 @@
    },
    "realized": -415.6794552635899,
    "run": 18,
-   "slippage": 60.367847111574946,
+   "slippage": 61.84935346157386,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 8
   },
   "F19": {
-   "cash": 10274.920273220168,
+   "cash": 10272.361579808543,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -10417,9 +11763,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 10280.228957159128,
+   "equity": 10276.65097315659,
    "equity_history": [
     [
      "2026-12-09",
@@ -10507,10 +11854,10 @@
     ],
     [
      "2026-12-30",
-     10280.229
+     10276.651
     ]
    ],
-   "fees": 73.29425730410901,
+   "fees": 75.85295071573401,
    "funding": 9.188812503024554,
    "halted_day": null,
    "id": "F19",
@@ -10519,6 +11866,35 @@
    "name": "Random entry #19",
    "peak": 10400.864339118109,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "96e5155bc03c0ab8",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.5586934116250006,
+     "entry_half_spread_cost": 0.053250000000000006,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.5889267499996096,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "e3071bbda3683126",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F19",
+     "probability": 0.61,
+     "qty": 0.10650000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "fe86aca85e91467d",
@@ -10532,11 +11908,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": -0.21505281786214392,
-     "funding_open": -0.059010981041539,
+     "funding_open": -0.07177482195440707,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "a839b9014aa2450d",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F19",
      "probability": 0.68,
      "qty": 1.456,
@@ -10551,13 +11927,13 @@
    },
    "realized": 277.70393819058614,
    "run": 19,
-   "slippage": 59.21282650243457,
+   "slippage": 60.801753252434175,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 12
   },
   "F20": {
-   "cash": 10038.870279600982,
+   "cash": 10036.371649414981,
    "closed_trades": 25,
    "control": true,
    "day": "2026-12-30",
@@ -10630,9 +12006,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 10044.073325244099,
+   "equity": 10040.579792507535,
    "equity_history": [
     [
      "2026-12-09",
@@ -10720,10 +12097,10 @@
     ],
     [
      "2026-12-30",
-     10044.0733
+     10040.5798
     ]
    ],
-   "fees": 90.49801878311735,
+   "fees": 92.99664896911735,
    "funding": 2.304716320520708,
    "halted_day": null,
    "id": "F20",
@@ -10732,6 +12109,35 @@
    "name": "Random entry #20",
    "peak": 10209.985874069525,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "32c51f5d9bda77f1",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.498630186,
+     "entry_half_spread_cost": 0.052000000000000005,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.5516279999996188,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "eb7ab245fccd5fc1",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F20",
+     "probability": 0.61,
+     "qty": 0.10400000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "a21bad7d307f1af5",
@@ -10745,11 +12151,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": -0.2101786811935651,
-     "funding_open": -0.05767350688331731,
+     "funding_open": -0.07014805744582504,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "d8d02d96660004ab",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F20",
      "probability": 0.68,
      "qty": 1.423,
@@ -10764,13 +12170,13 @@
    },
    "realized": 41.59084592257391,
    "run": 20,
-   "slippage": 72.7897757226657,
+   "slippage": 74.34140372266532,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 13
   },
   "F21": {
-   "cash": 9909.27299364547,
+   "cash": 9906.813664267931,
    "closed_trades": 22,
    "control": true,
    "day": "2026-12-30",
@@ -10843,9 +12249,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9899.244379440996,
+   "equity": 9894.677261739282,
    "equity_history": [
     [
      "2026-12-09",
@@ -10933,10 +12340,10 @@
     ],
     [
      "2026-12-30",
-     9899.2444
+     9894.6773
     ]
    ],
-   "fees": 75.72493066266541,
+   "fees": 78.18426004020542,
    "funding": 0.6152919599660648,
    "halted_day": null,
    "id": "F21",
@@ -10945,6 +12352,35 @@
    "name": "Random entry #21",
    "peak": 10112.980504592584,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "42874ab81f09dde4",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.4593293775400005,
+     "entry_half_spread_cost": 0.05115,
+     "entry_mid": 48065.5,
+     "entry_price": 48080.730743695014,
+     "entry_slip_cost": 1.5581050799999423,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "838094d12f8d7938",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F21",
+     "probability": 0.61,
+     "qty": 0.1023,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 47345.095563316485,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 48816.36592407355
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "55fdc83f055c9c5e",
@@ -10958,11 +12394,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.2075200611925221,
-     "funding_open": 0.056943975524287295,
+     "funding_open": 0.06926073135023485,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "8c61cfab4ba4fec1",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F21",
      "probability": 0.68,
      "qty": 1.405,
@@ -10977,13 +12413,13 @@
    },
    "realized": -88.4583391948212,
    "run": 21,
-   "slippage": 60.57735679491563,
+   "slippage": 62.13546187491557,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 10
   },
   "F22": {
-   "cash": 9552.549926082313,
+   "cash": 9550.171422347563,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -11056,9 +12492,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9557.531591502306,
+   "equity": 9554.205787596817,
    "equity_history": [
     [
      "2026-12-09",
@@ -11146,10 +12583,10 @@
     ],
     [
      "2026-12-30",
-     9557.5316
+     9554.2058
     ]
    ],
-   "fees": 70.75591024592568,
+   "fees": 73.13441398067567,
    "funding": 8.267900354258552,
    "halted_day": null,
    "id": "F22",
@@ -11158,6 +12595,35 @@
    "name": "Random entry #22",
    "peak": 10008.518739313542,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "e5f229ec3a2e976f",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.37850373475,
+     "entry_half_spread_cost": 0.0495,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.477030499999637,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "bcb69b7e0fffc21a",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F22",
+     "probability": 0.61,
+     "qty": 0.099,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "b7a8c091e0047bb9",
@@ -11171,11 +12637,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": -0.1999873045229003,
-     "funding_open": -0.054876970007035585,
+     "funding_open": -0.06674664074606262,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "a353a1e935937bd5",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F22",
      "probability": 0.68,
      "qty": 1.354,
@@ -11190,13 +12656,13 @@
    },
    "realized": -444.86144088434696,
    "run": 22,
-   "slippage": 58.0902853655105,
+   "slippage": 59.56731586551014,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 7
   },
   "F23": {
-   "cash": 9728.116998901673,
+   "cash": 9725.703346873228,
    "closed_trades": 21,
    "control": true,
    "day": "2026-12-30",
@@ -11269,9 +12735,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 9718.283829829677,
+   "equity": 9713.80280974133,
    "equity_history": [
     [
      "2026-12-09",
@@ -11359,18 +12826,47 @@
     ],
     [
      "2026-12-30",
-     9718.2838
+     9713.8028
     ]
    ],
-   "fees": 71.62325988214086,
+   "fees": 74.03691191058586,
    "funding": 0.8148000648713314,
    "halted_day": null,
    "id": "F23",
    "kind": "random_entry",
-   "max_dd": 0.05930555411315404,
+   "max_dd": 0.05933809446326403,
    "name": "Random entry #23",
    "peak": 10326.561278357172,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "b7dd47963000621e",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.413652028445,
+     "entry_half_spread_cost": 0.0502,
+     "entry_mid": 48065.5,
+     "entry_price": 48080.71769810757,
+     "entry_slip_cost": 1.5278568899998413,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "fb17bd7f39145e02",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F23",
+     "probability": 0.61,
+     "qty": 0.1004,
+     "reason": "random long (control)",
+     "side": 1,
+     "stop": 47345.08271732652,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 48816.352678888616
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "3f03b4b24e719b54",
@@ -11384,11 +12880,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": 0.20367983230212666,
-     "funding_open": 0.05589020800568838,
+     "funding_open": 0.067979038101049,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "312c0afa774734af",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F23",
      "probability": 0.68,
      "qty": 1.379,
@@ -11403,13 +12899,13 @@
    },
    "realized": -269.65631146027386,
    "run": 23,
-   "slippage": 58.92287916676886,
+   "slippage": 60.4507360567687,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 9
   },
   "F24": {
-   "cash": 10294.060339111194,
+   "cash": 10291.49684064152,
    "closed_trades": 22,
    "control": true,
    "day": "2026-12-30",
@@ -11482,9 +12978,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 10299.378626531594,
+   "equity": 10295.794027271882,
    "equity_history": [
     [
      "2026-12-09",
@@ -11572,10 +13069,10 @@
     ],
     [
      "2026-12-30",
-     10299.3786
+     10295.794
     ]
    ],
-   "fees": 78.30736090701141,
+   "fees": 80.87085937668641,
    "funding": 2.7488320856765567,
    "halted_day": null,
    "id": "F24",
@@ -11584,6 +13081,35 @@
    "name": "Random entry #24",
    "peak": 10396.012395060596,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "52bd9624cf882f16",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.5634984696750003,
+     "entry_half_spread_cost": 0.05335,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.5919106499996087,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "f00638af39c8e1a7",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F24",
+     "probability": 0.61,
+     "qty": 0.1067,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "f55bb8128c510247",
@@ -11597,11 +13123,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": -0.21549592119565109,
-     "funding_open": -0.05913256960137733,
+     "funding_open": -0.07192270963700544,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "109348342eeb90f1",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F24",
      "probability": 0.68,
      "qty": 1.459,
@@ -11616,13 +13142,13 @@
    },
    "realized": 296.84974032240575,
    "run": 24,
-   "slippage": 63.235140735504444,
+   "slippage": 64.82705138550405,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 13
   },
   "F25": {
-   "cash": 10225.178665426529,
+   "cash": 10222.631984660029,
    "closed_trades": 22,
    "control": true,
    "day": "2026-12-30",
@@ -11695,9 +13221,10 @@
     "GOLD-20261229-01",
     "GOLD-20261229-06",
     "GOLD-20261229-10",
-    "GOLD-20261229-12"
+    "GOLD-20261229-12",
+    "BTC-20261229-04"
    ],
-   "equity": 10230.464941242128,
+   "equity": 10226.903690999334,
    "equity_history": [
     [
      "2026-12-09",
@@ -11785,10 +13312,10 @@
     ],
     [
      "2026-12-30",
-     10230.4649
+     10226.9037
     ]
    ],
-   "fees": 76.65878089491412,
+   "fees": 79.20546166141412,
    "funding": 0.7570361939151633,
    "halted_day": null,
    "id": "F25",
@@ -11797,6 +13324,35 @@
    "name": "Random entry #25",
    "peak": 10237.179019835996,
    "positions": {
+    "Bitcoin": {
+     "asset": "Bitcoin",
+     "decision_id": "dcd7e81a61e59c17",
+     "decision_mid": 48064.5,
+     "entry_fee": 2.5466807665000006,
+     "entry_half_spread_cost": 0.053000000000000005,
+     "entry_mid": 48065.5,
+     "entry_price": 48050.580500000004,
+     "entry_slip_cost": 1.5814669999996114,
+     "entry_time": "2026-12-30T03:37:55.711633+00:00",
+     "event_id": "BTC-20261229-04",
+     "expiry": "2026-12-30T07:35:59.353700+00:00",
+     "funding": 0.0,
+     "funding_open": 0.0,
+     "funding_periods": 0,
+     "funding_settled_to": "2026-12-30T03:37:55.711633+00:00",
+     "id": "070224c82b8370ee",
+     "last_candle": "2026-12-30T03:37:00+00:00",
+     "portfolio": "F25",
+     "probability": 0.61,
+     "qty": 0.10600000000000001,
+     "reason": "random short (control)",
+     "side": -1,
+     "stop": 48785.75438165001,
+     "strategy": "random_entry",
+     "symbol": "PF_XBTUSD",
+     "taker_fee": 0.0005,
+     "target": 47315.40661835
+    },
     "Gold": {
      "asset": "Gold",
      "decision_id": "7504d1488b361825",
@@ -11810,11 +13366,11 @@
      "event_id": "GOLD-20261229-10",
      "expiry": "2027-01-03T22:31:30.873921+00:00",
      "funding": -0.21401891008396054,
-     "funding_open": -0.05872727440191621,
+     "funding_open": -0.07142975069501087,
      "funding_periods": 5,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "095a499ba0058a19",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "F25",
      "probability": 0.68,
      "qty": 1.449,
@@ -11829,7 +13385,7 @@
    },
    "realized": 227.94894583506306,
    "run": 25,
-   "slippage": 61.33833964664562,
+   "slippage": 62.919806646645235,
    "start_capital": 10000.0,
    "watches": {},
    "wins": 13
@@ -11840,7 +13396,7 @@
    "day": "2026-12-30",
    "day_start_equity": 9584.998186217836,
    "decided": [],
-   "equity": 9603.81543129562,
+   "equity": 9592.89309398616,
    "equity_history": [
     [
      "2026-12-09",
@@ -11928,7 +13484,7 @@
     ],
     [
      "2026-12-30",
-     9603.8154
+     9592.8931
     ]
    ],
    "fees": 4.981131041145001,
@@ -11953,11 +13509,11 @@
      "event_id": null,
      "expiry": "2036-12-06T10:36:41.209857+00:00",
      "funding": -4.499245931792351,
-     "funding_open": -0.027337983055856215,
+     "funding_open": -0.03325108025310511,
      "funding_periods": 497,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "8cad583c8e634e73",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "G",
      "probability": null,
      "qty": 0.10210000000000001,
@@ -11982,11 +13538,11 @@
      "event_id": null,
      "expiry": "2036-12-06T10:36:41.209857+00:00",
      "funding": -26.715779314960553,
-     "funding_open": -0.05374214344854445,
+     "funding_open": -0.06536635570847787,
      "funding_periods": 497,
      "funding_settled_to": "2026-12-30T03:00:00+00:00",
      "id": "7c1e31c1fe4d2296",
-     "last_candle": "2026-12-30T03:30:00+00:00",
+     "last_candle": "2026-12-30T03:36:00+00:00",
      "portfolio": "G",
      "probability": null,
      "qty": 1.326,
@@ -12030,7 +13586,7 @@
   "time": "2026-12-29T11:34:36.029982+00:00"
  },
  "schema": 1,
- "seq": 5875,
+ "seq": 5876,
  "signals": {
   "BTC-20261227-01": {
    "reason": "probability 49% below 55%",
@@ -12081,6 +13637,10 @@
    "reason": "probability 52% below 55%",
    "status": "ineligible",
    "time": "2026-12-29T12:13:38.053926+00:00"
+  },
+  "BTC-20261229-04": {
+   "status": "decided",
+   "time": "2026-12-30T03:37:51.554374+00:00"
   },
   "GOLD-20261227-01": {
    "reason": "probability 38% below 55%",
@@ -12183,8 +13743,8 @@
   },
   "GOLD-20261230-01": {
    "reason": "MINT state is 'context', not an alert",
-   "since": "2026-12-30T03:31:07.599925+00:00",
-   "status": "pending"
+   "status": "ineligible",
+   "time": "2026-12-30T03:37:51.554374+00:00"
   }
  },
  "start": "2026-12-09T10:36:41.209857+00:00",
