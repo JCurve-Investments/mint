@@ -199,9 +199,9 @@
    ],
    [
     "2026-12-30",
-    9328.9479,
-    9687.1091,
-    9861.9455
+    9293.6611,
+    9640.664,
+    9827.9661
    ]
   ],
   "F": [
@@ -333,9 +333,9 @@
    ],
    [
     "2026-12-30",
-    9438.3562,
-    9976.0946,
-    10297.306
+    9440.4552,
+    9976.5494,
+    10271.0718
    ]
   ]
  },
@@ -346,6 +346,58 @@
   "why": "reachable from MINT's US-based GitHub servers; Binance futures data is blocked there (HTTP 451)"
  },
  "decisions": [
+  {
+   "action": "rejected",
+   "asset": "Gold",
+   "chosen": "ride",
+   "event_id": "GOLD-20261230-09",
+   "portfolio": "A",
+   "probability": 0.57,
+   "reason": "risk check: already holding this asset",
+   "selector_reason": "fixed strategy",
+   "stage": "signal",
+   "strategy": "ride",
+   "time": "2026-12-30T22:13:57.114773+00:00"
+  },
+  {
+   "action": "watch",
+   "asset": "Gold",
+   "chosen": "confirm",
+   "event_id": "GOLD-20261230-09",
+   "portfolio": "B",
+   "probability": 0.57,
+   "reason": "wait for a 25% move the predicted way before entering",
+   "selector_reason": "fixed strategy",
+   "stage": "signal",
+   "strategy": "confirm",
+   "time": "2026-12-30T22:13:57.114773+00:00"
+  },
+  {
+   "action": "watch",
+   "asset": "Gold",
+   "chosen": "fade",
+   "event_id": "GOLD-20261230-09",
+   "portfolio": "C",
+   "probability": 0.57,
+   "reason": "no overreaction yet; watching until 01:57 UTC",
+   "selector_reason": "fixed strategy",
+   "stage": "signal",
+   "strategy": "fade",
+   "time": "2026-12-30T22:13:57.114773+00:00"
+  },
+  {
+   "action": "watch",
+   "asset": "Gold",
+   "chosen": "confirm",
+   "event_id": "GOLD-20261230-09",
+   "portfolio": "D",
+   "probability": 0.57,
+   "reason": "wait for a 25% move the predicted way before entering",
+   "selector_reason": "not strong enough to enter straight away; wait for confirmation",
+   "stage": "signal",
+   "strategy": "confirm",
+   "time": "2026-12-30T22:13:57.114773+00:00"
+  },
   {
    "action": "open",
    "asset": "Gold",
@@ -5493,58 +5545,6 @@
    "stage": "watch-fade",
    "strategy": "fade",
    "time": "2026-12-12T08:57:23.456260+00:00"
-  },
-  {
-   "action": "none",
-   "asset": "Bitcoin",
-   "chosen": null,
-   "event_id": "BTC-20261211-04",
-   "portfolio": "D",
-   "probability": 0.61,
-   "reason": "no confirmation in time (moved -2.03%)",
-   "selector_reason": null,
-   "stage": "watch-confirm",
-   "strategy": "confirm",
-   "time": "2026-12-12T08:57:23.456260+00:00"
-  },
-  {
-   "action": "none",
-   "asset": "Bitcoin",
-   "chosen": null,
-   "event_id": "BTC-20261211-01",
-   "portfolio": "C",
-   "probability": 0.61,
-   "reason": "no overreaction in time",
-   "selector_reason": null,
-   "stage": "watch-fade",
-   "strategy": "fade",
-   "time": "2026-12-11T22:37:04.980415+00:00"
-  },
-  {
-   "action": "none",
-   "asset": "Bitcoin",
-   "chosen": null,
-   "event_id": "BTC-20261211-03",
-   "portfolio": "C",
-   "probability": 0.61,
-   "reason": "no overreaction in time",
-   "selector_reason": null,
-   "stage": "watch-fade",
-   "strategy": "fade",
-   "time": "2026-12-11T19:02:52.329265+00:00"
-  },
-  {
-   "action": "rejected",
-   "asset": "Bitcoin",
-   "chosen": "ride",
-   "event_id": "BTC-20261211-04",
-   "portfolio": "A",
-   "probability": 0.61,
-   "reason": "risk check: already holding this asset",
-   "selector_reason": "fixed strategy",
-   "stage": "signal",
-   "strategy": "ride",
-   "time": "2026-12-11T16:07:07.569510+00:00"
   }
  ],
  "equity_curves": {
@@ -5635,7 +5635,7 @@
    ],
    [
     "2026-12-30",
-    9649.7312
+    9613.7158
    ]
   ],
   "B": [
@@ -5725,7 +5725,7 @@
    ],
    [
     "2026-12-30",
-    9539.4873
+    9498.6596
    ]
   ],
   "C": [
@@ -5905,7 +5905,7 @@
    ],
    [
     "2026-12-30",
-    9707.9508
+    9666.3954
    ]
   ],
   "G": [
@@ -5995,7 +5995,7 @@
    ],
    [
     "2026-12-30",
-    9649.4216
+    9736.5972
    ]
   ]
  },
@@ -6007,7 +6007,7 @@
     "C": 3,
     "D": 14
    },
-   "independent_episodes": 33,
+   "independent_episodes": 34,
    "note": "An initial checkpoint, not proof of an edge. A result only counts if its 95% range excludes zero AND it holds in more than one market regime.",
    "reached": false,
    "target_trades": 100,
@@ -6016,15 +6016,15 @@
   },
   "controls": {
    "random_entry": {
-    "median": 9976.09,
-    "p5": 9438.36,
-    "p95": 10390.53,
+    "median": 9976.55,
+    "p5": 9440.46,
+    "p95": 10341.36,
     "runs": 25
    },
    "random_selector": {
-    "median": 9687.11,
-    "p5": 9328.95,
-    "p95": 9869.52,
+    "median": 9640.66,
+    "p5": 9293.66,
+    "p95": 9828.38,
     "runs": 25
    }
   },
@@ -6156,7 +6156,7 @@
     "avg_win": 46.65,
     "closed_trades": 23,
     "costs_share_of_gross": 0.472,
-    "equity": 9649.73,
+    "equity": 9613.72,
     "fees": 82.0,
     "funding": 11.31,
     "gross_pnl": -274.58,
@@ -6167,8 +6167,8 @@
     "net_pnl_closed": -341.53,
     "open_positions": 2,
     "profit_factor": 0.551,
-    "return_pct": -3.503,
-    "sharpe_daily_annualised": -6.431,
+    "return_pct": -3.863,
+    "sharpe_daily_annualised": -6.809,
     "slippage_cost": 66.13,
     "win_rate": 0.391
    },
@@ -6177,19 +6177,19 @@
     "avg_win": 28.95,
     "closed_trades": 12,
     "costs_share_of_gross": 0.128,
-    "equity": 9539.49,
+    "equity": 9498.66,
     "fees": 36.63,
     "funding": 9.73,
     "gross_pnl": -416.27,
     "id": "B",
     "kind": "strategy",
-    "max_drawdown_pct": 4.96,
+    "max_drawdown_pct": 5.249,
     "name": "Wait for confirmation",
     "net_pnl_closed": -442.03,
     "open_positions": 1,
     "profit_factor": 0.164,
-    "return_pct": -4.605,
-    "sharpe_daily_annualised": -9.161,
+    "return_pct": -5.013,
+    "sharpe_daily_annualised": -9.319,
     "slippage_cost": 28.12,
     "win_rate": 0.25
    },
@@ -6219,19 +6219,19 @@
     "avg_win": 26.66,
     "closed_trades": 14,
     "costs_share_of_gross": 0.29,
-    "equity": 9707.95,
+    "equity": 9666.4,
     "fees": 45.16,
     "funding": 9.28,
     "gross_pnl": -238.52,
     "id": "D",
     "kind": "adaptive",
-    "max_drawdown_pct": 3.611,
+    "max_drawdown_pct": 3.904,
     "name": "Adaptive (MINT selects)",
     "net_pnl_closed": -273.23,
     "open_positions": 1,
     "profit_factor": 0.369,
-    "return_pct": -2.92,
-    "sharpe_daily_annualised": -5.396,
+    "return_pct": -3.336,
+    "sharpe_daily_annualised": -5.77,
     "slippage_cost": 35.15,
     "win_rate": 0.429
    },
@@ -6240,7 +6240,7 @@
     "avg_win": 35.65,
     "closed_trades": 17,
     "costs_share_of_gross": 0.203,
-    "equity": 9511.8,
+    "equity": 9471.78,
     "fees": 53.9,
     "funding": 5.39,
     "gross_pnl": -438.16,
@@ -6251,8 +6251,8 @@
     "net_pnl_closed": -485.6,
     "open_positions": 1,
     "profit_factor": 0.306,
-    "return_pct": -4.882,
-    "sharpe_daily_annualised": -8.283,
+    "return_pct": -5.282,
+    "sharpe_daily_annualised": -8.94,
     "slippage_cost": 42.41,
     "win_rate": 0.353
    },
@@ -6282,8 +6282,8 @@
     "avg_win": 43.03,
     "closed_trades": 14,
     "costs_share_of_gross": 0.281,
-    "equity": 9687.11,
-    "fees": 49.68,
+    "equity": 9640.66,
+    "fees": 52.09,
     "funding": 13.49,
     "gross_pnl": -259.12,
     "id": "E03",
@@ -6291,11 +6291,11 @@
     "max_drawdown_pct": 3.727,
     "name": "Random selector #3",
     "net_pnl_closed": -294.15,
-    "open_positions": 1,
+    "open_positions": 2,
     "profit_factor": 0.369,
-    "return_pct": -3.129,
-    "sharpe_daily_annualised": -6.106,
-    "slippage_cost": 38.69,
+    "return_pct": -3.593,
+    "sharpe_daily_annualised": -6.63,
+    "slippage_cost": 41.33,
     "win_rate": 0.286
    },
    "E04": {
@@ -6303,7 +6303,7 @@
     "avg_win": 44.84,
     "closed_trades": 18,
     "costs_share_of_gross": 1.361,
-    "equity": 9869.52,
+    "equity": 9827.97,
     "fees": 65.16,
     "funding": 12.08,
     "gross_pnl": -75.8,
@@ -6314,8 +6314,8 @@
     "net_pnl_closed": -127.77,
     "open_positions": 1,
     "profit_factor": 0.76,
-    "return_pct": -1.305,
-    "sharpe_daily_annualised": -2.363,
+    "return_pct": -1.72,
+    "sharpe_daily_annualised": -3.124,
     "slippage_cost": 51.98,
     "win_rate": 0.5
    },
@@ -6345,8 +6345,8 @@
     "avg_win": 46.57,
     "closed_trades": 15,
     "costs_share_of_gross": 0.275,
-    "equity": 9599.48,
-    "fees": 58.03,
+    "equity": 9564.16,
+    "fees": 60.42,
     "funding": 9.89,
     "gross_pnl": -342.55,
     "id": "E06",
@@ -6354,11 +6354,11 @@
     "max_drawdown_pct": 4.889,
     "name": "Random selector #6",
     "net_pnl_closed": -389.85,
-    "open_positions": 1,
+    "open_positions": 2,
     "profit_factor": 0.323,
-    "return_pct": -4.005,
-    "sharpe_daily_annualised": -8.802,
-    "slippage_cost": 47.33,
+    "return_pct": -4.358,
+    "sharpe_daily_annualised": -9.053,
+    "slippage_cost": 49.94,
     "win_rate": 0.267
    },
    "E07": {
@@ -6387,8 +6387,8 @@
     "avg_win": 52.87,
     "closed_trades": 19,
     "costs_share_of_gross": 0.471,
-    "equity": 9704.33,
-    "fees": 67.65,
+    "equity": 9668.7,
+    "fees": 70.07,
     "funding": 11.27,
     "gross_pnl": -229.39,
     "id": "E08",
@@ -6396,11 +6396,11 @@
     "max_drawdown_pct": 5.268,
     "name": "Random selector #8",
     "net_pnl_closed": -284.91,
-    "open_positions": 1,
+    "open_positions": 2,
     "profit_factor": 0.565,
-    "return_pct": -2.957,
-    "sharpe_daily_annualised": -5.148,
-    "slippage_cost": 53.13,
+    "return_pct": -3.313,
+    "sharpe_daily_annualised": -5.773,
+    "slippage_cost": 55.78,
     "win_rate": 0.368
    },
    "E09": {
@@ -6408,7 +6408,7 @@
     "avg_win": 32.26,
     "closed_trades": 17,
     "costs_share_of_gross": 2.055,
-    "equity": 9883.98,
+    "equity": 9842.35,
     "fees": 63.25,
     "funding": 1.25,
     "gross_pnl": -52.43,
@@ -6419,8 +6419,8 @@
     "net_pnl_closed": -113.31,
     "open_positions": 1,
     "profit_factor": 0.719,
-    "return_pct": -1.16,
-    "sharpe_daily_annualised": -3.262,
+    "return_pct": -1.577,
+    "sharpe_daily_annualised": -4.246,
     "slippage_cost": 47.68,
     "win_rate": 0.529
    },
@@ -6429,7 +6429,7 @@
     "avg_win": 42.87,
     "closed_trades": 18,
     "costs_share_of_gross": 0.5,
-    "equity": 9749.6,
+    "equity": 9707.96,
     "fees": 59.03,
     "funding": 10.77,
     "gross_pnl": -184.44,
@@ -6440,8 +6440,8 @@
     "net_pnl_closed": -231.54,
     "open_positions": 1,
     "profit_factor": 0.597,
-    "return_pct": -2.504,
-    "sharpe_daily_annualised": -5.202,
+    "return_pct": -2.92,
+    "sharpe_daily_annualised": -5.624,
     "slippage_cost": 45.87,
     "win_rate": 0.444
    },
@@ -6450,8 +6450,8 @@
     "avg_win": 31.26,
     "closed_trades": 16,
     "costs_share_of_gross": 1.109,
-    "equity": 9861.95,
-    "fees": 57.23,
+    "equity": 9825.66,
+    "fees": 59.69,
     "funding": 10.84,
     "gross_pnl": -81.57,
     "id": "E11",
@@ -6459,11 +6459,11 @@
     "max_drawdown_pct": 3.084,
     "name": "Random selector #11",
     "net_pnl_closed": -127.1,
-    "open_positions": 1,
+    "open_positions": 2,
     "profit_factor": 0.633,
-    "return_pct": -1.381,
-    "sharpe_daily_annualised": -3.302,
-    "slippage_cost": 45.54,
+    "return_pct": -1.743,
+    "sharpe_daily_annualised": -3.844,
+    "slippage_cost": 48.25,
     "win_rate": 0.438
    },
    "E12": {
@@ -6471,19 +6471,19 @@
     "avg_win": 29.3,
     "closed_trades": 15,
     "costs_share_of_gross": 0.169,
-    "equity": 9456.21,
+    "equity": 9420.74,
     "fees": 55.92,
     "funding": 10.82,
     "gross_pnl": -493.83,
     "id": "E12",
     "kind": "random_selector",
-    "max_drawdown_pct": 5.801,
+    "max_drawdown_pct": 5.873,
     "name": "Random selector #12",
     "net_pnl_closed": -535.24,
     "open_positions": 2,
     "profit_factor": 0.18,
-    "return_pct": -5.438,
-    "sharpe_daily_annualised": -8.568,
+    "return_pct": -5.793,
+    "sharpe_daily_annualised": -8.86,
     "slippage_cost": 45.41,
     "win_rate": 0.267
    },
@@ -6492,20 +6492,20 @@
     "avg_win": 43.81,
     "closed_trades": 14,
     "costs_share_of_gross": 0.366,
-    "equity": 9761.76,
-    "fees": 43.55,
+    "equity": 9715.27,
+    "fees": 45.98,
     "funding": 2.87,
     "gross_pnl": -195.97,
     "id": "E13",
     "kind": "random_selector",
-    "max_drawdown_pct": 3.754,
+    "max_drawdown_pct": 4.095,
     "name": "Random selector #13",
     "net_pnl_closed": -235.55,
-    "open_positions": 1,
+    "open_positions": 2,
     "profit_factor": 0.527,
-    "return_pct": -2.382,
-    "sharpe_daily_annualised": -3.862,
-    "slippage_cost": 32.9,
+    "return_pct": -2.847,
+    "sharpe_daily_annualised": -4.338,
+    "slippage_cost": 35.57,
     "win_rate": 0.429
    },
    "E14": {
@@ -6513,7 +6513,7 @@
     "avg_win": 32.64,
     "closed_trades": 16,
     "costs_share_of_gross": 0.204,
-    "equity": 9557.55,
+    "equity": 9562.3,
     "fees": 54.07,
     "funding": 11.36,
     "gross_pnl": -396.38,
@@ -6524,8 +6524,8 @@
     "net_pnl_closed": -436.46,
     "open_positions": 1,
     "profit_factor": 0.31,
-    "return_pct": -4.424,
-    "sharpe_daily_annualised": -7.439,
+    "return_pct": -4.377,
+    "sharpe_daily_annualised": -7.362,
     "slippage_cost": 43.24,
     "win_rate": 0.375
    },
@@ -6534,7 +6534,7 @@
     "avg_win": 28.05,
     "closed_trades": 15,
     "costs_share_of_gross": 0.236,
-    "equity": 9646.91,
+    "equity": 9606.09,
     "fees": 48.23,
     "funding": 8.99,
     "gross_pnl": -312.28,
@@ -6545,8 +6545,8 @@
     "net_pnl_closed": -350.43,
     "open_positions": 1,
     "profit_factor": 0.359,
-    "return_pct": -3.531,
-    "sharpe_daily_annualised": -7.967,
+    "return_pct": -3.939,
+    "sharpe_daily_annualised": -8.333,
     "slippage_cost": 36.26,
     "win_rate": 0.467
    },
@@ -6555,8 +6555,8 @@
     "avg_win": 40.85,
     "closed_trades": 15,
     "costs_share_of_gross": 0.27,
-    "equity": 9644.53,
-    "fees": 51.67,
+    "equity": 9598.68,
+    "fees": 54.07,
     "funding": 10.09,
     "gross_pnl": -312.32,
     "id": "E16",
@@ -6564,11 +6564,11 @@
     "max_drawdown_pct": 4.838,
     "name": "Random selector #16",
     "net_pnl_closed": -352.81,
-    "open_positions": 1,
+    "open_positions": 2,
     "profit_factor": 0.367,
-    "return_pct": -3.555,
-    "sharpe_daily_annualised": -6.045,
-    "slippage_cost": 44.61,
+    "return_pct": -4.013,
+    "sharpe_daily_annualised": -6.963,
+    "slippage_cost": 47.23,
     "win_rate": 0.333
    },
    "E17": {
@@ -6576,7 +6576,7 @@
     "avg_win": 23.81,
     "closed_trades": 18,
     "costs_share_of_gross": 0.456,
-    "equity": 9709.12,
+    "equity": 9668.05,
     "fees": 64.08,
     "funding": 6.42,
     "gross_pnl": -231.64,
@@ -6587,8 +6587,8 @@
     "net_pnl_closed": -288.21,
     "open_positions": 1,
     "profit_factor": 0.398,
-    "return_pct": -2.909,
-    "sharpe_daily_annualised": -5.848,
+    "return_pct": -3.32,
+    "sharpe_daily_annualised": -6.83,
     "slippage_cost": 49.92,
     "win_rate": 0.444
    },
@@ -6618,7 +6618,7 @@
     "avg_win": 33.81,
     "closed_trades": 16,
     "costs_share_of_gross": 0.24,
-    "equity": 9522.87,
+    "equity": 9482.61,
     "fees": 60.61,
     "funding": 5.94,
     "gross_pnl": -420.92,
@@ -6629,8 +6629,8 @@
     "net_pnl_closed": -474.51,
     "open_positions": 1,
     "profit_factor": 0.3,
-    "return_pct": -4.771,
-    "sharpe_daily_annualised": -10.16,
+    "return_pct": -5.174,
+    "sharpe_daily_annualised": -11.407,
     "slippage_cost": 48.15,
     "win_rate": 0.375
    },
@@ -6702,19 +6702,19 @@
     "avg_win": 32.26,
     "closed_trades": 20,
     "costs_share_of_gross": 0.192,
-    "equity": 9328.95,
+    "equity": 9293.66,
     "fees": 72.15,
     "funding": 9.72,
     "gross_pnl": -588.39,
     "id": "E23",
     "kind": "random_selector",
-    "max_drawdown_pct": 6.768,
+    "max_drawdown_pct": 7.063,
     "name": "Random selector #23",
     "net_pnl_closed": -647.12,
     "open_positions": 2,
     "profit_factor": 0.23,
-    "return_pct": -6.711,
-    "sharpe_daily_annualised": -10.389,
+    "return_pct": -7.063,
+    "sharpe_daily_annualised": -10.58,
     "slippage_cost": 57.41,
     "win_rate": 0.3
    },
@@ -6744,7 +6744,7 @@
     "avg_win": 38.98,
     "closed_trades": 15,
     "costs_share_of_gross": 0.777,
-    "equity": 9841.89,
+    "equity": 9799.77,
     "fees": 48.87,
     "funding": 8.74,
     "gross_pnl": -100.09,
@@ -6755,8 +6755,8 @@
     "net_pnl_closed": -139.03,
     "open_positions": 1,
     "profit_factor": 0.662,
-    "return_pct": -1.581,
-    "sharpe_daily_annualised": -2.999,
+    "return_pct": -2.002,
+    "sharpe_daily_annualised": -3.71,
     "slippage_cost": 39.67,
     "win_rate": 0.467
    },
@@ -6765,7 +6765,7 @@
     "avg_win": 40.79,
     "closed_trades": 23,
     "costs_share_of_gross": 0.47,
-    "equity": 9633.76,
+    "equity": 9597.82,
     "fees": 82.01,
     "funding": 5.91,
     "gross_pnl": -285.17,
@@ -6776,8 +6776,8 @@
     "net_pnl_closed": -357.52,
     "open_positions": 2,
     "profit_factor": 0.533,
-    "return_pct": -3.662,
-    "sharpe_daily_annualised": -5.127,
+    "return_pct": -4.022,
+    "sharpe_daily_annualised": -5.506,
     "slippage_cost": 64.96,
     "win_rate": 0.435
    },
@@ -6786,7 +6786,7 @@
     "avg_win": 33.03,
     "closed_trades": 22,
     "costs_share_of_gross": 0.256,
-    "equity": 9438.36,
+    "equity": 9483.11,
     "fees": 76.59,
     "funding": 7.97,
     "gross_pnl": -470.8,
@@ -6797,8 +6797,8 @@
     "net_pnl_closed": -534.28,
     "open_positions": 2,
     "profit_factor": 0.357,
-    "return_pct": -5.616,
-    "sharpe_daily_annualised": -9.923,
+    "return_pct": -5.169,
+    "sharpe_daily_annualised": -8.41,
     "slippage_cost": 60.11,
     "win_rate": 0.409
    },
@@ -6807,7 +6807,7 @@
     "avg_win": 53.07,
     "closed_trades": 23,
     "costs_share_of_gross": 0.247,
-    "equity": 10452.71,
+    "equity": 10502.25,
     "fees": 83.85,
     "funding": 1.0,
     "gross_pnl": 560.24,
@@ -6818,8 +6818,8 @@
     "net_pnl_closed": 483.08,
     "open_positions": 2,
     "profit_factor": 2.32,
-    "return_pct": 4.527,
-    "sharpe_daily_annualised": 7.058,
+    "return_pct": 5.022,
+    "sharpe_daily_annualised": 7.541,
     "slippage_cost": 64.69,
     "win_rate": 0.696
    },
@@ -6828,7 +6828,7 @@
     "avg_win": 50.0,
     "closed_trades": 26,
     "costs_share_of_gross": 1.693,
-    "equity": 9974.68,
+    "equity": 9937.15,
     "fees": 97.24,
     "funding": -3.14,
     "gross_pnl": 100.21,
@@ -6839,8 +6839,8 @@
     "net_pnl_closed": 4.96,
     "open_positions": 2,
     "profit_factor": 1.008,
-    "return_pct": -0.253,
-    "sharpe_daily_annualised": -0.213,
+    "return_pct": -0.629,
+    "sharpe_daily_annualised": -0.739,
     "slippage_cost": 77.62,
     "win_rate": 0.5
    },
@@ -6849,7 +6849,7 @@
     "avg_win": 51.43,
     "closed_trades": 22,
     "costs_share_of_gross": 1.675,
-    "equity": 9976.09,
+    "equity": 9938.64,
     "fees": 77.53,
     "funding": 2.15,
     "gross_pnl": 76.98,
@@ -6860,8 +6860,8 @@
     "net_pnl_closed": 6.8,
     "open_positions": 2,
     "profit_factor": 1.011,
-    "return_pct": -0.239,
-    "sharpe_daily_annualised": -0.28,
+    "return_pct": -0.614,
+    "sharpe_daily_annualised": -0.907,
     "slippage_cost": 62.04,
     "win_rate": 0.545
    },
@@ -6870,7 +6870,7 @@
     "avg_win": 46.91,
     "closed_trades": 24,
     "costs_share_of_gross": 0.703,
-    "equity": 9699.4,
+    "equity": 9663.17,
     "fees": 87.42,
     "funding": 1.69,
     "gross_pnl": -209.85,
@@ -6881,8 +6881,8 @@
     "net_pnl_closed": -291.81,
     "open_positions": 2,
     "profit_factor": 0.616,
-    "return_pct": -3.006,
-    "sharpe_daily_annualised": -4.202,
+    "return_pct": -3.368,
+    "sharpe_daily_annualised": -4.931,
     "slippage_cost": 68.88,
     "win_rate": 0.417
    },
@@ -6891,7 +6891,7 @@
     "avg_win": 51.52,
     "closed_trades": 23,
     "costs_share_of_gross": 0.304,
-    "equity": 10390.53,
+    "equity": 10341.36,
     "fees": 84.76,
     "funding": -2.38,
     "gross_pnl": 481.41,
@@ -6902,8 +6902,8 @@
     "net_pnl_closed": 397.78,
     "open_positions": 2,
     "profit_factor": 1.933,
-    "return_pct": 3.905,
-    "sharpe_daily_annualised": 5.99,
+    "return_pct": 3.414,
+    "sharpe_daily_annualised": 4.964,
     "slippage_cost": 66.76,
     "win_rate": 0.696
    },
@@ -6912,7 +6912,7 @@
     "avg_win": 53.24,
     "closed_trades": 24,
     "costs_share_of_gross": 0.592,
-    "equity": 10161.68,
+    "equity": 10199.65,
     "fees": 89.24,
     "funding": 8.38,
     "gross_pnl": 244.5,
@@ -6923,8 +6923,8 @@
     "net_pnl_closed": 167.38,
     "open_positions": 2,
     "profit_factor": 1.319,
-    "return_pct": 1.617,
-    "sharpe_daily_annualised": 2.197,
+    "return_pct": 1.997,
+    "sharpe_daily_annualised": 2.589,
     "slippage_cost": 71.2,
     "win_rate": 0.542
    },
@@ -6933,7 +6933,7 @@
     "avg_win": 49.96,
     "closed_trades": 23,
     "costs_share_of_gross": 1.424,
-    "equity": 9826.28,
+    "equity": 9862.97,
     "fees": 82.44,
     "funding": 5.37,
     "gross_pnl": -94.77,
@@ -6944,8 +6944,8 @@
     "net_pnl_closed": -168.24,
     "open_positions": 2,
     "profit_factor": 0.748,
-    "return_pct": -1.737,
-    "sharpe_daily_annualised": -2.203,
+    "return_pct": -1.37,
+    "sharpe_daily_annualised": -1.725,
     "slippage_cost": 64.92,
     "win_rate": 0.435
    },
@@ -6954,7 +6954,7 @@
     "avg_win": 57.47,
     "closed_trades": 23,
     "costs_share_of_gross": 0.442,
-    "equity": 10232.89,
+    "equity": 10271.07,
     "fees": 83.99,
     "funding": 4.82,
     "gross_pnl": 314.05,
@@ -6965,8 +6965,8 @@
     "net_pnl_closed": 238.64,
     "open_positions": 2,
     "profit_factor": 1.529,
-    "return_pct": 2.329,
-    "sharpe_daily_annualised": 4.077,
+    "return_pct": 2.711,
+    "sharpe_daily_annualised": 4.449,
     "slippage_cost": 67.19,
     "win_rate": 0.522
    },
@@ -6975,7 +6975,7 @@
     "avg_win": 51.35,
     "closed_trades": 22,
     "costs_share_of_gross": 1.294,
-    "equity": 10002.73,
+    "equity": 10050.18,
     "fees": 77.58,
     "funding": 8.08,
     "gross_pnl": 95.8,
@@ -6986,8 +6986,8 @@
     "net_pnl_closed": 31.75,
     "open_positions": 2,
     "profit_factor": 1.06,
-    "return_pct": 0.027,
-    "sharpe_daily_annualised": 0.229,
+    "return_pct": 0.502,
+    "sharpe_daily_annualised": 1.071,
     "slippage_cost": 63.1,
     "win_rate": 0.5
    },
@@ -6996,7 +6996,7 @@
     "avg_win": 48.84,
     "closed_trades": 23,
     "costs_share_of_gross": 0.375,
-    "equity": 10297.31,
+    "equity": 10248.59,
     "fees": 85.41,
     "funding": 3.23,
     "gross_pnl": 383.18,
@@ -7007,8 +7007,8 @@
     "net_pnl_closed": 304.49,
     "open_positions": 2,
     "profit_factor": 1.711,
-    "return_pct": 2.973,
-    "sharpe_daily_annualised": 4.696,
+    "return_pct": 2.486,
+    "sharpe_daily_annualised": 4.104,
     "slippage_cost": 68.75,
     "win_rate": 0.652
    },
@@ -7017,7 +7017,7 @@
     "avg_win": 45.43,
     "closed_trades": 24,
     "costs_share_of_gross": 0.712,
-    "equity": 10118.99,
+    "equity": 10071.09,
     "fees": 88.81,
     "funding": 6.53,
     "gross_pnl": 204.88,
@@ -7028,8 +7028,8 @@
     "net_pnl_closed": 126.03,
     "open_positions": 2,
     "profit_factor": 1.247,
-    "return_pct": 1.19,
-    "sharpe_daily_annualised": 1.634,
+    "return_pct": 0.711,
+    "sharpe_daily_annualised": 1.066,
     "slippage_cost": 70.79,
     "win_rate": 0.583
    },
@@ -7038,7 +7038,7 @@
     "avg_win": 44.71,
     "closed_trades": 23,
     "costs_share_of_gross": 0.45,
-    "equity": 9604.55,
+    "equity": 9649.97,
     "fees": 82.67,
     "funding": 1.84,
     "gross_pnl": -311.24,
@@ -7049,8 +7049,8 @@
     "net_pnl_closed": -388.07,
     "open_positions": 2,
     "profit_factor": 0.509,
-    "return_pct": -3.955,
-    "sharpe_daily_annualised": -7.797,
+    "return_pct": -3.5,
+    "sharpe_daily_annualised": -7.015,
     "slippage_cost": 66.42,
     "win_rate": 0.391
    },
@@ -7059,7 +7059,7 @@
     "avg_win": 52.14,
     "closed_trades": 23,
     "costs_share_of_gross": 5.266,
-    "equity": 9946.03,
+    "equity": 9983.14,
     "fees": 83.18,
     "funding": 5.12,
     "gross_pnl": 26.0,
@@ -7070,8 +7070,8 @@
     "net_pnl_closed": -48.41,
     "open_positions": 2,
     "profit_factor": 0.922,
-    "return_pct": -0.54,
-    "sharpe_daily_annualised": -0.637,
+    "return_pct": -0.169,
+    "sharpe_daily_annualised": -0.097,
     "slippage_cost": 66.04,
     "win_rate": 0.478
    },
@@ -7080,7 +7080,7 @@
     "avg_win": 47.43,
     "closed_trades": 24,
     "costs_share_of_gross": 0.586,
-    "equity": 10164.67,
+    "equity": 10202.64,
     "fees": 89.78,
     "funding": 4.43,
     "gross_pnl": 251.99,
@@ -7091,8 +7091,8 @@
     "net_pnl_closed": 170.37,
     "open_positions": 2,
     "profit_factor": 1.345,
-    "return_pct": 1.647,
-    "sharpe_daily_annualised": 2.694,
+    "return_pct": 2.026,
+    "sharpe_daily_annualised": 3.364,
     "slippage_cost": 69.8,
     "win_rate": 0.583
    },
@@ -7101,19 +7101,19 @@
     "avg_win": 38.96,
     "closed_trades": 22,
     "costs_share_of_gross": 0.243,
-    "equity": 9368.45,
+    "equity": 9333.28,
     "fees": 76.34,
     "funding": -0.58,
     "gross_pnl": -530.71,
     "id": "F17",
     "kind": "random_entry",
-    "max_drawdown_pct": 6.429,
+    "max_drawdown_pct": 6.747,
     "name": "Random entry #17",
     "net_pnl_closed": -602.76,
     "open_positions": 2,
     "profit_factor": 0.312,
-    "return_pct": -6.315,
-    "sharpe_daily_annualised": -7.829,
+    "return_pct": -6.667,
+    "sharpe_daily_annualised": -8.056,
     "slippage_cost": 59.88,
     "win_rate": 0.318
    },
@@ -7122,19 +7122,19 @@
     "avg_win": 41.12,
     "closed_trades": 23,
     "costs_share_of_gross": 0.331,
-    "equity": 9475.97,
+    "equity": 9440.46,
     "fees": 81.71,
     "funding": -0.45,
     "gross_pnl": -417.66,
     "id": "F18",
     "kind": "random_entry",
-    "max_drawdown_pct": 5.356,
+    "max_drawdown_pct": 5.676,
     "name": "Random entry #18",
     "net_pnl_closed": -494.89,
     "open_positions": 2,
     "profit_factor": 0.399,
-    "return_pct": -5.24,
-    "sharpe_daily_annualised": -9.818,
+    "return_pct": -5.595,
+    "sharpe_daily_annualised": -9.843,
     "slippage_cost": 64.1,
     "win_rate": 0.348
    },
@@ -7143,7 +7143,7 @@
     "avg_win": 55.93,
     "closed_trades": 22,
     "costs_share_of_gross": 0.487,
-    "equity": 10162.8,
+    "equity": 10211.06,
     "fees": 79.76,
     "funding": 7.74,
     "gross_pnl": 259.17,
@@ -7154,8 +7154,8 @@
     "net_pnl_closed": 192.75,
     "open_positions": 2,
     "profit_factor": 1.403,
-    "return_pct": 1.628,
-    "sharpe_daily_annualised": 2.645,
+    "return_pct": 2.111,
+    "sharpe_daily_annualised": 3.585,
     "slippage_cost": 63.17,
     "win_rate": 0.545
    },
@@ -7164,7 +7164,7 @@
     "avg_win": 48.2,
     "closed_trades": 26,
     "costs_share_of_gross": 3.339,
-    "equity": 9929.38,
+    "equity": 9976.55,
     "fees": 96.81,
     "funding": 0.89,
     "gross_pnl": 49.08,
@@ -7175,8 +7175,8 @@
     "net_pnl_closed": -41.37,
     "open_positions": 2,
     "profit_factor": 0.938,
-    "return_pct": -0.706,
-    "sharpe_daily_annualised": -0.734,
+    "return_pct": -0.235,
+    "sharpe_daily_annualised": -0.164,
     "slippage_cost": 76.66,
     "win_rate": 0.5
    },
@@ -7185,7 +7185,7 @@
     "avg_win": 53.79,
     "closed_trades": 24,
     "costs_share_of_gross": 1.599,
-    "equity": 10003.17,
+    "equity": 9955.82,
     "fees": 86.93,
     "funding": 1.84,
     "gross_pnl": 91.83,
@@ -7196,8 +7196,8 @@
     "net_pnl_closed": 10.12,
     "open_positions": 2,
     "profit_factor": 1.016,
-    "return_pct": 0.032,
-    "sharpe_daily_annualised": 0.22,
+    "return_pct": -0.442,
+    "sharpe_daily_annualised": -0.623,
     "slippage_cost": 68.75,
     "win_rate": 0.5
    },
@@ -7206,7 +7206,7 @@
     "avg_win": 46.1,
     "closed_trades": 22,
     "costs_share_of_gross": 0.269,
-    "equity": 9448.36,
+    "equity": 9493.27,
     "fees": 76.77,
     "funding": 6.92,
     "gross_pnl": -459.19,
@@ -7217,8 +7217,8 @@
     "net_pnl_closed": -523.83,
     "open_positions": 2,
     "profit_factor": 0.381,
-    "return_pct": -5.516,
-    "sharpe_daily_annualised": -9.892,
+    "return_pct": -5.067,
+    "sharpe_daily_annualised": -9.487,
     "slippage_cost": 61.77,
     "win_rate": 0.318
    },
@@ -7227,7 +7227,7 @@
     "avg_win": 52.47,
     "closed_trades": 23,
     "costs_share_of_gross": 1.471,
-    "equity": 9821.61,
+    "equity": 9858.3,
     "fees": 82.6,
     "funding": 1.72,
     "gross_pnl": -95.62,
@@ -7238,8 +7238,8 @@
     "net_pnl_closed": -172.9,
     "open_positions": 2,
     "profit_factor": 0.769,
-    "return_pct": -1.784,
-    "sharpe_daily_annualised": -2.22,
+    "return_pct": -1.417,
+    "sharpe_daily_annualised": -1.649,
     "slippage_cost": 66.86,
     "win_rate": 0.478
    },
@@ -7248,19 +7248,19 @@
     "avg_win": 52.77,
     "closed_trades": 23,
     "costs_share_of_gross": 0.489,
-    "equity": 10180.38,
+    "equity": 10142.22,
     "fees": 84.78,
     "funding": 1.61,
     "gross_pnl": 289.61,
     "id": "F24",
     "kind": "random_entry",
-    "max_drawdown_pct": 2.168,
+    "max_drawdown_pct": 2.441,
     "name": "Random entry #24",
     "net_pnl_closed": 211.74,
     "open_positions": 2,
     "profit_factor": 1.446,
-    "return_pct": 1.804,
-    "sharpe_daily_annualised": 2.765,
+    "return_pct": 1.422,
+    "sharpe_daily_annualised": 2.105,
     "slippage_cost": 67.25,
     "win_rate": 0.565
    },
@@ -7269,7 +7269,7 @@
     "avg_win": 53.8,
     "closed_trades": 23,
     "costs_share_of_gross": 0.633,
-    "equity": 10113.59,
+    "equity": 10161.66,
     "fees": 83.09,
     "funding": -0.69,
     "gross_pnl": 221.6,
@@ -7280,8 +7280,8 @@
     "net_pnl_closed": 143.4,
     "open_positions": 2,
     "profit_factor": 1.258,
-    "return_pct": 1.136,
-    "sharpe_daily_annualised": 1.748,
+    "return_pct": 1.617,
+    "sharpe_daily_annualised": 2.543,
     "slippage_cost": 65.28,
     "win_rate": 0.565
    },
@@ -7290,7 +7290,7 @@
     "avg_win": null,
     "closed_trades": 0,
     "costs_share_of_gross": null,
-    "equity": 9649.42,
+    "equity": 9736.6,
     "fees": 4.98,
     "funding": -33.17,
     "gross_pnl": 0,
@@ -7301,8 +7301,8 @@
     "net_pnl_closed": 0,
     "open_positions": 2,
     "profit_factor": null,
-    "return_pct": -3.506,
-    "sharpe_daily_annualised": -2.627,
+    "return_pct": -2.634,
+    "sharpe_daily_annualised": -2.14,
     "slippage_cost": 4.87,
     "win_rate": null
    }
@@ -7310,12 +7310,12 @@
   "q1_signal_value": {
    "A": {
     "closed_trades": 23,
-    "equity": 9649.731230723839,
-    "rank_vs_random_entry_pct": 24.0,
+    "equity": 9613.715781254432,
+    "rank_vs_random_entry_pct": 20.0,
     "vs_random_entry": {
      "ci95": [
-      -732.48,
-      135.27
+      -744.98,
+      140.22
      ],
      "clusters": 21,
      "diff_total": -296.14
@@ -7323,12 +7323,12 @@
    },
    "B": {
     "closed_trades": 12,
-    "equity": 9539.4873489977,
+    "equity": 9498.659570180826,
     "rank_vs_random_entry_pct": 16.0,
     "vs_random_entry": {
      "ci95": [
-      -785.2,
-      -55.56
+      -752.94,
+      -64.49
      ],
      "clusters": 22,
      "diff_total": -396.63
@@ -7337,11 +7337,11 @@
    "C": {
     "closed_trades": 3,
     "equity": 9932.507788715497,
-    "rank_vs_random_entry_pct": 40.0,
+    "rank_vs_random_entry_pct": 36.0,
     "vs_random_entry": {
      "ci95": [
-      -364.0,
-      252.15
+      -368.2,
+      253.04
      ],
      "clusters": 21,
      "diff_total": -22.1
@@ -7349,12 +7349,12 @@
    },
    "D": {
     "closed_trades": 14,
-    "equity": 9707.950776343161,
+    "equity": 9666.395373745392,
     "rank_vs_random_entry_pct": 28.0,
     "vs_random_entry": {
      "ci95": [
-      -631.87,
-      144.65
+      -619.66,
+      123.2
      ],
      "clusters": 22,
      "diff_total": -227.84
@@ -7362,20 +7362,20 @@
    }
   },
   "q2_selection_value": {
-   "adaptive_equity": 9707.950776343161,
-   "rank_vs_random_selectors_pct": 64.0,
+   "adaptive_equity": 9666.395373745392,
+   "rank_vs_random_selectors_pct": 52.0,
    "vs_equal_mix_ABC": {
     "ci95": [
-     -330.62,
-     329.67
+     -341.64,
+     335.88
     ],
     "clusters": 19,
     "diff_total": 10.45
    },
    "vs_random_selectors": {
     "ci95": [
-     -255.36,
-     371.17
+     -261.67,
+     379.38
     ],
     "clusters": 28,
     "diff_total": 66.52
@@ -7434,7 +7434,7 @@
    {
     "choice": "confirm",
     "closed_trades": 10,
-    "decisions": 49,
+    "decisions": 50,
     "net_pnl": -378.52
    },
    {
@@ -7468,24 +7468,24 @@
     "still_open": 22
    },
    {
-    "forecasts": 74,
+    "forecasts": 75,
     "group": "eligible (for comparison)",
     "hit": 6,
     "hit_rate_of_decided": 0.24,
     "miss": 19,
     "no_clear_move": 22,
     "partial": 3,
-    "still_open": 24
+    "still_open": 25
    },
    {
-    "forecasts": 49,
+    "forecasts": 50,
     "group": "ride threshold not met (sent to confirm)",
     "hit": 5,
     "hit_rate_of_decided": 0.25,
     "miss": 15,
     "no_clear_move": 8,
     "partial": 3,
-    "still_open": 18
+    "still_open": 19
    },
    {
     "forecasts": 5,
@@ -7527,7 +7527,7 @@
   "taker": 0.0005,
   "tier": "Tier 1 (30-day futures volume under $5M)"
  },
- "generated": "2026-12-30T22:04:42.444236+00:00",
+ "generated": "2026-12-30T22:14:09.010330+00:00",
  "health": {
   "assets": {
    "Bitcoin": "ok",
@@ -7537,20 +7537,20 @@
   "freshness": {
    "Bitcoin": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.56,
+    "last_closed_candle_lag_min": 0.95,
     "minute_candles": 360
    },
    "Gold": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.56,
+    "last_closed_candle_lag_min": 0.95,
     "minute_candles": 360
    }
   },
-  "run_id": "4f08059e21",
-  "time": "2026-12-30T22:04:33.487493+00:00",
+  "run_id": "26765a24c9",
+  "time": "2026-12-30T22:13:57.114773+00:00",
   "warnings": []
  },
- "last_run": "2026-12-30T22:04:33.487493+00:00",
+ "last_run": "2026-12-30T22:13:57.114773+00:00",
  "mode": "validation",
  "open_positions": [
   {
@@ -7705,22 +7705,22 @@
   "checks": [
    {
     "check": "State file valid (checksum, schema)",
-    "evidence": "seq 6095, last run 2026-12-30T22:04:33.487493+00:00",
+    "evidence": "seq 6097, last run 2026-12-30T22:13:57.114773+00:00",
     "result": "PASS"
    },
    {
     "check": "Ledger: no duplicate ids, no corrupt lines",
-    "evidence": "9224 records, 0 duplicate ids, 0 unreadable lines",
+    "evidence": "9280 records, 0 duplicate ids, 0 unreadable lines",
     "result": "PASS"
    },
    {
     "check": "Workflow: runs every ~5 min, few gaps",
-    "evidence": "6095 runs over 515.5 h; gaps >10 min: 24 (max 18.2 min); median gap 5.0 min",
+    "evidence": "6097 runs over 515.6 h; gaps >10 min: 24 (max 18.2 min); median gap 5.0 min",
     "result": "PASS"
    },
    {
     "check": "Workflow: runs without data errors",
-    "evidence": "3 of 6095 runs had errors",
+    "evidence": "3 of 6097 runs had errors",
     "result": "PASS"
    },
    {
@@ -7730,17 +7730,17 @@
    },
    {
     "check": "Data freshness: 1-minute candles current at decision time",
-    "evidence": "12184 checks; max lag 1.00 min; 0 over the limit",
+    "evidence": "12188 checks; max lag 1.00 min; 0 over the limit",
     "result": "PASS"
    },
    {
     "check": "Execution uses a book fetched after the simulated delay",
-    "evidence": "117 execution books; 0 fetched earlier than the 2 s delay; delays 3.2\u20136.5 s",
+    "evidence": "118 execution books; 0 fetched earlier than the 2 s delay; delays 3.2\u20136.5 s",
     "result": "PASS"
    },
    {
     "check": "Every fill is timestamped after decision + delay",
-    "evidence": "1127 fills, 0 too early",
+    "evidence": "1133 fills, 0 too early",
     "result": "PASS"
    },
    {
@@ -7765,12 +7765,12 @@
    },
    {
     "check": "Every eligible signal has one decision per trading portfolio",
-    "evidence": "74 eligible signals x 54 portfolios; 0 incomplete",
+    "evidence": "75 eligible signals x 54 portfolios; 0 incomplete",
     "result": "PASS"
    },
    {
     "check": "Every decision (including no-trade) has a recorded reason",
-    "evidence": "5255 decisions, 0 without a reason",
+    "evidence": "5309 decisions, 0 without a reason",
     "result": "PASS"
    },
    {
@@ -7780,7 +7780,7 @@
    },
    {
     "check": "Dashboard matches state and ledger",
-    "evidence": "equity checked for 5 portfolios at the page's own run time, mismatches []; closed-trade counts as of that time: 55 match, mismatches []; page 26 min behind state (limit 35)",
+    "evidence": "equity checked for 5 portfolios at the page's own run time, mismatches []; closed-trade counts as of that time: 55 match, mismatches []; page 9 min behind state (limit 35)",
     "result": "PASS"
    },
    {
@@ -7860,7 +7860,7 @@
    },
    {
     "check": "Scenario: Adaptive portfolio chose 'confirm'",
-    "evidence": "occurred 49 time(s)",
+    "evidence": "occurred 50 time(s)",
     "result": "VERIFIED"
    },
    {
@@ -7875,7 +7875,7 @@
    },
    {
     "check": "Scenario: Order rejected by a risk limit",
-    "evidence": "occurred 1366 time(s)",
+    "evidence": "occurred 1392 time(s)",
     "result": "VERIFIED"
    },
    {
@@ -7905,22 +7905,22 @@
    },
    {
     "check": "Scenario: Portfolio A made at least one decision",
-    "evidence": "occurred 74 time(s)",
+    "evidence": "occurred 75 time(s)",
     "result": "VERIFIED"
    },
    {
     "check": "Scenario: Portfolio B made at least one decision",
-    "evidence": "occurred 136 time(s)",
+    "evidence": "occurred 137 time(s)",
     "result": "VERIFIED"
    },
    {
     "check": "Scenario: Portfolio C made at least one decision",
-    "evidence": "occurred 142 time(s)",
+    "evidence": "occurred 143 time(s)",
     "result": "VERIFIED"
    },
    {
     "check": "Scenario: Portfolio D made at least one decision",
-    "evidence": "occurred 121 time(s)",
+    "evidence": "occurred 122 time(s)",
     "result": "VERIFIED"
    },
    {
@@ -7929,9 +7929,22 @@
     "result": "VERIFIED"
    }
   ],
-  "time": "2026-12-30T22:04:38.738947+00:00"
+  "time": "2026-12-30T22:14:05.251068+00:00"
  },
  "signals": [
+  {
+   "asset": "Gold",
+   "direction": "down",
+   "eligible": true,
+   "event_id": "GOLD-20261230-09",
+   "mid_pct": -0.85,
+   "probability": 0.57,
+   "reason": null,
+   "sources": 1,
+   "time": "2026-12-30T22:13:57.114773+00:00",
+   "title": "Gold wallows at five-week low on Fed's hawkish tilt, dollar strength",
+   "window_hours": 11.1
+  },
   {
    "asset": "Gold",
    "direction": "up",
@@ -10518,19 +10531,6 @@
    "time": "2026-12-11T14:42:33.445007+00:00",
    "title": "Gold and silver rebound as crude oil, U.S. dollar and Treasury yields retreat \u2013 Kitco AM Report",
    "window_hours": 46.0
-  },
-  {
-   "asset": "Gold",
-   "direction": "down",
-   "eligible": false,
-   "event_id": "GOLD-20261211-06",
-   "mid_pct": -0.7,
-   "probability": 0.48,
-   "reason": "probability 48% below 55%",
-   "sources": 1,
-   "time": "2026-12-11T14:22:34.048074+00:00",
-   "title": "U.S. Stocks Tumble After Fed Raises Rates 25 bps and Signals More Hikes in 2027",
-   "window_hours": 4.5
   }
  ],
  "start": "2026-12-09T10:36:41.209857+00:00",
