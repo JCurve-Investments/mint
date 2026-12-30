@@ -1,0 +1,129 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.te{display:grid;gap:36px;font-family:var(--font-anthropic-sans);color:var(--color-fg);line-height:1.5}
+.te *{box-sizing:border-box;min-width:0}
+.te h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 10px}
+.te h2{font-size:var(--cds-font-size-title);font-weight:600;margin:0 0 6px;line-height:1.25}
+.te h3{font-size:var(--cds-font-size-heading);font-weight:600;margin:0 0 8px}
+.te p{margin:0 0 10px;max-width:72ch}
+.te .mut{color:var(--color-fg-muted)}
+.te .two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.te .three{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.te .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.te .big{font-family:var(--font-anthropic-serif);font-size:34px;line-height:1.15;font-variant-numeric:tabular-nums}
+.te .chart{position:relative;min-height:640px}
+.te .row{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 3.6em;gap:8px;align-items:center;min-height:27px;font-size:14px;line-height:1.2;border-radius:4px}
+.te .row:hover,.te .row:focus-visible{background:var(--cds-chart-grid);outline:none}
+.te .track{position:relative;height:14px}
+.te .bar{position:absolute;top:0;height:14px;border-radius:3px}
+.te .zero{position:absolute;top:-7px;bottom:-7px;width:1px;background:var(--cds-chart-reference)}
+.te .num{text-align:right;font-variant-numeric:tabular-nums}
+.te .grp{font-weight:600;margin:14px 0 4px;font-size:14px}
+.te .tip{position:absolute;z-index:3;width:250px;max-width:92%;padding:10px 12px;font-size:13px;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);pointer-events:none}
+.te .wrap{overflow-x:auto}
+.te table{border-collapse:collapse;width:100%;font-size:14px;min-width:680px}
+.te th,.te td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.te th{font-weight:600}
+.te .no{font-weight:600}
+</style>
+<div class="te">
+<header>
+<h1>Where MINT's two engines win and lose</h1>
+<p>Both engines earn from long price moves and lose, or earn less than safe US Treasury bills, when prices keep turning. None of the <span data-draw="ntests" data-source="testcount">—</span> changes we tested is a confirmed improvement, so both engines stay as they are.</p>
+<p class="mut">Research only. No paper portfolio or real money is involved.</p>
+</header>
+
+<section id="real" data-embeddable>
+<h2>Real prices, January 2020 to June 2025</h2>
+<p class="mut">Return a year, then the worst fall from a high. After costs, before tax. These are past results, not a forecast.</p>
+<div class="three">
+<div class="card"><h3>Bitcoin engine</h3><div class="big"><span data-draw="r_b" data-source="real" data-field="ret" data-where="key=Bitcoin 2020">—</span></div><div class="mut">worst fall <span data-draw="f_b" data-source="real" data-field="fall" data-where="key=Bitcoin 2020">—</span></div></div>
+<div class="card"><h3>Gold engine</h3><div class="big"><span data-draw="r_g" data-source="real" data-field="ret" data-where="key=Gold 2020">—</span></div><div class="mut">worst fall <span data-draw="f_g" data-source="real" data-field="fall" data-where="key=Gold 2020">—</span></div></div>
+<div class="card"><h3>Both, half each</h3><div class="big"><span data-draw="r_m" data-source="real" data-field="ret" data-where="key=Both, half each 2020">—</span></div><div class="mut">worst fall <span data-draw="f_m" data-source="real" data-field="fall" data-where="key=Both, half each 2020">—</span></div></div>
+<div class="card"><h3>Ideal MINT</h3><div class="big">30%</div><div class="mut">worst fall 1%</div></div>
+</div>
+<p class="mut" style="margin-top:12px">The planned return for the future is lower, about 14% a year, with a typical worst fall of 15% to 17% in five years.</p>
+</section>
+
+<section>
+<h2>Profit and loss by kind of market</h2>
+<p>Each bar shows how much more, or less, the engine earned than T-bills, in percentage points a year. The markets are made up, ten years long, and were kept hidden while we worked. Point at a row, or tap it, for details.</p>
+<div class="two">
+<div class="card" id="bitcoin-markets" data-embeddable><h3>Bitcoin engine</h3><div class="chart dash-skeleton" data-draw="mk_btc" data-source="markets"></div></div>
+<div class="card" id="gold-markets" data-embeddable><h3>Gold engine</h3><div class="chart dash-skeleton" data-draw="mk_gold" data-source="markets"></div></div>
+</div>
+</section>
+
+<section id="abstain">
+<h2>Where it should stay out</h2>
+<p>In every market listed above under "Better in T-bills", staying out would have earned more. The difficulty is that we only know the kind of market afterwards. Over 421 real markets, the direction of one quarter told us nothing useful about the next. A chooser would have to be right about 63% of the time to beat the present engine, and always guessing the commonest direction is right 46% of the time for Bitcoin and 51% for gold.</p>
+<p>So the engines stay out by degrees. They hold less when prices swing more, when prices fall below their long average, and after a loss. On Bitcoin's five worst real days the engine held only 8% of its account in Bitcoin.</p>
+</section>
+
+<section id="quarters" data-embeddable>
+<h2>Real quarters by direction</h2>
+<p class="mut">How often each direction happened, and the engine's pace of gain or loss in it, in log points a year.</p>
+<div class="wrap"><table style="min-width:420px" data-source="quarters" data-row-key="key"><thead><tr><th data-field="engine">Engine</th><th data-field="direction">Quarter</th><th data-field="share">Share of quarters, %</th><th data-field="pace">Engine's pace</th></tr></thead><tbody data-draw="t_q"></tbody></table></div>
+</section>
+
+<section id="unsolved" data-embeddable>
+<h2>Markets still unsolved</h2>
+<div class="wrap"><table data-source="unsolved" data-row-key="market"><thead><tr><th data-field="market">Market</th><th data-field="engine">Engine</th><th data-field="result">Result in hidden markets</th><th data-field="cause">Root cause</th><th data-field="needs">What it would take</th></tr></thead><tbody data-draw="t_u"></tbody></table></div>
+</section>
+
+<section id="tests" data-embeddable>
+<h2>Did each proposed improvement survive?</h2>
+<p>Points a year against the present engine, held at a size with the same risk. The error is in brackets. A gain smaller than about twice its error may be luck.</p>
+<div class="wrap"><table data-source="tests" data-row-key="key"><thead><tr><th data-field="engine">Engine</th><th data-field="change">Change tested</th><th data-field="hard">Hard made-up markets</th><th data-field="ordinary">Ordinary made-up markets</th><th data-field="real">Real past</th><th data-field="survived">Survived?</th><th data-field="why">Why</th></tr></thead><tbody data-draw="t_t"></tbody></table></div>
+</section>
+</div>
+<script>
+const pct = d3.format('.1f'), sg = d3.format('+.1f');
+dash.calc('testcount', {title:'Number of changes tested', description:'Counts the rows of the improvement tests.', inputs:['tests'], fn:(tests) => tests.length});
+dash.draw('ntests', el => { const c = dash.data('testcount'); el.textContent = c.status==='ok' ? c.data : '—'; });
+const real = {b:'Bitcoin 2020', g:'Gold 2020', m:'Both, half each 2020'};
+for (const k of Object.keys(real)) for (const [p,f] of [['r','ret'],['f','fall']]) dash.draw(p+'_'+k, el => {
+  const d = dash.data('real'), r = d.data && d.data.find(x => x.key===real[k]);
+  el.textContent = d.status==='ok' && r ? pct(+r[f])+'%' : '—';
+});
+const GROUPS = [['Profits', d => d.gap>=2], ['Little more than T-bills', d => d.gap>=0 && d.gap<2], ['Better in T-bills', d => d.gap<0]];
+const bars = who => el => {
+  const d = dash.data('markets');
+  if (d.status!=='loading') el.classList.remove('dash-skeleton');
+  if (d.status!=='ok') { el.textContent = d.status==='error' ? 'This chart could not load its data.' : '—'; return; }
+  const rows = d.data.map(r => ({...r, gap:+r.gap})).filter(r => r.engine===who).sort((a,b) => b.gap-a.gap);
+  const lo = Math.min(0, d3.min(rows, r => r.gap)), hi = d3.max(rows, r => r.gap), x = v => 100*(v-lo)/(hi-lo);
+  const root = d3.select(el); root.html('');
+  const tip = root.append('div').attr('class','tip').style('display','none');
+  const show = (ev, r) => {
+    tip.html('').style('display','block');
+    tip.append('div').style('font-weight','600').text(r.market);
+    for (const t of ['Engine '+pct(+r.engine_return)+'% a year, T-bills '+pct(+r.bills_return)+'%', 'Typical worst fall '+pct(+r.typical_fall)+'%', 'Losing years '+r.losing_years+'%', 'Best method, seen afterwards: '+r.best_method+', '+pct(+r.best_return)+'% with a fall of '+pct(+r.best_fall)+'%']) tip.append('div').text(t);
+    const n = ev.currentTarget, h = tip.node().offsetHeight, below = n.offsetTop+n.offsetHeight+4;
+    tip.style('left', Math.max(0,(el.clientWidth-tip.node().offsetWidth)/2)+'px').style('top', (below+h>el.clientHeight ? n.offsetTop-h-4 : below)+'px');
+  };
+  const hide = () => tip.style('display','none');
+  for (const [name, test] of GROUPS) {
+    const g = rows.filter(test); if (!g.length) continue;
+    root.append('div').attr('class','grp').text(name+' ('+g.length+')');
+    const s = root.append('div').selectAll('div').data(g).join('div').attr('class','row').attr('tabindex',0)
+      .on('mouseenter focus click', show).on('mouseleave blur', hide);
+    s.append('div').text(r => r.market);
+    const t = s.append('div').attr('class','track');
+    t.append('div').attr('class','zero').style('left', x(0)+'%');
+    t.append('div').attr('class','bar').style('left', r => x(Math.min(0,r.gap))+'%').style('width', r => Math.max(.6, Math.abs(x(r.gap)-x(0)))+'%').style('background', r => r.gap<0 ? 'var(--cds-chart-status-critical)' : dash.colors[0]);
+    s.append('div').attr('class','num').append('span').attr('data-source','markets').attr('data-field','gap').attr('data-where', r => 'key='+encodeURIComponent(r.key)).text(r => sg(r.gap));
+  }
+};
+dash.draw('mk_btc', bars('Bitcoin')); dash.draw('mk_gold', bars('Gold'));
+const table = (name, src, cells) => dash.draw(name, el => {
+  const d = dash.data(src), n = cells.length;
+  if (d.status!=='ok') { d3.select(el).html('').append('tr').append('td').attr('colspan', n).text(d.status==='error' ? 'This table could not load its data.' : '—'); return; }
+  d3.select(el).html('').selectAll('tr').data(d.data).join('tr').attr('data-key', r => encodeURIComponent(r.key || r.market)).selectAll('td').data(r => cells.map(c => c(r))).join('td').text(v => v);
+});
+table('t_q','quarters',[r=>r.engine, r=>r.direction, r=>r.share, r=>d3.format('+')(+r.pace)]);
+table('t_u','unsolved',[r=>r.market, r=>r.engine, r=>r.result, r=>r.cause, r=>r.needs]);
+const ge = f => r => sg(+r[f])+' ('+pct(+r[f+'_error'])+')';
+table('t_t','tests',[r=>r.engine, r=>r.change, ge('hard'), ge('ordinary'), ge('real'), r=>r.survived, r=>r.why]);
+</script>

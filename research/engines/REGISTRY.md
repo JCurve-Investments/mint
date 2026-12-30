@@ -1,0 +1,3 @@
+# ENGINES-1 registry
+Plan and reads: PREREG.md. One line per form: LEDGER.csv. Every specialist by condition: out_matrix_*.csv. Fixed additions: out_margin_*.csv. Designs: arch_btc2.txt (after repair), arch_gold.txt. Exam: out_exam_* (first look), out_exam2_btc* (after repair). Hostile: out_adv_*, adversary/. Combination: out_combo.txt. Measures: out_stats.json. Review: review/REVIEW.md. Dashboard page and data: dash/. Hidden bank with its builder's notes: exam6/ (SPENT).
+Sizes tried: 15 Bitcoin and 14 gold specialists, 2 selectors in 4 strengths, sticky variants (cycle 2), fixed mixes under two weightings, 2 protections per asset.

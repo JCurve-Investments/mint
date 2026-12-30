@@ -43,3 +43,11 @@ Causes to remove: cost of moving, too many weak specialists, learning only from 
 - By the written rule (two errors in development under both weightings) only the Bitcoin selector learned on made-up markets qualifies, although it already failed on other real markets. It is entered so that the rule is kept, in two strengths: **BS1** (t=.03), **BS2** (t=.1). Holm over two.
 - **Gold: no form qualifies.** Not entered; shown as description only: half E1 half hold (H50), gold selector (S), E1/slow/breakout thirds (T3). Same descriptions for Bitcoin, plus E1 with a quarter hold (H25).
 - Exam: /home/user/exam6, 150 histories a family, hard and ordinary families reported apart; main measure = gain at the same typical fall against a smaller E1, families as units, hard families decide; plus no loss in ordinary ones. Then hostile markets and real prices, once.
+
+## Read of the exam, repair and review (30 Dec 2026)
+- First look (sealed): Bitcoin S1 hard +3.45 (1.98), ordinary -11.3 (4.0); S2 +4.86 (1.01), -2.9 (1.9). Gold: nothing entered.
+- FAULT found by the reviewer: the selector's funding feature was the same day's. Repaired in runw.py and matrix.py; selector learned again. Rerun on fresh histories 200-349 of the same families (bank already open: a correction, not a sealed exam): S1 -.24 (1.79)/-17.97 (4.92); S2 +2.05 (.88)/-8.08 (2.72). Real Bitcoin at equal swing: S2 -7.8 (3.4) since 2015, -10.4 (4.3) since 2020; S1 -11.7 (5.1), -15.8 (7.1). FAILED.
+- Development after the repair (arch_btc2.txt): selector t=.03 +8.0 (1.0) equal, +11.2 (1.5) realistic. Oracle rows unchanged. Hidden direction read: Bitcoin .18, gold .09.
+- Wording corrected after the review: the oracle is NOT an upper bound; "no mix we tried", not "no mix"; the unseen share counts boxes, not danger.
+- Gold averages 50/200 are calendar days (35/138 sessions), a lucky setting: 7.6 a year since 2015 against 6.3 for the middle neighbour. Plan with about 6.
+- Verdict: nothing adopted. The two halves of E1 stay the strongest engines. exam6 is spent.

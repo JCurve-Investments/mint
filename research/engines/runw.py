@@ -5,7 +5,8 @@ def feats(W,w,R):
     F=[mv(q,v,r(L)) for L in(5,20,40,90,200,365)]; vm=s(v).rolling(r(365),min_periods=40).median().bfill().values; F+=[np.log(v/vm),np.log(v/np.r_[np.full(r(30),v[0]),v[:-r(30)]])]
     c=np.abs(np.diff(q,prepend=q[0])); F.append(np.r_[np.zeros(r(40)),np.abs(q[r(40):]-q[:-r(40)])/np.maximum(s(c).rolling(r(40)).sum().values[r(40):],1e-9)])
     x=np.r_[0.,np.diff(np.log(q))]; s5=s(x).rolling(5).sum(); F.append(np.nan_to_num((s5.rolling(r(120)).var()/(5*s(x).rolling(r(120)).var())).values,nan=1.)); z=s(x/np.r_[v[0],v[:-1]]); F.append(np.log(z.rolling(r(60),min_periods=5).apply(lambda u:np.abs(u).max(),raw=True).fillna(2).clip(.3,20).values))
-    F.append(np.log(q/s(q).rolling(r(365),min_periods=1).max().values)/(v*60**.5)); m=s(q).rolling(20); F.append(np.nan_to_num(((q-m.mean())/m.std()).values)); F.append(np.r_[W['fund'],W['fund'][-1]]); F.append(np.r_[W['ir'],W['ir'][-1]])
+    F.append(np.log(q/s(q).rolling(r(365),min_periods=1).max().values)/(v*60**.5)); m=s(q).rolling(20); F.append(np.nan_to_num(((q-m.mean())/m.std()).values)); F.append(np.r_[W['fund'][0],W['fund']])  # yesterday's funding (repair after the review: it was the same day's)
+    F.append(np.r_[W['ir'],W['ir'][-1]])
     n0=len(F)
     for nm in SP(a): e=np.r_[0.,np.cumsum(np.log1p(np.clip(R[nm],-.9,None)))]; d=np.zeros(T+1); L=r(60); d[L:]=e[L:]-e[:-L]; F.append(d)
     return np.array(F,np.float32).T[:T]

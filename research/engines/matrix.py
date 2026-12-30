@@ -1,7 +1,9 @@
 """which specialist earns in which condition: made-up worlds by generator level and by realised quarter; real quarters of Bitcoin, gold, 40 other futures and currencies"""
 import sys,glob; from spec import *; import worlds as Wd,runw,cond,real
 def load(a,b,keys=('Y','M','H','Q')):
-    fs=[np.load(f) for f in sorted(glob.glob(f'/tmp/in/w_{a}_{b}_?.npz'))]; return {k:np.concatenate([f[k] for f in fs]) for k in keys}
+    fs=[np.load(f) for f in sorted(glob.glob(f'/tmp/in/w_{a}_{b}_?.npz'))]; D={k:np.concatenate([f[k] for f in fs]) for k in keys}
+    if 'X' in D and a=='btc': x=D['X']; x[:,1:,13]=x[:,:-1,13].copy()      # stored banks carry the same day's funding: move it one day
+    return D
 def seas(x): return x.std()/len(x)**.5
 if __name__=='__main__':
     pd.set_option('display.width',260,'display.max_columns',40,'display.max_rows',300)
