@@ -133397,7 +133397,7 @@
           "verdict": "flat"
         },
         "checks": {
-          "done": 5,
+          "done": 6,
           "right": 0,
           "wrong": 1,
           "total": 9
@@ -133458,6 +133458,12 @@
           "price": 48740.16,
           "move": 0.45,
           "time": "2026-12-30T06:50:03+00:00",
+          "verdict": "flat"
+        },
+        "d2": {
+          "price": 48429.06,
+          "move": -0.19,
+          "time": "2026-12-30T18:50:03+00:00",
           "verdict": "flat"
         }
       },
@@ -139157,6 +139163,214 @@
         "first_sent_at": "2026-12-30T17:31:40.252013+00:00",
         "sent_state": "rejected"
       }
+    },
+    {
+      "id": "GOLD-20261230-04",
+      "asset": "Gold",
+      "factor": "G2",
+      "factor_name": "Interest rates and Fed decisions",
+      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "official",
+      "proof_reason": "official source: US Federal Reserve",
+      "first_seen": "2026-12-30T19:01:27.830264+00:00",
+      "earliest_report": "2026-12-30T19:00:00+00:00",
+      "last_updated": "2026-12-30T19:01:27.830264+00:00",
+      "words": [
+        "8-9",
+        "committee",
+        "december",
+        "federal",
+        "market",
+        "minut",
+        "open"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "US Federal Reserve",
+          "kind": "official",
+          "site": "federalreserve.gov",
+          "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+          "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+          "published": "2026-12-30T19:00:00+00:00",
+          "found_at": "2026-12-30T19:01:27.830264+00:00",
+          "summary": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+          "factor": "G2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-30T19:01:27.830264+00:00",
+          "note": "new event, first report by US Federal Reserve"
+        },
+        {
+          "time": "2026-12-30T19:01:27.830264+00:00",
+          "note": "new -> confirmed: official source: US Federal Reserve - passed to the Decision agent"
+        },
+        {
+          "time": "2026-12-30T19:01:27.830264+00:00",
+          "note": "confirmed -> alerted: New Fed minutes are a fresh event that could impact gold, so we issue an alert despite unclear direction."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2026-12-09",
+        "date_evidence": "Minutes are for the meeting on December 8\u20119, 2026",
+        "send_alert": true,
+        "impact": "medium",
+        "possible_effect": "risk of price movement",
+        "expected_direction": "unclear",
+        "direction_reason": "minutes do not state whether rates will rise or fall",
+        "alert_title": "Fed minutes released, watch gold",
+        "alert_message": "The Federal Reserve published the minutes of its Dec\u202f8\u20119 meeting. The content can shape expectations for interest rates, which historically affect gold. No price change yet, but markets may react.",
+        "why_it_matters": [
+          "Fed policy guides interest rates",
+          "Interest rates affect gold price"
+        ],
+        "reason": "New Fed minutes are a fresh event that could impact gold, so we issue an alert despite unclear direction.",
+        "time": "2026-12-30T19:01:27.830264+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Gold\nFed minutes released, watch gold\n\nThe Federal Reserve published the minutes of its Dec\u202f8\u20119 meeting. The content can shape expectations for interest rates, which historically affect gold. No price change yet, but markets may react.\n\nMINT's prediction: Gold UP - In three similar past Fed releases, gold rose the next day by +2.5%, +0.2% and +1.5%, showing a modest upward bias when no big surprise was evident.\n\nGold had already moved +0.0% since the first report.\nSources: US Federal Reserve\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 30 Dec 19:01 UTC",
+        "telegram_sent_at": "2026-12-30T19:01:27.830264+00:00"
+      },
+      "outcome": {
+        "start_price": 3512.66,
+        "start_time": "2026-12-30T18:44:50+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.0,
+        "now": {
+          "move": 0.0,
+          "time": "2026-12-30T18:44:50+00:00",
+          "hours": -0.3,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 35 hours window (biggest move so far +0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 3512.66,
+          "start_time": "2026-12-30T19:01:27.830264+00:00",
+          "threshold": 0.77,
+          "window_hours": 34.8,
+          "peak": 0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 35 hours window (biggest move so far +0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "up",
+        "by": "AI + past events",
+        "reason": "In three similar past Fed releases, gold rose the next day by +2.5%, +0.2% and +1.5%, showing a modest upward bias when no big surprise was evident.",
+        "similar": [
+          {
+            "id": "GOLD-20261202-06",
+            "date": "2026-12-02",
+            "title": "FedFAQ: What is the FOMC and when does it meet? The Federal Open Market Committee (FOMC) is the monetary policymaking body of the Federal Reserve System. Learn",
+            "d1": 2.51,
+            "d7": 3.46,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.71
+          },
+          {
+            "id": "GOLD-20261116-02",
+            "date": "2026-11-16",
+            "title": "Chairman Warsh delivers opening remarks at the Federal Reserve\u2019s Productivity and Jobs Task Force Conference: https://www.federalreserve.gov/newsevents/speech/w",
+            "d1": 0.21,
+            "d7": -4.97,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.48
+          },
+          {
+            "id": "GOLD-20261214-12",
+            "date": "2026-12-14",
+            "title": "Federal gov. offices will be closed Dec. 24. Federal Reserve Bank payments and cash services will be open and operating on their regular schedules. See frbservi",
+            "d1": 1.53,
+            "d7": -1.55,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.48
+          }
+        ],
+        "votes": {
+          "up": 1.67,
+          "down": 0
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2026-12-30T19:01:43.797623+00:00",
+          "low": 0.92,
+          "mid": 1.53,
+          "high": 2.14,
+          "window_hours": 34.8,
+          "probability": 0.6,
+          "agree": 3,
+          "similar": 3,
+          "basis": "3 of 3 similar past events moved this way (typical move 1.5%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 1.27,
+          "threshold": 0.77,
+          "floor": 0.52,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": 0
+          },
+          "lens_text": {
+            "volume": "normal: 0.8x a normal day, price -0.7%",
+            "buy_sell": "46% of futures volume in rising hours (24 h); big speculators added 1,256 contracts of bets on a rise (week to 2026-12-21)"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "no signal: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.8,
+            "volume": 0.5,
+            "buy_sell": 0.5
+          },
+          "rule_votes": {
+            "up": 1.67,
+            "down": 0
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "The Federal Reserve released the minutes from its Dec. 8\u20119 meeting, which can change expectations about future interest rates and therefore affect gold.",
+        "what_past_events_show": "In three similar past Fed releases, gold rose the next day by +2.5%, +0.2% and +1.5%, showing a modest upward bias when no big surprise was evident.",
+        "direction": "up",
+        "why": [
+          "Recent comparable Fed communications have been followed by gold gains.",
+          "Without evidence of a hawkish surprise, the market is likely to stay neutral\u2011to\u2011positive for gold."
+        ],
+        "watch_next": "If the minutes reveal higher\u2011than\u2011expected rates or a more hawkish outlook, gold could turn lower instead.",
+        "confidence": "medium",
+        "confidence_reason": "3 of 3 similar past events moved this way",
+        "time": "2026-12-30T19:01:27.830264+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2026-12-30T19:01:47.263820+00:00"
+      }
     }
   ],
   "counter": {
@@ -139263,27 +139477,27 @@
     "BTC-20261228": 4,
     "GOLD-20261229": 12,
     "BTC-20261229": 5,
-    "GOLD-20261230": 3,
+    "GOLD-20261230": 4,
     "BTC-20261230": 4
   },
   "last_run": {
-    "run_time": "2026-12-30T18:55:42.598891+00:00",
+    "run_time": "2026-12-30T19:01:27.830264+00:00",
     "test_mode": false,
-    "stories": 76,
-    "off_topic": 43,
-    "repeats": 32,
-    "new_events": 0,
+    "stories": 83,
+    "off_topic": 47,
+    "repeats": 35,
+    "new_events": 1,
     "joined": 0,
-    "updates_ignored": 1,
+    "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Alert",
@@ -139304,7 +139518,8 @@
           "Alert: Gold ticks up as dollar rally pauses",
           "Alert: Gold price faces a mixed monetary policy landscape in 2027",
           "Alert: Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
-          "Alert: Gold gains on bargain hunting, but firm dollar limits upside"
+          "Alert: Gold gains on bargain hunting, but firm dollar limits upside",
+          "Being checked: Minutes of the Federal Open Market Committee, December 8-9, 2026 (official source: US Federal Reserve)"
         ]
       }
     }
@@ -139329,7 +139544,8 @@
         "Alert: Gold ticks up as dollar rally pauses",
         "Alert: Gold price faces a mixed monetary policy landscape in 2027",
         "Alert: Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
-        "Alert: Gold gains on bargain hunting, but firm dollar limits upside"
+        "Alert: Gold gains on bargain hunting, but firm dollar limits upside",
+        "Alert: Minutes of the Federal Open Market Committee, December 8-9, 2026"
       ]
     }
   },
