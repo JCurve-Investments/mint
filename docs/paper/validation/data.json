@@ -360,6 +360,19 @@
  "decisions": [
   {
    "action": "none",
+   "asset": "Gold",
+   "chosen": null,
+   "event_id": "GOLD-20261229-10",
+   "portfolio": "C",
+   "probability": 0.68,
+   "reason": "no overreaction in time",
+   "selector_reason": null,
+   "stage": "watch-fade",
+   "strategy": "fade",
+   "time": "2026-12-31T15:24:54.179283+00:00"
+  },
+  {
+   "action": "none",
    "asset": "Bitcoin",
    "chosen": null,
    "event_id": "BTC-20261231-01",
@@ -5544,19 +5557,6 @@
    "stage": "watch-confirm",
    "strategy": "confirm",
    "time": "2026-12-14T10:27:13.942026+00:00"
-  },
-  {
-   "action": "none",
-   "asset": "Gold",
-   "chosen": null,
-   "event_id": "GOLD-20261214-03",
-   "portfolio": "C",
-   "probability": 0.55,
-   "reason": "no overreaction in time",
-   "selector_reason": null,
-   "stage": "watch-fade",
-   "strategy": "fade",
-   "time": "2026-12-14T10:27:13.942026+00:00"
   }
  ],
  "equity_curves": {
@@ -6027,7 +6027,7 @@
    ],
    [
     "2026-12-31",
-    9899.4844
+    9857.9494
    ]
   ]
  },
@@ -7322,7 +7322,7 @@
     "avg_win": null,
     "closed_trades": 0,
     "costs_share_of_gross": null,
-    "equity": 9899.48,
+    "equity": 9857.95,
     "fees": 4.98,
     "funding": -36.9,
     "gross_pnl": 0,
@@ -7333,8 +7333,8 @@
     "net_pnl_closed": 0,
     "open_positions": 2,
     "profit_factor": null,
-    "return_pct": -1.005,
-    "sharpe_daily_annualised": -1.271,
+    "return_pct": -1.421,
+    "sharpe_daily_annualised": -1.479,
     "slippage_cost": 4.87,
     "win_rate": null
    }
@@ -7346,8 +7346,8 @@
     "rank_vs_random_entry_pct": 20.0,
     "vs_random_entry": {
      "ci95": [
-      -886.19,
-      202.04
+      -890.06,
+      228.56
      ],
      "clusters": 23,
      "diff_total": -318.21
@@ -7359,8 +7359,8 @@
     "rank_vs_random_entry_pct": 8.0,
     "vs_random_entry": {
      "ci95": [
-      -931.8,
-      -77.03
+      -962.51,
+      -77.97
      ],
      "clusters": 25,
      "diff_total": -493.82
@@ -7372,8 +7372,8 @@
     "rank_vs_random_entry_pct": 56.0,
     "vs_random_entry": {
      "ci95": [
-      -329.35,
-      311.73
+      -319.7,
+      304.18
      ],
      "clusters": 23,
      "diff_total": 15.08
@@ -7385,8 +7385,8 @@
     "rank_vs_random_entry_pct": 16.0,
     "vs_random_entry": {
      "ci95": [
-      -834.13,
-      90.95
+      -850.78,
+      75.27
      ],
      "clusters": 25,
      "diff_total": -352.84
@@ -7398,16 +7398,16 @@
    "rank_vs_random_selectors_pct": 36.0,
    "vs_equal_mix_ABC": {
     "ci95": [
-     -448.11,
-     258.17
+     -443.39,
+     250.73
     ],
     "clusters": 22,
     "diff_total": -87.19
    },
    "vs_random_selectors": {
     "ci95": [
-     -351.54,
-     322.22
+     -349.06,
+     305.03
     ],
     "clusters": 30,
     "diff_total": -14.67
@@ -7559,7 +7559,7 @@
   "taker": 0.0005,
   "tier": "Tier 1 (30-day futures volume under $5M)"
  },
- "generated": "2026-12-31T15:04:40.316647+00:00",
+ "generated": "2026-12-31T15:25:02.523157+00:00",
  "health": {
   "assets": {
    "Bitcoin": "ok",
@@ -7569,20 +7569,20 @@
   "freshness": {
    "Bitcoin": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.53,
+    "last_closed_candle_lag_min": 0.9,
     "minute_candles": 360
    },
    "Gold": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.53,
+    "last_closed_candle_lag_min": 0.9,
     "minute_candles": 360
    }
   },
-  "run_id": "b1eb92edea",
-  "time": "2026-12-31T15:04:31.730470+00:00",
+  "run_id": "a60b7c2754",
+  "time": "2026-12-31T15:24:54.179283+00:00",
   "warnings": []
  },
- "last_run": "2026-12-31T15:04:31.730470+00:00",
+ "last_run": "2026-12-31T15:24:54.179283+00:00",
  "mode": "validation",
  "open_positions": [
   {
@@ -7673,22 +7673,22 @@
   "checks": [
    {
     "check": "State file valid (checksum, schema)",
-    "evidence": "seq 6296, last run 2026-12-31T15:04:31.730470+00:00",
+    "evidence": "seq 6300, last run 2026-12-31T15:24:54.179283+00:00",
     "result": "PASS"
    },
    {
     "check": "Ledger: no duplicate ids, no corrupt lines",
-    "evidence": "9708 records, 0 duplicate ids, 0 unreadable lines",
+    "evidence": "9719 records, 0 duplicate ids, 0 unreadable lines",
     "result": "PASS"
    },
    {
     "check": "Workflow: runs every ~5 min, few gaps",
-    "evidence": "6296 runs over 532.5 h; gaps >10 min: 24 (max 18.2 min); median gap 5.0 min",
+    "evidence": "6300 runs over 532.8 h; gaps >10 min: 24 (max 18.2 min); median gap 5.0 min",
     "result": "PASS"
    },
    {
     "check": "Workflow: runs without data errors",
-    "evidence": "3 of 6296 runs had errors",
+    "evidence": "3 of 6300 runs had errors",
     "result": "PASS"
    },
    {
@@ -7698,7 +7698,7 @@
    },
    {
     "check": "Data freshness: 1-minute candles current at decision time",
-    "evidence": "12586 checks; max lag 1.00 min; 0 over the limit",
+    "evidence": "12594 checks; max lag 1.00 min; 0 over the limit",
     "result": "PASS"
    },
    {
@@ -7738,7 +7738,7 @@
    },
    {
     "check": "Every decision (including no-trade) has a recorded reason",
-    "evidence": "5522 decisions, 0 without a reason",
+    "evidence": "5533 decisions, 0 without a reason",
     "result": "PASS"
    },
    {
@@ -7748,7 +7748,7 @@
    },
    {
     "check": "Dashboard matches state and ledger",
-    "evidence": "equity checked for 5 portfolios at the page's own run time, mismatches []; closed-trade counts as of that time: 55 match, mismatches []; page 6 min behind state (limit 35)",
+    "evidence": "equity checked for 5 portfolios at the page's own run time, mismatches []; closed-trade counts as of that time: 55 match, mismatches []; page 20 min behind state (limit 35)",
     "result": "PASS"
    },
    {
@@ -7883,7 +7883,7 @@
    },
    {
     "check": "Scenario: Portfolio C made at least one decision",
-    "evidence": "occurred 151 time(s)",
+    "evidence": "occurred 152 time(s)",
     "result": "VERIFIED"
    },
    {
@@ -7897,7 +7897,7 @@
     "result": "VERIFIED"
    }
   ],
-  "time": "2026-12-31T15:04:36.248789+00:00"
+  "time": "2026-12-31T15:24:58.441598+00:00"
  },
  "signals": [
   {
