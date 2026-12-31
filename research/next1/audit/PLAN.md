@@ -1,0 +1,8 @@
+# Audit plan (31 December 2026)
+Reading of the records, plus small recomputations (folder x). All use data already seen by the project; none is offered as new proof.
+Done before this plan was written, as checks of claims on file: second gold token (x/xaut_check.py, the study's own unfinished file), FG-XFUND again (x/xfund.py), rank of the gold pair before and after 2015 (x/gold.py), floor on fused halves (x/floor.py, floor2.py), cash for cheaper gold (x/cash.py), funding by year (x/hedge.py), blind error for several coins (x/power_coins.py).
+**One test, written before running: portD (cut the whole account when its expected swing is above its own past mean, between .75 and 1; never up).** Reason to look again: institute/PREREG.md says made-up markets lack what real prices showed (less reward per swing in wild times, even after sizing), so the simulator could not judge it. Form unchanged from institute/rules5.py overlay (half-life 20, step .1).
+- Markets: daily contracts of coins except Bitcoin, dead ones in, at least 730 days (July 2020 on); futures, currencies and indexes except gold (2006 on). Each market takes Bitcoin's place beside the real gold half. Coins: Bitcoin's five lengths, 40% target. Others: same form in sessions, target 12%.
+- Measure: gain at equal swing in points per 13% account swing, average over markets of the same day, errors by 91-day blocks of dates.
+- Pass: above two errors in both groups pooled with equal weight, and not below zero in either. Power first, from data with the mean removed.
+Power (seen before the result): error .28 for both groups; a true gain of .7 is found about 7 times in 10.
