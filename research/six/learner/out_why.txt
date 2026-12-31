@@ -1,0 +1,58 @@
+kinds {'share': 128, 'other': 76, 'bench': 3, 'gold': 1, 'gold_like': 1}
+
+1. leave one share out (its money to F at the start), form A
+all exam | without C | markets 209, blocks 15 | gain +0.73 (0.13) | held +0.49 (0.10) | fix -0.20 (0.06) | small +0.86 (0.18) | plain +0.84 (0.16) | years up 14 | on F 0.84 | low 0.929 | fall ratio 0.98
+all exam | without H | markets 209, blocks 15 | gain +0.04 (0.03) | held -0.20 (0.03) | fix -0.03 (0.01) | small +0.04 (0.03) | plain +0.03 (0.04) | years up 9 | on F 0.92 | low 0.929 | fall ratio 0.97
+all exam | without S | markets 209, blocks 15 | gain +0.73 (0.13) | held +0.49 (0.10) | fix -0.21 (0.07) | small +0.85 (0.18) | plain +0.84 (0.16) | years up 14 | on F 0.84 | low 0.928 | fall ratio 0.97
+all exam | without O | markets 209, blocks 15 | gain +0.71 (0.13) | held +0.47 (0.11) | fix -0.21 (0.07) | small +0.81 (0.17) | plain +0.80 (0.15) | years up 14 | on F 0.85 | low 0.927 | fall ratio 0.96
+
+2. where the money sits at the end, mean over exam markets
+A share {'F': np.float64(0.729), 'C': np.float64(0.011), 'H': np.float64(0.21), 'S': np.float64(0.015), 'O': np.float64(0.035)}
+A other {'F': np.float64(0.853), 'C': np.float64(0.033), 'H': np.float64(0.056), 'S': np.float64(0.026), 'O': np.float64(0.033)}
+C share {'F': np.float64(0.853), 'C': np.float64(0.022), 'H': np.float64(0.074), 'S': np.float64(0.023), 'O': np.float64(0.028)}
+C other {'F': np.float64(0.876), 'C': np.float64(0.03), 'H': np.float64(0.041), 'S': np.float64(0.026), 'O': np.float64(0.028)}
+P share {'F': np.float64(0.504), 'C': np.float64(0.005), 'H': np.float64(0.48), 'S': np.float64(0.005), 'O': np.float64(0.005)}
+P other {'F': np.float64(0.636), 'C': np.float64(0.008), 'H': np.float64(0.338), 'S': np.float64(0.008), 'O': np.float64(0.011)}
+
+3. placebo: every market gets the mean weights of all markets of its kind that day (A), so nothing of its own is learnt
+exam | A | markets 209, blocks 15 | gain +0.73 (0.13) | held +0.49 (0.11) | fix -0.22 (0.07) | small +0.85 (0.18) | plain +0.83 (0.16) | years up 14 | on F 0.83 | low 0.904 | fall ratio 0.96
+exam | placebo | markets 209, blocks 15 | gain +0.81 (0.14) | held +0.57 (0.11) | fix -0.10 (0.06) | small +0.91 (0.20) | plain +0.84 (0.15) | years up 14 | on F 0.82 | low 1.000 | fall ratio 0.94
+shares | A | markets 128, blocks 15 | gain +1.04 (0.18) | held +0.77 (0.15) | fix -0.28 (0.09) | small +1.25 (0.24) | plain +1.18 (0.21) | years up 14 | on F 0.80 | low 0.938 | fall ratio 0.96
+shares | placebo | markets 128, blocks 15 | gain +1.16 (0.19) | held +0.89 (0.16) | fix -0.15 (0.09) | small +1.35 (0.27) | plain +1.24 (0.22) | years up 14 | on F 0.78 | low 1.000 | fall ratio 0.93
+not shares | A | markets 81, blocks 15 | gain +0.25 (0.08) | held +0.05 (0.05) | fix -0.11 (0.04) | small +0.22 (0.11) | plain +0.29 (0.08) | years up 13 | on F 0.89 | low 0.904 | fall ratio 0.96
+not shares | placebo | markets 81, blocks 15 | gain +0.25 (0.06) | held +0.06 (0.03) | fix -0.03 (0.02) | small +0.22 (0.09) | plain +0.23 (0.06) | years up 13 | on F 0.88 | low 1.000 | fall ratio 0.95
+A less placebo -0.08 (0.03)
+
+4. by the later luck of plain holding (hindsight, exam years): gain of A
+                  mean  count
+(-0.816, 5.315]   0.08     53
+(5.315, 8.087]    0.49     52
+(8.087, 10.595]   0.87     52
+(10.595, 16.507]  1.50     52
+half holding beats the engine on 0.96 of exam markets; shares 1.0
+
+5. P less C, exam +1.03 (0.29) without shares +0.44 (0.37)
+
+6. decay planted from 2015: F and S (half) and O get mean excess zero on every market
+A money on the engine Jan 2015, 16, 18, 20, 23, mid 25 [0.85 0.84 0.83 0.81 0.79 0.78] markets under half at the end 0.09
+B money on the engine Jan 2015, 16, 18, 20, 23, mid 25 [0.89 0.88 0.88 0.88 0.87 0.87] markets under half at the end 0.0
+C money on the engine Jan 2015, 16, 18, 20, 23, mid 25 [0.89 0.89 0.88 0.88 0.87 0.87] markets under half at the end 0.0
+P money on the engine Jan 2015, 16, 18, 20, 23, mid 25 [0.61 0.61 0.52 0.51 0.57 0.57] markets under half at the end 0.53
+BET money on the engine Jan 2015, 16, 18, 20, 23, mid 25 [0.9  0.89 0.92 0.91 0.94 0.94] markets under half at the end 0.01
+BET P money on the engine Jan 2015, 16, 18, 20, 23, mid 25 [0.97 0.87 0.97 0.92 0.91 0.87] markets under half at the end 0.03
+planted | A | markets 209, blocks 10 | gain +0.96 (0.17) | held +0.76 (0.14) | fix -0.24 (0.10) | small +1.08 (0.29) | plain +1.07 (0.23) | years up 10 | on F 0.81 | low 0.904 | fall ratio 0.97
+planted | B | markets 209, blocks 10 | gain +0.49 (0.10) | held +0.29 (0.06) | fix -0.14 (0.05) | small +0.50 (0.17) | plain +0.49 (0.10) | years up 9 | on F 0.88 | low 0.857 | fall ratio 0.96
+planted | C | markets 209, blocks 10 | gain +0.49 (0.10) | held +0.29 (0.06) | fix -0.14 (0.05) | small +0.50 (0.17) | plain +0.49 (0.10) | years up 9 | on F 0.88 | low 0.900 | fall ratio 0.96
+planted | P | markets 209, blocks 10 | gain +1.91 (0.45) | held +1.71 (0.41) | fix -0.69 (0.38) | small +2.87 (0.87) | plain +2.87 (0.90) | years up 9 | on F 0.56 | low 0.889 | fall ratio 1.11
+planted | BET | markets 209, blocks 10 | gain -0.22 (0.07) | held -0.42 (0.09) | fix -0.22 (0.07) | small -0.16 (0.05) | plain -0.17 (0.12) | years up 2 | on F 0.92 | low 0.899 | fall ratio 1.00
+planted | BET P | markets 209, blocks 10 | gain -0.26 (0.05) | held -0.46 (0.07) | fix -0.26 (0.05) | small -0.24 (0.06) | plain -0.25 (0.09) | years up 0 | on F 0.92 | low 0.900 | fall ratio 0.96
+
+7. MINT, half and half, daily
+A 2015 gain equal swing -0.13 (0.24) above held -0.11 (0.06) fall 9.73 frozen 9.54 return 24.2 24.6
+A 2020 gain equal swing -0.12 (0.09) above held -0.06 (0.03) fall 7.3 frozen 7.09 return 22.3 22.6
+B 2015 gain equal swing -0.13 (0.25) above held -0.11 (0.04) fall 9.7 frozen 9.54 return 24.1 24.6
+B 2020 gain equal swing -0.14 (0.09) above held -0.07 (0.03) fall 7.25 frozen 7.09 return 22.1 22.6
+C 2015 gain equal swing -0.13 (0.25) above held -0.11 (0.04) fall 9.7 frozen 9.54 return 24.1 24.6
+C 2020 gain equal swing -0.14 (0.09) above held -0.07 (0.03) fall 7.25 frozen 7.09 return 22.1 22.6
+BET 2015 gain equal swing -0.28 (0.36) above held -0.26 (0.36) fall 9.4 frozen 9.54 return 24.0 24.6
+BET 2020 gain equal swing -0.01 (0.02) above held +0.05 (0.10) fall 7.05 frozen 7.09 return 22.6 22.6
