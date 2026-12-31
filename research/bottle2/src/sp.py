@@ -1,0 +1,2 @@
+import sys; src=open('/tmp/bk/src/dl.py').read().replace('futures/um','spot').replace('/tmp/bk/um/zip/','/tmp/bk/sp/zip/').replace("s.endswith('USDT') and s not in bad and '_' not in s","(s.endswith('USDT') or s.endswith('BTC')) and not any(x in s for x in('UPUSDT','DOWNUSDT','BULL','BEAR','USDS','TUSD','PAX','USDC','BUSD'))").replace("'2020-01'<=k[-11:-4]<='2025-06'","'2017-10'<=k[-11:-4]<='2020-06'")
+import os; os.makedirs('/tmp/bk/sp/zip',exist_ok=True); exec(src)
