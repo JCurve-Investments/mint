@@ -8,3 +8,5 @@ Per snapshot, expiry nearest 30 days (20 to 45): volatility from mid prices by B
 Total cost = C2 + C3. Usable quote: bid above 0, ask above bid. Under 8 usable strikes the snapshot is void.
 **Marks (median over days, at least 40 trading days):** at or under 1: cheap enough to go on. At or over 2.1: closed. Between: cannot tell.
 A snapshot outside 09:45 to 15:45 New York is stale: reported as such, never counted towards the 40.
+## Amendment 1 (1 January 2027, after one stale reading that does not count: book .79, index gap 2.57)
+Readings on Mondays and Thursdays near 13:10 New York, 20 counted readings instead of 40 days, because widths change slowly. Marks unchanged. Early stop after 10 counted readings only if all are on the same side of a mark.
