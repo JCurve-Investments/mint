@@ -6059,7 +6059,7 @@
    ],
    [
     "2027-01-01",
-    9738.3376
+    9729.6946
    ]
   ]
  },
@@ -7354,7 +7354,7 @@
     "avg_win": null,
     "closed_trades": 0,
     "costs_share_of_gross": null,
-    "equity": 9738.34,
+    "equity": 9729.69,
     "fees": 4.98,
     "funding": -38.46,
     "gross_pnl": 0,
@@ -7365,8 +7365,8 @@
     "net_pnl_closed": 0,
     "open_positions": 2,
     "profit_factor": null,
-    "return_pct": -2.617,
-    "sharpe_daily_annualised": -2.027,
+    "return_pct": -2.703,
+    "sharpe_daily_annualised": -2.068,
     "slippage_cost": 4.87,
     "win_rate": null
    }
@@ -7378,8 +7378,8 @@
     "rank_vs_random_entry_pct": 20.0,
     "vs_random_entry": {
      "ci95": [
-      -879.61,
-      217.56
+      -920.79,
+      235.0
      ],
      "clusters": 23,
      "diff_total": -318.21
@@ -7391,8 +7391,8 @@
     "rank_vs_random_entry_pct": 8.0,
     "vs_random_entry": {
      "ci95": [
-      -930.84,
-      -92.62
+      -953.31,
+      -110.25
      ],
      "clusters": 25,
      "diff_total": -493.82
@@ -7404,8 +7404,8 @@
     "rank_vs_random_entry_pct": 56.0,
     "vs_random_entry": {
      "ci95": [
-      -333.88,
-      310.59
+      -349.8,
+      309.95
      ],
      "clusters": 23,
      "diff_total": 15.08
@@ -7417,8 +7417,8 @@
     "rank_vs_random_entry_pct": 16.0,
     "vs_random_entry": {
      "ci95": [
-      -811.0,
-      75.49
+      -856.42,
+      72.95
      ],
      "clusters": 25,
      "diff_total": -352.84
@@ -7430,16 +7430,16 @@
    "rank_vs_random_selectors_pct": 36.0,
    "vs_equal_mix_ABC": {
     "ci95": [
-     -439.17,
-     263.61
+     -440.88,
+     247.58
     ],
     "clusters": 22,
     "diff_total": -87.19
    },
    "vs_random_selectors": {
     "ci95": [
-     -346.47,
-     302.47
+     -334.37,
+     310.92
     ],
     "clusters": 30,
     "diff_total": -14.67
@@ -7591,7 +7591,7 @@
   "taker": 0.0005,
   "tier": "Tier 1 (30-day futures volume under $5M)"
  },
- "generated": "2027-01-01T03:03:24.306133+00:00",
+ "generated": "2027-01-01T03:39:12.412678+00:00",
  "health": {
   "assets": {
    "Bitcoin": "ok",
@@ -7601,20 +7601,20 @@
   "freshness": {
    "Bitcoin": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.33,
+    "last_closed_candle_lag_min": 0.11,
     "minute_candles": 360
    },
    "Gold": {
     "hourly_candles": 191,
-    "last_closed_candle_lag_min": 0.33,
+    "last_closed_candle_lag_min": 0.11,
     "minute_candles": 360
    }
   },
-  "run_id": "c01aa5509f",
-  "time": "2027-01-01T03:03:19.849021+00:00",
+  "run_id": "ca820991d6",
+  "time": "2027-01-01T03:39:06.415065+00:00",
   "warnings": []
  },
- "last_run": "2027-01-01T03:03:19.849021+00:00",
+ "last_run": "2027-01-01T03:39:06.415065+00:00",
  "mode": "validation",
  "open_positions": [
   {
@@ -7705,7 +7705,7 @@
   "checks": [
    {
     "check": "State file valid (checksum, schema)",
-    "evidence": "seq 6435, last run 2027-01-01T03:03:19.849021+00:00",
+    "evidence": "seq 6441, last run 2027-01-01T03:39:06.415065+00:00",
     "result": "PASS"
    },
    {
@@ -7715,12 +7715,12 @@
    },
    {
     "check": "Workflow: runs every ~5 min, few gaps",
-    "evidence": "6435 runs over 544.4 h; gaps >10 min: 24 (max 18.2 min); median gap 5.0 min",
+    "evidence": "6441 runs over 545.0 h; gaps >10 min: 25 (max 18.2 min); median gap 5.0 min",
     "result": "PASS"
    },
    {
     "check": "Workflow: runs without data errors",
-    "evidence": "3 of 6435 runs had errors",
+    "evidence": "3 of 6441 runs had errors",
     "result": "PASS"
    },
    {
@@ -7730,7 +7730,7 @@
    },
    {
     "check": "Data freshness: 1-minute candles current at decision time",
-    "evidence": "12864 checks; max lag 1.00 min; 0 over the limit",
+    "evidence": "12876 checks; max lag 1.00 min; 0 over the limit",
     "result": "PASS"
    },
    {
@@ -7780,8 +7780,8 @@
    },
    {
     "check": "Dashboard matches state and ledger",
-    "evidence": "equity checked for 5 portfolios at the page's own run time, mismatches []; closed-trade counts as of that time: 55 match, mismatches []; page 30 min behind state (limit 35)",
-    "result": "PASS"
+    "evidence": "equity checked for 5 portfolios at the page's own run time, mismatches []; closed-trade counts as of that time: 55 match, mismatches []; page 36 min behind state (limit 35)",
+    "result": "FAIL"
    },
    {
     "check": "Long and short trades: P&L arithmetic (gross = side x price move x qty; net = gross - fees + funding)",
@@ -7790,7 +7790,7 @@
    },
    {
     "check": "Market data accuracy: Kraken vs MINT's independent price source (within 1.5%)",
-    "evidence": "Bitcoin: 1074 comparisons, median -0.019%, max |1.015|%; Gold: 1073 comparisons, median -0.004%, max |0.682|% (gold perp tracks PAX Gold; small basis expected)",
+    "evidence": "Bitcoin: 1075 comparisons, median -0.019%, max |1.015|%; Gold: 1073 comparisons, median -0.004%, max |0.682|% (gold perp tracks PAX Gold; small basis expected)",
     "result": "PASS"
    },
    {
@@ -7895,7 +7895,7 @@
    },
    {
     "check": "Scenario: Missed GitHub run (gap over 10 minutes)",
-    "evidence": "occurred 24 time(s)",
+    "evidence": "occurred 25 time(s)",
     "result": "VERIFIED"
    },
    {
@@ -7929,7 +7929,7 @@
     "result": "VERIFIED"
    }
   ],
-  "time": "2027-01-01T03:03:22.110956+00:00"
+  "time": "2027-01-01T03:39:10.173857+00:00"
  },
  "signals": [
   {
