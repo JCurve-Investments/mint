@@ -1,0 +1,47 @@
+income              MINT  share strength  carry  index dips  bitcoin dips  coin momentum  month end  breadth trend  catastrophe  mergers  floating notes  funding gap
+active_wk           0.91            0.97   0.98        0.78          0.25           0.98       0.41           0.98         0.94     0.98            0.86         0.96
+wk_SPY              0.11           -0.13   0.17        0.40          0.08          -0.03       0.07           0.45         0.09     0.53            0.46         0.13
+active_SPY          0.11           -0.13   0.17        0.49          0.19          -0.03       0.10           0.45         0.10     0.53            0.48         0.14
+mth_SPY             0.24           -0.38   0.13        0.41          0.12          -0.15       0.02           0.43         0.26     0.38            0.47         0.11
+nextwk_SPY          0.06           -0.07   0.10        0.05         -0.04          -0.02       0.01          -0.01         0.05     0.00            0.00         0.08
+panic_SPY          -0.20            0.11  -0.37       -0.89         -0.22           0.09      -0.07          -0.87        -0.27    -0.98           -0.69        -0.50
+wk_BTC              0.68           -0.01   0.02        0.11          0.18          -0.16       0.03           0.22         0.03     0.03            0.09         0.08
+active_BTC          0.71           -0.01   0.02        0.11          0.41          -0.16       0.05           0.22         0.03     0.03            0.10         0.08
+mth_BTC             0.76           -0.07   0.05        0.21          0.17          -0.03       0.06           0.25         0.11     0.05            0.25         0.22
+nextwk_BTC          0.16            0.01   0.04        0.09         -0.06           0.06       0.01           0.05         0.04     0.12            0.18         0.13
+panic_BTC          -0.91           -0.05  -0.12       -0.18         -0.40           0.33      -0.10          -0.28        -0.13    -0.15           -0.28        -0.01
+active_in_SPYpanic  0.84            0.98   1.00        0.80          0.25           0.98       0.43           1.00         0.92     0.98            0.94         0.94
+crash8_mean_z      -0.41           -0.09  -1.33       -1.82         -0.17          -0.04      -1.38          -2.55        -0.18    -2.05           -3.55        -1.59
+Daily alignment: correlation of daily income with SPY same day / previous day / next day
+  index dips [np.float64(0.06), np.float64(0.41), np.float64(0.02)]
+  breadth trend [np.float64(0.35), np.float64(0.04), np.float64(0.01)]
+  mergers [np.float64(0.56), np.float64(-0.09), np.float64(-0.07)]
+  floating notes [np.float64(0.35), np.float64(-0.11), np.float64(-0.15)]
+  catastrophe [np.float64(0.05), np.float64(-0.01), np.float64(0.01)]
+  carry [np.float64(0.24), np.float64(-0.04), np.float64(-0.02)]
+  month end [np.float64(0.03), np.float64(0.01), np.float64(-0.01)]
+  MINT v BTC [np.float64(0.54), np.float64(0.18), np.float64(-0.01)]
+week end-day sensitivity, corr with SPY:
+       MINT  share strength  carry  index dips  bitcoin dips  coin momentum  month end  breadth trend  catastrophe  mergers  floating notes  funding gap
+W-MON  0.14           -0.16   0.25        0.40          0.08          -0.13       0.09           0.41         0.05     0.55            0.52         0.14
+W-WED  0.13           -0.18   0.24        0.35          0.09          -0.13      -0.05           0.47         0.01     0.48            0.37         0.12
+W-FRI  0.11           -0.13   0.17        0.40          0.08          -0.03       0.07           0.45         0.09     0.53            0.46         0.13
+9 long weeks 509 naive/noise-corrected/VAR count (np.float64(7.7), np.float64(7.8), np.float64(5.3)) | monthly 117 (np.float64(7.3), np.float64(7.6), np.float64(6.3)) | active-only filler: worst SPY fifth (np.float64(6.9), np.float64(7.2), np.float64(4.2)) | random fifth [7.3 7.7 5.8]
+    worst 0.1 51 moves from normal mean: PR 5.1 VAR 3.1
+    worst 0.05 26 moves from normal mean: PR 4.0 VAR 2.7
+    share of basket variance: weekly sd 0.43 of one income (independent would be 0.33); mean basket z in SPY worst 26 weeks -1.63; excl MINT v MINT corr 0.11
+12 since 2020 weeks 271 naive/noise-corrected/VAR count (np.float64(11.0), np.float64(11.3), np.float64(8.2)) | monthly 63 (np.float64(9.5), np.float64(10.7), np.float64(9.8)) | active-only filler: worst SPY fifth (np.float64(9.7), np.float64(11.1), np.float64(7.6)) | random fifth [ 9.6 11.   9.2]
+    worst 0.1 28 moves from normal mean: PR 6.7 VAR 5.2
+    worst 0.05 14 moves from normal mean: PR 4.8 VAR 4.5
+    share of basket variance: weekly sd 0.35 of one income (independent would be 0.29); mean basket z in SPY worst 26 weeks -0.82; excl MINT v MINT corr 0.10
+9 long weeks with 3+ incomes down >1 sd: 26 expected if unrelated 11.8 95th 17.0 dates ['2020-02-28', '2020-03-13', '2020-03-20', '2021-02-26', '2023-03-17', '2024-04-19', '2025-04-04']
+without index-exposed (dips,mergers,breadth,notes) weeks with 3+ incomes down >1 sd: 4 expected if unrelated 1.9 95th 4.0 dates []
+Clusters: number of separate episodes in SPY worst 51 weeks (gap>4 weeks): 24
+            income yard   corr  panic_z  beyond_line  beyond_se  p_extra  holm_extra
+1             MINT  BTC  0.713   -0.947        0.387      0.082    0.000       0.000
+22     funding gap  SPY  0.133   -0.502       -0.263      0.104    0.011       0.263
+19         mergers  BTC  0.028   -0.251       -0.198      0.103    0.055       1.000
+5            carry  BTC -0.010   -0.149       -0.167      0.123    0.175       1.000
+2   share strength  SPY -0.129    0.110       -0.138      0.114    0.226       1.000
+13       month end  BTC  0.042   -0.265       -0.186      0.164    0.257       1.000
+typical smallest visible extra panic effect (2.8 se): 0.35 sd

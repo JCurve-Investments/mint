@@ -1,0 +1,67 @@
+panel ends 2025-06-30
+
+ GOLD 8 drivers n 891 R2 0.296 adj 0.290 left-out-year 0.228
+       dollar  real10  infl10    y2  shares   vix  credit   oil
+link    -0.48   -0.33    0.07 -0.27    0.15 -0.09    0.06  0.18
+%/sd    -1.17   -0.79    0.18 -0.65    0.36 -0.23    0.15  0.44
+share   17.10    5.10    0.30  3.50    0.80  0.30    0.40  2.00
+   with Fed broad dollar adj R2 0.269; dollar link -0.43
+
+ BTC 7 drivers n 286 R2 0.272 adj 0.253 left-out-year 0.208
+       tech   vix  dollar  real10  infl10    y2  GOLD
+link   0.42 -0.33   -0.26   -0.28    0.34 -0.08  0.17
+%/sd   3.64 -2.87   -2.22   -2.41    2.92 -0.72  1.45
+share  8.20  4.10    3.20    2.50    7.80  0.70  0.70
+   with Fed broad dollar adj R2 0.258; dollar link -0.32
+
+ BTC 8 drivers n 286 R2 0.391 adj 0.374 left-out-year 0.318
+       tech   vix  dollar  real10  infl10    y2  GOLD  funding
+link   0.42 -0.33   -0.26   -0.28    0.34 -0.08  0.17     0.42
+%/sd   3.64 -2.87   -2.22   -2.41    2.92 -0.72  1.45     3.63
+share  8.00  3.90    3.00    2.30    6.70  0.60  0.70    13.90
+   with Fed broad dollar adj R2 0.375; dollar link -0.32
+
+BTC outside share by window, week end-day and driver set (adjusted R2)
+7 outside W-MON 2020-22 27.9 | ex spring 2020 22.6 | 2023-25H1 14.5 | 2024-25H1 22.6
+7 outside W-TUE 2020-22 29.1 | ex spring 2020 24.8 | 2023-25H1 12.5 | 2024-25H1 22.1
+7 outside W-WED 2020-22 33.1 | ex spring 2020 26.0 | 2023-25H1 3.4 | 2024-25H1 10.9
+7 outside W-THU 2020-22 22.6 | ex spring 2020 17.3 | 2023-25H1 11.1 | 2024-25H1 3.0
+7 outside W-FRI 2020-22 14.7 | ex spring 2020 9.0 | 2023-25H1 3.0 | 2024-25H1 -2.1
+tech only W-MON 2020-22 19.2 | ex spring 2020 13.2 | 2023-25H1 10.4 | 2024-25H1 19.8
+tech only W-TUE 2020-22 23.1 | ex spring 2020 19.8 | 2023-25H1 10.0 | 2024-25H1 19.4
+tech only W-WED 2020-22 24.2 | ex spring 2020 18.2 | 2023-25H1 3.5 | 2024-25H1 11.7
+tech only W-THU 2020-22 21.2 | ex spring 2020 14.8 | 2023-25H1 4.0 | 2024-25H1 6.8
+tech only W-FRI 2020-22 9.5 | ex spring 2020 7.8 | 2023-25H1 3.3 | 2024-25H1 1.6
+tech,vix,dollar W-MON 2020-22 23.2 | ex spring 2020 16.0 | 2023-25H1 13.7 | 2024-25H1 25.3
+tech,vix,dollar W-TUE 2020-22 22.7 | ex spring 2020 19.4 | 2023-25H1 11.6 | 2024-25H1 21.1
+tech,vix,dollar W-WED 2020-22 24.6 | ex spring 2020 18.0 | 2023-25H1 4.9 | 2024-25H1 11.1
+tech,vix,dollar W-THU 2020-22 20.6 | ex spring 2020 14.2 | 2023-25H1 5.6 | 2024-25H1 5.4
+tech,vix,dollar W-FRI 2020-22 10.1 | ex spring 2020 7.2 | 2023-25H1 2.4 | 2024-25H1 0.2
+7 drivers boot 5-95%: 2020-22 [0.2 0.5] 2023-25 [-0.01  0.21] (biased up by resampling)
+1 drivers boot 5-95%: 2020-22 [0.1  0.39] 2023-25 [-0.01  0.14] (biased up by resampling)
+era difference 0.296, one-sided block permutation p 0.035
+daily adj R2 2020 2022 0.182
+daily adj R2 2023 2025 0.122
+tech link by year, weekly mean over 5 week-ends {2020: np.float64(0.5), 2021: np.float64(0.15), 2022: np.float64(0.58), 2023: np.float64(0.08), 2024: np.float64(0.26), 2025: np.float64(0.57)}
+
+NEXT WEEK: this week -> next week (non-overlapping), HAC-free t since no overlap; expanding out-of-sample R2 against mean
+GOLD driver, mean link over 5 week-ends, min, max, se
+dollar  0.009 -0.062  0.045 0.034
+real10 -0.050 -0.078 -0.003 0.034
+infl10 -0.007 -0.041  0.070 0.034
+    y2 -0.061 -0.090 -0.037 0.034
+shares -0.041 -0.078  0.035 0.034
+   vix  0.038 -0.029  0.098 0.034
+credit -0.014 -0.044  0.008 0.034
+   oil -0.055 -0.091  0.003 0.034
+  all drivers OOS R2 -0.049; heavy shrink (ridge 5n) 0.0017; top driver -0.005
+BTC driver, mean link over 5 week-ends, min, max, se
+   tech  0.043 -0.017  0.078 0.059
+    vix -0.059 -0.097 -0.036 0.059
+ dollar  0.024  0.014  0.036 0.059
+ real10 -0.019 -0.070  0.060 0.059
+ infl10  0.008 -0.019  0.038 0.059
+     y2 -0.038 -0.119 -0.001 0.059
+   GOLD -0.066 -0.093 -0.024 0.059
+funding  0.005 -0.073  0.056 0.059
+  all drivers OOS R2 -0.130; heavy shrink (ridge 5n) -0.0081; top driver -0.003
