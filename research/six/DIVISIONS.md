@@ -8,3 +8,11 @@
 | Needed to reopen | new days; gold or Tokyo index minutes from before 2009/2010 | trend-fund assets since 1980 (weak), or several separate incomes | 20 real readings of gold option prices | licensed futures trade data (paid today) | decision 3, and an income with reward .5 that does not fall with MINT | the same |
 | Mark | +.5 a year, two errors, unseen data | two errors, cost under a tenth | above T-bills by two errors | a tenth less loss, 90% kept, better than random sizes | a tenth smaller | 3 points lower |
 | Next experiment | January scoring | none fair now | readings from 4 January to mid March 2027 | none fair now | none fair now; decision 3 | follows from 3 |
+
+## Update after BARRIER-1, 1 January 2027 (overrides the rows above; details barrier/REPORT.md)
+| | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Removed barrier | coin age, free and unrevised | learners tested on 123 unseen markets, effects planted | real option quotes 2008 on | futures records over all months | shares from 1927 | same as 5 |
+| Result | old coins +.10, promising, not on other coins | none beats its frozen twin | no income at real prices on shares; gold open | no usable clue in 6,159 and 14,000 breaks | payer real, marks missed | same |
+| Needed now | new days to about 2032, or a second fact of link .06 | something that lasts | gold readings; otherwise a payer | nothing we can name that is free or worth its price | a payer with reward .35 to .4 that does not fall with MINT; decision 3 | same |
+| Status | Unsolved | Unsolved | Unsolved | Unsolved | Unsolved | Unsolved |

@@ -79,3 +79,9 @@ Not reached: Shanghai, Osaka, London, CME, FINRA, Farside and customs sites. FRE
 - HistData's clock fits the 13:30 settlement in every year from 2009 to 2024, not in 2025, so that year was dropped there.
 - A few web and price-server answers carried later figures that I had not asked for. None was used.
 - No MINT result changes.
+
+## After the seal
+- **PLAN.md:** only additions; each sealed version survives as its opening lines. Added after the last seal: T5's exam note (after development, before exam); then, after T5's exam, its checks, worth and book, and T2's and T6's later designs.
+- **t14.py:** one import guard, added 40 seconds after its exam. Removing it restores the seal; no number changes.
+- **Dependence:** T5's +.104 keeps its sealed form. Its plus sign, one-sided p of .04 and book rest on unsealed text.
+- **Also:** T1's and T4's second designs and T3's contract-date rule were sealed after their results; T2, T3, T5, T6 scripts never before exams.

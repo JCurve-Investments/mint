@@ -55,7 +55,16 @@ Trained on 209 markets to 2016, tested once on 123 unseen ones, 2017 to June 202
 - **Second design:** no timing. The same beliefs, less plain holding, only divide money between markets of a kind.
 - It first gained 6 points in futures and currencies only. **That was false:** the panel of six/learner takes T-bills off futures returns, which are already above T-bills (two-year notes: reward -2.15), and pays no interest on currencies. I mended it and ran all designs again, same settings; the tables show that run.
 - **Sealed markets, 2017 on: -.03 (.12). Between MINT's halves: -.39 (.26). Rejected.**
-- **To check:** six/c2/learn's repair R (+.73 on "Yahoo markets") and six/learner's P used the faulty panel. Their numbers need a rerun; both verdicts were already "no".
+- **Earlier studies rerun on the mended panel** (rerun_old.py; 2010 on):
+
+| | Published | Old panel, my rerun | Mended |
+|---|---|---|---|
+| six/learner P, all | +1.42 (.36) | +1.44 (.36) | +1.45 (.35) |
+| P, without shares | +.65 (.42) | +.65 (.42) | +.63 (.40) |
+| six/c2/learn R, trust .314 | +.73 (.25) | +.73 (.25) | **+.29 (.23)** |
+| R, trust relearnt (.175) | - | - | +.28 (.17) |
+
+P hardly moves. R's gain is no longer above two errors. Both stay "no".
 
 ## Part 3. Does another architecture get round the six problems?
 | Problem | Round it? | Needed first |
@@ -74,3 +83,14 @@ Trained on 209 markets to 2016, tested once on 123 unseen ones, 2017 to June 202
 - Settings were chosen on the faulty panel and not chosen again. e's was changed after the planted runs, before the opening.
 
 Programs and outputs: this folder (des.py designs, exam.py, audit.py, fixdata.py).
+
+## After the seal
+Undoing the edits below restores every sealed hash.
+- **PLAN.md:** note on add, cut and leave; before any result.
+- **exam.py:** one naming fault fixed after the crash. Breadth and skill results were already out, design results were not.
+- **exam.py, skill.py, audit.py:** data path switched to the mended panel, after the first results.
+- **FROZEN.md:** five lines recording these events, added after the opening began.
+
+FROZEN.sha was remade once before the opening: e's setting, scoring fixes, the one-book score.
+
+**Dependence:** the quoted tables rest on the mended panel (fixdata.py, never sealed). Settings and rules did not change. The verdict does not depend on it: the first run also passed nothing (best Holm p .53).
