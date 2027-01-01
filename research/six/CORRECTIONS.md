@@ -5,3 +5,4 @@
 - third: 11.9 against 14.6 in the auditor's rebuild (2.7 lower), real worst fall 7.2 against 3.7. Data start about 1985 and 14 foreign indexes were used, not 1928 and 18 as planned. Not adopted, lead in simulation.
 - learner: a perfect learner needs 3.8 years for a cost of 1.1 points a year on the Bitcoin half, 6.6 years for .26, 2.3 years for 2.4. Plain sharing never notices in useful time.
 - "Too few bets is the root of all six" is wrong as worded: too little reward for the risk is the main cause of problems 5 and 6 and part of 2.
+- Fourth cycle (branch claude/project-thread-4ideu9, its six/CORRECTIONS.md): learner/shares.py takes T-bills off futures returns twice. Repaired there: form P +1.42 to +1.45, learner R +.73 (.25) to +.29 (.23). Verdicts stay no. DIVISIONS.md continues on that branch.
