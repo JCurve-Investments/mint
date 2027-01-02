@@ -1,2 +1,4 @@
 # To report beside the verdict (from the fourth cycle, branch claude/project-thread-4ideu9, 1 January 2027; not checked here)
 Marks and readings do not change. On US share funds, quoted widths overstated the true cost by about a seventh to a third. That thread's estimate for gold is 1.8 to 2.1 volatility points, close to the closing mark of 2.1.
+- Fifth cycle (2 January 2027, same branch; one specialist's estimate, not rebuilt): on US share funds the real volatility at the price was .83 to .91 of the index, while options/ assumed .95 for gold. If gold is alike, bought gold calls cost about -1 instead of -3.8 points a year. No mark changes.
+- Problem 4 has Amendment 2 there: an idea must not lower the total reward at equal swing. Old Bitcoins together and the nine gold clues together stay closed from July 2025 and are not scored with FORWARD.md.
