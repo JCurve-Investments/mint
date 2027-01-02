@@ -40,4 +40,17 @@ It beats every income here for rare falls. It is a repair, not an income.
 1. **The keeper test (problem 5).** Same bets, Bitcoin half in funds, sealed, two builders, both plans. In my sum the fall mark is met at both plans if the change costs under about .6 points a year (.3 if a failure takes only half). First settle two facts: the fund form's true cost, and whether the 14% plan already counts failures. Chance 25%.
 2. **Signed orders by size, whole tape (barrier 16).** Binance's free monthly files carry side and size from 2017, .003 to 2.7 GB a month in seven I checked. who2's clue unchanged, one look. Chance 5%.
 
-After these two, all six may pause.
+After these two, all six may pause. (Both were run: see the addendum.)
+
+## Addendum after solve/keeper and solve/tape
+Both reports read, nothing rerun. Both tests kept their marks and missed.
+
+**May they pause? Yes, all six.** The table above stands, with these changes:
+- **12:** pause stands. The keeper test was for problem 5 and gives no income.
+- **16: signed as "Limit confirmed for the free data tested".** Chain facts show traffic; the whole Binance tape shows haste, and the price already holds it. Limits of my signature: Bitcoin only, a usable link of .06 over five days, all years together. From 2022 alone .06 is not excluded (bound +.10), and a true .06 would have passed only 1 time in 4. Reopens with named accounts or dated trades by type of investor, over many years and markets.
+
+**Problem 5 stays unsolved:** -7.4% at the 14% plan against a mark of -10%. It reopens with a measured failure rate near 2% for large exchanges and a total cost under about .25 points a year.
+
+**My errors:** I gave .6 points as the cost at which the keeper test breaks even. The team finds .25, because I left out failures of the fund companies and the fund's own trading days. My "+.25 to .37" for barrier 15 is one unrebuilt sum, not a verified gain.
+
+**Pausing is not proof of impossibility.** Only 30% with a 1% fall is ruled out, and only with known incomes. The designs I named are used up; that does not show that no other exists.
