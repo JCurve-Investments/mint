@@ -1,0 +1,5 @@
+# Small deliveries: form frozen 2 January 2027, before any day from 1 July 2025 is read
+Found after the look (a shown line of the first design), sign opposite to what I would have written. So "promising" at most.
+Clue: build.py with 10 payments a day; Bitcoins delivered by others to exchange-like owners in lots of 1 to 8 BTC, 7-day sum to UTC day D, log(x+1); less past 365-day mean, over past 365-day swing, cut at 3.
+Test: partial rank link of the clue of D-1 with the move from the close of D to D+5 over its 60-day swing, holding 5-, 30-, 90-day moves, distance from the 200-day average and 60-day swing equal. Expected PLUS. Error: larger of time shifts and 60-day blocks. One look. 18 protected months give an error near .09: they can refute, not prove. Better: the same program, unchanged, on another coin's chain (Litecoin), which nobody here has read.
+It overlaps with old coins spent (link of the two clues .42 early, .35 late), which has its own frozen form. Do not count them as two findings.
