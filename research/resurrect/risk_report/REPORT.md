@@ -1,6 +1,6 @@
-# MINT paper risk report, 27 December 2026
+# MINT paper risk report, 02 January 2027
 
-Made 27 Dec 2026 00:26 UTC. Paper accounts only. **These numbers change no trade.**
+Made 02 Jan 2027 00:26 UTC. Paper accounts only. **These numbers change no trade.**
 
 ## How much each paper account could lose today
 
@@ -10,25 +10,25 @@ Both accounts are fully in cash, so price moves can't hurt them today. The table
 
 | Market | Improved | Three-day | MINT today |
 |---|---|---|---|
-| Bitcoin, today | 3.18% | 3.13% | 3.85% |
-| Gold, next session | 1.51% | 1.29% | 1.64% |
+| Bitcoin, today | 2.98% | 2.90% | 3.65% |
+| Gold, next session | 1.33% | 1.37% | 1.60% |
 
-The improved measure puts Bitcoin's risk at 0.83 times the MINT today measure. All three measures get the same correction for past misses, so MINT today can differ slightly from the number MINT sizes with.
+The improved measure puts Bitcoin's risk at 0.82 times the MINT today measure. All three measures get the same correction for past misses, so MINT today can differ slightly from the number MINT sizes with.
 
 ## Improved against three-day
 
-3 of 365 Bitcoin days scored.
+4 of 365 Bitcoin days scored.
 Running scores appear after 30 days. The verdict comes at 365.
 
 ## Days beyond the 1-in-100 limit
 
 | Account | Measure | Times | Days |
 |---|---|---|---|
-| version 1 | improved | 0 | 2 |
-| version 1 | three-day | 0 | 2 |
-| version 1 | MINT today | 0 | 2 |
-| today's rules | improved | 0 | 2 |
-| today's rules | three-day | 0 | 2 |
-| today's rules | MINT today | 0 | 2 |
+| version 1 | improved | 0 | 4 |
+| version 1 | three-day | 0 | 4 |
+| version 1 | MINT today | 0 | 4 |
+| today's rules | improved | 0 | 4 |
+| today's rules | three-day | 0 | 4 |
+| today's rules | MINT today | 0 | 4 |
 
 Not covered: an exchange failure, and price gaps larger than any in the last 500 days used.
