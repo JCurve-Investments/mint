@@ -1,0 +1,14 @@
+# Second design: who pushes, read from the tape. Written and sealed before any of this tape was set against a price
+**Cause of the first failure:** small lots in and small lots out carry the same link (+.084, +.095), net nothing (+.002); it is how busy the chain is, without a side. **Deeper cause:** a payment has no side; only a trade has. So: read the SIDE and the SIZE in the trade itself.
+**New against earlier tests:** edge1, FG-1, BYAKUGAN, grand2, bottle2 used Binance's taker share, all sizes together, from 2019 or 2020. Never by size of order, never Coinbase, never before 2019 (barrier/info/SOURCES.csv row 21 lists it as unused). The prices of these years were seen; the tape not.
+**Data:** Coinbase BTC-USD public prints with side, January 2015 to June 2025. Sample: one page of 1,000 prints in each 4-hour cell, at a place fixed by the cell's number, not by the market. Prices of prints are thrown away on arrival.
+**Order** = prints next to each other with the same side and under 2 thousandths of a second apart, sizes added. **Large** = at or above the 95th percentile of order sizes of the past 30 days; **small** = below the 75th. I(large), I(small) = (buy orders less sell orders) / orders, over 7 days of pages. 
+**Clue** L = I(large) less I(small), each first less its past 365-day mean, over its past 365-day swing (300 days at least); cut at 3.
+**Reason:** who must trade big cuts the order up over days and goes on; small orders react to the price seen. What big buyers did this week, beyond the price move, should go on. Expected PLUS.
+**T1, the only test:** partial rank link of L(D-1) with the next five days, FROZEN_SMALL's controls, all years with a clue (2016 to June 2025). Errors as always. Pass: +.06 or more, above two errors, both halves (to 2020, from 2021) plus. Nothing is chosen, so all years are one look.
+**First a check without returns:** the same clue from odd pages and from even pages must agree; agreement r means a true link is seen shrunk by the root of about 2r/(1+r). Under .2 the sample is too thin and the test isn't run until more pages are read.
+**Power:** error about .035: a true .10 is seen 8 times in 10, .06 4 in 10, before shrinking.
+**Shown, no tries:** large alone, small alone, all orders, a day later, one day and 20 days, net of nothing (raw), and money in MINT's Bitcoin half at 5 and 10 basis points a side only if T1 passes.
+
+## After the seal
+10:20 UTC, no return seen. With 2 pages a day the two half samples of the clue agree .49 (large orders alone only .20, small .72), above the .20 written. The large side is thin, so the second third of the cells (4 pages a day) is read before the one look. cb_get.py: request pace and the search for a place in a cell were changed after the first seal; the sampling and what is kept were not.

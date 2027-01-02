@@ -1,0 +1,9 @@
+# MONTHEND, plan 1: blind rebuild. Written 2 January 2027 before any number of this folder
+I read solve/engine/REPORT.md sections 3 to 5 only. I have NOT opened any code, data or other file of solve/engine, and will not until rebuild.py has run.
+**Rule:** hold US government bonds over the last three sessions of each calendar month (bought at the close of the fourth last session, sold at the close of the last). Otherwise T-bills.
+**Sources (none is the earlier teams' file):** A. FRED constant-maturity yields, daily: 2,3,5,7,10,20,30 years. B. Fed staff fitted curve (Gurkaynak-Sack-Wright, feds200628), off-the-run bonds, so free of the "new bond trades dearer" artefact that A may carry. C. Funds by Yahoo, total return: TLT, IEF, IEI, SHY and mutual fund VUSTX, VFITX.
+**Return of a par bond (A):** yesterday's par bond with coupon = yesterday's yield, half-yearly, priced exactly at today's yield of the same maturity less the days passed, plus accrued interest by calendar days; financed at the 3-month bill (DTB3, bond-equivalent) known the day before. B: the same with the par yield worked out from the fitted zero curve, the bond repriced on today's whole curve.
+**Sessions:** days with a yield. Nothing after 30 June 2025.
+**Main figure of the rebuild:** mean of 10- and 30-year bond at equal risk (20-year where the 30-year is not published), source B where it exists, source A else; reward = mean monthly three-day excess return x sqrt(12) / its deviation; error by years (block = year). Cost .02% a side.
+**Periods:** 1962-75, 1976-85 (placebo); 1986-2002 July; 2002 August-2025 June; 2015 on; 2019 October on (publication).
+**Confirmed** if 1986-2002 is over .4 with over two errors, in both sources. **Control:** the same three-session window ending 1 to 15 sessions earlier; and last three against all other sessions.
