@@ -11,3 +11,5 @@ Benchmark everywhere: fused MINT (frozen) and its Bitcoin and gold halves at the
 Status words: Unsolved; Partly solved (measurable step, not yet at the minimum on independent data); Historically supported (minimum reached on past data with a plan written first); Independently reproduced (and a second person rebuilt it); Forward validated (new days). Simulation alone never lifts a status above Partly solved.
 ## Amendment 1 (1 January 2027, third cycle; makes the marks stricter, no earlier verdict changes because nothing had passed)
 Problem 4: random position sizes reach "a tenth less loss, 90% of the ten best kept" in about one try in five on gold's own 529 breaks (never in 1,000 tries on 104 pooled markets). A candidate must also beat random sizes of the same spread by two errors.
+## Amendment 2 (2 January 2027, doors/panel; stricter, no earlier verdict changes because nothing had passed)
+Problem 4: a candidate must also not lower the total reward at equal swing. The 200-day halving met both earlier conditions (13% of the loss of false rises saved against 4% for random sizes, 93 to 97% of the best kept) and showed no gain.
