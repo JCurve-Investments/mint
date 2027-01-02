@@ -15,6 +15,7 @@ Registry of the 16: REGISTRY.csv.
 | 10 | silver and currency fund premiums, metal trusts, forced dates, closures | all under two errors | cannot tell or rejected |
 | 16 | old Bitcoins sorted into delivered and moved | coins/REPORT.md | cannot tell; worth rejected |
 | 15 | price of a loss limit | limits/out.txt | simulation |
+| 2 | near month against far month at breakouts, US energy prices | -.061 (.121), saves less than coin tosses | cannot tell, no support, closed |
 **Family:** 55 rows of the three divisions (75 readings, Holm): only size by swing (.016) is under .05 and usable. Coins: 7 tests, best Holm .98.
 **Mark of problem 4, third condition (stricter; nothing had passed):** total reward at equal swing must not be lower. The 200-day halving passes the old two conditions and shows no gain.
 **Barrier 15, simulation** at a 14% plan with exchange failure: full MINT 13.2% a year, typical ten-year fall 16%, 18% losing years; half size 8.8%, 7%, 10%; quarter 6.3%, 2.6%, 1.4%; a tenth 4.9%, .9%, 0. A yearly floor is no better than a fixed smaller size at the same return on falls (6.4% with 3.7% against 6.3% with 2.6%), but has fewer losing years (0 against 1.4%).
