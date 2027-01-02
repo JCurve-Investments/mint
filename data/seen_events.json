@@ -144558,6 +144558,238 @@
         "sent_state": "context",
         "verdict_sent": "2027-01-01T05:45:49.161814+00:00"
       }
+    },
+    {
+      "id": "BTC-20270102-01",
+      "asset": "Bitcoin",
+      "factor": "B2",
+      "factor_name": "Exchange collapses and hacks",
+      "title": "Alby shuts down systems after hackers breach Bitcoin wallet service and users report missing funds",
+      "state": "alerted",
+      "state_reason": "stamped by the Decision agent - alert ready",
+      "proof": "social",
+      "proof_reason": "approved social media account: Whale Alert (Telegram) (from social media)",
+      "first_seen": "2027-01-02T07:51:30.883592+00:00",
+      "earliest_report": "2027-01-02T07:48:59+00:00",
+      "last_updated": "2027-01-02T07:51:30.883592+00:00",
+      "words": [
+        "alby",
+        "bitcoin",
+        "funds",
+        "hack",
+        "miss",
+        "report",
+        "service",
+        "shuts",
+        "system",
+        "users",
+        "wallet"
+      ],
+      "amounts": [],
+      "old_clues": [],
+      "sources": [
+        {
+          "organisation": "Whale Alert (Telegram)",
+          "kind": "social",
+          "site": "whale_alert_io",
+          "title": "Alby shuts down systems after hackers breach Bitcoin wallet service and users report missing funds",
+          "link": "https://t.me/whale_alert_io/106819",
+          "published": "2027-01-02T07:48:59+00:00",
+          "found_at": "2027-01-02T07:51:30.883592+00:00",
+          "summary": "Alby shuts down systems after hackers breach Bitcoin wallet service and users report missing funds",
+          "factor": "B2"
+        }
+      ],
+      "history": [
+        {
+          "time": "2027-01-02T07:51:30.883592+00:00",
+          "note": "new event, first report by Whale Alert (Telegram)"
+        },
+        {
+          "time": "2027-01-02T07:51:30.883592+00:00",
+          "note": "new -> confirmed: approved social media account: Whale Alert (Telegram) (from social media) - passed to the Decision agent"
+        },
+        {
+          "time": "2027-01-02T07:51:30.883592+00:00",
+          "note": "confirmed -> alerted: The hack is a fresh event reported now and fits a pattern that typically pushes Bitcoin price down."
+        }
+      ],
+      "decision": {
+        "is_new_event": true,
+        "event_date": "2027-01-02",
+        "date_evidence": "Report published 2027-01-02 07:48 UTC",
+        "send_alert": true,
+        "impact": "high",
+        "possible_effect": "risk of a drop",
+        "expected_direction": "down",
+        "direction_reason": "Hacks on Bitcoin services usually cause price drops",
+        "alert_title": "Bitcoin wallet service hacked",
+        "alert_message": "Alby shut down after hackers breached its Bitcoin wallet service and users reported missing funds. The breach could hurt confidence and push Bitcoin lower.",
+        "why_it_matters": [
+          "Security breach may reduce trust",
+          "Potential loss of funds could trigger sell pressure"
+        ],
+        "reason": "The hack is a fresh event reported now and fits a pattern that typically pushes Bitcoin price down.",
+        "time": "2027-01-02T07:51:30.883592+00:00",
+        "mode": "AI",
+        "model": "Groq openai/gpt-oss-120b",
+        "telegram_message": "MINT alert \u00b7 Bitcoin\nBitcoin wallet service hacked\n\nAlby shut down after hackers breached its Bitcoin wallet service and users reported missing funds. The breach could hurt confidence and push Bitcoin lower.\n\nMINT's prediction: Bitcoin UP - When similar hacks were first reported (e.g., Binance 2019, Ledger warning 2026), Bitcoin rose about 1\u20112% the next day, while later news about stolen funds being moved caused drops.\n\nBitcoin had already moved +0.0% since the first report.\nSources: Whale Alert (Telegram)\nRisk information only, not financial advice.",
+        "telegram_status": "sent to 1 at 02 Jan 07:51 UTC",
+        "telegram_sent_at": "2027-01-02T07:51:30.883592+00:00"
+      },
+      "outcome": {
+        "start_price": 46945.96,
+        "start_time": "2027-01-02T07:30:00+00:00",
+        "moved_before_mint": 0.0,
+        "delay_hours": 0.0,
+        "now": {
+          "move": 0.0,
+          "time": "2027-01-02T07:30:00+00:00",
+          "hours": -0.3,
+          "verdict": "flat"
+        },
+        "checks": {
+          "done": 0,
+          "right": 0,
+          "wrong": 0,
+          "total": 9
+        },
+        "final": false,
+        "effect": "tracking",
+        "effect_reason": "still inside the 4 hours window (biggest move so far +0.0%)",
+        "impact": null,
+        "result": {
+          "start_price": 46945.96,
+          "start_time": "2027-01-02T07:51:30.883592+00:00",
+          "threshold": 1.64,
+          "window_hours": 4.1,
+          "peak": 0.0,
+          "peak_hours": null,
+          "held_hours": 0.0,
+          "checked_until": 0,
+          "verdict": "tracking",
+          "final": false,
+          "text": "still inside the 4 hours window (biggest move so far +0.0%)",
+          "size": null
+        }
+      },
+      "prediction": {
+        "direction": "up",
+        "by": "AI + past events",
+        "reason": "When similar hacks were first reported (e.g., Binance 2019, Ledger warning 2026), Bitcoin rose about 1\u20112% the next day, while later news about stolen funds being moved caused drops.",
+        "similar": [
+          {
+            "id": "START-20190507-B",
+            "date": "2019-05-07",
+            "title": "Binance hacked, 7,000 bitcoin stolen",
+            "d1": 1.44,
+            "d7": 39.11,
+            "peak_hours": null,
+            "source": "starter library (check the date)",
+            "score": 1.02
+          },
+          {
+            "id": "BTC-20261211-01",
+            "date": "2026-12-11",
+            "title": "Bitcoin users warned to move funds from older Ledger wallets after reports of stolen coins",
+            "d1": 1.88,
+            "d7": -4.46,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.93
+          },
+          {
+            "id": "BTC-20261119-02",
+            "date": "2026-11-19",
+            "title": "12,000 $ETH (21,634,987 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details",
+            "d1": -2.83,
+            "d7": -4.84,
+            "peak_hours": null,
+            "source": "MINT",
+            "score": 0.78
+          },
+          {
+            "id": "BTC-20261127-03",
+            "date": "2026-11-27",
+            "title": "11,989 $ETH (19,740,197 USD) of stolen funds transferred from Binance Hack 2026 to unknown wallet Details",
+            "d1": -3.39,
+            "d7": -15.63,
+            "peak_hours": 163.0,
+            "source": "MINT",
+            "score": 0.78
+          },
+          {
+            "id": "BTC-20261204-01",
+            "date": "2026-12-04",
+            "title": "11,997 $ETH (19,232,770 USD) of stolen funds transferred from Binance Hack 2026 to Binance Hack 2026 Details",
+            "d1": -16.79,
+            "d7": -10.91,
+            "peak_hours": 35.3,
+            "source": "MINT",
+            "score": 0.74
+          }
+        ],
+        "votes": {
+          "up": 2.69,
+          "down": 3.8
+        },
+        "forecast": {
+          "version": 2,
+          "made": "2027-01-02T07:51:48.804274+00:00",
+          "low": 1.0,
+          "mid": 1.66,
+          "high": 2.32,
+          "window_hours": 4.1,
+          "probability": 0.39,
+          "agree": 2,
+          "similar": 5,
+          "basis": "2 of 5 similar past events moved this way (typical move 1.7%)",
+          "window_basis": "time the market normally needs to move this much",
+          "sigma": 4.02,
+          "threshold": 1.64,
+          "floor": 1.64,
+          "lenses": {
+            "volume": 0,
+            "buy_sell": -1
+          },
+          "lens_text": {
+            "volume": "normal: 1.0x a normal day, price -4.9%",
+            "buy_sell": "buyers started 41% of trades (24 h); 54% of waiting orders near the price are buy orders"
+          },
+          "lens_notes": [
+            "no signal: volume",
+            "disagrees: buy/sell"
+          ],
+          "lens_scores": {
+            "news": 0.43,
+            "volume": 0.5,
+            "buy_sell": 0.25
+          },
+          "rule_votes": {
+            "up": 2.69,
+            "down": 3.8
+          },
+          "lenses_used": true
+        }
+      },
+      "analysis": {
+        "by": "AI (Groq)",
+        "summary": "Alby, a Bitcoin wallet service, shut down after a hack that left users reporting missing funds, raising concerns about security and trust.",
+        "what_past_events_show": "When similar hacks were first reported (e.g., Binance 2019, Ledger warning 2026), Bitcoin rose about 1\u20112% the next day, while later news about stolen funds being moved caused drops.",
+        "direction": "up",
+        "why": [
+          "Initial hack news in the past has triggered modest price gains as investors treat Bitcoin as a safe\u2011haven.",
+          "Alby is a relatively small service, so the broader market impact is likely limited."
+        ],
+        "watch_next": "If Alby announces a reimbursement plan or the hack spreads to larger platforms, the price move could become more negative.",
+        "confidence": "low",
+        "confidence_reason": "only 2 of 5 similar past events moved this way",
+        "time": "2027-01-02T07:51:30.883592+00:00"
+      },
+      "telegram": {
+        "sent_state": "alerted",
+        "first_sent_at": "2027-01-02T07:51:49.577648+00:00"
+      }
     }
   ],
   "counter": {
@@ -144667,31 +144899,32 @@
     "GOLD-20261230": 9,
     "BTC-20261230": 6,
     "GOLD-20261231": 9,
-    "BTC-20261231": 5
+    "BTC-20261231": 5,
+    "BTC-20270102": 1
   },
   "last_run": {
-    "run_time": "2027-01-02T07:41:04.323772+00:00",
+    "run_time": "2027-01-02T07:51:30.883592+00:00",
     "test_mode": false,
-    "stories": 0,
-    "off_topic": 0,
+    "stories": 11,
+    "off_topic": 10,
     "repeats": 0,
-    "new_events": 0,
+    "new_events": 1,
     "joined": 0,
     "updates_ignored": 0,
     "changes": {
-      "confirmed": 0,
+      "confirmed": 1,
       "context": 0,
       "summary": 0,
       "old": 0,
       "expired": 0,
       "watch": 0
     },
-    "open_events": 0,
+    "open_events": 1,
     "asset_states": {
       "Bitcoin": {
         "state": "Watch",
         "reasons": [
-          "3 check(s) failed in the last run (internet problem?) - see Agents"
+          "Being checked: Alby shuts down systems after hackers breach Bitcoin wallet service and users report missing funds (approved social media account: Whale Alert (Telegram) (from social media))"
         ]
       },
       "Gold": {
@@ -144703,16 +144936,16 @@
           "Alert: Gold wallows at five-week low on Fed's hawkish tilt, dollar strength",
           "Alert: Gold could gain 20% in 2027 as the Fed risks breaking the economy \u2013 Thorsten Polleit",
           "Alert: Gold Drops as Fed Minutes Boost Rate Hike Expectations",
-          "5 check(s) failed in the last run (internet problem?) - see Agents"
+          "1 check(s) failed in the last run (internet problem?) - see Agents"
         ]
       }
     }
   },
   "last_states": {
     "Bitcoin": {
-      "state": "Calm",
+      "state": "Alert",
       "reasons": [
-        "Nothing important found."
+        "Alert: Alby shuts down systems after hackers breach Bitcoin wallet service and users report missing funds"
       ]
     },
     "Gold": {
