@@ -86,3 +86,5 @@ Chances are my judgement.
 - I had seen some learner code and all answers before planning.
 - My plan said nobody had combined the pair with disaster bonds. The frontier had, for another question.
 - My crash-order line leaves out crash losses; I do not use it.
+
+**Correction, later the same day (see SIGNOFF.md):** section B said incomes with quoted pay can be learnt. They can be read; solve/quoted shows a twin that reads the quote does as well (+.07 (.28)).
