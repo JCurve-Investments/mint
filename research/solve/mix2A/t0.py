@@ -1,0 +1,4 @@
+from sim2A import *; h=H2(seed=98,N=3000); print('linked days',h.linked,h.sy,h.info)
+pl=(.14,.06); E=h.mint(pl); C=h.crash(doubt=False); print('crash net of failures mean',36500*C.mean(),'without fail',36500*h.crash(doubt=False,nofail=True).mean(),'yearly swing',100*ysw(C),'shape only swing',100*.6/100*ysw(h.C),'const',36500*h.crash(const=True,nofail=True,doubt=False).mean())
+S=h.C*.006; d=np.where(1,S,0); print('link shape with MINT by month',np.corrcoef(month(S).ravel(),month(E).ravel())[0,1],'all',np.corrcoef(month(C).ravel(),month(E).ravel())[0,1]); M=.5*(RAW.g_btc+RAW.g_gold); print('record: day, month link',CS.corr(M.reindex(CS.index)),CS.resample('ME').sum().corr(M['2020':].resample('ME').sum()))
+P=h.mix(E,doubt=False); print(h.last,'mean',36500*P.mean(),'swing',100*ysw(P)); a=h.mix(E,use=('pair','me'),doubt=False); print(h.last,100*ysw(a),'additive check',abs(h.mix(E,use=('crash',),doubt=False)-C).max())
