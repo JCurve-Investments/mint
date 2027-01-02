@@ -1,0 +1,11 @@
+# Plan 2, sealed after PLAN.md's results and before any number below. 2 January 2027
+**Seen:** rule less always +4.08 (1.14): passes. But plain arithmetic does the same (10% rule less arithmetic +.07 (.28)), and the learner of the entry level LOST: -.45 (.19).
+**Cause of the learner's failure:** levels from 6 to 15% earn the same within .6, and 10% stands on the top: nothing to gain, and the weight on other levels costs. **Deeper cause:** a dated pair held to its last day earns exactly its quote. An outcome that is known before teaches nothing. What is not fixed by the contract is only how the quote MOVES while it is held: that is seen daily on all coins at once.
+
+## Design 2: learn what a quote is worth over the next month, and where
+Money in three equal slots, over 15 series (Binance: nine coins; Kraken: four; Deribit: ether, and Bitcoin, whose dated contracts there were never opened). 
+**Machine (same for learner and twin):** score = expected excess a year over the next 20 sessions. At each close: drop a held series if its score is under 0; fill free slots with the highest scores above 5.35 points (= .44% round trip over 30 days); swap a held one if a free one scores 5.35 more. Trades one session later. Costs as in lib.py.
+**Frozen twin:** score = the quote: yearly basis (5-session median) less bill.
+**Learner:** score = ridge line on (1) own quote, (2) mean quote of all series alive, (3) own quote's change in 5 sessions. Starts exactly as the twin (1, 0, 0), prior spread .5 on each. Learns each close from the 20-session outcomes finished by then (pair's excess before cost, a year); noise .30; each reading weighs 1/80 (20 overlapping days, about a quarter of the series independent).
+**Main test (one):** learner less twin, points a year on the money, March 2020 to June 2025, error as before. Mark: two errors, above 0 at double cost, never under 90% of the twin's wealth. Shown: twin and learner less bills, less the equal-weight 10% rule, before/after 2022, last coefficients, and a cheat (true next 20 sessions as the score) for the most that learning could bring.
+**Seen years and prices** (except Deribit Bitcoin): "promising" is the ceiling. **Power:** error guessed at .8 to 1.2; only a gain of about 2 points would show. Total tries: 4 main ones (Holm).
